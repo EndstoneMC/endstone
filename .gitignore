@@ -27,3 +27,6 @@ conan_provider.cmake
 # Claude Code scratch space (skills/ and styles/ are tracked)
 .claude/notes/
 .claude/worktrees/
+
+# Python virtual environment
+.venv/
