@@ -58,14 +58,14 @@ Run the following command to install the project's dependencies:
 Now, activate the build virtual environment created by conan (only required for the manual `cmake --preset` path below; the `pip install` path does not need it):
 
 === ":fontawesome-brands-windows: Command Prompt"
-```cmd
-.\build\Release\generators\conanbuild.bat
-```
+    ```cmd
+    .\build\Release\generators\conanbuild.bat
+    ```
 
-=== ":fontawesome-brands-windows: Powershell"
-```cmd
-.\build\Release\generators\conanbuild.ps1
-```
+=== ":fontawesome-brands-windows: PowerShell"
+    ```cmd
+    .\build\Release\generators\conanbuild.ps1
+    ```
 
 === ":fontawesome-brands-linux: Linux"
 
