@@ -7,6 +7,7 @@
 venv/*
 bedrock_server
 build
+.conan2/p
 dist
 stubs
 wheelhouse
