@@ -14,4 +14,4 @@ comments: true
 
 [^1]: While BDS is natively built for `x86-64`, it can also run well on `arm` systems via [Docker emulation]. Using emulation can also allow Endstone to run on macOS.
 
-[Docker emulation]: installation.md/#with-docker-latest-arm-with-emulation
+[Docker emulation]: installation.md#with-docker
