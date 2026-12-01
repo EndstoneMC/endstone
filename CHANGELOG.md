@@ -64,6 +64,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ItemType` and `BlockType` not matching their id string in a dict or set, and `BlockType` equality.
 - Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (#579).
 
+### Security
+
+- The server now limits how fast a client may send packets and how often one address may connect, set by `[packet-limiter]` and `settings.connection-throttle` in `endstone.toml`.
+- Clients that have not logged in within 30 seconds are now disconnected.
+
 ## [0.11.16] - 2026-11-16
 
 ### Added
