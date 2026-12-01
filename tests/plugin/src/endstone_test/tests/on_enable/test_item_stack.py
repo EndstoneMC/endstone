@@ -104,3 +104,35 @@ def test_clear_item_meta():
     assert item.set_item_meta(None)
     meta = item.item_meta
     assert not meta.has_lore
+
+
+def test_set_type_changes_the_item():
+    item = ItemStack("minecraft:diamond", 5)
+    item.type = "minecraft:emerald"
+    assert item.type == "minecraft:emerald"
+    assert item.amount == 5
+
+
+def test_set_type_to_air_empties_the_stack():
+    item = ItemStack("minecraft:diamond", 5)
+    item.type = "minecraft:air"
+    assert item.type == "minecraft:air"
+    assert item.amount == 0
+
+
+def test_set_type_on_an_empty_stack_gives_one_item():
+    item = ItemStack("minecraft:diamond", 5)
+    item.type = "minecraft:air"
+    item.type = "minecraft:emerald"
+    assert item.type == "minecraft:emerald"
+    assert item.amount == 1
+
+
+def test_set_type_keeps_the_lore():
+    item = ItemStack("minecraft:diamond_sword")
+    meta = item.item_meta
+    meta.lore = ["kept"]
+    assert item.set_item_meta(meta)
+    item.type = "minecraft:iron_sword"
+    assert item.type == "minecraft:iron_sword"
+    assert item.item_meta.lore == ["kept"]
