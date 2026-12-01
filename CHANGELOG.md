@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `Permission.add_parent()` and `Permission.permissibles` reading an uninitialised field on a permission that was never registered with a plugin manager.
 - Fixed `Plugin.default_permission` never reaching the entries in `Plugin.permissions` that set no `default` of their own.
 - Fixed `BlockFormEvent` never being called when lava turns into obsidian, cobblestone or basalt.
+- Fixed `ItemType` and `BlockType` not matching their id string in a dict or set, and `BlockType` equality.
 
 ## [0.11.16] - 2026-11-16
 

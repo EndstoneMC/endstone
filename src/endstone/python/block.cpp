@@ -47,7 +47,12 @@ void init_block(py::module_ &m, py::class_<Block> &block)
         .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.",
                     py::return_value_policy::reference)
         .def("__str__", &BlockType::getId)
-        .def("__repr__", [](const BlockType &self) { return std::format("BlockType({})", self.getId()); });
+        .def("__repr__", [](const BlockType &self) { return std::format("BlockType({})", self.getId()); })
+        .def("__hash__", [](const BlockType &self) { return py::hash(py::str(std::string(self.getId()))); })
+        .def(py::self == py::self)
+        .def(py::self != py::self)
+        .def(py::self == std::string_view())
+        .def(py::self != std::string_view());
 
     block_data.def_property_readonly("type", &BlockData::getType, "Get the block type represented by this block data.")
         .def_property_readonly("block_states", &BlockData::getBlockStates, "Gets the block states for this block.")

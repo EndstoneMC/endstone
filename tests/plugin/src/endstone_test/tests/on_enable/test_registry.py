@@ -2,6 +2,7 @@ import typing
 
 import pytest
 from endstone import Server
+from endstone.block import BlockType
 from endstone.enchantments import Enchantment
 from endstone.inventory import ItemType
 
@@ -60,3 +61,24 @@ def test_get_invalid(server: Server, registry: typing.Type[T], key: str):
         reg.get_or_throw(key)
     with pytest.raises(KeyError):
         _ = reg[key]
+
+
+def test_item_type_matches_its_id_as_a_key() -> None:
+    item_type = ItemType.get("minecraft:diamond")
+    assert item_type is not None
+    assert item_type == "minecraft:diamond"
+    assert item_type == "diamond"
+    assert hash(item_type) == hash("minecraft:diamond")
+    assert {"minecraft:diamond": 1}[item_type] == 1
+
+
+def test_block_type_compares_and_hashes_by_id() -> None:
+    block_type = BlockType.get("minecraft:stone")
+    assert block_type is not None
+    assert block_type == BlockType.get("minecraft:stone")
+    assert block_type == "minecraft:stone"
+    assert block_type == "stone"
+    assert block_type != "minecraft:dirt"
+    assert block_type != BlockType.get("minecraft:dirt")
+    assert hash(block_type) == hash("minecraft:stone")
+    assert {"minecraft:stone": 1}[block_type] == 1
