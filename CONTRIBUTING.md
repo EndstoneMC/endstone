@@ -23,14 +23,14 @@ hooks into the BDS binary to expose a high-level Bukkit-like API for plugin deve
 
 **Windows:**
 
-- Clang 18+ (clang-cl) with the MSVC toolchain (Visual Studio 2022)
-- CMake
+- clang-cl and lld-link (LLVM 18+, the "C++ Clang tools for Windows" Visual Studio component) with the MSVC toolchain, run from a Visual Studio developer prompt
+- CMake 3.29+
 - Conan 2.0+
 
 **Linux:**
 
 - Clang 18+ with libc++
-- CMake
+- CMake 3.29+
 - Conan 2.0+
 
 ## Development Setup
@@ -103,7 +103,7 @@ pip install -U . -C build-dir=./build
 ### C++ Tests (GTest)
 
 ```bash
-ctest --preset conan-relwithdebinfo
+ctest --test-dir build/RelWithDebInfo --output-on-failure
 ```
 
 ### Python Tests

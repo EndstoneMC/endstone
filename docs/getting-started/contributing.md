@@ -63,7 +63,7 @@ Now, activate the build virtual environment created by conan (only required for 
     ```
 
 === ":fontawesome-brands-windows: PowerShell"
-    ```cmd
+    ```powershell
     .\build\RelWithDebInfo\generators\conanbuild.ps1
     ```
 
