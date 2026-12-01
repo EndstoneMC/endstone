@@ -83,6 +83,7 @@ addopts = ["--ignore=tests/plugin"]
 [tool.ruff]
 line-length = 120
 lint.extend-select = ["I", "E", "F"]
+format.line-ending = "lf"
 
 [tool.cibuildwheel]
 skip = ["pp*"]
