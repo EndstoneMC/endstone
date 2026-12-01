@@ -41,7 +41,7 @@ COPY .conan2/remotes.json .conan2/remotes.json
 COPY .conan2/profiles/default .conan2/profiles/default
 COPY conanfile.py conanfile.py
 RUN python -m pip install --upgrade pip \
-    && pip install conan cmake ninja \
+    && pip install conan ninja \
     && conan install . --build=missing
 
 # Copy the rest of the project files.
