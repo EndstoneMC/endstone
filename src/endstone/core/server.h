@@ -63,6 +63,7 @@ struct PacketLimit {
 struct PacketLimiter {
     std::string kick_message;
     PacketLimit all_packets;
+    double decompressed_bytes_per_second;
     std::unordered_map<int, PacketLimit> overrides;
 };
 
@@ -238,6 +239,7 @@ private:
     int connection_throttle_ = 4000;
     PacketLimiter packet_limiter_{"Kicked for exceeding packet rate limit",
                                   {7.0, 500.0, true},
+                                  5242880.0,
                                   {{1, {3600.0, 0.0005, true}},
                                    {4, {3600.0, 0.0005, true}},
                                    {5, {10.0, 0.2, true}},

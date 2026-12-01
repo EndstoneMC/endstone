@@ -103,6 +103,18 @@ int packetsToTrip(const double interval, const double max_packet_rate)
 }  // namespace
 
 // NOLINTNEXTLINE
+TEST(IntervalledCounterTest, DecompressedBytesLimitAdmitsALoginAndTripsAtTheBudget)
+{
+    IntervalledCounter counter(7'000'000'000);
+    counter.updateAndAdd(10 * 1024 * 1024, 1);
+    EXPECT_LT(counter.getRate(), 5242880.0);
+    counter.updateAndAdd(25 * 1024 * 1024 - 1, 2);
+    EXPECT_LT(counter.getRate(), 5242880.0);
+    counter.updateAndAdd(2, 3);
+    EXPECT_GE(counter.getRate(), 5242880.0);
+}
+
+// NOLINTNEXTLINE
 TEST(IntervalledCounterTest, PreLoginPacketLimitsTripOnTheExpectedPacket)
 {
     EXPECT_EQ(packetsToTrip(3600.0, 0.0005), 2);

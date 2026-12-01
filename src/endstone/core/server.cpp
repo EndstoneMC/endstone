@@ -211,6 +211,15 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
                     packet_limiter_.all_packets = {limit->interval, limit->max_packet_rate, true};
                 }
             }
+            if (const auto *bytes = (*limiter)["decompressed-bytes-per-second"].node()) {
+                if (const auto value = bytes->value<double>(); value && std::isfinite(*value)) {
+                    packet_limiter_.decompressed_bytes_per_second = *value;
+                }
+                else {
+                    getLogger().error(
+                        "Ignoring packet-limiter decompressed-bytes-per-second: it needs a finite number.");
+                }
+            }
             if (const auto *overrides = (*limiter)["overrides"].as_table()) {
                 packet_limiter_.overrides.clear();
                 for (const auto &[key, value] : *overrides) {

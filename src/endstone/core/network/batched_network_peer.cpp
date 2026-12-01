@@ -176,8 +176,12 @@ EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id,
     async_enabled_ = false;
     async_peer_->async_enabled_ = true;
 
-    if (const auto &limit = EndstoneServer::getInstance().getPacketLimiter().all_packets; limit.isEnabled()) {
-        all_packet_counts_.emplace(static_cast<std::int64_t>(limit.interval * 1.0e9));
+    const auto &limiter = EndstoneServer::getInstance().getPacketLimiter();
+    if (limiter.all_packets.isEnabled()) {
+        all_packet_counts_.emplace(static_cast<std::int64_t>(limiter.all_packets.interval * 1.0e9));
+    }
+    if (limiter.all_packets.interval > 0.0 && limiter.decompressed_bytes_per_second > 0.0) {
+        decompressed_bytes_.emplace(static_cast<std::int64_t>(limiter.all_packets.interval * 1.0e9));
     }
 }
 
@@ -395,6 +399,19 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
             if (status == DataStatus::BrokenData || incoming_data_buffer_.empty()) {
                 disconnect("Network Protocol Error");
                 return DataStatus::BrokenData;
+            }
+            if (decompressed_bytes_) {
+                decompressed_bytes_->updateAndAdd(static_cast<std::int64_t>(incoming_data_buffer_.size()));
+                const auto &server = EndstoneServer::getInstance();
+                if (decompressed_bytes_->getRate() >= server.getPacketLimiter().decompressed_bytes_per_second) {
+                    const auto *player = getPlayer(SubClientId::PrimaryClient);
+                    server.getLogger().warning(
+                        "{} kicked for exceeding the decompressed bytes limit",
+                        player ? player->getName()
+                               : std::format("{}", EndstoneSocketAddress::fromNetworkIdentifier(id_)));
+                    disconnect(server.getPacketLimiter().kick_message);
+                    return DataStatus::BrokenData;
+                }
             }
             incoming_data_.emplace(incoming_data_buffer_, false);
             first_in_batch = true;

@@ -72,6 +72,7 @@ private:
     std::chrono::steady_clock::time_point last_progress_;
     std::set<std::pair<std::string, int>> requested_chunks_;
     std::optional<IntervalledCounter> all_packet_counts_;
+    std::optional<IntervalledCounter> decompressed_bytes_;
     std::unordered_map<int, IntervalledCounter> packet_specific_limits_;
     bool stop_reading_packets_ = false;
 };

@@ -9,6 +9,7 @@ log = true
 allow-client-packs = false
 # Milliseconds a client must wait before connecting again from the same address.
 # Loopback addresses are exempt, and a value of 0 or less disables it.
+# While it is enabled, one address may have at most 3 connections still logging in.
 # It is also disabled while endgate is enabled, as every player shares endgate's address.
 # Set it to 0 behind any other proxy.
 connection-throttle = 4000
@@ -31,6 +32,9 @@ kick-message = "Kicked for exceeding packet rate limit"
 # Kicks a client whose packets per second, averaged over interval seconds, reach max-packet-rate.
 # Every packet counts here, including those with an override below. A value of 0 or less disables it.
 all-packets = { interval = 7.0, max-packet-rate = 500.0 }
+# Kicks a client whose bytes per second after decompression, averaged over all-packets' interval, reach this value.
+# Protects against compression bombs. A value of 0 or less, or an all-packets interval of 0, disables it.
+decompressed-bytes-per-second = 5242880
 
 # Limits for single packets by packet id, as in PacketReceiveEvent. Their action is KICK to kick the client
 # or DROP to discard the excess packets.
