@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
     {"BlockState::StateListNode::mHead", 267362512},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 86840808},
     {"DBChunkStorage::_hasChunk::cache_cap", 225498426},
@@ -81,6 +81,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbol
     {"_ZN10LevelChunk8tickImplER11BlockSourceRK4TickNSt3__18functionIFvvEEE", 217668496},
     // LiquidBlock
     {"_ZNK11LiquidBlock12_trySpreadToER11BlockSourceRK8BlockPosiS4_h", 223725536},
+    // LiquidBlockBase
+    {"_ZNK15LiquidBlockBase9_solidifyER11BlockSourceRK8BlockPosS4_", 223736992},
     // MainChunkSource
     {"_ZN15MainChunkSource14getRandomChunkER6Random", 217827312},
     // MapDataManager
