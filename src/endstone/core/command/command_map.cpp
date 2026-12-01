@@ -214,16 +214,16 @@ MinecraftCommands &EndstoneCommandMap::getHandle() const
 
 void EndstoneCommandMap::setDefaultCommands()
 {
-    registerCommand(std::make_unique<BanCommand>());
-    registerCommand(std::make_unique<BanIpCommand>());
-    registerCommand(std::make_unique<BanListCommand>());
-    registerCommand(std::make_unique<PardonCommand>());
-    registerCommand(std::make_unique<PardonIpCommand>());
-    registerCommand(std::make_unique<PluginsCommand>());
-    registerCommand(std::make_unique<ReloadCommand>());
-    registerCommand(std::make_unique<SeedCommand>());
-    registerCommand(std::make_unique<StatusCommand>());
-    registerCommand(std::make_unique<VersionCommand>());
+    registerCommand<BanCommand>();
+    registerCommand<BanIpCommand>();
+    registerCommand<BanListCommand>();
+    registerCommand<PardonCommand>();
+    registerCommand<PardonIpCommand>();
+    registerCommand<PluginsCommand>();
+    registerCommand<ReloadCommand>();
+    registerCommand<SeedCommand>();
+    registerCommand<StatusCommand>();
+    registerCommand<VersionCommand>();
 }
 
 void EndstoneCommandMap::setPluginNames()

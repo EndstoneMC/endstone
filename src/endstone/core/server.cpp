@@ -168,7 +168,7 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
                 &existing->asPluginCommand()->getPlugin() == &plugin) {
                 continue;
             }
-            command_map_->registerCommand(std::make_shared<PluginCommand>(command, plugin));
+            command_map_->registerCommand<PluginCommand>(command, plugin);
         }
     });
     start_time_ = std::chrono::system_clock::now();
