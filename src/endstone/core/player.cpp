@@ -336,6 +336,7 @@ void EndstonePlayer::setExpProgress(float progress)
     Preconditions::checkArgument(progress >= 0.0 && progress <= 1.0,
                                  "Experience progress must be between 0.0 and 1.0 ({})", progress);
     auto mutable_attr = getHandle().getMutableAttribute("minecraft:player.experience");
+    Preconditions::checkState(mutable_attr.isValid(), "Attribute not found: minecraft:player.experience.");
     mutable_attr->setCurrentValue(progress);
 }
 
@@ -409,6 +410,7 @@ void EndstonePlayer::setWalkSpeed(float value) const
     getHandle().getAbilities().setAbility(AbilitiesIndex::WalkSpeed, value);
     updateAbilities();
     auto mutable_attr = getHandle().getMutableAttribute("minecraft:movement");
+    Preconditions::checkState(mutable_attr.isValid(), "Attribute not found: minecraft:movement.");
     mutable_attr->setDefaultValue(getWalkSpeed(), static_cast<int>(AttributeOperands::OPERAND_CURRENT));
 }
 
