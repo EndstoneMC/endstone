@@ -439,13 +439,37 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
             if (!isAllowed(raw_header ? std::optional{raw_header.value()} : std::nullopt)) {
                 continue;
             }
+            if (raw_header && initialized_ &&
+                PacketHeader::fromRaw(raw_header.value()).getPacketId() ==
+                    MinecraftPacketIds::ResourcePackChunkRequest) {
+                const auto *player = getPlayer(PacketHeader::fromRaw(raw_header.value()).getSenderSubId());
+                EndstoneServer::getInstance().getLogger().warning(
+                    "{} kicked for a resource pack chunk request after spawning",
+                    player ? player->getName() : std::format("{}", EndstoneSocketAddress::fromNetworkIdentifier(id_)));
+                disconnect("Network Protocol Error");
+                return DataStatus::BrokenData;
+            }
             if (raw_header && login_finished_ && !initialized_) {
                 const auto header = PacketHeader::fromRaw(raw_header.value());
                 if (header.getPacketId() == MinecraftPacketIds::SetLocalPlayerAsInit) {
                     initialized_ = true;
+                    requested_chunks_.clear();
                 }
-                else if (header.getPacketId() == MinecraftPacketIds::ResourcePackClientResponse ||
-                         header.getPacketId() == MinecraftPacketIds::ResourcePackChunkRequest) {
+                else if (header.getPacketId() == MinecraftPacketIds::ResourcePackChunkRequest) {
+                    last_progress_ = std::chrono::steady_clock::now();
+                    auto pack = stream.getString(256).discardError();
+                    const auto chunk = stream.getSignedInt().discardError();
+                    if (pack && chunk && !requested_chunks_.emplace(std::move(pack.value()), chunk.value()).second) {
+                        const auto *player = getPlayer(header.getSenderSubId());
+                        EndstoneServer::getInstance().getLogger().warning(
+                            "{} kicked for a duplicate resource pack chunk request",
+                            player ? player->getName()
+                                   : std::format("{}", EndstoneSocketAddress::fromNetworkIdentifier(id_)));
+                        disconnect("Network Protocol Error");
+                        return DataStatus::BrokenData;
+                    }
+                }
+                else if (header.getPacketId() == MinecraftPacketIds::ResourcePackClientResponse) {
                     last_progress_ = std::chrono::steady_clock::now();
                 }
             }
