@@ -153,8 +153,10 @@ void EndstonePlayer::sendMessage(const Message &message) const
                                   entry["with"] = {{"rawtext", with}};
                               }
                               nlohmann::json rawtext = {{"rawtext", nlohmann::json::array({entry})}};
+                              const auto text_object =
+                                  rawtext.dump(-1, ' ', false, nlohmann::json::error_handler_t::replace);
                               pk.payload = {
-                                  .body = TextPacketPayload::MessageOnly{TextPacketType::TextObject, rawtext.dump()}};
+                                  .body = TextPacketPayload::MessageOnly{TextPacketType::TextObject, text_object}};
                           }},
                message);
     getHandle().sendNetworkPacket(*packet);
