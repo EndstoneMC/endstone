@@ -35,12 +35,12 @@
 namespace endstone {
 
 class BlockExplodeEvent : public Cancellable<BlockEvent> {
-public:
-    using BlockList = std::vector<NotNull<Block>>;
+    using BlockList = std::vector<std::unique_ptr<Block>>;
 
+public:
     ENDSTONE_EVENT(BlockExplodeEvent);
-    explicit BlockExplodeEvent(const NotNull<Block> &block, BlockList blocks)
-        : Cancellable(block), blocks_(std::move(blocks))
+    explicit BlockExplodeEvent(std::unique_ptr<Block> block, BlockList blocks)
+        : Cancellable(std::move(block)), blocks_(std::move(blocks))
     {
     }
     ~BlockExplodeEvent() override = default;
@@ -48,8 +48,6 @@ public:
     [[nodiscard]] const BlockList &getBlockList() const { return blocks_; }
 
     [[nodiscard]] BlockList &getBlockList() { return blocks_; }
-
-    void setBlockList(BlockList blocks) { blocks_ = std::move(blocks); }
 
 private:
     BlockList blocks_;

@@ -53,36 +53,36 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 | Type | Name |
 | ---: | :--- |
 |   | [**PluginManager**](#function-pluginmanager-12) () = default<br> |
-|   | [**PluginManager**](#function-pluginmanager-22) ([**PluginManager**](classendstone_1_1PluginManager.md) [**const**](classendstone_1_1Identifier.md) &) = delete<br> |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; | [**addPermission**](#function-addpermission) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; perm) = 0<br>_Adds a_ [_**Permission**_](classendstone_1_1Permission.md) _to this plugin manager._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**callEvent**](#function-callevent) ([**Event**](classendstone_1_1Event.md) & event) = 0<br>_Calls an event which will be passed to plugins._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**clearPlugins**](#function-clearplugins) () = 0<br>_Disables and removes all plugins._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**disablePlugin**](#function-disableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br>_Disables the specified plugin._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**disablePlugins**](#function-disableplugins) () = 0<br>_Disables all the loaded plugins._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**enablePlugin**](#function-enableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) const = 0<br>_Enables the specified plugin._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**enablePlugins**](#function-enableplugins) () const = 0<br>_Enable all the loaded plugins._  |
-| virtual std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; &gt; | [**getDefaultPermSubscriptions**](#function-getdefaultpermsubscriptions) ([**PermissionLevel**](namespaceendstone.md#enum-permissionlevel) level) const = 0<br>_Gets a set containing all subscribed Permissibles to the given default list, by permission level._  |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; &gt; | [**getDefaultPermissions**](#function-getdefaultpermissions) ([**PermissionLevel**](namespaceendstone.md#enum-permissionlevel) level) const = 0<br>_Gets the default permissions for the given permission level._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; | [**getPermission**](#function-getpermission) (std::string name) const = 0<br>_Gets a_ [_**Permission**_](classendstone_1_1Permission.md) _from its fully qualified name._ |
-| virtual std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; &gt; | [**getPermissionSubscriptions**](#function-getpermissionsubscriptions) (std::string permission) const = 0<br>_Gets a set containing all subscribed Permissibles to the given permission, by name._  |
-| virtual std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; &gt; | [**getPermissions**](#function-getpermissions) () const = 0<br>_Gets a set of all registered permissions._  |
-| virtual [**Plugin**](classendstone_1_1Plugin.md) \* | [**getPlugin**](#function-getplugin) ([**const**](classendstone_1_1Identifier.md) std::string & name) const = 0<br>_Checks if the given plugin is loaded and returns it when applicable._  |
-| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**getPlugins**](#function-getplugins) () const = 0<br>_Gets a list of all currently loaded plugins._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isPluginEnabled**](#function-ispluginenabled-12) ([**const**](classendstone_1_1Identifier.md) std::string & name) const = 0<br>_Checks if the given plugin is enabled or not._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isPluginEnabled**](#function-ispluginenabled-22) ([**Plugin**](classendstone_1_1Plugin.md) \* plugin) const = 0<br>_Checks if the given plugin is enabled or not._  |
-| virtual [**Plugin**](classendstone_1_1Plugin.md) \* | [**loadPlugin**](#function-loadplugin) (std::string file) = 0<br>_Loads the plugin in the specified file._  |
-| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**loadPlugins**](#function-loadplugins-12) (std::string directory) = 0<br>_Loads the plugin contained within the specified directory._  |
-| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**loadPlugins**](#function-loadplugins-22) (std::vector&lt; std::string &gt; files) = 0<br>_Loads the plugins in the list of the files._  |
-|  [**PluginManager**](classendstone_1_1PluginManager.md) & | [**operator=**](#function-operator) ([**PluginManager**](classendstone_1_1PluginManager.md) [**const**](classendstone_1_1Identifier.md) &) = delete<br> |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**recalculatePermissionDefaults**](#function-recalculatepermissiondefaults) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br>_Recalculates the defaults for the given_ [_**Permission**_](classendstone_1_1Permission.md) _._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**registerEvent**](#function-registerevent) (std::string event, std::function&lt; [**void**](classendstone_1_1Identifier.md)([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, [**Plugin**](classendstone_1_1Plugin.md) & plugin, [**bool**](classendstone_1_1Identifier.md) ignore\_cancelled) = 0<br>_Registers the given event._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**registerLoader**](#function-registerloader) (std::unique\_ptr&lt; [**PluginLoader**](classendstone_1_1PluginLoader.md) &gt; loader) = 0<br>_Registers the specified plugin loader._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**removePermission**](#function-removepermission-12) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br>_Removes a_ [_**Permission**_](classendstone_1_1Permission.md) _registration from this plugin manager._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**removePermission**](#function-removepermission-22) (std::string name) = 0<br>_Removes a_ [_**Permission**_](classendstone_1_1Permission.md) _registration from this plugin manager._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**subscribeToDefaultPerms**](#function-subscribetodefaultperms) ([**PermissionLevel**](namespaceendstone.md#enum-permissionlevel) level, [**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br>_Subscribes to the given Default permissions by permission level._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**subscribeToPermission**](#function-subscribetopermission) (std::string permission, [**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br>_Subscribes the given_ [_**Permissible**_](classendstone_1_1Permissible.md) _for information about the requested_[_**Permission**_](classendstone_1_1Permission.md) _, by name._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**unsubscribeFromDefaultPerms**](#function-unsubscribefromdefaultperms) ([**PermissionLevel**](namespaceendstone.md#enum-permissionlevel) level, [**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br>_Unsubscribes from the given Default permissions by permission level._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**unsubscribeFromPermission**](#function-unsubscribefrompermission) (std::string permission, [**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br>_Unsubscribes the given_ [_**Permissible**_](classendstone_1_1Permissible.md) _for information about the requested_[_**Permission**_](classendstone_1_1Permission.md) _, by name._ |
+|   | [**PluginManager**](#function-pluginmanager-22) (PluginManager const &) = delete<br> |
+| virtual [**Permission**](classendstone_1_1Permission.md) & | [**addPermission**](#function-addpermission) (std::unique\_ptr&lt; [**Permission**](classendstone_1_1Permission.md) &gt; perm) = 0<br> |
+| virtual void | [**callEvent**](#function-callevent) ([**Event**](classendstone_1_1Event.md) & event) = 0<br> |
+| virtual void | [**clearPlugins**](#function-clearplugins) () = 0<br> |
+| virtual void | [**disablePlugin**](#function-disableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br> |
+| virtual void | [**disablePlugins**](#function-disableplugins) () = 0<br> |
+| virtual void | [**enablePlugin**](#function-enableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) const = 0<br> |
+| virtual void | [**enablePlugins**](#function-enableplugins) () const = 0<br> |
+| virtual std::unordered\_set&lt; [**Permissible**](classendstone_1_1Permissible.md) \* &gt; | [**getDefaultPermSubscriptions**](#function-getdefaultpermsubscriptions) (PermissionLevel level) const = 0<br> |
+| virtual std::vector&lt; [**Permission**](classendstone_1_1Permission.md) \* &gt; | [**getDefaultPermissions**](#function-getdefaultpermissions) (PermissionLevel level) const = 0<br> |
+| virtual [**Permission**](classendstone_1_1Permission.md) \* | [**getPermission**](#function-getpermission) (std::string name) const = 0<br> |
+| virtual std::unordered\_set&lt; [**Permissible**](classendstone_1_1Permissible.md) \* &gt; | [**getPermissionSubscriptions**](#function-getpermissionsubscriptions) (std::string permission) const = 0<br> |
+| virtual std::unordered\_set&lt; [**Permission**](classendstone_1_1Permission.md) \* &gt; | [**getPermissions**](#function-getpermissions) () const = 0<br> |
+| virtual [**Plugin**](classendstone_1_1Plugin.md) \* | [**getPlugin**](#function-getplugin) (const std::string & name) const = 0<br> |
+| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**getPlugins**](#function-getplugins) () const = 0<br> |
+| virtual bool | [**isPluginEnabled**](#function-ispluginenabled-12) (const std::string & name) const = 0<br> |
+| virtual bool | [**isPluginEnabled**](#function-ispluginenabled-22) ([**Plugin**](classendstone_1_1Plugin.md) \* plugin) const = 0<br> |
+| virtual [**Plugin**](classendstone_1_1Plugin.md) \* | [**loadPlugin**](#function-loadplugin) (std::string file) = 0<br> |
+| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**loadPlugins**](#function-loadplugins-12) (std::string directory) = 0<br> |
+| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**loadPlugins**](#function-loadplugins-22) (std::vector&lt; std::string &gt; files) = 0<br> |
+|  PluginManager & | [**operator=**](#function-operator) (PluginManager const &) = delete<br> |
+| virtual void | [**recalculatePermissionDefaults**](#function-recalculatepermissiondefaults) ([**Permission**](classendstone_1_1Permission.md) & perm) = 0<br> |
+| virtual void | [**registerEvent**](#function-registerevent) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, [**Plugin**](classendstone_1_1Plugin.md) & plugin, bool ignore\_cancelled) = 0<br> |
+| virtual void | [**registerLoader**](#function-registerloader) (std::unique\_ptr&lt; [**PluginLoader**](classendstone_1_1PluginLoader.md) &gt; loader) = 0<br> |
+| virtual void | [**removePermission**](#function-removepermission-12) ([**Permission**](classendstone_1_1Permission.md) & perm) = 0<br> |
+| virtual void | [**removePermission**](#function-removepermission-22) (std::string name) = 0<br> |
+| virtual void | [**subscribeToDefaultPerms**](#function-subscribetodefaultperms) (PermissionLevel level, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
+| virtual void | [**subscribeToPermission**](#function-subscribetopermission) (std::string permission, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
+| virtual void | [**unsubscribeFromDefaultPerms**](#function-unsubscribefromdefaultperms) (PermissionLevel level, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
+| virtual void | [**unsubscribeFromPermission**](#function-unsubscribefrompermission) (std::string permission, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
 | virtual  | [**~PluginManager**](#function-pluginmanager) () = default<br> |
 
 
@@ -134,7 +134,7 @@ endstone::PluginManager::PluginManager () = default
 
 ```C++
 endstone::PluginManager::PluginManager (
-    PluginManager  const &
+    PluginManager const &
 ) = delete
 ```
 
@@ -147,13 +147,15 @@ endstone::PluginManager::PluginManager (
 
 ### function addPermission 
 
-_Adds a_ [_**Permission**_](classendstone_1_1Permission.md) _to this plugin manager._
 ```C++
-virtual NotNull < Permission > endstone::PluginManager::addPermission (
-    NotNull < Permission > perm
+virtual Permission & endstone::PluginManager::addPermission (
+    std::unique_ptr< Permission > perm
 ) = 0
 ```
 
+
+
+Adds a [**Permission**](classendstone_1_1Permission.md) to this plugin manager.
 
 
 
@@ -167,15 +169,8 @@ virtual NotNull < Permission > endstone::PluginManager::addPermission (
 
 **Returns:**
 
-The newly added permission. 
+[**Permission**](classendstone_1_1Permission.md), or nullptr if a permission is already defined with the given name of the new permission 
 
-
-
-
-**Exception:**
-
-
-* `std::runtime_error` if a permission with the same name is already defined. 
 
 
 
@@ -188,13 +183,15 @@ The newly added permission.
 
 ### function callEvent 
 
-_Calls an event which will be passed to plugins._ 
 ```C++
 virtual void endstone::PluginManager::callEvent (
     Event & event
 ) = 0
 ```
 
+
+
+Calls an event which will be passed to plugins.
 
 
 
@@ -215,13 +212,16 @@ virtual void endstone::PluginManager::callEvent (
 
 ### function clearPlugins 
 
-_Disables and removes all plugins._ 
 ```C++
 virtual void endstone::PluginManager::clearPlugins () = 0
 ```
 
 
 
+Disables and removes all plugins 
+
+
+        
 
 <hr>
 
@@ -229,7 +229,6 @@ virtual void endstone::PluginManager::clearPlugins () = 0
 
 ### function disablePlugin 
 
-_Disables the specified plugin._ 
 ```C++
 virtual void endstone::PluginManager::disablePlugin (
     Plugin & plugin
@@ -238,7 +237,7 @@ virtual void endstone::PluginManager::disablePlugin (
 
 
 
-Attempting to disable a plugin that is not enabled will have no effect.
+Disables the specified plugin Attempting to disable a plugin that is not enabled will have no effect
 
 
 
@@ -259,13 +258,16 @@ Attempting to disable a plugin that is not enabled will have no effect.
 
 ### function disablePlugins 
 
-_Disables all the loaded plugins._ 
 ```C++
 virtual void endstone::PluginManager::disablePlugins () = 0
 ```
 
 
 
+Disables all the loaded plugins 
+
+
+        
 
 <hr>
 
@@ -273,7 +275,6 @@ virtual void endstone::PluginManager::disablePlugins () = 0
 
 ### function enablePlugin 
 
-_Enables the specified plugin._ 
 ```C++
 virtual void endstone::PluginManager::enablePlugin (
     Plugin & plugin
@@ -282,7 +283,7 @@ virtual void endstone::PluginManager::enablePlugin (
 
 
 
-Attempting to enable a plugin that is already enabled will have no effect.
+Enables the specified plugin Attempting to enable a plugin that is already enabled will have no effect
 
 
 
@@ -303,13 +304,16 @@ Attempting to enable a plugin that is already enabled will have no effect.
 
 ### function enablePlugins 
 
-_Enable all the loaded plugins._ 
 ```C++
 virtual void endstone::PluginManager::enablePlugins () const = 0
 ```
 
 
 
+Enable all the loaded plugins 
+
+
+        
 
 <hr>
 
@@ -317,13 +321,15 @@ virtual void endstone::PluginManager::enablePlugins () const = 0
 
 ### function getDefaultPermSubscriptions 
 
-_Gets a set containing all subscribed Permissibles to the given default list, by permission level._ 
 ```C++
-virtual std::unordered_set< NotNull < Permissible > > endstone::PluginManager::getDefaultPermSubscriptions (
+virtual std::unordered_set< Permissible * > endstone::PluginManager::getDefaultPermSubscriptions (
     PermissionLevel level
 ) const = 0
 ```
 
+
+
+Gets a set containing all subscribed Permissibles to the given default list, by permission level
 
 
 
@@ -351,13 +357,15 @@ Set containing all subscribed permissions
 
 ### function getDefaultPermissions 
 
-_Gets the default permissions for the given permission level._ 
 ```C++
-virtual std::vector< NotNull < Permission > > endstone::PluginManager::getDefaultPermissions (
+virtual std::vector< Permission * > endstone::PluginManager::getDefaultPermissions (
     PermissionLevel level
 ) const = 0
 ```
 
+
+
+Gets the default permissions for the given permission level
 
 
 
@@ -385,13 +393,15 @@ The default permissions
 
 ### function getPermission 
 
-_Gets a_ [_**Permission**_](classendstone_1_1Permission.md) _from its fully qualified name._
 ```C++
-virtual Nullable < Permission > endstone::PluginManager::getPermission (
+virtual Permission * endstone::PluginManager::getPermission (
     std::string name
 ) const = 0
 ```
 
+
+
+Gets a [**Permission**](classendstone_1_1Permission.md) from its fully qualified name
 
 
 
@@ -405,7 +415,7 @@ virtual Nullable < Permission > endstone::PluginManager::getPermission (
 
 **Returns:**
 
-[**Permission**](classendstone_1_1Permission.md), or nullptr if none 
+[**Permission**](classendstone_1_1Permission.md), or null if none 
 
 
 
@@ -419,13 +429,15 @@ virtual Nullable < Permission > endstone::PluginManager::getPermission (
 
 ### function getPermissionSubscriptions 
 
-_Gets a set containing all subscribed Permissibles to the given permission, by name._ 
 ```C++
-virtual std::unordered_set< NotNull < Permissible > > endstone::PluginManager::getPermissionSubscriptions (
+virtual std::unordered_set< Permissible * > endstone::PluginManager::getPermissionSubscriptions (
     std::string permission
 ) const = 0
 ```
 
+
+
+Gets a set containing all subscribed Permissibles to the given permission, by name
 
 
 
@@ -453,11 +465,13 @@ Set containing all subscribed permissions
 
 ### function getPermissions 
 
-_Gets a set of all registered permissions._ 
 ```C++
-virtual std::unordered_set< NotNull < Permission > > endstone::PluginManager::getPermissions () const = 0
+virtual std::unordered_set< Permission * > endstone::PluginManager::getPermissions () const = 0
 ```
 
+
+
+Gets a set of all registered permissions.
 
 
 This set is a copy and will not be modified live.
@@ -481,7 +495,6 @@ Set containing all current registered permissions
 
 ### function getPlugin 
 
-_Checks if the given plugin is loaded and returns it when applicable._ 
 ```C++
 virtual Plugin * endstone::PluginManager::getPlugin (
     const std::string & name
@@ -490,7 +503,7 @@ virtual Plugin * endstone::PluginManager::getPlugin (
 
 
 
-Please note that the name of the plugin is case-sensitive.
+Checks if the given plugin is loaded and returns it when applicable. Please note that the name of the plugin is case-sensitive
 
 
 
@@ -518,11 +531,13 @@ Please note that the name of the plugin is case-sensitive.
 
 ### function getPlugins 
 
-_Gets a list of all currently loaded plugins._ 
 ```C++
 virtual std::vector< Plugin * > endstone::PluginManager::getPlugins () const = 0
 ```
 
+
+
+Gets a list of all currently loaded plugins
 
 
 
@@ -543,7 +558,6 @@ List of Plugins
 
 ### function isPluginEnabled [1/2]
 
-_Checks if the given plugin is enabled or not._ 
 ```C++
 virtual bool endstone::PluginManager::isPluginEnabled (
     const std::string & name
@@ -552,7 +566,7 @@ virtual bool endstone::PluginManager::isPluginEnabled (
 
 
 
-Please note that the name of the plugin is case-sensitive.
+Checks if the given plugin is enabled or not Please note that the name of the plugin is case-sensitive.
 
 
 
@@ -580,13 +594,15 @@ true if the plugin is enabled, otherwise false
 
 ### function isPluginEnabled [2/2]
 
-_Checks if the given plugin is enabled or not._ 
 ```C++
 virtual bool endstone::PluginManager::isPluginEnabled (
     Plugin * plugin
 ) const = 0
 ```
 
+
+
+Checks if the given plugin is enabled or not
 
 
 
@@ -614,13 +630,15 @@ true if the plugin is enabled, otherwise false
 
 ### function loadPlugin 
 
-_Loads the plugin in the specified file._ 
 ```C++
 virtual Plugin * endstone::PluginManager::loadPlugin (
     std::string file
 ) = 0
 ```
 
+
+
+Loads the plugin in the specified file
 
 
 File must be valid according to the current enabled [**Plugin**](classendstone_1_1Plugin.md) interfaces
@@ -651,13 +669,15 @@ The [**Plugin**](classendstone_1_1Plugin.md) loaded, or nullptr if it was invali
 
 ### function loadPlugins [1/2]
 
-_Loads the plugin contained within the specified directory._ 
 ```C++
 virtual std::vector< Plugin * > endstone::PluginManager::loadPlugins (
     std::string directory
 ) = 0
 ```
 
+
+
+Loads the plugin contained within the specified directory
 
 
 
@@ -685,13 +705,15 @@ A list of all plugins loaded
 
 ### function loadPlugins [2/2]
 
-_Loads the plugins in the list of the files._ 
 ```C++
 virtual std::vector< Plugin * > endstone::PluginManager::loadPlugins (
     std::vector< std::string > files
 ) = 0
 ```
 
+
+
+Loads the plugins in the list of the files
 
 
 
@@ -721,7 +743,7 @@ A list of all plugins loaded
 
 ```C++
 PluginManager & endstone::PluginManager::operator= (
-    PluginManager  const &
+    PluginManager const &
 ) = delete
 ```
 
@@ -734,13 +756,15 @@ PluginManager & endstone::PluginManager::operator= (
 
 ### function recalculatePermissionDefaults 
 
-_Recalculates the defaults for the given_ [_**Permission**_](classendstone_1_1Permission.md) _._
 ```C++
 virtual void endstone::PluginManager::recalculatePermissionDefaults (
-    const  NotNull < Permission > & perm
+    Permission & perm
 ) = 0
 ```
 
+
+
+Recalculates the defaults for the given `Permission`.
 
 
 This will have no effect if the specified permission is not registered here.
@@ -764,17 +788,19 @@ This will have no effect if the specified permission is not registered here.
 
 ### function registerEvent 
 
-_Registers the given event._ 
 ```C++
 virtual void endstone::PluginManager::registerEvent (
     std::string event,
-    std::function< void ( Event &)> executor,
+    std::function< void( Event &)> executor,
     EventPriority priority,
     Plugin & plugin,
     bool ignore_cancelled
 ) = 0
 ```
 
+
+
+Registers the given event
 
 
 
@@ -799,13 +825,15 @@ virtual void endstone::PluginManager::registerEvent (
 
 ### function registerLoader 
 
-_Registers the specified plugin loader._ 
 ```C++
 virtual void endstone::PluginManager::registerLoader (
     std::unique_ptr< PluginLoader > loader
 ) = 0
 ```
 
+
+
+Registers the specified plugin loader
 
 
 
@@ -826,13 +854,15 @@ virtual void endstone::PluginManager::registerLoader (
 
 ### function removePermission [1/2]
 
-_Removes a_ [_**Permission**_](classendstone_1_1Permission.md) _registration from this plugin manager._
 ```C++
 virtual void endstone::PluginManager::removePermission (
-    const  NotNull < Permission > & perm
+    Permission & perm
 ) = 0
 ```
 
+
+
+Removes a [**Permission**](classendstone_1_1Permission.md) registration from this plugin manager.
 
 
 If the specified permission does not exist in this plugin manager, nothing will happen. Removing a permission registration will **not** remove the permission from any Permissibles that have it.
@@ -856,13 +886,15 @@ If the specified permission does not exist in this plugin manager, nothing will 
 
 ### function removePermission [2/2]
 
-_Removes a_ [_**Permission**_](classendstone_1_1Permission.md) _registration from this plugin manager._
 ```C++
 virtual void endstone::PluginManager::removePermission (
     std::string name
 ) = 0
 ```
 
+
+
+Removes a [**Permission**](classendstone_1_1Permission.md) registration from this plugin manager.
 
 
 If the specified permission does not exist in this plugin manager, nothing will happen. Removing a permission registration will **not** remove the permission from any Permissibles that have it.
@@ -886,14 +918,16 @@ If the specified permission does not exist in this plugin manager, nothing will 
 
 ### function subscribeToDefaultPerms 
 
-_Subscribes to the given Default permissions by permission level._ 
 ```C++
 virtual void endstone::PluginManager::subscribeToDefaultPerms (
     PermissionLevel level,
-    const  NotNull < Permissible > & permissible
+    Permissible & permissible
 ) = 0
 ```
 
+
+
+Subscribes to the given Default permissions by permission level
 
 
 If the specified defaults change in any form, the [**Permissible**](classendstone_1_1Permissible.md) will be asked to recalculate.
@@ -918,17 +952,16 @@ If the specified defaults change in any form, the [**Permissible**](classendston
 
 ### function subscribeToPermission 
 
-_Subscribes the given_ [_**Permissible**_](classendstone_1_1Permissible.md) _for information about the requested_[_**Permission**_](classendstone_1_1Permission.md) _, by name._
 ```C++
 virtual void endstone::PluginManager::subscribeToPermission (
     std::string permission,
-    const  NotNull < Permissible > & permissible
+    Permissible & permissible
 ) = 0
 ```
 
 
 
-If the specified [**Permission**](classendstone_1_1Permission.md) changes in any form, the [**Permissible**](classendstone_1_1Permissible.md) will be asked to recalculate.
+Subscribes the given [**Permissible**](classendstone_1_1Permissible.md) for information about the requested [**Permission**](classendstone_1_1Permission.md), by name. If the specified [**Permission**](classendstone_1_1Permission.md) changes in any form, the [**Permissible**](classendstone_1_1Permissible.md) will be asked to recalculate.
 
 
 
@@ -950,14 +983,16 @@ If the specified [**Permission**](classendstone_1_1Permission.md) changes in any
 
 ### function unsubscribeFromDefaultPerms 
 
-_Unsubscribes from the given Default permissions by permission level._ 
 ```C++
 virtual void endstone::PluginManager::unsubscribeFromDefaultPerms (
     PermissionLevel level,
-    const  NotNull < Permissible > & permissible
+    Permissible & permissible
 ) = 0
 ```
 
+
+
+Unsubscribes from the given Default permissions by permission level
 
 
 
@@ -979,14 +1014,16 @@ virtual void endstone::PluginManager::unsubscribeFromDefaultPerms (
 
 ### function unsubscribeFromPermission 
 
-_Unsubscribes the given_ [_**Permissible**_](classendstone_1_1Permissible.md) _for information about the requested_[_**Permission**_](classendstone_1_1Permission.md) _, by name._
 ```C++
 virtual void endstone::PluginManager::unsubscribeFromPermission (
     std::string permission,
-    const  NotNull < Permissible > & permissible
+    Permissible & permissible
 ) = 0
 ```
 
+
+
+Unsubscribes the given [**Permissible**](classendstone_1_1Permissible.md) for information about the requested [**Permission**](classendstone_1_1Permission.md), by name.
 
 
 

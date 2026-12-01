@@ -32,7 +32,7 @@ _Represents a scoreboard criteria._
 
 | Type | Name |
 | ---: | :--- |
-| enum  | [**Type**](#enum-type)  <br>_Represents the built-in criteria types._  |
+| enum  | [**Type**](#enum-type)  <br> |
 
 
 
@@ -57,9 +57,9 @@ _Represents a scoreboard criteria._
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**RenderType**](namespaceendstone.md#enum-rendertype) | [**getDefaultRenderType**](#function-getdefaultrendertype) () const = 0<br>_Get the RenderType used by default for this criteria._  |
+| virtual [**RenderType**](namespaceendstone.md#enum-rendertype) | [**getDefaultRenderType**](#function-getdefaultrendertype) () const = 0<br> |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Get the name of this criteria (its unique id)._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isReadOnly**](#function-isreadonly) () const = 0<br>_Get whether or not this criteria is read only._  |
+| virtual bool | [**isReadOnly**](#function-isreadonly) () const = 0<br>_Get whether or not this criteria is read only. If read only, scoreboards with this criteria cannot have their scores changed._  |
 | virtual  | [**~Criteria**](#function-criteria) () = default<br> |
 
 
@@ -96,7 +96,6 @@ _Represents a scoreboard criteria._
 
 ### enum Type 
 
-_Represents the built-in criteria types._ 
 ```C++
 enum endstone::Criteria::Type {
     Dummy
@@ -114,11 +113,13 @@ enum endstone::Criteria::Type {
 
 ### function getDefaultRenderType 
 
-_Get the RenderType used by default for this criteria._ 
 ```C++
 virtual RenderType endstone::Criteria::getDefaultRenderType () const = 0
 ```
 
+
+
+Get the [**RenderType**](namespaceendstone.md#enum-rendertype) used by default for this criteria.
 
 
 
@@ -164,14 +165,11 @@ the name
 
 ### function isReadOnly 
 
-_Get whether or not this criteria is read only._ 
+_Get whether or not this criteria is read only. If read only, scoreboards with this criteria cannot have their scores changed._ 
 ```C++
 virtual bool endstone::Criteria::isReadOnly () const = 0
 ```
 
-
-
-If read only, scoreboards with this criteria cannot have their scores changed.
 
 
 

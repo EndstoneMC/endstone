@@ -33,19 +33,18 @@ class PlayerDimensionChangeEvent : public PlayerEvent {
 public:
     ENDSTONE_EVENT(PlayerDimensionChangeEvent);
 
-    explicit PlayerDimensionChangeEvent(const NotNull<Player> &player, const NotNull<Dimension> &from,
-                                        const NotNull<Dimension> &to)
+    explicit PlayerDimensionChangeEvent(Player &player, Dimension &from, Dimension &to)
         : PlayerEvent(player), from_(from), to_(to)
     {
     }
 
-    [[nodiscard]] const NotNull<Dimension> &getFrom() const { return from_; }
+    [[nodiscard]] Dimension &getFrom() const { return from_; }
 
-    [[nodiscard]] const NotNull<Dimension> &getTo() const { return to_; }
+    [[nodiscard]] Dimension &getTo() const { return to_; }
 
 private:
-    NotNull<Dimension> from_;
-    NotNull<Dimension> to_;
+    Dimension &from_;
+    Dimension &to_;
 };
 
 }  // namespace endstone

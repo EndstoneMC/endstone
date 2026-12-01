@@ -16,7 +16,7 @@ _CRTP base for registry-backed types identified by an_ [_**Identifier**_](classe
 
 
 
-Inherited by the following classes: [endstone::Ability](classendstone_1_1Ability.md),  [endstone::ActorType](classendstone_1_1ActorType.md),  [endstone::Biome](classendstone_1_1Biome.md),  [endstone::BlockType](classendstone_1_1BlockType.md),  [endstone::EffectType](classendstone_1_1EffectType.md),  [endstone::Enchantment](classendstone_1_1Enchantment.md),  [endstone::GameRule](classendstone_1_1GameRule.md),  [endstone::ItemType](classendstone_1_1ItemType.md),  [endstone::PotionType](classendstone_1_1PotionType.md)
+Inherited by the following classes: [endstone::BlockType](classendstone_1_1BlockType.md),  [endstone::Enchantment](classendstone_1_1Enchantment.md),  [endstone::ItemType](classendstone_1_1ItemType.md)
 
 
 
@@ -33,7 +33,7 @@ Inherited by the following classes: [endstone::Ability](classendstone_1_1Ability
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**Identifier**](classendstone_1_1Identifier.md)&lt; [**T**](classendstone_1_1Identifier.md) &gt; | [**Id**](#typedef-id)  <br>_The identifier type used to look up this object in its registry._  |
+| typedef [**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; | [**Id**](#typedef-id)  <br> |
 
 
 
@@ -58,13 +58,13 @@ Inherited by the following classes: [endstone::Ability](classendstone_1_1Ability
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**Id**](classendstone_1_1Registry_1_1Type.md#typedef-id) | [**getId**](#function-getid) () const = 0<br>_Return the identifier of this object._  |
+| virtual Id | [**getId**](#function-getid) () const = 0<br>_Return the identifier of this object._  |
 | virtual std::string | [**getTranslationKey**](#function-gettranslationkey) () const = 0<br>_Get the translation key, suitable for use in a translation component._  |
 |   | [**operator Id**](#function-operator-id) () const<br> |
-|  [**bool**](classendstone_1_1Identifier.md) | [**operator!=**](#function-operator) ([**const**](classendstone_1_1Identifier.md) [**Id**](classendstone_1_1Registry_1_1Type.md#typedef-id) & other) const<br> |
-|  [**bool**](classendstone_1_1Identifier.md) | [**operator!=**](#function-operator_1) ([**const**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md) & other) const<br> |
-|  [**bool**](classendstone_1_1Identifier.md) | [**operator==**](#function-operator_2) ([**const**](classendstone_1_1Identifier.md) [**Id**](classendstone_1_1Registry_1_1Type.md#typedef-id) & other) const<br> |
-|  [**bool**](classendstone_1_1Identifier.md) | [**operator==**](#function-operator_3) ([**const**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md) & other) const<br> |
+|  bool | [**operator!=**](#function-operator) (const Id & other) const<br> |
+|  bool | [**operator!=**](#function-operator_1) (const T & other) const<br> |
+|  bool | [**operator==**](#function-operator_2) (const Id & other) const<br> |
+|  bool | [**operator==**](#function-operator_3) (const T & other) const<br> |
 | virtual  | [**~Type**](#function-type) () = default<br> |
 
 
@@ -72,7 +72,7 @@ Inherited by the following classes: [endstone::Ability](classendstone_1_1Ability
 
 | Type | Name |
 | ---: | :--- |
-|  [**const**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md) \* | [**get**](#function-get) ([**Id**](classendstone_1_1Registry_1_1Type.md#typedef-id) id) <br>_Look up a registry entry by identifier._  |
+|  const T \* | [**get**](#function-get) (Id id) <br>_Look up a registry entry by identifier._  |
 
 
 
@@ -113,7 +113,6 @@ Provides [**getId()**](classendstone_1_1Registry_1_1Type.md#function-getid), [**
 
 ### typedef Id 
 
-_The identifier type used to look up this object in its registry._ 
 ```C++
 using endstone::Registry< T >::Type::Id =  Identifier<T>;
 ```
@@ -161,9 +160,6 @@ virtual std::string endstone::Registry::Type::getTranslationKey () const = 0
 
 
 
-Bedrock does not localize every registry. `Biome` and `GameRule` have no translation key at all, and asking either for one raises.
-
-
 
 
 **Returns:**
@@ -197,7 +193,7 @@ inline endstone::Registry::Type::operator Id () const
 
 ```C++
 inline bool endstone::Registry::Type::operator!= (
-    const  Id & other
+    const Id & other
 ) const
 ```
 
@@ -212,7 +208,7 @@ inline bool endstone::Registry::Type::operator!= (
 
 ```C++
 inline bool endstone::Registry::Type::operator!= (
-    const  T & other
+    const T & other
 ) const
 ```
 
@@ -227,7 +223,7 @@ inline bool endstone::Registry::Type::operator!= (
 
 ```C++
 inline bool endstone::Registry::Type::operator== (
-    const  Id & other
+    const Id & other
 ) const
 ```
 
@@ -242,7 +238,7 @@ inline bool endstone::Registry::Type::operator== (
 
 ```C++
 inline bool endstone::Registry::Type::operator== (
-    const  T & other
+    const T & other
 ) const
 ```
 
@@ -272,7 +268,7 @@ virtual endstone::Registry::Type::~Type () = default
 
 _Look up a registry entry by identifier._ 
 ```C++
-static inline const  T * endstone::Registry::Type::get (
+static inline const T * endstone::Registry::Type::get (
     Id id
 ) 
 ```
@@ -292,13 +288,6 @@ static inline const  T * endstone::Registry::Type::get (
 
 Pointer to the entry, or nullptr if not found. 
 
-
-
-
-**Exception:**
-
-
-* `std::out_of_range` if no registry is present for T. 
 
 
 

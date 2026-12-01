@@ -29,18 +29,17 @@
 
 #include "endstone/block/block.h"
 #include "endstone/event/event.h"
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class BlockEvent : public Event {
 public:
-    explicit BlockEvent(const NotNull<Block> &block) : block_(block) {};
+    explicit BlockEvent(std::unique_ptr<Block> block) : block_(std::move(block)) {};
 
-    [[nodiscard]] const NotNull<Block> &getBlock() const { return block_; }
+    [[nodiscard]] Block &getBlock() const { return *block_; }
 
 protected:
-    NotNull<Block> block_;
+    std::unique_ptr<Block> block_;
 };
 
 }  // namespace endstone

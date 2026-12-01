@@ -18,7 +18,6 @@
 * `#include "endstone/inventory/item_type.h"`
 * `#include "endstone/inventory/meta/item_meta.h"`
 * `#include "endstone/nbt/tag.h"`
-* `#include "endstone/util/pointers.h"`
 
 
 

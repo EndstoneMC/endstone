@@ -32,13 +32,13 @@ namespace endstone {
 class PlayerInteractActorEvent : public Cancellable<PlayerEvent> {
 public:
     ENDSTONE_EVENT(PlayerInteractActorEvent);
-    explicit PlayerInteractActorEvent(const NotNull<Player> &player, const NotNull<Actor> &actor) : Cancellable(player), actor_(actor) {}
+    explicit PlayerInteractActorEvent(Player &player, Actor &actor) : Cancellable(player), actor_(actor) {}
     ~PlayerInteractActorEvent() override = default;
 
-    [[nodiscard]] const NotNull<Actor> &getActor() const { return actor_; }
+    [[nodiscard]] Actor &getActor() const { return actor_; }
 
 private:
-    NotNull<Actor> actor_;
+    Actor &actor_;
 };
 
 }  // namespace endstone

@@ -53,15 +53,15 @@ _Represents a command map that manages all commands of the_ [_**Server**_](class
 | Type | Name |
 | ---: | :--- |
 |   | [**CommandMap**](#function-commandmap-13) () = default<br> |
-|   | [**CommandMap**](#function-commandmap-23) ([**const**](classendstone_1_1Identifier.md) [**CommandMap**](classendstone_1_1CommandMap.md) &) = delete<br> |
-|   | [**CommandMap**](#function-commandmap-33) ([**CommandMap**](classendstone_1_1CommandMap.md) &&) = default<br> |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**clearCommands**](#function-clearcommands) () = 0<br>_Clears all registered commands._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**dispatch**](#function-dispatch) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & sender, std::string command\_line) const = 0<br>_Looks for the requested command and executes it if found._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Command**](classendstone_1_1Command.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const = 0<br>_Gets the command registered to the specified name._  |
-|  [**CommandMap**](classendstone_1_1CommandMap.md) & | [**operator=**](#function-operator) ([**const**](classendstone_1_1Identifier.md) [**CommandMap**](classendstone_1_1CommandMap.md) &) = delete<br> |
-|  [**CommandMap**](classendstone_1_1CommandMap.md) & | [**operator=**](#function-operator_1) ([**CommandMap**](classendstone_1_1CommandMap.md) &&) = default<br> |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**registerCommand**](#function-registercommand-12) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Command**](classendstone_1_1Command.md) &gt; command) = 0<br>_Registers a command._  |
-|  [**bool**](classendstone_1_1Identifier.md) | [**registerCommand**](#function-registercommand-22) ([**Args**](classendstone_1_1Identifier.md) &&... args) <br>_Constructs a command of the given type and registers it._  |
+|   | [**CommandMap**](#function-commandmap-23) (const CommandMap &) = delete<br> |
+|   | [**CommandMap**](#function-commandmap-33) (CommandMap &&) = default<br> |
+| virtual void | [**clearCommands**](#function-clearcommands) () = 0<br> |
+| virtual bool | [**dispatch**](#function-dispatch) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, std::string command\_line) const = 0<br>_Looks for the requested command and executes it if found._  |
+| virtual std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const = 0<br> |
+|  CommandMap & | [**operator=**](#function-operator) (const CommandMap &) = delete<br> |
+|  CommandMap & | [**operator=**](#function-operator_1) (CommandMap &&) = default<br> |
+| virtual bool | [**registerCommand**](#function-registercommand-12) (std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; command) = 0<br> |
+|  bool | [**registerCommand**](#function-registercommand-22) (Args &&... args) <br> |
 | virtual  | [**~CommandMap**](#function-commandmap) () = default<br> |
 
 
@@ -113,7 +113,7 @@ endstone::CommandMap::CommandMap () = default
 
 ```C++
 endstone::CommandMap::CommandMap (
-    const  CommandMap &
+    const CommandMap &
 ) = delete
 ```
 
@@ -141,13 +141,16 @@ endstone::CommandMap::CommandMap (
 
 ### function clearCommands 
 
-_Clears all registered commands._ 
 ```C++
 virtual void endstone::CommandMap::clearCommands () = 0
 ```
 
 
 
+Clears all registered commands. 
+
+
+        
 
 <hr>
 
@@ -158,7 +161,7 @@ virtual void endstone::CommandMap::clearCommands () = 0
 _Looks for the requested command and executes it if found._ 
 ```C++
 virtual bool endstone::CommandMap::dispatch (
-    const  NotNull < CommandSender > & sender,
+    CommandSender & sender,
     std::string command_line
 ) const = 0
 ```
@@ -191,13 +194,15 @@ true if execution is successful, false otherwise
 
 ### function getCommand 
 
-_Gets the command registered to the specified name._ 
 ```C++
-virtual Nullable < Command > endstone::CommandMap::getCommand (
+virtual std::shared_ptr< Command > endstone::CommandMap::getCommand (
     std::string name
 ) const = 0
 ```
 
+
+
+Gets the command registered to the specified name
 
 
 
@@ -211,7 +216,7 @@ virtual Nullable < Command > endstone::CommandMap::getCommand (
 
 **Returns:**
 
-[**Command**](classendstone_1_1Command.md) with the specified name, a null handle if a command with that label doesn't exist 
+[**Command**](classendstone_1_1Command.md) with the specified name or nullptr if a command with that label doesn't exist 
 
 
 
@@ -227,7 +232,7 @@ virtual Nullable < Command > endstone::CommandMap::getCommand (
 
 ```C++
 CommandMap & endstone::CommandMap::operator= (
-    const  CommandMap &
+    const CommandMap &
 ) = delete
 ```
 
@@ -255,13 +260,15 @@ CommandMap & endstone::CommandMap::operator= (
 
 ### function registerCommand [1/2]
 
-_Registers a command._ 
 ```C++
 virtual bool endstone::CommandMap::registerCommand (
-    NotNull < Command > command
+    std::shared_ptr< Command > command
 ) = 0
 ```
 
+
+
+Registers a command.
 
 
 
@@ -289,14 +296,16 @@ true on success, false if a command with the same name is already registered
 
 ### function registerCommand [2/2]
 
-_Constructs a command of the given type and registers it._ 
 ```C++
-template<class  T, class... Args>
+template<class T, class... Args>
 inline bool endstone::CommandMap::registerCommand (
     Args &&... args
 ) 
 ```
 
+
+
+Constructs a command of the given type and registers it.
 
 
 

@@ -24,15 +24,11 @@
 
 #pragma once
 
-#include <string_view>
-
-#include "endstone/registry.h"
+#include "endstone/identifier.h"
 
 namespace endstone {
-class PotionType;
-using PotionId = Identifier<PotionType>;
-class PotionType : public Registry<PotionType>::Type {
-protected:
+using PotionId = Identifier<class PotionType>;
+class PotionType {
     static constexpr std::string_view Minecraft = "minecraft:potion_type";
 
 public:
@@ -83,6 +79,8 @@ public:
     static constexpr auto Weaving = PotionId(Minecraft, "weaving");
     static constexpr auto Oozing = PotionId(Minecraft, "oozing");
     static constexpr auto Infested = PotionId(Minecraft, "infested");
+    static constexpr auto Freezing = PotionId(Minecraft, "freezing");
+    static constexpr auto LongFreezing = PotionId(Minecraft, "long_freezing");
 };
 }  // namespace endstone
 ```

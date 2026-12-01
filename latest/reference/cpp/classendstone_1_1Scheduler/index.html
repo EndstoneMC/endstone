@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2785,7 +2785,7 @@ For latest updates join the chat on
 
 
   
-    <a href="https://github.com/EndstoneMC/endstone/edit/develop/docs/reference/cpp/classendstone_1_1Scheduler.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/EndstoneMC/endstone/edit/main/docs/reference/cpp/classendstone_1_1Scheduler.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2794,7 +2794,7 @@ For latest updates join the chat on
     
       
     
-    <a href="https://github.com/EndstoneMC/endstone/raw/develop/docs/reference/cpp/classendstone_1_1Scheduler.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/EndstoneMC/endstone/raw/main/docs/reference/cpp/classendstone_1_1Scheduler.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
@@ -2817,48 +2817,48 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-canceltask"><strong>cancelTask</strong></a> (TaskId id) = 0<br><em>Removes task from scheduler.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-canceltask"><strong>cancelTask</strong></a> (TaskId id) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-canceltasks"><strong>cancelTasks</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin) = 0<br><em>Removes all tasks associated with a particular plugin from the scheduler.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-canceltasks"><strong>cancelTasks</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin) = 0<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> * &gt;</td>
-<td style="text-align: left;"><a href="#function-getpendingtasks"><strong>getPendingTasks</strong></a> () = 0<br><em>Returns a vector of all pending tasks.</em></td>
+<td style="text-align: left;"><a href="#function-getpendingtasks"><strong>getPendingTasks</strong></a> () = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="#function-isqueued"><strong>isQueued</strong></a> (TaskId id) = 0<br><em>Check if the task queued to be run later.</em></td>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-isqueued"><strong>isQueued</strong></a> (TaskId id) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="#function-isrunning"><strong>isRunning</strong></a> (TaskId id) = 0<br><em>Check if the task currently running.</em></td>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-isrunning"><strong>isRunning</strong></a> (TaskId id) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-runtask"><strong>runTask</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>()&gt; task) = 0<br><em>Returns a task that will be executed synchronously on the next server tick.</em></td>
+<td style="text-align: right;">virtual std::shared_ptr&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-runtask"><strong>runTask</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; void()&gt; task) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-runtaskasync"><strong>runTaskAsync</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>()&gt; task) = 0<br><em>Returns a task that will be executed asynchronously on the next server tick.</em></td>
+<td style="text-align: right;">virtual std::shared_ptr&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-runtaskasync"><strong>runTaskAsync</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; void()&gt; task) = 0<br><em>Returns a task that will be executed asynchronously on the next server tick.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-runtasklater"><strong>runTaskLater</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>()&gt; task, std::uint64_t delay) = 0<br><em>Returns a task that will be executed synchronously after the specified number of server ticks.</em></td>
+<td style="text-align: right;">virtual std::shared_ptr&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-runtasklater"><strong>runTaskLater</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; void()&gt; task, std::uint64_t delay) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-runtasklaterasync"><strong>runTaskLaterAsync</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>()&gt; task, std::uint64_t delay) = 0<br><em>Returns a task that will be executed asynchronously after the specified number of server ticks.</em></td>
+<td style="text-align: right;">virtual std::shared_ptr&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-runtasklaterasync"><strong>runTaskLaterAsync</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; void()&gt; task, std::uint64_t delay) = 0<br><em>Returns a task that will be executed asynchronously after the specified number of server ticks.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-runtasktimer"><strong>runTaskTimer</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>()&gt; task, std::uint64_t delay, std::uint64_t period) = 0<br><em>Returns a task that will be executed repeatedly (and synchronously) until cancelled, starting after the specified number of server ticks.</em></td>
+<td style="text-align: right;">virtual std::shared_ptr&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-runtasktimer"><strong>runTaskTimer</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; void()&gt; task, std::uint64_t delay, std::uint64_t period) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-runtasktimerasync"><strong>runTaskTimerAsync</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>()&gt; task, std::uint64_t delay, std::uint64_t period) = 0<br><em>Returns a task that will be executed repeatedly (and asynchronously) until cancelled, starting after the specified number of server ticks.</em></td>
+<td style="text-align: right;">virtual std::shared_ptr&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-runtasktimerasync"><strong>runTaskTimerAsync</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, std::function&lt; void()&gt; task, std::uint64_t delay, std::uint64_t period) = 0<br><em>Returns a task that will be executed repeatedly (and asynchronously) until cancelled, starting after the specified number of server ticks.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual</td>
@@ -2868,23 +2868,23 @@ For latest updates join the chat on
 </table>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-canceltask">function cancelTask<a class="headerlink" href="#function-canceltask" title="Permanent link">&para;</a></h3>
-<p><em>Removes task from scheduler.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">cancelTask</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">TaskId</span><span class="w"> </span><span class="n">id</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Removes task from scheduler.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>id</code> Id number of task to be removed </li>
+<li><code>taskId</code> Id number of task to be removed </li>
 </ul>
 <hr>
 
 <h3 id="function-canceltasks">function cancelTasks<a class="headerlink" href="#function-canceltasks" title="Permanent link">&para;</a></h3>
-<p><em>Removes all tasks associated with a particular plugin from the scheduler.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">cancelTasks</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Removes all tasks associated with a particular plugin from the scheduler.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>plugin</code> Owner of tasks to be removed </li>
@@ -2892,63 +2892,63 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getpendingtasks">function getPendingTasks<a class="headerlink" href="#function-getpendingtasks" title="Permanent link">&para;</a></h3>
-<p><em>Returns a vector of all pending tasks.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">getPendingTasks</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Returns a vector of all pending tasks.</p>
 <p>The ordering of the tasks is NOT related to their order of execution.</p>
 <p><strong>Returns:</strong></p>
 <p>Pending tasks </p>
 <hr>
 
 <h3 id="function-isqueued">function isQueued<a class="headerlink" href="#function-isqueued" title="Permanent link">&para;</a></h3>
-<p><em>Check if the task queued to be run later.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">isQueued</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">TaskId</span><span class="w"> </span><span class="n">id</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Check if the task queued to be run later.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>id</code> The id of the task to check. </li>
+<li><code>taskId</code> The task to check.</li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p>If the task is queued to be run. </p>
 <hr>
 
 <h3 id="function-isrunning">function isRunning<a class="headerlink" href="#function-isrunning" title="Permanent link">&para;</a></h3>
-<p><em>Check if the task currently running.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">isRunning</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">TaskId</span><span class="w"> </span><span class="n">id</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Check if the task currently running.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>id</code> The id of the task to check. </li>
+<li><code>taskId</code> The task to check.</li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p>If the task is currently running. </p>
 <hr>
 
 <h3 id="function-runtask">function runTask<a class="headerlink" href="#function-runtask" title="Permanent link">&para;</a></h3>
-<p><em>Returns a task that will be executed synchronously on the next server tick.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTask</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTask</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Returns a task that will be executed synchronously on the next server tick.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>plugin</code> the reference to the plugin scheduling task </li>
 <li><code>task</code> the task to be run </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number, a null handle if the task is empty </p>
+<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number (nullptr if task is empty) </p>
 <hr>
 
 <h3 id="function-runtaskasync">function runTaskAsync<a class="headerlink" href="#function-runtaskasync" title="Permanent link">&para;</a></h3>
 <p><em>Returns a task that will be executed asynchronously on the next server tick.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskAsync</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskAsync</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Remark:</strong></p>
@@ -2959,17 +2959,17 @@ For latest updates join the chat on
 <li><code>task</code> the task to be run </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number, a null handle if the task is empty </p>
+<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number (nullptr if task is empty) </p>
 <hr>
 
 <h3 id="function-runtasklater">function runTaskLater<a class="headerlink" href="#function-runtasklater" title="Permanent link">&para;</a></h3>
-<p><em>Returns a task that will be executed synchronously after the specified number of server ticks.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskLater</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskLater</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">delay</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Returns a task that will be executed synchronously after the specified number of server ticks.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>plugin</code> the reference to the plugin scheduling task </li>
@@ -2977,14 +2977,14 @@ For latest updates join the chat on
 <li><code>delay</code> the ticks to wait before running the task </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number, a null handle if the task is empty </p>
+<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number (nullptr if task is empty) </p>
 <hr>
 
 <h3 id="function-runtasklaterasync">function runTaskLaterAsync<a class="headerlink" href="#function-runtasklaterasync" title="Permanent link">&para;</a></h3>
 <p><em>Returns a task that will be executed asynchronously after the specified number of server ticks.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskLaterAsync</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskLaterAsync</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">delay</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
@@ -2997,18 +2997,18 @@ For latest updates join the chat on
 <li><code>delay</code> the ticks to wait before running the task </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number, a null handle if the task is empty </p>
+<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number (nullptr if task is empty) </p>
 <hr>
 
 <h3 id="function-runtasktimer">function runTaskTimer<a class="headerlink" href="#function-runtasktimer" title="Permanent link">&para;</a></h3>
-<p><em>Returns a task that will be executed repeatedly (and synchronously) until cancelled, starting after the specified number of server ticks.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskTimer</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskTimer</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">delay</span><span class="p">,</span>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">period</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Returns a task that will be executed repeatedly (and synchronously) until cancelled, starting after the specified number of server ticks.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>plugin</code> the reference to the plugin scheduling task </li>
@@ -3017,14 +3017,14 @@ For latest updates join the chat on
 <li><code>period</code> the ticks to wait between runs </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number, a null handle if the task is empty </p>
+<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number (nullptr if task is empty) </p>
 <hr>
 
 <h3 id="function-runtasktimerasync">function runTaskTimerAsync<a class="headerlink" href="#function-runtasktimerasync" title="Permanent link">&para;</a></h3>
 <p><em>Returns a task that will be executed repeatedly (and asynchronously) until cancelled, starting after the specified number of server ticks.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskTimerAsync</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">runTaskTimerAsync</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">delay</span><span class="p">,</span>
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">period</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
@@ -3039,7 +3039,7 @@ For latest updates join the chat on
 <li><code>period</code> the ticks to wait between runs </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number, a null handle if the task is empty </p>
+<p>a <a href="../classendstone_1_1Task/"><strong>Task</strong></a> that contains the id number (nullptr if task is empty) </p>
 <hr>
 
 <h3 id="function-scheduler">function ~Scheduler<a class="headerlink" href="#function-scheduler" title="Permanent link">&para;</a></h3>
@@ -3172,10 +3172,10 @@ For latest updates join the chat on
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

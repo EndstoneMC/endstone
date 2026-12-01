@@ -32,8 +32,9 @@ namespace endstone {
 
 class PlayerBedLeaveEvent final : public PlayerEvent {
 public:
-    ENDSTONE_EVENT(PlayerBedLeaveEvent);
-    explicit PlayerBedLeaveEvent(const NotNull<Player> &player, Block &bed) : PlayerEvent(player), bed_(bed) {}
+    ENDSTONE_EVENT(PlayerBedLeaveEvent)
+
+    explicit PlayerBedLeaveEvent(Player &player, Block &bed) : PlayerEvent(player), bed_(bed) {}
     ~PlayerBedLeaveEvent() override = default;
 
     [[nodiscard]] Block &getBed() const { return bed_; }

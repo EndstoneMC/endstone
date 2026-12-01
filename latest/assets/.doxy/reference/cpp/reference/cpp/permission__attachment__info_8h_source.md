@@ -24,11 +24,8 @@
 
 #pragma once
 
-#include <memory>
 #include <string>
 #include <utility>
-
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -38,25 +35,24 @@ class PermissionAttachment;
 class PermissionAttachmentInfo {
 
 public:
-    PermissionAttachmentInfo(const NotNull<Permissible> &permissible, std::string permission,
-                             Nullable<PermissionAttachment> attachment, bool value)
-        : permissible_(permissible.get()), permission_(std::move(permission)), attachment_(std::move(attachment)),
-          value_(value)
+    PermissionAttachmentInfo(Permissible &permissible, std::string permission, PermissionAttachment *attachment,
+                             bool value)
+        : permissible_(permissible), permission_(std::move(permission)), attachment_(attachment), value_(value)
     {
     }
 
-    [[nodiscard]] Nullable<Permissible> getPermissible() const { return permissible_.lock(); }
+    [[nodiscard]] Permissible &getPermissible() const { return permissible_; }
 
     [[nodiscard]] std::string getPermission() const { return permission_; }
 
-    [[nodiscard]] Nullable<PermissionAttachment> getAttachment() const { return attachment_; }
+    [[nodiscard]] PermissionAttachment *getAttachment() const { return attachment_; }
 
     [[nodiscard]] bool getValue() const { return value_; }
 
 private:
-    std::weak_ptr<Permissible> permissible_;
+    Permissible &permissible_;
     std::string permission_;
-    Nullable<PermissionAttachment> attachment_;
+    PermissionAttachment *attachment_;
     bool value_;
 };
 

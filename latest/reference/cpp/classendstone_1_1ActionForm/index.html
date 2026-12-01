@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2859,7 +2859,7 @@ For latest updates join the chat on
 
 
   
-    <a href="https://github.com/EndstoneMC/endstone/edit/develop/docs/reference/cpp/classendstone_1_1ActionForm.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/EndstoneMC/endstone/edit/main/docs/reference/cpp/classendstone_1_1ActionForm.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2868,7 +2868,7 @@ For latest updates join the chat on
     
       
     
-    <a href="https://github.com/EndstoneMC/endstone/raw/develop/docs/reference/cpp/classendstone_1_1ActionForm.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/EndstoneMC/endstone/raw/main/docs/reference/cpp/classendstone_1_1ActionForm.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
@@ -2896,7 +2896,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#typedef-control"><strong>Control</strong></a>  <br></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>(<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Player/"><strong>Player</strong></a> &gt; &amp;, <a href="../classendstone_1_1Identifier/"><strong>int</strong></a>)&gt;</td>
+<td style="text-align: right;">typedef std::function&lt; void(<a href="../classendstone_1_1Player/"><strong>Player</strong></a> *, int)&gt;</td>
 <td style="text-align: left;"><a href="#typedef-onsubmitcallback"><strong>OnSubmitCallback</strong></a>  <br></td>
 </tr>
 </tbody>
@@ -2912,7 +2912,7 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>(<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Player/"><strong>Player</strong></a> &gt; &amp;)&gt;</td>
+<td style="text-align: right;">typedef std::function&lt; void(<a href="../classendstone_1_1Player/"><strong>Player</strong></a> *)&gt;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Form/#typedef-onclosecallback"><strong>OnCloseCallback</strong></a>  <br></td>
 </tr>
 </tbody>
@@ -2931,27 +2931,27 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-actionform"><strong>ActionForm</strong></a> () = default<br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-addbutton"><strong>addButton</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a> &amp; text, <a href="../classendstone_1_1Identifier/"><strong>const</strong></a> std::optional&lt; std::string &gt; &amp; icon=std::nullopt, Button::OnClickCallback on_click={}) <br><em>Adds a button to the form.</em></td>
+<td style="text-align: right;">ActionForm &amp;</td>
+<td style="text-align: left;"><a href="#function-addbutton"><strong>addButton</strong></a> (const Message &amp; text, const std::optional&lt; std::string &gt; &amp; icon=std::nullopt, Button::OnClickCallback on_click={}) <br><em>Adds a button to the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
+<td style="text-align: right;">ActionForm &amp;</td>
 <td style="text-align: left;"><a href="#function-adddivider"><strong>addDivider</strong></a> () <br><em>Adds a divider to the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-addheader"><strong>addHeader</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a> &amp; text) <br><em>Adds a header to the form.</em></td>
+<td style="text-align: right;">ActionForm &amp;</td>
+<td style="text-align: left;"><a href="#function-addheader"><strong>addHeader</strong></a> (const Message &amp; text) <br><em>Adds a header to the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-addlabel"><strong>addLabel</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a> &amp; text) <br><em>Adds a label to the form.</em></td>
+<td style="text-align: right;">ActionForm &amp;</td>
+<td style="text-align: left;"><a href="#function-addlabel"><strong>addLabel</strong></a> (const Message &amp; text) <br><em>Adds a label to the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a></td>
+<td style="text-align: right;">Message</td>
 <td style="text-align: left;"><a href="#function-getcontent"><strong>getContent</strong></a> () const<br><em>Get the content of the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>const</strong></a> std::vector&lt; Control &gt; &amp;</td>
+<td style="text-align: right;">const std::vector&lt; Control &gt; &amp;</td>
 <td style="text-align: left;"><a href="#function-getcontrols"><strong>getControls</strong></a> () const<br><em>Get the controls of the action form.</em></td>
 </tr>
 <tr>
@@ -2959,15 +2959,15 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getonsubmit"><strong>getOnSubmit</strong></a> () const<br><em>Gets the on submit callback of the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-setcontent"><strong>setContent</strong></a> (<a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a> text) <br><em>Set the content of the form.</em></td>
+<td style="text-align: right;">ActionForm &amp;</td>
+<td style="text-align: left;"><a href="#function-setcontent"><strong>setContent</strong></a> (Message text) <br><em>Set the content of the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-setcontrols"><strong>setControls</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> std::vector&lt; Control &gt; &amp; controls) <br><em>Set the controls of the action form.</em></td>
+<td style="text-align: right;">ActionForm &amp;</td>
+<td style="text-align: left;"><a href="#function-setcontrols"><strong>setControls</strong></a> (const std::vector&lt; Control &gt; &amp; controls) <br><em>Set the controls of the action form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>ActionForm</strong></a> &amp;</td>
+<td style="text-align: right;">ActionForm &amp;</td>
 <td style="text-align: left;"><a href="#function-setonsubmit"><strong>setOnSubmit</strong></a> (OnSubmitCallback on_submit) <br><em>Sets the on submit callback of the form.</em></td>
 </tr>
 </tbody>
@@ -2991,16 +2991,16 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="../classendstone_1_1Form/#function-getonclose"><strong>getOnClose</strong></a> () const<br><em>Gets the on close callback of the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a></td>
+<td style="text-align: right;">Message</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Form/#function-gettitle"><strong>getTitle</strong></a> () const<br><em>Gets the title of the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>T</strong></a> &amp;</td>
+<td style="text-align: right;">T &amp;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Form/#function-setonclose"><strong>setOnClose</strong></a> (OnCloseCallback on_close) <br><em>Sets the on close callback of the form.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>T</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="../classendstone_1_1Form/#function-settitle"><strong>setTitle</strong></a> (<a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a> title) <br><em>Sets the title of the form.</em></td>
+<td style="text-align: right;">T &amp;</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Form/#function-settitle"><strong>setTitle</strong></a> (Message title) <br><em>Sets the title of the form.</em></td>
 </tr>
 </tbody>
 </table>
@@ -3019,7 +3019,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="../classendstone_1_1Form/#variable-on_close_"><strong>on_close_</strong></a>  <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../namespaceendstone/#typedef-message"><strong>Message</strong></a></td>
+<td style="text-align: right;">Message</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Form/#variable-title_"><strong>title_</strong></a>  <br></td>
 </tr>
 </tbody>
@@ -3031,7 +3031,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="typedef-onsubmitcallback">typedef OnSubmitCallback<a class="headerlink" href="#typedef-onsubmitcallback" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">ActionForm</span><span class="o">::</span><span class="n">OnSubmitCallback</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="n">Player</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">ActionForm</span><span class="o">::</span><span class="n">OnSubmitCallback</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="n">Player</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
 </span></code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -3043,7 +3043,7 @@ For latest updates join the chat on
 <h3 id="function-addbutton">function addButton<a class="headerlink" href="#function-addbutton" title="Permanent link">&para;</a></h3>
 <p><em>Adds a button to the form.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">ActionForm</span><span class="o">::</span><span class="n">addButton</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">,</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">icon</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">,</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">Button</span><span class="o">::</span><span class="n">OnClickCallback</span><span class="w"> </span><span class="n">on_click</span><span class="o">=</span><span class="p">{}</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span><span class="w"> </span>
@@ -3069,7 +3069,7 @@ For latest updates join the chat on
 <h3 id="function-addheader">function addHeader<a class="headerlink" href="#function-addheader" title="Permanent link">&para;</a></h3>
 <p><em>Adds a header to the form.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">ActionForm</span><span class="o">::</span><span class="n">addHeader</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -3083,7 +3083,7 @@ For latest updates join the chat on
 <h3 id="function-addlabel">function addLabel<a class="headerlink" href="#function-addlabel" title="Permanent link">&para;</a></h3>
 <p><em>Adds a label to the form.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">ActionForm</span><span class="o">::</span><span class="n">addLabel</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -3285,10 +3285,10 @@ For latest updates join the chat on
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

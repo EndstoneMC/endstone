@@ -34,12 +34,12 @@ class PlayerPickupItemEvent : public Cancellable<PlayerEvent> {
 public:
     ENDSTONE_EVENT(PlayerPickupItemEvent);
 
-    explicit PlayerPickupItemEvent(const NotNull<Player> &player, const NotNull<Item> &item) : Cancellable(player), item_(item) {};
+    explicit PlayerPickupItemEvent(Player &player, Item &item) : Cancellable(player), item_(item) {};
 
-    const NotNull<Item> &getItem() const { return item_; }
+    Item &getItem() const { return item_; }
 
 private:
-    NotNull<Item> item_;
+    Item &item_;
 };
 
 }  // namespace endstone

@@ -38,8 +38,8 @@ _Represents a server implementation._
 
 | Type | Name |
 | ---: | :--- |
-|  [**const**](classendstone_1_1Identifier.md) std::string | [**BroadcastChannelAdmin**](#variable-broadcastchanneladmin)   = `"endstone.broadcast.admin"`<br>_Used for all administrative messages, such as an operator using a command._  |
-|  [**const**](classendstone_1_1Identifier.md) std::string | [**BroadcastChannelUser**](#variable-broadcastchanneluser)   = `"endstone.broadcast.user"`<br>_Used for all announcement messages, such as informing users that a player has joined._  |
+|  const std::string | [**BroadcastChannelAdmin**](#variable-broadcastchanneladmin)   = `"endstone.broadcast.admin"`<br>_Used for all administrative messages, such as an operator using a command._  |
+|  const std::string | [**BroadcastChannelUser**](#variable-broadcastchanneluser)   = `"endstone.broadcast.user"`<br>_Used for all announcement messages, such as informing users that a player has joined._  |
 
 
 
@@ -59,58 +59,56 @@ _Represents a server implementation._
 | Type | Name |
 | ---: | :--- |
 |   | [**Server**](#function-server-12) () = default<br> |
-|   | [**Server**](#function-server-22) ([**const**](classendstone_1_1Identifier.md) [**Server**](classendstone_1_1Server.md) &) = delete<br> |
-| virtual [**IRegistry**](classendstone_1_1IRegistry.md) \* | [**\_getRegistry**](#function-_getregistry) ([**ClassInfo**](classendstone_1_1ClassInfo.md) type) const = 0<br>_Returns the registry for the given type._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**broadcast**](#function-broadcast) ([**const**](classendstone_1_1Identifier.md) [**Message**](namespaceendstone.md#typedef-message) & message, [**const**](classendstone_1_1Identifier.md) std::string & permission) const = 0<br>_Broadcasts the specified message to every user with the given permission name._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**broadcastMessage**](#function-broadcastmessage-12) ([**const**](classendstone_1_1Identifier.md) [**Message**](namespaceendstone.md#typedef-message) & message) const = 0<br>_Broadcasts the specified message to every user with permission_ `endstone.broadcast.user` _._ |
-|  [**void**](classendstone_1_1Identifier.md) | [**broadcastMessage**](#function-broadcastmessage-22) ([**const**](classendstone_1_1Identifier.md) std::format\_string&lt; Args... &gt; format, [**Args**](classendstone_1_1Identifier.md) &&... args) const<br>_Broadcasts a formatted message to every user with permission_ `endstone.broadcast.user` _._ |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**createBlockData**](#function-createblockdata-12) ([**BlockTypeId**](classendstone_1_1Identifier.md) type) const = 0<br>_Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults._ |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**createBlockData**](#function-createblockdata-22) ([**BlockTypeId**](classendstone_1_1Identifier.md) type, BlockStates block\_states) const = 0<br>_Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults, except for those provided in data._ |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BossBar**](classendstone_1_1BossBar.md) &gt; | [**createBossBar**](#function-createbossbar-12) (std::string title, [**BarColor**](namespaceendstone.md#enum-barcolor) color, [**BarStyle**](namespaceendstone.md#enum-barstyle) style) = 0<br>_Creates a boss bar instance to display to players._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BossBar**](classendstone_1_1BossBar.md) &gt; | [**createBossBar**](#function-createbossbar-22) (std::string title, [**BarColor**](namespaceendstone.md#enum-barcolor) color, [**BarStyle**](namespaceendstone.md#enum-barstyle) style, std::vector&lt; [**BarFlag**](namespaceendstone.md#enum-barflag) &gt; flags) = 0<br>_Creates a boss bar instance to display to players._  |
-| virtual [**MapView**](classendstone_1_1MapView.md) & | [**createMap**](#function-createmap) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & dimension) const = 0<br>_Create a new map with an automatically assigned ID._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**MetricsBase**](classendstone_1_1MetricsBase.md) &gt; | [**createMetrics**](#function-createmetrics) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, [**int**](classendstone_1_1Identifier.md) service\_id) = 0<br>_Creates the backend for a plugin's metrics._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Scoreboard**](classendstone_1_1Scoreboard.md) &gt; | [**createScoreboard**](#function-createscoreboard) () = 0<br>_Creates a new_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _to be tracked by the server._ |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**dispatchCommand**](#function-dispatchcommand) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & sender, std::string command\_line) const = 0<br>_Dispatches a command on this server, and executes it if found._  |
-| virtual [**float**](classendstone_1_1Identifier.md) | [**getAverageMillisecondsPerTick**](#function-getaveragemillisecondspertick) () = 0<br>_Gets the average milliseconds per tick (MSPT)._  |
-| virtual [**float**](classendstone_1_1Identifier.md) | [**getAverageTickUsage**](#function-getaveragetickusage) () = 0<br>_Gets the average tick usage of the server._  |
-| virtual [**float**](classendstone_1_1Identifier.md) | [**getAverageTicksPerSecond**](#function-getaveragetickspersecond) () = 0<br>_Gets the average ticks per second (TPS)._  |
-| virtual [**PlayerBanList**](classendstone_1_1PlayerBanList.md) & | [**getBanList**](#function-getbanlist) () const = 0<br>_Gets the player ban list._  |
-| virtual [**CommandMap**](classendstone_1_1CommandMap.md) & | [**getCommandMap**](#function-getcommandmap) () const = 0<br>_Gets the command map for registering and looking up commands._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) &gt; | [**getCommandSender**](#function-getcommandsender) () const = 0<br>_Gets a_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _for this server._ |
-| virtual [**float**](classendstone_1_1Identifier.md) | [**getCurrentMillisecondsPerTick**](#function-getcurrentmillisecondspertick) () = 0<br>_Gets the current milliseconds per tick (MSPT)._  |
-| virtual [**float**](classendstone_1_1Identifier.md) | [**getCurrentTickUsage**](#function-getcurrenttickusage) () = 0<br>_Gets the current tick usage of the server._  |
-| virtual [**float**](classendstone_1_1Identifier.md) | [**getCurrentTicksPerSecond**](#function-getcurrenttickspersecond) () = 0<br>_Gets the current ticks per second (TPS)._  |
-| virtual [**IpBanList**](classendstone_1_1IpBanList.md) & | [**getIpBanList**](#function-getipbanlist) () const = 0<br>_Gets the IP ban list._  |
-| virtual [**ItemFactory**](classendstone_1_1ItemFactory.md) & | [**getItemFactory**](#function-getitemfactory) () const = 0<br>_Gets the instance of the item factory._  |
+|   | [**Server**](#function-server-22) (const Server &) = delete<br> |
+| virtual [**IRegistry**](classendstone_1_1IRegistry.md) \* | [**\_getRegistry**](#function-_getregistry) (const std::string & type) const = 0<br>_Returns the registry for the given type._  |
+| virtual void | [**broadcast**](#function-broadcast) (const Message & message, const std::string & permission) const = 0<br>_Broadcasts the specified message to every user with the given permission name._  |
+| virtual void | [**broadcastMessage**](#function-broadcastmessage-12) (const Message & message) const = 0<br>_Broadcasts the specified message to every user with permission endstone.broadcast.user._  |
+|  void | [**broadcastMessage**](#function-broadcastmessage-22) (const std::format\_string&lt; Args... &gt; format, Args &&... args) const<br> |
+| virtual std::unique\_ptr&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**createBlockData**](#function-createblockdata-12) (std::string type) const = 0<br>_Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults._ |
+| virtual std::unique\_ptr&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**createBlockData**](#function-createblockdata-22) (std::string type, BlockStates block\_states) const = 0<br>_Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults, except for those provided in data._ |
+| virtual std::unique\_ptr&lt; [**BossBar**](classendstone_1_1BossBar.md) &gt; | [**createBossBar**](#function-createbossbar-12) (std::string title, BarColor color, [**BarStyle**](namespaceendstone.md#enum-barstyle) style) const = 0<br>_Creates a boss bar instance to display to players. The progress defaults to 1.0._  |
+| virtual std::unique\_ptr&lt; [**BossBar**](classendstone_1_1BossBar.md) &gt; | [**createBossBar**](#function-createbossbar-22) (std::string title, BarColor color, [**BarStyle**](namespaceendstone.md#enum-barstyle) style, std::vector&lt; [**BarFlag**](namespaceendstone.md#enum-barflag) &gt; flags) const = 0<br>_Creates a boss bar instance to display to players. The progress defaults to 1.0._  |
+| virtual [**MapView**](classendstone_1_1MapView.md) & | [**createMap**](#function-createmap) (const [**Dimension**](classendstone_1_1Dimension.md) & dimension) const = 0<br>_Create a new map with an automatically assigned ID._  |
+| virtual std::shared\_ptr&lt; [**Scoreboard**](classendstone_1_1Scoreboard.md) &gt; | [**createScoreboard**](#function-createscoreboard) () = 0<br>_Creates a new_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _to be tracked by the server._ |
+| virtual bool | [**dispatchCommand**](#function-dispatchcommand) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, std::string command\_line) const = 0<br>_Dispatches a command on this server, and executes it if found._  |
+| virtual float | [**getAverageMillisecondsPerTick**](#function-getaveragemillisecondspertick) () = 0<br>_Gets the average milliseconds per tick (MSPT)._  |
+| virtual float | [**getAverageTickUsage**](#function-getaveragetickusage) () = 0<br>_Gets the average tick usage of the server._  |
+| virtual float | [**getAverageTicksPerSecond**](#function-getaveragetickspersecond) () = 0<br>_Gets the average ticks per second (TPS)._  |
+| virtual [**PlayerBanList**](classendstone_1_1PlayerBanList.md) & | [**getBanList**](#function-getbanlist) () const = 0<br> |
+| virtual [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) & | [**getCommandSender**](#function-getcommandsender) () const = 0<br>_Gets a_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _for this server._ |
+| virtual float | [**getCurrentMillisecondsPerTick**](#function-getcurrentmillisecondspertick) () = 0<br>_Gets the current milliseconds per tick (MSPT)._  |
+| virtual float | [**getCurrentTickUsage**](#function-getcurrenttickusage) () = 0<br>_Gets the current tick usage of the server._  |
+| virtual float | [**getCurrentTicksPerSecond**](#function-getcurrenttickspersecond) () = 0<br>_Gets the current ticks per second (TPS)._  |
+| virtual [**IpBanList**](classendstone_1_1IpBanList.md) & | [**getIpBanList**](#function-getipbanlist) () const = 0<br> |
+| virtual [**ItemFactory**](classendstone_1_1ItemFactory.md) & | [**getItemFactory**](#function-getitemfactory) () const = 0<br> |
 | virtual [**Language**](classendstone_1_1Language.md) & | [**getLanguage**](#function-getlanguage) () const = 0<br>_Gets the current language interface used by the server._  |
-| virtual [**Level**](classendstone_1_1Level.md) & | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the server level._  |
+| virtual [**Level**](classendstone_1_1Level.md) \* | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the server level._  |
 | virtual [**Logger**](classendstone_1_1Logger.md) & | [**getLogger**](#function-getlogger) () const = 0<br>_Returns the primary logger associated with this server instance._  |
 | virtual [**MapView**](classendstone_1_1MapView.md) \* | [**getMap**](#function-getmap) (std::int64\_t id) const = 0<br>_Gets the map from the given item ID._  |
-| virtual [**int**](classendstone_1_1Identifier.md) | [**getMaxPlayers**](#function-getmaxplayers) () const = 0<br>_Get the maximum amount of players which can login to this server._  |
+| virtual int | [**getMaxPlayers**](#function-getmaxplayers) () const = 0<br>_Get the maximum amount of players which can login to this server._  |
 | virtual std::string | [**getMinecraftVersion**](#function-getminecraftversion) () const = 0<br>_Gets the Minecraft version that this server is running._  |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the name of this server implementation._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**getOnlineMode**](#function-getonlinemode) () const = 0<br>_Gets whether the_ [_**Server**_](classendstone_1_1Server.md) _is in online mode or not._ |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; | [**getOnlinePlayers**](#function-getonlineplayers) () const = 0<br>_Gets a list of all currently online players._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; | [**getPlayer**](#function-getplayer-12) ([**endstone::UUID**](classendstone_1_1UUID.md) id) const = 0<br>_Gets the player with the given_ [_**UUID**_](classendstone_1_1UUID.md) _._ |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; | [**getPlayer**](#function-getplayer-22) (std::string name) const = 0<br>_Gets the player with the exact given name, case-insensitive._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PluginCommand**](classendstone_1_1PluginCommand.md) &gt; | [**getPluginCommand**](#function-getplugincommand) (std::string name) const = 0<br>_Gets a_ [_**PluginCommand**_](classendstone_1_1PluginCommand.md) _with the given name or alias._ |
+| virtual bool | [**getOnlineMode**](#function-getonlinemode) () const = 0<br>_Gets whether the_ [_**Server**_](classendstone_1_1Server.md) _is in online mode or not._ |
+| virtual std::vector&lt; [**Player**](classendstone_1_1Player.md) \* &gt; | [**getOnlinePlayers**](#function-getonlineplayers) () const = 0<br>_Gets a list of all currently online players._  |
+| virtual [**Player**](classendstone_1_1Player.md) \* | [**getPlayer**](#function-getplayer-12) ([**endstone::UUID**](classendstone_1_1UUID.md) id) const = 0<br>_Gets the player with the given_ [_**UUID**_](classendstone_1_1UUID.md) _._ |
+| virtual [**Player**](classendstone_1_1Player.md) \* | [**getPlayer**](#function-getplayer-22) (std::string name) const = 0<br>_Gets the player with the exact given name, case-insensitive._  |
+| virtual [**PluginCommand**](classendstone_1_1PluginCommand.md) \* | [**getPluginCommand**](#function-getplugincommand) (std::string name) const = 0<br>_Gets a_ [_**PluginCommand**_](classendstone_1_1PluginCommand.md) _with the given name or alias._ |
 | virtual [**PluginManager**](classendstone_1_1PluginManager.md) & | [**getPluginManager**](#function-getpluginmanager) () const = 0<br>_Gets the plugin manager for interfacing with plugins._  |
-| virtual [**int**](classendstone_1_1Identifier.md) | [**getPort**](#function-getport) () const = 0<br>_Get the game port that the server runs on._  |
-| virtual [**int**](classendstone_1_1Identifier.md) | [**getProtocolVersion**](#function-getprotocolversion) () const = 0<br>_Gets the network protocol version that this server supports._  |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Recipe**](classendstone_1_1Recipe.md) &gt; &gt; | [**getRecipes**](#function-getrecipes) () const = 0<br>_Get the list of crafting recipes._  |
-|  [**const**](classendstone_1_1Identifier.md) [**Registry**](classendstone_1_1Registry.md)&lt; [**T**](classendstone_1_1Identifier.md) &gt; & | [**getRegistry**](#function-getregistry) () const<br>_Returns the registry for the given element type._  |
+| virtual int | [**getPort**](#function-getport) () const = 0<br>_Get the game port that the server runs on._  |
+| virtual int | [**getPortV6**](#function-getportv6) () const = 0<br>_Get the game port (IPv6) that the server runs on._  |
+| virtual int | [**getProtocolVersion**](#function-getprotocolversion) () const = 0<br>_Gets the network protocol version that this server supports._  |
+|  const [**Registry**](classendstone_1_1Registry.md)&lt; T &gt; & | [**getRegistry**](#function-getregistry) () const<br> |
 | virtual [**Scheduler**](classendstone_1_1Scheduler.md) & | [**getScheduler**](#function-getscheduler) () const = 0<br>_Gets the scheduler for managing scheduled events._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Scoreboard**](classendstone_1_1Scoreboard.md) &gt; | [**getScoreboard**](#function-getscoreboard) () const = 0<br>_Gets the primary_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _controlled by the server._ |
-| virtual [**ServiceManager**](classendstone_1_1ServiceManager.md) & | [**getServiceManager**](#function-getservicemanager) () const = 0<br>_Gets the service manager._  |
+| virtual [**Scoreboard**](classendstone_1_1Scoreboard.md) \* | [**getScoreboard**](#function-getscoreboard) () const = 0<br>_Gets the primary_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _controlled by the server._ |
+| virtual [**ServiceManager**](classendstone_1_1ServiceManager.md) & | [**getServiceManager**](#function-getservicemanager) () const = 0<br> |
 | virtual std::chrono::system\_clock::time\_point | [**getStartTime**](#function-getstarttime) () = 0<br>_Gets the start time of the server._  |
 | virtual std::string | [**getVersion**](#function-getversion) () const = 0<br>_Gets the version string of this server implementation._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isPrimaryThread**](#function-isprimarythread) () const = 0<br>_Checks the current thread against the expected primary server thread._  |
-|  [**Server**](classendstone_1_1Server.md) & | [**operator=**](#function-operator) ([**const**](classendstone_1_1Identifier.md) [**Server**](classendstone_1_1Server.md) &) = delete<br> |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**reload**](#function-reload) () = 0<br>_Reloads the server configuration, functions, scripts and plugins._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**reloadData**](#function-reloaddata) () = 0<br>_Reload only the Minecraft data for the server._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setMaxPlayers**](#function-setmaxplayers) ([**int**](classendstone_1_1Identifier.md) max\_players) = 0<br>_Set the maximum amount of players allowed to be logged in at once._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**shutdown**](#function-shutdown) () = 0<br>_Shutdowns the server, stopping everything._  |
+| virtual bool | [**isPrimaryThread**](#function-isprimarythread) () const = 0<br>_Checks the current thread against the expected primary server thread._  |
+|  Server & | [**operator=**](#function-operator) (const Server &) = delete<br> |
+| virtual void | [**reload**](#function-reload) () = 0<br>_Reloads the server configuration, functions, scripts and plugins._  |
+| virtual void | [**reloadData**](#function-reloaddata) () = 0<br>_Reload only the Minecraft data for the server._  |
+| virtual void | [**setMaxPlayers**](#function-setmaxplayers) (int max\_players) = 0<br>_Set the maximum amount of players allowed to be logged in at once._  |
+| virtual void | [**shutdown**](#function-shutdown) () = 0<br>_Shutdowns the server, stopping everything._  |
 | virtual  | [**~Server**](#function-server) () = default<br> |
 
 
@@ -192,7 +190,7 @@ endstone::Server::Server () = default
 
 ```C++
 endstone::Server::Server (
-    const  Server &
+    const Server &
 ) = delete
 ```
 
@@ -208,13 +206,13 @@ endstone::Server::Server (
 _Returns the registry for the given type._ 
 ```C++
 virtual IRegistry * endstone::Server::_getRegistry (
-    ClassInfo type
+    const std::string & type
 ) const = 0
 ```
 
 
 
-If no registry is present for the given type, nullptr will be returned.
+If no registry is present for the given type null will be returned.
 
 
 
@@ -228,7 +226,7 @@ If no registry is present for the given type, nullptr will be returned.
 
 **Returns:**
 
-the corresponding registry, or nullptr if not present 
+the corresponding registry or null if not present 
 
 
 
@@ -245,7 +243,7 @@ the corresponding registry, or nullptr if not present
 _Broadcasts the specified message to every user with the given permission name._ 
 ```C++
 virtual void endstone::Server::broadcast (
-    const  Message & message,
+    const Message & message,
     const std::string & permission
 ) const = 0
 ```
@@ -271,10 +269,10 @@ virtual void endstone::Server::broadcast (
 
 ### function broadcastMessage [1/2]
 
-_Broadcasts the specified message to every user with permission_ `endstone.broadcast.user` _._
+_Broadcasts the specified message to every user with permission endstone.broadcast.user._ 
 ```C++
 virtual void endstone::Server::broadcastMessage (
-    const  Message & message
+    const Message & message
 ) const = 0
 ```
 
@@ -298,7 +296,6 @@ virtual void endstone::Server::broadcastMessage (
 
 ### function broadcastMessage [2/2]
 
-_Broadcasts a formatted message to every user with permission_ `endstone.broadcast.user` _._
 ```C++
 template<typename... Args>
 inline void endstone::Server::broadcastMessage (
@@ -309,21 +306,6 @@ inline void endstone::Server::broadcastMessage (
 
 
 
-Formats the message using std::format before broadcasting. If formatting throws, the exception message is logged at the Error level instead.
-
-
-
-
-**Parameters:**
-
-
-* `format` The format string. 
-* `args` The arguments to substitute into the format string. 
-
-
-
-
-        
 
 <hr>
 
@@ -333,8 +315,8 @@ Formats the message using std::format before broadcasting. If formatting throws,
 
 _Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults._
 ```C++
-virtual NotNull < BlockData > endstone::Server::createBlockData (
-    BlockTypeId type
+virtual std::unique_ptr< BlockData > endstone::Server::createBlockData (
+    std::string type
 ) const = 0
 ```
 
@@ -367,8 +349,8 @@ new data instance
 
 _Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults, except for those provided in data._
 ```C++
-virtual NotNull < BlockData > endstone::Server::createBlockData (
-    BlockTypeId type,
+virtual std::unique_ptr< BlockData > endstone::Server::createBlockData (
+    std::string type,
     BlockStates block_states
 ) const = 0
 ```
@@ -401,18 +383,15 @@ new data instance
 
 ### function createBossBar [1/2]
 
-_Creates a boss bar instance to display to players._ 
+_Creates a boss bar instance to display to players. The progress defaults to 1.0._ 
 ```C++
-virtual NotNull < BossBar > endstone::Server::createBossBar (
+virtual std::unique_ptr< BossBar > endstone::Server::createBossBar (
     std::string title,
     BarColor color,
     BarStyle style
-) = 0
+) const = 0
 ```
 
-
-
-The progress defaults to 1.0.
 
 
 
@@ -442,19 +421,16 @@ the created boss bar
 
 ### function createBossBar [2/2]
 
-_Creates a boss bar instance to display to players._ 
+_Creates a boss bar instance to display to players. The progress defaults to 1.0._ 
 ```C++
-virtual NotNull < BossBar > endstone::Server::createBossBar (
+virtual std::unique_ptr< BossBar > endstone::Server::createBossBar (
     std::string title,
     BarColor color,
     BarStyle style,
     std::vector< BarFlag > flags
-) = 0
+) const = 0
 ```
 
-
-
-The progress defaults to 1.0.
 
 
 
@@ -488,7 +464,7 @@ the created boss bar
 _Create a new map with an automatically assigned ID._ 
 ```C++
 virtual MapView & endstone::Server::createMap (
-    const  NotNull < Dimension > & dimension
+    const Dimension & dimension
 ) const = 0
 ```
 
@@ -517,55 +493,16 @@ a newly created map view
 
 
 
-### function createMetrics 
-
-_Creates the backend for a plugin's metrics._ 
-```C++
-virtual NotNull < MetricsBase > endstone::Server::createMetrics (
-    Plugin & plugin,
-    int service_id
-) = 0
-```
-
-
-
-Plugins construct an `endstone::Metrics` instead of calling this. The server keeps the backend alive until it reloads or shuts down, and returns the one it already has for a service id.
-
-
-
-
-**Parameters:**
-
-
-* `plugin` the plugin the metrics belong to 
-* `service_id` the id of the service, found at [https://bstats.org/what-is-my-plugin-id](https://bstats.org/what-is-my-plugin-id) 
-
-
-
-**Returns:**
-
-the metrics backend 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function createScoreboard 
 
 _Creates a new_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _to be tracked by the server._
 ```C++
-virtual NotNull < Scoreboard > endstone::Server::createScoreboard () = 0
+virtual std::shared_ptr< Scoreboard > endstone::Server::createScoreboard () = 0
 ```
 
 
 
-This will not be saved by the server and is not affected by the `/scoreboard` command.
+This will not be saved by the server and is not affected by the /scoreboard command.
 
 
 
@@ -589,7 +526,7 @@ the newly created [**Scoreboard**](classendstone_1_1Scoreboard.md)
 _Dispatches a command on this server, and executes it if found._ 
 ```C++
 virtual bool endstone::Server::dispatchCommand (
-    const  NotNull < CommandSender > & sender,
+    CommandSender & sender,
     std::string command_line
 ) const = 0
 ```
@@ -608,7 +545,7 @@ virtual bool endstone::Server::dispatchCommand (
 
 **Returns:**
 
-`true` if execution is successful, `false` otherwise 
+true if execution is successful, false otherwise 
 
 
 
@@ -697,11 +634,13 @@ The average ticks per second
 
 ### function getBanList 
 
-_Gets the player ban list._ 
 ```C++
 virtual PlayerBanList & endstone::Server::getBanList () const = 0
 ```
 
+
+
+Gets the player ban list.
 
 
 
@@ -720,36 +659,11 @@ The player ban list
 
 
 
-### function getCommandMap 
-
-_Gets the command map for registering and looking up commands._ 
-```C++
-virtual CommandMap & endstone::Server::getCommandMap () const = 0
-```
-
-
-
-
-
-**Returns:**
-
-the command map of this [**Server**](classendstone_1_1Server.md) instance 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function getCommandSender 
 
 _Gets a_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _for this server._
 ```C++
-virtual NotNull < ConsoleCommandSender > endstone::Server::getCommandSender () const = 0
+virtual ConsoleCommandSender & endstone::Server::getCommandSender () const = 0
 ```
 
 
@@ -783,7 +697,7 @@ virtual float endstone::Server::getCurrentMillisecondsPerTick () = 0
 
 **Returns:**
 
-The current number of milliseconds per tick. 
+The average current of milliseconds per tick. 
 
 
 
@@ -847,11 +761,13 @@ The current ticks per second
 
 ### function getIpBanList 
 
-_Gets the IP ban list._ 
 ```C++
 virtual IpBanList & endstone::Server::getIpBanList () const = 0
 ```
 
+
+
+Gets the IP ban list.
 
 
 
@@ -872,11 +788,13 @@ The IP ban list
 
 ### function getItemFactory 
 
-_Gets the instance of the item factory._ 
 ```C++
 virtual ItemFactory & endstone::Server::getItemFactory () const = 0
 ```
 
+
+
+Gets the instance of the item factory (for [**ItemMeta**](classendstone_1_1ItemMeta.md)).
 
 
 
@@ -927,7 +845,7 @@ virtual Language & endstone::Server::getLanguage () const = 0
 
 _Gets the server level._ 
 ```C++
-virtual Level & endstone::Server::getLevel () const = 0
+virtual Level * endstone::Server::getLevel () const = 0
 ```
 
 
@@ -938,13 +856,6 @@ virtual Level & endstone::Server::getLevel () const = 0
 
 the server level 
 
-
-
-
-**Exception:**
-
-
-* `std::runtime_error` if the level has not been loaded yet 
 
 
 
@@ -1002,7 +913,7 @@ virtual MapView * endstone::Server::getMap (
 
 **Returns:**
 
-a map view if it exists, or nullptr otherwise 
+a map view if it exists, or null otherwise 
 
 
 
@@ -1102,7 +1013,7 @@ virtual bool endstone::Server::getOnlineMode () const = 0
 
 **Returns:**
 
-`true` if the server authenticates clients, `false` otherwise 
+true if the server authenticates clients, false otherwise 
 
 
 
@@ -1118,7 +1029,7 @@ virtual bool endstone::Server::getOnlineMode () const = 0
 
 _Gets a list of all currently online players._ 
 ```C++
-virtual std::vector< NotNull < Player > > endstone::Server::getOnlinePlayers () const = 0
+virtual std::vector< Player * > endstone::Server::getOnlinePlayers () const = 0
 ```
 
 
@@ -1143,7 +1054,7 @@ a list of currently online players.
 
 _Gets the player with the given_ [_**UUID**_](classendstone_1_1UUID.md) _._
 ```C++
-virtual Nullable < Player > endstone::Server::getPlayer (
+virtual Player * endstone::Server::getPlayer (
     endstone::UUID id
 ) const = 0
 ```
@@ -1161,7 +1072,7 @@ virtual Nullable < Player > endstone::Server::getPlayer (
 
 **Returns:**
 
-a player object if one was found, a null handle otherwise 
+a player object if one was found, null otherwise 
 
 
 
@@ -1177,7 +1088,7 @@ a player object if one was found, a null handle otherwise
 
 _Gets the player with the exact given name, case-insensitive._ 
 ```C++
-virtual Nullable < Player > endstone::Server::getPlayer (
+virtual Player * endstone::Server::getPlayer (
     std::string name
 ) const = 0
 ```
@@ -1195,7 +1106,7 @@ virtual Nullable < Player > endstone::Server::getPlayer (
 
 **Returns:**
 
-a player object if one was found, a null handle otherwise 
+a player object if one was found, null otherwise 
 
 
 
@@ -1211,7 +1122,7 @@ a player object if one was found, a null handle otherwise
 
 _Gets a_ [_**PluginCommand**_](classendstone_1_1PluginCommand.md) _with the given name or alias._
 ```C++
-virtual Nullable < PluginCommand > endstone::Server::getPluginCommand (
+virtual PluginCommand * endstone::Server::getPluginCommand (
     std::string name
 ) const = 0
 ```
@@ -1229,7 +1140,7 @@ virtual Nullable < PluginCommand > endstone::Server::getPluginCommand (
 
 **Returns:**
 
-a plugin command if found, a null handle otherwise 
+a plugin command if found, null otherwise 
 
 
 
@@ -1291,6 +1202,31 @@ the port number of this server
 
 
 
+### function getPortV6 
+
+_Get the game port (IPv6) that the server runs on._ 
+```C++
+virtual int endstone::Server::getPortV6 () const = 0
+```
+
+
+
+
+
+**Returns:**
+
+the port number of this server 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function getProtocolVersion 
 
 _Gets the network protocol version that this server supports._ 
@@ -1316,66 +1252,15 @@ version of network protocol
 
 
 
-### function getRecipes 
-
-_Get the list of crafting recipes._ 
-```C++
-virtual std::vector< NotNull < Recipe > > endstone::Server::getRecipes () const = 0
-```
-
-
-
-
-
-**Returns:**
-
-a list of recipes 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function getRegistry 
 
-_Returns the registry for the given element type._ 
 ```C++
-template<typename  T>
-inline const  Registry < T > & endstone::Server::getRegistry () const
+template<typename T>
+inline const Registry < T > & endstone::Server::getRegistry () const
 ```
 
 
 
-
-
-**Template parameters:**
-
-
-* `T` The element type whose registry to retrieve. 
-
-
-
-**Returns:**
-
-the corresponding registry. 
-
-
-
-
-**Exception:**
-
-
-* `std::out_of_range` if no registry is present for T. 
-
-
-
-
-        
 
 <hr>
 
@@ -1410,19 +1295,19 @@ a scheduling service for this server
 
 _Gets the primary_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _controlled by the server._
 ```C++
-virtual Nullable < Scoreboard > endstone::Server::getScoreboard () const = 0
+virtual Scoreboard * endstone::Server::getScoreboard () const = 0
 ```
 
 
 
-This [**Scoreboard**](classendstone_1_1Scoreboard.md) is saved by the server, is affected by the `/scoreboard` command, and is the scoreboard shown by default to players. This will only exist after the level has been loaded.
+This [**Scoreboard**](classendstone_1_1Scoreboard.md) is saved by the server, is affected by the /scoreboard command, and is the scoreboard shown by default to players. This will only exist after the level has been loaded.
 
 
 
 
 **Returns:**
 
-the default server scoreboard, or a null handle if the level has not been loaded yet 
+the default server scoreboard 
 
 
 
@@ -1436,11 +1321,13 @@ the default server scoreboard, or a null handle if the level has not been loaded
 
 ### function getServiceManager 
 
-_Gets the service manager._ 
 ```C++
 virtual ServiceManager & endstone::Server::getServiceManager () const = 0
 ```
 
+
+
+Gets the service manager.
 
 
 
@@ -1522,7 +1409,7 @@ virtual bool endstone::Server::isPrimaryThread () const = 0
 
 **Returns:**
 
-`true` if the current thread matches the expected primary thread, `false` otherwise 
+true if the current thread matches the expected primary thread, false otherwise 
 
 
 
@@ -1538,7 +1425,7 @@ virtual bool endstone::Server::isPrimaryThread () const = 0
 
 ```C++
 Server & endstone::Server::operator= (
-    const  Server &
+    const Server &
 ) = delete
 ```
 

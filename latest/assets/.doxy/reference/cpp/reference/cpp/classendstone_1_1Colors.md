@@ -8,9 +8,8 @@
 
 
 
-_Provides a collection of predefined colors._ 
 
-* `#include <endstone/util/color.h>`
+
 
 
 
@@ -38,8 +37,8 @@ _Provides a collection of predefined colors._
 
 | Type | Name |
 | ---: | :--- |
-|  [**constexpr**](classendstone_1_1Identifier.md) [**auto**](classendstone_1_1Identifier.md) | [**BLACK**](#variable-black)   = `[**Color**](classendstone_1_1Color.md)(Color::DEFAULT\_ALPHA, 0, 0, 0)`<br>_The color black._  |
-|  [**constexpr**](classendstone_1_1Identifier.md) [**auto**](classendstone_1_1Identifier.md) | [**WHITE**](#variable-white)   = `[**Color**](classendstone_1_1Color.md)(Color::DEFAULT\_ALPHA, 255, 255, 255)`<br>_The color white._  |
+|  auto | [**BLACK**](#variable-black)   = `[**Color**](classendstone_1_1Color.md)(0, 0, 0)`<br> |
+|  auto | [**WHITE**](#variable-white)   = `[**Color**](classendstone_1_1Color.md)(255, 255, 255)`<br> |
 
 
 
@@ -89,9 +88,8 @@ _Provides a collection of predefined colors._
 
 ### variable BLACK 
 
-_The color black._ 
 ```C++
-constexpr auto endstone::Colors::BLACK;
+auto endstone::Colors::BLACK;
 ```
 
 
@@ -103,9 +101,8 @@ constexpr auto endstone::Colors::BLACK;
 
 ### variable WHITE 
 
-_The color white._ 
 ```C++
-constexpr auto endstone::Colors::WHITE;
+auto endstone::Colors::WHITE;
 ```
 
 

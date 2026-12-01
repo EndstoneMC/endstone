@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="vector_8h" kind="file" language="C++">
     <compoundname>vector.h</compoundname>
     <includes local="no">algorithm</includes>
@@ -39,23 +39,17 @@
         <link refid="actor_8h_source"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
         </childnode>
         <childnode refid="79" relation="include">
         </childnode>
-        <childnode refid="81" relation="include">
-        </childnode>
-        <childnode refid="82" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="90" relation="include">
-        </childnode>
-        <childnode refid="102" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="80" relation="include">
         </childnode>
       </node>
       <node id="4">
@@ -63,471 +57,87 @@
         <link refid="item_8h_source"/>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
       </node>
-      <node id="18">
+      <node id="6">
         <label>include/endstone/actor/mob.h</label>
         <link refid="mob_8h_source"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="103">
-        <label>include/endstone/block/block.h</label>
-        <link refid="block_8h_source"/>
-        <childnode refid="104" relation="include">
-        </childnode>
-        <childnode refid="113" relation="include">
-        </childnode>
-        <childnode refid="83" relation="include">
-        </childnode>
-        <childnode refid="85" relation="include">
-        </childnode>
-        <childnode refid="114" relation="include">
-        </childnode>
-        <childnode refid="117" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-      </node>
-      <node id="105">
-        <label>include/endstone/block/block_actor_state.h</label>
-        <link refid="block__actor__state_8h_source"/>
-        <childnode refid="106" relation="include">
-        </childnode>
-        <childnode refid="107" relation="include">
-        </childnode>
-        <childnode refid="110" relation="include">
-        </childnode>
-        <childnode refid="111" relation="include">
-        </childnode>
-        <childnode refid="112" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="104">
-        <label>include/endstone/block/block_state.h</label>
-        <link refid="block__state_8h_source"/>
-        <childnode refid="105" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-      </node>
-      <node id="106">
-        <label>include/endstone/block/campfire.h</label>
-        <link refid="campfire_8h_source"/>
-      </node>
-      <node id="107">
-        <label>include/endstone/block/container.h</label>
-        <link refid="container_8h_source"/>
-        <childnode refid="108" relation="include">
-        </childnode>
-        <childnode refid="109" relation="include">
-        </childnode>
-      </node>
-      <node id="110">
-        <label>include/endstone/block/creature_spawner.h</label>
-        <link refid="creature__spawner_8h_source"/>
-      </node>
-      <node id="108">
-        <label>include/endstone/block/furnace.h</label>
-        <link refid="furnace_8h_source"/>
-      </node>
-      <node id="111">
-        <label>include/endstone/block/item_frame.h</label>
-        <link refid="item__frame_8h_source"/>
-      </node>
-      <node id="109">
-        <label>include/endstone/block/lectern.h</label>
-        <link refid="lectern_8h_source"/>
-      </node>
-      <node id="112">
-        <label>include/endstone/block/sign.h</label>
-        <link refid="sign_8h_source"/>
-        <childnode refid="64" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="113">
-        <label>include/endstone/command/block_command_sender.h</label>
-        <link refid="block__command__sender_8h_source"/>
-      </node>
-      <node id="79">
-        <label>include/endstone/damage/damage_source.h</label>
-        <link refid="damage__source_8h_source"/>
-        <childnode refid="80" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>include/endstone/event/actor/actor_change_block_event.h</label>
-        <link refid="actor__change__block__event_8h_source"/>
-      </node>
-      <node id="81">
-        <label>include/endstone/event/actor/actor_collide_with_actor_event.h</label>
-        <link refid="actor__collide__with__actor__event_8h_source"/>
-      </node>
-      <node id="80">
-        <label>include/endstone/event/actor/actor_damage_event.h</label>
-        <link refid="actor__damage__event_8h_source"/>
-      </node>
-      <node id="19">
-        <label>include/endstone/event/actor/actor_death_event.h</label>
-        <link refid="actor__death__event_8h_source"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-      </node>
-      <node id="84">
-        <label>include/endstone/event/actor/actor_dismount_event.h</label>
-        <link refid="actor__dismount__event_8h_source"/>
-      </node>
-      <node id="21">
-        <label>include/endstone/event/actor/actor_effect_event.h</label>
-        <link refid="actor__effect__event_8h_source"/>
-      </node>
-      <node id="82">
-        <label>include/endstone/event/actor/actor_event.h</label>
-        <link refid="actor__event_8h_source"/>
-        <childnode refid="83" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="85" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
+      <node id="85">
+        <label>include/endstone/block/block.h</label>
+        <link refid="block_8h_source"/>
         <childnode refid="86" relation="include">
         </childnode>
         <childnode refid="87" relation="include">
         </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
         <childnode refid="88" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-      </node>
-      <node id="85">
-        <label>include/endstone/event/actor/actor_explode_event.h</label>
-        <link refid="actor__explode__event_8h_source"/>
-      </node>
-      <node id="22">
-        <label>include/endstone/event/actor/actor_knockback_event.h</label>
-        <link refid="actor__knockback__event_8h_source"/>
-      </node>
-      <node id="5">
-        <label>include/endstone/event/actor/actor_pickup_item_event.h</label>
-        <link refid="actor__pickup__item__event_8h_source"/>
-      </node>
-      <node id="86">
-        <label>include/endstone/event/actor/actor_remove_event.h</label>
-        <link refid="actor__remove__event_8h_source"/>
-      </node>
-      <node id="87">
-        <label>include/endstone/event/actor/actor_spawn_event.h</label>
-        <link refid="actor__spawn__event_8h_source"/>
-      </node>
-      <node id="88">
-        <label>include/endstone/event/actor/actor_teleport_event.h</label>
-        <link refid="actor__teleport__event_8h_source"/>
-      </node>
-      <node id="23">
-        <label>include/endstone/event/actor/actor_toggle_glide_event.h</label>
-        <link refid="actor__toggle__glide__event_8h_source"/>
-      </node>
-      <node id="24">
-        <label>include/endstone/event/actor/actor_toggle_swim_event.h</label>
-        <link refid="actor__toggle__swim__event_8h_source"/>
-      </node>
-      <node id="20">
-        <label>include/endstone/event/actor/player_death_event.h</label>
-        <link refid="player__death__event_8h_source"/>
-      </node>
-      <node id="115">
-        <label>include/endstone/event/block/block_break_event.h</label>
-        <link refid="block__break__event_8h_source"/>
-      </node>
-      <node id="116">
-        <label>include/endstone/event/block/block_cook_event.h</label>
-        <link refid="block__cook__event_8h_source"/>
-      </node>
-      <node id="114">
-        <label>include/endstone/event/block/block_event.h</label>
-        <link refid="block__event_8h_source"/>
-        <childnode refid="115" relation="include">
-        </childnode>
-        <childnode refid="116" relation="include">
-        </childnode>
-        <childnode refid="117" relation="include">
-        </childnode>
-        <childnode refid="118" relation="include">
-        </childnode>
-        <childnode refid="119" relation="include">
-        </childnode>
-        <childnode refid="121" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="124" relation="include">
-        </childnode>
-      </node>
-      <node id="117">
-        <label>include/endstone/event/block/block_explode_event.h</label>
-        <link refid="block__explode__event_8h_source"/>
-      </node>
-      <node id="120">
-        <label>include/endstone/event/block/block_form_event.h</label>
-        <link refid="block__form__event_8h_source"/>
-      </node>
-      <node id="118">
-        <label>include/endstone/event/block/block_from_to_event.h</label>
-        <link refid="block__from__to__event_8h_source"/>
-      </node>
-      <node id="119">
-        <label>include/endstone/event/block/block_grow_event.h</label>
-        <link refid="block__grow__event_8h_source"/>
-        <childnode refid="120" relation="include">
-        </childnode>
-      </node>
-      <node id="121">
-        <label>include/endstone/event/block/block_piston_event.h</label>
-        <link refid="block__piston__event_8h_source"/>
-        <childnode refid="122" relation="include">
-        </childnode>
-        <childnode refid="123" relation="include">
-        </childnode>
-      </node>
-      <node id="122">
-        <label>include/endstone/event/block/block_piston_extend_event.h</label>
-        <link refid="block__piston__extend__event_8h_source"/>
-      </node>
-      <node id="123">
-        <label>include/endstone/event/block/block_piston_retract_event.h</label>
-        <link refid="block__piston__retract__event_8h_source"/>
-      </node>
-      <node id="26">
-        <label>include/endstone/event/block/block_place_event.h</label>
-        <link refid="block__place__event_8h_source"/>
-      </node>
-      <node id="89">
-        <label>include/endstone/event/block/cauldron_level_change_event.h</label>
-        <link refid="cauldron__level__change__event_8h_source"/>
-      </node>
-      <node id="124">
-        <label>include/endstone/event/block/leaves_decay_event.h</label>
-        <link refid="leaves__decay__event_8h_source"/>
-      </node>
-      <node id="9">
-        <label>include/endstone/event/chunk/chunk_event.h</label>
-        <link refid="chunk__event_8h_source"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="10">
-        <label>include/endstone/event/chunk/chunk_load_event.h</label>
-        <link refid="chunk__load__event_8h_source"/>
-      </node>
-      <node id="11">
-        <label>include/endstone/event/chunk/chunk_unload_event.h</label>
-        <link refid="chunk__unload__event_8h_source"/>
-      </node>
-      <node id="27">
-        <label>include/endstone/event/enchantment/enchant_item_event.h</label>
-        <link refid="enchant__item__event_8h_source"/>
-      </node>
-      <node id="28">
-        <label>include/endstone/event/enchantment/prepare_item_enchant_event.h</label>
-        <link refid="prepare__item__enchant__event_8h_source"/>
-      </node>
-      <node id="29">
-        <label>include/endstone/event/inventory/inventory_close_event.h</label>
-        <link refid="inventory__close__event_8h_source"/>
-      </node>
-      <node id="30">
-        <label>include/endstone/event/inventory/inventory_interact_event.h</label>
-        <link refid="inventory__interact__event_8h_source"/>
-      </node>
-      <node id="31">
-        <label>include/endstone/event/inventory/inventory_open_event.h</label>
-        <link refid="inventory__open__event_8h_source"/>
-      </node>
-      <node id="8">
-        <label>include/endstone/event/level/dimension_event.h</label>
-        <link refid="dimension__event_8h_source"/>
-        <childnode refid="9" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-      </node>
-      <node id="12">
-        <label>include/endstone/event/level/dimension_load_event.h</label>
-        <link refid="dimension__load__event_8h_source"/>
-      </node>
-      <node id="14">
-        <label>include/endstone/event/level/level_event.h</label>
-        <link refid="level__event_8h_source"/>
-        <childnode refid="8" relation="include">
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
         </childnode>
       </node>
-      <node id="33">
-        <label>include/endstone/event/player/player_arm_swing_event.h</label>
-        <link refid="player__arm__swing__event_8h_source"/>
-      </node>
-      <node id="52">
-        <label>include/endstone/event/player/player_armor_stand_manipulate_event.h</label>
-        <link refid="player__armor__stand__manipulate__event_8h_source"/>
-      </node>
-      <node id="34">
-        <label>include/endstone/event/player/player_bed_enter_event.h</label>
-        <link refid="player__bed__enter__event_8h_source"/>
-      </node>
-      <node id="35">
-        <label>include/endstone/event/player/player_bed_leave_event.h</label>
-        <link refid="player__bed__leave__event_8h_source"/>
-      </node>
-      <node id="36">
-        <label>include/endstone/event/player/player_bucket_actor_event.h</label>
-        <link refid="player__bucket__actor__event_8h_source"/>
-      </node>
-      <node id="38">
-        <label>include/endstone/event/player/player_bucket_empty_event.h</label>
-        <link refid="player__bucket__empty__event_8h_source"/>
-      </node>
-      <node id="37">
-        <label>include/endstone/event/player/player_bucket_event.h</label>
-        <link refid="player__bucket__event_8h_source"/>
-        <childnode refid="38" relation="include">
+      <node id="86">
+        <label>include/endstone/block/block_state.h</label>
+        <link refid="block__state_8h_source"/>
+        <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-      </node>
-      <node id="39">
-        <label>include/endstone/event/player/player_bucket_fill_event.h</label>
-        <link refid="player__bucket__fill__event_8h_source"/>
-      </node>
-      <node id="40">
-        <label>include/endstone/event/player/player_chat_event.h</label>
-        <link refid="player__chat__event_8h_source"/>
-      </node>
-      <node id="41">
-        <label>include/endstone/event/player/player_command_event.h</label>
-        <link refid="player__command__event_8h_source"/>
-      </node>
-      <node id="42">
-        <label>include/endstone/event/player/player_craft_item_event.h</label>
-        <link refid="player__craft__item__event_8h_source"/>
-      </node>
-      <node id="43">
-        <label>include/endstone/event/player/player_dimension_change_event.h</label>
-        <link refid="player__dimension__change__event_8h_source"/>
-      </node>
-      <node id="44">
-        <label>include/endstone/event/player/player_drop_item_event.h</label>
-        <link refid="player__drop__item__event_8h_source"/>
       </node>
       <node id="45">
-        <label>include/endstone/event/player/player_edit_book_event.h</label>
-        <link refid="player__edit__book__event_8h_source"/>
+        <label>include/endstone/block/block_type.h</label>
+        <link refid="block__type_8h_source"/>
       </node>
-      <node id="46">
-        <label>include/endstone/event/player/player_emote_event.h</label>
-        <link refid="player__emote__event_8h_source"/>
+      <node id="87">
+        <label>include/endstone/command/block_command_sender.h</label>
+        <link refid="block__command__sender_8h_source"/>
       </node>
-      <node id="32">
-        <label>include/endstone/event/player/player_event.h</label>
-        <link refid="player__event_8h_source"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="53" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
+      <node id="36">
+        <label>include/endstone/command/plugin_command.h</label>
+        <link refid="plugin__command_8h_source"/>
+      </node>
+      <node id="62">
+        <label>include/endstone/damage/damage_source.h</label>
+        <link refid="damage__source_8h_source"/>
+        <childnode refid="63" relation="include">
         </childnode>
         <childnode refid="64" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+      </node>
+      <node id="46">
+        <label>include/endstone/enchantments/enchantment.h</label>
+        <link refid="enchantment_8h_source"/>
+        <childnode refid="47" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>include/endstone/event/actor/actor_damage_event.h</label>
+        <link refid="actor__damage__event_8h_source"/>
+      </node>
+      <node id="64">
+        <label>include/endstone/event/actor/actor_death_event.h</label>
+        <link refid="actor__death__event_8h_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>include/endstone/event/actor/actor_event.h</label>
+        <link refid="actor__event_8h_source"/>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
         </childnode>
         <childnode refid="66" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="67" relation="include">
         </childnode>
@@ -535,8 +145,322 @@
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
-        <childnode refid="70" relation="include">
+      </node>
+      <node id="66">
+        <label>include/endstone/event/actor/actor_explode_event.h</label>
+        <link refid="actor__explode__event_8h_source"/>
+      </node>
+      <node id="7">
+        <label>include/endstone/event/actor/actor_knockback_event.h</label>
+        <link refid="actor__knockback__event_8h_source"/>
+      </node>
+      <node id="67">
+        <label>include/endstone/event/actor/actor_remove_event.h</label>
+        <link refid="actor__remove__event_8h_source"/>
+      </node>
+      <node id="68">
+        <label>include/endstone/event/actor/actor_spawn_event.h</label>
+        <link refid="actor__spawn__event_8h_source"/>
+      </node>
+      <node id="69">
+        <label>include/endstone/event/actor/actor_teleport_event.h</label>
+        <link refid="actor__teleport__event_8h_source"/>
+      </node>
+      <node id="11">
+        <label>include/endstone/event/actor/player_death_event.h</label>
+        <link refid="player__death__event_8h_source"/>
+      </node>
+      <node id="89">
+        <label>include/endstone/event/block/block_break_event.h</label>
+        <link refid="block__break__event_8h_source"/>
+      </node>
+      <node id="50">
+        <label>include/endstone/event/block/block_cook_event.h</label>
+        <link refid="block__cook__event_8h_source"/>
+      </node>
+      <node id="88">
+        <label>include/endstone/event/block/block_event.h</label>
+        <link refid="block__event_8h_source"/>
+        <childnode refid="89" relation="include">
         </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>include/endstone/event/block/block_explode_event.h</label>
+        <link refid="block__explode__event_8h_source"/>
+      </node>
+      <node id="93">
+        <label>include/endstone/event/block/block_form_event.h</label>
+        <link refid="block__form__event_8h_source"/>
+      </node>
+      <node id="91">
+        <label>include/endstone/event/block/block_from_to_event.h</label>
+        <link refid="block__from__to__event_8h_source"/>
+      </node>
+      <node id="92">
+        <label>include/endstone/event/block/block_grow_event.h</label>
+        <link refid="block__grow__event_8h_source"/>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="94">
+        <label>include/endstone/event/block/block_piston_event.h</label>
+        <link refid="block__piston__event_8h_source"/>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+      </node>
+      <node id="95">
+        <label>include/endstone/event/block/block_piston_extend_event.h</label>
+        <link refid="block__piston__extend__event_8h_source"/>
+      </node>
+      <node id="96">
+        <label>include/endstone/event/block/block_piston_retract_event.h</label>
+        <link refid="block__piston__retract__event_8h_source"/>
+      </node>
+      <node id="9">
+        <label>include/endstone/event/block/block_place_event.h</label>
+        <link refid="block__place__event_8h_source"/>
+      </node>
+      <node id="97">
+        <label>include/endstone/event/block/leaves_decay_event.h</label>
+        <link refid="leaves__decay__event_8h_source"/>
+      </node>
+      <node id="54">
+        <label>include/endstone/event/chunk/chunk_event.h</label>
+        <link refid="chunk__event_8h_source"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>include/endstone/event/chunk/chunk_load_event.h</label>
+        <link refid="chunk__load__event_8h_source"/>
+      </node>
+      <node id="56">
+        <label>include/endstone/event/chunk/chunk_unload_event.h</label>
+        <link refid="chunk__unload__event_8h_source"/>
+      </node>
+      <node id="37">
+        <label>include/endstone/event/event_handler.h</label>
+        <link refid="event__handler_8h_source"/>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>include/endstone/event/handler_list.h</label>
+        <link refid="handler__list_8h_source"/>
+      </node>
+      <node id="53">
+        <label>include/endstone/event/level/dimension_event.h</label>
+        <link refid="dimension__event_8h_source"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>include/endstone/event/level/level_event.h</label>
+        <link refid="level__event_8h_source"/>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>include/endstone/event/player/player_bed_enter_event.h</label>
+        <link refid="player__bed__enter__event_8h_source"/>
+      </node>
+      <node id="13">
+        <label>include/endstone/event/player/player_bed_leave_event.h</label>
+        <link refid="player__bed__leave__event_8h_source"/>
+      </node>
+      <node id="14">
+        <label>include/endstone/event/player/player_chat_event.h</label>
+        <link refid="player__chat__event_8h_source"/>
+      </node>
+      <node id="15">
+        <label>include/endstone/event/player/player_command_event.h</label>
+        <link refid="player__command__event_8h_source"/>
+      </node>
+      <node id="16">
+        <label>include/endstone/event/player/player_dimension_change_event.h</label>
+        <link refid="player__dimension__change__event_8h_source"/>
+      </node>
+      <node id="17">
+        <label>include/endstone/event/player/player_drop_item_event.h</label>
+        <link refid="player__drop__item__event_8h_source"/>
+      </node>
+      <node id="18">
+        <label>include/endstone/event/player/player_emote_event.h</label>
+        <link refid="player__emote__event_8h_source"/>
+      </node>
+      <node id="10">
+        <label>include/endstone/event/player/player_event.h</label>
+        <link refid="player__event_8h_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>include/endstone/event/player/player_game_mode_change_event.h</label>
+        <link refid="player__game__mode__change__event_8h_source"/>
+      </node>
+      <node id="20">
+        <label>include/endstone/event/player/player_interact_actor_event.h</label>
+        <link refid="player__interact__actor__event_8h_source"/>
+      </node>
+      <node id="21">
+        <label>include/endstone/event/player/player_interact_event.h</label>
+        <link refid="player__interact__event_8h_source"/>
+      </node>
+      <node id="22">
+        <label>include/endstone/event/player/player_item_consume_event.h</label>
+        <link refid="player__item__consume__event_8h_source"/>
+      </node>
+      <node id="23">
+        <label>include/endstone/event/player/player_item_held_event.h</label>
+        <link refid="player__item__held__event_8h_source"/>
+      </node>
+      <node id="24">
+        <label>include/endstone/event/player/player_join_event.h</label>
+        <link refid="player__join__event_8h_source"/>
+      </node>
+      <node id="28">
+        <label>include/endstone/event/player/player_jump_event.h</label>
+        <link refid="player__jump__event_8h_source"/>
+      </node>
+      <node id="25">
+        <label>include/endstone/event/player/player_kick_event.h</label>
+        <link refid="player__kick__event_8h_source"/>
+      </node>
+      <node id="26">
+        <label>include/endstone/event/player/player_login_event.h</label>
+        <link refid="player__login__event_8h_source"/>
+      </node>
+      <node id="27">
+        <label>include/endstone/event/player/player_move_event.h</label>
+        <link refid="player__move__event_8h_source"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>include/endstone/event/player/player_pickup_item_event.h</label>
+        <link refid="player__pickup__item__event_8h_source"/>
+      </node>
+      <node id="30">
+        <label>include/endstone/event/player/player_portal_event.h</label>
+        <link refid="player__portal__event_8h_source"/>
+      </node>
+      <node id="31">
+        <label>include/endstone/event/player/player_quit_event.h</label>
+        <link refid="player__quit__event_8h_source"/>
+      </node>
+      <node id="32">
+        <label>include/endstone/event/player/player_respawn_event.h</label>
+        <link refid="player__respawn__event_8h_source"/>
+      </node>
+      <node id="33">
+        <label>include/endstone/event/player/player_skin_change_event.h</label>
+        <link refid="player__skin__change__event_8h_source"/>
+      </node>
+      <node id="29">
+        <label>include/endstone/event/player/player_teleport_event.h</label>
+        <link refid="player__teleport__event_8h_source"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>include/endstone/event/server/broadcast_message_event.h</label>
+        <link refid="broadcast__message__event_8h_source"/>
+      </node>
+      <node id="72">
+        <label>include/endstone/event/server/map_initialize_event.h</label>
+        <link refid="map__initialize__event_8h_source"/>
+      </node>
+      <node id="73">
+        <label>include/endstone/event/server/packet_receive_event.h</label>
+        <link refid="packet__receive__event_8h_source"/>
+      </node>
+      <node id="74">
+        <label>include/endstone/event/server/packet_send_event.h</label>
+        <link refid="packet__send__event_8h_source"/>
+      </node>
+      <node id="39">
+        <label>include/endstone/event/server/plugin_disable_event.h</label>
+        <link refid="plugin__disable__event_8h_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>include/endstone/event/server/plugin_enable_event.h</label>
+        <link refid="plugin__enable__event_8h_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>include/endstone/event/server/script_message_event.h</label>
+        <link refid="script__message__event_8h_source"/>
+      </node>
+      <node id="76">
+        <label>include/endstone/event/server/server_command_event.h</label>
+        <link refid="server__command__event_8h_source"/>
+      </node>
+      <node id="70">
+        <label>include/endstone/event/server/server_event.h</label>
+        <link refid="server__event_8h_source"/>
         <childnode refid="71" relation="include">
         </childnode>
         <childnode refid="72" relation="include">
@@ -544,6 +468,10 @@
         <childnode refid="73" relation="include">
         </childnode>
         <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="75" relation="include">
         </childnode>
@@ -554,248 +482,118 @@
         <childnode refid="78" relation="include">
         </childnode>
       </node>
-      <node id="47">
-        <label>include/endstone/event/player/player_exp_change_event.h</label>
-        <link refid="player__exp__change__event_8h_source"/>
-      </node>
-      <node id="48">
-        <label>include/endstone/event/player/player_game_mode_change_event.h</label>
-        <link refid="player__game__mode__change__event_8h_source"/>
-      </node>
-      <node id="49">
-        <label>include/endstone/event/player/player_hide_actor_event.h</label>
-        <link refid="player__hide__actor__event_8h_source"/>
-      </node>
-      <node id="50">
-        <label>include/endstone/event/player/player_input_event.h</label>
-        <link refid="player__input__event_8h_source"/>
-      </node>
-      <node id="51">
-        <label>include/endstone/event/player/player_interact_actor_event.h</label>
-        <link refid="player__interact__actor__event_8h_source"/>
-        <childnode refid="52" relation="include">
-        </childnode>
-      </node>
-      <node id="53">
-        <label>include/endstone/event/player/player_interact_event.h</label>
-        <link refid="player__interact__event_8h_source"/>
-      </node>
-      <node id="54">
-        <label>include/endstone/event/player/player_item_consume_event.h</label>
-        <link refid="player__item__consume__event_8h_source"/>
-      </node>
-      <node id="55">
-        <label>include/endstone/event/player/player_item_held_event.h</label>
-        <link refid="player__item__held__event_8h_source"/>
-      </node>
-      <node id="56">
-        <label>include/endstone/event/player/player_join_event.h</label>
-        <link refid="player__join__event_8h_source"/>
-      </node>
-      <node id="61">
-        <label>include/endstone/event/player/player_jump_event.h</label>
-        <link refid="player__jump__event_8h_source"/>
-      </node>
-      <node id="57">
-        <label>include/endstone/event/player/player_kick_event.h</label>
-        <link refid="player__kick__event_8h_source"/>
-      </node>
-      <node id="58">
-        <label>include/endstone/event/player/player_level_change_event.h</label>
-        <link refid="player__level__change__event_8h_source"/>
-      </node>
-      <node id="59">
-        <label>include/endstone/event/player/player_login_event.h</label>
-        <link refid="player__login__event_8h_source"/>
-      </node>
-      <node id="60">
-        <label>include/endstone/event/player/player_move_event.h</label>
-        <link refid="player__move__event_8h_source"/>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-      </node>
-      <node id="64">
-        <label>include/endstone/event/player/player_open_sign_event.h</label>
-        <link refid="player__open__sign__event_8h_source"/>
-      </node>
-      <node id="65">
-        <label>include/endstone/event/player/player_pickup_arrow_event.h</label>
-        <link refid="player__pickup__arrow__event_8h_source"/>
-      </node>
-      <node id="66">
-        <label>include/endstone/event/player/player_pickup_experience_event.h</label>
-        <link refid="player__pickup__experience__event_8h_source"/>
-      </node>
-      <node id="6">
-        <label>include/endstone/event/player/player_pickup_item_event.h</label>
-        <link refid="player__pickup__item__event_8h_source"/>
-      </node>
-      <node id="63">
-        <label>include/endstone/event/player/player_portal_event.h</label>
-        <link refid="player__portal__event_8h_source"/>
-      </node>
-      <node id="67">
-        <label>include/endstone/event/player/player_quit_event.h</label>
-        <link refid="player__quit__event_8h_source"/>
-      </node>
-      <node id="68">
-        <label>include/endstone/event/player/player_recipe_book_settings_change_event.h</label>
-        <link refid="player__recipe__book__settings__change__event_8h_source"/>
-      </node>
-      <node id="69">
-        <label>include/endstone/event/player/player_respawn_event.h</label>
-        <link refid="player__respawn__event_8h_source"/>
-      </node>
-      <node id="70">
-        <label>include/endstone/event/player/player_riptide_event.h</label>
-        <link refid="player__riptide__event_8h_source"/>
-      </node>
-      <node id="71">
-        <label>include/endstone/event/player/player_set_spawn_event.h</label>
-        <link refid="player__set__spawn__event_8h_source"/>
-      </node>
-      <node id="72">
-        <label>include/endstone/event/player/player_shear_actor_event.h</label>
-        <link refid="player__shear__actor__event_8h_source"/>
-      </node>
-      <node id="73">
-        <label>include/endstone/event/player/player_show_actor_event.h</label>
-        <link refid="player__show__actor__event_8h_source"/>
-      </node>
-      <node id="74">
-        <label>include/endstone/event/player/player_skin_change_event.h</label>
-        <link refid="player__skin__change__event_8h_source"/>
-      </node>
-      <node id="62">
-        <label>include/endstone/event/player/player_teleport_event.h</label>
-        <link refid="player__teleport__event_8h_source"/>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="75">
-        <label>include/endstone/event/player/player_toggle_crawl_event.h</label>
-        <link refid="player__toggle__crawl__event_8h_source"/>
-      </node>
-      <node id="76">
-        <label>include/endstone/event/player/player_toggle_flight_event.h</label>
-        <link refid="player__toggle__flight__event_8h_source"/>
-      </node>
       <node id="77">
-        <label>include/endstone/event/player/player_toggle_sneak_event.h</label>
-        <link refid="player__toggle__sneak__event_8h_source"/>
-      </node>
-      <node id="78">
-        <label>include/endstone/event/player/player_toggle_sprint_event.h</label>
-        <link refid="player__toggle__sprint__event_8h_source"/>
-      </node>
-      <node id="91">
-        <label>include/endstone/event/server/broadcast_message_event.h</label>
-        <link refid="broadcast__message__event_8h_source"/>
-      </node>
-      <node id="92">
-        <label>include/endstone/event/server/map_initialize_event.h</label>
-        <link refid="map__initialize__event_8h_source"/>
-      </node>
-      <node id="93">
-        <label>include/endstone/event/server/packet_receive_event.h</label>
-        <link refid="packet__receive__event_8h_source"/>
-      </node>
-      <node id="94">
-        <label>include/endstone/event/server/packet_send_event.h</label>
-        <link refid="packet__send__event_8h_source"/>
-      </node>
-      <node id="95">
-        <label>include/endstone/event/server/plugin_disable_event.h</label>
-        <link refid="plugin__disable__event_8h_source"/>
-        <childnode refid="96" relation="include">
-        </childnode>
-      </node>
-      <node id="97">
-        <label>include/endstone/event/server/plugin_enable_event.h</label>
-        <link refid="plugin__enable__event_8h_source"/>
-        <childnode refid="96" relation="include">
-        </childnode>
-      </node>
-      <node id="98">
-        <label>include/endstone/event/server/script_message_event.h</label>
-        <link refid="script__message__event_8h_source"/>
-      </node>
-      <node id="99">
-        <label>include/endstone/event/server/server_command_event.h</label>
-        <link refid="server__command__event_8h_source"/>
-      </node>
-      <node id="90">
-        <label>include/endstone/event/server/server_event.h</label>
-        <link refid="server__event_8h_source"/>
-        <childnode refid="91" relation="include">
-        </childnode>
-        <childnode refid="92" relation="include">
-        </childnode>
-        <childnode refid="93" relation="include">
-        </childnode>
-        <childnode refid="94" relation="include">
-        </childnode>
-        <childnode refid="95" relation="include">
-        </childnode>
-        <childnode refid="97" relation="include">
-        </childnode>
-        <childnode refid="98" relation="include">
-        </childnode>
-        <childnode refid="99" relation="include">
-        </childnode>
-        <childnode refid="100" relation="include">
-        </childnode>
-        <childnode refid="101" relation="include">
-        </childnode>
-      </node>
-      <node id="100">
         <label>include/endstone/event/server/server_list_ping_event.h</label>
         <link refid="server__list__ping__event_8h_source"/>
       </node>
-      <node id="101">
+      <node id="78">
         <label>include/endstone/event/server/server_load_event.h</label>
         <link refid="server__load__event_8h_source"/>
       </node>
-      <node id="16">
+      <node id="83">
         <label>include/endstone/event/weather/thunder_change_event.h</label>
         <link refid="thunder__change__event_8h_source"/>
       </node>
-      <node id="17">
+      <node id="84">
         <label>include/endstone/event/weather/weather_change_event.h</label>
         <link refid="weather__change__event_8h_source"/>
       </node>
-      <node id="15">
+      <node id="82">
         <label>include/endstone/event/weather/weather_event.h</label>
         <link refid="weather__event_8h_source"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>include/endstone/inventory/item_factory.h</label>
+        <link refid="item__factory_8h_source"/>
+      </node>
+      <node id="49">
+        <label>include/endstone/inventory/item_stack.h</label>
+        <link refid="item__stack_8h_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
       </node>
-      <node id="102">
+      <node id="61">
+        <label>include/endstone/inventory/item_type.h</label>
+        <link refid="item__type_8h_source"/>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>include/endstone/inventory/meta/book_meta.h</label>
+        <link refid="book__meta_8h_source"/>
+      </node>
+      <node id="57">
+        <label>include/endstone/inventory/meta/crossbow_meta.h</label>
+        <link refid="crossbow__meta_8h_source"/>
+      </node>
+      <node id="47">
+        <label>include/endstone/inventory/meta/item_meta.h</label>
+        <link refid="item__meta_8h_source"/>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>include/endstone/inventory/meta/map_meta.h</label>
+        <link refid="map__meta_8h_source"/>
+      </node>
+      <node id="59">
+        <label>include/endstone/inventory/meta/writable_book_meta.h</label>
+        <link refid="writable__book__meta_8h_source"/>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>include/endstone/inventory/recipe.h</label>
+        <link refid="recipe_8h_source"/>
+      </node>
+      <node id="79">
         <label>include/endstone/level/chunk.h</label>
         <link refid="chunk_8h_source"/>
-        <childnode refid="9" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
       </node>
-      <node id="7">
+      <node id="52">
         <label>include/endstone/level/dimension.h</label>
         <link refid="dimension_8h_source"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="80">
         <label>include/endstone/level/level.h</label>
         <link refid="level_8h_source"/>
-        <childnode refid="14" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -803,40 +601,74 @@
         <link refid="location_8h_source"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="103" relation="include">
-        </childnode>
         <childnode refid="85" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="66" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="25">
-        <label>include/endstone/player.h</label>
-        <link refid="player_8h_source"/>
-        <childnode refid="26" relation="include">
+        <childnode refid="69" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
+      </node>
+      <node id="8">
+        <label>include/endstone/player.h</label>
+        <link refid="player_8h_source"/>
+        <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
-      <node id="96">
+      <node id="35">
+        <label>include/endstone/plugin/plugin.h</label>
+        <link refid="plugin_8h_source"/>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
         <label>include/endstone/plugin/plugin_loader.h</label>
         <link refid="plugin__loader_8h_source"/>
+      </node>
+      <node id="44">
+        <label>include/endstone/registry.h</label>
+        <link refid="registry_8h_source"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>include/endstone/scheduler/scheduler.h</label>
+        <link refid="scheduler_8h_source"/>
+      </node>
+      <node id="42">
+        <label>include/endstone/scheduler/task.h</label>
+        <link refid="task_8h_source"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>include/endstone/server.h</label>
+        <link refid="server_8h_source"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>include/endstone/util/vector.h</label>
@@ -876,54 +708,54 @@
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceendstone" kindref="compound">endstone</ref><sp/>{</highlight></codeline>
 <codeline lineno="23"><highlight class="normal"></highlight></codeline>
-<codeline lineno="27" refid="classendstone_1_1Vector" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>{</highlight></codeline>
+<codeline lineno="27" refid="classendstone_1_1Vector" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>{</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="32" refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="33"><highlight class="normal"></highlight></codeline>
 <codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;std::convertible_to&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="normal">&gt;<sp/>T&gt;</highlight></codeline>
-<codeline lineno="42" refid="classendstone_1_1Vector_1a17879333a2378988fcdfe405036caefa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a17879333a2378988fcdfe405036caefa" kindref="member">Vector</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">T</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>,<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">T</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>,<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">T</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>)<sp/>:<sp/>x_(<ref refid="classendstone_1_1Identifier" kindref="compound">static_cast</ref>&lt;<ref refid="classendstone_1_1Identifier" kindref="compound">float</ref>&gt;(<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>)),<sp/>y_(<ref refid="classendstone_1_1Identifier" kindref="compound">static_cast</ref>&lt;<ref refid="classendstone_1_1Identifier" kindref="compound">float</ref>&gt;(<ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>)),<sp/>z_(<ref refid="classendstone_1_1Identifier" kindref="compound">static_cast</ref>&lt;<ref refid="classendstone_1_1Identifier" kindref="compound">float</ref>&gt;(<ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>))</highlight></codeline>
+<codeline lineno="42" refid="classendstone_1_1Vector_1a17879333a2378988fcdfe405036caefa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a17879333a2378988fcdfe405036caefa" kindref="member">Vector</ref>(T<sp/>x,<sp/>T<sp/>y,<sp/>T<sp/>z)<sp/>:<sp/>x_(static_cast&lt;float&gt;(x)),<sp/>y_(static_cast&lt;float&gt;(y)),<sp/>z_(static_cast&lt;float&gt;(z))</highlight></codeline>
 <codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>(<ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;operator=(<ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;other)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>(<ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;&amp;other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;other)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;operator=(<ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;&amp;other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"></highlight></codeline>
-<codeline lineno="56" refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>x_;<sp/>}</highlight></codeline>
+<codeline lineno="56" refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>x_;<sp/>}</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
 <codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;std::convertible_to&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="normal">&gt;<sp/>T&gt;</highlight></codeline>
-<codeline lineno="65" refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">T</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>)</highlight></codeline>
+<codeline lineno="65" refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(T<sp/>x)</highlight></codeline>
 <codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(x);</highlight></codeline>
 <codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="70"><highlight class="normal"></highlight></codeline>
-<codeline lineno="76" refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>y_;<sp/>}</highlight></codeline>
+<codeline lineno="76" refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>y_;<sp/>}</highlight></codeline>
 <codeline lineno="77"><highlight class="normal"></highlight></codeline>
 <codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;std::convertible_to&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="normal">&gt;<sp/>T&gt;</highlight></codeline>
-<codeline lineno="85" refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" kindref="member">setY</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">T</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>)</highlight></codeline>
+<codeline lineno="85" refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" kindref="member">setY</ref>(T<sp/>y)</highlight></codeline>
 <codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(y);</highlight></codeline>
 <codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="96" refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>z_;<sp/>}</highlight></codeline>
+<codeline lineno="96" refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>z_;<sp/>}</highlight></codeline>
 <codeline lineno="97"><highlight class="normal"></highlight></codeline>
 <codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;std::convertible_to&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="normal">&gt;<sp/>T&gt;</highlight></codeline>
-<codeline lineno="105" refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" kindref="member">setZ</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">T</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>)</highlight></codeline>
+<codeline lineno="105" refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" kindref="member">setZ</ref>(T<sp/>z)</highlight></codeline>
 <codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">float</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(z);</highlight></codeline>
 <codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="110"><highlight class="normal"></highlight></codeline>
-<codeline lineno="116" refid="classendstone_1_1Vector_1adac00ea988bf21097fdb12bf7b249663" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1adac00ea988bf21097fdb12bf7b249663" kindref="member">getBlockX</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::floor(x_));<sp/>}</highlight></codeline>
+<codeline lineno="116" refid="classendstone_1_1Vector_1adac00ea988bf21097fdb12bf7b249663" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1adac00ea988bf21097fdb12bf7b249663" kindref="member">getBlockX</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::floor(x_));<sp/>}</highlight></codeline>
 <codeline lineno="117"><highlight class="normal"></highlight></codeline>
-<codeline lineno="123" refid="classendstone_1_1Vector_1a8b94ba16b189f220722d2c1c4a07c57d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a8b94ba16b189f220722d2c1c4a07c57d" kindref="member">getBlockY</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::floor(y_));<sp/>}</highlight></codeline>
+<codeline lineno="123" refid="classendstone_1_1Vector_1a8b94ba16b189f220722d2c1c4a07c57d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a8b94ba16b189f220722d2c1c4a07c57d" kindref="member">getBlockY</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::floor(y_));<sp/>}</highlight></codeline>
 <codeline lineno="124"><highlight class="normal"></highlight></codeline>
-<codeline lineno="130" refid="classendstone_1_1Vector_1ad04cbacaf9f9f2e59a8690469c368450" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad04cbacaf9f9f2e59a8690469c368450" kindref="member">getBlockZ</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::floor(z_));<sp/>}</highlight></codeline>
+<codeline lineno="130" refid="classendstone_1_1Vector_1ad04cbacaf9f9f2e59a8690469c368450" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad04cbacaf9f9f2e59a8690469c368450" kindref="member">getBlockZ</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::floor(z_));<sp/>}</highlight></codeline>
 <codeline lineno="131"><highlight class="normal"></highlight></codeline>
-<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>operator+(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{x_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_,<sp/>y_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_,<sp/>z_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_};<sp/>}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>operator+(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{x_<sp/>+<sp/>other.x_,<sp/>y_<sp/>+<sp/>other.y_,<sp/>z_<sp/>+<sp/>other.z_};<sp/>}</highlight></codeline>
 <codeline lineno="133"><highlight class="normal"></highlight></codeline>
 <codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>operator-(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{x_<sp/>-<sp/>other.x_,<sp/>y_<sp/>-<sp/>other.y_,<sp/>z_<sp/>-<sp/>other.z_};<sp/>}</highlight></codeline>
 <codeline lineno="135"><highlight class="normal"></highlight></codeline>
@@ -1032,74 +864,74 @@
 <codeline lineno="238"><highlight class="normal"></highlight></codeline>
 <codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>operator!=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>!(*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>==<sp/>other);<sp/>}</highlight></codeline>
 <codeline lineno="240"><highlight class="normal"></highlight></codeline>
-<codeline lineno="246" refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::sqrt(<ref refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" kindref="member">lengthSquared</ref>());<sp/>}</highlight></codeline>
+<codeline lineno="246" refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::sqrt(<ref refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" kindref="member">lengthSquared</ref>());<sp/>}</highlight></codeline>
 <codeline lineno="247"><highlight class="normal"></highlight></codeline>
-<codeline lineno="253" refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" kindref="member">lengthSquared</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(x_<sp/>*<sp/>x_)<sp/>+<sp/>(y_<sp/>*<sp/>y_)<sp/>+<sp/>(z_<sp/>*<sp/>z_);<sp/>}</highlight></codeline>
+<codeline lineno="253" refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" kindref="member">lengthSquared</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(x_<sp/>*<sp/>x_)<sp/>+<sp/>(y_<sp/>*<sp/>y_)<sp/>+<sp/>(z_<sp/>*<sp/>z_);<sp/>}</highlight></codeline>
 <codeline lineno="254"><highlight class="normal"></highlight></codeline>
-<codeline lineno="261" refid="classendstone_1_1Vector_1a496ea3fa87a3890ab011c9f1c9724309" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a496ea3fa87a3890ab011c9f1c9724309" kindref="member">distance</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::sqrt(<ref refid="classendstone_1_1Vector_1a3c880f6fe455bf2e064c54b408f61ab7" kindref="member">distanceSquared</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>));<sp/>}</highlight></codeline>
+<codeline lineno="261" refid="classendstone_1_1Vector_1a496ea3fa87a3890ab011c9f1c9724309" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a496ea3fa87a3890ab011c9f1c9724309" kindref="member">distance</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::sqrt(<ref refid="classendstone_1_1Vector_1a3c880f6fe455bf2e064c54b408f61ab7" kindref="member">distanceSquared</ref>(other));<sp/>}</highlight></codeline>
 <codeline lineno="262"><highlight class="normal"></highlight></codeline>
-<codeline lineno="269" refid="classendstone_1_1Vector_1a3c880f6fe455bf2e064c54b408f61ab7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a3c880f6fe455bf2e064c54b408f61ab7" kindref="member">distanceSquared</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="269" refid="classendstone_1_1Vector_1a3c880f6fe455bf2e064c54b408f61ab7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a3c880f6fe455bf2e064c54b408f61ab7" kindref="member">distanceSquared</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="270"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((x_<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_)<sp/>*<sp/>(x_<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_))<sp/>+<sp/>((y_<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_)<sp/>*<sp/>(y_<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_))<sp/>+</highlight></codeline>
-<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>((z_<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_)<sp/>*<sp/>(z_<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_));</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((x_<sp/>-<sp/>other.x_)<sp/>*<sp/>(x_<sp/>-<sp/>other.x_))<sp/>+<sp/>((y_<sp/>-<sp/>other.y_)<sp/>*<sp/>(y_<sp/>-<sp/>other.y_))<sp/>+</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>((z_<sp/>-<sp/>other.z_)<sp/>*<sp/>(z_<sp/>-<sp/>other.z_));</highlight></codeline>
 <codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="274"><highlight class="normal"></highlight></codeline>
-<codeline lineno="281" refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="281" refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="282"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">dot_product</ref><sp/>=<sp/>std::clamp(<ref refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" kindref="member">dot</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)<sp/>/<sp/>(<ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>()<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.length()),<sp/>-1.0f,<sp/>1.0f);</highlight></codeline>
-<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::acos(<ref refid="classendstone_1_1Identifier" kindref="compound">dot_product</ref>);</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>dot_product<sp/>=<sp/>std::clamp(<ref refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" kindref="member">dot</ref>(other)<sp/>/<sp/>(<ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>()<sp/>*<sp/>other.<ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>()),<sp/>-1.0f,<sp/>1.0f);</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::acos(dot_product);</highlight></codeline>
 <codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="286"><highlight class="normal"></highlight></codeline>
-<codeline lineno="293" refid="classendstone_1_1Vector_1aaaae2d7af23641afd6a3c2be07b56e32" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1aaaae2d7af23641afd6a3c2be07b56e32" kindref="member">midpoint</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight></codeline>
+<codeline lineno="293" refid="classendstone_1_1Vector_1aaaae2d7af23641afd6a3c2be07b56e32" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1aaaae2d7af23641afd6a3c2be07b56e32" kindref="member">midpoint</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight></codeline>
 <codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/>(x_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_)<sp/>/<sp/>2;</highlight></codeline>
-<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/>(y_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_)<sp/>/<sp/>2;</highlight></codeline>
-<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>=<sp/>(z_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_)<sp/>/<sp/>2;</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/>(x_<sp/>+<sp/>other.x_)<sp/>/<sp/>2;</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/>(y_<sp/>+<sp/>other.y_)<sp/>/<sp/>2;</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>=<sp/>(z_<sp/>+<sp/>other.z_)<sp/>/<sp/>2;</highlight></codeline>
 <codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="300"><highlight class="normal"></highlight></codeline>
-<codeline lineno="307" refid="classendstone_1_1Vector_1a4169c456a0a2e46e294920127e35be4d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/><ref refid="classendstone_1_1Vector_1a4169c456a0a2e46e294920127e35be4d" kindref="member">getMidpoint</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="307" refid="classendstone_1_1Vector_1a4169c456a0a2e46e294920127e35be4d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/><ref refid="classendstone_1_1Vector_1a4169c456a0a2e46e294920127e35be4d" kindref="member">getMidpoint</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="308"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>=<sp/>(x_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_)<sp/>/<sp/>2;</highlight></codeline>
-<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>=<sp/>(y_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_)<sp/>/<sp/>2;</highlight></codeline>
-<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref><sp/>=<sp/>(z_<sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_)<sp/>/<sp/>2;</highlight></codeline>
-<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>,<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>,<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>};</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x<sp/>=<sp/>(x_<sp/>+<sp/>other.x_)<sp/>/<sp/>2;</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>y<sp/>=<sp/>(y_<sp/>+<sp/>other.y_)<sp/>/<sp/>2;</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z<sp/>=<sp/>(z_<sp/>+<sp/>other.z_)<sp/>/<sp/>2;</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{x,<sp/>y,<sp/>z};</highlight></codeline>
 <codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="314"><highlight class="normal"></highlight></codeline>
-<codeline lineno="322" refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" kindref="member">dot</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="322" refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" kindref="member">dot</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="323"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(x_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_)<sp/>+<sp/>(y_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_)<sp/>+<sp/>(z_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_);</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(x_<sp/>*<sp/>other.x_)<sp/>+<sp/>(y_<sp/>*<sp/>other.y_)<sp/>+<sp/>(z_<sp/>*<sp/>other.z_);</highlight></codeline>
 <codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="326"><highlight class="normal"></highlight></codeline>
-<codeline lineno="338" refid="classendstone_1_1Vector_1abda3da0f6fb3eb443f5891000e54e14d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1abda3da0f6fb3eb443f5891000e54e14d" kindref="member">crossProduct</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight></codeline>
+<codeline lineno="338" refid="classendstone_1_1Vector_1abda3da0f6fb3eb443f5891000e54e14d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1abda3da0f6fb3eb443f5891000e54e14d" kindref="member">crossProduct</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight></codeline>
 <codeline lineno="339"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">new_x</ref><sp/>=<sp/>(y_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_)<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_<sp/>*<sp/>z_);</highlight></codeline>
-<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">new_y</ref><sp/>=<sp/>(z_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_)<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_<sp/>*<sp/>x_);</highlight></codeline>
-<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">new_z</ref><sp/>=<sp/>(x_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_)<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_<sp/>*<sp/>y_);</highlight></codeline>
-<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">new_x</ref>;</highlight></codeline>
-<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">new_y</ref>;</highlight></codeline>
-<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">new_z</ref>;</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>new_x<sp/>=<sp/>(y_<sp/>*<sp/>other.z_)<sp/>-<sp/>(other.y_<sp/>*<sp/>z_);</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>new_y<sp/>=<sp/>(z_<sp/>*<sp/>other.x_)<sp/>-<sp/>(other.z_<sp/>*<sp/>x_);</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>new_z<sp/>=<sp/>(x_<sp/>*<sp/>other.y_)<sp/>-<sp/>(other.x_<sp/>*<sp/>y_);</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/>new_x;</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/>new_y;</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>=<sp/>new_z;</highlight></codeline>
 <codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="348"><highlight class="normal"></highlight></codeline>
-<codeline lineno="360" refid="classendstone_1_1Vector_1a02c6c4d72ce3531f554df7a19bcfc552" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/><ref refid="classendstone_1_1Vector_1a02c6c4d72ce3531f554df7a19bcfc552" kindref="member">getCrossProduct</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="360" refid="classendstone_1_1Vector_1a02c6c4d72ce3531f554df7a19bcfc552" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/><ref refid="classendstone_1_1Vector_1a02c6c4d72ce3531f554df7a19bcfc552" kindref="member">getCrossProduct</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;other)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="361"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>=<sp/>(y_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_)<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_<sp/>*<sp/>z_);</highlight></codeline>
-<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>=<sp/>(z_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_)<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.z_<sp/>*<sp/>x_);</highlight></codeline>
-<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref><sp/>=<sp/>(x_<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.y_)<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">other</ref>.x_<sp/>*<sp/>y_);</highlight></codeline>
-<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>,<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>,<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>};</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>x<sp/>=<sp/>(y_<sp/>*<sp/>other.z_)<sp/>-<sp/>(other.y_<sp/>*<sp/>z_);</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>y<sp/>=<sp/>(z_<sp/>*<sp/>other.x_)<sp/>-<sp/>(other.z_<sp/>*<sp/>x_);</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>z<sp/>=<sp/>(x_<sp/>*<sp/>other.y_)<sp/>-<sp/>(other.x_<sp/>*<sp/>y_);</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{x,<sp/>y,<sp/>z};</highlight></codeline>
 <codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="367"><highlight class="normal"></highlight></codeline>
-<codeline lineno="373" refid="classendstone_1_1Vector_1a4ee335f45978f4538c3828f238db4529" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a4ee335f45978f4538c3828f238db4529" kindref="member">normalize</ref>()</highlight></codeline>
+<codeline lineno="373" refid="classendstone_1_1Vector_1a4ee335f45978f4538c3828f238db4529" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a4ee335f45978f4538c3828f238db4529" kindref="member">normalize</ref>()</highlight></codeline>
 <codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">len</ref><sp/>=<sp/><ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>();</highlight></codeline>
-<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>/=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">len</ref>;</highlight></codeline>
-<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>/=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">len</ref>;</highlight></codeline>
-<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>/=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">len</ref>;</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>len<sp/>=<sp/><ref refid="classendstone_1_1Vector_1a6fcb3db759e3d9b99509819223fdda36" kindref="member">length</ref>();</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>/=<sp/>len;</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>/=<sp/>len;</highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>z_<sp/>/=<sp/>len;</highlight></codeline>
 <codeline lineno="379"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="381"><highlight class="normal"></highlight></codeline>
-<codeline lineno="387" refid="classendstone_1_1Vector_1a26421a1fe19d49b3e2bd72f10dea50b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a26421a1fe19d49b3e2bd72f10dea50b3" kindref="member">zero</ref>()</highlight></codeline>
+<codeline lineno="387" refid="classendstone_1_1Vector_1a26421a1fe19d49b3e2bd72f10dea50b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a26421a1fe19d49b3e2bd72f10dea50b3" kindref="member">zero</ref>()</highlight></codeline>
 <codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="390"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>y_<sp/>=<sp/>0;</highlight></codeline>
@@ -1107,9 +939,9 @@
 <codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="394"><highlight class="normal"></highlight></codeline>
-<codeline lineno="400" refid="classendstone_1_1Vector_1aec784233412e23885adc14c06b15ae37" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1aec784233412e23885adc14c06b15ae37" kindref="member">isZero</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>x_<sp/>==<sp/>0<sp/>&amp;&amp;<sp/>y_<sp/>==<sp/>0<sp/>&amp;&amp;<sp/>z_<sp/>==<sp/>0;<sp/>}</highlight></codeline>
+<codeline lineno="400" refid="classendstone_1_1Vector_1aec784233412e23885adc14c06b15ae37" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1aec784233412e23885adc14c06b15ae37" kindref="member">isZero</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>x_<sp/>==<sp/>0<sp/>&amp;&amp;<sp/>y_<sp/>==<sp/>0<sp/>&amp;&amp;<sp/>z_<sp/>==<sp/>0;<sp/>}</highlight></codeline>
 <codeline lineno="401"><highlight class="normal"></highlight></codeline>
-<codeline lineno="407" refid="classendstone_1_1Vector_1ad346b2a05bd085e2cc450bec1514606f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ad346b2a05bd085e2cc450bec1514606f" kindref="member">normalizeZeros</ref>()</highlight></codeline>
+<codeline lineno="407" refid="classendstone_1_1Vector_1ad346b2a05bd085e2cc450bec1514606f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ad346b2a05bd085e2cc450bec1514606f" kindref="member">normalizeZeros</ref>()</highlight></codeline>
 <codeline lineno="408"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="409"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(x_<sp/>==<sp/>-0.0F)<sp/>{</highlight></codeline>
 <codeline lineno="410"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x_<sp/>=<sp/>0.0F;</highlight></codeline>
@@ -1123,72 +955,72 @@
 <codeline lineno="418"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="419"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="420"><highlight class="normal"></highlight></codeline>
-<codeline lineno="431" refid="classendstone_1_1Vector_1aa118da1a7206f0d5b50fd5e1afa7de3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1aa118da1a7206f0d5b50fd5e1afa7de3d" kindref="member">isInAABB</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">min</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">max</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="431" refid="classendstone_1_1Vector_1aa118da1a7206f0d5b50fd5e1afa7de3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1aa118da1a7206f0d5b50fd5e1afa7de3d" kindref="member">isInAABB</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;min,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;max)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="432"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="433"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>x_<sp/>&gt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">min</ref>.x_<sp/>&amp;&amp;<sp/>x_<sp/>&lt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">max</ref>.x_<sp/>&amp;&amp;<sp/>y_<sp/>&gt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">min</ref>.y_<sp/>&amp;&amp;<sp/>y_<sp/>&lt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">max</ref>.y_<sp/>&amp;&amp;<sp/>z_<sp/>&gt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">min</ref>.z_<sp/>&amp;&amp;<sp/>z_<sp/>&lt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">max</ref>.z_;</highlight></codeline>
+<codeline lineno="433"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>x_<sp/>&gt;=<sp/>min.x_<sp/>&amp;&amp;<sp/>x_<sp/>&lt;=<sp/>max.x_<sp/>&amp;&amp;<sp/>y_<sp/>&gt;=<sp/>min.y_<sp/>&amp;&amp;<sp/>y_<sp/>&lt;=<sp/>max.y_<sp/>&amp;&amp;<sp/>z_<sp/>&gt;=<sp/>min.z_<sp/>&amp;&amp;<sp/>z_<sp/>&lt;=<sp/>max.z_;</highlight></codeline>
 <codeline lineno="434"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="435"><highlight class="normal"></highlight></codeline>
-<codeline lineno="444" refid="classendstone_1_1Vector_1a3e2bba49e51ff18ee733ee53630df286" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a3e2bba49e51ff18ee733ee53630df286" kindref="member">isInSphere</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">radius</ref>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="444" refid="classendstone_1_1Vector_1a3e2bba49e51ff18ee733ee53630df286" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a3e2bba49e51ff18ee733ee53630df286" kindref="member">isInSphere</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;origin,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>radius)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="445"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="446"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>.x_<sp/>-<sp/>x_)<sp/>*<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>.x_<sp/>-<sp/>x_)<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>.y_<sp/>-<sp/>y_)<sp/>*<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>.y_<sp/>-<sp/>y_)<sp/>+</highlight></codeline>
-<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>.z_<sp/>-<sp/>z_)<sp/>*<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">origin</ref>.z_<sp/>-<sp/>z_))<sp/>&lt;=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">radius</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">radius</ref>;</highlight></codeline>
+<codeline lineno="446"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((origin.x_<sp/>-<sp/>x_)<sp/>*<sp/>(origin.x_<sp/>-<sp/>x_)<sp/>+<sp/>(origin.y_<sp/>-<sp/>y_)<sp/>*<sp/>(origin.y_<sp/>-<sp/>y_)<sp/>+</highlight></codeline>
+<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(origin.z_<sp/>-<sp/>z_)<sp/>*<sp/>(origin.z_<sp/>-<sp/>z_))<sp/>&lt;=<sp/>radius<sp/>*<sp/>radius;</highlight></codeline>
 <codeline lineno="448"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="449"><highlight class="normal"></highlight></codeline>
-<codeline lineno="455" refid="classendstone_1_1Vector_1a22f7a34e30e48f8cb79e4bf044ccb0ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a22f7a34e30e48f8cb79e4bf044ccb0ef" kindref="member">isNormalized</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="455" refid="classendstone_1_1Vector_1a22f7a34e30e48f8cb79e4bf044ccb0ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a22f7a34e30e48f8cb79e4bf044ccb0ef" kindref="member">isNormalized</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="456"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="457"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">eps</ref><sp/>=<sp/>1e-6f;</highlight></codeline>
-<codeline lineno="458"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::abs(<ref refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" kindref="member">lengthSquared</ref>()<sp/>-<sp/>1)<sp/>&lt;<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">eps</ref>;</highlight></codeline>
+<codeline lineno="457"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>eps<sp/>=<sp/>1e-6f;</highlight></codeline>
+<codeline lineno="458"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::abs(<ref refid="classendstone_1_1Vector_1a90a69a99836fd742075e7fb633199ab4" kindref="member">lengthSquared</ref>()<sp/>-<sp/>1)<sp/>&lt;<sp/>eps;</highlight></codeline>
 <codeline lineno="459"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="460"><highlight class="normal"></highlight></codeline>
-<codeline lineno="468" refid="classendstone_1_1Vector_1ab8fedea6d19e827ad713411d31ad4185" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ab8fedea6d19e827ad713411d31ad4185" kindref="member">rotateAroundX</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
+<codeline lineno="468" refid="classendstone_1_1Vector_1ab8fedea6d19e827ad713411d31ad4185" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ab8fedea6d19e827ad713411d31ad4185" kindref="member">rotateAroundX</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
 <codeline lineno="469"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="470"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="471"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>=<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>())<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
-<codeline lineno="473"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref><sp/>=<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>())<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
-<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" kindref="member">setY</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>).setZ(<ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>);</highlight></codeline>
+<codeline lineno="470"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>angle_cos<sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="471"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>angle_sin<sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>y<sp/>=<sp/>(angle_cos<sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>())<sp/>-<sp/>(angle_sin<sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
+<codeline lineno="473"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z<sp/>=<sp/>(angle_sin<sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>())<sp/>+<sp/>(angle_cos<sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
+<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" kindref="member">setY</ref>(y).<ref refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" kindref="member">setZ</ref>(z);</highlight></codeline>
 <codeline lineno="475"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="476"><highlight class="normal"></highlight></codeline>
-<codeline lineno="484" refid="classendstone_1_1Vector_1a9e4100b8395fa5f07bf06d6c372b5985" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a9e4100b8395fa5f07bf06d6c372b5985" kindref="member">rotateAroundY</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
+<codeline lineno="484" refid="classendstone_1_1Vector_1a9e4100b8395fa5f07bf06d6c372b5985" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a9e4100b8395fa5f07bf06d6c372b5985" kindref="member">rotateAroundY</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
 <codeline lineno="485"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="486"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="487"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="488"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>=<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
-<codeline lineno="489"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref><sp/>=<sp/>(-<ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
-<codeline lineno="490"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>).setZ(<ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>);</highlight></codeline>
+<codeline lineno="486"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>angle_cos<sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="487"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>angle_sin<sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="488"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x<sp/>=<sp/>(angle_cos<sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>+<sp/>(angle_sin<sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
+<codeline lineno="489"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z<sp/>=<sp/>(-angle_sin<sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>+<sp/>(angle_cos<sp/>*<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
+<codeline lineno="490"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(x).<ref refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" kindref="member">setZ</ref>(z);</highlight></codeline>
 <codeline lineno="491"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="492"><highlight class="normal"></highlight></codeline>
-<codeline lineno="500" refid="classendstone_1_1Vector_1a331ee16da6598240b3afa5b44bd1c2c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a331ee16da6598240b3afa5b44bd1c2c3" kindref="member">rotateAroundZ</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
+<codeline lineno="500" refid="classendstone_1_1Vector_1a331ee16da6598240b3afa5b44bd1c2c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1a331ee16da6598240b3afa5b44bd1c2c3" kindref="member">rotateAroundZ</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
 <codeline lineno="501"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>=<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>-<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>());</highlight></codeline>
-<codeline lineno="505"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>=<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_sin</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">angle_cos</ref><sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>());</highlight></codeline>
-<codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref>).setY(<ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>);</highlight></codeline>
+<codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>angle_cos<sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>angle_sin<sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x<sp/>=<sp/>(angle_cos<sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>-<sp/>(angle_sin<sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>());</highlight></codeline>
+<codeline lineno="505"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>y<sp/>=<sp/>(angle_sin<sp/>*<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>())<sp/>+<sp/>(angle_cos<sp/>*<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>());</highlight></codeline>
+<codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(x).<ref refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" kindref="member">setY</ref>(y);</highlight></codeline>
 <codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="508"><highlight class="normal"></highlight></codeline>
-<codeline lineno="527" refid="classendstone_1_1Vector_1ac0474cf85b54344844b39891cb6302cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ac0474cf85b54344844b39891cb6302cc" kindref="member">rotateAroundAxis</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
+<codeline lineno="527" refid="classendstone_1_1Vector_1ac0474cf85b54344844b39891cb6302cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1ac0474cf85b54344844b39891cb6302cc" kindref="member">rotateAroundAxis</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;axis,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
 <codeline lineno="528"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="529"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1abfecaf052e634c51da2b53b78540b186" kindref="member">rotateAroundNonUnitAxis</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>.isNormalized()<sp/>?<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref><sp/>:<sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>).normalize(),<sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="529"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1abfecaf052e634c51da2b53b78540b186" kindref="member">rotateAroundNonUnitAxis</ref>(axis.<ref refid="classendstone_1_1Vector_1a22f7a34e30e48f8cb79e4bf044ccb0ef" kindref="member">isNormalized</ref>()<sp/>?<sp/>axis<sp/>:<sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref>(axis).<ref refid="classendstone_1_1Vector_1a4ee335f45978f4538c3828f238db4529" kindref="member">normalize</ref>(),<sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
 <codeline lineno="530"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="531"><highlight class="normal"></highlight></codeline>
-<codeline lineno="549" refid="classendstone_1_1Vector_1abfecaf052e634c51da2b53b78540b186" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1abfecaf052e634c51da2b53b78540b186" kindref="member">rotateAroundNonUnitAxis</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
+<codeline lineno="549" refid="classendstone_1_1Vector_1abfecaf052e634c51da2b53b78540b186" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;<ref refid="classendstone_1_1Vector_1abfecaf052e634c51da2b53b78540b186" kindref="member">rotateAroundNonUnitAxis</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a06b451a6dbf11011d49f9a2e0e5da6e9" kindref="member">Vector</ref><sp/>&amp;axis,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>)</highlight></codeline>
 <codeline lineno="550"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="551"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>=<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>(),<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>=<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>(),<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref><sp/>=<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>();</highlight></codeline>
-<codeline lineno="552"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x2</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>.getX(),<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y2</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>.getY(),<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z2</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>.getZ();</highlight></codeline>
+<codeline lineno="551"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x<sp/>=<sp/><ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>(),<sp/>y<sp/>=<sp/><ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>(),<sp/>z<sp/>=<sp/><ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>();</highlight></codeline>
+<codeline lineno="552"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x2<sp/>=<sp/>axis.<ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>(),<sp/>y2<sp/>=<sp/>axis.<ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>(),<sp/>z2<sp/>=<sp/>axis.<ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>();</highlight></codeline>
 <codeline lineno="553"><highlight class="normal"></highlight></codeline>
-<codeline lineno="554"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref><sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
-<codeline lineno="555"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">sin_theta</ref><sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="554"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>cos_theta<sp/>=<sp/>std::cos(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
+<codeline lineno="555"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sin_theta<sp/>=<sp/>std::sin(<ref refid="classendstone_1_1Vector_1a535cc5347d7bf44f944e661f04161b3f" kindref="member">angle</ref>);</highlight></codeline>
 <codeline lineno="556"><highlight class="normal"></highlight></codeline>
-<codeline lineno="557"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">dot_product</ref><sp/>=<sp/><ref refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" kindref="member">dot</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">axis</ref>);</highlight></codeline>
-<codeline lineno="558"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x_prime</ref><sp/>=</highlight></codeline>
-<codeline lineno="559"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">x2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">dot_product</ref><sp/>*<sp/>(1.0F<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref>))<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref>)<sp/>+<sp/>((-<ref refid="classendstone_1_1Identifier" kindref="compound">z2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>)<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">sin_theta</ref>);</highlight></codeline>
-<codeline lineno="560"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y_prime</ref><sp/>=</highlight></codeline>
-<codeline lineno="561"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">y2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">dot_product</ref><sp/>*<sp/>(1.0F<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref>))<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">y</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref>)<sp/>+<sp/>((<ref refid="classendstone_1_1Identifier" kindref="compound">z2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z</ref>)<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">sin_theta</ref>);</highlight></codeline>
-<codeline lineno="562"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">z_prime</ref><sp/>=</highlight></codeline>
-<codeline lineno="563"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">z2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">dot_product</ref><sp/>*<sp/>(1.0F<sp/>-<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref>))<sp/>+<sp/>(<ref refid="classendstone_1_1Identifier" kindref="compound">z</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">cos_theta</ref>)<sp/>+<sp/>((-<ref refid="classendstone_1_1Identifier" kindref="compound">y2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x</ref><sp/>+<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">x2</ref><sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">y</ref>)<sp/>*<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">sin_theta</ref>);</highlight></codeline>
+<codeline lineno="557"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>dot_product<sp/>=<sp/><ref refid="classendstone_1_1Vector_1ad6520ae584514364caa411a4b005ac6c" kindref="member">dot</ref>(axis);</highlight></codeline>
+<codeline lineno="558"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x_prime<sp/>=</highlight></codeline>
+<codeline lineno="559"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(x2<sp/>*<sp/>dot_product<sp/>*<sp/>(1.0F<sp/>-<sp/>cos_theta))<sp/>+<sp/>(x<sp/>*<sp/>cos_theta)<sp/>+<sp/>((-z2<sp/>*<sp/>y<sp/>+<sp/>y2<sp/>*<sp/>z)<sp/>*<sp/>sin_theta);</highlight></codeline>
+<codeline lineno="560"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>y_prime<sp/>=</highlight></codeline>
+<codeline lineno="561"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(y2<sp/>*<sp/>dot_product<sp/>*<sp/>(1.0F<sp/>-<sp/>cos_theta))<sp/>+<sp/>(y<sp/>*<sp/>cos_theta)<sp/>+<sp/>((z2<sp/>*<sp/>x<sp/>-<sp/>x2<sp/>*<sp/>z)<sp/>*<sp/>sin_theta);</highlight></codeline>
+<codeline lineno="562"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z_prime<sp/>=</highlight></codeline>
+<codeline lineno="563"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(z2<sp/>*<sp/>dot_product<sp/>*<sp/>(1.0F<sp/>-<sp/>cos_theta))<sp/>+<sp/>(z<sp/>*<sp/>cos_theta)<sp/>+<sp/>((-y2<sp/>*<sp/>x<sp/>+<sp/>x2<sp/>*<sp/>y)<sp/>*<sp/>sin_theta);</highlight></codeline>
 <codeline lineno="564"><highlight class="normal"></highlight></codeline>
-<codeline lineno="565"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">x_prime</ref>).setY(<ref refid="classendstone_1_1Identifier" kindref="compound">y_prime</ref>).setZ(<ref refid="classendstone_1_1Identifier" kindref="compound">z_prime</ref>);</highlight></codeline>
+<codeline lineno="565"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector_1ad6fe1c73bc113b810234d2bfada8ca0e" kindref="member">setX</ref>(x_prime).<ref refid="classendstone_1_1Vector_1a61f1e552c8964108c6dea9d25df1d10f" kindref="member">setY</ref>(y_prime).<ref refid="classendstone_1_1Vector_1afa0231f4530a2b23dd51e7a1f976cfa5" kindref="member">setZ</ref>(z_prime);</highlight></codeline>
 <codeline lineno="566"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="567"><highlight class="normal"></highlight></codeline>
 <codeline lineno="568"><highlight class="normal"></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
@@ -1203,7 +1035,7 @@
 <codeline lineno="577"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>FormatContext&gt;</highlight></codeline>
 <codeline lineno="578"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>format(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Vector" kindref="compound">endstone::Vector</ref><sp/>&amp;self,<sp/>FormatContext<sp/>&amp;ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="579"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="580"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::format_to(ctx.out(),<sp/></highlight><highlight class="stringliteral">&quot;{},{},{},&quot;</highlight><highlight class="normal">,<sp/>self.<ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>(),<sp/>self.<ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>(),<sp/>self.<ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
+<codeline lineno="580"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::format_to(ctx.out(),<sp/></highlight><highlight class="stringliteral">&quot;{},{},{}&quot;</highlight><highlight class="normal">,<sp/>self.<ref refid="classendstone_1_1Vector_1ade1fd8a70070c4058ad8da7d69afb388" kindref="member">getX</ref>(),<sp/>self.<ref refid="classendstone_1_1Vector_1adcd8a60875bbb547e5304f40fa4aaabf" kindref="member">getY</ref>(),<sp/>self.<ref refid="classendstone_1_1Vector_1a2c9b701560462a7c015a6cae44d4841c" kindref="member">getZ</ref>());</highlight></codeline>
 <codeline lineno="581"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="582"><highlight class="normal">};</highlight></codeline>
     </programlisting>

@@ -2,7 +2,7 @@
 
 # Class endstone::BanList
 
-**template &lt;[**typename**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md)&gt;**
+**template &lt;typename T&gt;**
 
 
 
@@ -34,7 +34,7 @@ _Represents a ban list, containing bans._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**T**](classendstone_1_1Identifier.md) | [**EntryType**](#typedef-entrytype)  <br> |
+| typedef T | [**EntryType**](#typedef-entrytype)  <br> |
 
 
 
@@ -59,12 +59,12 @@ _Represents a ban list, containing bans._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**T**](classendstone_1_1Identifier.md) &gt; | [**addBan**](#function-addban-12) (std::string target, std::optional&lt; std::string &gt; reason, std::optional&lt; BanEntry::Date &gt; expires, std::optional&lt; std::string &gt; source) = 0<br>_Adds a ban to this list._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**T**](classendstone_1_1Identifier.md) &gt; | [**addBan**](#function-addban-22) (std::string target, std::optional&lt; std::string &gt; reason, std::chrono::seconds duration, std::optional&lt; std::string &gt; source) = 0<br>_Adds a ban to this list._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**T**](classendstone_1_1Identifier.md) &gt; | [**getBanEntry**](#function-getbanentry) (std::string target) const = 0<br>_Gets a_ [_**BanEntry**_](classendstone_1_1BanEntry.md) _by target._ |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**T**](classendstone_1_1Identifier.md) &gt; &gt; | [**getEntries**](#function-getentries) () const = 0<br>_Gets a vector containing pointers to every_ [_**BanEntry**_](classendstone_1_1BanEntry.md) _in this list._ |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isBanned**](#function-isbanned) (std::string target) const = 0<br>_Checks if a_ [_**BanEntry**_](classendstone_1_1BanEntry.md) _exists for the target, indicating an active ban status._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**removeBan**](#function-removeban) (std::string target) = 0<br>_Removes the specified target from this list, therefore indicating a "not banned" status._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; | [**addBan**](#function-addban-12) (std::string target, std::optional&lt; std::string &gt; reason, std::optional&lt; BanEntry::Date &gt; expires, std::optional&lt; std::string &gt; source) = 0<br>_Adds a ban to this list. If a previous ban exists, this will update the previous entry._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; | [**addBan**](#function-addban-22) (std::string target, std::optional&lt; std::string &gt; reason, std::chrono::seconds duration, std::optional&lt; std::string &gt; source) = 0<br>_Adds a ban to this list. If a previous ban exists, this will update the previous entry._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; | [**getBanEntry**](#function-getbanentry) (std::string target) const = 0<br>_Gets a_ [_**BanEntry**_](classendstone_1_1BanEntry.md) _by target._ |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; &gt; | [**getEntries**](#function-getentries) () const = 0<br>_Gets a vector containing pointers to every_ [_**BanEntry**_](classendstone_1_1BanEntry.md) _in this list._ |
+| virtual bool | [**isBanned**](#function-isbanned) (std::string target) const = 0<br>_Checks if a_ [_**BanEntry**_](classendstone_1_1BanEntry.md) _exists for the target, indicating an active ban status._ |
+| virtual void | [**removeBan**](#function-removeban) (std::string target) = 0<br>_Removes the specified target from this list, therefore indicating a "not banned" status._  |
 | virtual  | [**~BanList**](#function-banlist) () = default<br> |
 
 
@@ -130,7 +130,7 @@ using endstone::BanList< T >::EntryType =  T;
 
 ### function addBan [1/2]
 
-_Adds a ban to this list._ 
+_Adds a ban to this list. If a previous ban exists, this will update the previous entry._ 
 ```C++
 virtual NotNull < T > endstone::BanList::addBan (
     std::string target,
@@ -140,9 +140,6 @@ virtual NotNull < T > endstone::BanList::addBan (
 ) = 0
 ```
 
-
-
-If a previous ban exists, this will update the previous entry.
 
 
 
@@ -159,7 +156,7 @@ If a previous ban exists, this will update the previous entry.
 
 **Returns:**
 
-The entry for the newly created ban, or the entry for the (updated) previous ban. 
+T& The entry for the newly created ban, or the entry for the (updated) previous ban. 
 
 
 
@@ -173,7 +170,7 @@ The entry for the newly created ban, or the entry for the (updated) previous ban
 
 ### function addBan [2/2]
 
-_Adds a ban to this list._ 
+_Adds a ban to this list. If a previous ban exists, this will update the previous entry._ 
 ```C++
 virtual NotNull < T > endstone::BanList::addBan (
     std::string target,
@@ -183,9 +180,6 @@ virtual NotNull < T > endstone::BanList::addBan (
 ) = 0
 ```
 
-
-
-If a previous ban exists, this will update the previous entry.
 
 
 
@@ -202,7 +196,7 @@ If a previous ban exists, this will update the previous entry.
 
 **Returns:**
 
-The entry for the newly created ban, or the entry for the (updated) previous ban. 
+T& The entry for the newly created ban, or the entry for the (updated) previous ban. 
 
 
 
@@ -236,7 +230,7 @@ virtual Nullable < T > endstone::BanList::getBanEntry (
 
 **Returns:**
 
-The corresponding entry, or nullptr if none found. 
+T\* The corresponding entry, or nullptr if none found. 
 
 
 
@@ -295,14 +289,14 @@ virtual bool endstone::BanList::isBanned (
 
 **Returns:**
 
-`true` If a [**BanEntry**](classendstone_1_1BanEntry.md) exists for the target, indicating an active ban status. 
+true If a [**BanEntry**](classendstone_1_1BanEntry.md) exists for the target, indicating an active ban status. 
 
 
 
 
 **Returns:**
 
-`false` Otherwise. 
+false Otherwise. 
 
 
 

@@ -1,15 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="cancellable_8h" kind="file" language="C++">
     <compoundname>cancellable.h</compoundname>
-    <includedby refid="actor__change__block__event_8h" local="yes">include/endstone/event/actor/actor_change_block_event.h</includedby>
-    <includedby refid="actor__collide__with__actor__event_8h" local="yes">include/endstone/event/actor/actor_collide_with_actor_event.h</includedby>
     <includedby refid="actor__damage__event_8h" local="yes">include/endstone/event/actor/actor_damage_event.h</includedby>
-    <includedby refid="actor__dismount__event_8h" local="yes">include/endstone/event/actor/actor_dismount_event.h</includedby>
-    <includedby refid="actor__effect__event_8h" local="yes">include/endstone/event/actor/actor_effect_event.h</includedby>
     <includedby refid="actor__explode__event_8h" local="yes">include/endstone/event/actor/actor_explode_event.h</includedby>
     <includedby refid="actor__knockback__event_8h" local="yes">include/endstone/event/actor/actor_knockback_event.h</includedby>
-    <includedby refid="actor__pickup__item__event_8h" local="yes">include/endstone/event/actor/actor_pickup_item_event.h</includedby>
     <includedby refid="actor__spawn__event_8h" local="yes">include/endstone/event/actor/actor_spawn_event.h</includedby>
     <includedby refid="actor__teleport__event_8h" local="yes">include/endstone/event/actor/actor_teleport_event.h</includedby>
     <includedby refid="block__break__event_8h" local="yes">include/endstone/event/block/block_break_event.h</includedby>
@@ -19,23 +14,13 @@
     <includedby refid="block__grow__event_8h" local="yes">include/endstone/event/block/block_grow_event.h</includedby>
     <includedby refid="block__piston__event_8h" local="yes">include/endstone/event/block/block_piston_event.h</includedby>
     <includedby refid="block__place__event_8h" local="yes">include/endstone/event/block/block_place_event.h</includedby>
-    <includedby refid="cauldron__level__change__event_8h" local="yes">include/endstone/event/block/cauldron_level_change_event.h</includedby>
     <includedby refid="leaves__decay__event_8h" local="yes">include/endstone/event/block/leaves_decay_event.h</includedby>
-    <includedby refid="enchant__item__event_8h" local="yes">include/endstone/event/enchantment/enchant_item_event.h</includedby>
-    <includedby refid="prepare__item__enchant__event_8h" local="yes">include/endstone/event/enchantment/prepare_item_enchant_event.h</includedby>
-    <includedby refid="inventory__interact__event_8h" local="yes">include/endstone/event/inventory/inventory_interact_event.h</includedby>
-    <includedby refid="inventory__open__event_8h" local="yes">include/endstone/event/inventory/inventory_open_event.h</includedby>
-    <includedby refid="player__arm__swing__event_8h" local="yes">include/endstone/event/player/player_arm_swing_event.h</includedby>
     <includedby refid="player__bed__enter__event_8h" local="yes">include/endstone/event/player/player_bed_enter_event.h</includedby>
     <includedby refid="player__bed__leave__event_8h" local="yes">include/endstone/event/player/player_bed_leave_event.h</includedby>
-    <includedby refid="player__bucket__actor__event_8h" local="yes">include/endstone/event/player/player_bucket_actor_event.h</includedby>
-    <includedby refid="player__bucket__event_8h" local="yes">include/endstone/event/player/player_bucket_event.h</includedby>
     <includedby refid="player__chat__event_8h" local="yes">include/endstone/event/player/player_chat_event.h</includedby>
     <includedby refid="player__command__event_8h" local="yes">include/endstone/event/player/player_command_event.h</includedby>
-    <includedby refid="player__craft__item__event_8h" local="yes">include/endstone/event/player/player_craft_item_event.h</includedby>
     <includedby refid="player__dimension__change__event_8h" local="yes">include/endstone/event/player/player_dimension_change_event.h</includedby>
     <includedby refid="player__drop__item__event_8h" local="yes">include/endstone/event/player/player_drop_item_event.h</includedby>
-    <includedby refid="player__edit__book__event_8h" local="yes">include/endstone/event/player/player_edit_book_event.h</includedby>
     <includedby refid="player__emote__event_8h" local="yes">include/endstone/event/player/player_emote_event.h</includedby>
     <includedby refid="player__game__mode__change__event_8h" local="yes">include/endstone/event/player/player_game_mode_change_event.h</includedby>
     <includedby refid="player__interact__actor__event_8h" local="yes">include/endstone/event/player/player_interact_actor_event.h</includedby>
@@ -45,12 +30,7 @@
     <includedby refid="player__kick__event_8h" local="yes">include/endstone/event/player/player_kick_event.h</includedby>
     <includedby refid="player__login__event_8h" local="yes">include/endstone/event/player/player_login_event.h</includedby>
     <includedby refid="player__move__event_8h" local="yes">include/endstone/event/player/player_move_event.h</includedby>
-    <includedby refid="player__open__sign__event_8h" local="yes">include/endstone/event/player/player_open_sign_event.h</includedby>
-    <includedby refid="player__pickup__arrow__event_8h" local="yes">include/endstone/event/player/player_pickup_arrow_event.h</includedby>
-    <includedby refid="player__pickup__experience__event_8h" local="yes">include/endstone/event/player/player_pickup_experience_event.h</includedby>
     <includedby refid="player__pickup__item__event_8h" local="yes">include/endstone/event/player/player_pickup_item_event.h</includedby>
-    <includedby refid="player__set__spawn__event_8h" local="yes">include/endstone/event/player/player_set_spawn_event.h</includedby>
-    <includedby refid="player__shear__actor__event_8h" local="yes">include/endstone/event/player/player_shear_actor_event.h</includedby>
     <includedby refid="player__skin__change__event_8h" local="yes">include/endstone/event/player/player_skin_change_event.h</includedby>
     <includedby refid="broadcast__message__event_8h" local="yes">include/endstone/event/server/broadcast_message_event.h</includedby>
     <includedby refid="packet__receive__event_8h" local="yes">include/endstone/event/server/packet_receive_event.h</includedby>
@@ -62,96 +42,72 @@
     <includedby refid="weather__change__event_8h" local="yes">include/endstone/event/weather/weather_change_event.h</includedby>
     <invincdepgraph>
       <node id="2">
-        <label>include/endstone/event/actor/actor_change_block_event.h</label>
-        <link refid="actor__change__block__event_8h_source"/>
-      </node>
-      <node id="3">
-        <label>include/endstone/event/actor/actor_collide_with_actor_event.h</label>
-        <link refid="actor__collide__with__actor__event_8h_source"/>
-      </node>
-      <node id="4">
         <label>include/endstone/event/actor/actor_damage_event.h</label>
         <link refid="actor__damage__event_8h_source"/>
       </node>
-      <node id="5">
-        <label>include/endstone/event/actor/actor_dismount_event.h</label>
-        <link refid="actor__dismount__event_8h_source"/>
-      </node>
-      <node id="6">
-        <label>include/endstone/event/actor/actor_effect_event.h</label>
-        <link refid="actor__effect__event_8h_source"/>
-      </node>
-      <node id="7">
+      <node id="3">
         <label>include/endstone/event/actor/actor_explode_event.h</label>
         <link refid="actor__explode__event_8h_source"/>
       </node>
-      <node id="8">
+      <node id="4">
         <label>include/endstone/event/actor/actor_knockback_event.h</label>
         <link refid="actor__knockback__event_8h_source"/>
       </node>
-      <node id="9">
-        <label>include/endstone/event/actor/actor_pickup_item_event.h</label>
-        <link refid="actor__pickup__item__event_8h_source"/>
-      </node>
-      <node id="10">
+      <node id="5">
         <label>include/endstone/event/actor/actor_spawn_event.h</label>
         <link refid="actor__spawn__event_8h_source"/>
       </node>
-      <node id="11">
+      <node id="6">
         <label>include/endstone/event/actor/actor_teleport_event.h</label>
         <link refid="actor__teleport__event_8h_source"/>
       </node>
-      <node id="12">
+      <node id="7">
         <label>include/endstone/event/block/block_break_event.h</label>
         <link refid="block__break__event_8h_source"/>
       </node>
-      <node id="13">
+      <node id="8">
         <label>include/endstone/event/block/block_cook_event.h</label>
         <link refid="block__cook__event_8h_source"/>
       </node>
-      <node id="14">
+      <node id="9">
         <label>include/endstone/event/block/block_explode_event.h</label>
         <link refid="block__explode__event_8h_source"/>
       </node>
-      <node id="17">
+      <node id="12">
         <label>include/endstone/event/block/block_form_event.h</label>
         <link refid="block__form__event_8h_source"/>
       </node>
-      <node id="15">
+      <node id="10">
         <label>include/endstone/event/block/block_from_to_event.h</label>
         <link refid="block__from__to__event_8h_source"/>
       </node>
-      <node id="16">
+      <node id="11">
         <label>include/endstone/event/block/block_grow_event.h</label>
         <link refid="block__grow__event_8h_source"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="18">
+      <node id="13">
         <label>include/endstone/event/block/block_piston_event.h</label>
         <link refid="block__piston__event_8h_source"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="14">
         <label>include/endstone/event/block/block_piston_extend_event.h</label>
         <link refid="block__piston__extend__event_8h_source"/>
       </node>
-      <node id="20">
+      <node id="15">
         <label>include/endstone/event/block/block_piston_retract_event.h</label>
         <link refid="block__piston__retract__event_8h_source"/>
       </node>
-      <node id="21">
+      <node id="16">
         <label>include/endstone/event/block/block_place_event.h</label>
         <link refid="block__place__event_8h_source"/>
       </node>
-      <node id="22">
-        <label>include/endstone/event/block/cauldron_level_change_event.h</label>
-        <link refid="cauldron__level__change__event_8h_source"/>
-      </node>
-      <node id="23">
+      <node id="17">
         <label>include/endstone/event/block/leaves_decay_event.h</label>
         <link refid="leaves__decay__event_8h_source"/>
       </node>
@@ -178,17 +134,17 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
         <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
@@ -214,8 +170,6 @@
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
         <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
@@ -232,238 +186,126 @@
         </childnode>
         <childnode refid="43" relation="include">
         </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
         <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
-        </childnode>
-        <childnode refid="66" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
       </node>
-      <node id="24">
-        <label>include/endstone/event/enchantment/enchant_item_event.h</label>
-        <link refid="enchant__item__event_8h_source"/>
-      </node>
-      <node id="25">
-        <label>include/endstone/event/enchantment/prepare_item_enchant_event.h</label>
-        <link refid="prepare__item__enchant__event_8h_source"/>
-      </node>
-      <node id="26">
-        <label>include/endstone/event/inventory/inventory_interact_event.h</label>
-        <link refid="inventory__interact__event_8h_source"/>
-      </node>
-      <node id="27">
-        <label>include/endstone/event/inventory/inventory_open_event.h</label>
-        <link refid="inventory__open__event_8h_source"/>
-      </node>
-      <node id="28">
-        <label>include/endstone/event/player/player_arm_swing_event.h</label>
-        <link refid="player__arm__swing__event_8h_source"/>
-      </node>
-      <node id="44">
-        <label>include/endstone/event/player/player_armor_stand_manipulate_event.h</label>
-        <link refid="player__armor__stand__manipulate__event_8h_source"/>
-      </node>
-      <node id="29">
+      <node id="18">
         <label>include/endstone/event/player/player_bed_enter_event.h</label>
         <link refid="player__bed__enter__event_8h_source"/>
       </node>
-      <node id="30">
+      <node id="19">
         <label>include/endstone/event/player/player_bed_leave_event.h</label>
         <link refid="player__bed__leave__event_8h_source"/>
       </node>
-      <node id="31">
-        <label>include/endstone/event/player/player_bucket_actor_event.h</label>
-        <link refid="player__bucket__actor__event_8h_source"/>
+      <node id="20">
+        <label>include/endstone/event/player/player_chat_event.h</label>
+        <link refid="player__chat__event_8h_source"/>
+      </node>
+      <node id="21">
+        <label>include/endstone/event/player/player_command_event.h</label>
+        <link refid="player__command__event_8h_source"/>
+      </node>
+      <node id="22">
+        <label>include/endstone/event/player/player_dimension_change_event.h</label>
+        <link refid="player__dimension__change__event_8h_source"/>
+      </node>
+      <node id="23">
+        <label>include/endstone/event/player/player_drop_item_event.h</label>
+        <link refid="player__drop__item__event_8h_source"/>
+      </node>
+      <node id="24">
+        <label>include/endstone/event/player/player_emote_event.h</label>
+        <link refid="player__emote__event_8h_source"/>
+      </node>
+      <node id="25">
+        <label>include/endstone/event/player/player_game_mode_change_event.h</label>
+        <link refid="player__game__mode__change__event_8h_source"/>
+      </node>
+      <node id="26">
+        <label>include/endstone/event/player/player_interact_actor_event.h</label>
+        <link refid="player__interact__actor__event_8h_source"/>
+      </node>
+      <node id="27">
+        <label>include/endstone/event/player/player_interact_event.h</label>
+        <link refid="player__interact__event_8h_source"/>
+      </node>
+      <node id="28">
+        <label>include/endstone/event/player/player_item_consume_event.h</label>
+        <link refid="player__item__consume__event_8h_source"/>
+      </node>
+      <node id="29">
+        <label>include/endstone/event/player/player_item_held_event.h</label>
+        <link refid="player__item__held__event_8h_source"/>
       </node>
       <node id="33">
-        <label>include/endstone/event/player/player_bucket_empty_event.h</label>
-        <link refid="player__bucket__empty__event_8h_source"/>
+        <label>include/endstone/event/player/player_jump_event.h</label>
+        <link refid="player__jump__event_8h_source"/>
+      </node>
+      <node id="30">
+        <label>include/endstone/event/player/player_kick_event.h</label>
+        <link refid="player__kick__event_8h_source"/>
+      </node>
+      <node id="31">
+        <label>include/endstone/event/player/player_login_event.h</label>
+        <link refid="player__login__event_8h_source"/>
       </node>
       <node id="32">
-        <label>include/endstone/event/player/player_bucket_event.h</label>
-        <link refid="player__bucket__event_8h_source"/>
+        <label>include/endstone/event/player/player_move_event.h</label>
+        <link refid="player__move__event_8h_source"/>
         <childnode refid="33" relation="include">
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
       </node>
-      <node id="34">
-        <label>include/endstone/event/player/player_bucket_fill_event.h</label>
-        <link refid="player__bucket__fill__event_8h_source"/>
-      </node>
-      <node id="35">
-        <label>include/endstone/event/player/player_chat_event.h</label>
-        <link refid="player__chat__event_8h_source"/>
-      </node>
       <node id="36">
-        <label>include/endstone/event/player/player_command_event.h</label>
-        <link refid="player__command__event_8h_source"/>
-      </node>
-      <node id="37">
-        <label>include/endstone/event/player/player_craft_item_event.h</label>
-        <link refid="player__craft__item__event_8h_source"/>
-      </node>
-      <node id="38">
-        <label>include/endstone/event/player/player_dimension_change_event.h</label>
-        <link refid="player__dimension__change__event_8h_source"/>
-      </node>
-      <node id="39">
-        <label>include/endstone/event/player/player_drop_item_event.h</label>
-        <link refid="player__drop__item__event_8h_source"/>
-      </node>
-      <node id="40">
-        <label>include/endstone/event/player/player_edit_book_event.h</label>
-        <link refid="player__edit__book__event_8h_source"/>
-      </node>
-      <node id="41">
-        <label>include/endstone/event/player/player_emote_event.h</label>
-        <link refid="player__emote__event_8h_source"/>
-      </node>
-      <node id="42">
-        <label>include/endstone/event/player/player_game_mode_change_event.h</label>
-        <link refid="player__game__mode__change__event_8h_source"/>
-      </node>
-      <node id="43">
-        <label>include/endstone/event/player/player_interact_actor_event.h</label>
-        <link refid="player__interact__actor__event_8h_source"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-      </node>
-      <node id="45">
-        <label>include/endstone/event/player/player_interact_event.h</label>
-        <link refid="player__interact__event_8h_source"/>
-      </node>
-      <node id="46">
-        <label>include/endstone/event/player/player_item_consume_event.h</label>
-        <link refid="player__item__consume__event_8h_source"/>
-      </node>
-      <node id="47">
-        <label>include/endstone/event/player/player_item_held_event.h</label>
-        <link refid="player__item__held__event_8h_source"/>
-      </node>
-      <node id="51">
-        <label>include/endstone/event/player/player_jump_event.h</label>
-        <link refid="player__jump__event_8h_source"/>
-      </node>
-      <node id="48">
-        <label>include/endstone/event/player/player_kick_event.h</label>
-        <link refid="player__kick__event_8h_source"/>
-      </node>
-      <node id="49">
-        <label>include/endstone/event/player/player_login_event.h</label>
-        <link refid="player__login__event_8h_source"/>
-      </node>
-      <node id="50">
-        <label>include/endstone/event/player/player_move_event.h</label>
-        <link refid="player__move__event_8h_source"/>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-      </node>
-      <node id="54">
-        <label>include/endstone/event/player/player_open_sign_event.h</label>
-        <link refid="player__open__sign__event_8h_source"/>
-      </node>
-      <node id="55">
-        <label>include/endstone/event/player/player_pickup_arrow_event.h</label>
-        <link refid="player__pickup__arrow__event_8h_source"/>
-      </node>
-      <node id="56">
-        <label>include/endstone/event/player/player_pickup_experience_event.h</label>
-        <link refid="player__pickup__experience__event_8h_source"/>
-      </node>
-      <node id="57">
         <label>include/endstone/event/player/player_pickup_item_event.h</label>
         <link refid="player__pickup__item__event_8h_source"/>
       </node>
-      <node id="53">
+      <node id="35">
         <label>include/endstone/event/player/player_portal_event.h</label>
         <link refid="player__portal__event_8h_source"/>
       </node>
-      <node id="58">
-        <label>include/endstone/event/player/player_set_spawn_event.h</label>
-        <link refid="player__set__spawn__event_8h_source"/>
-      </node>
-      <node id="59">
-        <label>include/endstone/event/player/player_shear_actor_event.h</label>
-        <link refid="player__shear__actor__event_8h_source"/>
-      </node>
-      <node id="60">
+      <node id="37">
         <label>include/endstone/event/player/player_skin_change_event.h</label>
         <link refid="player__skin__change__event_8h_source"/>
       </node>
-      <node id="52">
+      <node id="34">
         <label>include/endstone/event/player/player_teleport_event.h</label>
         <link refid="player__teleport__event_8h_source"/>
-        <childnode refid="53" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
       </node>
-      <node id="61">
+      <node id="38">
         <label>include/endstone/event/server/broadcast_message_event.h</label>
         <link refid="broadcast__message__event_8h_source"/>
       </node>
-      <node id="62">
+      <node id="39">
         <label>include/endstone/event/server/packet_receive_event.h</label>
         <link refid="packet__receive__event_8h_source"/>
       </node>
-      <node id="63">
+      <node id="40">
         <label>include/endstone/event/server/packet_send_event.h</label>
         <link refid="packet__send__event_8h_source"/>
       </node>
-      <node id="64">
+      <node id="41">
         <label>include/endstone/event/server/script_message_event.h</label>
         <link refid="script__message__event_8h_source"/>
       </node>
-      <node id="65">
+      <node id="42">
         <label>include/endstone/event/server/server_command_event.h</label>
         <link refid="server__command__event_8h_source"/>
       </node>
-      <node id="66">
+      <node id="43">
         <label>include/endstone/event/server/server_list_ping_event.h</label>
         <link refid="server__list__ping__event_8h_source"/>
       </node>
-      <node id="67">
+      <node id="44">
         <label>include/endstone/event/weather/thunder_change_event.h</label>
         <link refid="thunder__change__event_8h_source"/>
       </node>
-      <node id="68">
+      <node id="45">
         <label>include/endstone/event/weather/weather_change_event.h</label>
         <link refid="weather__change__event_8h_source"/>
       </node>
@@ -494,32 +336,29 @@
 <codeline lineno="16"><highlight class="normal"></highlight></codeline>
 <codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceendstone" kindref="compound">endstone</ref><sp/>{</highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight></codeline>
-<codeline lineno="22" refid="classendstone_1_1ICancellable" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1ICancellable" kindref="compound">ICancellable</ref><sp/>{</highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable" kindref="compound">~ICancellable</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31" refid="classendstone_1_1ICancellable_1ad7d9998d26e5339233a01cf718a779ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable_1ad7d9998d26e5339233a01cf718a779ef" kindref="member">isCancelled</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="32"><highlight class="normal"></highlight></codeline>
-<codeline lineno="38" refid="classendstone_1_1ICancellable_1a348a8d847632c98e42510134d82086ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable_1a348a8d847632c98e42510134d82086ef" kindref="member">setCancelled</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable_1a65036acf5f2520cb11d833b4a4daee29" kindref="member">cancel</ref>)<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43" refid="classendstone_1_1ICancellable_1a65036acf5f2520cb11d833b4a4daee29" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable_1a65036acf5f2520cb11d833b4a4daee29" kindref="member">cancel</ref>()<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="44"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>EventType&gt;</highlight></codeline>
-<codeline lineno="50" refid="classendstone_1_1Cancellable" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1Cancellable" kindref="compound">Cancellable</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>EventType,<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable" kindref="compound">ICancellable</ref><sp/>{</highlight></codeline>
-<codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">EventType::EventType;</highlight></codeline>
-<codeline lineno="53"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61" refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" kindref="member">isCancelled</ref>()</highlight><highlight class="keyword"><sp/>const<sp/>override<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EventType::cancelled_;<sp/>}</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69" refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" kindref="member">setCancelled</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" kindref="member">cancel</ref>)</highlight><highlight class="keyword"><sp/>override<sp/></highlight><highlight class="normal">{<sp/>EventType::cancelled_<sp/>=<sp/><ref refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" kindref="member">cancel</ref>;<sp/>}</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"></highlight></codeline>
-<codeline lineno="75" refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" kindref="member">cancel</ref>()<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">final</ref><sp/>{<sp/><ref refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" kindref="member">setCancelled</ref>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);<sp/>}</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isCancellable()<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">final</ref><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
-<codeline lineno="79"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="80"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="classendstone_1_1ICancellable" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1ICancellable" kindref="compound">ICancellable</ref><sp/>{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable" kindref="compound">~ICancellable</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isCancelled()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setCancelled(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>cancel)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>cancel()<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>EventType&gt;</highlight></codeline>
+<codeline lineno="31" refid="classendstone_1_1Cancellable" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1Cancellable" kindref="compound">Cancellable</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>EventType,<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ICancellable" kindref="compound">ICancellable</ref><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">EventType::EventType;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41" refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" kindref="member">isCancelled</ref>()</highlight><highlight class="keyword"><sp/>const<sp/>override<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EventType::cancelled_;<sp/>}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" kindref="member">setCancelled</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" kindref="member">cancel</ref>)</highlight><highlight class="keyword"><sp/>override<sp/></highlight><highlight class="normal">{<sp/>EventType::cancelled_<sp/>=<sp/><ref refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" kindref="member">cancel</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" kindref="member">cancel</ref>()<sp/>final<sp/>{<sp/><ref refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" kindref="member">setCancelled</ref>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);<sp/>}</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isCancellable()<sp/>const<sp/>final<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="include/endstone/event/cancellable.h"/>
   </compounddef>

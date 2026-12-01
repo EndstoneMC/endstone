@@ -2,7 +2,7 @@
 
 # Class endstone::Cancellable
 
-**template &lt;[**typename**](classendstone_1_1Identifier.md) EventType&gt;**
+**template &lt;typename EventType&gt;**
 
 
 
@@ -75,9 +75,9 @@ Inherits the following classes: EventType,  [endstone::ICancellable](classendsto
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**cancel**](#function-cancel) () <br>_Cancel this event._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isCancelled**](#function-iscancelled) () override const<br>_Gets the cancellation state of this event._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setCancelled**](#function-setcancelled) ([**bool**](classendstone_1_1Identifier.md) cancel) override<br>_Sets the cancellation state of this event._  |
+| virtual void | [**cancel**](#function-cancel) () <br>_Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins._  |
+| virtual bool | [**isCancelled**](#function-iscancelled) () override const<br>_Gets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins._  |
+| virtual void | [**setCancelled**](#function-setcancelled) (bool cancel) override<br>_Sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins._  |
 
 
 ## Public Functions inherited from endstone::ICancellable
@@ -86,9 +86,9 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**cancel**](classendstone_1_1ICancellable.md#function-cancel) () = 0<br>_Cancels this event._  |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**isCancelled**](classendstone_1_1ICancellable.md#function-iscancelled) () const = 0<br>_Gets the cancellation state of this event._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setCancelled**](classendstone_1_1ICancellable.md#function-setcancelled) ([**bool**](classendstone_1_1Identifier.md) cancel) = 0<br>_Sets the cancellation state of this event._  |
+| virtual void | [**cancel**](classendstone_1_1ICancellable.md#function-cancel) () = 0<br> |
+| virtual bool | [**isCancelled**](classendstone_1_1ICancellable.md#function-iscancelled) () const = 0<br> |
+| virtual void | [**setCancelled**](classendstone_1_1ICancellable.md#function-setcancelled) (bool cancel) = 0<br> |
 | virtual  | [**~ICancellable**](classendstone_1_1ICancellable.md#function-icancellable) () = default<br> |
 
 
@@ -151,17 +151,13 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 
 ### function cancel 
 
-_Cancel this event._ 
+_Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins._ 
 ```C++
 inline virtual void endstone::Cancellable::cancel () 
 ```
 
 
 
-A cancelled event will not be executed in the server, but will still pass to other plugins. 
-
-
-        
 Implements [*endstone::ICancellable::cancel*](classendstone_1_1ICancellable.md#function-cancel)
 
 
@@ -171,21 +167,18 @@ Implements [*endstone::ICancellable::cancel*](classendstone_1_1ICancellable.md#f
 
 ### function isCancelled 
 
-_Gets the cancellation state of this event._ 
+_Gets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins._ 
 ```C++
 inline virtual bool endstone::Cancellable::isCancelled () override const
 ```
 
 
 
-A cancelled event will not be executed in the server, but will still pass to other plugins.
-
-
 
 
 **Returns:**
 
-`true` if this event is cancelled 
+true if this event is cancelled 
 
 
 
@@ -201,7 +194,7 @@ Implements [*endstone::ICancellable::isCancelled*](classendstone_1_1ICancellable
 
 ### function setCancelled 
 
-_Sets the cancellation state of this event._ 
+_Sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins._ 
 ```C++
 inline virtual void endstone::Cancellable::setCancelled (
     bool cancel
@@ -210,15 +203,12 @@ inline virtual void endstone::Cancellable::setCancelled (
 
 
 
-A cancelled event will not be executed in the server, but will still pass to other plugins.
-
-
 
 
 **Parameters:**
 
 
-* `cancel` `true` if you wish to cancel this event 
+* `cancel` true if you wish to cancel this event 
 
 
 

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
-  <compounddef id="structendstone_1_1nbt_1_1escape__view" kind="struct" language="C++" prot="private">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structendstone_1_1nbt_1_1escape__view" kind="struct" language="C++" prot="public">
     <compoundname>endstone::nbt::escape_view</compoundname>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structendstone_1_1nbt_1_1escape__view_1a60c2f283c66d5aacd00e56c35518ea17" prot="public" static="no" mutable="no">
@@ -15,14 +15,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/nbt/tag.h" line="725" column="22" bodyfile="include/endstone/nbt/tag.h" bodystart="725" bodyend="-1"/>
+        <location file="include/endstone/nbt/tag.h" line="559" column="22" bodyfile="include/endstone/nbt/tag.h" bodystart="559" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/nbt/tag.h" line="724" column="1" bodyfile="include/endstone/nbt/tag.h" bodystart="724" bodyend="726"/>
+    <location file="include/endstone/nbt/tag.h" line="558" column="1" bodyfile="include/endstone/nbt/tag.h" bodystart="558" bodyend="560"/>
     <listofallmembers>
       <member refid="structendstone_1_1nbt_1_1escape__view_1a60c2f283c66d5aacd00e56c35518ea17" prot="public" virt="non-virtual"><scope>endstone::nbt::escape_view</scope><name>value</name></member>
     </listofallmembers>

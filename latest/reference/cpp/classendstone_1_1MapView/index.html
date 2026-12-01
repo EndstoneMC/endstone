@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2904,7 +2904,7 @@ For latest updates join the chat on
 
 
   
-    <a href="https://github.com/EndstoneMC/endstone/edit/develop/docs/reference/cpp/classendstone_1_1MapView.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/EndstoneMC/endstone/edit/main/docs/reference/cpp/classendstone_1_1MapView.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2913,7 +2913,7 @@ For latest updates join the chat on
     
       
     
-    <a href="https://github.com/EndstoneMC/endstone/raw/develop/docs/reference/cpp/classendstone_1_1MapView.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/EndstoneMC/endstone/raw/main/docs/reference/cpp/classendstone_1_1MapView.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
@@ -2936,7 +2936,7 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">enum <a href="../classendstone_1_1Identifier/"><strong>uint8_t</strong></a></td>
+<td style="text-align: right;">enum uint8_t</td>
 <td style="text-align: left;"><a href="#enum-scale"><strong>Scale</strong></a>  <br><em>An enum representing all possible scales a map can be set to.</em></td>
 </tr>
 </tbody>
@@ -2951,19 +2951,19 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-addrenderer"><strong>addRenderer</strong></a> (<a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a> &gt; renderer) = 0<br><em>Add a renderer to this map.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-addrenderer"><strong>addRenderer</strong></a> (std::shared_ptr&lt; <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a> &gt; renderer) = 0<br><em>Add a renderer to this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>int</strong></a></td>
+<td style="text-align: right;">virtual int</td>
 <td style="text-align: left;"><a href="#function-getcenterx"><strong>getCenterX</strong></a> () const = 0<br><em>Get the center X position of this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>int</strong></a></td>
+<td style="text-align: right;">virtual int</td>
 <td style="text-align: left;"><a href="#function-getcenterz"><strong>getCenterZ</strong></a> () const = 0<br><em>Get the center Z position of this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Dimension/"><strong>Dimension</strong></a> &gt;</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Dimension/"><strong>Dimension</strong></a> *</td>
 <td style="text-align: left;"><a href="#function-getdimension"><strong>getDimension</strong></a> () const = 0<br><em>Get the dimension that this map is associated with.</em></td>
 </tr>
 <tr>
@@ -2971,7 +2971,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getid"><strong>getId</strong></a> () const = 0<br><em>Get the ID of this map item for use with</em> <a href="../classendstone_1_1MapMeta/"><em><strong>MapMeta</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a> &gt; &gt;</td>
+<td style="text-align: right;">virtual std::vector&lt; std::shared_ptr&lt; <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-getrenderers"><strong>getRenderers</strong></a> () const = 0<br><em>Get a list of MapRenderers currently in effect.</em></td>
 </tr>
 <tr>
@@ -2979,44 +2979,44 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getscale"><strong>getScale</strong></a> () const = 0<br><em>Get the scale of this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="#function-islocked"><strong>isLocked</strong></a> () const = 0<br><em>Gets whether the map is locked or not.</em></td>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-islocked"><strong>isLocked</strong></a> () const = 0<br><em>Gets whether the map is locked or not. A locked map may not be explored further.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="#function-isunlimitedtracking"><strong>isUnlimitedTracking</strong></a> () const = 0<br><em>Whether the map will show a smaller position cursor (</em> <code>true</code> <em>), or no position cursor (</em><code>false</code> <em>) when cursor is outside of map's range.</em></td>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-isunlimitedtracking"><strong>isUnlimitedTracking</strong></a> () const = 0<br><em>Whether the map will show a smaller position cursor (true), or no position cursor (false) when cursor is outside of map's range.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
+<td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="#function-isvirtual"><strong>isVirtual</strong></a> () const = 0<br><em>Check whether this map is virtual.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="#function-removerenderer"><strong>removeRenderer</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a> &gt; &amp; renderer) = 0<br><em>Remove a renderer from this map.</em></td>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-removerenderer"><strong>removeRenderer</strong></a> (const std::shared_ptr&lt; <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a> &gt; &amp; renderer) = 0<br><em>Remove a renderer from this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-setcenterx"><strong>setCenterX</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>int</strong></a> x) = 0<br><em>Set the center X position of this map.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-setcenterx"><strong>setCenterX</strong></a> (int x) = 0<br><em>Set the center X position of this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-setcenterz"><strong>setCenterZ</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>int</strong></a> z) = 0<br><em>Set the center Z position of this map.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-setcenterz"><strong>setCenterZ</strong></a> (int z) = 0<br><em>Set the center Z position of this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-setdimension"><strong>setDimension</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Dimension/"><strong>Dimension</strong></a> &gt; &amp; dimension) = 0<br><em>Set the dimension that this map is associated with.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-setdimension"><strong>setDimension</strong></a> (const <a href="../classendstone_1_1Dimension/"><strong>Dimension</strong></a> &amp; dimension) = 0<br><em>Set the dimension that this map is associated with.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-setlocked"><strong>setLocked</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>bool</strong></a> locked) = 0<br><em>Sets whether the map is locked or not.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-setlocked"><strong>setLocked</strong></a> (bool locked) = 0<br><em>Sets whether the map is locked or not. A locked map may not be explored further.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
+<td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-setscale"><strong>setScale</strong></a> (<a href="./#enum-scale"><strong>Scale</strong></a> scale) = 0<br><em>Set the scale of this map.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-setunlimitedtracking"><strong>setUnlimitedTracking</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>bool</strong></a> unlimited) = 0<br><em>Whether the map will show a smaller position cursor (</em> <code>true</code> <em>), or no position cursor (</em><code>false</code> <em>) when cursor is outside of map's range.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-setunlimitedtracking"><strong>setUnlimitedTracking</strong></a> (bool unlimited) = 0<br><em>Whether the map will show a smaller position cursor (true), or no position cursor (false) when cursor is outside of map's range.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual</td>
@@ -3040,7 +3040,7 @@ For latest updates join the chat on
 <h3 id="function-addrenderer">function addRenderer<a class="headerlink" href="#function-addrenderer" title="Permanent link">&para;</a></h3>
 <p><em>Add a renderer to this map.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">addRenderer</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapRenderer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">renderer</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapRenderer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">renderer</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -3067,10 +3067,10 @@ For latest updates join the chat on
 
 <h3 id="function-getdimension">function getDimension<a class="headerlink" href="#function-getdimension" title="Permanent link">&para;</a></h3>
 <p><em>Get the dimension that this map is associated with.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">getDimension</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">getDimension</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
-<p>The <a href="../classendstone_1_1Dimension/"><strong>Dimension</strong></a> this map is associated with, or null. </p>
+<p>Pointer to the World this map is associated with, or nullptr. </p>
 <hr>
 
 <h3 id="function-getid">function getId<a class="headerlink" href="#function-getid" title="Permanent link">&para;</a></h3>
@@ -3083,7 +3083,7 @@ For latest updates join the chat on
 
 <h3 id="function-getrenderers">function getRenderers<a class="headerlink" href="#function-getrenderers" title="Permanent link">&para;</a></h3>
 <p><em>Get a list of MapRenderers currently in effect.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapRenderer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">getRenderers</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapRenderer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">getRenderers</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>A list of references to each <a href="../classendstone_1_1MapRenderer/"><strong>MapRenderer</strong></a>. </p>
@@ -3098,16 +3098,15 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-islocked">function isLocked<a class="headerlink" href="#function-islocked" title="Permanent link">&para;</a></h3>
-<p><em>Gets whether the map is locked or not.</em> 
+<p><em>Gets whether the map is locked or not. A locked map may not be explored further.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">isLocked</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
-<p>A locked map may not be explored further.</p>
 <p><strong>Returns:</strong></p>
 <p>True if the map is locked. </p>
 <hr>
 
 <h3 id="function-isunlimitedtracking">function isUnlimitedTracking<a class="headerlink" href="#function-isunlimitedtracking" title="Permanent link">&para;</a></h3>
-<p><em>Whether the map will show a smaller position cursor (</em> <code>true</code> <em>), or no position cursor (</em><code>false</code> <em>) when cursor is outside of map's range.</em>
+<p><em>Whether the map will show a smaller position cursor (true), or no position cursor (false) when cursor is outside of map's range.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">isUnlimitedTracking</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
@@ -3126,7 +3125,7 @@ For latest updates join the chat on
 <h3 id="function-removerenderer">function removeRenderer<a class="headerlink" href="#function-removerenderer" title="Permanent link">&para;</a></h3>
 <p><em>Remove a renderer from this map.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">removeRenderer</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapRenderer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">renderer</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapRenderer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">renderer</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -3164,7 +3163,7 @@ For latest updates join the chat on
 <h3 id="function-setdimension">function setDimension<a class="headerlink" href="#function-setdimension" title="Permanent link">&para;</a></h3>
 <p><em>Set the dimension that this map is associated with.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">setDimension</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dimension</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dimension</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
@@ -3174,12 +3173,11 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-setlocked">function setLocked<a class="headerlink" href="#function-setlocked" title="Permanent link">&para;</a></h3>
-<p><em>Sets whether the map is locked or not.</em> 
+<p><em>Sets whether the map is locked or not. A locked map may not be explored further.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">setLocked</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">locked</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
-<p>A locked map may not be explored further.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>locked</code> True to lock the map. </li>
@@ -3199,7 +3197,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-setunlimitedtracking">function setUnlimitedTracking<a class="headerlink" href="#function-setunlimitedtracking" title="Permanent link">&para;</a></h3>
-<p><em>Whether the map will show a smaller position cursor (</em> <code>true</code> <em>), or no position cursor (</em><code>false</code> <em>) when cursor is outside of map's range.</em>
+<p><em>Whether the map will show a smaller position cursor (true), or no position cursor (false) when cursor is outside of map's range.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">MapView</span><span class="o">::</span><span class="n">setUnlimitedTracking</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">unlimited</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
@@ -3340,10 +3338,10 @@ For latest updates join the chat on
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

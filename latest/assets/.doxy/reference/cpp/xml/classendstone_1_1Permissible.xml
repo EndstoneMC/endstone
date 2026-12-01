@@ -1,14 +1,26 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1Permissible" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::Permissible</compoundname>
-    <basecompoundref refid="classendstone_1_1Object" prot="public" virt="non-virtual">endstone::Object</basecompoundref>
-    <basecompoundref prot="public" virt="non-virtual">std::enable_shared_from_this&lt; Permissible &gt;</basecompoundref>
     <derivedcompoundref refid="classendstone_1_1CommandSender" prot="public" virt="non-virtual">endstone::CommandSender</derivedcompoundref>
     <includes refid="permissible_8h" local="no">endstone/permissions/permissible.h</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1Permissible_1a6d78baa46215c951dc25cb5e55af085c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="namespaceendstone_1a5f41ada04481978d28d91ff75eac7dbb" kindref="member">PermissionLevel</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1afd630275e217c42932d29208712fe438" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual endstone::Permissible::~Permissible</definition>
+        <argsstring>()=default</argsstring>
+        <name>~Permissible</name>
+        <qualifiedname>endstone::Permissible::~Permissible</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/permissions/permissible.h" line="37" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1a6d78baa46215c951dc25cb5e55af085c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>PermissionLevel</type>
         <definition>virtual PermissionLevel endstone::Permissible::getPermissionLevel</definition>
         <argsstring>() const =0</argsstring>
         <name>getPermissionLevel</name>
@@ -24,10 +36,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="43" column="30"/>
+        <location file="include/endstone/permissions/permissible.h" line="44" column="30"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1ae625f98f57116c559dc35a6cfce960d9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1ae625f98f57116c559dc35a6cfce960d9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Permissible::isPermissionSet</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>isPermissionSet</name>
@@ -56,17 +68,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="51" column="19"/>
+        <location file="include/endstone/permissions/permissible.h" line="52" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1aee86d20869f042e6a9c191d199539e23" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1af40d6121208b293a05abf56c47792995" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Permissible::isPermissionSet</definition>
-        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm) const =0</argsstring>
+        <argsstring>(const Permission &amp;perm) const =0</argsstring>
         <name>isPermissionSet</name>
         <qualifiedname>endstone::Permissible::isPermissionSet</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a80e684c56f2598bd7d63f72280b7300b">isPermissionSet</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a3a0af073b600c858dc0587c9a399296d">isPermissionSet</reimplementedby>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
@@ -88,10 +100,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="59" column="19"/>
+        <location file="include/endstone/permissions/permissible.h" line="60" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1ade03215666f81be410f2b058fa2c158b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1ade03215666f81be410f2b058fa2c158b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Permissible::hasPermission</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>hasPermission</name>
@@ -102,10 +114,9 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Gets the value of the specified permission, if set. </para>
+<para>Gets the value of the specified permission, if set. If a permission override is not set on this object, the default value of the permission will be returned. </para>
         </briefdescription>
         <detaileddescription>
-<para>If a permission override is not set on this object, the default value of the permission will be returned.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>name</parametername>
@@ -121,24 +132,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="68" column="19"/>
+        <location file="include/endstone/permissions/permissible.h" line="69" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1af0f63d64c914da1e0d3b29a5083c423d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1ae3da30350acda91f5a007e15fc783ae6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Permissible::hasPermission</definition>
-        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm) const =0</argsstring>
+        <argsstring>(const Permission &amp;perm) const =0</argsstring>
         <name>hasPermission</name>
         <qualifiedname>endstone::Permissible::hasPermission</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1aeb143eeb38faebf2a26753f885f8e8f3">hasPermission</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a47a9cae3fa4ac1c4cb19a39d3f716a7c">hasPermission</reimplementedby>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
-<para>Gets the value of the specified permission, if set. </para>
+<para>Gets the value of the specified permission, if set. If a permission override is not set on this object, the default value of the permission will be returned. </para>
         </briefdescription>
         <detaileddescription>
-<para>If a permission override is not set on this object, the default value of the permission will be returned.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>perm</parametername>
@@ -154,25 +164,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="77" column="19"/>
+        <location file="include/endstone/permissions/permissible.h" line="78" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1a849fc5c1e67a17c5b012ab5d94031ec1" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
-        <definition>virtual NotNull&lt; PermissionAttachment &gt; endstone::Permissible::addAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1a08be02debf01b55544c4566931ed98fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> *</type>
+        <definition>virtual PermissionAttachment * endstone::Permissible::addAttachment</definition>
         <argsstring>(Plugin &amp;plugin, const std::string &amp;name, bool value)=0</argsstring>
         <name>addAttachment</name>
         <qualifiedname>endstone::Permissible::addAttachment</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a861ee1ea5dc24fab0ce1e324c62df7f0">addAttachment</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1af0a7a00e451cb930b2f1f61cdf7f2db5">addAttachment</reimplementedby>
         <param>
           <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> std::string &amp;</type>
+          <type>const std::string &amp;</type>
           <declname>name</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+          <type>bool</type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -184,7 +194,7 @@
 <parametername>plugin</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment; must not be disabled. </para>
+<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment, may not be null or disabled </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -206,28 +216,19 @@
 </parameterlist>
 <simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created </para>
 </simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::invalid_argument</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if the name is empty or the plugin is disabled </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="88" column="21"/>
+        <location file="include/endstone/permissions/permissible.h" line="88" column="34"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1a0b408f42fc8a1ab752422ff525b55d03" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
-        <definition>virtual NotNull&lt; PermissionAttachment &gt; endstone::Permissible::addAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1ab1adef2b8d0494a9bfcd9c9ffb995f2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> *</type>
+        <definition>virtual PermissionAttachment * endstone::Permissible::addAttachment</definition>
         <argsstring>(Plugin &amp;plugin)=0</argsstring>
         <name>addAttachment</name>
         <qualifiedname>endstone::Permissible::addAttachment</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1abe25bc7a9b0dafa5045fea40bc7a0f7b">addAttachment</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a1c6684fab3293ddb3bc6b4edce8ebdd3">addAttachment</reimplementedby>
         <param>
           <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
           <declname>plugin</declname>
@@ -241,36 +242,27 @@
 <parametername>plugin</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment; must not be disabled. </para>
+<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment, may not be null or disabled </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created </para>
 </simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::invalid_argument</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if the plugin is disabled </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="97" column="21"/>
+        <location file="include/endstone/permissions/permissible.h" line="96" column="34"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1ac8dad41fb93f88e0688ca4557884dd38" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1abcc26358591f3aef6007d815e8265c47" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Permissible::removeAttachment</definition>
-        <argsstring>(const NotNull&lt; PermissionAttachment &gt; &amp;attachment)=0</argsstring>
+        <argsstring>(PermissionAttachment &amp;attachment)=0</argsstring>
         <name>removeAttachment</name>
         <qualifiedname>endstone::Permissible::removeAttachment</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a21ad12bb1cd337577acb58c0baaa703d">removeAttachment</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a281c847b554cf4a5c6f6e22052bd3293">removeAttachment</reimplementedby>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &amp;</type>
           <declname>attachment</declname>
         </param>
         <briefdescription>
@@ -292,32 +284,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="105" column="18"/>
+        <location file="include/endstone/permissions/permissible.h" line="104" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::Permissible::recalculatePermissions</definition>
         <argsstring>()=0</argsstring>
         <name>recalculatePermissions</name>
         <qualifiedname>endstone::Permissible::recalculatePermissions</qualifiedname>
         <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a02337d177f390cee414977a16b3e07bd">recalculatePermissions</reimplementedby>
         <briefdescription>
-<para>Recalculates the permissions for this object, if the attachments have changed values. </para>
+<para>Recalculates the permissions for this object, if the attachments have changed values. This should very rarely need to be called from a plugin. </para>
         </briefdescription>
         <detaileddescription>
-<para>This should very rarely need to be called from a plugin. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="111" column="18"/>
+        <location file="include/endstone/permissions/permissible.h" line="110" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachmentInfo" kindref="compound">PermissionAttachmentInfo</ref> &gt; &gt;</type>
-        <definition>virtual std::unordered_set&lt; NotNull&lt; PermissionAttachmentInfo &gt; &gt; endstone::Permissible::getEffectivePermissions</definition>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1PermissionAttachmentInfo" kindref="compound">PermissionAttachmentInfo</ref> * &gt;</type>
+        <definition>virtual std::unordered_set&lt; PermissionAttachmentInfo * &gt; endstone::Permissible::getEffectivePermissions</definition>
         <argsstring>() const =0</argsstring>
         <name>getEffectivePermissions</name>
         <qualifiedname>endstone::Permissible::getEffectivePermissions</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a893d19787c52ca9ab9ae43663c158d2e">getEffectivePermissions</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1aeeb41c929000b7f74f64d289d509edba">getEffectivePermissions</reimplementedby>
         <briefdescription>
 <para>Gets a set containing all the permissions currently in effect by this object. </para>
         </briefdescription>
@@ -328,7 +319,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permissible.h" line="118" column="33"/>
+        <location file="include/endstone/permissions/permissible.h" line="117" column="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1a49323c37f310044720678e27513b44dc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> *</type>
+        <definition>virtual CommandSender * endstone::Permissible::asCommandSender</definition>
+        <argsstring>() const =0</argsstring>
+        <name>asCommandSender</name>
+        <qualifiedname>endstone::Permissible::asCommandSender</qualifiedname>
+        <reimplementedby refid="classendstone_1_1CommandSender_1a4f5be88d28d49e1c7424acd1c30fc893">asCommandSender</reimplementedby>
+        <briefdescription>
+<para>Casts a <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> as <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref>, nullptr if not a <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/permissions/permissible.h" line="124" column="28"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -337,111 +347,73 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
-      <node id="5">
+      <node id="3">
         <label>endstone::Actor</label>
         <link refid="classendstone_1_1Actor"/>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="7">
         <label>endstone::BlockCommandSender</label>
         <link refid="classendstone_1_1BlockCommandSender"/>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="4">
+      <node id="2">
         <label>endstone::CommandSender</label>
         <link refid="classendstone_1_1CommandSender"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="8">
         <label>endstone::CommandSenderWrapper</label>
         <link refid="classendstone_1_1CommandSenderWrapper"/>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="9">
         <label>endstone::ConsoleCommandSender</label>
         <link refid="classendstone_1_1ConsoleCommandSender"/>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
+      <node id="4">
         <label>endstone::Item</label>
         <link refid="classendstone_1_1Item"/>
-        <childnode refid="5" relation="public-inheritance">
+        <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
+      <node id="5">
         <label>endstone::Mob</label>
         <link refid="classendstone_1_1Mob"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::Permissible</label>
+        <link refid="classendstone_1_1Permissible"/>
+      </node>
+      <node id="6">
+        <label>endstone::Player</label>
+        <link refid="classendstone_1_1Player"/>
         <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="2">
-        <label>endstone::Object</label>
-        <link refid="classendstone_1_1Object"/>
-      </node>
-      <node id="1">
-        <label>endstone::Permissible</label>
-        <link refid="classendstone_1_1Permissible"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>endstone::Player</label>
-        <link refid="classendstone_1_1Player"/>
-        <childnode refid="7" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>endstone::ProxiedCommandSender</label>
-        <link refid="classendstone_1_1ProxiedCommandSender"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>std::enable_shared_from_this&lt; Permissible &gt;</label>
-      </node>
     </inheritancegraph>
-    <collaborationgraph>
-      <node id="2">
-        <label>endstone::Object</label>
-        <link refid="classendstone_1_1Object"/>
-      </node>
-      <node id="1">
-        <label>endstone::Permissible</label>
-        <link refid="classendstone_1_1Permissible"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>std::enable_shared_from_this&lt; Permissible &gt;</label>
-      </node>
-    </collaborationgraph>
-    <location file="include/endstone/permissions/permissible.h" line="36" column="1" bodyfile="include/endstone/permissions/permissible.h" bodystart="36" bodyend="119"/>
+    <location file="include/endstone/permissions/permissible.h" line="35" column="1" bodyfile="include/endstone/permissions/permissible.h" bodystart="35" bodyend="125"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Permissible_1a849fc5c1e67a17c5b012ab5d94031ec1" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>addAttachment</name></member>
-      <member refid="classendstone_1_1Permissible_1a0b408f42fc8a1ab752422ff525b55d03" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>addAttachment</name></member>
-      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::Permissible</scope><name>as</name></member>
-      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::Permissible</scope><name>as</name></member>
-      <member refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getClassInfo</name></member>
-      <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getEffectivePermissions</name></member>
+      <member refid="classendstone_1_1Permissible_1a08be02debf01b55544c4566931ed98fc" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1ab1adef2b8d0494a9bfcd9c9ffb995f2b" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1a49323c37f310044720678e27513b44dc" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>asCommandSender</name></member>
+      <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1Permissible_1a6d78baa46215c951dc25cb5e55af085c" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getPermissionLevel</name></member>
       <member refid="classendstone_1_1Permissible_1ade03215666f81be410f2b058fa2c158b" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>hasPermission</name></member>
-      <member refid="classendstone_1_1Permissible_1af0f63d64c914da1e0d3b29a5083c423d" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>hasPermission</name></member>
-      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::Permissible</scope><name>is</name></member>
-      <member refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>isInstanceOf</name></member>
+      <member refid="classendstone_1_1Permissible_1ae3da30350acda91f5a007e15fc783ae6" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>hasPermission</name></member>
       <member refid="classendstone_1_1Permissible_1ae625f98f57116c559dc35a6cfce960d9" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>isPermissionSet</name></member>
-      <member refid="classendstone_1_1Permissible_1aee86d20869f042e6a9c191d199539e23" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>isPermissionSet</name></member>
+      <member refid="classendstone_1_1Permissible_1af40d6121208b293a05abf56c47792995" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>isPermissionSet</name></member>
       <member refid="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>recalculatePermissions</name></member>
-      <member refid="classendstone_1_1Permissible_1ac8dad41fb93f88e0688ca4557884dd38" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>removeAttachment</name></member>
-      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Permissible</scope><name>~Object</name></member>
+      <member refid="classendstone_1_1Permissible_1abcc26358591f3aef6007d815e8265c47" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>removeAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1afd630275e217c42932d29208712fe438" prot="public" virt="virtual"><scope>endstone::Permissible</scope><name>~Permissible</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

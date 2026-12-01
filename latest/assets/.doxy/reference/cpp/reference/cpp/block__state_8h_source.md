@@ -29,28 +29,25 @@
 #include <string>
 
 #include "endstone/block/block.h"
-#include "endstone/block/block_type.h"
-#include "endstone/object.h"
-#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
 
-class BlockState : public Object {
+class BlockState {
 public:
-    ~BlockState() override = default;
+    virtual ~BlockState() = default;
 
-    [[nodiscard]] virtual NotNull<Block> getBlock() const = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getBlock() const = 0;
 
-    [[nodiscard]] virtual const BlockType &getType() const = 0;
+    [[nodiscard]] virtual std::string getType() const = 0;
 
-    virtual void setType(BlockTypeId type) = 0;
+    virtual void setType(std::string type) = 0;
 
-    [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
+    [[nodiscard]] virtual std::unique_ptr<BlockData> getData() const = 0;
 
     virtual void setData(const BlockData &data) = 0;
 
-    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
+    [[nodiscard]] virtual Dimension &getDimension() const = 0;
 
     [[nodiscard]] virtual int getX() const = 0;
 

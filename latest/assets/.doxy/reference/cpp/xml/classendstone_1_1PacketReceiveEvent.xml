@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1PacketReceiveEvent" kind="class" language="C++" prot="public">
     <compoundname>endstone::PacketReceiveEvent</compoundname>
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; ServerEvent &gt;</basecompoundref>
     <includes refid="packet__receive__event_8h" local="no">endstone/event/server/packet_receive_event.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1abdb41021b2b072aa4c781eb25c665e25" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;</type>
-        <definition>Nullable&lt;Player&gt; endstone::PacketReceiveEvent::player_</definition>
+      <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1ae3bb240e8bb1474e89ee472315d984a4" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *</type>
+        <definition>Player* endstone::PacketReceiveEvent::player_</definition>
         <argsstring></argsstring>
         <name>player_</name>
         <qualifiedname>endstone::PacketReceiveEvent::player_</qualifiedname>
@@ -17,10 +17,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="91" column="14" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="91" bodyend="-1"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="90" column="12" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1a223394f5245bf96c91c8416a79f1cff1" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+        <type>int</type>
         <definition>int endstone::PacketReceiveEvent::packet_id_</definition>
         <argsstring></argsstring>
         <name>packet_id_</name>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="92" column="9" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="92" bodyend="-1"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="91" column="9" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1aa4f36ef472c3b84490b0a7f42677963d" prot="private" static="no" mutable="no">
         <type>std::string_view</type>
@@ -45,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="93" column="22" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="93" bodyend="-1"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="92" column="22" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1adc2c03d18ae6e368c288bd205cd51594" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -59,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="94" column="17" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="94" bodyend="-1"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="93" column="17" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1abc8cb2b1a79f17b8e04688ae13ebca3e" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1SocketAddress" kindref="compound">SocketAddress</ref></type>
@@ -73,10 +73,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="95" column="19" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="95" bodyend="-1"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="94" column="19" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PacketReceiveEvent_1aa8e2c5962e873716ac4a727d53335a8e" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+        <type>int</type>
         <definition>int endstone::PacketReceiveEvent::sub_client_id_</definition>
         <argsstring></argsstring>
         <name>sub_client_id_</name>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="96" column="9" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="96" bodyend="-1"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="95" column="9" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="95" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -98,7 +98,7 @@
         <name>ENDSTONE_EVENT</name>
         <qualifiedname>endstone::PacketReceiveEvent::ENDSTONE_EVENT</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1PacketReceiveEvent" kindref="compound">PacketReceiveEvent</ref></type>
+          <type>PacketReceiveEvent</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -106,20 +106,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="32" column="5"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="31" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a3a1be3a2aecb13c824ec0a474842b2d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1aadc6685d7ad9177fb9f9175f58088345" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PacketReceiveEvent::PacketReceiveEvent</definition>
-        <argsstring>(const Nullable&lt; Player &gt; &amp;player, const int packet_id, std::string_view payload, SocketAddress address, const int sub_client_id)</argsstring>
+        <argsstring>(Player *player, const int packet_id, std::string_view payload, SocketAddress address, const int sub_client_id)</argsstring>
         <name>PacketReceiveEvent</name>
         <qualifiedname>endstone::PacketReceiveEvent::PacketReceiveEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *</type>
           <declname>player</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+          <type>const int</type>
           <declname>packet_id</declname>
         </param>
         <param>
@@ -131,7 +131,7 @@
           <declname>address</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+          <type>const int</type>
           <declname>sub_client_id</declname>
         </param>
         <briefdescription>
@@ -140,10 +140,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="33" column="5" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="33" bodyend="38"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="32" column="5" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="32" bodyend="37"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a55fbf8774d4f1a7d069e542c685fdd48" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a55fbf8774d4f1a7d069e542c685fdd48" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
         <definition>int endstone::PacketReceiveEvent::getPacketId</definition>
         <argsstring>() const</argsstring>
         <name>getPacketId</name>
@@ -158,9 +158,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="45" column="10" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="45" bodyend="45"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="44" column="10" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="44" bodyend="44"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a518168db89685906e59159d8fde84006" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a518168db89685906e59159d8fde84006" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string_view</type>
         <definition>std::string_view endstone::PacketReceiveEvent::getPayload</definition>
         <argsstring>() const</argsstring>
@@ -176,10 +176,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="52" column="23" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="52" bodyend="52"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="51" column="23" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="51" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a38da3d7aa9ee5431efbf9ef500b1df56" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>void endstone::PacketReceiveEvent::setPayload</definition>
         <argsstring>(std::string_view payload)</argsstring>
         <name>setPayload</name>
@@ -192,24 +192,17 @@
 <para>Sets the raw packet data <bold>excluding</bold> the header. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>payload</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The new packet payload data. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
+<para><simplesect kind="return"><para>The packet payload data. </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="59" column="10" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="59" bodyend="63"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="58" column="10" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="58" bodyend="62"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a6eef5dfc863f30663a1437c1d39ecfce" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
-        <definition>const Nullable&lt; Player &gt; &amp; endstone::PacketReceiveEvent::getPlayer</definition>
+      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1aad07dd636d8b60d143ea65a0d4ed47bc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *</type>
+        <definition>Player * endstone::PacketReceiveEvent::getPlayer</definition>
         <argsstring>() const</argsstring>
         <name>getPlayer</name>
         <qualifiedname>endstone::PacketReceiveEvent::getPlayer</qualifiedname>
@@ -217,7 +210,7 @@
 <para>Returns the player involved in this event. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="note"><para>This may return <computeroutput>nullptr</computeroutput> if the packet is sent before the player completes the login process.</para>
+<para><simplesect kind="note"><para>This may return nullptr if the packet is sent before the player completes the login process.</para>
 </simplesect>
 <simplesect kind="return"><para><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> who is involved in this event </para>
 </simplesect>
@@ -225,28 +218,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="72" column="21" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="72" bodyend="72"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="71" column="13" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="71" bodyend="71"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1a37ca7d7a046ae0b65c0da0f0c6e5641e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1SocketAddress" kindref="compound">SocketAddress</ref> &amp;</type>
-        <definition>const SocketAddress &amp; endstone::PacketReceiveEvent::getAddress</definition>
+      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1ab5fe2e62cbedfbe4312c442b1a774b10" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1SocketAddress" kindref="compound">SocketAddress</ref></type>
+        <definition>SocketAddress endstone::PacketReceiveEvent::getAddress</definition>
         <argsstring>() const</argsstring>
         <name>getAddress</name>
         <qualifiedname>endstone::PacketReceiveEvent::getAddress</qualifiedname>
         <briefdescription>
-<para>Gets the network address of the client that sent this packet. </para>
+<para>Gets the network address to which this packet is being sent. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The <ref refid="classendstone_1_1SocketAddress" kindref="compound">SocketAddress</ref> of the source client. </para>
+<para><simplesect kind="return"><para>The <ref refid="classendstone_1_1SocketAddress" kindref="compound">SocketAddress</ref> of the destination client. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="79" column="26" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="79" bodyend="79"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="78" column="20" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="78" bodyend="78"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1af975d7e890536043acb7213e7b2e0923" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PacketReceiveEvent_1af975d7e890536043acb7213e7b2e0923" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
         <definition>int endstone::PacketReceiveEvent::getSubClientId</definition>
         <argsstring>() const</argsstring>
         <name>getSubClientId</name>
@@ -263,7 +256,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/packet_receive_event.h" line="88" column="10" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="88" bodyend="88"/>
+        <location file="include/endstone/event/server/packet_receive_event.h" line="87" column="10" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="87" bodyend="87"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -331,7 +324,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/server/packet_receive_event.h" line="30" column="1" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="30" bodyend="97"/>
+    <location file="include/endstone/event/server/packet_receive_event.h" line="29" column="1" bodyfile="include/endstone/event/server/packet_receive_event.h" bodystart="29" bodyend="96"/>
     <listofallmembers>
       <member refid="classendstone_1_1PacketReceiveEvent_1abc8cb2b1a79f17b8e04688ae13ebca3e" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>address_</name></member>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PacketReceiveEvent</scope><name>cancel</name></member>
@@ -339,11 +332,11 @@
       <member refid="classendstone_1_1ServerEvent_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1ServerEvent_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1ServerEvent_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>Event</name></member>
-      <member refid="classendstone_1_1PacketReceiveEvent_1a37ca7d7a046ae0b65c0da0f0c6e5641e" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getAddress</name></member>
+      <member refid="classendstone_1_1PacketReceiveEvent_1ab5fe2e62cbedfbe4312c442b1a774b10" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getAddress</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1a55fbf8774d4f1a7d069e542c685fdd48" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getPacketId</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1a518168db89685906e59159d8fde84006" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getPayload</name></member>
-      <member refid="classendstone_1_1PacketReceiveEvent_1a6eef5dfc863f30663a1437c1d39ecfce" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1PacketReceiveEvent_1aad07dd636d8b60d143ea65a0d4ed47bc" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1af975d7e890536043acb7213e7b2e0923" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>getSubClientId</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::PacketReceiveEvent</scope><name>isCancelled</name></member>
@@ -351,9 +344,9 @@
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1adc2c03d18ae6e368c288bd205cd51594" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>owned_payload_</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1a223394f5245bf96c91c8416a79f1cff1" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>packet_id_</name></member>
-      <member refid="classendstone_1_1PacketReceiveEvent_1a3a1be3a2aecb13c824ec0a474842b2d9" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>PacketReceiveEvent</name></member>
+      <member refid="classendstone_1_1PacketReceiveEvent_1aadc6685d7ad9177fb9f9175f58088345" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>PacketReceiveEvent</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1aa4f36ef472c3b84490b0a7f42677963d" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>payload_</name></member>
-      <member refid="classendstone_1_1PacketReceiveEvent_1abdb41021b2b072aa4c781eb25c665e25" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>player_</name></member>
+      <member refid="classendstone_1_1PacketReceiveEvent_1ae3bb240e8bb1474e89ee472315d984a4" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>player_</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::PacketReceiveEvent</scope><name>setCancelled</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1a38da3d7aa9ee5431efbf9ef500b1df56" prot="public" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>setPayload</name></member>
       <member refid="classendstone_1_1PacketReceiveEvent_1aa8e2c5962e873716ac4a727d53335a8e" prot="private" virt="non-virtual"><scope>endstone::PacketReceiveEvent</scope><name>sub_client_id_</name></member>

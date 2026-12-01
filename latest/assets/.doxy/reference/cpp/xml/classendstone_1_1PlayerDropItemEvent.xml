@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1PlayerDropItemEvent" kind="class" language="C++" prot="public" final="yes">
     <compoundname>endstone::PlayerDropItemEvent</compoundname>
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; PlayerEvent &gt;</basecompoundref>
@@ -17,35 +17,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_drop_item_event.h" line="41" column="15" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="41" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_drop_item_event.h" line="42" column="15" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="42" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1PlayerDropItemEvent_1abdb5218e8beba230340ec6bf0e5f4dc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>endstone::PlayerDropItemEvent::ENDSTONE_EVENT</definition>
-        <argsstring>(PlayerDropItemEvent)</argsstring>
-        <name>ENDSTONE_EVENT</name>
-        <qualifiedname>endstone::PlayerDropItemEvent::ENDSTONE_EVENT</qualifiedname>
-        <param>
-          <type><ref refid="classendstone_1_1PlayerDropItemEvent" kindref="compound">PlayerDropItemEvent</ref></type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/event/player/player_drop_item_event.h" line="30" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerDropItemEvent_1a91db643cdc05fbe3b16e2278ca9d6fb2" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerDropItemEvent_1a198b94b12c4fd2931cfa7d4b725ccd47" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PlayerDropItemEvent::PlayerDropItemEvent</definition>
-        <argsstring>(const NotNull&lt; Player &gt; &amp;player, ItemStack drop)</argsstring>
+        <argsstring>(Player &amp;player, ItemStack drop)</argsstring>
         <name>PlayerDropItemEvent</name>
         <qualifiedname>endstone::PlayerDropItemEvent::PlayerDropItemEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &amp;</type>
           <declname>player</declname>
         </param>
         <param>
@@ -58,10 +41,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_drop_item_event.h" line="31" column="14" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="31" bodyend="31"/>
+        <location file="include/endstone/event/player/player_drop_item_event.h" line="32" column="14" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="32" bodyend="32"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerDropItemEvent_1a40ad469ac2c8a5035ba526833ca3c638" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &amp;</type>
+      <memberdef kind="function" id="classendstone_1_1PlayerDropItemEvent_1a40ad469ac2c8a5035ba526833ca3c638" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &amp;</type>
         <definition>const ItemStack &amp; endstone::PlayerDropItemEvent::getItem</definition>
         <argsstring>() const</argsstring>
         <name>getItem</name>
@@ -76,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_drop_item_event.h" line="38" column="22" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="38" bodyend="38"/>
+        <location file="include/endstone/event/player/player_drop_item_event.h" line="39" column="22" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="39" bodyend="39"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -120,18 +103,14 @@
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="5" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="5">
-        <label>endstone::NotNull&lt; endstone::Player &gt;</label>
-        <link refid="classendstone_1_1NotNull"/>
       </node>
       <node id="4">
         <label>endstone::Event</label>
         <link refid="classendstone_1_1Event"/>
       </node>
-      <node id="6">
+      <node id="5">
         <label>endstone::ICancellable</label>
         <link refid="classendstone_1_1ICancellable"/>
       </node>
@@ -146,29 +125,25 @@
         <link refid="classendstone_1_1PlayerEvent"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="5" relation="usage">
-          <edgelabel>player_</edgelabel>
-        </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/player/player_drop_item_event.h" line="28" column="1" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="28" bodyend="42"/>
+    <location file="include/endstone/event/player/player_drop_item_event.h" line="28" column="1" bodyfile="include/endstone/event/player/player_drop_item_event.h" bodystart="28" bodyend="43"/>
     <listofallmembers>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PlayerDropItemEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1PlayerDropItemEvent_1aa96b55c52eff51ed96cd0bf4d989efb8" prot="private" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>drop_</name></member>
-      <member refid="classendstone_1_1PlayerDropItemEvent_1abdb5218e8beba230340ec6bf0e5f4dc2" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1PlayerDropItemEvent_1a40ad469ac2c8a5035ba526833ca3c638" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>getItem</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1abad8f8bca3e2be851c4b37075adf2cbc" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a3ad904b05886ce30c7299500d9a57fdb" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::PlayerDropItemEvent</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>operator=</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1ae0f8240e8c7c3a66281295c43b1d522a" prot="protected" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>player_</name></member>
-      <member refid="classendstone_1_1PlayerDropItemEvent_1a91db643cdc05fbe3b16e2278ca9d6fb2" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>PlayerDropItemEvent</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1afee42449de6752241c5472a38f7d94a9" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>PlayerEvent</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a263609667f42005d6cfe9f3a128477bd" prot="protected" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>player_</name></member>
+      <member refid="classendstone_1_1PlayerDropItemEvent_1a198b94b12c4fd2931cfa7d4b725ccd47" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>PlayerDropItemEvent</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a244b2be43274af72138b157f63455419" prot="public" virt="non-virtual"><scope>endstone::PlayerDropItemEvent</scope><name>PlayerEvent</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::PlayerDropItemEvent</scope><name>setCancelled</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::PlayerDropItemEvent</scope><name>~Event</name></member>
       <member refid="classendstone_1_1ICancellable_1ab6d311fcaa18971f69a1b23f5a856301" prot="public" virt="virtual"><scope>endstone::PlayerDropItemEvent</scope><name>~ICancellable</name></member>

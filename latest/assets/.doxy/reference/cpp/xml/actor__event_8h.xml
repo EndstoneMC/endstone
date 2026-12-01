@@ -1,23 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="actor__event_8h" kind="file" language="C++">
     <compoundname>actor_event.h</compoundname>
     <includes refid="actor_8h" local="yes">endstone/actor/actor.h</includes>
     <includes refid="event_8h" local="yes">endstone/event/event.h</includes>
-    <includes refid="pointers_8h" local="yes">endstone/util/pointers.h</includes>
-    <includedby refid="actor__change__block__event_8h" local="yes">include/endstone/event/actor/actor_change_block_event.h</includedby>
     <includedby refid="actor__damage__event_8h" local="yes">include/endstone/event/actor/actor_damage_event.h</includedby>
     <includedby refid="actor__death__event_8h" local="yes">include/endstone/event/actor/actor_death_event.h</includedby>
-    <includedby refid="actor__dismount__event_8h" local="yes">include/endstone/event/actor/actor_dismount_event.h</includedby>
-    <includedby refid="actor__effect__event_8h" local="yes">include/endstone/event/actor/actor_effect_event.h</includedby>
     <includedby refid="actor__explode__event_8h" local="yes">include/endstone/event/actor/actor_explode_event.h</includedby>
     <includedby refid="actor__knockback__event_8h" local="yes">include/endstone/event/actor/actor_knockback_event.h</includedby>
-    <includedby refid="actor__pickup__item__event_8h" local="yes">include/endstone/event/actor/actor_pickup_item_event.h</includedby>
     <includedby refid="actor__remove__event_8h" local="yes">include/endstone/event/actor/actor_remove_event.h</includedby>
     <includedby refid="actor__spawn__event_8h" local="yes">include/endstone/event/actor/actor_spawn_event.h</includedby>
     <includedby refid="actor__teleport__event_8h" local="yes">include/endstone/event/actor/actor_teleport_event.h</includedby>
-    <includedby refid="actor__toggle__glide__event_8h" local="yes">include/endstone/event/actor/actor_toggle_glide_event.h</includedby>
-    <includedby refid="actor__toggle__swim__event_8h" local="yes">include/endstone/event/actor/actor_toggle_swim_event.h</includedby>
     <incdepgraph>
       <node id="2">
         <label>endstone/actor/actor.h</label>
@@ -32,201 +25,21 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="76" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
       <node id="7">
-        <label>endstone/actor/actor_type.h</label>
-        <link refid="actor__type_8h_source"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>endstone/ban/ban_entry.h</label>
-        <link refid="ban__entry_8h_source"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="28">
-        <label>endstone/ban/ban_list.h</label>
-        <link refid="ban__list_8h_source"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="32">
-        <label>endstone/ban/ip_ban_entry.h</label>
-        <link refid="ip__ban__entry_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>endstone/ban/ip_ban_list.h</label>
-        <link refid="ip__ban__list_8h_source"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-      </node>
-      <node id="34">
-        <label>endstone/ban/player_ban_entry.h</label>
-        <link refid="player__ban__entry_8h_source"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-      </node>
-      <node id="33">
-        <label>endstone/ban/player_ban_list.h</label>
-        <link refid="player__ban__list_8h_source"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-      </node>
-      <node id="37">
-        <label>endstone/block/block_data.h</label>
-        <link refid="block__data_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-      </node>
-      <node id="44">
-        <label>endstone/boss/bar_color.h</label>
-        <link refid="bar__color_8h_source"/>
-      </node>
-      <node id="45">
-        <label>endstone/boss/bar_flag.h</label>
-        <link refid="bar__flag_8h_source"/>
-      </node>
-      <node id="46">
-        <label>endstone/boss/bar_style.h</label>
-        <link refid="bar__style_8h_source"/>
-      </node>
-      <node id="43">
-        <label>endstone/boss/boss_bar.h</label>
-        <link refid="boss__bar_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="31">
-        <label>endstone/check.h</label>
-        <link refid="check_8h_source"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="47">
-        <label>endstone/command/command_map.h</label>
-        <link refid="command__map_8h_source"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="48">
         <label>endstone/command/command_sender.h</label>
         <link refid="command__sender_8h_source"/>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>detail.h</label>
-        <link refid="detail_8h_source"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -234,548 +47,142 @@
         <link refid="actor__event_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
-      <node id="80">
+      <node id="25">
         <label>endstone/event/event.h</label>
         <link refid="event_8h_source"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="17">
-        <label>identifier.h</label>
-        <link refid="identifier_8h_source"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="55">
-        <label>endstone/lang/language.h</label>
-        <link refid="language_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-      </node>
-      <node id="50">
+      <node id="11">
         <label>endstone/lang/translatable.h</label>
         <link refid="translatable_8h_source"/>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="76">
-        <label>endstone/level/location.h</label>
-        <link refid="location_8h_source"/>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-      </node>
-      <node id="56">
-        <label>endstone/logger.h</label>
-        <link refid="logger_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="59">
-        <label>endstone/map/map_canvas.h</label>
-        <link refid="map__canvas_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-      </node>
-      <node id="60">
-        <label>endstone/map/map_cursor.h</label>
-        <link refid="map__cursor_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-      </node>
-      <node id="58">
-        <label>endstone/map/map_renderer.h</label>
-        <link refid="map__renderer_8h_source"/>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="57">
-        <label>endstone/map/map_view.h</label>
-        <link refid="map__view_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="49">
-        <label>endstone/message.h</label>
-        <link refid="message_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
         </childnode>
       </node>
       <node id="19">
-        <label>object.h</label>
-        <link refid="object_8h_source"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
+        <label>endstone/level/location.h</label>
+        <link refid="location_8h_source"/>
         <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-      </node>
-      <node id="51">
-        <label>endstone/permissions/permissible.h</label>
-        <link refid="permissible_8h_source"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="53" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="53">
-        <label>endstone/permissions/permission_attachment_info.h</label>
-        <link refid="permission__attachment__info_8h_source"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="54">
-        <label>endstone/permissions/permission_level.h</label>
-        <link refid="permission__level_8h_source"/>
-      </node>
-      <node id="66">
-        <label>endstone/plugin/service.h</label>
-        <link refid="service_8h_source"/>
-      </node>
-      <node id="65">
-        <label>endstone/plugin/service_manager.h</label>
-        <link refid="service__manager_8h_source"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="66" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="67">
-        <label>endstone/plugin/service_priority.h</label>
-        <link refid="service__priority_8h_source"/>
-      </node>
-      <node id="8">
-        <label>endstone/registry.h</label>
-        <link refid="registry_8h_source"/>
-        <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
       </node>
-      <node id="69">
-        <label>endstone/scoreboard/criteria.h</label>
-        <link refid="criteria_8h_source"/>
+      <node id="9">
+        <label>endstone/message.h</label>
+        <link refid="message_8h_source"/>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="70" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
-      </node>
-      <node id="71">
-        <label>endstone/scoreboard/display_slot.h</label>
-        <link refid="display__slot_8h_source"/>
-      </node>
-      <node id="72">
-        <label>endstone/scoreboard/objective.h</label>
-        <link refid="objective_8h_source"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="73" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="73">
-        <label>endstone/scoreboard/objective_sort_order.h</label>
-        <link refid="objective__sort__order_8h_source"/>
-      </node>
-      <node id="70">
-        <label>endstone/scoreboard/render_type.h</label>
-        <link refid="render__type_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="74">
-        <label>endstone/scoreboard/score.h</label>
-        <link refid="score_8h_source"/>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="75">
-        <label>endstone/scoreboard/score_entry.h</label>
-        <link refid="score__entry_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="68">
-        <label>endstone/scoreboard/scoreboard.h</label>
-        <link refid="scoreboard_8h_source"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="69" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="72" relation="include">
-        </childnode>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="22">
-        <label>server.h</label>
-        <link refid="server_8h_source"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
       </node>
-      <node id="61">
-        <label>endstone/util/color.h</label>
-        <link refid="color_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="40">
-        <label>endstone/util/format.h</label>
-        <link refid="format_8h_source"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="62">
-        <label>endstone/util/image.h</label>
-        <link refid="image_8h_source"/>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
+      <node id="12">
+        <label>endstone/permissions/permissible.h</label>
+        <link refid="permissible_8h_source"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>endstone/util/pointers.h</label>
-        <link refid="pointers_8h_source"/>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="15">
+        <label>endstone/permissions/permission_attachment_info.h</label>
+        <link refid="permission__attachment__info_8h_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>endstone/permissions/permission_level.h</label>
+        <link refid="permission__level_8h_source"/>
+      </node>
+      <node id="17">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
-      <node id="35">
-        <label>endstone/util/uuid.h</label>
-        <link refid="uuid_8h_source"/>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="79">
+      <node id="22">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="36" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="42">
-        <label>endstone/variant.h</label>
-        <link refid="variant_8h_source"/>
-      </node>
-      <node id="36">
+      <node id="23">
         <label>algorithm</label>
       </node>
-      <node id="23">
-        <label>chrono</label>
-      </node>
-      <node id="77">
+      <node id="20">
         <label>cmath</label>
       </node>
-      <node id="9">
+      <node id="24">
         <label>concepts</label>
-      </node>
-      <node id="15">
-        <label>cstddef</label>
       </node>
       <node id="3">
         <label>cstdint</label>
       </node>
-      <node id="13">
-        <label>cstring</label>
-      </node>
-      <node id="14">
-        <label>dlfcn.h</label>
-      </node>
-      <node id="16">
-        <label>endstone/version.h</label>
-      </node>
       <node id="4">
         <label>format</label>
       </node>
-      <node id="10">
-        <label>functional</label>
-      </node>
-      <node id="41">
-        <label>iterator</label>
-      </node>
-      <node id="24">
+      <node id="13">
         <label>memory</label>
       </node>
-      <node id="64">
+      <node id="18">
         <label>nonstd/expected.hpp</label>
       </node>
-      <node id="78">
+      <node id="21">
         <label>numbers</label>
       </node>
-      <node id="27">
-        <label>optional</label>
-      </node>
-      <node id="11">
+      <node id="26">
         <label>stdexcept</label>
       </node>
       <node id="5">
         <label>string</label>
       </node>
-      <node id="18">
-        <label>string_view</label>
-      </node>
-      <node id="20">
-        <label>type_traits</label>
-      </node>
-      <node id="21">
-        <label>typeinfo</label>
-      </node>
-      <node id="38">
-        <label>unordered_map</label>
-      </node>
-      <node id="52">
+      <node id="14">
         <label>unordered_set</label>
       </node>
-      <node id="25">
+      <node id="8">
         <label>utility</label>
       </node>
-      <node id="39">
+      <node id="10">
         <label>variant</label>
       </node>
       <node id="6">
@@ -784,26 +191,14 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="2">
-        <label>include/endstone/event/actor/actor_change_block_event.h</label>
-        <link refid="actor__change__block__event_8h_source"/>
-      </node>
-      <node id="3">
         <label>include/endstone/event/actor/actor_damage_event.h</label>
         <link refid="actor__damage__event_8h_source"/>
       </node>
-      <node id="4">
+      <node id="3">
         <label>include/endstone/event/actor/actor_death_event.h</label>
         <link refid="actor__death__event_8h_source"/>
-        <childnode refid="5" relation="include">
+        <childnode refid="4" relation="include">
         </childnode>
-      </node>
-      <node id="6">
-        <label>include/endstone/event/actor/actor_dismount_event.h</label>
-        <link refid="actor__dismount__event_8h_source"/>
-      </node>
-      <node id="7">
-        <label>include/endstone/event/actor/actor_effect_event.h</label>
-        <link refid="actor__effect__event_8h_source"/>
       </node>
       <node id="1">
         <label>include/endstone/event/actor/actor_event.h</label>
@@ -812,7 +207,7 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -822,52 +217,28 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
       </node>
-      <node id="8">
+      <node id="5">
         <label>include/endstone/event/actor/actor_explode_event.h</label>
         <link refid="actor__explode__event_8h_source"/>
       </node>
-      <node id="9">
+      <node id="6">
         <label>include/endstone/event/actor/actor_knockback_event.h</label>
         <link refid="actor__knockback__event_8h_source"/>
       </node>
-      <node id="10">
-        <label>include/endstone/event/actor/actor_pickup_item_event.h</label>
-        <link refid="actor__pickup__item__event_8h_source"/>
-      </node>
-      <node id="11">
+      <node id="7">
         <label>include/endstone/event/actor/actor_remove_event.h</label>
         <link refid="actor__remove__event_8h_source"/>
       </node>
-      <node id="12">
+      <node id="8">
         <label>include/endstone/event/actor/actor_spawn_event.h</label>
         <link refid="actor__spawn__event_8h_source"/>
       </node>
-      <node id="13">
+      <node id="9">
         <label>include/endstone/event/actor/actor_teleport_event.h</label>
         <link refid="actor__teleport__event_8h_source"/>
       </node>
-      <node id="14">
-        <label>include/endstone/event/actor/actor_toggle_glide_event.h</label>
-        <link refid="actor__toggle__glide__event_8h_source"/>
-      </node>
-      <node id="15">
-        <label>include/endstone/event/actor/actor_toggle_swim_event.h</label>
-        <link refid="actor__toggle__swim__event_8h_source"/>
-      </node>
-      <node id="5">
+      <node id="4">
         <label>include/endstone/event/actor/player_death_event.h</label>
         <link refid="player__death__event_8h_source"/>
       </node>
@@ -897,23 +268,22 @@
 <codeline lineno="16"><highlight class="normal"></highlight></codeline>
 <codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;endstone/actor/actor.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;endstone/event/event.h&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;endstone/util/pointers.h&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight></codeline>
-<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceendstone" kindref="compound">endstone</ref><sp/>{</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>ActorType&gt;</highlight></codeline>
-<codeline lineno="26" refid="classendstone_1_1ActorEvent" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1ActorEvent" kindref="compound">ActorEvent</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Event" kindref="compound">Event</ref><sp/>{</highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ActorEvent" kindref="compound">ActorEvent</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">NotNull&lt;ActorType&gt;</ref><sp/>&amp;<ref refid="classendstone_1_1Identifier" kindref="compound">actor</ref>)<sp/>:<sp/>actor_(<ref refid="classendstone_1_1Identifier" kindref="compound">actor</ref>)<sp/>{};</highlight></codeline>
-<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1ActorEvent" kindref="compound">~ActorEvent</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="36" refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">NotNull&lt;ActorType&gt;</ref><sp/>&amp;<ref refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" kindref="member">getActor</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>actor_;<sp/>}</highlight></codeline>
-<codeline lineno="37"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43" refid="classendstone_1_1ActorEvent_1a7a63d377ca9e669fbac6e7c9305e1ddb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[<ref refid="classendstone_1_1Identifier" kindref="compound">nodiscard</ref>]]<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ActorType" kindref="compound">endstone::ActorType</ref><sp/>&amp;<ref refid="classendstone_1_1ActorEvent_1a7a63d377ca9e669fbac6e7c9305e1ddb" kindref="member">getActorType</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>actor_-&gt;getType();<sp/>}</highlight></codeline>
-<codeline lineno="44"><highlight class="normal"></highlight></codeline>
-<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1Identifier" kindref="compound">NotNull&lt;ActorType&gt;</ref><sp/>actor_;</highlight></codeline>
-<codeline lineno="47"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="48"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceendstone" kindref="compound">endstone</ref><sp/>{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>ActorType&gt;</highlight></codeline>
+<codeline lineno="25" refid="classendstone_1_1ActorEvent" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ActorEvent<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Event<sp/>{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>ActorEvent(ActorType<sp/>&amp;actor)<sp/>:<sp/>actor_(actor)<sp/>{};</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>~ActorEvent()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="classendstone_1_1ActorEvent_1a49c459c96e831dbab2333ec2187ea552" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>ActorType<sp/>&amp;<ref refid="classendstone_1_1ActorEvent_1a49c459c96e831dbab2333ec2187ea552" kindref="member">getActor</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>actor_;<sp/>}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO(event):<sp/>add<sp/>getActorType<sp/>method</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>ActorType<sp/>&amp;actor_;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="include/endstone/event/actor/actor_event.h"/>
   </compounddef>

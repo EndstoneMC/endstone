@@ -37,19 +37,16 @@ namespace endstone {
 class ServerCommandEvent : public Cancellable<ServerEvent> {
 public:
     ENDSTONE_EVENT(ServerCommandEvent);
-    ServerCommandEvent(const NotNull<CommandSender> &sender, std::string command)
-        : sender_(sender), command_(std::move(command))
-    {
-    }
+    ServerCommandEvent(CommandSender &sender, std::string command) : sender_(sender), command_(std::move(command)) {}
 
     [[nodiscard]] std::string getCommand() const { return command_; }
 
-    void setCommand(std::string command) { command_ = std::move(command); }
+    void setCommand(std::string message) { command_ = std::move(message); }
 
-    [[nodiscard]] const NotNull<CommandSender> &getSender() const { return sender_; }
+    [[nodiscard]] CommandSender &getSender() const { return sender_; }
 
 private:
-    NotNull<CommandSender> sender_;
+    CommandSender &sender_;
     std::string command_;
 };
 

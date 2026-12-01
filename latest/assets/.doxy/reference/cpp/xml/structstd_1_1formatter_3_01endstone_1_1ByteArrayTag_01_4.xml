@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structstd_1_1formatter_3_01endstone_1_1ByteArrayTag_01_4" kind="struct" language="C++" prot="public">
     <compoundname>std::formatter&lt; endstone::ByteArrayTag &gt;</compoundname>
     <basecompoundref prot="public" virt="non-virtual">std::formatter&lt; std::string_view &gt;</basecompoundref>
@@ -18,7 +18,7 @@
         <name>format</name>
         <qualifiedname>std::formatter&lt; endstone::ByteArrayTag &gt;::format</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1nbt_1_1ArrayTag" kindref="compound">endstone::ByteArrayTag</ref> &amp;</type>
+          <type>const endstone::ByteArrayTag &amp;</type>
           <declname>tag</declname>
         </param>
         <param>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/nbt/tag.h" line="816" column="10" bodyfile="include/endstone/nbt/tag.h" bodystart="816" bodyend="826"/>
+        <location file="include/endstone/nbt/tag.h" line="650" column="10" bodyfile="include/endstone/nbt/tag.h" bodystart="650" bodyend="660"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -60,7 +60,7 @@
         <label>std::formatter&lt; std::string_view &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/nbt/tag.h" line="814" column="1" bodyfile="include/endstone/nbt/tag.h" bodystart="814" bodyend="827"/>
+    <location file="include/endstone/nbt/tag.h" line="648" column="1" bodyfile="include/endstone/nbt/tag.h" bodystart="648" bodyend="661"/>
     <listofallmembers>
       <member refid="structstd_1_1formatter_3_01endstone_1_1ByteArrayTag_01_4_1a97be6e4275fb1e7b80cda85887728a15" prot="public" virt="non-virtual"><scope>std::formatter&lt; endstone::ByteArrayTag &gt;</scope><name>format</name></member>
     </listofallmembers>

@@ -74,8 +74,8 @@ Inherited by the following classes: [endstone::Cancellable](classendstone_1_1Can
 
 | Type | Name |
 | ---: | :--- |
-|   | [**BlockEvent**](#function-blockevent) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & block) <br> |
-|  [**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & | [**getBlock**](#function-getblock) () const<br>_Gets the block involved in this event._  |
+|   | [**BlockEvent**](#function-blockevent) (std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; block) <br> |
+|  [**Block**](classendstone_1_1Block.md) & | [**getBlock**](#function-getblock) () const<br>_Gets the block involved in this event._  |
 
 
 ## Public Functions inherited from endstone::Event
@@ -84,13 +84,13 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Event**](classendstone_1_1Event.md#function-event-13) ([**bool**](classendstone_1_1Identifier.md) async=[**false**](classendstone_1_1Identifier.md)) <br> |
-|   | [**Event**](classendstone_1_1Event.md#function-event-23) ([**const**](classendstone_1_1Identifier.md) [**Event**](classendstone_1_1Event.md) &) = delete<br> |
-|   | [**Event**](classendstone_1_1Event.md#function-event-33) ([**Event**](classendstone_1_1Event.md) &&) = default<br> |
-| virtual std::string | [**getEventName**](classendstone_1_1Event.md#function-geteventname) () const = 0<br>_Gets a user-friendly identifier for this event._  |
-|  [**bool**](classendstone_1_1Identifier.md) | [**isAsynchronous**](classendstone_1_1Event.md#function-isasynchronous) () const<br>_Any custom event that should not by synchronized with other events must use the specific constructor._  |
-|  [**Event**](classendstone_1_1Event.md) & | [**operator=**](classendstone_1_1Event.md#function-operator) ([**const**](classendstone_1_1Identifier.md) [**Event**](classendstone_1_1Event.md) &) = delete<br> |
-|  [**Event**](classendstone_1_1Event.md) & | [**operator=**](classendstone_1_1Event.md#function-operator_1) ([**Event**](classendstone_1_1Event.md) &&) = default<br> |
+|   | [**Event**](classendstone_1_1Event.md#function-event-13) (bool async=false) <br> |
+|   | [**Event**](classendstone_1_1Event.md#function-event-23) (const Event &) = delete<br> |
+|   | [**Event**](classendstone_1_1Event.md#function-event-33) (Event &&) = default<br> |
+| virtual std::string | [**getEventName**](classendstone_1_1Event.md#function-geteventname) () const = 0<br> |
+|  bool | [**isAsynchronous**](classendstone_1_1Event.md#function-isasynchronous) () const<br> |
+|  Event & | [**operator=**](classendstone_1_1Event.md#function-operator) (const Event &) = delete<br> |
+|  Event & | [**operator=**](classendstone_1_1Event.md#function-operator_1) (Event &&) = default<br> |
 | virtual  | [**~Event**](classendstone_1_1Event.md#function-event) () = default<br> |
 
 
@@ -110,7 +110,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**block\_**](#variable-block_)  <br> |
+|  std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**block\_**](#variable-block_)  <br> |
 
 
 
@@ -160,7 +160,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::BlockEvent::BlockEvent (
-    const  NotNull < Block > & block
+    std::unique_ptr< Block > block
 ) 
 ```
 
@@ -175,7 +175,7 @@ inline explicit endstone::BlockEvent::BlockEvent (
 
 _Gets the block involved in this event._ 
 ```C++
-inline const  NotNull < Block > & endstone::BlockEvent::getBlock () const
+inline Block & endstone::BlockEvent::getBlock () const
 ```
 
 
@@ -201,7 +201,7 @@ The [**Block**](classendstone_1_1Block.md) which block is involved in this event
 ### variable block\_ 
 
 ```C++
-NotNull<Block> endstone::BlockEvent::block_;
+std::unique_ptr<Block> endstone::BlockEvent::block_;
 ```
 
 

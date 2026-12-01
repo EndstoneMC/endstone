@@ -24,25 +24,14 @@
 
 #pragma once
 
-#include <string>
-#include <vector>
-
 #include "endstone/inventory/item_stack.h"
-#include "endstone/inventory/recipe_ingredient.h"
-#include "endstone/object.h"
 
 namespace endstone {
-class Recipe : public Object {
+class Recipe {
 public:
-    ~Recipe() override = default;
+    virtual ~Recipe() = default;
 
     [[nodiscard]] virtual ItemStack getResult() const = 0;
-
-    [[nodiscard]] virtual const std::vector<Nullable<RecipeIngredient>> &getIngredients() const = 0;
-
-    [[nodiscard]] virtual const std::string &getId() const = 0;
-
-    [[nodiscard]] virtual const std::string &getTag() const = 0;
 };
 }  // namespace endstone
 ```

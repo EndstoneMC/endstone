@@ -1,32 +1,25 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1Registry_1_1Type" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::Registry::Type</compoundname>
-    <derivedcompoundref refid="classendstone_1_1Ability" prot="public" virt="non-virtual">endstone::Ability</derivedcompoundref>
-    <derivedcompoundref refid="classendstone_1_1ActorType" prot="public" virt="non-virtual">endstone::ActorType</derivedcompoundref>
-    <derivedcompoundref refid="classendstone_1_1Biome" prot="public" virt="non-virtual">endstone::Biome</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1BlockType" prot="public" virt="non-virtual">endstone::BlockType</derivedcompoundref>
-    <derivedcompoundref refid="classendstone_1_1EffectType" prot="public" virt="non-virtual">endstone::EffectType</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Enchantment" prot="public" virt="non-virtual">endstone::Enchantment</derivedcompoundref>
-    <derivedcompoundref refid="classendstone_1_1GameRule" prot="public" virt="non-virtual">endstone::GameRule</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1ItemType" prot="public" virt="non-virtual">endstone::ItemType</derivedcompoundref>
-    <derivedcompoundref refid="classendstone_1_1PotionType" prot="public" virt="non-virtual">endstone::PotionType</derivedcompoundref>
     <includes refid="registry_8h" local="no">endstone/registry.h</includes>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" prot="public" static="no">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1Identifier" kindref="compound">T</ref> &gt;</type>
+        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; T &gt;</type>
         <definition>using endstone::Registry&lt; T &gt;::Type::Id =  Identifier&lt;T&gt;</definition>
         <argsstring></argsstring>
         <name>Id</name>
         <qualifiedname>endstone::Registry::Type::Id</qualifiedname>
         <briefdescription>
-<para>The identifier type used to look up this object in its registry. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="78" column="9" bodyfile="include/endstone/registry.h" bodystart="78" bodyend="-1"/>
+        <location file="include/endstone/registry.h" line="51" column="9" bodyfile="include/endstone/registry.h" bodystart="51" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -42,10 +35,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="80" column="17"/>
+        <location file="include/endstone/registry.h" line="53" column="17"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" kindref="member">Id</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>Id</type>
         <definition>virtual Id endstone::Registry&lt; T &gt;::Type::getId</definition>
         <argsstring>() const =0</argsstring>
         <name>getId</name>
@@ -60,9 +53,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="87" column="21"/>
+        <location file="include/endstone/registry.h" line="60" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
         <definition>virtual std::string endstone::Registry&lt; T &gt;::Type::getTranslationKey</definition>
         <argsstring>() const =0</argsstring>
@@ -73,23 +66,22 @@
 <para>Get the translation key, suitable for use in a translation component. </para>
         </briefdescription>
         <detaileddescription>
-<para>Bedrock does not localize every registry. <computeroutput><ref refid="classendstone_1_1Biome" kindref="compound">Biome</ref></computeroutput> and <computeroutput><ref refid="classendstone_1_1GameRule" kindref="compound">GameRule</ref></computeroutput> have no translation key at all, and asking either for one raises.</para>
 <para><simplesect kind="return"><para>the translation key </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="97" column="30"/>
+        <location file="include/endstone/registry.h" line="67" column="30"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ae1f1c16d4904b521e7f727ae1e9715e7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::Registry&lt; T &gt;::Type::operator==</definition>
         <argsstring>(const Id &amp;other) const</argsstring>
         <name>operator==</name>
         <qualifiedname>endstone::Registry::Type::operator==</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" kindref="member">Id</ref> &amp;</type>
+          <type>const Id &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -98,16 +90,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="108" column="14" bodyfile="include/endstone/registry.h" bodystart="108" bodyend="108"/>
+        <location file="include/endstone/registry.h" line="77" column="14" bodyfile="include/endstone/registry.h" bodystart="77" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a9e32d0cd444cf6e98cece1f89fd16fb4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::Registry&lt; T &gt;::Type::operator!=</definition>
         <argsstring>(const Id &amp;other) const</argsstring>
         <name>operator!=</name>
         <qualifiedname>endstone::Registry::Type::operator!=</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" kindref="member">Id</ref> &amp;</type>
+          <type>const Id &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -116,16 +108,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="109" column="14" bodyfile="include/endstone/registry.h" bodystart="109" bodyend="109"/>
+        <location file="include/endstone/registry.h" line="78" column="14" bodyfile="include/endstone/registry.h" bodystart="78" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a0e07b4427e10e44725cefa814de62a11" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::Registry&lt; T &gt;::Type::operator==</definition>
         <argsstring>(const T &amp;other) const</argsstring>
         <name>operator==</name>
         <qualifiedname>endstone::Registry::Type::operator==</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">T</ref> &amp;</type>
+          <type>const T &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -134,16 +126,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="110" column="14" bodyfile="include/endstone/registry.h" bodystart="110" bodyend="110"/>
+        <location file="include/endstone/registry.h" line="79" column="14" bodyfile="include/endstone/registry.h" bodystart="79" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1aece109daae5dede57edc8c23ef174aff" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::Registry&lt; T &gt;::Type::operator!=</definition>
         <argsstring>(const T &amp;other) const</argsstring>
         <name>operator!=</name>
         <qualifiedname>endstone::Registry::Type::operator!=</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">T</ref> &amp;</type>
+          <type>const T &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -152,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="111" column="14" bodyfile="include/endstone/registry.h" bodystart="111" bodyend="111"/>
+        <location file="include/endstone/registry.h" line="80" column="14" bodyfile="include/endstone/registry.h" bodystart="80" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ab333d4c3e969abfb5dd01c4ce34d7154" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -166,18 +158,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="112" column="9" bodyfile="include/endstone/registry.h" bodystart="112" bodyend="112"/>
+        <location file="include/endstone/registry.h" line="81" column="9" bodyfile="include/endstone/registry.h" bodystart="81" bodyend="81"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">T</ref> *</type>
+        <type>const T *</type>
         <definition>static const T * endstone::Registry&lt; T &gt;::Type::get</definition>
         <argsstring>(Id id)</argsstring>
         <name>get</name>
         <qualifiedname>endstone::Registry::Type::get</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" kindref="member">Id</ref></type>
+          <type>Id</type>
           <declname>id</declname>
         </param>
         <briefdescription>
@@ -195,20 +187,11 @@
 </parameterlist>
 <simplesect kind="return"><para>Pointer to the entry, or nullptr if not found. </para>
 </simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::out_of_range</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if no registry is present for T. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="106" column="24" bodyfile="include/endstone/registry.h" bodystart="106" bodyend="106"/>
+        <location file="include/endstone/registry.h" line="75" column="24" bodyfile="include/endstone/registry.h" bodystart="75" bodyend="75"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -219,56 +202,20 @@
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
-        <label>endstone::Ability</label>
-        <link refid="classendstone_1_1Ability"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>endstone::ActorType</label>
-        <link refid="classendstone_1_1ActorType"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>endstone::Biome</label>
-        <link refid="classendstone_1_1Biome"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="5">
         <label>endstone::BlockType</label>
         <link refid="classendstone_1_1BlockType"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
-        <label>endstone::EffectType</label>
-        <link refid="classendstone_1_1EffectType"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="7">
+      <node id="3">
         <label>endstone::Enchantment</label>
         <link refid="classendstone_1_1Enchantment"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
-        <label>endstone::GameRule</label>
-        <link refid="classendstone_1_1GameRule"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="9">
+      <node id="4">
         <label>endstone::ItemType</label>
         <link refid="classendstone_1_1ItemType"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="10">
-        <label>endstone::PotionType</label>
-        <link refid="classendstone_1_1PotionType"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
@@ -277,7 +224,7 @@
         <link refid="classendstone_1_1Registry_1_1Type"/>
       </node>
     </inheritancegraph>
-    <location file="include/endstone/registry.h" line="73" column="5" bodyfile="include/endstone/registry.h" bodystart="73" bodyend="113"/>
+    <location file="include/endstone/registry.h" line="49" column="5" bodyfile="include/endstone/registry.h" bodystart="49" bodyend="82"/>
     <listofallmembers>
       <member refid="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" prot="public" virt="non-virtual"><scope>endstone::Registry::Type</scope><name>get</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" virt="pure-virtual"><scope>endstone::Registry::Type</scope><name>getId</name></member>

@@ -52,22 +52,22 @@ _Represents a block._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; | [**captureState**](#function-capturestate) ([**bool**](classendstone_1_1Identifier.md) use\_snapshot=[**true**](classendstone_1_1Identifier.md)) const = 0<br>_Captures the current state of this block._  |
-| virtual [**const**](classendstone_1_1Identifier.md) [**Biome**](classendstone_1_1Biome.md) & | [**getBiome**](#function-getbiome) () const = 0<br>_Gets the biome that this block resides in._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**getData**](#function-getdata) () const = 0<br>_Gets the complete block data for this block._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const = 0<br>_Gets the dimension which contains this_ [_**Block**_](classendstone_1_1Block.md) _._ |
+| virtual std::unique\_ptr&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; | [**captureState**](#function-capturestate) () const = 0<br>_Captures the current state of this block._  |
+| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a copy of the current block._  |
+| virtual std::unique\_ptr&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**getData**](#function-getdata) () const = 0<br>_Gets the complete block data for this block._  |
+| virtual [**Dimension**](classendstone_1_1Dimension.md) & | [**getDimension**](#function-getdimension) () const = 0<br>_Gets the dimension which contains this_ [_**Block**_](classendstone_1_1Block.md) _._ |
 | virtual [**Location**](classendstone_1_1Location.md) | [**getLocation**](#function-getlocation) () const = 0<br>_Gets the_ [_**Location**_](classendstone_1_1Location.md) _of the block._ |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-13) ([**int**](classendstone_1_1Identifier.md) offset\_x, [**int**](classendstone_1_1Identifier.md) offset\_y, [**int**](classendstone_1_1Identifier.md) offset\_z) = 0<br>_Gets the block at the given offsets._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-23) ([**BlockFace**](namespaceendstone.md#enum-blockface) face) = 0<br>_Gets the block at the given face._  |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-33) ([**BlockFace**](namespaceendstone.md#enum-blockface) face, [**int**](classendstone_1_1Identifier.md) distance) = 0<br>_Gets the block at the given distance of the given face._  |
-| virtual [**const**](classendstone_1_1Identifier.md) [**BlockType**](classendstone_1_1BlockType.md) & | [**getType**](#function-gettype) () const = 0<br>_Get the type of the block._  |
-| virtual [**int**](classendstone_1_1Identifier.md) | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block._  |
-| virtual [**int**](classendstone_1_1Identifier.md) | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block._  |
-| virtual [**int**](classendstone_1_1Identifier.md) | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setData**](#function-setdata-12) ([**const**](classendstone_1_1Identifier.md) [**BlockData**](classendstone_1_1BlockData.md) & data) = 0<br>_Sets the complete data for this block._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setData**](#function-setdata-22) ([**const**](classendstone_1_1Identifier.md) [**BlockData**](classendstone_1_1BlockData.md) & data, [**bool**](classendstone_1_1Identifier.md) apply\_physics) = 0<br>_Sets the complete data for this block._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setType**](#function-settype-12) ([**BlockTypeId**](classendstone_1_1Identifier.md) type) = 0<br>_Sets the type of this block._  |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**setType**](#function-settype-22) ([**BlockTypeId**](classendstone_1_1Identifier.md) type, [**bool**](classendstone_1_1Identifier.md) apply\_physics) = 0<br>_Sets the type of this block._  |
+| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-13) (int offset\_x, int offset\_y, int offset\_z) = 0<br>_Gets the block at the given offsets._  |
+| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-23) ([**BlockFace**](namespaceendstone.md#enum-blockface) face) = 0<br>_Gets the block at the given face._  |
+| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-33) ([**BlockFace**](namespaceendstone.md#enum-blockface) face, int distance) = 0<br>_Gets the block at the given distance of the given face._  |
+| virtual std::string | [**getType**](#function-gettype) () const = 0<br>_Get the type of the block._  |
+| virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block._  |
+| virtual int | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block._  |
+| virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block._  |
+| virtual void | [**setData**](#function-setdata-12) (const [**BlockData**](classendstone_1_1BlockData.md) & data) = 0<br>_Sets the complete data for this block._  |
+| virtual void | [**setData**](#function-setdata-22) (const [**BlockData**](classendstone_1_1BlockData.md) & data, bool apply\_physics) = 0<br>_Sets the complete data for this block._  |
+| virtual void | [**setType**](#function-settype-12) (std::string type) = 0<br>_Sets the type of this block._  |
+| virtual void | [**setType**](#function-settype-22) (std::string type, bool apply\_physics) = 0<br>_Sets the type of this block._  |
 | virtual  | [**~Block**](#function-block) () = default<br> |
 
 
@@ -113,22 +113,13 @@ This is a live object, and only one [**Block**](classendstone_1_1Block.md) may e
 
 _Captures the current state of this block._ 
 ```C++
-virtual NotNull < BlockState > endstone::Block::captureState (
-    bool use_snapshot=true
-) const = 0
+virtual std::unique_ptr< BlockState > endstone::Block::captureState () const = 0
 ```
 
 
 
 The returned object will never be updated, and you are not guaranteed that (for example) a sign is still a sign after you capture its state.
 
-
-
-
-**Parameters:**
-
-
-* `use_snapshot` Whether a [**BlockActorState**](classendstone_1_1BlockActorState.md) should take an independent snapshot of the block entity. If `false`, the state is backed by the block entity currently residing in the world. A block entity that cannot be copied falls back to the same, so check [**BlockActorState::isSnapshot()**](classendstone_1_1BlockActorState.md#function-issnapshot) to see which was captured. 
 
 
 
@@ -146,11 +137,11 @@ The returned object will never be updated, and you are not guaranteed that (for 
 
 
 
-### function getBiome 
+### function clone 
 
-_Gets the biome that this block resides in._ 
+_Creates a copy of the current block._ 
 ```C++
-virtual const  Biome & endstone::Block::getBiome () const = 0
+virtual std::unique_ptr< Block > endstone::Block::clone () const = 0
 ```
 
 
@@ -159,7 +150,7 @@ virtual const  Biome & endstone::Block::getBiome () const = 0
 
 **Returns:**
 
-the biome that this block resides in 
+[**Block**](classendstone_1_1Block.md) 
 
 
 
@@ -175,7 +166,7 @@ the biome that this block resides in
 
 _Gets the complete block data for this block._ 
 ```C++
-virtual NotNull < BlockData > endstone::Block::getData () const = 0
+virtual std::unique_ptr< BlockData > endstone::Block::getData () const = 0
 ```
 
 
@@ -200,7 +191,7 @@ block specific data
 
 _Gets the dimension which contains this_ [_**Block**_](classendstone_1_1Block.md) _._
 ```C++
-virtual NotNull < Dimension > endstone::Block::getDimension () const = 0
+virtual Dimension & endstone::Block::getDimension () const = 0
 ```
 
 
@@ -250,7 +241,7 @@ virtual Location endstone::Block::getLocation () const = 0
 
 _Gets the block at the given offsets._ 
 ```C++
-virtual NotNull < Block > endstone::Block::getRelative (
+virtual std::unique_ptr< Block > endstone::Block::getRelative (
     int offset_x,
     int offset_y,
     int offset_z
@@ -288,14 +279,14 @@ virtual NotNull < Block > endstone::Block::getRelative (
 
 _Gets the block at the given face._ 
 ```C++
-virtual NotNull < Block > endstone::Block::getRelative (
+virtual std::unique_ptr< Block > endstone::Block::getRelative (
     BlockFace face
 ) = 0
 ```
 
 
 
-This method is equal to getRelative(face, 1).
+This method is equal to getRelative(face, 1)
 
 
 
@@ -325,7 +316,7 @@ This method is equal to getRelative(face, 1).
 
 _Gets the block at the given distance of the given face._ 
 ```C++
-virtual NotNull < Block > endstone::Block::getRelative (
+virtual std::unique_ptr< Block > endstone::Block::getRelative (
     BlockFace face,
     int distance
 ) = 0
@@ -361,9 +352,12 @@ virtual NotNull < Block > endstone::Block::getRelative (
 
 _Get the type of the block._ 
 ```C++
-virtual const  BlockType & endstone::Block::getType () const = 0
+virtual std::string endstone::Block::getType () const = 0
 ```
 
+
+
+This method returns the type of the block as a string, for example, minecraft:acacia\_stairs.
 
 
 
@@ -420,7 +414,7 @@ virtual int endstone::Block::getY () const = 0
 
 **Returns:**
 
-y-coordinate 
+x-coordinate 
 
 
 
@@ -445,7 +439,7 @@ virtual int endstone::Block::getZ () const = 0
 
 **Returns:**
 
-z-coordinate 
+x-coordinate 
 
 
 
@@ -462,7 +456,7 @@ z-coordinate
 _Sets the complete data for this block._ 
 ```C++
 virtual void endstone::Block::setData (
-    const  BlockData & data
+    const BlockData & data
 ) = 0
 ```
 
@@ -489,7 +483,7 @@ virtual void endstone::Block::setData (
 _Sets the complete data for this block._ 
 ```C++
 virtual void endstone::Block::setData (
-    const  BlockData & data,
+    const BlockData & data,
     bool apply_physics
 ) = 0
 ```
@@ -518,7 +512,7 @@ virtual void endstone::Block::setData (
 _Sets the type of this block._ 
 ```C++
 virtual void endstone::Block::setType (
-    BlockTypeId type
+    std::string type
 ) = 0
 ```
 
@@ -529,7 +523,7 @@ virtual void endstone::Block::setType (
 **Parameters:**
 
 
-* `type` New type for this block (e.g. BlockType::Air or `minecraft:stone`). 
+* `type` Material to change this block to 
 
 
 
@@ -545,7 +539,7 @@ virtual void endstone::Block::setType (
 _Sets the type of this block._ 
 ```C++
 virtual void endstone::Block::setType (
-    BlockTypeId type,
+    std::string type,
     bool apply_physics
 ) = 0
 ```
@@ -557,7 +551,7 @@ virtual void endstone::Block::setType (
 **Parameters:**
 
 
-* `type` New type for this block (e.g. BlockType::Air or `minecraft:stone`). 
+* `type` Material to change this block to 
 * `apply_physics` False to cancel physics on the changed block. 
 
 

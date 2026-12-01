@@ -1,15 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="equipment__slot_8h" kind="file" language="C++">
     <compoundname>equipment_slot.h</compoundname>
     <includes local="no">memory</includes>
     <includes local="no">vector</includes>
-    <includedby refid="player__armor__stand__manipulate__event_8h" local="yes">include/endstone/event/player/player_armor_stand_manipulate_event.h</includedby>
-    <includedby refid="player__bucket__actor__event_8h" local="yes">include/endstone/event/player/player_bucket_actor_event.h</includedby>
-    <includedby refid="player__bucket__event_8h" local="yes">include/endstone/event/player/player_bucket_event.h</includedby>
     <includedby refid="player__drop__item__event_8h" local="yes">include/endstone/event/player/player_drop_item_event.h</includedby>
     <includedby refid="player__item__consume__event_8h" local="yes">include/endstone/event/player/player_item_consume_event.h</includedby>
-    <includedby refid="player__shear__actor__event_8h" local="yes">include/endstone/event/player/player_shear_actor_event.h</includedby>
     <incdepgraph>
       <node id="1">
         <label>include/endstone/inventory/equipment_slot.h</label>
@@ -28,40 +24,12 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="2">
-        <label>include/endstone/event/player/player_armor_stand_manipulate_event.h</label>
-        <link refid="player__armor__stand__manipulate__event_8h_source"/>
-      </node>
-      <node id="3">
-        <label>include/endstone/event/player/player_bucket_actor_event.h</label>
-        <link refid="player__bucket__actor__event_8h_source"/>
-      </node>
-      <node id="5">
-        <label>include/endstone/event/player/player_bucket_empty_event.h</label>
-        <link refid="player__bucket__empty__event_8h_source"/>
-      </node>
-      <node id="4">
-        <label>include/endstone/event/player/player_bucket_event.h</label>
-        <link refid="player__bucket__event_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>include/endstone/event/player/player_bucket_fill_event.h</label>
-        <link refid="player__bucket__fill__event_8h_source"/>
-      </node>
-      <node id="7">
         <label>include/endstone/event/player/player_drop_item_event.h</label>
         <link refid="player__drop__item__event_8h_source"/>
       </node>
-      <node id="8">
+      <node id="3">
         <label>include/endstone/event/player/player_item_consume_event.h</label>
         <link refid="player__item__consume__event_8h_source"/>
-      </node>
-      <node id="9">
-        <label>include/endstone/event/player/player_shear_actor_event.h</label>
-        <link refid="player__shear__actor__event_8h_source"/>
       </node>
       <node id="1">
         <label>include/endstone/inventory/equipment_slot.h</label>
@@ -69,14 +37,6 @@
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
@@ -106,16 +66,16 @@
 <codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceendstone" kindref="compound">endstone</ref><sp/>{</highlight></codeline>
-<codeline lineno="24" refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39" kindref="member">EquipmentSlot</ref><sp/>{</highlight></codeline>
-<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39aa78b1ac16c0cd02168097fc9a9bd7604" kindref="member">Hand</ref>,</highlight></codeline>
-<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39a2cc539207caf1a7e1e986b92e4462d7c" kindref="member">OffHand</ref>,</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39a0f2e8e047e38898ec859c631576985e7" kindref="member">Feet</ref>,</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39a48423a9049b3065103ef1026a5fa08e5" kindref="member">Legs</ref>,</highlight></codeline>
-<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39a080a546abcbea74459f27ba33313993d" kindref="member">Chest</ref>,</highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39a98921133d10fbdb0fb6dbb7b2648befe" kindref="member">Head</ref>,</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39aac101b32dda4448cf13a93fe283dddd8" kindref="member">Body</ref></highlight></codeline>
-<codeline lineno="55"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="56"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39" kindref="member">EquipmentSlot</ref><sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>Hand,</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>OffHand,</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>Feet,</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>Legs,</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>Chest,</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>Head,</highlight></codeline>
+<codeline lineno="31" refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39aac101b32dda4448cf13a93fe283dddd8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39aac101b32dda4448cf13a93fe283dddd8" kindref="member">Body</ref></highlight></codeline>
+<codeline lineno="32"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="include/endstone/inventory/equipment_slot.h"/>
   </compounddef>

@@ -34,19 +34,20 @@ class ActorKnockbackEvent : public Cancellable<ActorEvent<Mob>> {
 public:
     ENDSTONE_EVENT(ActorKnockbackEvent);
 
-    explicit ActorKnockbackEvent(const NotNull<Mob> &mob, const Nullable<Actor> &source, Vector knockback)
-        : Cancellable(mob), source_(source), knockback_(knockback)
+    explicit ActorKnockbackEvent(Mob &mob, Actor *source, Vector knockback)
+        : Cancellable(mob), mob_(mob), source_(source), knockback_(knockback)
     {
     }
 
-    [[nodiscard]] const Nullable<Actor> &getSource() const { return source_; }
+    [[nodiscard]] Actor *getSource() const { return source_; }
 
     [[nodiscard]] Vector getKnockback() const { return knockback_; }
 
     void setKnockback(Vector knockback) { knockback_ = knockback; }
 
 private:
-    Nullable<Actor> source_;
+    Mob &mob_;
+    Actor *source_;
     Vector raw_knockback_;
     Vector knockback_;
 };

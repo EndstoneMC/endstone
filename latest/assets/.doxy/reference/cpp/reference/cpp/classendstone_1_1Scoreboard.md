@@ -14,6 +14,7 @@ _Represents a scoreboard._
 
 
 
+Inherits the following classes: std::enable_shared_from_this< Scoreboard >
 
 
 
@@ -52,17 +53,17 @@ _Represents a scoreboard._
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-13) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-23) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria, std::string display\_name) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-33) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria, std::string display\_name, [**RenderType**](namespaceendstone.md#enum-rendertype) render\_type) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**clearSlot**](#function-clearslot) ([**DisplaySlot**](namespaceendstone.md#enum-displayslot) slot) = 0<br>_Clears any objective in the specified slot._  |
+| virtual std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-13) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-23) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria, std::string display\_name) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-33) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria, std::string display\_name, [**RenderType**](namespaceendstone.md#enum-rendertype) render\_type) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual void | [**clearSlot**](#function-clearslot) ([**DisplaySlot**](namespaceendstone.md#enum-displayslot) slot) = 0<br>_Clears any objective in the specified slot._  |
 | virtual std::vector&lt; [**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) &gt; | [**getEntries**](#function-getentries) () const = 0<br>_Gets all entries tracked by this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**getObjective**](#function-getobjective-12) (std::string name) const = 0<br>_Gets an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _by name._ |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**getObjective**](#function-getobjective-22) ([**DisplaySlot**](namespaceendstone.md#enum-displayslot) slot) const = 0<br>_Gets the_ [_**Objective**_](classendstone_1_1Objective.md) _currently displayed in a DisplaySlot on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; &gt; | [**getObjectives**](#function-getobjectives) () const = 0<br>_Gets all Objectives on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Objective**](classendstone_1_1Objective.md) &gt; &gt; | [**getObjectivesByCriteria**](#function-getobjectivesbycriteria) ([**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria) const = 0<br>_Gets all Objectives of a_ [_**Criteria**_](classendstone_1_1Criteria.md) _on the_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Score**](classendstone_1_1Score.md) &gt; &gt; | [**getScores**](#function-getscores) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) const = 0<br>_Gets all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
-| virtual [**void**](classendstone_1_1Identifier.md) | [**resetScores**](#function-resetscores) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) = 0<br>_Removes all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**getObjective**](#function-getobjective-12) (std::string name) const = 0<br>_Gets an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _by name._ |
+| virtual std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**getObjective**](#function-getobjective-22) ([**DisplaySlot**](namespaceendstone.md#enum-displayslot) slot) const = 0<br>_Gets the_ [_**Objective**_](classendstone_1_1Objective.md) _currently displayed in a_[_**DisplaySlot**_](namespaceendstone.md#enum-displayslot) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual std::vector&lt; std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; &gt; | [**getObjectives**](#function-getobjectives) () const = 0<br>_Gets all Objectives on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual std::vector&lt; std::unique\_ptr&lt; [**Objective**](classendstone_1_1Objective.md) &gt; &gt; | [**getObjectivesByCriteria**](#function-getobjectivesbycriteria) ([**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria) const = 0<br>_Gets all Objectives of a_ [_**Criteria**_](classendstone_1_1Criteria.md) _on the_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual std::vector&lt; std::unique\_ptr&lt; [**Score**](classendstone_1_1Score.md) &gt; &gt; | [**getScores**](#function-getscores) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) const = 0<br>_Gets all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual void | [**resetScores**](#function-resetscores) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) = 0<br>_Removes all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual  | [**~Scoreboard**](#function-scoreboard) () = default<br> |
 
 
@@ -101,7 +102,7 @@ _Represents a scoreboard._
 
 _Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual NotNull < Objective > endstone::Scoreboard::addObjective (
+virtual std::unique_ptr< Objective > endstone::Scoreboard::addObjective (
     std::string name,
     Criteria::Type criteria
 ) = 0
@@ -121,7 +122,7 @@ virtual NotNull < Objective > endstone::Scoreboard::addObjective (
 
 **Returns:**
 
-The newly registered [**Objective**](classendstone_1_1Objective.md). 
+A reference to the newly registered [**Objective**](classendstone_1_1Objective.md). 
 
 
 
@@ -137,7 +138,7 @@ The newly registered [**Objective**](classendstone_1_1Objective.md).
 
 _Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual NotNull < Objective > endstone::Scoreboard::addObjective (
+virtual std::unique_ptr< Objective > endstone::Scoreboard::addObjective (
     std::string name,
     Criteria::Type criteria,
     std::string display_name
@@ -159,7 +160,7 @@ virtual NotNull < Objective > endstone::Scoreboard::addObjective (
 
 **Returns:**
 
-The newly registered [**Objective**](classendstone_1_1Objective.md). 
+A reference to the newly registered [**Objective**](classendstone_1_1Objective.md). 
 
 
 
@@ -175,7 +176,7 @@ The newly registered [**Objective**](classendstone_1_1Objective.md).
 
 _Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual NotNull < Objective > endstone::Scoreboard::addObjective (
+virtual std::unique_ptr< Objective > endstone::Scoreboard::addObjective (
     std::string name,
     Criteria::Type criteria,
     std::string display_name,
@@ -199,7 +200,7 @@ virtual NotNull < Objective > endstone::Scoreboard::addObjective (
 
 **Returns:**
 
-The newly registered [**Objective**](classendstone_1_1Objective.md). 
+A reference to the newly registered [**Objective**](classendstone_1_1Objective.md). 
 
 
 
@@ -267,7 +268,7 @@ A list of all tracked entries
 
 _Gets an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _by name._
 ```C++
-virtual Nullable < Objective > endstone::Scoreboard::getObjective (
+virtual std::unique_ptr< Objective > endstone::Scoreboard::getObjective (
     std::string name
 ) const = 0
 ```
@@ -299,9 +300,9 @@ the [**Objective**](classendstone_1_1Objective.md) or `nullptr` if it does not e
 
 ### function getObjective [2/2]
 
-_Gets the_ [_**Objective**_](classendstone_1_1Objective.md) _currently displayed in a DisplaySlot on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
+_Gets the_ [_**Objective**_](classendstone_1_1Objective.md) _currently displayed in a_[_**DisplaySlot**_](namespaceendstone.md#enum-displayslot) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual Nullable < Objective > endstone::Scoreboard::getObjective (
+virtual std::unique_ptr< Objective > endstone::Scoreboard::getObjective (
     DisplaySlot slot
 ) const = 0
 ```
@@ -313,13 +314,13 @@ virtual Nullable < Objective > endstone::Scoreboard::getObjective (
 **Parameters:**
 
 
-* `slot` The DisplaySlot 
+* `slot` The [**DisplaySlot**](namespaceendstone.md#enum-displayslot) 
 
 
 
 **Returns:**
 
-the [**Objective**](classendstone_1_1Objective.md) currently displayed or `nullptr` if nothing is displayed in that DisplaySlot 
+the [**Objective**](classendstone_1_1Objective.md) currently displayed or `nullptr` if nothing is displayed in that [**DisplaySlot**](namespaceendstone.md#enum-displayslot) 
 
 
 
@@ -335,7 +336,7 @@ the [**Objective**](classendstone_1_1Objective.md) currently displayed or `nullp
 
 _Gets all Objectives on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual std::vector< NotNull < Objective > > endstone::Scoreboard::getObjectives () const = 0
+virtual std::vector< std::unique_ptr< Objective > > endstone::Scoreboard::getObjectives () const = 0
 ```
 
 
@@ -360,7 +361,7 @@ A list of all Objectives on this [**Scoreboard**](classendstone_1_1Scoreboard.md
 
 _Gets all Objectives of a_ [_**Criteria**_](classendstone_1_1Criteria.md) _on the_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual std::vector< NotNull < Objective > > endstone::Scoreboard::getObjectivesByCriteria (
+virtual std::vector< std::unique_ptr< Objective > > endstone::Scoreboard::getObjectivesByCriteria (
     Criteria::Type criteria
 ) const = 0
 ```
@@ -394,7 +395,7 @@ A list of Objectives using the specified [**Criteria**](classendstone_1_1Criteri
 
 _Gets all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
 ```C++
-virtual std::vector< NotNull < Score > > endstone::Scoreboard::getScores (
+virtual std::vector< std::unique_ptr< Score > > endstone::Scoreboard::getScores (
     ScoreEntry entry
 ) const = 0
 ```

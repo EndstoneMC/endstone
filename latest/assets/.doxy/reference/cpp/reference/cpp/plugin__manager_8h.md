@@ -18,7 +18,6 @@
 * `#include "endstone/event/event.h"`
 * `#include "endstone/event/event_priority.h"`
 * `#include "endstone/permissions/permission_level.h"`
-* `#include "endstone/util/pointers.h"`
 
 
 

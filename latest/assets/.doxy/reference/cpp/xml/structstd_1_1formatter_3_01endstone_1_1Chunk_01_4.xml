@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structstd_1_1formatter_3_01endstone_1_1Chunk_01_4" kind="struct" language="C++" prot="public">
     <compoundname>std::formatter&lt; endstone::Chunk &gt;</compoundname>
     <basecompoundref prot="public" virt="non-virtual">std::formatter&lt; std::string_view &gt;</basecompoundref>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/chunk.h" line="135" column="10" bodyfile="include/endstone/level/chunk.h" bodystart="135" bodyend="138"/>
+        <location file="include/endstone/level/chunk.h" line="64" column="10" bodyfile="include/endstone/level/chunk.h" bodystart="64" bodyend="67"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -60,7 +60,7 @@
         <label>std::formatter&lt; std::string_view &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/level/chunk.h" line="133" column="1" bodyfile="include/endstone/level/chunk.h" bodystart="133" bodyend="139"/>
+    <location file="include/endstone/level/chunk.h" line="62" column="1" bodyfile="include/endstone/level/chunk.h" bodystart="62" bodyend="68"/>
     <listofallmembers>
       <member refid="structstd_1_1formatter_3_01endstone_1_1Chunk_01_4_1acd57fef87911745112babaaf7cfae89d" prot="public" virt="non-virtual"><scope>std::formatter&lt; endstone::Chunk &gt;</scope><name>format</name></member>
     </listofallmembers>

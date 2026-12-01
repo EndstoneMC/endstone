@@ -24,7 +24,6 @@
 
 #pragma once
 
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <format>
@@ -286,11 +285,6 @@ public:
     {
         return std::visit(visitor, storage_);
     }
-
-    [[nodiscard]] std::string dump(std::endian byte_order = std::endian::little, bool network = false) const;
-
-    [[nodiscard]] std::string dump(const std::string &name, std::endian byte_order = std::endian::little,
-                                   bool network = false) const;
 
     friend bool operator==(const Tag &a, const Tag &b) noexcept { return a.storage_ == b.storage_; }
 
@@ -776,9 +770,6 @@ struct std::formatter<endstone::nbt::escape_view> : std::formatter<std::string_v
         return std::format_to(ctx.out(), "{}", out);
     }
 };
-
-// ---- io.h must be included after all types are fully defined ----
-#include "endstone/nbt/io.h"
 ```
 
 

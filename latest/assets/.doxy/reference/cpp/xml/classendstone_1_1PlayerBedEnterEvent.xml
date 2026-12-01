@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1PlayerBedEnterEvent" kind="class" language="C++" prot="public">
     <compoundname>endstone::PlayerBedEnterEvent</compoundname>
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; PlayerEvent &gt;</basecompoundref>
@@ -17,35 +17,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_bed_enter_event.h" line="141" column="11" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="141" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_bed_enter_event.h" line="142" column="11" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="142" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1PlayerBedEnterEvent_1ab28c1e8916eddd3b88c8b7e79c944061" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>endstone::PlayerBedEnterEvent::ENDSTONE_EVENT</definition>
-        <argsstring>(PlayerBedEnterEvent)</argsstring>
-        <name>ENDSTONE_EVENT</name>
-        <qualifiedname>endstone::PlayerBedEnterEvent::ENDSTONE_EVENT</qualifiedname>
-        <param>
-          <type><ref refid="classendstone_1_1PlayerBedEnterEvent" kindref="compound">PlayerBedEnterEvent</ref></type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/event/player/player_bed_enter_event.h" line="28" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerBedEnterEvent_1a7578ae12910c45530489d1dcebc5e193" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerBedEnterEvent_1af989cb5f5f3c58103e7eb2083977d31c" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PlayerBedEnterEvent::PlayerBedEnterEvent</definition>
-        <argsstring>(const NotNull&lt; Player &gt; &amp;player, Block &amp;bed)</argsstring>
+        <argsstring>(Player &amp;player, Block &amp;bed)</argsstring>
         <name>PlayerBedEnterEvent</name>
         <qualifiedname>endstone::PlayerBedEnterEvent::PlayerBedEnterEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &amp;</type>
           <declname>player</declname>
         </param>
         <param>
@@ -58,25 +41,66 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_bed_enter_event.h" line="29" column="14" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="29" bodyend="29"/>
+        <location file="include/endstone/event/player/player_bed_enter_event.h" line="30" column="14" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="30" bodyend="30"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerBedEnterEvent_1a5e4bf0d94da73a970c346f33e9cae394" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerBedEnterEvent_1a5e4bf0d94da73a970c346f33e9cae394" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &amp;</type>
         <definition>Block &amp; endstone::PlayerBedEnterEvent::getBed</definition>
         <argsstring>() const</argsstring>
         <name>getBed</name>
         <qualifiedname>endstone::PlayerBedEnterEvent::getBed</qualifiedname>
         <briefdescription>
-<para>Returns the bed block involved in this event. </para>
+<para>Represents the default possible outcomes of this event. </para>
         </briefdescription>
         <detaileddescription>
+<para>The player will enter the bed. The dimension doesn&apos;t allow sleeping or saving the spawn point (eg,Nether, The End). Entering the bed is prevented due to it not being night nor thundering currently. Entering the bed is prevented due to the player being too far away. Entering the bed is prevented due to there being monsters nearby. Entering the bed is prevented due to there being some other problem.</para>
+<para>This describes the default outcome of this event.</para>
+<para><simplesect kind="return"><para>The bed enter result representing the default outcome of this event</para>
+</simplesect>
+This controls the action to take with the bed that was clicked on.</para>
+<para><simplesect kind="return"><para>the action to take with the interacted bed</para>
+</simplesect>
+Sets the action to take with the interacted bed.</para>
+<para><itemizedlist>
+<listitem><para>Result::Allow will result in the player sleeping, regardless of the default outcome described by getBedEnterResult().</para>
+</listitem><listitem><para>Result::Deny will prevent the player from sleeping. This has the same effect as canceling the event</para>
+</listitem><listitem><para>Result::Default will result in the outcome described by getBedEnterResult().</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>use_bed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the action to take with the interacted bed</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+Gets the cancellation state of this event. Set to true if you want to prevent the player from sleeping.</para>
+<para><simplesect kind="note"><para>Canceling the event has the same effect as setting useBed() to Result::Deny.</para>
+</simplesect>
+<simplesect kind="return"><para>boolean cancellation state <verbatim>      @brief Sets the cancellation state of this event. A canceled event will not be executed in the server, but
+</verbatim> will still pass to other plugins.</para>
+</simplesect>
+<simplesect kind="note"><para>Canceling this event will prevent use of the bed.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cancel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true if you wish to cancel this event</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+Returns the bed block involved in this event.</para>
 <para><simplesect kind="return"><para>The bed block involved in this event. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_bed_enter_event.h" line="138" column="12" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="138" bodyend="138"/>
+        <location file="include/endstone/event/player/player_bed_enter_event.h" line="139" column="12" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="139" bodyend="139"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -120,18 +144,14 @@
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="5" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="5">
-        <label>endstone::NotNull&lt; endstone::Player &gt;</label>
-        <link refid="classendstone_1_1NotNull"/>
       </node>
       <node id="4">
         <label>endstone::Event</label>
         <link refid="classendstone_1_1Event"/>
       </node>
-      <node id="6">
+      <node id="5">
         <label>endstone::ICancellable</label>
         <link refid="classendstone_1_1ICancellable"/>
       </node>
@@ -146,29 +166,25 @@
         <link refid="classendstone_1_1PlayerEvent"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
-        <childnode refid="5" relation="usage">
-          <edgelabel>player_</edgelabel>
-        </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/player/player_bed_enter_event.h" line="26" column="1" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="26" bodyend="144"/>
+    <location file="include/endstone/event/player/player_bed_enter_event.h" line="26" column="1" bodyfile="include/endstone/event/player/player_bed_enter_event.h" bodystart="26" bodyend="145"/>
     <listofallmembers>
       <member refid="classendstone_1_1PlayerBedEnterEvent_1adbe5020df822b71c78edbfde08633881" prot="private" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>bed_</name></member>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>cancel</name></member>
-      <member refid="classendstone_1_1PlayerBedEnterEvent_1ab28c1e8916eddd3b88c8b7e79c944061" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1PlayerBedEnterEvent_1a5e4bf0d94da73a970c346f33e9cae394" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>getBed</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>getEventName</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1abad8f8bca3e2be851c4b37075adf2cbc" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a3ad904b05886ce30c7299500d9a57fdb" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>operator=</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1ae0f8240e8c7c3a66281295c43b1d522a" prot="protected" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>player_</name></member>
-      <member refid="classendstone_1_1PlayerBedEnterEvent_1a7578ae12910c45530489d1dcebc5e193" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>PlayerBedEnterEvent</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1afee42449de6752241c5472a38f7d94a9" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>PlayerEvent</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a263609667f42005d6cfe9f3a128477bd" prot="protected" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>player_</name></member>
+      <member refid="classendstone_1_1PlayerBedEnterEvent_1af989cb5f5f3c58103e7eb2083977d31c" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>PlayerBedEnterEvent</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a244b2be43274af72138b157f63455419" prot="public" virt="non-virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>PlayerEvent</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>setCancelled</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>~Event</name></member>
       <member refid="classendstone_1_1ICancellable_1ab6d311fcaa18971f69a1b23f5a856301" prot="public" virt="virtual"><scope>endstone::PlayerBedEnterEvent</scope><name>~ICancellable</name></member>

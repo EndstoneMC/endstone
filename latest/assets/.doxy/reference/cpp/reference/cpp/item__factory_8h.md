@@ -12,7 +12,6 @@
 
 * `#include <memory>`
 * `#include "endstone/inventory/meta/item_meta.h"`
-* `#include "endstone/util/pointers.h"`
 * `#include "item_type.h"`
 
 
@@ -38,7 +37,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**ItemFactory**](classendstone_1_1ItemFactory.md) <br>_An interface to the methods used to create item metadata._  |
+| class | [**ItemFactory**](classendstone_1_1ItemFactory.md) <br> |
 
 
 

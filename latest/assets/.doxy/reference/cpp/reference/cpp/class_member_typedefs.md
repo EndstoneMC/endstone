@@ -11,7 +11,7 @@
 ## c
 
 * **Control** ([**endstone::ActionForm**](classendstone_1_1ActionForm.md), [**endstone::ModalForm**](classendstone_1_1ModalForm.md))
-* **Callback** ([**endstone::AdvancedBarChart**](classendstone_1_1AdvancedBarChart.md), [**endstone::AdvancedPie**](classendstone_1_1AdvancedPie.md), [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md), [**endstone::DrilldownPie**](classendstone_1_1DrilldownPie.md), [**endstone::MultiLineChart**](classendstone_1_1MultiLineChart.md), [**endstone::SimpleBarChart**](classendstone_1_1SimpleBarChart.md), [**endstone::SimplePie**](classendstone_1_1SimplePie.md), [**endstone::SingleLineChart**](classendstone_1_1SingleLineChart.md))
+* **Callback** ([**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md))
 * **const\_iterator** ([**endstone::CompoundTag**](classendstone_1_1CompoundTag.md), [**endstone::ListTag**](classendstone_1_1ListTag.md), [**endstone::nbt::ArrayTag**](classendstone_1_1nbt_1_1ArrayTag.md))
 * **container\_type** ([**endstone::ListTag**](classendstone_1_1ListTag.md))
 
@@ -25,8 +25,6 @@
 ## e
 
 * **EntryType** ([**endstone::BanList**](classendstone_1_1BanList.md))
-* **Enchantments** ([**endstone::EnchantItemEvent**](classendstone_1_1EnchantItemEvent.md), [**endstone::EnchantmentOffer**](classendstone_1_1EnchantmentOffer.md))
-* **element\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
 
 
 ## f
@@ -56,12 +54,11 @@
 * **OnSubmitCallback** ([**endstone::ActionForm**](classendstone_1_1ActionForm.md), [**endstone::MessageForm**](classendstone_1_1MessageForm.md), [**endstone::ModalForm**](classendstone_1_1ModalForm.md))
 * **OnClickCallback** ([**endstone::Button**](classendstone_1_1Button.md))
 * **OnCloseCallback** ([**endstone::Form**](classendstone_1_1Form.md))
-* **Offers** ([**endstone::PrepareItemEnchantEvent**](classendstone_1_1PrepareItemEnchantEvent.md))
 
 
 ## p
 
-* **pointer\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
+* **pointer\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md))
 
 
 ## s

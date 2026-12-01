@@ -24,6 +24,7 @@
 
 #pragma once
 
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -38,11 +39,11 @@ class PluginCommand : public Command {
 public:
     PluginCommand(const Command &command, Plugin &owner) : Command(command), owner_(owner) {}
 
-    bool execute(const NotNull<CommandSender> &sender, const std::vector<std::string> &args) const override
+    bool execute(CommandSender &sender, const std::vector<std::string> &args) const override
     {
         if (!owner_.isEnabled()) {
-            sender->sendMessage("Cannot execute command '{}' in plugin {}. Plugin is disabled.", getName(),
-                                getPlugin().getDescription().getFullName());
+            sender.sendMessage("Cannot execute command '{}' in plugin {}. Plugin is disabled.", getName(),
+                               getPlugin().getDescription().getFullName());
             return false;
         }
 
@@ -57,11 +58,12 @@ public:
             getPlugin().getLogger().error("Unhandled exception executing command '{}' in plugin {}", getName(),
                                           owner_.getDescription().getFullName());
             getPlugin().getLogger().error(e.what());
+            sender.sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
     }
 
-    virtual void setExecutor(Nullable<CommandExecutor> executor) { executor_ = std::move(executor); }
+    virtual void setExecutor(std::shared_ptr<CommandExecutor> executor) { executor_ = std::move(executor); }
 
     [[nodiscard]] virtual CommandExecutor &getExecutor() const
     {
@@ -73,15 +75,11 @@ public:
 
     [[maybe_unused]] [[nodiscard]] Plugin &getPlugin() const { return owner_; }
 
-    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(PluginCommand); }
-    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
-    {
-        return target == typeid(PluginCommand) || target == typeid(Command) || target == typeid(Object);
-    }
+    [[nodiscard]] PluginCommand *asPluginCommand() const override { return const_cast<PluginCommand *>(this); }
 
 private:
     Plugin &owner_;
-    Nullable<CommandExecutor> executor_;
+    std::shared_ptr<CommandExecutor> executor_;
 };
 }  // namespace endstone
 ```

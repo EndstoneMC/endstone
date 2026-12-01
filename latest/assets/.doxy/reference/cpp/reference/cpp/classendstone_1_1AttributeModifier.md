@@ -8,7 +8,7 @@
 
 
 
-_Concrete implementation of an attribute modifier._ 
+_Represents an attribute modifier._ 
 
 * `#include <endstone/attribute/attribute_modifier.h>`
 
@@ -32,7 +32,7 @@ _Concrete implementation of an attribute modifier._
 
 | Type | Name |
 | ---: | :--- |
-| enum  | [**Operation**](#enum-operation)  <br>_Operation to be applied._  |
+| enum  | [**Operation**](#enum-operation)  <br>[_**Operation**_](classendstone_1_1AttributeModifier.md#enum-operation) _to be applied._ |
 
 
 
@@ -57,10 +57,12 @@ _Concrete implementation of an attribute modifier._
 
 | Type | Name |
 | ---: | :--- |
-|   | [**AttributeModifier**](#function-attributemodifier) ([**AttributeModifierId**](classendstone_1_1Identifier.md) id, [**float**](classendstone_1_1Identifier.md) amount, [**Operation**](classendstone_1_1AttributeModifier.md#enum-operation) operation) <br>_Construct a new attribute modifier._  |
-|  [**float**](classendstone_1_1Identifier.md) | [**getAmount**](#function-getamount) () const<br>_Get the amount by which this modifier will apply its operation._  |
-|  [**AttributeModifierId**](classendstone_1_1Identifier.md) | [**getId**](#function-getid) () const<br>_Get the id of this modifier._  |
+|   | [**AttributeModifier**](#function-attributemodifier-12) (std::string name, float amount, [**Operation**](classendstone_1_1AttributeModifier.md#enum-operation) operation) <br> |
+|   | [**AttributeModifier**](#function-attributemodifier-22) (std::string name, [**UUID**](classendstone_1_1UUID.md) uuid, float amount, [**Operation**](classendstone_1_1AttributeModifier.md#enum-operation) operation) <br> |
+|  float | [**getAmount**](#function-getamount) () const<br>_Get the amount by which this modifier will apply the operation._  |
+|  std::string | [**getName**](#function-getname) () const<br>_Get the name of this modifier._  |
 |  [**Operation**](classendstone_1_1AttributeModifier.md#enum-operation) | [**getOperation**](#function-getoperation) () const<br>_Get the operation this modifier will apply._  |
+|  [**UUID**](classendstone_1_1UUID.md) | [**getUniqueId**](#function-getuniqueid) () const<br>_Get the unique ID for this modifier._  |
 
 
 
@@ -96,13 +98,12 @@ _Concrete implementation of an attribute modifier._
 
 ### enum Operation 
 
-_Operation to be applied._ 
+[_**Operation**_](classendstone_1_1AttributeModifier.md#enum-operation) _to be applied._
 ```C++
 enum endstone::AttributeModifier::Operation {
     Add,
     MultiplyBase,
-    Multiply,
-    Cap
+    Multiply
 };
 ```
 
@@ -115,12 +116,11 @@ enum endstone::AttributeModifier::Operation {
 
 
 
-### function AttributeModifier 
+### function AttributeModifier [1/2]
 
-_Construct a new attribute modifier._ 
 ```C++
 inline endstone::AttributeModifier::AttributeModifier (
-    AttributeModifierId id,
+    std::string name,
     float amount,
     Operation operation
 ) 
@@ -129,18 +129,23 @@ inline endstone::AttributeModifier::AttributeModifier (
 
 
 
-
-**Parameters:**
-
-
-* `id` the id of the modifier 
-* `amount` the amount by which the modifier applies its operation 
-* `operation` the operation to apply 
+<hr>
 
 
 
+### function AttributeModifier [2/2]
 
-        
+```C++
+inline endstone::AttributeModifier::AttributeModifier (
+    std::string name,
+    UUID uuid,
+    float amount,
+    Operation operation
+) 
+```
+
+
+
 
 <hr>
 
@@ -148,7 +153,7 @@ inline endstone::AttributeModifier::AttributeModifier (
 
 ### function getAmount 
 
-_Get the amount by which this modifier will apply its operation._ 
+_Get the amount by which this modifier will apply the operation._ 
 ```C++
 inline float endstone::AttributeModifier::getAmount () const
 ```
@@ -171,11 +176,11 @@ modification amount
 
 
 
-### function getId 
+### function getName 
 
-_Get the id of this modifier._ 
+_Get the name of this modifier._ 
 ```C++
-inline AttributeModifierId endstone::AttributeModifier::getId () const
+inline std::string endstone::AttributeModifier::getName () const
 ```
 
 
@@ -184,7 +189,7 @@ inline AttributeModifierId endstone::AttributeModifier::getId () const
 
 **Returns:**
 
-id 
+name 
 
 
 
@@ -210,6 +215,31 @@ inline Operation endstone::AttributeModifier::getOperation () const
 **Returns:**
 
 operation 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getUniqueId 
+
+_Get the unique ID for this modifier._ 
+```C++
+inline UUID endstone::AttributeModifier::getUniqueId () const
+```
+
+
+
+
+
+**Returns:**
+
+unique id 
 
 
 

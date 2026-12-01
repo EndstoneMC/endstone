@@ -53,7 +53,7 @@ Inherited by the following classes: [endstone::Plugin](classendstone_1_1Plugin.m
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**bool**](classendstone_1_1Identifier.md) | [**onCommand**](#function-oncommand) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & sender, [**const**](classendstone_1_1Identifier.md) [**Command**](classendstone_1_1Command.md) & command, [**const**](classendstone_1_1Identifier.md) std::vector&lt; std::string &gt; & args) <br>_Executes the given command, returning its success._  |
+| virtual bool | [**onCommand**](#function-oncommand) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, const [**Command**](classendstone_1_1Command.md) & command, const std::vector&lt; std::string &gt; & args) <br> |
 | virtual  | [**~CommandExecutor**](#function-commandexecutor) () = default<br> |
 
 
@@ -90,15 +90,17 @@ Inherited by the following classes: [endstone::Plugin](classendstone_1_1Plugin.m
 
 ### function onCommand 
 
-_Executes the given command, returning its success._ 
 ```C++
 inline virtual bool endstone::CommandExecutor::onCommand (
-    const  NotNull < CommandSender > & sender,
-    const  Command & command,
+    CommandSender & sender,
+    const Command & command,
     const std::vector< std::string > & args
 ) 
 ```
 
+
+
+Executes the given command, returning its success.
 
 
 

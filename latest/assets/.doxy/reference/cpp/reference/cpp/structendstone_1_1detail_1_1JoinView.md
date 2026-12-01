@@ -2,7 +2,7 @@
 
 # Struct endstone::detail::JoinView
 
-**template &lt;[**typename**](classendstone_1_1Identifier.md) [**It**](classendstone_1_1Identifier.md), [**typename**](classendstone_1_1Identifier.md) [**Sentinel**](classendstone_1_1Identifier.md)&gt;**
+**template &lt;typename It, typename Sentinel&gt;**
 
 
 
@@ -10,7 +10,7 @@
 
 
 
-_A lightweight, formattable view over a range that renders its elements separated by a delimiter._ [More...](#detailed-description)
+[More...](#detailed-description)
 
 * `#include <endstone/util/format.h>`
 
@@ -38,8 +38,8 @@ _A lightweight, formattable view over a range that renders its elements separate
 
 | Type | Name |
 | ---: | :--- |
-|  [**It**](classendstone_1_1Identifier.md) | [**begin**](#variable-begin)  <br> |
-|  [**Sentinel**](classendstone_1_1Identifier.md) | [**end**](#variable-end)  <br> |
+|  It | [**begin**](#variable-begin)  <br> |
+|  Sentinel | [**end**](#variable-end)  <br> |
 |  std::string\_view | [**sep**](#variable-sep)  <br> |
 
 
@@ -86,6 +86,9 @@ _A lightweight, formattable view over a range that renders its elements separate
 
 
 ## Detailed Description
+
+
+A lightweight, formattable view over a range that renders its elements separated by a delimiter.
 
 
 This is a drop-in replacement for `fmt::join`, which has no equivalent in `std::format` (C++20). It allocates nothing of its own: elements are written straight to the output iterator. 

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1CommandMap" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::CommandMap</compoundname>
     <includes refid="command__map_8h" local="no">endstone/command/command_map.h</includes>
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="35" column="5"/>
+        <location file="include/endstone/command/command_map.h" line="34" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1afc2b0e7676d5d23fffb429c5910a1645" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -25,7 +25,7 @@
         <name>CommandMap</name>
         <qualifiedname>endstone::CommandMap::CommandMap</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+          <type>const CommandMap &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -33,16 +33,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="36" column="5"/>
+        <location file="include/endstone/command/command_map.h" line="35" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1af84987985d1b5dd0dcd0c14840dae7da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+        <type>CommandMap &amp;</type>
         <definition>CommandMap &amp; endstone::CommandMap::operator=</definition>
         <argsstring>(const CommandMap &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>endstone::CommandMap::operator=</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+          <type>const CommandMap &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="37" column="16"/>
+        <location file="include/endstone/command/command_map.h" line="36" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1a4ebefdf37ff6f59a731c03217fe4bb9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -59,7 +59,7 @@
         <name>CommandMap</name>
         <qualifiedname>endstone::CommandMap::CommandMap</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;&amp;</type>
+          <type>CommandMap &amp;&amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -67,16 +67,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="38" column="5"/>
+        <location file="include/endstone/command/command_map.h" line="37" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1a71900d4f6d83ea0a21f9b2dbddcae322" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+        <type>CommandMap &amp;</type>
         <definition>CommandMap &amp; endstone::CommandMap::operator=</definition>
         <argsstring>(CommandMap &amp;&amp;)=default</argsstring>
         <name>operator=</name>
         <qualifiedname>endstone::CommandMap::operator=</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;&amp;</type>
+          <type>CommandMap &amp;&amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -84,7 +84,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="39" column="16"/>
+        <location file="include/endstone/command/command_map.h" line="38" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1abc727aa73950b67e85315d0fa0317c9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -98,22 +98,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="41" column="13"/>
+        <location file="include/endstone/command/command_map.h" line="40" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandMap_1a91d00e6546b1a95138ab78603167230a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1CommandMap_1a5b3beafddf2091946afee009ae1cf5de" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::CommandMap::registerCommand</definition>
-        <argsstring>(NotNull&lt; Command &gt; command)=0</argsstring>
+        <argsstring>(std::shared_ptr&lt; Command &gt; command)=0</argsstring>
         <name>registerCommand</name>
         <qualifiedname>endstone::CommandMap::registerCommand</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
+          <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
           <declname>command</declname>
         </param>
         <briefdescription>
-<para>Registers a command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Registers a command.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>command</parametername>
@@ -129,12 +129,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="49" column="18"/>
+        <location file="include/endstone/command/command_map.h" line="48" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1abc7669756aaee8f97d466d76709077e4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
-            <type><ref refid="classendstone_1_1Identifier" kindref="compound">class</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">T</ref></type>
+            <type>class T</type>
           </param>
           <param>
             <type>class...</type>
@@ -142,20 +142,20 @@
             <defname>Args</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::CommandMap::registerCommand</definition>
         <argsstring>(Args &amp;&amp;...args)</argsstring>
         <name>registerCommand</name>
         <qualifiedname>endstone::CommandMap::registerCommand</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Args</ref> &amp;&amp;...</type>
+          <type>Args &amp;&amp;...</type>
           <declname>args</declname>
         </param>
-    <requiresclause>std::is_base_of_v&lt;Command, T&gt;    </requiresclause>
+    <requiresclause>std::is_base_of_v&lt;<ref refid="classendstone_1_1Command" kindref="compound">Command</ref>, T&gt;    </requiresclause>
         <briefdescription>
-<para>Constructs a command of the given type and registers it. </para>
         </briefdescription>
         <detaileddescription>
+<para>Constructs a command of the given type and registers it.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -180,16 +180,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="60" column="10" bodyfile="include/endstone/command/command_map.h" bodystart="60" bodyend="63"/>
+        <location file="include/endstone/command/command_map.h" line="59" column="10" bodyfile="include/endstone/command/command_map.h" bodystart="59" bodyend="62"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandMap_1a158e3036a4c7f22d7a07db174f47e00c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1CommandMap_1a4f06f0f67a32638079499c1b8bbc8dbc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::CommandMap::dispatch</definition>
-        <argsstring>(const NotNull&lt; CommandSender &gt; &amp;sender, std::string command_line) const =0</argsstring>
+        <argsstring>(CommandSender &amp;sender, std::string command_line) const =0</argsstring>
         <name>dispatch</name>
         <qualifiedname>endstone::CommandMap::dispatch</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &amp;</type>
           <declname>sender</declname>
         </param>
         <param>
@@ -223,26 +223,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="72" column="18"/>
+        <location file="include/endstone/command/command_map.h" line="71" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandMap_1a668e38f90aad2458f33563f84d87c95a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::CommandMap::clearCommands</definition>
         <argsstring>()=0</argsstring>
         <name>clearCommands</name>
         <qualifiedname>endstone::CommandMap::clearCommands</qualifiedname>
         <briefdescription>
-<para>Clears all registered commands. </para>
         </briefdescription>
         <detaileddescription>
+<para>Clears all registered commands. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="77" column="18"/>
+        <location file="include/endstone/command/command_map.h" line="76" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandMap_1a790bc333705be10e312917854c704b52" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
-        <definition>virtual Nullable&lt; Command &gt; endstone::CommandMap::getCommand</definition>
+      <memberdef kind="function" id="classendstone_1_1CommandMap_1a8b44b32258c2a2d0dabfcc3618f1f383" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
+        <definition>virtual std::shared_ptr&lt; Command &gt; endstone::CommandMap::getCommand</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>getCommand</name>
         <qualifiedname>endstone::CommandMap::getCommand</qualifiedname>
@@ -251,9 +251,9 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Gets the command registered to the specified name. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets the command registered to the specified name</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>name</parametername>
@@ -263,13 +263,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classendstone_1_1Command" kindref="compound">Command</ref> with the specified name, a null handle if a command with that label doesn&apos;t exist </para>
+<simplesect kind="return"><para><ref refid="classendstone_1_1Command" kindref="compound">Command</ref> with the specified name or nullptr if a command with that label doesn&apos;t exist </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_map.h" line="85" column="23"/>
+        <location file="include/endstone/command/command_map.h" line="84" column="30"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -277,17 +277,17 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/command/command_map.h" line="33" column="1" bodyfile="include/endstone/command/command_map.h" bodystart="33" bodyend="86"/>
+    <location file="include/endstone/command/command_map.h" line="32" column="1" bodyfile="include/endstone/command/command_map.h" bodystart="32" bodyend="85"/>
     <listofallmembers>
       <member refid="classendstone_1_1CommandMap_1a668e38f90aad2458f33563f84d87c95a" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>clearCommands</name></member>
       <member refid="classendstone_1_1CommandMap_1a25331c5810be15454974aaefe3fbc68b" prot="public" virt="non-virtual"><scope>endstone::CommandMap</scope><name>CommandMap</name></member>
       <member refid="classendstone_1_1CommandMap_1afc2b0e7676d5d23fffb429c5910a1645" prot="public" virt="non-virtual"><scope>endstone::CommandMap</scope><name>CommandMap</name></member>
       <member refid="classendstone_1_1CommandMap_1a4ebefdf37ff6f59a731c03217fe4bb9c" prot="public" virt="non-virtual"><scope>endstone::CommandMap</scope><name>CommandMap</name></member>
-      <member refid="classendstone_1_1CommandMap_1a158e3036a4c7f22d7a07db174f47e00c" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>dispatch</name></member>
-      <member refid="classendstone_1_1CommandMap_1a790bc333705be10e312917854c704b52" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>getCommand</name></member>
+      <member refid="classendstone_1_1CommandMap_1a4f06f0f67a32638079499c1b8bbc8dbc" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>dispatch</name></member>
+      <member refid="classendstone_1_1CommandMap_1a8b44b32258c2a2d0dabfcc3618f1f383" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>getCommand</name></member>
       <member refid="classendstone_1_1CommandMap_1af84987985d1b5dd0dcd0c14840dae7da" prot="public" virt="non-virtual"><scope>endstone::CommandMap</scope><name>operator=</name></member>
       <member refid="classendstone_1_1CommandMap_1a71900d4f6d83ea0a21f9b2dbddcae322" prot="public" virt="non-virtual"><scope>endstone::CommandMap</scope><name>operator=</name></member>
-      <member refid="classendstone_1_1CommandMap_1a91d00e6546b1a95138ab78603167230a" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>registerCommand</name></member>
+      <member refid="classendstone_1_1CommandMap_1a5b3beafddf2091946afee009ae1cf5de" prot="public" virt="pure-virtual"><scope>endstone::CommandMap</scope><name>registerCommand</name></member>
       <member refid="classendstone_1_1CommandMap_1abc7669756aaee8f97d466d76709077e4" prot="public" virt="non-virtual"><scope>endstone::CommandMap</scope><name>registerCommand</name></member>
       <member refid="classendstone_1_1CommandMap_1abc727aa73950b67e85315d0fa0317c9d" prot="public" virt="virtual"><scope>endstone::CommandMap</scope><name>~CommandMap</name></member>
     </listofallmembers>

@@ -35,16 +35,16 @@ namespace endstone {
 class BlockBreakEvent : public Cancellable<BlockEvent> {
 public:
     ENDSTONE_EVENT(BlockBreakEvent);
-    explicit BlockBreakEvent(const NotNull<Block> &block, const NotNull<Player> &player)
-        : Cancellable(block), player_(player)
+    explicit BlockBreakEvent(std::unique_ptr<Block> block, Player &player)
+        : Cancellable(std::move(block)), player_(player)
     {
     }
     ~BlockBreakEvent() override = default;
 
-    [[nodiscard]] const NotNull<Player> &getPlayer() const { return player_; }
+    [[nodiscard]] Player &getPlayer() const { return player_; }
 
 private:
-    NotNull<Player> player_;
+    Player &player_;
 };
 
 }  // namespace endstone

@@ -30,7 +30,6 @@
 
 #include "endstone/event/cancellable.h"
 #include "endstone/event/server/server_event.h"
-#include "endstone/util/socket_address.h"
 
 namespace endstone {
 
@@ -38,8 +37,8 @@ class PacketSendEvent : public Cancellable<ServerEvent> {
 public:
     ENDSTONE_EVENT(PacketSendEvent);
 
-    PacketSendEvent(const Nullable<Player> &player, const int packet_id, std::string_view payload,
-                    SocketAddress address, const int sub_client_id)
+    PacketSendEvent(Player *player, const int packet_id, std::string_view payload, SocketAddress address,
+                    const int sub_client_id)
         : player_(player), packet_id_(packet_id), payload_(payload), address_(std::move(address)),
           sub_client_id_(sub_client_id)
     {
@@ -55,14 +54,14 @@ public:
         payload_ = owned_payload_;
     }
 
-    [[nodiscard]] const Nullable<Player> &getPlayer() const { return player_; }
+    [[nodiscard]] Player *getPlayer() const { return player_; }
 
-    [[nodiscard]] const SocketAddress &getAddress() const { return address_; }
+    [[nodiscard]] SocketAddress getAddress() const { return address_; }
 
     [[nodiscard]] int getSubClientId() const { return sub_client_id_; }
 
 private:
-    Nullable<Player> player_;
+    Player *player_;
     int packet_id_;
     std::string_view payload_;
     std::string owned_payload_;

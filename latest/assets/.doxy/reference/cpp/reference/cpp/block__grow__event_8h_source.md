@@ -34,15 +34,15 @@ namespace endstone {
 class BlockGrowEvent : public Cancellable<BlockEvent> {
 public:
     ENDSTONE_EVENT(BlockGrowEvent);
-    explicit BlockGrowEvent(const NotNull<Block> &block, const NotNull<BlockState> &new_state)
-        : Cancellable(block), new_state_(new_state)
+    explicit BlockGrowEvent(std::unique_ptr<Block> block, std::unique_ptr<BlockState> new_state)
+        : Cancellable(std::move(block)), new_state_(std::move(new_state))
     {
     }
 
-    [[nodiscard]] const NotNull<BlockState> &getNewState() const { return new_state_; }
+    [[nodiscard]] BlockState &getNewState() const { return *new_state_; }
 
 private:
-    NotNull<BlockState> new_state_;
+    std::unique_ptr<BlockState> new_state_;
 };
 
 }  // namespace endstone

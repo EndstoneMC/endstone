@@ -10,8 +10,7 @@
 
 
 
-* `#include <string_view>`
-* `#include "endstone/registry.h"`
+* `#include "endstone/identifier.h"`
 
 
 
@@ -36,7 +35,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**PotionType**](classendstone_1_1PotionType.md) <br>_Represents a potion type._  |
+| class | [**PotionType**](classendstone_1_1PotionType.md) <br>_All potion types._  |
 
 
 

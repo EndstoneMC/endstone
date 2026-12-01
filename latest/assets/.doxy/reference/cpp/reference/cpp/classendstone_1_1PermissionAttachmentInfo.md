@@ -52,11 +52,11 @@ _Holds information on a permission and which_ [_**PermissionAttachment**_](class
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PermissionAttachmentInfo**](#function-permissionattachmentinfo) ([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible, std::string permission, [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; attachment, [**bool**](classendstone_1_1Identifier.md) value) <br> |
-|  [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**getAttachment**](#function-getattachment) () const<br>_Gets the attachment providing this permission._  |
-|  [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; | [**getPermissible**](#function-getpermissible) () const<br>_Gets the permissible this is attached to._  |
-|  std::string | [**getPermission**](#function-getpermission) () const<br>_Gets the permission being set._  |
-|  [**bool**](classendstone_1_1Identifier.md) | [**getValue**](#function-getvalue) () const<br>_Gets the value of this permission._  |
+|   | [**PermissionAttachmentInfo**](#function-permissionattachmentinfo) ([**Permissible**](classendstone_1_1Permissible.md) & permissible, std::string permission, [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) \* attachment, bool value) <br> |
+|  [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) \* | [**getAttachment**](#function-getattachment) () const<br> |
+|  [**Permissible**](classendstone_1_1Permissible.md) & | [**getPermissible**](#function-getpermissible) () const<br> |
+|  std::string | [**getPermission**](#function-getpermission) () const<br> |
+|  bool | [**getValue**](#function-getvalue) () const<br> |
 
 
 
@@ -94,9 +94,9 @@ _Holds information on a permission and which_ [_**PermissionAttachment**_](class
 
 ```C++
 inline endstone::PermissionAttachmentInfo::PermissionAttachmentInfo (
-    const  NotNull < Permissible > & permissible,
+    Permissible & permissible,
     std::string permission,
-    Nullable < PermissionAttachment > attachment,
+    PermissionAttachment * attachment,
     bool value
 ) 
 ```
@@ -110,14 +110,13 @@ inline endstone::PermissionAttachmentInfo::PermissionAttachmentInfo (
 
 ### function getAttachment 
 
-_Gets the attachment providing this permission._ 
 ```C++
-inline Nullable < PermissionAttachment > endstone::PermissionAttachmentInfo::getAttachment () const
+inline PermissionAttachment * endstone::PermissionAttachmentInfo::getAttachment () const
 ```
 
 
 
-This may be nullptr for default permissions (usually parent permissions).
+Gets the attachment providing this permission. This may be null for default permissions (usually parent permissions).
 
 
 
@@ -138,18 +137,20 @@ Attachment
 
 ### function getPermissible 
 
-_Gets the permissible this is attached to._ 
 ```C++
-inline Nullable < Permissible > endstone::PermissionAttachmentInfo::getPermissible () const
+inline Permissible & endstone::PermissionAttachmentInfo::getPermissible () const
 ```
 
+
+
+Gets the permissible this is attached to
 
 
 
 
 **Returns:**
 
-[**Permissible**](classendstone_1_1Permissible.md) this permission is for, or nullptr if it no longer exists 
+[**Permissible**](classendstone_1_1Permissible.md) this permission is for 
 
 
 
@@ -163,11 +164,13 @@ inline Nullable < Permissible > endstone::PermissionAttachmentInfo::getPermissib
 
 ### function getPermission 
 
-_Gets the permission being set._ 
 ```C++
 inline std::string endstone::PermissionAttachmentInfo::getPermission () const
 ```
 
+
+
+Gets the permission being set
 
 
 
@@ -188,11 +191,13 @@ Name of the permission
 
 ### function getValue 
 
-_Gets the value of this permission._ 
 ```C++
 inline bool endstone::PermissionAttachmentInfo::getValue () const
 ```
 
+
+
+Gets the value of this permission
 
 
 

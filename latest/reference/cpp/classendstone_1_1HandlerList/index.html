@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2607,17 +2607,6 @@ For latest updates join the chat on
 </li>
       
         <li class="md-nav__item">
-    <a href="#detailed-description" class="md-nav__link">
-      <span class="md-ellipsis">
-        Detailed Description
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-      
-        <li class="md-nav__item">
     <a href="#public-functions-documentation" class="md-nav__link">
       <span class="md-ellipsis">
         Public Functions Documentation
@@ -2634,19 +2623,6 @@ For latest updates join the chat on
     <a href="#function-handlerlist" class="md-nav__link">
       <span class="md-ellipsis">
         function HandlerList
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-                
-            
-                
-                    <li class="md-nav__item">
-    <a href="#function-empty" class="md-nav__link">
-      <span class="md-ellipsis">
-        function empty
       </span>
     </a>
 
@@ -2737,6 +2713,19 @@ For latest updates join the chat on
 </li>
                 
             
+                
+                    <li class="md-nav__item">
+    <a href="#function-dropbaked" class="md-nav__link">
+      <span class="md-ellipsis">
+        function dropBaked
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
         </ul>
     </nav>
     
@@ -2759,7 +2748,7 @@ For latest updates join the chat on
 
 
   
-    <a href="https://github.com/EndstoneMC/endstone/edit/develop/docs/reference/cpp/classendstone_1_1HandlerList.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/EndstoneMC/endstone/edit/main/docs/reference/cpp/classendstone_1_1HandlerList.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2768,7 +2757,7 @@ For latest updates join the chat on
     
       
     
-    <a href="https://github.com/EndstoneMC/endstone/raw/develop/docs/reference/cpp/classendstone_1_1HandlerList.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/EndstoneMC/endstone/raw/main/docs/reference/cpp/classendstone_1_1HandlerList.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
@@ -2777,7 +2766,7 @@ For latest updates join the chat on
 
 <h1 id="class-endstonehandlerlist">Class endstone::HandlerList<a class="headerlink" href="#class-endstonehandlerlist" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceendstone/"><strong>endstone</strong></a> <strong>&gt;</strong> <a href="./"><strong>HandlerList</strong></a></p>
-<p><em>A list of event handlers.</em> <a href="#detailed-description">More...</a></p>
+<p><em>A list of event handlers. Should be instantiated on a per-event basis.</em> </p>
 <ul>
 <li><code>#include &lt;endstone/event/handler_list.h&gt;</code></li>
 </ul>
@@ -2795,24 +2784,20 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-handlerlist"><strong>HandlerList</strong></a> (std::string event) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="#function-empty"><strong>empty</strong></a> () const<br><em>Checks whether this handler list has no registered handler.</em></td>
+<td style="text-align: right;">std::vector&lt; std::shared_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt; &gt;</td>
+<td style="text-align: left;"><a href="#function-gethandlers"><strong>getHandlers</strong></a> () const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::vector&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> * &gt;</td>
-<td style="text-align: left;"><a href="#function-gethandlers"><strong>getHandlers</strong></a> () const<br><em>Get the baked registered handlers associated with this handler list.</em></td>
+<td style="text-align: right;">std::shared_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-registerhandler"><strong>registerHandler</strong></a> (const std::shared_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt; &amp; handler) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> *</td>
-<td style="text-align: left;"><a href="#function-registerhandler"><strong>registerHandler</strong></a> (std::unique_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt; handler) <br><em>Register a new handler.</em></td>
+<td style="text-align: right;">std::vector&lt; std::shared_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt; &gt;</td>
+<td style="text-align: left;"><a href="#function-unregister-12"><strong>unregister</strong></a> (const <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &amp; handler) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-unregister-12"><strong>unregister</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &amp; handler) <br><em>Remove a handler from a specific order slot.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-unregister-22"><strong>unregister</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin) <br><em>Remove a specific plugin's handlers from this handler.</em></td>
+<td style="text-align: right;">std::vector&lt; std::shared_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt; &gt;</td>
+<td style="text-align: left;"><a href="#function-unregister-22"><strong>unregister</strong></a> (const <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin) <br></td>
 </tr>
 </tbody>
 </table>
@@ -2826,13 +2811,15 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
+<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-bake"><strong>bake</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-dropbaked"><strong>dropBaked</strong></a> (std::vector&lt; std::shared_ptr&lt; <a href="../classendstone_1_1EventHandler/"><strong>EventHandler</strong></a> &gt; &gt; &amp; removed) <br></td>
 </tr>
 </tbody>
 </table>
-<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Should be instantiated on a per-event basis. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-handlerlist">function HandlerList<a class="headerlink" href="#function-handlerlist" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">HandlerList</span><span class="w"> </span><span class="p">(</span>
@@ -2841,62 +2828,65 @@ For latest updates join the chat on
 </span></code></pre></div>
 <hr>
 
-<h3 id="function-empty">function empty<a class="headerlink" href="#function-empty" title="Permanent link">&para;</a></h3>
-<p><em>Checks whether this handler list has no registered handler.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">empty</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Returns:</strong></p>
-<p><code>true</code> if nothing is listening for this event </p>
-<hr>
-
 <h3 id="function-gethandlers">function getHandlers<a class="headerlink" href="#function-gethandlers" title="Permanent link">&para;</a></h3>
-<p><em>Get the baked registered handlers associated with this handler list.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">getHandlers</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">getHandlers</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p>Get the baked registered handlers associated with this handler list</p>
 <p><strong>Returns:</strong></p>
 <p>the array of registered handlers </p>
 <hr>
 
 <h3 id="function-registerhandler">function registerHandler<a class="headerlink" href="#function-registerhandler" title="Permanent link">&para;</a></h3>
-<p><em>Register a new handler.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">registerHandler</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">handler</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">registerHandler</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">handler</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+<p>Register a new handler</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>handler</code> <a href="../classendstone_1_1Event/"><strong>Event</strong></a> handler to register </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>the pointer to the registered handler </p>
+<p>the registered handler, or nullptr if it handles a different event </p>
 <hr>
 
 <h3 id="function-unregister-12">function unregister [&frac12;]<a class="headerlink" href="#function-unregister-12" title="Permanent link">&para;</a></h3>
-<p><em>Remove a handler from a specific order slot.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">unregister</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">handler</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">unregister</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">handler</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+<p>Remove a handler from a specific order slot</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>handler</code> <a href="../classendstone_1_1Event/"><strong>Event</strong></a> handler to remove </li>
 </ul>
+<p><strong>Returns:</strong></p>
+<p>the handlers this list no longer holds, for the caller to release once it holds no lock </p>
 <hr>
 
 <h3 id="function-unregister-22">function unregister [2/2]<a class="headerlink" href="#function-unregister-22" title="Permanent link">&para;</a></h3>
-<p><em>Remove a specific plugin's handlers from this handler.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">unregister</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">unregister</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+<p>Remove a specific plugin's handlers from this handler</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>plugin</code> <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> to remove </li>
 </ul>
+<p><strong>Returns:</strong></p>
+<p>the handlers this list no longer holds, for the caller to release once it holds no lock </p>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-bake">function bake<a class="headerlink" href="#function-bake" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">bake</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">bake</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-dropbaked">function dropBaked<a class="headerlink" href="#function-dropbaked" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">HandlerList</span><span class="o">::</span><span class="n">dropBaked</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">removed</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
@@ -3025,10 +3015,10 @@ For latest updates join the chat on
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

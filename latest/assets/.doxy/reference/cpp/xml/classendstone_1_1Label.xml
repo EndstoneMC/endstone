@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1Label" kind="class" language="C++" prot="public">
     <compoundname>endstone::Label</compoundname>
     <includes refid="label_8h" local="no">endstone/form/controls/label.h</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classendstone_1_1Label_1ab06f2fe28f2fd41931cf10fa9810d2d4" prot="private" static="no" mutable="no">
-        <type><ref refid="namespaceendstone_1ab1be61859bf80a227cf5d0b12a26ef78" kindref="member">Message</ref></type>
+        <type>Message</type>
         <definition>Message endstone::Label::text_</definition>
         <argsstring></argsstring>
         <name>text_</name>
@@ -41,7 +41,7 @@
         <name>Label</name>
         <qualifiedname>endstone::Label::Label</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1ab1be61859bf80a227cf5d0b12a26ef78" kindref="member">Message</ref></type>
+          <type>Message</type>
           <declname>text</declname>
         </param>
         <briefdescription>
@@ -52,8 +52,8 @@
         </inbodydescription>
         <location file="include/endstone/form/controls/label.h" line="31" column="14" bodyfile="include/endstone/form/controls/label.h" bodystart="31" bodyend="31"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Label_1a902afec08369023430298fa311fb64cb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="namespaceendstone_1ab1be61859bf80a227cf5d0b12a26ef78" kindref="member">Message</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Label_1a902afec08369023430298fa311fb64cb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>Message</type>
         <definition>Message endstone::Label::getText</definition>
         <argsstring>() const</argsstring>
         <name>getText</name>
@@ -71,13 +71,13 @@
         <location file="include/endstone/form/controls/label.h" line="38" column="14" bodyfile="include/endstone/form/controls/label.h" bodystart="38" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Label_1a2f1ada92ca7b6a3a832ac99fefc9bd18" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Label" kindref="compound">Label</ref> &amp;</type>
+        <type>Label &amp;</type>
         <definition>Label &amp; endstone::Label::setText</definition>
         <argsstring>(Message text)</argsstring>
         <name>setText</name>
         <qualifiedname>endstone::Label::setText</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1ab1be61859bf80a227cf5d0b12a26ef78" kindref="member">Message</ref></type>
+          <type>Message</type>
           <declname>text</declname>
         </param>
         <briefdescription>

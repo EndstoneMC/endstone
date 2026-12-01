@@ -41,7 +41,7 @@ class HandlerList {
 public:
     explicit HandlerList(std::string event) : event_(std::move(event)) {}
 
-    EventHandler *registerHandler(std::unique_ptr<EventHandler> handler)
+    std::shared_ptr<EventHandler> registerHandler(const std::shared_ptr<EventHandler> &handler)
     {
         if (handler->getEventType() != event_) {
             return nullptr;
@@ -49,47 +49,49 @@ public:
 
         std::lock_guard lock(mtx_);
         valid_ = false;
-        auto &vector =
-            handlers_.emplace(handler->getPriority(), std::vector<std::unique_ptr<EventHandler>>{}).first->second;
-        auto &it = vector.emplace_back(std::move(handler));
-        return it.get();
+        handlers_.emplace(handler->getPriority(), std::vector<std::shared_ptr<EventHandler>>{})
+            .first->second.push_back(handler);
+        return handler;
     }
 
-    void unregister(const EventHandler &handler)
+    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const EventHandler &handler)
     {
+        std::vector<std::shared_ptr<EventHandler>> removed;
         std::lock_guard lock(mtx_);
-        auto &vector =
-            handlers_.emplace(handler.getPriority(), std::vector<std::unique_ptr<EventHandler>>{}).first->second;
-        const auto it = std::find_if(vector.begin(), vector.end(),
-                                     [&](const std::unique_ptr<EventHandler> &h) { return h.get() == &handler; });
-        if (it != vector.end()) {
-            valid_ = false;
-            vector.erase(it);
+        const auto slot = handlers_.find(handler.getPriority());
+        if (slot == handlers_.end()) {
+            return removed;
         }
+        auto &vector = slot->second;
+        const auto it = std::find_if(vector.begin(), vector.end(),
+                                     [&](const std::shared_ptr<EventHandler> &h) { return h.get() == &handler; });
+        if (it != vector.end()) {
+            removed.push_back(*it);
+            vector.erase(it);
+            dropBaked(removed);
+        }
+        return removed;
     }
 
-    void unregister(const Plugin &plugin)
+    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const Plugin &plugin)
     {
+        std::vector<std::shared_ptr<EventHandler>> removed;
         std::lock_guard lock(mtx_);
         for (auto &[priority, vector] : handlers_) {
-            vector.erase(
-                std::remove_if(vector.begin(), vector.end(),
-                               [&](const std::unique_ptr<EventHandler> &h) { return &h->getPlugin() == &plugin; }),
-                vector.end());
-            valid_ = false;
+            const auto first =
+                std::stable_partition(vector.begin(), vector.end(), [&](const std::shared_ptr<EventHandler> &h) {
+                    return &h->getPlugin() != &plugin;
+                });
+            removed.insert(removed.end(), first, vector.end());
+            vector.erase(first, vector.end());
         }
+        if (!removed.empty()) {
+            dropBaked(removed);
+        }
+        return removed;
     }
 
-    [[nodiscard]] bool empty() const
-    {
-        std::lock_guard lock(mtx_);
-        if (!valid_) {
-            bake();
-        }
-        return baked_handlers_.empty();
-    }
-
-    std::vector<EventHandler *> getHandlers() const
+    std::vector<std::shared_ptr<EventHandler>> getHandlers() const
     {
         std::lock_guard lock(mtx_);
         if (!valid_) {
@@ -99,6 +101,13 @@ public:
     }
 
 protected:
+    void dropBaked(std::vector<std::shared_ptr<EventHandler>> &removed)
+    {
+        removed.insert(removed.end(), baked_handlers_.begin(), baked_handlers_.end());
+        baked_handlers_.clear();
+        valid_ = false;
+    }
+
     void bake() const
     {
         if (valid_) {
@@ -108,7 +117,7 @@ protected:
         baked_handlers_.clear();
         for (const auto &[priority, vector] : handlers_) {
             for (const auto &handler : vector) {
-                baked_handlers_.push_back(handler.get());
+                baked_handlers_.push_back(handler);
             }
         }
         valid_ = true;
@@ -116,8 +125,8 @@ protected:
 
 private:
     mutable std::mutex mtx_;
-    std::map<EventPriority, std::vector<std::unique_ptr<EventHandler>>> handlers_;
-    mutable std::vector<EventHandler *> baked_handlers_;
+    std::map<EventPriority, std::vector<std::shared_ptr<EventHandler>>> handlers_;
+    mutable std::vector<std::shared_ptr<EventHandler>> baked_handlers_;
     mutable bool valid_{false};
     std::string event_;
 };

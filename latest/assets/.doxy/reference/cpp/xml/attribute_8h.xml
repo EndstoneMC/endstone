@@ -1,9 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="attribute_8h" kind="file" language="C++">
     <compoundname>attribute.h</compoundname>
     <includes refid="identifier_8h" local="yes">endstone/identifier.h</includes>
-    <includedby refid="attribute__instance_8h" local="yes">include/endstone/attribute/attribute_instance.h</includedby>
     <incdepgraph>
       <node id="1">
         <label>include/endstone/attribute/attribute.h</label>
@@ -36,392 +35,6 @@
         <label>string_view</label>
       </node>
     </incdepgraph>
-    <invincdepgraph>
-      <node id="3">
-        <label>include/endstone/actor/mob.h</label>
-        <link refid="mob_8h_source"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="1">
-        <label>include/endstone/attribute/attribute.h</label>
-        <link refid="attribute_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>include/endstone/attribute/attribute_instance.h</label>
-        <link refid="attribute__instance_8h_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>include/endstone/event/actor/actor_death_event.h</label>
-        <link refid="actor__death__event_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>include/endstone/event/actor/actor_effect_event.h</label>
-        <link refid="actor__effect__event_8h_source"/>
-      </node>
-      <node id="7">
-        <label>include/endstone/event/actor/actor_knockback_event.h</label>
-        <link refid="actor__knockback__event_8h_source"/>
-      </node>
-      <node id="8">
-        <label>include/endstone/event/actor/actor_toggle_glide_event.h</label>
-        <link refid="actor__toggle__glide__event_8h_source"/>
-      </node>
-      <node id="9">
-        <label>include/endstone/event/actor/actor_toggle_swim_event.h</label>
-        <link refid="actor__toggle__swim__event_8h_source"/>
-      </node>
-      <node id="5">
-        <label>include/endstone/event/actor/player_death_event.h</label>
-        <link refid="player__death__event_8h_source"/>
-      </node>
-      <node id="11">
-        <label>include/endstone/event/block/block_place_event.h</label>
-        <link refid="block__place__event_8h_source"/>
-      </node>
-      <node id="12">
-        <label>include/endstone/event/enchantment/enchant_item_event.h</label>
-        <link refid="enchant__item__event_8h_source"/>
-      </node>
-      <node id="13">
-        <label>include/endstone/event/enchantment/prepare_item_enchant_event.h</label>
-        <link refid="prepare__item__enchant__event_8h_source"/>
-      </node>
-      <node id="14">
-        <label>include/endstone/event/inventory/inventory_close_event.h</label>
-        <link refid="inventory__close__event_8h_source"/>
-      </node>
-      <node id="15">
-        <label>include/endstone/event/inventory/inventory_interact_event.h</label>
-        <link refid="inventory__interact__event_8h_source"/>
-      </node>
-      <node id="16">
-        <label>include/endstone/event/inventory/inventory_open_event.h</label>
-        <link refid="inventory__open__event_8h_source"/>
-      </node>
-      <node id="18">
-        <label>include/endstone/event/player/player_arm_swing_event.h</label>
-        <link refid="player__arm__swing__event_8h_source"/>
-      </node>
-      <node id="37">
-        <label>include/endstone/event/player/player_armor_stand_manipulate_event.h</label>
-        <link refid="player__armor__stand__manipulate__event_8h_source"/>
-      </node>
-      <node id="19">
-        <label>include/endstone/event/player/player_bed_enter_event.h</label>
-        <link refid="player__bed__enter__event_8h_source"/>
-      </node>
-      <node id="20">
-        <label>include/endstone/event/player/player_bed_leave_event.h</label>
-        <link refid="player__bed__leave__event_8h_source"/>
-      </node>
-      <node id="21">
-        <label>include/endstone/event/player/player_bucket_actor_event.h</label>
-        <link refid="player__bucket__actor__event_8h_source"/>
-      </node>
-      <node id="23">
-        <label>include/endstone/event/player/player_bucket_empty_event.h</label>
-        <link refid="player__bucket__empty__event_8h_source"/>
-      </node>
-      <node id="22">
-        <label>include/endstone/event/player/player_bucket_event.h</label>
-        <link refid="player__bucket__event_8h_source"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-      </node>
-      <node id="24">
-        <label>include/endstone/event/player/player_bucket_fill_event.h</label>
-        <link refid="player__bucket__fill__event_8h_source"/>
-      </node>
-      <node id="25">
-        <label>include/endstone/event/player/player_chat_event.h</label>
-        <link refid="player__chat__event_8h_source"/>
-      </node>
-      <node id="26">
-        <label>include/endstone/event/player/player_command_event.h</label>
-        <link refid="player__command__event_8h_source"/>
-      </node>
-      <node id="27">
-        <label>include/endstone/event/player/player_craft_item_event.h</label>
-        <link refid="player__craft__item__event_8h_source"/>
-      </node>
-      <node id="28">
-        <label>include/endstone/event/player/player_dimension_change_event.h</label>
-        <link refid="player__dimension__change__event_8h_source"/>
-      </node>
-      <node id="29">
-        <label>include/endstone/event/player/player_drop_item_event.h</label>
-        <link refid="player__drop__item__event_8h_source"/>
-      </node>
-      <node id="30">
-        <label>include/endstone/event/player/player_edit_book_event.h</label>
-        <link refid="player__edit__book__event_8h_source"/>
-      </node>
-      <node id="31">
-        <label>include/endstone/event/player/player_emote_event.h</label>
-        <link refid="player__emote__event_8h_source"/>
-      </node>
-      <node id="17">
-        <label>include/endstone/event/player/player_event.h</label>
-        <link refid="player__event_8h_source"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="53" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-      </node>
-      <node id="32">
-        <label>include/endstone/event/player/player_exp_change_event.h</label>
-        <link refid="player__exp__change__event_8h_source"/>
-      </node>
-      <node id="33">
-        <label>include/endstone/event/player/player_game_mode_change_event.h</label>
-        <link refid="player__game__mode__change__event_8h_source"/>
-      </node>
-      <node id="34">
-        <label>include/endstone/event/player/player_hide_actor_event.h</label>
-        <link refid="player__hide__actor__event_8h_source"/>
-      </node>
-      <node id="35">
-        <label>include/endstone/event/player/player_input_event.h</label>
-        <link refid="player__input__event_8h_source"/>
-      </node>
-      <node id="36">
-        <label>include/endstone/event/player/player_interact_actor_event.h</label>
-        <link refid="player__interact__actor__event_8h_source"/>
-        <childnode refid="37" relation="include">
-        </childnode>
-      </node>
-      <node id="38">
-        <label>include/endstone/event/player/player_interact_event.h</label>
-        <link refid="player__interact__event_8h_source"/>
-      </node>
-      <node id="39">
-        <label>include/endstone/event/player/player_item_consume_event.h</label>
-        <link refid="player__item__consume__event_8h_source"/>
-      </node>
-      <node id="40">
-        <label>include/endstone/event/player/player_item_held_event.h</label>
-        <link refid="player__item__held__event_8h_source"/>
-      </node>
-      <node id="41">
-        <label>include/endstone/event/player/player_join_event.h</label>
-        <link refid="player__join__event_8h_source"/>
-      </node>
-      <node id="46">
-        <label>include/endstone/event/player/player_jump_event.h</label>
-        <link refid="player__jump__event_8h_source"/>
-      </node>
-      <node id="42">
-        <label>include/endstone/event/player/player_kick_event.h</label>
-        <link refid="player__kick__event_8h_source"/>
-      </node>
-      <node id="43">
-        <label>include/endstone/event/player/player_level_change_event.h</label>
-        <link refid="player__level__change__event_8h_source"/>
-      </node>
-      <node id="44">
-        <label>include/endstone/event/player/player_login_event.h</label>
-        <link refid="player__login__event_8h_source"/>
-      </node>
-      <node id="45">
-        <label>include/endstone/event/player/player_move_event.h</label>
-        <link refid="player__move__event_8h_source"/>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-      </node>
-      <node id="49">
-        <label>include/endstone/event/player/player_open_sign_event.h</label>
-        <link refid="player__open__sign__event_8h_source"/>
-      </node>
-      <node id="50">
-        <label>include/endstone/event/player/player_pickup_arrow_event.h</label>
-        <link refid="player__pickup__arrow__event_8h_source"/>
-      </node>
-      <node id="51">
-        <label>include/endstone/event/player/player_pickup_experience_event.h</label>
-        <link refid="player__pickup__experience__event_8h_source"/>
-      </node>
-      <node id="52">
-        <label>include/endstone/event/player/player_pickup_item_event.h</label>
-        <link refid="player__pickup__item__event_8h_source"/>
-      </node>
-      <node id="48">
-        <label>include/endstone/event/player/player_portal_event.h</label>
-        <link refid="player__portal__event_8h_source"/>
-      </node>
-      <node id="53">
-        <label>include/endstone/event/player/player_quit_event.h</label>
-        <link refid="player__quit__event_8h_source"/>
-      </node>
-      <node id="54">
-        <label>include/endstone/event/player/player_recipe_book_settings_change_event.h</label>
-        <link refid="player__recipe__book__settings__change__event_8h_source"/>
-      </node>
-      <node id="55">
-        <label>include/endstone/event/player/player_respawn_event.h</label>
-        <link refid="player__respawn__event_8h_source"/>
-      </node>
-      <node id="56">
-        <label>include/endstone/event/player/player_riptide_event.h</label>
-        <link refid="player__riptide__event_8h_source"/>
-      </node>
-      <node id="57">
-        <label>include/endstone/event/player/player_set_spawn_event.h</label>
-        <link refid="player__set__spawn__event_8h_source"/>
-      </node>
-      <node id="58">
-        <label>include/endstone/event/player/player_shear_actor_event.h</label>
-        <link refid="player__shear__actor__event_8h_source"/>
-      </node>
-      <node id="59">
-        <label>include/endstone/event/player/player_show_actor_event.h</label>
-        <link refid="player__show__actor__event_8h_source"/>
-      </node>
-      <node id="60">
-        <label>include/endstone/event/player/player_skin_change_event.h</label>
-        <link refid="player__skin__change__event_8h_source"/>
-      </node>
-      <node id="47">
-        <label>include/endstone/event/player/player_teleport_event.h</label>
-        <link refid="player__teleport__event_8h_source"/>
-        <childnode refid="48" relation="include">
-        </childnode>
-      </node>
-      <node id="61">
-        <label>include/endstone/event/player/player_toggle_crawl_event.h</label>
-        <link refid="player__toggle__crawl__event_8h_source"/>
-      </node>
-      <node id="62">
-        <label>include/endstone/event/player/player_toggle_flight_event.h</label>
-        <link refid="player__toggle__flight__event_8h_source"/>
-      </node>
-      <node id="63">
-        <label>include/endstone/event/player/player_toggle_sneak_event.h</label>
-        <link refid="player__toggle__sneak__event_8h_source"/>
-      </node>
-      <node id="64">
-        <label>include/endstone/event/player/player_toggle_sprint_event.h</label>
-        <link refid="player__toggle__sprint__event_8h_source"/>
-      </node>
-      <node id="10">
-        <label>include/endstone/player.h</label>
-        <link refid="player_8h_source"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-      </node>
-    </invincdepgraph>
     <innerclass refid="classendstone_1_1Attribute" prot="public">endstone::Attribute</innerclass>
     <innernamespace refid="namespaceendstone">endstone</innernamespace>
     <briefdescription>
@@ -448,40 +61,40 @@
 <codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;endstone/identifier.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceendstone" kindref="compound">endstone</ref><sp/>{</highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">AttributeId<sp/>=<sp/>Identifier&lt;class<sp/>Attribute&gt;;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">AttributeId<sp/>=<sp/><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier&lt;class Attribute&gt;</ref>;</highlight></codeline>
 <codeline lineno="24" refid="classendstone_1_1Attribute" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1Attribute" kindref="compound">Attribute</ref><sp/>{</highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="27" refid="classendstone_1_1Attribute_1a0a08b7a3c41aeea1e8f99c01c0b7ad0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a0a08b7a3c41aeea1e8f99c01c0b7ad0e" kindref="member">Health</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;health&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="27" refid="classendstone_1_1Attribute_1a0a08b7a3c41aeea1e8f99c01c0b7ad0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a0a08b7a3c41aeea1e8f99c01c0b7ad0e" kindref="member">Health</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;health&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="30" refid="classendstone_1_1Attribute_1a8948c8f94cc2c3f77f182bcd96cbddcd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a8948c8f94cc2c3f77f182bcd96cbddcd" kindref="member">FollowRange</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;follow_range&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="30" refid="classendstone_1_1Attribute_1a8948c8f94cc2c3f77f182bcd96cbddcd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a8948c8f94cc2c3f77f182bcd96cbddcd" kindref="member">FollowRange</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;follow_range&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="33" refid="classendstone_1_1Attribute_1aadc9e5baf72fd7361563deea2eca4453" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aadc9e5baf72fd7361563deea2eca4453" kindref="member">KnockbackResistance</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;knockback_resistance&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33" refid="classendstone_1_1Attribute_1aadc9e5baf72fd7361563deea2eca4453" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aadc9e5baf72fd7361563deea2eca4453" kindref="member">KnockbackResistance</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;knockback_resistance&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="34"><highlight class="normal"></highlight></codeline>
-<codeline lineno="36" refid="classendstone_1_1Attribute_1abda74e2d60abbda6c84fdc7d8f5faf74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1abda74e2d60abbda6c84fdc7d8f5faf74" kindref="member">MovementSpeed</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;movement&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="36" refid="classendstone_1_1Attribute_1abda74e2d60abbda6c84fdc7d8f5faf74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1abda74e2d60abbda6c84fdc7d8f5faf74" kindref="member">MovementSpeed</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;movement&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight></codeline>
-<codeline lineno="39" refid="classendstone_1_1Attribute_1ae5331621bb7909b957cfd19d567801bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1ae5331621bb7909b957cfd19d567801bf" kindref="member">UnderwaterMovementSpeed</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;underwater_movement&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="39" refid="classendstone_1_1Attribute_1ae5331621bb7909b957cfd19d567801bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1ae5331621bb7909b957cfd19d567801bf" kindref="member">UnderwaterMovementSpeed</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;underwater_movement&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight></codeline>
-<codeline lineno="42" refid="classendstone_1_1Attribute_1a1edce1a17770df3b5d929389a51dd8ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a1edce1a17770df3b5d929389a51dd8ef" kindref="member">LavaMovementSpeed</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;lava_movement&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="42" refid="classendstone_1_1Attribute_1a1edce1a17770df3b5d929389a51dd8ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a1edce1a17770df3b5d929389a51dd8ef" kindref="member">LavaMovementSpeed</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;lava_movement&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="45" refid="classendstone_1_1Attribute_1aa31e02509a3604d26a5367f7cfca6927" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aa31e02509a3604d26a5367f7cfca6927" kindref="member">AttackDamage</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;attack_damage&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="45" refid="classendstone_1_1Attribute_1aa31e02509a3604d26a5367f7cfca6927" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aa31e02509a3604d26a5367f7cfca6927" kindref="member">AttackDamage</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;attack_damage&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="46"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48" refid="classendstone_1_1Attribute_1a8d0083b7980c70038a8cf9b03811a3a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a8d0083b7980c70038a8cf9b03811a3a9" kindref="member">Absorption</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;absorption&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="48" refid="classendstone_1_1Attribute_1a8d0083b7980c70038a8cf9b03811a3a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a8d0083b7980c70038a8cf9b03811a3a9" kindref="member">Absorption</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;absorption&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="51" refid="classendstone_1_1Attribute_1a362c652498582fb951aacd8d71d41255" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a362c652498582fb951aacd8d71d41255" kindref="member">Luck</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;luck&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="51" refid="classendstone_1_1Attribute_1a362c652498582fb951aacd8d71d41255" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a362c652498582fb951aacd8d71d41255" kindref="member">Luck</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;luck&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="52"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54" refid="classendstone_1_1Attribute_1aea378ff4925943117d40a6de5bef47a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aea378ff4925943117d40a6de5bef47a3" kindref="member">JumpStrength</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;jump_strength&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="54" refid="classendstone_1_1Attribute_1aea378ff4925943117d40a6de5bef47a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aea378ff4925943117d40a6de5bef47a3" kindref="member">JumpStrength</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;jump_strength&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="55"><highlight class="normal"></highlight></codeline>
-<codeline lineno="57" refid="classendstone_1_1Attribute_1aac9546c578a22405f09b32d9fa989518" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aac9546c578a22405f09b32d9fa989518" kindref="member">PlayerHunger</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;player.hunger&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="57" refid="classendstone_1_1Attribute_1aac9546c578a22405f09b32d9fa989518" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1aac9546c578a22405f09b32d9fa989518" kindref="member">PlayerHunger</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;player.hunger&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="58"><highlight class="normal"></highlight></codeline>
-<codeline lineno="60" refid="classendstone_1_1Attribute_1a4e4ec132134eb3e7a4c30fd292b2fff9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a4e4ec132134eb3e7a4c30fd292b2fff9" kindref="member">PlayerSaturation</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;player.saturation&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="60" refid="classendstone_1_1Attribute_1a4e4ec132134eb3e7a4c30fd292b2fff9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a4e4ec132134eb3e7a4c30fd292b2fff9" kindref="member">PlayerSaturation</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;player.saturation&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="63" refid="classendstone_1_1Attribute_1ac06d7f7380120e587e71e6c1fb993101" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1ac06d7f7380120e587e71e6c1fb993101" kindref="member">PlayerExhaustion</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;player.exhaustion&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="63" refid="classendstone_1_1Attribute_1ac06d7f7380120e587e71e6c1fb993101" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1ac06d7f7380120e587e71e6c1fb993101" kindref="member">PlayerExhaustion</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;player.exhaustion&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="64"><highlight class="normal"></highlight></codeline>
-<codeline lineno="66" refid="classendstone_1_1Attribute_1add534a7ac8619e4533e5df7341cb65e3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1add534a7ac8619e4533e5df7341cb65e3" kindref="member">PlayerLevel</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;player.level&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="66" refid="classendstone_1_1Attribute_1add534a7ac8619e4533e5df7341cb65e3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1add534a7ac8619e4533e5df7341cb65e3" kindref="member">PlayerLevel</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;player.level&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69" refid="classendstone_1_1Attribute_1a169db16643b6a7dea438ecedc8ddcae0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a169db16643b6a7dea438ecedc8ddcae0" kindref="member">PlayerExperience</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;player.experience&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="69" refid="classendstone_1_1Attribute_1a169db16643b6a7dea438ecedc8ddcae0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a169db16643b6a7dea438ecedc8ddcae0" kindref="member">PlayerExperience</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;player.experience&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="70"><highlight class="normal"></highlight></codeline>
-<codeline lineno="72" refid="classendstone_1_1Attribute_1a3040e0ce928371139d0f12e97b9a4d49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a3040e0ce928371139d0f12e97b9a4d49" kindref="member">ZombieSpawnReinforcements</ref><sp/>=<sp/><ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">AttributeId::minecraft</ref>(</highlight><highlight class="stringliteral">&quot;zombie.spawn_reinforcements&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="72" refid="classendstone_1_1Attribute_1a3040e0ce928371139d0f12e97b9a4d49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Attribute_1a3040e0ce928371139d0f12e97b9a4d49" kindref="member">ZombieSpawnReinforcements</ref><sp/>=<sp/>AttributeId::minecraft(</highlight><highlight class="stringliteral">&quot;zombie.spawn_reinforcements&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="73"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="74"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>endstone</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>

@@ -16,7 +16,6 @@
 * `#include "endstone/command/command_sender.h"`
 * `#include "endstone/event/cancellable.h"`
 * `#include "endstone/event/server/server_event.h"`
-* `#include "endstone/util/pointers.h"`
 
 
 
@@ -41,7 +40,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**BroadcastMessageEvent**](classendstone_1_1BroadcastMessageEvent.md) <br>[_**Event**_](classendstone_1_1Event.md) _triggered for server broadcast messages such as from_[_**Server::broadcast()**_](classendstone_1_1Server.md#function-broadcast) _._ |
+| class | [**BroadcastMessageEvent**](classendstone_1_1BroadcastMessageEvent.md) <br>[_**Event**_](classendstone_1_1Event.md) _triggered for server broadcast messages such as from_[_**Server::broadcast**_](classendstone_1_1Server.md#function-broadcast) _._ |
 
 
 

@@ -39,16 +39,17 @@ public:
     ENDSTONE_EVENT(ServerListPingEvent);
     ServerListPingEvent(SocketAddress address, std::string motd, int network_protocol_version,
                         std::string minecraft_version_network, int num_players, int max_players,
-                        std::string server_guid, std::string level_name, GameMode game_mode, int local_port)
+                        std::string server_guid, std::string level_name, GameMode game_mode, int local_port,
+                        int local_port_v6)
         : Cancellable(true), address_(std::move(address)), motd_(std::move(motd)),
           network_protocol_version_(network_protocol_version),
           minecraft_version_network_(std::move(minecraft_version_network)), num_players_(num_players),
           max_players_(max_players), server_guid_(std::move(server_guid)), level_name_(std::move(level_name)),
-          game_mode_(game_mode), local_port_(local_port)
+          game_mode_(game_mode), local_port_(local_port), local_port_v6_(local_port_v6)
     {
     }
 
-    [[nodiscard]] const SocketAddress &getAddress() const { return address_; }
+    [[nodiscard]] SocketAddress getAddress() const { return address_; }
 
     [[nodiscard]] std::string getServerGuid() const { return server_guid_; }
 
@@ -57,6 +58,10 @@ public:
     [[nodiscard]] int getLocalPort() const { return local_port_; }
 
     void setLocalPort(int port) { local_port_ = port; }
+
+    [[nodiscard]] int getLocalPortV6() const { return local_port_v6_; }
+
+    void setLocalPortV6(int port) { local_port_v6_ = port; }
 
     [[nodiscard]] std::string getMotd() const { return motd_; }
 
@@ -98,6 +103,7 @@ private:
     std::string level_name_;
     GameMode game_mode_;
     int local_port_;
+    int local_port_v6_;
 };
 
 }  // namespace endstone

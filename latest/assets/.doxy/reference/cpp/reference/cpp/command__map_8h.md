@@ -16,7 +16,6 @@
 * `#include <utility>`
 * `#include <vector>`
 * `#include "endstone/command/command_sender.h"`
-* `#include "endstone/util/pointers.h"`
 
 
 

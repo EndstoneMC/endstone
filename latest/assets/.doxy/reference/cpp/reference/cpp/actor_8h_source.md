@@ -29,15 +29,20 @@
 #include <string>
 #include <vector>
 
-#include "endstone/actor/actor_type.h"
 #include "endstone/command/command_sender.h"
 #include "endstone/level/location.h"
 
 namespace endstone {
+class Item;
+class Mob;
 class Level;
 class Actor : public CommandSender {
 public:
-    [[nodiscard]] virtual const ActorType &getType() const = 0;
+    [[nodiscard]] virtual Mob *asMob() const = 0;
+
+    [[nodiscard]] virtual Item *asItem() const = 0;
+
+    [[nodiscard]] virtual std::string getType() const = 0;
 
     [[nodiscard]] virtual std::uint64_t getRuntimeId() const = 0;
 
@@ -53,13 +58,13 @@ public:
 
     [[nodiscard]] virtual Level &getLevel() const = 0;
 
-    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
+    [[nodiscard]] virtual Dimension &getDimension() const = 0;
 
     virtual void setRotation(float yaw, float pitch) = 0;
 
     virtual bool teleport(const Location &location) = 0;
 
-    virtual bool teleport(const NotNull<Actor> &target) = 0;
+    virtual bool teleport(const Actor &target) = 0;
 
     [[nodiscard]] virtual std::int64_t getId() const = 0;
 

@@ -37,25 +37,28 @@ namespace endstone {
 class BlockPlaceEvent : public Cancellable<BlockEvent> {
 public:
     ENDSTONE_EVENT(BlockPlaceEvent);
-    explicit BlockPlaceEvent(const NotNull<Block> &placed_block, const NotNull<BlockState> &replaced_state,
-                             const NotNull<Block> &placed_against, const NotNull<Player> &player)
-        : Cancellable(placed_block), replaced_state_(replaced_state), placed_against_(placed_against), player_(player)
+    explicit BlockPlaceEvent(std::unique_ptr<BlockState> placed_block, std::unique_ptr<Block> replaced_block,
+                             std::unique_ptr<Block> placed_against, Player &player)
+        : Cancellable(std::move(replaced_block)), placed_block_(std::move(placed_block)),
+          placed_against_(std::move(placed_against)), player_(player)
     {
     }
     ~BlockPlaceEvent() override = default;
 
-    [[nodiscard]] const NotNull<Player> &getPlayer() const { return player_; }
+    [[nodiscard]] Player &getPlayer() const { return player_; }
 
-    [[nodiscard]] const NotNull<Block> &getBlockPlaced() const { return getBlock(); }
+    [[nodiscard]] BlockState &getBlockPlacedState() const { return *placed_block_; }
 
-    [[nodiscard]] const NotNull<BlockState> &getBlockReplacedState() const { return replaced_state_; }
+    [[nodiscard]] Block &getBlockReplaced() const { return getBlock(); }
 
-    [[nodiscard]] const NotNull<Block> &getBlockAgainst() const { return placed_against_; }
+    [[nodiscard]] Block &getBlockAgainst() const { return *placed_against_; }
 
 private:
-    NotNull<BlockState> replaced_state_;
-    NotNull<Block> placed_against_;
-    NotNull<Player> player_;
+    std::unique_ptr<BlockState> placed_block_;
+    std::unique_ptr<Block> placed_against_;
+    Player &player_;
+    // TODO(event): add ItemStack item
+    // TODO(event): add BlockState placedBlockState
 };
 
 }  // namespace endstone

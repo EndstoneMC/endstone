@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
-  <compounddef id="structendstone_1_1detail_1_1PluginDescriptionBuilder" kind="struct" language="C++" prot="private">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structendstone_1_1detail_1_1PluginDescriptionBuilder" kind="struct" language="C++" prot="public">
     <compoundname>endstone::detail::PluginDescriptionBuilder</compoundname>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a0db96dd45fceffa8c0005a1602a4a2ab" prot="public" static="no" mutable="no">
@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="278" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="278" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="268" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="268" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1adde71e03352151d967de543af50a99ec" prot="public" static="no" mutable="no">
         <type><ref refid="namespaceendstone_1acbd28364660dc397ef62ea1902defe6b" kindref="member">PluginLoadOrder</ref></type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="279" column="21" bodyfile="include/endstone/plugin/plugin.h" bodystart="279" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="269" column="21" bodyfile="include/endstone/plugin/plugin.h" bodystart="269" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a8eb373768ce82bd30b40d2323b5e4747" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="280" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="280" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="270" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="270" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1af359b32d95180c450c833f1c2a613f52" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="281" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="281" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="271" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="271" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a8a1fecdffd0cef1ae40381a674ac386c" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="282" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="282" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="272" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="272" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a55efe04d2fdefb11a3841a1d9408bddc" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -86,7 +86,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="283" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="283" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="273" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="273" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a20d4590caee1fb39c5c456b47cf6643e" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -100,7 +100,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="284" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="284" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="274" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="274" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1ad9d28f0e0379e9b533ad4a2fca271f5e" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -114,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="285" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="285" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="275" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="275" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1aa9af4af5e1001e063077bad5eb96ca17" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -128,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="286" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="286" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="276" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="276" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a83248bb532a1af1113d663fa7646f524" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -142,7 +142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="287" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="287" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="277" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="277" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a792705cd59585b0d75ce982c15c63cce" prot="public" static="no" mutable="no">
         <type><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref></type>
@@ -150,17 +150,17 @@
         <argsstring></argsstring>
         <name>default_permission</name>
         <qualifiedname>endstone::detail::PluginDescriptionBuilder::default_permission</qualifiedname>
-        <initializer>= <ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481ae1b3ec89ead7f83a9245ed5c9cacfdbf" kindref="member">PermissionDefault::Operator</ref></initializer>
+        <initializer>= PermissionDefault::Operator</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="288" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="288" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="278" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="278" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1acddfac13f3632912867ac1c39a35d8af" prot="public" static="no" mutable="no">
-        <type>std::unordered_map&lt; std::string, CommandBuilder &gt;</type>
+        <type>std::unordered_map&lt; std::string, <ref refid="classendstone_1_1detail_1_1CommandBuilder" kindref="compound">CommandBuilder</ref> &gt;</type>
         <definition>std::unordered_map&lt;std::string, CommandBuilder&gt; endstone::detail::PluginDescriptionBuilder::commands</definition>
         <argsstring></argsstring>
         <name>commands</name>
@@ -171,10 +171,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="289" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="289" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="279" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="279" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a9eed110ec8553b4838800d0df4cdbba2" prot="public" static="no" mutable="no">
-        <type>std::unordered_map&lt; std::string, PermissionBuilder &gt;</type>
+        <type>std::unordered_map&lt; std::string, <ref refid="classendstone_1_1detail_1_1PermissionBuilder" kindref="compound">PermissionBuilder</ref> &gt;</type>
         <definition>std::unordered_map&lt;std::string, PermissionBuilder&gt; endstone::detail::PluginDescriptionBuilder::permissions</definition>
         <argsstring></argsstring>
         <name>permissions</name>
@@ -185,12 +185,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="290" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="290" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="280" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="280" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1ac94dc23d3e899ca9d63ad6f785c188a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>CommandBuilder &amp;</type>
+        <type><ref refid="classendstone_1_1detail_1_1CommandBuilder" kindref="compound">CommandBuilder</ref> &amp;</type>
         <definition>CommandBuilder &amp; endstone::detail::PluginDescriptionBuilder::command</definition>
         <argsstring>(std::string name)</argsstring>
         <name>command</name>
@@ -205,10 +205,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="292" column="20" bodyfile="include/endstone/plugin/plugin.h" bodystart="292" bodyend="296"/>
+        <location file="include/endstone/plugin/plugin.h" line="282" column="20" bodyfile="include/endstone/plugin/plugin.h" bodystart="282" bodyend="286"/>
       </memberdef>
       <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a7a0a3a2fdc436f2cf37a7549504492db" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>PermissionBuilder &amp;</type>
+        <type><ref refid="classendstone_1_1detail_1_1PermissionBuilder" kindref="compound">PermissionBuilder</ref> &amp;</type>
         <definition>PermissionBuilder &amp; endstone::detail::PluginDescriptionBuilder::permission</definition>
         <argsstring>(std::string name)</argsstring>
         <name>permission</name>
@@ -223,9 +223,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="298" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="298" bodyend="302"/>
+        <location file="include/endstone/plugin/plugin.h" line="288" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="288" bodyend="292"/>
       </memberdef>
-      <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a80472466bde213571daf3ba7e3644079" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a80472466bde213571daf3ba7e3644079" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1PluginDescription" kindref="compound">PluginDescription</ref></type>
         <definition>PluginDescription endstone::detail::PluginDescriptionBuilder::build</definition>
         <argsstring>(std::string name, std::string version) const</argsstring>
@@ -245,11 +245,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="304" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="304" bodyend="321"/>
+        <location file="include/endstone/plugin/plugin.h" line="294" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="294" bodyend="311"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a782fcda61234c0fa5b7f5df56091cfac" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a782fcda61234c0fa5b7f5df56091cfac" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
         <definition>std::vector&lt; Command &gt; endstone::detail::PluginDescriptionBuilder::buildCommands</definition>
         <argsstring>() const</argsstring>
@@ -261,9 +261,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="324" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="324" bodyend="332"/>
+        <location file="include/endstone/plugin/plugin.h" line="314" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="314" bodyend="322"/>
       </memberdef>
-      <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a5aea521dd4d859c086faa0f0293dd6ce" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a5aea521dd4d859c086faa0f0293dd6ce" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
         <definition>std::vector&lt; Permission &gt; endstone::detail::PluginDescriptionBuilder::buildPermissions</definition>
         <argsstring>() const</argsstring>
@@ -275,14 +275,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="334" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="334" bodyend="342"/>
+        <location file="include/endstone/plugin/plugin.h" line="324" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="324" bodyend="332"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/plugin/plugin.h" line="277" column="1" bodyfile="include/endstone/plugin/plugin.h" bodystart="277" bodyend="343"/>
+    <location file="include/endstone/plugin/plugin.h" line="267" column="1" bodyfile="include/endstone/plugin/plugin.h" bodystart="267" bodyend="333"/>
     <listofallmembers>
       <member refid="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a8eb373768ce82bd30b40d2323b5e4747" prot="public" virt="non-virtual"><scope>endstone::detail::PluginDescriptionBuilder</scope><name>authors</name></member>
       <member refid="structendstone_1_1detail_1_1PluginDescriptionBuilder_1a80472466bde213571daf3ba7e3644079" prot="public" virt="non-virtual"><scope>endstone::detail::PluginDescriptionBuilder</scope><name>build</name></member>

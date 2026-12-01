@@ -11,7 +11,6 @@
 
 
 * `#include "endstone/scoreboard/score_entry.h"`
-* `#include "endstone/util/pointers.h"`
 * `#include "endstone/util/result.h"`
 
 

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1ServerLoadEvent" kind="class" language="C++" prot="public">
     <compoundname>endstone::ServerLoadEvent</compoundname>
     <basecompoundref refid="classendstone_1_1ServerEvent" prot="public" virt="non-virtual">endstone::ServerEvent</basecompoundref>
@@ -12,7 +12,6 @@
         <enumvalue id="classendstone_1_1ServerLoadEvent_1a0fdde50ad13a7c2dc531ca89341a0529a13e685964c2548aa748f7ea263bad4e5" prot="public">
           <name>Startup</name>
           <briefdescription>
-<para>The server finished its initial startup. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -20,24 +19,22 @@
         <enumvalue id="classendstone_1_1ServerLoadEvent_1a0fdde50ad13a7c2dc531ca89341a0529a4d1c8263ba1036754f8db14a98f9f006" prot="public">
           <name>Reload</name>
           <briefdescription>
-<para>The server finished a reload. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>Represents the context in which the server was loaded. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/server_load_event.h" line="33" column="5" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="33" bodyend="42"/>
+        <location file="include/endstone/event/server/server_load_event.h" line="30" column="5" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="30" bodyend="33"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classendstone_1_1ServerLoadEvent_1a0c38ee1be7f8172c828fcc32a8591554" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1ServerLoadEvent_1a0fdde50ad13a7c2dc531ca89341a0529" kindref="member">LoadType</ref></type>
+        <type>LoadType</type>
         <definition>LoadType endstone::ServerLoadEvent::type_</definition>
         <argsstring></argsstring>
         <name>type_</name>
@@ -48,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/server_load_event.h" line="54" column="14" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="54" bodyend="-1"/>
+        <location file="include/endstone/event/server/server_load_event.h" line="40" column="14" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="40" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -59,7 +56,7 @@
         <name>ENDSTONE_EVENT</name>
         <qualifiedname>endstone::ServerLoadEvent::ENDSTONE_EVENT</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1ServerLoadEvent" kindref="compound">ServerLoadEvent</ref></type>
+          <type>ServerLoadEvent</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -76,7 +73,7 @@
         <name>ServerLoadEvent</name>
         <qualifiedname>endstone::ServerLoadEvent::ServerLoadEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1ServerLoadEvent_1a0fdde50ad13a7c2dc531ca89341a0529" kindref="member">LoadType</ref></type>
+          <type>LoadType</type>
           <declname>type</declname>
         </param>
         <briefdescription>
@@ -85,25 +82,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/server_load_event.h" line="44" column="14" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="44" bodyend="44"/>
+        <location file="include/endstone/event/server/server_load_event.h" line="35" column="14" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="35" bodyend="35"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ServerLoadEvent_1ad6f8ab066b197a8175518ac9e8dcabae" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1ServerLoadEvent_1a0fdde50ad13a7c2dc531ca89341a0529" kindref="member">LoadType</ref></type>
+      <memberdef kind="function" id="classendstone_1_1ServerLoadEvent_1ad6f8ab066b197a8175518ac9e8dcabae" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>LoadType</type>
         <definition>LoadType endstone::ServerLoadEvent::getType</definition>
         <argsstring>() const</argsstring>
         <name>getType</name>
         <qualifiedname>endstone::ServerLoadEvent::getType</qualifiedname>
         <briefdescription>
-<para>Gets the context in which the server was loaded. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>the load type for this event </para>
-</simplesect>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/server_load_event.h" line="51" column="15" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="51" bodyend="51"/>
+        <location file="include/endstone/event/server/server_load_event.h" line="37" column="15" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="37" bodyend="37"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -147,7 +140,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/server/server_load_event.h" line="26" column="1" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="26" bodyend="55"/>
+    <location file="include/endstone/event/server/server_load_event.h" line="26" column="1" bodyfile="include/endstone/event/server/server_load_event.h" bodystart="26" bodyend="41"/>
     <listofallmembers>
       <member refid="classendstone_1_1ServerLoadEvent_1a86582c22d969f60f0e8b1f57caf8338e" prot="public" virt="non-virtual"><scope>endstone::ServerLoadEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1ServerEvent_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::ServerLoadEvent</scope><name>Event</name></member>

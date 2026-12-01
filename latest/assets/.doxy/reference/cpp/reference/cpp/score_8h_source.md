@@ -25,7 +25,6 @@
 #pragma once
 
 #include "endstone/scoreboard/score_entry.h"
-#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -43,11 +42,12 @@ public:
 
     virtual void setValue(int score) = 0;
 
+
     [[nodiscard]] virtual bool isScoreSet() const = 0;
 
     [[nodiscard]] virtual Objective &getObjective() const = 0;
 
-    [[nodiscard]] virtual NotNull<Scoreboard> getScoreboard() const = 0;
+    [[nodiscard]] virtual Scoreboard &getScoreboard() const = 0;
 };
 
 }  // namespace endstone

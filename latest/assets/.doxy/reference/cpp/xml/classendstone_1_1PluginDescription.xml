@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1PluginDescription" kind="class" language="C++" prot="public">
     <compoundname>endstone::PluginDescription</compoundname>
     <includes refid="plugin__description_8h" local="no">endstone/plugin/plugin_description.h</includes>
@@ -207,7 +207,7 @@
         <argsstring></argsstring>
         <name>default_permission_</name>
         <qualifiedname>endstone::PluginDescription::default_permission_</qualifiedname>
-        <initializer>= <ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481ae1b3ec89ead7f83a9245ed5c9cacfdbf" kindref="member">PermissionDefault::Operator</ref></initializer>
+        <initializer>= PermissionDefault::Operator</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -313,7 +313,7 @@
         <param>
           <type><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref></type>
           <declname>default_permission</declname>
-          <defval><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481ae1b3ec89ead7f83a9245ed5c9cacfdbf" kindref="member">PermissionDefault::Operator</ref></defval>
+          <defval>PermissionDefault::Operator</defval>
         </param>
         <param>
           <type>std::vector&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
@@ -333,17 +333,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="35" column="5" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="35" bodyend="53"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a5a2f39ff668525dfa077122be1596328" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a5a2f39ff668525dfa077122be1596328" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getName</definition>
         <argsstring>() const</argsstring>
         <name>getName</name>
         <qualifiedname>endstone::PluginDescription::getName</qualifiedname>
         <briefdescription>
-<para>Gives the name of the plugin. </para>
         </briefdescription>
         <detaileddescription>
-<para>This name is a unique identifier for plugins.</para>
+<para>Gives the name of the plugin. This name is a unique identifier for plugins.</para>
 <para><simplesect kind="return"><para>the name of the plugin </para>
 </simplesect>
 </para>
@@ -352,16 +351,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="60" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="60" bodyend="60"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ad18d8a055c2490eab5ed52a098fea461" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ad18d8a055c2490eab5ed52a098fea461" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getVersion</definition>
         <argsstring>() const</argsstring>
         <name>getVersion</name>
         <qualifiedname>endstone::PluginDescription::getVersion</qualifiedname>
         <briefdescription>
-<para>Gives the version of the plugin. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the version of the plugin.</para>
 <para><simplesect kind="return"><para>the version of the plugin </para>
 </simplesect>
 </para>
@@ -370,16 +369,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="67" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="67" bodyend="67"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a311c84d8ffa82c26c06e9cbcb5c3ccf9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a311c84d8ffa82c26c06e9cbcb5c3ccf9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getFullName</definition>
         <argsstring>() const</argsstring>
         <name>getFullName</name>
         <qualifiedname>endstone::PluginDescription::getFullName</qualifiedname>
         <briefdescription>
-<para>Returns the name of a plugin, including the version. </para>
         </briefdescription>
         <detaileddescription>
+<para>Returns the name of a plugin, including the version.</para>
 <para><simplesect kind="return"><para>a descriptive name of the plugin and respective version </para>
 </simplesect>
 </para>
@@ -388,16 +387,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="74" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="74" bodyend="74"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ae194d349c1f8229882beaf0eb03e8a55" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ae194d349c1f8229882beaf0eb03e8a55" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getAPIVersion</definition>
         <argsstring>() const</argsstring>
         <name>getAPIVersion</name>
         <qualifiedname>endstone::PluginDescription::getAPIVersion</qualifiedname>
         <briefdescription>
-<para>Gives the API version which this plugin is designed to support. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the API version which this plugin is designed to support.</para>
 <para><simplesect kind="return"><para>the API version supported by the plugin </para>
 </simplesect>
 </para>
@@ -406,17 +405,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="81" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="81" bodyend="81"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a5eefb00d2ebb98e02b00f27751bbcf85" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a5eefb00d2ebb98e02b00f27751bbcf85" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getDescription</definition>
         <argsstring>() const</argsstring>
         <name>getDescription</name>
         <qualifiedname>endstone::PluginDescription::getDescription</qualifiedname>
         <briefdescription>
-<para>Gives a human-friendly description of the functionality the plugin provides. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>description of this plugin, or empty if not specified </para>
+<para>Gives a human-friendly description of the functionality the plugin provides. <simplesect kind="return"><para>description of this plugin, or empty if not specified </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -424,16 +422,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="87" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="87" bodyend="87"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a5667754725d4b2426fa9759bf5028f46" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a5667754725d4b2426fa9759bf5028f46" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="namespaceendstone_1acbd28364660dc397ef62ea1902defe6b" kindref="member">PluginLoadOrder</ref></type>
         <definition>PluginLoadOrder endstone::PluginDescription::getLoad</definition>
         <argsstring>() const</argsstring>
         <name>getLoad</name>
         <qualifiedname>endstone::PluginDescription::getLoad</qualifiedname>
         <briefdescription>
-<para>Gives the phase of server startup that the plugin should be loaded. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the phase of server startup that the plugin should be loaded.</para>
 <para><simplesect kind="return"><para>the phase when the plugin should be loaded </para>
 </simplesect>
 </para>
@@ -442,16 +440,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="94" column="22" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="94" bodyend="94"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a062c8f7df7c7a8fe77ab8bf715dac4bb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a062c8f7df7c7a8fe77ab8bf715dac4bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::PluginDescription::getAuthors</definition>
         <argsstring>() const</argsstring>
         <name>getAuthors</name>
         <qualifiedname>endstone::PluginDescription::getAuthors</qualifiedname>
         <briefdescription>
-<para>Gives the list of authors for the plugin. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the list of authors for the plugin.</para>
 <para><simplesect kind="return"><para>an immutable list of the plugin&apos;s authors </para>
 </simplesect>
 </para>
@@ -460,16 +458,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="101" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="101" bodyend="101"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a87ec948d2370eff096635249fe050014" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a87ec948d2370eff096635249fe050014" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::PluginDescription::getContributors</definition>
         <argsstring>() const</argsstring>
         <name>getContributors</name>
         <qualifiedname>endstone::PluginDescription::getContributors</qualifiedname>
         <briefdescription>
-<para>Gives the list of contributors for the plugin. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the list of contributors for the plugin.</para>
 <para><simplesect kind="return"><para>an immutable list of the plugin&apos;s contributions </para>
 </simplesect>
 </para>
@@ -478,16 +476,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="108" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="108" bodyend="108"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a2c0839588d2d69aeeb5963294b75fe02" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a2c0839588d2d69aeeb5963294b75fe02" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getWebsite</definition>
         <argsstring>() const</argsstring>
         <name>getWebsite</name>
         <qualifiedname>endstone::PluginDescription::getWebsite</qualifiedname>
         <briefdescription>
-<para>Gives the plugin&apos;s or plugin&apos;s author&apos;s website. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the plugin&apos;s or plugin&apos;s author&apos;s website.</para>
 <para><simplesect kind="return"><para>the website of this plugin, or empty if not specified </para>
 </simplesect>
 </para>
@@ -496,16 +494,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="115" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="115" bodyend="115"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a576a777680f917842d66c21f100e8226" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a576a777680f917842d66c21f100e8226" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::PluginDescription::getPrefix</definition>
         <argsstring>() const</argsstring>
         <name>getPrefix</name>
         <qualifiedname>endstone::PluginDescription::getPrefix</qualifiedname>
         <briefdescription>
-<para>Gives the token to prefix plugin-specific logging messages with. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the token to prefix plugin-specific logging messages with.</para>
 <para><simplesect kind="return"><para>the prefixed logging token, or empty if not specified </para>
 </simplesect>
 </para>
@@ -514,17 +512,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="122" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="122" bodyend="122"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1aa7ad7d7e5a635e93f7f9f314d7467beb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1aa7ad7d7e5a635e93f7f9f314d7467beb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::PluginDescription::getProvides</definition>
         <argsstring>() const</argsstring>
         <name>getProvides</name>
         <qualifiedname>endstone::PluginDescription::getProvides</qualifiedname>
         <briefdescription>
-<para>Gives the list of other plugin APIs which this plugin provides. </para>
         </briefdescription>
         <detaileddescription>
-<para>These are usable for other plugins to depend on.</para>
+<para>Gives the list of other plugin APIs which this plugin provides. These are usable for other plugins to depend on.</para>
 <para><simplesect kind="return"><para>immutable list of the plugin APIs which this plugin provides </para>
 </simplesect>
 </para>
@@ -533,16 +530,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="129" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="129" bodyend="129"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a9755156d552f3a3914b7303ed733b734" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a9755156d552f3a3914b7303ed733b734" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::PluginDescription::getDepend</definition>
         <argsstring>() const</argsstring>
         <name>getDepend</name>
         <qualifiedname>endstone::PluginDescription::getDepend</qualifiedname>
         <briefdescription>
-<para>Gives a list of other plugins that the plugin requires. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives a list of other plugins that the plugin requires.</para>
 <para><simplesect kind="return"><para>immutable list of the plugin&apos;s dependencies </para>
 </simplesect>
 </para>
@@ -551,16 +548,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="136" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="136" bodyend="136"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ab5b522df1a05b0608ba57a7c8e4598d1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ab5b522df1a05b0608ba57a7c8e4598d1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::PluginDescription::getSoftDepend</definition>
         <argsstring>() const</argsstring>
         <name>getSoftDepend</name>
         <qualifiedname>endstone::PluginDescription::getSoftDepend</qualifiedname>
         <briefdescription>
-<para>Gives a list of other plugins that the plugin requires for full functionality. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives a list of other plugins that the plugin requires for full functionality.</para>
 <para><simplesect kind="return"><para>immutable list of the plugin&apos;s preferred dependencies </para>
 </simplesect>
 </para>
@@ -569,16 +566,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="143" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="143" bodyend="143"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a27acab42935c249ba12836f510ca9a2f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1a27acab42935c249ba12836f510ca9a2f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::PluginDescription::getLoadBefore</definition>
         <argsstring>() const</argsstring>
         <name>getLoadBefore</name>
         <qualifiedname>endstone::PluginDescription::getLoadBefore</qualifiedname>
         <briefdescription>
-<para>Gets the list of plugins that should consider this plugin a soft-dependency. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets the list of plugins that should consider this plugin a soft-dependency.</para>
 <para><simplesect kind="return"><para>immutable list of plugins that should consider this plugin a soft-dependency </para>
 </simplesect>
 </para>
@@ -587,16 +584,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="150" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="150" bodyend="150"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ab55182911b0a4b0c0fe4060d61549be4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ab55182911b0a4b0c0fe4060d61549be4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref></type>
         <definition>PermissionDefault endstone::PluginDescription::getDefaultPermission</definition>
         <argsstring>() const</argsstring>
         <name>getDefaultPermission</name>
         <qualifiedname>endstone::PluginDescription::getDefaultPermission</qualifiedname>
         <briefdescription>
-<para>Gives the default value of permissions registered for the plugin. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the default value of permissions registered for the plugin.</para>
 <para><simplesect kind="return"><para>the default value for the plugin&apos;s permissions </para>
 </simplesect>
 </para>
@@ -605,16 +602,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="157" column="24" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="157" bodyend="157"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ab72bcaae19692e3adc527205d91fcc53" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1ab72bcaae19692e3adc527205d91fcc53" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Command" kindref="compound">Command</ref> &gt;</type>
         <definition>std::vector&lt; Command &gt; endstone::PluginDescription::getCommands</definition>
         <argsstring>() const</argsstring>
         <name>getCommands</name>
         <qualifiedname>endstone::PluginDescription::getCommands</qualifiedname>
         <briefdescription>
-<para>Gives the list of commands the plugin will register at runtime. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the list of commands the plugin will register at runtime.</para>
 <para><simplesect kind="return"><para>the commands this plugin will register </para>
 </simplesect>
 </para>
@@ -623,16 +620,16 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_description.h" line="164" column="18" bodyfile="include/endstone/plugin/plugin_description.h" bodystart="164" bodyend="164"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginDescription_1aa26b0f59f99a7e56627213a8b001a4c8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginDescription_1aa26b0f59f99a7e56627213a8b001a4c8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
         <definition>std::vector&lt; Permission &gt; endstone::PluginDescription::getPermissions</definition>
         <argsstring>() const</argsstring>
         <name>getPermissions</name>
         <qualifiedname>endstone::PluginDescription::getPermissions</qualifiedname>
         <briefdescription>
-<para>Gives the list of permissions the plugin will register at runtime, immediately proceeding enabling. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gives the list of permissions the plugin will register at runtime, immediately proceeding enabling.</para>
 <para><simplesect kind="return"><para>the permissions this plugin will register </para>
 </simplesect>
 </para>

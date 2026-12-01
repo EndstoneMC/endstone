@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1PlayerItemConsumeEvent" kind="class" language="C++" prot="public" final="yes">
     <compoundname>endstone::PlayerItemConsumeEvent</compoundname>
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; PlayerEvent &gt;</basecompoundref>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_item_consume_event.h" line="57" column="15" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="57" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_item_consume_event.h" line="58" column="15" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PlayerItemConsumeEvent_1aea8ad32c30b0d189f3fd02fa871ccc87" prot="private" static="no" mutable="no">
         <type><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39" kindref="member">EquipmentSlot</ref></type>
@@ -31,35 +31,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_item_consume_event.h" line="58" column="19" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="58" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_item_consume_event.h" line="59" column="19" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="59" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1a8b31a94f7f1536010b0a50c5f0e5be6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>endstone::PlayerItemConsumeEvent::ENDSTONE_EVENT</definition>
-        <argsstring>(PlayerItemConsumeEvent)</argsstring>
-        <name>ENDSTONE_EVENT</name>
-        <qualifiedname>endstone::PlayerItemConsumeEvent::ENDSTONE_EVENT</qualifiedname>
-        <param>
-          <type><ref refid="classendstone_1_1PlayerItemConsumeEvent" kindref="compound">PlayerItemConsumeEvent</ref></type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/event/player/player_item_consume_event.h" line="36" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1a6a352b625758e42192f638c5e776af5a" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1ad3b53513f23b6b3500dbecf9496570b3" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PlayerItemConsumeEvent::PlayerItemConsumeEvent</definition>
-        <argsstring>(const NotNull&lt; Player &gt; &amp;player, ItemStack item, EquipmentSlot hand)</argsstring>
+        <argsstring>(Player &amp;player, ItemStack item, EquipmentSlot hand)</argsstring>
         <name>PlayerItemConsumeEvent</name>
         <qualifiedname>endstone::PlayerItemConsumeEvent::PlayerItemConsumeEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &amp;</type>
           <declname>player</declname>
         </param>
         <param>
@@ -76,10 +59,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_item_consume_event.h" line="37" column="14" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="37" bodyend="40"/>
+        <location file="include/endstone/event/player/player_item_consume_event.h" line="38" column="14" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="38" bodyend="41"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1a4de0357572db1c426f5278d709e7a598" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &amp;</type>
+      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1a4de0357572db1c426f5278d709e7a598" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &amp;</type>
         <definition>const ItemStack &amp; endstone::PlayerItemConsumeEvent::getItem</definition>
         <argsstring>() const</argsstring>
         <name>getItem</name>
@@ -94,9 +77,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_item_consume_event.h" line="47" column="22" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="47" bodyend="47"/>
+        <location file="include/endstone/event/player/player_item_consume_event.h" line="48" column="22" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="48" bodyend="48"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1a4c71af194ee2c446fcb5c5eb28715050" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerItemConsumeEvent_1a4c71af194ee2c446fcb5c5eb28715050" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="namespaceendstone_1afad3b218f2082aec71169d21f2493a39" kindref="member">EquipmentSlot</ref></type>
         <definition>EquipmentSlot endstone::PlayerItemConsumeEvent::getHand</definition>
         <argsstring>() const</argsstring>
@@ -112,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_item_consume_event.h" line="54" column="20" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="54" bodyend="54"/>
+        <location file="include/endstone/event/player/player_item_consume_event.h" line="55" column="20" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="55" bodyend="55"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -161,18 +144,14 @@
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="5" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="5">
-        <label>endstone::NotNull&lt; endstone::Player &gt;</label>
-        <link refid="classendstone_1_1NotNull"/>
       </node>
       <node id="4">
         <label>endstone::Event</label>
         <link refid="classendstone_1_1Event"/>
       </node>
-      <node id="6">
+      <node id="5">
         <label>endstone::ICancellable</label>
         <link refid="classendstone_1_1ICancellable"/>
       </node>
@@ -180,9 +159,6 @@
         <label>endstone::PlayerEvent</label>
         <link refid="classendstone_1_1PlayerEvent"/>
         <childnode refid="4" relation="public-inheritance">
-        </childnode>
-        <childnode refid="5" relation="usage">
-          <edgelabel>player_</edgelabel>
         </childnode>
       </node>
       <node id="1">
@@ -192,26 +168,25 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/player/player_item_consume_event.h" line="34" column="1" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="34" bodyend="59"/>
+    <location file="include/endstone/event/player/player_item_consume_event.h" line="34" column="1" bodyfile="include/endstone/event/player/player_item_consume_event.h" bodystart="34" bodyend="60"/>
     <listofallmembers>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>cancel</name></member>
-      <member refid="classendstone_1_1PlayerItemConsumeEvent_1a8b31a94f7f1536010b0a50c5f0e5be6c" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1PlayerItemConsumeEvent_1a4c71af194ee2c446fcb5c5eb28715050" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>getHand</name></member>
       <member refid="classendstone_1_1PlayerItemConsumeEvent_1a4de0357572db1c426f5278d709e7a598" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>getItem</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1abad8f8bca3e2be851c4b37075adf2cbc" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a3ad904b05886ce30c7299500d9a57fdb" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1PlayerItemConsumeEvent_1aea8ad32c30b0d189f3fd02fa871ccc87" prot="private" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>hand_</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1PlayerItemConsumeEvent_1af9821b75d075a005fb9a147435b9388a" prot="private" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>item_</name></member>
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>operator=</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1ae0f8240e8c7c3a66281295c43b1d522a" prot="protected" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>player_</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1afee42449de6752241c5472a38f7d94a9" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>PlayerEvent</name></member>
-      <member refid="classendstone_1_1PlayerItemConsumeEvent_1a6a352b625758e42192f638c5e776af5a" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>PlayerItemConsumeEvent</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a263609667f42005d6cfe9f3a128477bd" prot="protected" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>player_</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1a244b2be43274af72138b157f63455419" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>PlayerEvent</name></member>
+      <member refid="classendstone_1_1PlayerItemConsumeEvent_1ad3b53513f23b6b3500dbecf9496570b3" prot="public" virt="non-virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>PlayerItemConsumeEvent</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>setCancelled</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>~Event</name></member>
       <member refid="classendstone_1_1ICancellable_1ab6d311fcaa18971f69a1b23f5a856301" prot="public" virt="virtual"><scope>endstone::PlayerItemConsumeEvent</scope><name>~ICancellable</name></member>

@@ -31,13 +31,12 @@ namespace endstone {
 
 class DimensionEvent : public LevelEvent {
 public:
-    explicit DimensionEvent(const NotNull<Dimension> &dimension)
-        : LevelEvent(dimension->getLevel()), dimension_(dimension) {};
+    explicit DimensionEvent(Dimension &dimension) : LevelEvent(dimension.getLevel()), dimension_(dimension) {};
 
-    [[nodiscard]] const NotNull<Dimension> &getDimension() const { return dimension_; }
+    [[nodiscard]] Dimension &getDimension() const { return dimension_; }
 
 private:
-    NotNull<Dimension> dimension_;
+    Dimension &dimension_;
 };
 
 }  // namespace endstone

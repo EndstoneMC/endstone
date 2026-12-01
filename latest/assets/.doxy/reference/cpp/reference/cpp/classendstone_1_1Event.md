@@ -16,7 +16,7 @@ _Represents an event._
 
 
 
-Inherited by the following classes: [endstone::ActorEvent](classendstone_1_1ActorEvent.md),  [endstone::ActorEvent](classendstone_1_1ActorEvent.md),  [endstone::Cancellable](classendstone_1_1Cancellable.md),  [endstone::ActorEvent](classendstone_1_1ActorEvent.md),  [endstone::BlockEvent](classendstone_1_1BlockEvent.md),  [endstone::InventoryEvent](classendstone_1_1InventoryEvent.md),  [endstone::LevelEvent](classendstone_1_1LevelEvent.md),  [endstone::PlayerEvent](classendstone_1_1PlayerEvent.md),  [endstone::ServerEvent](classendstone_1_1ServerEvent.md),  [endstone::UnknownCommandEvent](classendstone_1_1UnknownCommandEvent.md),  [endstone::WeatherEvent](classendstone_1_1WeatherEvent.md)
+Inherited by the following classes: [endstone::ActorEvent](classendstone_1_1ActorEvent.md),  [endstone::ActorEvent](classendstone_1_1ActorEvent.md),  [endstone::ActorEvent](classendstone_1_1ActorEvent.md),  [endstone::BlockEvent](classendstone_1_1BlockEvent.md),  [endstone::LevelEvent](classendstone_1_1LevelEvent.md),  [endstone::PlayerEvent](classendstone_1_1PlayerEvent.md),  [endstone::ServerEvent](classendstone_1_1ServerEvent.md),  [endstone::WeatherEvent](classendstone_1_1WeatherEvent.md)
 
 
 
@@ -53,13 +53,13 @@ Inherited by the following classes: [endstone::ActorEvent](classendstone_1_1Acto
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Event**](#function-event-13) ([**bool**](classendstone_1_1Identifier.md) async=[**false**](classendstone_1_1Identifier.md)) <br> |
-|   | [**Event**](#function-event-23) ([**const**](classendstone_1_1Identifier.md) [**Event**](classendstone_1_1Event.md) &) = delete<br> |
-|   | [**Event**](#function-event-33) ([**Event**](classendstone_1_1Event.md) &&) = default<br> |
-| virtual std::string | [**getEventName**](#function-geteventname) () const = 0<br>_Gets a user-friendly identifier for this event._  |
-|  [**bool**](classendstone_1_1Identifier.md) | [**isAsynchronous**](#function-isasynchronous) () const<br>_Any custom event that should not by synchronized with other events must use the specific constructor._  |
-|  [**Event**](classendstone_1_1Event.md) & | [**operator=**](#function-operator) ([**const**](classendstone_1_1Identifier.md) [**Event**](classendstone_1_1Event.md) &) = delete<br> |
-|  [**Event**](classendstone_1_1Event.md) & | [**operator=**](#function-operator_1) ([**Event**](classendstone_1_1Event.md) &&) = default<br> |
+|   | [**Event**](#function-event-13) (bool async=false) <br> |
+|   | [**Event**](#function-event-23) (const Event &) = delete<br> |
+|   | [**Event**](#function-event-33) (Event &&) = default<br> |
+| virtual std::string | [**getEventName**](#function-geteventname) () const = 0<br> |
+|  bool | [**isAsynchronous**](#function-isasynchronous) () const<br> |
+|  Event & | [**operator=**](#function-operator) (const Event &) = delete<br> |
+|  Event & | [**operator=**](#function-operator_1) (Event &&) = default<br> |
 | virtual  | [**~Event**](#function-event) () = default<br> |
 
 
@@ -113,7 +113,7 @@ inline explicit endstone::Event::Event (
 
 ```C++
 endstone::Event::Event (
-    const  Event &
+    const Event &
 ) = delete
 ```
 
@@ -141,11 +141,13 @@ endstone::Event::Event (
 
 ### function getEventName 
 
-_Gets a user-friendly identifier for this event._ 
 ```C++
 virtual std::string endstone::Event::getEventName () const = 0
 ```
 
+
+
+Gets a user-friendly identifier for this event.
 
 
 
@@ -166,18 +168,20 @@ name of this event
 
 ### function isAsynchronous 
 
-_Any custom event that should not by synchronized with other events must use the specific constructor._ 
 ```C++
 inline bool endstone::Event::isAsynchronous () const
 ```
 
 
 
+Any custom event that should not by synchronized with other events must use the specific constructor.
+
+
 
 
 **Returns:**
 
-`false` by default, `true` if the event fires asynchronously 
+false by default, true if the event fires asynchronously 
 
 
 
@@ -193,7 +197,7 @@ inline bool endstone::Event::isAsynchronous () const
 
 ```C++
 Event & endstone::Event::operator= (
-    const  Event &
+    const Event &
 ) = delete
 ```
 

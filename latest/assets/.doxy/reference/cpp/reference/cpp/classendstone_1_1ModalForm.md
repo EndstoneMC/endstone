@@ -34,7 +34,7 @@ Inherits the following classes: [endstone::Form](classendstone_1_1Form.md)
 | Type | Name |
 | ---: | :--- |
 | typedef std::variant&lt; [**Dropdown**](classendstone_1_1Dropdown.md), [**Label**](classendstone_1_1Label.md), [**Slider**](classendstone_1_1Slider.md), [**StepSlider**](classendstone_1_1StepSlider.md), [**TextInput**](classendstone_1_1TextInput.md), [**Toggle**](classendstone_1_1Toggle.md), [**Divider**](classendstone_1_1Divider.md), [**Header**](classendstone_1_1Header.md) &gt; | [**Control**](#typedef-control)  <br> |
-| typedef std::function&lt; [**void**](classendstone_1_1Identifier.md)([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &, JsonArray)&gt; | [**OnSubmitCallback**](#typedef-onsubmitcallback)  <br> |
+| typedef std::function&lt; void([**Player**](classendstone_1_1Player.md) \*, std::string)&gt; | [**OnSubmitCallback**](#typedef-onsubmitcallback)  <br> |
 
 
 ## Public Types inherited from endstone::Form
@@ -43,7 +43,7 @@ See [endstone::Form](classendstone_1_1Form.md)
 
 | Type | Name |
 | ---: | :--- |
-| typedef std::function&lt; [**void**](classendstone_1_1Identifier.md)([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &)&gt; | [**OnCloseCallback**](classendstone_1_1Form.md#typedef-onclosecallback)  <br> |
+| typedef std::function&lt; void([**Player**](classendstone_1_1Player.md) \*)&gt; | [**OnCloseCallback**](classendstone_1_1Form.md#typedef-onclosecallback)  <br> |
 
 
 
@@ -86,15 +86,15 @@ See [endstone::Form](classendstone_1_1Form.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**addControl**](#function-addcontrol) ([**const**](classendstone_1_1Identifier.md) Control & control) <br>_Adds a control to the form._  |
-|  std::vector&lt; Control &gt; | [**getControls**](#function-getcontrols) () const<br>_Gets the controls of the modal form._  |
+|  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**addControl**](#function-addcontrol) (const Control & control) <br>_Adds a control to the form._  |
+|  const std::vector&lt; Control &gt; & | [**getControls**](#function-getcontrols) () const<br>_Gets the controls of the modal form._  |
 |  std::optional&lt; std::string &gt; | [**getIcon**](#function-geticon) () const<br>_Get the icon of the form._  |
 |  OnSubmitCallback | [**getOnSubmit**](#function-getonsubmit) () const<br>_Gets the on submit callback of the form._  |
-|  std::optional&lt; [**Message**](namespaceendstone.md#typedef-message) &gt; | [**getSubmitButton**](#function-getsubmitbutton) () const<br>_Gets the submit button text of the form._  |
+|  std::optional&lt; Message &gt; | [**getSubmitButton**](#function-getsubmitbutton) () const<br>_Gets the submit button text of the form._  |
 |  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**setControls**](#function-setcontrols) (std::vector&lt; Control &gt; controls) <br>_Sets the controls of the modal form._  |
 |  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**setIcon**](#function-seticon) (std::optional&lt; std::string &gt; icon) <br>_Sets the icon of the form._  |
 |  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**setOnSubmit**](#function-setonsubmit) (OnSubmitCallback on\_submit) <br>_Sets the on submit callback of the form._  |
-|  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**setSubmitButton**](#function-setsubmitbutton) (std::optional&lt; [**Message**](namespaceendstone.md#typedef-message) &gt; text) <br>_Sets the submit button text of the form._  |
+|  [**ModalForm**](classendstone_1_1ModalForm.md) & | [**setSubmitButton**](#function-setsubmitbutton) (std::optional&lt; Message &gt; text) <br>_Sets the submit button text of the form._  |
 
 
 ## Public Functions inherited from endstone::Form
@@ -105,9 +105,9 @@ See [endstone::Form](classendstone_1_1Form.md)
 | ---: | :--- |
 |   | [**Form**](classendstone_1_1Form.md#function-form) () = default<br> |
 |  OnCloseCallback | [**getOnClose**](classendstone_1_1Form.md#function-getonclose) () const<br>_Gets the on close callback of the form._  |
-|  [**Message**](namespaceendstone.md#typedef-message) | [**getTitle**](classendstone_1_1Form.md#function-gettitle) () const<br>_Gets the title of the form._  |
-|  [**T**](classendstone_1_1Identifier.md) & | [**setOnClose**](classendstone_1_1Form.md#function-setonclose) (OnCloseCallback on\_close) <br>_Sets the on close callback of the form._  |
-|  [**T**](classendstone_1_1Identifier.md) & | [**setTitle**](classendstone_1_1Form.md#function-settitle) ([**Message**](namespaceendstone.md#typedef-message) title) <br>_Sets the title of the form._  |
+|  Message | [**getTitle**](classendstone_1_1Form.md#function-gettitle) () const<br>_Gets the title of the form._  |
+|  T & | [**setOnClose**](classendstone_1_1Form.md#function-setonclose) (OnCloseCallback on\_close) <br>_Sets the on close callback of the form._  |
+|  T & | [**setTitle**](classendstone_1_1Form.md#function-settitle) (Message title) <br>_Sets the title of the form._  |
 
 
 
@@ -131,7 +131,7 @@ See [endstone::Form](classendstone_1_1Form.md)
 | Type | Name |
 | ---: | :--- |
 |  OnCloseCallback | [**on\_close\_**](classendstone_1_1Form.md#variable-on_close_)  <br> |
-|  [**Message**](namespaceendstone.md#typedef-message) | [**title\_**](classendstone_1_1Form.md#variable-title_)  <br> |
+|  Message | [**title\_**](classendstone_1_1Form.md#variable-title_)  <br> |
 
 
 
@@ -191,7 +191,7 @@ using endstone::ModalForm::Control =  std::variant<Dropdown, Label, Slider, Step
 ### typedef OnSubmitCallback 
 
 ```C++
-using endstone::ModalForm::OnSubmitCallback =  std::function<void(const NotNull<Player> &, JsonArray)>;
+using endstone::ModalForm::OnSubmitCallback =  std::function<void(Player *, std::string)>;
 ```
 
 
@@ -241,7 +241,7 @@ A reference to the current form.
 
 _Gets the controls of the modal form._ 
 ```C++
-inline std::vector< Control > endstone::ModalForm::getControls () const
+inline const std::vector< Control > & endstone::ModalForm::getControls () const
 ```
 
 

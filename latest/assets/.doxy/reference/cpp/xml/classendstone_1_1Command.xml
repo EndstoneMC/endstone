@@ -1,8 +1,7 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1Command" kind="class" language="C++" prot="public">
     <compoundname>endstone::Command</compoundname>
-    <basecompoundref refid="classendstone_1_1Object" prot="public" virt="non-virtual">endstone::Object</basecompoundref>
     <derivedcompoundref refid="classendstone_1_1PluginCommand" prot="public" virt="non-virtual">endstone::PluginCommand</derivedcompoundref>
     <includes refid="command_8h" local="no">endstone/command/command.h</includes>
     <sectiondef kind="private-attrib">
@@ -18,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="252" column="17" bodyfile="include/endstone/command/command.h" bodystart="252" bodyend="-1"/>
+        <location file="include/endstone/command/command.h" line="248" column="17" bodyfile="include/endstone/command/command.h" bodystart="248" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Command_1a402ad7e2575662204296a8a7c8a02c46" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="253" column="17" bodyfile="include/endstone/command/command.h" bodystart="253" bodyend="-1"/>
+        <location file="include/endstone/command/command.h" line="249" column="17" bodyfile="include/endstone/command/command.h" bodystart="249" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Command_1abe0ff7e4cf40cad6b6dcb7e1a9c4bef2" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -46,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="254" column="17" bodyfile="include/endstone/command/command.h" bodystart="254" bodyend="-1"/>
+        <location file="include/endstone/command/command.h" line="250" column="17" bodyfile="include/endstone/command/command.h" bodystart="250" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Command_1a1cb2033591a7c1015ad86df7418059c7" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -60,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="255" column="17" bodyfile="include/endstone/command/command.h" bodystart="255" bodyend="-1"/>
+        <location file="include/endstone/command/command.h" line="251" column="17" bodyfile="include/endstone/command/command.h" bodystart="251" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Command_1a787227a863a60818990e90ccf2a898f7" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -74,22 +73,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="256" column="17" bodyfile="include/endstone/command/command.h" bodystart="256" bodyend="-1"/>
+        <location file="include/endstone/command/command.h" line="252" column="17" bodyfile="include/endstone/command/command.h" bodystart="252" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Command_1a5a849b3fce28dcd10f8f0944e54c3580" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> *</type>
+        <type>const <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> *</type>
         <definition>const CommandMap* endstone::Command::command_map_</definition>
         <argsstring></argsstring>
         <name>command_map_</name>
         <qualifiedname>endstone::Command::command_map_</qualifiedname>
-        <initializer>= <ref refid="classendstone_1_1Identifier" kindref="compound">nullptr</ref></initializer>
+        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="257" column="22" bodyfile="include/endstone/command/command.h" bodystart="257" bodyend="-1"/>
+        <location file="include/endstone/command/command.h" line="253" column="22" bodyfile="include/endstone/command/command.h" bodystart="253" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -145,25 +144,25 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="44" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a999eebcff677298c56335b26ef4d92c3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Command_1a983f63a4d9460dcc7a952eabd7c46737" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Command::execute</definition>
-        <argsstring>(const NotNull&lt; CommandSender &gt; &amp;sender, const std::vector&lt; std::string &gt; &amp;args) const</argsstring>
+        <argsstring>(CommandSender &amp;sender, const std::vector&lt; std::string &gt; &amp;args) const</argsstring>
         <name>execute</name>
         <qualifiedname>endstone::Command::execute</qualifiedname>
-        <reimplementedby refid="classendstone_1_1PluginCommand_1ab4775a442dac9270ead8e4c5d706852c">execute</reimplementedby>
+        <reimplementedby refid="classendstone_1_1PluginCommand_1a376735d9dccfa3142004f92063808cdc">execute</reimplementedby>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &amp;</type>
           <declname>sender</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> std::vector&lt; std::string &gt; &amp;</type>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
           <declname>args</declname>
         </param>
         <briefdescription>
-<para>Executes the command, returning its success. </para>
         </briefdescription>
         <detaileddescription>
+<para>Executes the command, returning its success</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>sender</parametername>
@@ -189,16 +188,16 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="53" column="19" bodyfile="include/endstone/command/command.h" bodystart="53" bodyend="56"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1ae7306437f7a829db83548ca11288b298" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Command_1ae7306437f7a829db83548ca11288b298" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::Command::getName</definition>
         <argsstring>() const</argsstring>
         <name>getName</name>
         <qualifiedname>endstone::Command::getName</qualifiedname>
         <briefdescription>
-<para>Returns the name of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Returns the name of this command</para>
 <para><simplesect kind="return"><para>Name of this command </para>
 </simplesect>
 </para>
@@ -208,7 +207,7 @@
         <location file="include/endstone/command/command.h" line="63" column="18" bodyfile="include/endstone/command/command.h" bodystart="63" bodyend="63"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Command_1a66160b5ff3d7efbc62e93e122d699776" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>void endstone::Command::setName</definition>
         <argsstring>(std::string name)</argsstring>
         <name>setName</name>
@@ -218,9 +217,9 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Sets the name of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Sets the name of this command.</para>
 <para>May only be used before registering the command.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -237,16 +236,16 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="72" column="10" bodyfile="include/endstone/command/command.h" bodystart="72" bodyend="78"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a2f860b42aae19582ecc4a2d74ebc8cca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Command_1a2f860b42aae19582ecc4a2d74ebc8cca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string endstone::Command::getDescription</definition>
         <argsstring>() const</argsstring>
         <name>getDescription</name>
         <qualifiedname>endstone::Command::getDescription</qualifiedname>
         <briefdescription>
-<para>Gets a brief description of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets a brief description of this command</para>
 <para><simplesect kind="return"><para>Description of this command </para>
 </simplesect>
 </para>
@@ -256,7 +255,7 @@
         <location file="include/endstone/command/command.h" line="85" column="18" bodyfile="include/endstone/command/command.h" bodystart="85" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Command_1a1dff1fa7383c76451f28d2c131d6c77c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>void endstone::Command::setDescription</definition>
         <argsstring>(std::string description)</argsstring>
         <name>setDescription</name>
@@ -266,9 +265,9 @@
           <declname>description</declname>
         </param>
         <briefdescription>
-<para>Sets a brief description of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Sets a brief description of this command.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>description</parametername>
@@ -284,16 +283,16 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="92" column="10" bodyfile="include/endstone/command/command.h" bodystart="92" bodyend="97"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a15380c3310b2a8f58b1ce3e227ddcf6d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Command_1a15380c3310b2a8f58b1ce3e227ddcf6d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::Command::getAliases</definition>
         <argsstring>() const</argsstring>
         <name>getAliases</name>
         <qualifiedname>endstone::Command::getAliases</qualifiedname>
         <briefdescription>
-<para>Returns a list of aliases of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Returns a list of aliases of this command</para>
 <para><simplesect kind="return"><para>List of aliases </para>
 </simplesect>
 </para>
@@ -310,7 +309,7 @@
             <defname>Alias</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>void endstone::Command::setAliases</definition>
         <argsstring>(Alias... aliases)</argsstring>
         <name>setAliases</name>
@@ -320,9 +319,9 @@
           <declname>aliases</declname>
         </param>
         <briefdescription>
-<para>Sets the list of aliases to request on registration for this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Sets the list of aliases to request on registration for this command.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>aliases</parametername>
@@ -338,16 +337,16 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="112" column="10" bodyfile="include/endstone/command/command.h" bodystart="112" bodyend="123"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a43b745e674aed0f0cfc152bb1a99c2b0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Command_1a43b745e674aed0f0cfc152bb1a99c2b0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::Command::getUsages</definition>
         <argsstring>() const</argsstring>
         <name>getUsages</name>
         <qualifiedname>endstone::Command::getUsages</qualifiedname>
         <briefdescription>
-<para>Returns a list of usages of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Returns a list of usages of this command</para>
 <para><simplesect kind="return"><para>List of usages </para>
 </simplesect>
 </para>
@@ -364,7 +363,7 @@
             <defname>Usage</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>void endstone::Command::setUsages</definition>
         <argsstring>(Usage... usages)</argsstring>
         <name>setUsages</name>
@@ -374,9 +373,9 @@
           <declname>usages</declname>
         </param>
         <briefdescription>
-<para>Sets the usages of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Sets the usages of this command</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>usages</parametername>
@@ -392,16 +391,16 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="138" column="10" bodyfile="include/endstone/command/command.h" bodystart="138" bodyend="147"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a77de470be4805521e2f8887bbc873152" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Command_1a77de470be4805521e2f8887bbc873152" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; endstone::Command::getPermissions</definition>
         <argsstring>() const</argsstring>
         <name>getPermissions</name>
         <qualifiedname>endstone::Command::getPermissions</qualifiedname>
         <briefdescription>
-<para>Gets the permissions required by users to be able to perform this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets the permissions required by users to be able to perform this command</para>
 <para><simplesect kind="return"><para>List of permission names, or empty if none </para>
 </simplesect>
 </para>
@@ -418,7 +417,7 @@
             <defname>Permission</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>void endstone::Command::setPermissions</definition>
         <argsstring>(Permission... permissions)</argsstring>
         <name>setPermissions</name>
@@ -428,9 +427,9 @@
           <declname>permissions</declname>
         </param>
         <briefdescription>
-<para>Sets the permissions required by users to be able to perform this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Sets the permissions required by users to be able to perform this command</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>permissions</parametername>
@@ -446,21 +445,20 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="162" column="10" bodyfile="include/endstone/command/command.h" bodystart="162" bodyend="165"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a509e2f7719c071e86c2330e59b788b03" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Command_1a3d6b00319efa8c4e8bc51227532577d6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
         <definition>bool endstone::Command::testPermission</definition>
-        <argsstring>(const NotNull&lt; CommandSender &gt; &amp;target) const</argsstring>
+        <argsstring>(const CommandSender &amp;target) const</argsstring>
         <name>testPermission</name>
         <qualifiedname>endstone::Command::testPermission</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &amp;</type>
           <declname>target</declname>
         </param>
         <briefdescription>
-<para>Tests the given <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> to see if they can perform this command. </para>
         </briefdescription>
         <detaileddescription>
-<para>If they do not have permission, they will be informed that they cannot do this.</para>
+<para>Tests the given <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> to see if they can perform this command. If they do not have permission, they will be informed that they cannot do this.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>target</parametername>
@@ -478,21 +476,20 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="174" column="11" bodyfile="include/endstone/command/command.h" bodystart="174" bodyend="182"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a7ec2943abb78b75488da16f47f699855" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Command_1a72a27372e25345d4efe9f421520fc44b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
         <definition>bool endstone::Command::testPermissionSilently</definition>
-        <argsstring>(const NotNull&lt; CommandSender &gt; &amp;target) const</argsstring>
+        <argsstring>(const CommandSender &amp;target) const</argsstring>
         <name>testPermissionSilently</name>
         <qualifiedname>endstone::Command::testPermissionSilently</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &amp;</type>
           <declname>target</declname>
         </param>
         <briefdescription>
-<para>Tests the given <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> to see if they can perform this command. </para>
         </briefdescription>
         <detaileddescription>
-<para>No error is sent to the sender.</para>
+<para>Tests the given <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> to see if they can perform this command. No error is sent to the sender.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>target</parametername>
@@ -511,19 +508,19 @@
         <location file="include/endstone/command/command.h" line="191" column="11" bodyfile="include/endstone/command/command.h" bodystart="191" bodyend="199"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Command_1a694f2bdd19a6381000fad63fbc3d6ad0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::Command::registerTo</definition>
         <argsstring>(const CommandMap &amp;command_map)</argsstring>
         <name>registerTo</name>
         <qualifiedname>endstone::Command::registerTo</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
           <declname>command_map</declname>
         </param>
         <briefdescription>
-<para>Registers this command to a <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref>. </para>
         </briefdescription>
         <detaileddescription>
+<para>Registers this command to a <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>command_map</parametername>
@@ -542,19 +539,19 @@
         <location file="include/endstone/command/command.h" line="207" column="10" bodyfile="include/endstone/command/command.h" bodystart="207" bodyend="215"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Command_1af0220a368428afc83b15d638e40426fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>bool endstone::Command::unregisterFrom</definition>
         <argsstring>(const CommandMap &amp;command_map)</argsstring>
         <name>unregisterFrom</name>
         <qualifiedname>endstone::Command::unregisterFrom</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
           <declname>command_map</declname>
         </param>
         <briefdescription>
-<para>Unregisters this command from a <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref>. </para>
         </briefdescription>
         <detaileddescription>
+<para>Unregisters this command from a <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>command_map</parametername>
@@ -572,16 +569,16 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="223" column="10" bodyfile="include/endstone/command/command.h" bodystart="223" bodyend="231"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a4b4bfe6350f3deae258fc5fd8e344fbf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Command_1a4b4bfe6350f3deae258fc5fd8e344fbf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
         <definition>bool endstone::Command::isRegistered</definition>
         <argsstring>() const</argsstring>
         <name>isRegistered</name>
         <qualifiedname>endstone::Command::isRegistered</qualifiedname>
         <briefdescription>
-<para>Returns the current registered state of this command. </para>
         </briefdescription>
         <detaileddescription>
+<para>Returns the current registered state of this command</para>
 <para><simplesect kind="return"><para>true if this command is currently registered false otherwise </para>
 </simplesect>
 </para>
@@ -590,52 +587,31 @@
         </inbodydescription>
         <location file="include/endstone/command/command.h" line="238" column="11" bodyfile="include/endstone/command/command.h" bodystart="238" bodyend="238"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1a7622c3235cba6d3cb45a7ead244cf540" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
-        <definition>ClassInfo endstone::Command::getClassInfo</definition>
-        <argsstring>() const override</argsstring>
-        <name>getClassInfo</name>
-        <qualifiedname>endstone::Command::getClassInfo</qualifiedname>
-        <reimplements refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4">getClassInfo</reimplements>
-        <reimplementedby refid="classendstone_1_1PluginCommand_1a31a64a25c1ae34ec6a7a94b4875df455">getClassInfo</reimplementedby>
+      <memberdef kind="function" id="classendstone_1_1Command_1ae3f04d6fbd6fe48c29c1b2951f77a5c0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1PluginCommand" kindref="compound">PluginCommand</ref> *</type>
+        <definition>virtual PluginCommand * endstone::Command::asPluginCommand</definition>
+        <argsstring>() const</argsstring>
+        <name>asPluginCommand</name>
+        <qualifiedname>endstone::Command::asPluginCommand</qualifiedname>
+        <reimplementedby refid="classendstone_1_1PluginCommand_1a8d5cd569a483b56fc16e95757384a531">asPluginCommand</reimplementedby>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="240" column="16" bodyfile="include/endstone/command/command.h" bodystart="240" bodyend="240"/>
-      </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Command_1ad30245ca66e3b8569ba3acc5994060e1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
-        <definition>bool endstone::Command::isInstanceOf</definition>
-        <argsstring>(ClassInfo target) const override</argsstring>
-        <name>isInstanceOf</name>
-        <qualifiedname>endstone::Command::isInstanceOf</qualifiedname>
-        <reimplements refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771">isInstanceOf</reimplements>
-        <reimplementedby refid="classendstone_1_1PluginCommand_1add69767a77da2d3b69893dfba7c4791b">isInstanceOf</reimplementedby>
-        <param>
-          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
-          <declname>target</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/command/command.h" line="241" column="11" bodyfile="include/endstone/command/command.h" bodystart="241" bodyend="244"/>
+        <location file="include/endstone/command/command.h" line="240" column="28" bodyfile="include/endstone/command/command.h" bodystart="240" bodyend="240"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classendstone_1_1Command_1adac361e9cc0668151e63edebe173a8af" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Command_1adac361e9cc0668151e63edebe173a8af" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
         <definition>bool endstone::Command::allowChangesFrom</definition>
         <argsstring>(const CommandMap &amp;command_map) const</argsstring>
         <name>allowChangesFrom</name>
         <qualifiedname>endstone::Command::allowChangesFrom</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1CommandMap" kindref="compound">CommandMap</ref> &amp;</type>
           <declname>command_map</declname>
         </param>
         <briefdescription>
@@ -644,7 +620,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command.h" line="247" column="11" bodyfile="include/endstone/command/command.h" bodystart="247" bodyend="250"/>
+        <location file="include/endstone/command/command.h" line="243" column="11" bodyfile="include/endstone/command/command.h" bodystart="243" bodyend="246"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -656,50 +632,28 @@
       <node id="1">
         <label>endstone::Command</label>
         <link refid="classendstone_1_1Command"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
       </node>
       <node id="2">
-        <label>endstone::Object</label>
-        <link refid="classendstone_1_1Object"/>
-      </node>
-      <node id="3">
         <label>endstone::PluginCommand</label>
         <link refid="classendstone_1_1PluginCommand"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
     </inheritancegraph>
-    <collaborationgraph>
-      <node id="1">
-        <label>endstone::Command</label>
-        <link refid="classendstone_1_1Command"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>endstone::Object</label>
-        <link refid="classendstone_1_1Object"/>
-      </node>
-    </collaborationgraph>
-    <location file="include/endstone/command/command.h" line="32" column="1" bodyfile="include/endstone/command/command.h" bodystart="32" bodyend="258"/>
+    <location file="include/endstone/command/command.h" line="32" column="1" bodyfile="include/endstone/command/command.h" bodystart="32" bodyend="254"/>
     <listofallmembers>
       <member refid="classendstone_1_1Command_1abe0ff7e4cf40cad6b6dcb7e1a9c4bef2" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>aliases_</name></member>
       <member refid="classendstone_1_1Command_1adac361e9cc0668151e63edebe173a8af" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>allowChangesFrom</name></member>
-      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>as</name></member>
-      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>as</name></member>
+      <member refid="classendstone_1_1Command_1ae3f04d6fbd6fe48c29c1b2951f77a5c0" prot="public" virt="virtual"><scope>endstone::Command</scope><name>asPluginCommand</name></member>
       <member refid="classendstone_1_1Command_1aa44822c895d67402241b9570bafd2ce7" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>Command</name></member>
       <member refid="classendstone_1_1Command_1a5a849b3fce28dcd10f8f0944e54c3580" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>command_map_</name></member>
       <member refid="classendstone_1_1Command_1a402ad7e2575662204296a8a7c8a02c46" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>description_</name></member>
-      <member refid="classendstone_1_1Command_1a999eebcff677298c56335b26ef4d92c3" prot="public" virt="virtual"><scope>endstone::Command</scope><name>execute</name></member>
+      <member refid="classendstone_1_1Command_1a983f63a4d9460dcc7a952eabd7c46737" prot="public" virt="virtual"><scope>endstone::Command</scope><name>execute</name></member>
       <member refid="classendstone_1_1Command_1a15380c3310b2a8f58b1ce3e227ddcf6d" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>getAliases</name></member>
-      <member refid="classendstone_1_1Command_1a7622c3235cba6d3cb45a7ead244cf540" prot="public" virt="virtual"><scope>endstone::Command</scope><name>getClassInfo</name></member>
       <member refid="classendstone_1_1Command_1a2f860b42aae19582ecc4a2d74ebc8cca" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>getDescription</name></member>
       <member refid="classendstone_1_1Command_1ae7306437f7a829db83548ca11288b298" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>getName</name></member>
       <member refid="classendstone_1_1Command_1a77de470be4805521e2f8887bbc873152" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>getPermissions</name></member>
       <member refid="classendstone_1_1Command_1a43b745e674aed0f0cfc152bb1a99c2b0" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>getUsages</name></member>
-      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>is</name></member>
-      <member refid="classendstone_1_1Command_1ad30245ca66e3b8569ba3acc5994060e1" prot="public" virt="virtual"><scope>endstone::Command</scope><name>isInstanceOf</name></member>
       <member refid="classendstone_1_1Command_1a4b4bfe6350f3deae258fc5fd8e344fbf" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>isRegistered</name></member>
       <member refid="classendstone_1_1Command_1a38260b8e8868c4008945a050adddd89d" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>name_</name></member>
       <member refid="classendstone_1_1Command_1a787227a863a60818990e90ccf2a898f7" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>permissions_</name></member>
@@ -709,12 +663,11 @@
       <member refid="classendstone_1_1Command_1a66160b5ff3d7efbc62e93e122d699776" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>setName</name></member>
       <member refid="classendstone_1_1Command_1a53e55d4c2375b2b34e321f4f46551b09" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>setPermissions</name></member>
       <member refid="classendstone_1_1Command_1ab73ce16a9a92a52780fd2640b5f5a91a" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>setUsages</name></member>
-      <member refid="classendstone_1_1Command_1a509e2f7719c071e86c2330e59b788b03" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>testPermission</name></member>
-      <member refid="classendstone_1_1Command_1a7ec2943abb78b75488da16f47f699855" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>testPermissionSilently</name></member>
+      <member refid="classendstone_1_1Command_1a3d6b00319efa8c4e8bc51227532577d6" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>testPermission</name></member>
+      <member refid="classendstone_1_1Command_1a72a27372e25345d4efe9f421520fc44b" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>testPermissionSilently</name></member>
       <member refid="classendstone_1_1Command_1af0220a368428afc83b15d638e40426fd" prot="public" virt="non-virtual"><scope>endstone::Command</scope><name>unregisterFrom</name></member>
       <member refid="classendstone_1_1Command_1a1cb2033591a7c1015ad86df7418059c7" prot="private" virt="non-virtual"><scope>endstone::Command</scope><name>usages_</name></member>
       <member refid="classendstone_1_1Command_1a1a6c0c0027b500df3e4eea60cf489ea2" prot="public" virt="virtual"><scope>endstone::Command</scope><name>~Command</name></member>
-      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Command</scope><name>~Object</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

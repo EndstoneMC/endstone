@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1Objective" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::Objective</compoundname>
     <includes refid="objective_8h" local="no">endstone/scoreboard/objective.h</includes>
@@ -16,9 +16,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="35" column="13"/>
+        <location file="include/endstone/scoreboard/objective.h" line="34" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1a04d9acb8c652c173e744b34e79bdaf12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Objective_1a04d9acb8c652c173e744b34e79bdaf12" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
         <definition>virtual std::string endstone::Objective::getName</definition>
         <argsstring>() const =0</argsstring>
@@ -34,9 +34,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="42" column="26"/>
+        <location file="include/endstone/scoreboard/objective.h" line="41" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1acb6e56a84b0ceb4b96069977a10a1335" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Objective_1acb6e56a84b0ceb4b96069977a10a1335" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
         <definition>virtual std::string endstone::Objective::getDisplayName</definition>
         <argsstring>() const =0</argsstring>
@@ -52,10 +52,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="49" column="26"/>
+        <location file="include/endstone/scoreboard/objective.h" line="48" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Objective_1aef9a2e958f08540ef6c2f0c8bfc6663d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::Objective::setDisplayName</definition>
         <argsstring>(std::string display_name)=0</argsstring>
         <name>setDisplayName</name>
@@ -81,10 +81,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="56" column="18"/>
+        <location file="include/endstone/scoreboard/objective.h" line="55" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1ae125ae418556b2c6842c79b2b5de6690" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Criteria" kindref="compound">Criteria</ref> &amp;</type>
+      <memberdef kind="function" id="classendstone_1_1Objective_1ae125ae418556b2c6842c79b2b5de6690" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="classendstone_1_1Criteria" kindref="compound">Criteria</ref> &amp;</type>
         <definition>virtual const Criteria &amp; endstone::Objective::getCriteria</definition>
         <argsstring>() const =0</argsstring>
         <name>getCriteria</name>
@@ -99,10 +99,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="63" column="29"/>
+        <location file="include/endstone/scoreboard/objective.h" line="62" column="29"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1abfd716f0de3c85f04700f06f4eb48a9a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Objective_1abfd716f0de3c85f04700f06f4eb48a9a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Objective::isModifiable</definition>
         <argsstring>() const =0</argsstring>
         <name>isModifiable</name>
@@ -117,11 +117,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="70" column="19"/>
+        <location file="include/endstone/scoreboard/objective.h" line="69" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1a544f5253169230cdafddfe58e24eec4f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> &gt;</type>
-        <definition>virtual NotNull&lt; Scoreboard &gt; endstone::Objective::getScoreboard</definition>
+      <memberdef kind="function" id="classendstone_1_1Objective_1ada9df9db7d4dab1a2a129891a58822b9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> &amp;</type>
+        <definition>virtual Scoreboard &amp; endstone::Objective::getScoreboard</definition>
         <argsstring>() const =0</argsstring>
         <name>getScoreboard</name>
         <qualifiedname>endstone::Objective::getScoreboard</qualifiedname>
@@ -135,10 +135,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="77" column="22"/>
+        <location file="include/endstone/scoreboard/objective.h" line="76" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Objective_1aa121126c45b531b856e831ad2aa77722" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::Objective::unregister</definition>
         <argsstring>() const =0</argsstring>
         <name>unregister</name>
@@ -150,10 +150,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="82" column="18"/>
+        <location file="include/endstone/scoreboard/objective.h" line="81" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1afdcfd70f9cbfa5034cccdc374388208b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1Objective_1afdcfd70f9cbfa5034cccdc374388208b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::Objective::isDisplayed</definition>
         <argsstring>() const =0</argsstring>
         <name>isDisplayed</name>
@@ -168,9 +168,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="89" column="19"/>
+        <location file="include/endstone/scoreboard/objective.h" line="88" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1a9b750f03e9ddd5a2b37816cefc594950" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Objective_1a9b750f03e9ddd5a2b37816cefc594950" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::optional&lt; <ref refid="namespaceendstone_1a5a0414cc6da27c764e22b6cb9b64aaa4" kindref="member">DisplaySlot</ref> &gt;</type>
         <definition>virtual std::optional&lt; DisplaySlot &gt; endstone::Objective::getDisplaySlot</definition>
         <argsstring>() const =0</argsstring>
@@ -186,9 +186,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="96" column="28"/>
+        <location file="include/endstone/scoreboard/objective.h" line="95" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1a9b6f6be14158df05a7288cbecaadfe82" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Objective_1a9b6f6be14158df05a7288cbecaadfe82" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::optional&lt; <ref refid="namespaceendstone_1a3bd0139000789bdd027bcb09aca47f9f" kindref="member">ObjectiveSortOrder</ref> &gt;</type>
         <definition>virtual std::optional&lt; ObjectiveSortOrder &gt; endstone::Objective::getSortOrder</definition>
         <argsstring>() const =0</argsstring>
@@ -204,10 +204,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="103" column="28"/>
+        <location file="include/endstone/scoreboard/objective.h" line="102" column="28"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Objective_1a6544fbed1b3ae826ed243443f5ba960d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::Objective::setDisplaySlot</definition>
         <argsstring>(std::optional&lt; DisplaySlot &gt; slot)=0</argsstring>
         <name>setDisplaySlot</name>
@@ -217,10 +217,9 @@
           <declname>slot</declname>
         </param>
         <briefdescription>
-<para>Sets the display slot for this objective. </para>
+<para>Sets the display slot for this objective. This will remove it from any other display slot. </para>
         </briefdescription>
         <detaileddescription>
-<para>This will remove it from any other display slot.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>slot</parametername>
@@ -234,10 +233,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="111" column="18"/>
+        <location file="include/endstone/scoreboard/objective.h" line="110" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Objective_1a9ff84cbc24983fe08d512a246cff8d8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::Objective::setSortOrder</definition>
         <argsstring>(ObjectiveSortOrder order)=0</argsstring>
         <name>setSortOrder</name>
@@ -263,10 +262,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="118" column="18"/>
+        <location file="include/endstone/scoreboard/objective.h" line="117" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Objective_1a62669bd4b8e423aa0d8842b6e338f335" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::Objective::setDisplay</definition>
         <argsstring>(std::optional&lt; DisplaySlot &gt; slot, ObjectiveSortOrder order)=0</argsstring>
         <name>setDisplay</name>
@@ -280,10 +279,9 @@
           <declname>order</declname>
         </param>
         <briefdescription>
-<para>Sets the display slot and sort order for this objective. </para>
+<para>Sets the display slot and sort order for this objective. This will remove it from any other display slot. </para>
         </briefdescription>
         <detaileddescription>
-<para>This will remove it from any other display slot.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>slot</parametername>
@@ -305,34 +303,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="127" column="18"/>
+        <location file="include/endstone/scoreboard/objective.h" line="126" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1aceaf61f35e4299fd342ef68b086e7371" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Objective_1aceaf61f35e4299fd342ef68b086e7371" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="namespaceendstone_1ae444241ed516d06f778078ee798db9e9" kindref="member">RenderType</ref></type>
         <definition>virtual RenderType endstone::Objective::getRenderType</definition>
         <argsstring>() const =0</argsstring>
         <name>getRenderType</name>
         <qualifiedname>endstone::Objective::getRenderType</qualifiedname>
         <briefdescription>
-<para>Gets manner in which this objective will be rendered. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets manner in which this objective will be rendered.</para>
 <para><simplesect kind="return"><para>the render type </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="134" column="25"/>
+        <location file="include/endstone/scoreboard/objective.h" line="133" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1a5ff06f5b14eca80e22eef7e7bc483e43" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Score" kindref="compound">Score</ref> &gt;</type>
-        <definition>virtual NotNull&lt; Score &gt; endstone::Objective::getScore</definition>
+      <memberdef kind="function" id="classendstone_1_1Objective_1a38f5b580516e9c0083ddfac7b6de260a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Score" kindref="compound">Score</ref> &gt;</type>
+        <definition>virtual std::unique_ptr&lt; Score &gt; endstone::Objective::getScore</definition>
         <argsstring>(ScoreEntry entry) const =0</argsstring>
         <name>getScore</name>
         <qualifiedname>endstone::Objective::getScore</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1ac9f61b8d814486634ef53948c2804a7a" kindref="member">ScoreEntry</ref></type>
+          <type><ref refid="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" kindref="member">ScoreEntry</ref></type>
           <declname>entry</declname>
         </param>
         <briefdescription>
@@ -344,10 +342,12 @@
 <parametername>render_type</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>new render type Gets an entry&apos;s <ref refid="classendstone_1_1Score" kindref="compound">Score</ref> for this objective.</para>
+<para>new render type</para>
 </parameterdescription>
 </parameteritem>
-<parameteritem>
+</parameterlist>
+Gets an entry&apos;s <ref refid="classendstone_1_1Score" kindref="compound">Score</ref> for this objective.</para>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>entry</parametername>
 </parameternamelist>
@@ -362,16 +362,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="149" column="22"/>
+        <location file="include/endstone/scoreboard/objective.h" line="148" column="30"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Objective_1a8a41679213a22450c756fd1c14edbc36" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>virtual bool endstone::Objective::operator==</definition>
         <argsstring>(const Objective &amp;other) const =0</argsstring>
         <name>operator==</name>
         <qualifiedname>endstone::Objective::operator==</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Objective" kindref="compound">Objective</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1Objective" kindref="compound">Objective</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/scoreboard/objective.h" line="150" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Objective_1abfd8c61ab066baec27ba92445cc6ce3b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::Objective::operator!=</definition>
+        <argsstring>(const Objective &amp;other) const =0</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>endstone::Objective::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Objective" kindref="compound">Objective</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -382,39 +400,21 @@
         </inbodydescription>
         <location file="include/endstone/scoreboard/objective.h" line="151" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Objective_1abfd8c61ab066baec27ba92445cc6ce3b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
-        <definition>virtual bool endstone::Objective::operator!=</definition>
-        <argsstring>(const Objective &amp;other) const =0</argsstring>
-        <name>operator!=</name>
-        <qualifiedname>endstone::Objective::operator!=</qualifiedname>
-        <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1Objective" kindref="compound">Objective</ref> &amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/scoreboard/objective.h" line="152" column="18"/>
-      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Represents an objective on a scoreboard that can show scores specific to entries. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/scoreboard/objective.h" line="33" column="1" bodyfile="include/endstone/scoreboard/objective.h" bodystart="33" bodyend="153"/>
+    <location file="include/endstone/scoreboard/objective.h" line="32" column="1" bodyfile="include/endstone/scoreboard/objective.h" bodystart="32" bodyend="152"/>
     <listofallmembers>
       <member refid="classendstone_1_1Objective_1ae125ae418556b2c6842c79b2b5de6690" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getCriteria</name></member>
       <member refid="classendstone_1_1Objective_1acb6e56a84b0ceb4b96069977a10a1335" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getDisplayName</name></member>
       <member refid="classendstone_1_1Objective_1a9b750f03e9ddd5a2b37816cefc594950" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getDisplaySlot</name></member>
       <member refid="classendstone_1_1Objective_1a04d9acb8c652c173e744b34e79bdaf12" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getName</name></member>
       <member refid="classendstone_1_1Objective_1aceaf61f35e4299fd342ef68b086e7371" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getRenderType</name></member>
-      <member refid="classendstone_1_1Objective_1a5ff06f5b14eca80e22eef7e7bc483e43" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getScore</name></member>
-      <member refid="classendstone_1_1Objective_1a544f5253169230cdafddfe58e24eec4f" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getScoreboard</name></member>
+      <member refid="classendstone_1_1Objective_1a38f5b580516e9c0083ddfac7b6de260a" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getScore</name></member>
+      <member refid="classendstone_1_1Objective_1ada9df9db7d4dab1a2a129891a58822b9" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getScoreboard</name></member>
       <member refid="classendstone_1_1Objective_1a9b6f6be14158df05a7288cbecaadfe82" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>getSortOrder</name></member>
       <member refid="classendstone_1_1Objective_1afdcfd70f9cbfa5034cccdc374388208b" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>isDisplayed</name></member>
       <member refid="classendstone_1_1Objective_1abfd716f0de3c85f04700f06f4eb48a9a" prot="public" virt="pure-virtual"><scope>endstone::Objective</scope><name>isModifiable</name></member>

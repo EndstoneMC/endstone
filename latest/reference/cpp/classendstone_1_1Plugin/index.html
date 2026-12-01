@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2932,7 +2932,7 @@ For latest updates join the chat on
 
 
   
-    <a href="https://github.com/EndstoneMC/endstone/edit/develop/docs/reference/cpp/classendstone_1_1Plugin.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/EndstoneMC/endstone/edit/main/docs/reference/cpp/classendstone_1_1Plugin.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2941,7 +2941,7 @@ For latest updates join the chat on
     
       
     
-    <a href="https://github.com/EndstoneMC/endstone/raw/develop/docs/reference/cpp/classendstone_1_1Plugin.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/EndstoneMC/endstone/raw/main/docs/reference/cpp/classendstone_1_1Plugin.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
@@ -2970,30 +2970,30 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-plugin-22"><strong>Plugin</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="./"><strong>Plugin</strong></a> &amp;) = delete<br></td>
+<td style="text-align: left;"><a href="#function-plugin-22"><strong>Plugin</strong></a> (const Plugin &amp;) = delete<br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1PluginCommand/"><strong>PluginCommand</strong></a> &gt;</td>
+<td style="text-align: right;"><a href="../classendstone_1_1PluginCommand/"><strong>PluginCommand</strong></a> *</td>
 <td style="text-align: left;"><a href="#function-getcommand"><strong>getCommand</strong></a> (std::string name) const<br><em>Gets the command with the given name, specific to this plugin.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>const</strong></a> std::filesystem::path &amp;</td>
-<td style="text-align: left;"><a href="#function-getdatafolder"><strong>getDataFolder</strong></a> () const<br><em>Returns the folder that the plugin data's files are located in.</em></td>
+<td style="text-align: right;">const std::filesystem::path &amp;</td>
+<td style="text-align: left;"><a href="#function-getdatafolder"><strong>getDataFolder</strong></a> () const<br><em>Returns the folder that the plugin data's files are located in. The folder may not yet exist.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1PluginDescription/"><strong>PluginDescription</strong></a> &amp;</td>
+<td style="text-align: right;">virtual const <a href="../classendstone_1_1PluginDescription/"><strong>PluginDescription</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-getdescription"><strong>getDescription</strong></a> () const = 0<br><em>Returns the details of this plugin.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classendstone_1_1Logger/"><strong>Logger</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-getlogger"><strong>getLogger</strong></a> () const<br><em>Returns the plugin logger associated with this server's logger.</em></td>
+<td style="text-align: left;"><a href="#function-getlogger"><strong>getLogger</strong></a> () const<br><em>Returns the plugin logger associated with this server's logger. The returned logger automatically tags all log messages with the plugin's name.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::string</td>
 <td style="text-align: left;"><a href="#function-getname"><strong>getName</strong></a> () const<br><em>Returns the name of the plugin.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1PluginLoader/"><strong>PluginLoader</strong></a> &amp;</td>
+<td style="text-align: right;">PluginLoader &amp;</td>
 <td style="text-align: left;"><a href="#function-getpluginloader"><strong>getPluginLoader</strong></a> () const<br><em>Gets the associated</em> <a href="../classendstone_1_1PluginLoader/"><em><strong>PluginLoader</strong></em></a> <em>responsible for this plugin.</em></td>
 </tr>
 <tr>
@@ -3001,32 +3001,32 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getserver"><strong>getServer</strong></a> () const<br><em>Returns the</em> <a href="../classendstone_1_1Server/"><em><strong>Server</strong></em></a> <em>instance currently running this plugin.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
+<td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#function-isenabled"><strong>isEnabled</strong></a> () const<br><em>Returns a value indicating whether this plugin is currently enabled.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
+<td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-ondisable"><strong>onDisable</strong></a> () <br><em>Called when this plugin is disabled.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
+<td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-onenable"><strong>onEnable</strong></a> () <br><em>Called when this plugin is enabled.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
+<td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-onload"><strong>onLoad</strong></a> () <br><em>Called after a plugin is loaded but before it has been enabled.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="./"><strong>Plugin</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-operator"><strong>operator=</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="./"><strong>Plugin</strong></a> &amp;) = delete<br></td>
+<td style="text-align: right;">Plugin &amp;</td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator=</strong></a> (const Plugin &amp;) = delete<br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-registerevent-12"><strong>registerEvent</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>void</strong></a>(T::*)(EventType &amp;) func, <a href="../classendstone_1_1Identifier/"><strong>T</strong></a> &amp; instance, <a href="../namespaceendstone/#enum-eventpriority"><strong>EventPriority</strong></a> priority=EventPriority::Normal, <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a> ignore_cancelled=<a href="../classendstone_1_1Identifier/"><strong>false</strong></a>) <br><em>Registers a member function as a handler for the given event type.</em></td>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-registerevent-12"><strong>registerEvent</strong></a> (void(T::*)(EventType &amp;) func, T &amp; instance, <a href="../namespaceendstone/#enum-eventpriority"><strong>EventPriority</strong></a> priority=EventPriority::Normal, bool ignore_cancelled=false) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-registerevent-22"><strong>registerEvent</strong></a> (std::function&lt; <a href="../classendstone_1_1Identifier/"><strong>void</strong></a>(EventType &amp;)&gt; func, <a href="../namespaceendstone/#enum-eventpriority"><strong>EventPriority</strong></a> priority=EventPriority::Normal, <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a> ignore_cancelled=<a href="../classendstone_1_1Identifier/"><strong>false</strong></a>) <br><em>Registers a function as a handler for the given event type.</em></td>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-registerevent-22"><strong>registerEvent</strong></a> (std::function&lt; void(EventType &amp;)&gt; func, <a href="../namespaceendstone/#enum-eventpriority"><strong>EventPriority</strong></a> priority=EventPriority::Normal, bool ignore_cancelled=false) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -3045,8 +3045,8 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Identifier/"><strong>bool</strong></a></td>
-<td style="text-align: left;"><a href="../classendstone_1_1CommandExecutor/#function-oncommand"><strong>onCommand</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &amp; sender, <a href="../classendstone_1_1Identifier/"><strong>const</strong></a> <a href="../classendstone_1_1Command/"><strong>Command</strong></a> &amp; command, <a href="../classendstone_1_1Identifier/"><strong>const</strong></a> std::vector&lt; std::string &gt; &amp; args) <br><em>Executes the given command, returning its success.</em></td>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1CommandExecutor/#function-oncommand"><strong>onCommand</strong></a> (<a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &amp; sender, const <a href="../classendstone_1_1Command/"><strong>Command</strong></a> &amp; command, const std::vector&lt; std::string &gt; &amp; args) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual</td>
@@ -3064,8 +3064,8 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Identifier/"><strong>void</strong></a></td>
-<td style="text-align: left;"><a href="#function-setenabled"><strong>setEnabled</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>bool</strong></a> enabled) <br><em>Sets the enabled state of this plugin.</em></td>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-setenabled"><strong>setEnabled</strong></a> (bool enabled) <br></td>
 </tr>
 </tbody>
 </table>
@@ -3077,14 +3077,14 @@ For latest updates join the chat on
 
 <h3 id="function-plugin-22">function Plugin [2/2]<a class="headerlink" href="#function-plugin-22" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">Plugin</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-getcommand">function getCommand<a class="headerlink" href="#function-getcommand" title="Permanent link">&para;</a></h3>
 <p><em>Gets the command with the given name, specific to this plugin.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginCommand</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">getCommand</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">PluginCommand</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">getCommand</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
@@ -3093,31 +3093,29 @@ For latest updates join the chat on
 <li><code>name</code> name or alias of the command </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>the plugin command if found, otherwise a null handle </p>
+<p>the plugin command if found, otherwise null </p>
 <hr>
 
 <h3 id="function-getdatafolder">function getDataFolder<a class="headerlink" href="#function-getdatafolder" title="Permanent link">&para;</a></h3>
-<p><em>Returns the folder that the plugin data's files are located in.</em> 
+<p><em>Returns the folder that the plugin data's files are located in. The folder may not yet exist.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">getDataFolder</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
-<p>The folder may not yet exist.</p>
 <p><strong>Returns:</strong></p>
 <p>The folder </p>
 <hr>
 
 <h3 id="function-getdescription">function getDescription<a class="headerlink" href="#function-getdescription" title="Permanent link">&para;</a></h3>
 <p><em>Returns the details of this plugin.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w">  </span><span class="n">PluginDescription</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">getDescription</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">PluginDescription</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">getDescription</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Details of this plugin </p>
 <hr>
 
 <h3 id="function-getlogger">function getLogger<a class="headerlink" href="#function-getlogger" title="Permanent link">&para;</a></h3>
-<p><em>Returns the plugin logger associated with this server's logger.</em> 
+<p><em>Returns the plugin logger associated with this server's logger. The returned logger automatically tags all log messages with the plugin's name.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Logger</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">getLogger</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
-<p>The returned logger automatically tags all log messages with the plugin's name.</p>
 <p><strong>Returns:</strong></p>
 <p><a href="../classendstone_1_1Logger/"><strong>Logger</strong></a> associated with this plugin </p>
 <hr>
@@ -3176,45 +3174,30 @@ For latest updates join the chat on
 
 <h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w">  </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-registerevent-12">function registerEvent [&frac12;]<a class="headerlink" href="#function-registerevent-12" title="Permanent link">&para;</a></h3>
-<p><em>Registers a member function as a handler for the given event type.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">EventType</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w">  </span><span class="nc">T</span><span class="o">&gt;</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">EventType</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">registerEvent</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="o">::*</span><span class="p">)(</span><span class="n">EventType</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="n">func</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="kt">void</span><span class="p">(</span><span class="n">T</span><span class="o">::*</span><span class="p">)(</span><span class="n">EventType</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="n">func</span><span class="p">,</span>
 </span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">instance</span><span class="p">,</span>
 </span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="n">EventPriority</span><span class="w"> </span><span class="n">priority</span><span class="o">=</span><span class="n">EventPriority</span><span class="o">::</span><span class="n">Normal</span><span class="p">,</span>
 </span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ignore_cancelled</span><span class="o">=</span><span class="nb">false</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>func</code> Member function pointer to invoke when the event is fired </li>
-<li><code>instance</code> The object on which to invoke the member function </li>
-<li><code>priority</code> The priority at which to register this handler </li>
-<li><code>ignore_cancelled</code> If true, the handler is not invoked when the event has already been cancelled </li>
-</ul>
+</span></code></pre></div>
 <hr>
 
 <h3 id="function-registerevent-22">function registerEvent [2/2]<a class="headerlink" href="#function-registerevent-22" title="Permanent link">&para;</a></h3>
-<p><em>Registers a function as a handler for the given event type.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">EventType</span><span class="o">&gt;</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">registerEvent</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="n">EventType</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">func</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="n">EventType</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">func</span><span class="p">,</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">EventPriority</span><span class="w"> </span><span class="n">priority</span><span class="o">=</span><span class="n">EventPriority</span><span class="o">::</span><span class="n">Normal</span><span class="p">,</span>
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ignore_cancelled</span><span class="o">=</span><span class="nb">false</span>
 </span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>func</code> Function to invoke when the event is fired </li>
-<li><code>priority</code> The priority at which to register this handler </li>
-<li><code>ignore_cancelled</code> If true, the handler is not invoked when the event has already been cancelled </li>
-</ul>
+</span></code></pre></div>
 <hr>
 
 <h3 id="function-plugin">function ~Plugin<a class="headerlink" href="#function-plugin" title="Permanent link">&para;</a></h3>
@@ -3223,11 +3206,11 @@ For latest updates join the chat on
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-setenabled">function setEnabled<a class="headerlink" href="#function-setenabled" title="Permanent link">&para;</a></h3>
-<p><em>Sets the enabled state of this plugin.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Plugin</span><span class="o">::</span><span class="n">setEnabled</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+<p>Sets the enabled state of this plugin</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>enabled</code> true if enabled, otherwise false </li>
@@ -3366,10 +3349,10 @@ For latest updates join the chat on
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "stable", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

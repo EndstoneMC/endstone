@@ -26,25 +26,20 @@
 
 #include <algorithm>
 #include <functional>
-#include <memory>
 #include <string>
 #include <unordered_map>
 #include <utility>
 
 #include "endstone/permissions/permissible.h"
 #include "endstone/permissions/permission.h"
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
-using PermissionRemovedExecutor = std::function<void(const NotNull<PermissionAttachment> &)>;
+using PermissionRemovedExecutor = std::function<void(const PermissionAttachment &)>;
 
-class PermissionAttachment : public std::enable_shared_from_this<PermissionAttachment> {
+class PermissionAttachment {
 public:
-    PermissionAttachment(Plugin &plugin, const NotNull<Permissible> &permissible)
-        : permissible_(permissible.get()), plugin_(plugin)
-    {
-    }
+    PermissionAttachment(Plugin &plugin, Permissible &permissible) : permissible_(permissible), plugin_(plugin) {}
 
     [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
 
@@ -52,7 +47,7 @@ public:
 
     [[nodiscard]] PermissionRemovedExecutor getRemovalCallback() const { return removed_; }
 
-    [[nodiscard]] Nullable<Permissible> getPermissible() const { return permissible_.lock(); }
+    [[nodiscard]] Permissible &getPermissible() const { return permissible_; }
 
     [[nodiscard]] std::unordered_map<std::string, bool> getPermissions() const { return permissions_; }
 
@@ -60,38 +55,26 @@ public:
     {
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         permissions_[name] = value;
-        if (const auto permissible = permissible_.lock()) {
-            permissible->recalculatePermissions();
-        }
+        permissible_.recalculatePermissions();
     }
 
-    void setPermission(const NotNull<Permission> &perm, bool value) { setPermission(perm->getName(), value); }
+    void setPermission(Permission &perm, bool value) { setPermission(perm.getName(), value); }
 
     void unsetPermission(std::string name)
     {
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         permissions_.erase(name);
-        if (const auto permissible = permissible_.lock()) {
-            permissible->recalculatePermissions();
-        }
+        permissible_.recalculatePermissions();
     }
 
-    void unsetPermission(const NotNull<Permission> &perm) { unsetPermission(perm->getName()); }
+    void unsetPermission(Permission &perm) { unsetPermission(perm.getName()); }
 
-    bool remove()
-    {
-        const auto self = weak_from_this().lock();
-        const auto permissible = permissible_.lock();
-        if (!self || !permissible) {
-            return false;
-        }
-        return permissible->removeAttachment(self);
-    }
+    bool remove() { return permissible_.removeAttachment(*this); }
 
 private:
     PermissionRemovedExecutor removed_;
     std::unordered_map<std::string, bool> permissions_;
-    std::weak_ptr<Permissible> permissible_;
+    Permissible &permissible_;
     Plugin &plugin_;
 };
 

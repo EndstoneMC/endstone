@@ -27,6 +27,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <functional>
+#include <optional>
 #include <set>
 #include <string>
 #include <unordered_map>
@@ -72,7 +73,7 @@ public:
 
     [[nodiscard]] std::string getName() const { return getDescription().getName(); };
 
-    [[nodiscard]] Nullable<PluginCommand> getCommand(std::string name) const
+    [[nodiscard]] PluginCommand *getCommand(std::string name) const
     {
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         return getServer().getPluginCommand(name);
@@ -193,12 +194,15 @@ public:
         return *this;
     }
 
-    [[nodiscard]] Permission build() const { return Permission(name_, description_, default_value_, children_); }
+    [[nodiscard]] Permission build(PermissionDefault fallback = Permission::DefaultPermission) const
+    {
+        return Permission(name_, description_, default_value_.value_or(fallback), children_);
+    }
 
 private:
     std::string name_;
     std::string description_;
-    PermissionDefault default_value_ = Permission::DefaultPermission;
+    std::optional<PermissionDefault> default_value_;
     std::unordered_map<std::string, bool> children_ = {};
 };
 
@@ -264,7 +268,7 @@ private:
         std::vector<Permission> result;
         result.reserve(permissions.size());
         for (const auto &pair : permissions) {
-            result.push_back(pair.second.build());
+            result.push_back(pair.second.build(default_permission));
         }
         return result;
     }

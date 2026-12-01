@@ -2,7 +2,7 @@
 
 # Class endstone::nbt::ValueTag
 
-**template &lt;[**typename**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md)&gt;**
+**template &lt;typename T&gt;**
 
 
 
@@ -10,9 +10,8 @@
 
 
 
-_An NBT tag wrapping a single scalar payload of type T (e.g._ [More...](#detailed-description)
 
-* `#include <endstone/nbt/value.h>`
+
 
 
 
@@ -35,7 +34,7 @@ Inherits the following classes: [endstone::nbt::TagBase](structendstone_1_1nbt_1
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**T**](classendstone_1_1Identifier.md) | [**value\_type**](#typedef-value_type)  <br> |
+| typedef T | [**value\_type**](#typedef-value_type)  <br> |
 
 
 
@@ -80,11 +79,11 @@ Inherits the following classes: [endstone::nbt::TagBase](structendstone_1_1nbt_1
 
 | Type | Name |
 | ---: | :--- |
-|  [**constexpr**](classendstone_1_1Identifier.md) | [**ValueTag**](#function-valuetag-13) () = default<br> |
-|  [**constexpr**](classendstone_1_1Identifier.md) | [**ValueTag**](#function-valuetag-23) ([**const**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md) & v) <br>_Construct a value tag from a copy of the given payload._  |
-|  [**constexpr**](classendstone_1_1Identifier.md) | [**ValueTag**](#function-valuetag-33) ([**T**](classendstone_1_1Identifier.md) && v) <br>_Construct a value tag by moving the given payload._  |
-|   | [**operator const T &**](#function-operator-const-t-&) () noexcept const<br>_Implicitly converts to a read-only reference to the underlying payload._  |
-|  [**const**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md) & | [**value**](#function-value) () noexcept const<br>_Get the underlying payload._  |
+|  constexpr | [**ValueTag**](#function-valuetag-13) () = default<br> |
+|  constexpr | [**ValueTag**](#function-valuetag-23) (const T & v) <br> |
+|  constexpr | [**ValueTag**](#function-valuetag-33) (T && v) <br> |
+|   | [**operator const T &**](#function-operator-const-t-&) () noexcept const<br> |
+|  const T & | [**value**](#function-value) () noexcept const<br> |
 
 
 
@@ -141,23 +140,6 @@ Inherits the following classes: [endstone::nbt::TagBase](structendstone_1_1nbt_1
 
 
 
-## Detailed Description
-
-
-byte, int, float, string).
-
-
-
-
-**Template parameters:**
-
-
-* `T` the underlying payload type 
-
-
-
-
-    
 ## Public Types Documentation
 
 
@@ -193,26 +175,14 @@ constexpr endstone::nbt::ValueTag::ValueTag () = default
 
 ### function ValueTag [2/3]
 
-_Construct a value tag from a copy of the given payload._ 
 ```C++
 inline explicit constexpr endstone::nbt::ValueTag::ValueTag (
-    const  T & v
+    const T & v
 ) 
 ```
 
 
 
-
-
-**Parameters:**
-
-
-* `v` the payload value 
-
-
-
-
-        
 
 <hr>
 
@@ -220,7 +190,6 @@ inline explicit constexpr endstone::nbt::ValueTag::ValueTag (
 
 ### function ValueTag [3/3]
 
-_Construct a value tag by moving the given payload._ 
 ```C++
 inline explicit constexpr endstone::nbt::ValueTag::ValueTag (
     T && v
@@ -230,24 +199,12 @@ inline explicit constexpr endstone::nbt::ValueTag::ValueTag (
 
 
 
-
-**Parameters:**
-
-
-* `v` the payload value 
-
-
-
-
-        
-
 <hr>
 
 
 
 ### function operator const T & 
 
-_Implicitly converts to a read-only reference to the underlying payload._ 
 ```C++
 inline endstone::nbt::ValueTag::operator const T & () noexcept const
 ```
@@ -261,24 +218,12 @@ inline endstone::nbt::ValueTag::operator const T & () noexcept const
 
 ### function value 
 
-_Get the underlying payload._ 
 ```C++
-inline const  T & endstone::nbt::ValueTag::value () noexcept const
+inline const T & endstone::nbt::ValueTag::value () noexcept const
 ```
 
 
 
-
-
-**Returns:**
-
-a reference to the wrapped value 
-
-
-
-
-
-        
 
 <hr>## Friends Documentation
 
@@ -289,9 +234,9 @@ a reference to the wrapped value
 ### friend operator!= 
 
 ```C++
-inline constexpr  bool endstone::nbt::ValueTag::operator!= (
-    const  ValueTag & a,
-    const  ValueTag & b
+inline bool endstone::nbt::ValueTag::operator!= (
+    const ValueTag & a,
+    const ValueTag & b
 ) noexcept
 ```
 
@@ -305,9 +250,9 @@ inline constexpr  bool endstone::nbt::ValueTag::operator!= (
 ### friend operator!= 
 
 ```C++
-inline constexpr  bool endstone::nbt::ValueTag::operator!= (
-    const  ValueTag & a,
-    const  T & b
+inline bool endstone::nbt::ValueTag::operator!= (
+    const ValueTag & a,
+    const T & b
 ) noexcept
 ```
 
@@ -321,9 +266,9 @@ inline constexpr  bool endstone::nbt::ValueTag::operator!= (
 ### friend operator!= 
 
 ```C++
-inline constexpr  bool endstone::nbt::ValueTag::operator!= (
-    const  T & a,
-    const  ValueTag & b
+inline bool endstone::nbt::ValueTag::operator!= (
+    const T & a,
+    const ValueTag & b
 ) noexcept
 ```
 
@@ -337,9 +282,9 @@ inline constexpr  bool endstone::nbt::ValueTag::operator!= (
 ### friend operator== 
 
 ```C++
-inline constexpr  bool endstone::nbt::ValueTag::operator== (
-    const  ValueTag & a,
-    const  ValueTag & b
+inline bool endstone::nbt::ValueTag::operator== (
+    const ValueTag & a,
+    const ValueTag & b
 ) noexcept
 ```
 
@@ -353,9 +298,9 @@ inline constexpr  bool endstone::nbt::ValueTag::operator== (
 ### friend operator== 
 
 ```C++
-inline constexpr  bool endstone::nbt::ValueTag::operator== (
-    const  ValueTag & a,
-    const  T & b
+inline bool endstone::nbt::ValueTag::operator== (
+    const ValueTag & a,
+    const T & b
 ) noexcept
 ```
 
@@ -369,9 +314,9 @@ inline constexpr  bool endstone::nbt::ValueTag::operator== (
 ### friend operator== 
 
 ```C++
-inline constexpr  bool endstone::nbt::ValueTag::operator== (
-    const  T & a,
-    const  ValueTag & b
+inline bool endstone::nbt::ValueTag::operator== (
+    const T & a,
+    const ValueTag & b
 ) noexcept
 ```
 

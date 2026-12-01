@@ -2,7 +2,7 @@
 
 # File effect\_type.h
 
-[**File List**](files.md) **>** [**endstone**](dir_6cf277b678674f97c7a2b6b3b2447b33.md) **>** [**potion**](dir_3aeea1eb013bc4968668ceaff3f9e2f0.md) **>** [**effect\_type.h**](effect__type_8h.md)
+[**File List**](files.md) **>** [**effect**](dir_aaf7aa7272c9e0e62216386f1c427eea.md) **>** [**effect\_type.h**](effect__type_8h.md)
 
 [Go to the documentation of this file](effect__type_8h.md)
 
@@ -24,14 +24,13 @@
 
 #pragma once
 
-#include <string_view>
+#include <string>
 
-#include "endstone/registry.h"
+#include "endstone/identifier.h"
 
 namespace endstone {
-class EffectType;
-using EffectId = Identifier<EffectType>;
-class EffectType : public Registry<EffectType>::Type {
+using EffectId = Identifier<class EffectType>;
+class EffectType {
 public:
     static constexpr auto Speed = EffectId::minecraft("speed");
 
@@ -89,7 +88,7 @@ public:
 
     static constexpr auto BadOmen = EffectId::minecraft("bad_omen");
 
-    static constexpr auto VillageHero = EffectId::minecraft("village_hero");
+    static constexpr auto HeroOfTheVillage = EffectId::minecraft("village_hero");
 
     static constexpr auto Darkness = EffectId::minecraft("darkness");
 
@@ -106,6 +105,8 @@ public:
     static constexpr auto RaidOmen = EffectId::minecraft("raid_omen");
 
     static constexpr auto BreathOfTheNautilus = EffectId::minecraft("breath_of_the_nautilus");
+
+    static constexpr auto Freezing = EffectId::minecraft("freezing");
 };
 }  // namespace endstone
 ```

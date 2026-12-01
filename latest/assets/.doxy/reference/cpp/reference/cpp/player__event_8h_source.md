@@ -24,21 +24,22 @@
 
 #pragma once
 
+#include <functional>
+
 #include "endstone/event/event.h"
 #include "endstone/player.h"
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class PlayerEvent : public Event {
 public:
-    explicit PlayerEvent(const NotNull<Player> &player) : player_(player) {};
+    explicit PlayerEvent(Player &player) : player_(player) {};
     ~PlayerEvent() override = default;
 
-    [[nodiscard]] const NotNull<Player> &getPlayer() const { return player_; }
+    [[nodiscard]] Player &getPlayer() const { return player_; }
 
 protected:
-    NotNull<Player> player_;
+    std::reference_wrapper<Player> player_;
 };
 
 }  // namespace endstone

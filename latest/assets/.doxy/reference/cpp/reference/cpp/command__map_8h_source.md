@@ -31,7 +31,6 @@
 #include <vector>
 
 #include "endstone/command/command_sender.h"
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -47,7 +46,7 @@ public:
 
     virtual ~CommandMap() = default;
 
-    virtual bool registerCommand(NotNull<Command> command) = 0;
+    virtual bool registerCommand(std::shared_ptr<Command> command) = 0;
 
     template <class T, class... Args>
         requires std::is_base_of_v<Command, T>
@@ -56,11 +55,11 @@ public:
         return registerCommand(std::make_shared<T>(std::forward<Args>(args)...));
     }
 
-    virtual bool dispatch(const NotNull<CommandSender> &sender, std::string command_line) const = 0;
+    virtual bool dispatch(CommandSender &sender, std::string command_line) const = 0;
 
     virtual void clearCommands() = 0;
 
-    [[nodiscard]] virtual Nullable<Command> getCommand(std::string name) const = 0;
+    [[nodiscard]] virtual std::shared_ptr<Command> getCommand(std::string name) const = 0;
 };
 }  // namespace endstone
 ```

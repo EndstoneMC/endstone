@@ -30,7 +30,6 @@
 #include <utility>
 
 #include "endstone/message.h"
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -38,7 +37,7 @@ class Player;
 
 class Button {
 public:
-    using OnClickCallback = std::function<void(const NotNull<Player> &)>;
+    using OnClickCallback = std::function<void(Player *)>;
 
     Button() = default;
     explicit Button(Message text, std::optional<std::string> icon = std::nullopt, OnClickCallback on_click = {})
@@ -56,7 +55,7 @@ public:
 
     [[nodiscard]] std::optional<std::string> getIcon() const { return icon_; }
 
-    Button &setIcon(std::string icon)
+    Button &setIcon(std::optional<std::string> icon)
     {
         icon_ = std::move(icon);
         return *this;

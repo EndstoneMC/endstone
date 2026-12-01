@@ -27,7 +27,6 @@
 #include <memory>
 
 #include "endstone/registry.h"
-#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -39,9 +38,12 @@ class BlockType : public Registry<BlockType>::Type {
 public:
     static constexpr auto Air = BlockTypeId::minecraft("air");
 
+    ENDSTONE_REGISTRY_TYPE(BlockType)
+
+    
     [[nodiscard]] virtual bool hasItemType() const = 0;
 
-    [[nodiscard]] virtual NotNull<BlockData> createBlockData() const = 0;
+    [[nodiscard]] virtual std::unique_ptr<BlockData> createBlockData() const = 0;
 };
 }  // namespace endstone
 ```

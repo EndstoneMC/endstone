@@ -2,7 +2,7 @@
 
 # Class endstone::Form
 
-**template &lt;[**typename**](classendstone_1_1Identifier.md) [**T**](classendstone_1_1Identifier.md)&gt;**
+**template &lt;typename T&gt;**
 
 
 
@@ -34,7 +34,7 @@ _Represents a generic form._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-| typedef std::function&lt; [**void**](classendstone_1_1Identifier.md)([**const**](classendstone_1_1Identifier.md) [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &)&gt; | [**OnCloseCallback**](#typedef-onclosecallback)  <br> |
+| typedef std::function&lt; void([**Player**](classendstone_1_1Player.md) \*)&gt; | [**OnCloseCallback**](#typedef-onclosecallback)  <br> |
 
 
 
@@ -61,9 +61,9 @@ _Represents a generic form._ [More...](#detailed-description)
 | ---: | :--- |
 |   | [**Form**](#function-form) () = default<br> |
 |  OnCloseCallback | [**getOnClose**](#function-getonclose) () const<br>_Gets the on close callback of the form._  |
-|  [**Message**](namespaceendstone.md#typedef-message) | [**getTitle**](#function-gettitle) () const<br>_Gets the title of the form._  |
-|  [**T**](classendstone_1_1Identifier.md) & | [**setOnClose**](#function-setonclose) (OnCloseCallback on\_close) <br>_Sets the on close callback of the form._  |
-|  [**T**](classendstone_1_1Identifier.md) & | [**setTitle**](#function-settitle) ([**Message**](namespaceendstone.md#typedef-message) title) <br>_Sets the title of the form._  |
+|  Message | [**getTitle**](#function-gettitle) () const<br>_Gets the title of the form._  |
+|  T & | [**setOnClose**](#function-setonclose) (OnCloseCallback on\_close) <br>_Sets the on close callback of the form._  |
+|  T & | [**setTitle**](#function-settitle) (Message title) <br>_Sets the title of the form._  |
 
 
 
@@ -77,7 +77,7 @@ _Represents a generic form._ [More...](#detailed-description)
 | Type | Name |
 | ---: | :--- |
 |  OnCloseCallback | [**on\_close\_**](#variable-on_close_)  <br> |
-|  [**Message**](namespaceendstone.md#typedef-message) | [**title\_**](#variable-title_)  <br> |
+|  Message | [**title\_**](#variable-title_)  <br> |
 
 
 
@@ -113,7 +113,7 @@ The [**Form**](classendstone_1_1Form.md) class provides a base abstraction for d
 ### typedef OnCloseCallback 
 
 ```C++
-using endstone::Form< T >::OnCloseCallback =  std::function<void(const NotNull<Player> &)>;
+using endstone::Form< T >::OnCloseCallback =  std::function<void(Player *)>;
 ```
 
 

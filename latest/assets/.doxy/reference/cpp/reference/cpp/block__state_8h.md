@@ -14,9 +14,6 @@
 * `#include <memory>`
 * `#include <string>`
 * `#include "endstone/block/block.h"`
-* `#include "endstone/block/block_type.h"`
-* `#include "endstone/object.h"`
-* `#include "endstone/util/pointers.h"`
 * `#include "endstone/util/result.h"`
 
 

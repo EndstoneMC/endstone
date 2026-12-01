@@ -1,15 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1BlockState" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::BlockState</compoundname>
-    <basecompoundref refid="classendstone_1_1Object" prot="public" virt="non-virtual">endstone::Object</basecompoundref>
-    <derivedcompoundref refid="classendstone_1_1BlockActorState" prot="public" virt="non-virtual">endstone::BlockActorState</derivedcompoundref>
     <includes refid="block__state_8h" local="no">endstone/block/block_state.h</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a0f5a2bfe6eb4e93737f1cb9f47b54154" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a7e3b8131f58cbb0ba1cd3338d8b90c12" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
-        <definition>endstone::BlockState::~BlockState</definition>
-        <argsstring>() override=default</argsstring>
+        <definition>virtual endstone::BlockState::~BlockState</definition>
+        <argsstring>()=default</argsstring>
         <name>~BlockState</name>
         <qualifiedname>endstone::BlockState::~BlockState</qualifiedname>
         <briefdescription>
@@ -18,11 +16,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="39" column="5"/>
+        <location file="include/endstone/block/block_state.h" line="36" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a810aa69e187b4a5d953aee70f3a1025b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
-        <definition>virtual NotNull&lt; Block &gt; endstone::BlockState::getBlock</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1af4b36588a23e8df26ea57425c206265f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
+        <definition>virtual std::unique_ptr&lt; Block &gt; endstone::BlockState::getBlock</definition>
         <argsstring>() const =0</argsstring>
         <name>getBlock</name>
         <qualifiedname>endstone::BlockState::getBlock</qualifiedname>
@@ -36,11 +34,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="46" column="22"/>
+        <location file="include/endstone/block/block_state.h" line="43" column="30"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1aae3431979452c2b71ba615ecaa110615" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1BlockType" kindref="compound">BlockType</ref> &amp;</type>
-        <definition>virtual const BlockType &amp; endstone::BlockState::getType</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::string</type>
+        <definition>virtual std::string endstone::BlockState::getType</definition>
         <argsstring>() const =0</argsstring>
         <name>getType</name>
         <qualifiedname>endstone::BlockState::getType</qualifiedname>
@@ -54,16 +52,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="53" column="30"/>
+        <location file="include/endstone/block/block_state.h" line="50" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1adf633410dbefd527bd7a7e423223de02" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::BlockState::setType</definition>
-        <argsstring>(BlockTypeId type)=0</argsstring>
+        <argsstring>(std::string type)=0</argsstring>
         <name>setType</name>
         <qualifiedname>endstone::BlockState::setType</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">BlockTypeId</ref></type>
+          <type>std::string</type>
           <declname>type</declname>
         </param>
         <briefdescription>
@@ -83,11 +81,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="60" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="57" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &gt;</type>
-        <definition>virtual NotNull&lt; BlockData &gt; endstone::BlockState::getData</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a18ebe2b1c527ebb7b915157bb2d0c557" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &gt;</type>
+        <definition>virtual std::unique_ptr&lt; BlockData &gt; endstone::BlockState::getData</definition>
         <argsstring>() const =0</argsstring>
         <name>getData</name>
         <qualifiedname>endstone::BlockState::getData</qualifiedname>
@@ -101,16 +99,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="67" column="22"/>
+        <location file="include/endstone/block/block_state.h" line="64" column="30"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockState_1ac85e292da7159b3835cc3919e68c08c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::BlockState::setData</definition>
         <argsstring>(const BlockData &amp;data)=0</argsstring>
         <name>setData</name>
         <qualifiedname>endstone::BlockState::setData</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &amp;</type>
           <declname>data</declname>
         </param>
         <briefdescription>
@@ -130,11 +128,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="74" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="71" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a761183a7cef8831563b40ca0da0081ed" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt;</type>
-        <definition>virtual NotNull&lt; Dimension &gt; endstone::BlockState::getDimension</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a0d30c01fe70f8e5b591a23fe36490738" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &amp;</type>
+        <definition>virtual Dimension &amp; endstone::BlockState::getDimension</definition>
         <argsstring>() const =0</argsstring>
         <name>getDimension</name>
         <qualifiedname>endstone::BlockState::getDimension</qualifiedname>
@@ -148,10 +146,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="81" column="22"/>
+        <location file="include/endstone/block/block_state.h" line="78" column="24"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>int</type>
         <definition>virtual int endstone::BlockState::getX</definition>
         <argsstring>() const =0</argsstring>
         <name>getX</name>
@@ -166,10 +164,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="88" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="85" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>int</type>
         <definition>virtual int endstone::BlockState::getY</definition>
         <argsstring>() const =0</argsstring>
         <name>getY</name>
@@ -184,10 +182,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="95" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="92" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a1d4ccdc3539f2d549ef3d98393bb89af" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a1d4ccdc3539f2d549ef3d98393bb89af" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>int</type>
         <definition>virtual int endstone::BlockState::getZ</definition>
         <argsstring>() const =0</argsstring>
         <name>getZ</name>
@@ -202,9 +200,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="102" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="99" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockState_1a6f8f4a475c2c955b1a883877d9b4baf5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1BlockState_1a6f8f4a475c2c955b1a883877d9b4baf5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Location" kindref="compound">Location</ref></type>
         <definition>virtual Location endstone::BlockState::getLocation</definition>
         <argsstring>() const =0</argsstring>
@@ -220,86 +218,86 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="109" column="23"/>
+        <location file="include/endstone/block/block_state.h" line="106" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockState_1aeaca92e63b3fa7bf37eb82e59bb9a45d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>virtual bool endstone::BlockState::update</definition>
         <argsstring>()=0</argsstring>
         <name>update</name>
         <qualifiedname>endstone::BlockState::update</qualifiedname>
         <briefdescription>
-<para>Attempts to update the block represented by this state, setting it to yhe new values as defined by this state. </para>
+<para>Attempts to update the block represented by this state, setting it to the new values as defined by this state. </para>
         </briefdescription>
         <detaileddescription>
-<para>This has the same effect as calling <ref refid="classendstone_1_1BlockState_1a4d603b37f4b38df4151ced22c7f78331" kindref="member">update(false)</ref>. That is to say, this will not modify the state of a block if it is no longer the same type as it was when this state was taken. It will return <computeroutput>false</computeroutput> in this eventuality.</para>
-<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the update was successful, otherwise <computeroutput>false</computeroutput> </para>
+<para>This has the same effect as calling update(false). That is to say, this will not modify the state of a block if it is no longer the same type as it was when this state was taken. It will return false in this eventuality.</para>
+<para><simplesect kind="return"><para>true if the update was successful, otherwise false </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="119" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="116" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockState_1a4d603b37f4b38df4151ced22c7f78331" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>virtual bool endstone::BlockState::update</definition>
         <argsstring>(bool force)=0</argsstring>
         <name>update</name>
         <qualifiedname>endstone::BlockState::update</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+          <type>bool</type>
           <declname>force</declname>
         </param>
         <briefdescription>
 <para>Attempts to update the block represented by this state, setting it to the new values as defined by this state. </para>
         </briefdescription>
         <detaileddescription>
-<para>This has the same effect as calling <ref refid="classendstone_1_1BlockState_1a6bb9b025f0e02b8ec732e6a74c27b599" kindref="member">update(force, true)</ref>. That is to say, this will trigger a physics update to surrounding blocks.</para>
+<para>This has the same effect as calling update(force, true). That is to say, this will trigger a physics update to surrounding blocks.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>force</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><computeroutput>true</computeroutput> to forcefully set the state </para>
+<para>true to forcefully set the state </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><computeroutput>true</computeroutput> if the update was successful, otherwise <computeroutput>false</computeroutput> </para>
+<simplesect kind="return"><para>true if the update was successful, otherwise false </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="129" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="126" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockState_1a6bb9b025f0e02b8ec732e6a74c27b599" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+        <type>bool</type>
         <definition>virtual bool endstone::BlockState::update</definition>
         <argsstring>(bool force, bool apply_physics)=0</argsstring>
         <name>update</name>
         <qualifiedname>endstone::BlockState::update</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+          <type>bool</type>
           <declname>force</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+          <type>bool</type>
           <declname>apply_physics</declname>
         </param>
         <briefdescription>
 <para>Attempts to update the block represented by this state, setting it to the new values as defined by this state. </para>
         </briefdescription>
         <detaileddescription>
-<para>Unless force is <computeroutput>true</computeroutput>, this will not modify the state of a block if it is no longer the same type as it was when this state was taken. It will return <computeroutput>false</computeroutput> in this eventuality. </para>
-<para>If force is <computeroutput>true</computeroutput>, it will set the type of the block to match the new state, set the state data and then return <computeroutput>true</computeroutput>. </para>
-<para>If apply_physics is <computeroutput>true</computeroutput>, it will trigger a physics update on surrounding blocks which could cause them to update or disappear.</para>
+<para>Unless force is true, this will not modify the state of a block if it is no longer the same type as it was when this state was taken. It will return false in this eventuality. </para>
+<para>If force is true, it will set the type of the block to match the new state, set the state data and then return true. </para>
+<para>If apply_physics is true, it will trigger a physics update on surrounding blocks which could cause them to update or disappear.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>force</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><computeroutput>true</computeroutput> to forcefully set the state </para>
+<para>true to forcefully set the state </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -307,17 +305,17 @@
 <parametername>apply_physics</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><computeroutput>false</computeroutput> to cancel updating physics on surrounding blocks </para>
+<para>false to cancel updating physics on surrounding blocks </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><computeroutput>true</computeroutput> if the update was successful, otherwise <computeroutput>false</computeroutput> </para>
+<simplesect kind="return"><para>true if the update was successful, otherwise false </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_state.h" line="142" column="18"/>
+        <location file="include/endstone/block/block_state.h" line="139" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -326,100 +324,22 @@
     <detaileddescription>
 <para>Unlike <ref refid="classendstone_1_1Block" kindref="compound">Block</ref>, which only one object can exist per coordinate, <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> can exist multiple times for any given <ref refid="classendstone_1_1Block" kindref="compound">Block</ref>. Note that another plugin may change the state of the block, and you will not know, or they may change the block to another type entirely, causing your <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> to become invalid. </para>
     </detaileddescription>
-    <inheritancegraph>
-      <node id="3">
-        <label>endstone::BlockActorState</label>
-        <link refid="classendstone_1_1BlockActorState"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="1">
-        <label>endstone::BlockState</label>
-        <link refid="classendstone_1_1BlockState"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>endstone::Campfire</label>
-        <link refid="classendstone_1_1Campfire"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>endstone::Container</label>
-        <link refid="classendstone_1_1Container"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>endstone::CreatureSpawner</label>
-        <link refid="classendstone_1_1CreatureSpawner"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>endstone::Furnace</label>
-        <link refid="classendstone_1_1Furnace"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>endstone::ItemFrame</label>
-        <link refid="classendstone_1_1ItemFrame"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>endstone::Lectern</label>
-        <link refid="classendstone_1_1Lectern"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>endstone::Object</label>
-        <link refid="classendstone_1_1Object"/>
-      </node>
-      <node id="10">
-        <label>endstone::Sign</label>
-        <link refid="classendstone_1_1Sign"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-    </inheritancegraph>
-    <collaborationgraph>
-      <node id="1">
-        <label>endstone::BlockState</label>
-        <link refid="classendstone_1_1BlockState"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>endstone::Object</label>
-        <link refid="classendstone_1_1Object"/>
-      </node>
-    </collaborationgraph>
-    <location file="include/endstone/block/block_state.h" line="37" column="1" bodyfile="include/endstone/block/block_state.h" bodystart="37" bodyend="143"/>
+    <location file="include/endstone/block/block_state.h" line="34" column="1" bodyfile="include/endstone/block/block_state.h" bodystart="34" bodyend="140"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::BlockState</scope><name>as</name></member>
-      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::BlockState</scope><name>as</name></member>
-      <member refid="classendstone_1_1BlockState_1a810aa69e187b4a5d953aee70f3a1025b" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getBlock</name></member>
-      <member refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getClassInfo</name></member>
-      <member refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getData</name></member>
-      <member refid="classendstone_1_1BlockState_1a761183a7cef8831563b40ca0da0081ed" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getDimension</name></member>
+      <member refid="classendstone_1_1BlockState_1af4b36588a23e8df26ea57425c206265f" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getBlock</name></member>
+      <member refid="classendstone_1_1BlockState_1a18ebe2b1c527ebb7b915157bb2d0c557" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getData</name></member>
+      <member refid="classendstone_1_1BlockState_1a0d30c01fe70f8e5b591a23fe36490738" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1BlockState_1a6f8f4a475c2c955b1a883877d9b4baf5" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getLocation</name></member>
-      <member refid="classendstone_1_1BlockState_1aae3431979452c2b71ba615ecaa110615" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getType</name></member>
+      <member refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getType</name></member>
       <member refid="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getX</name></member>
       <member refid="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getY</name></member>
       <member refid="classendstone_1_1BlockState_1a1d4ccdc3539f2d549ef3d98393bb89af" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>getZ</name></member>
-      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::BlockState</scope><name>is</name></member>
-      <member refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>isInstanceOf</name></member>
       <member refid="classendstone_1_1BlockState_1ac85e292da7159b3835cc3919e68c08c7" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>setData</name></member>
-      <member refid="classendstone_1_1BlockState_1adf633410dbefd527bd7a7e423223de02" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>setType</name></member>
+      <member refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>setType</name></member>
       <member refid="classendstone_1_1BlockState_1aeaca92e63b3fa7bf37eb82e59bb9a45d" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>update</name></member>
       <member refid="classendstone_1_1BlockState_1a4d603b37f4b38df4151ced22c7f78331" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>update</name></member>
       <member refid="classendstone_1_1BlockState_1a6bb9b025f0e02b8ec732e6a74c27b599" prot="public" virt="pure-virtual"><scope>endstone::BlockState</scope><name>update</name></member>
-      <member refid="classendstone_1_1BlockState_1a0f5a2bfe6eb4e93737f1cb9f47b54154" prot="public" virt="non-virtual"><scope>endstone::BlockState</scope><name>~BlockState</name></member>
-      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::BlockState</scope><name>~Object</name></member>
+      <member refid="classendstone_1_1BlockState_1a7e3b8131f58cbb0ba1cd3338d8b90c12" prot="public" virt="virtual"><scope>endstone::BlockState</scope><name>~BlockState</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1PluginManager" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::PluginManager</compoundname>
     <includes refid="plugin__manager_8h" local="no">endstone/plugin/plugin_manager.h</includes>
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="40" column="5"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="39" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a9abdd544558986b3037204b669bd3753" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -25,7 +25,7 @@
         <name>PluginManager</name>
         <qualifiedname>endstone::PluginManager::PluginManager</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1PluginManager" kindref="compound">PluginManager</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> &amp;</type>
+          <type>PluginManager const &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -33,16 +33,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="41" column="5"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="40" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a773e9898c1364422297e68b04877ded6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classendstone_1_1PluginManager" kindref="compound">PluginManager</ref> &amp;</type>
+        <type>PluginManager &amp;</type>
         <definition>PluginManager &amp; endstone::PluginManager::operator=</definition>
         <argsstring>(PluginManager const &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>endstone::PluginManager::operator=</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1PluginManager" kindref="compound">PluginManager</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> &amp;</type>
+          <type>PluginManager const &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="42" column="19"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="41" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a648f03d094a5d49c697c6dbd3a94b9a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -64,10 +64,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="43" column="13"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="42" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ac8aee762e697dfff805f6fcba27d973b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::registerLoader</definition>
         <argsstring>(std::unique_ptr&lt; PluginLoader &gt; loader)=0</argsstring>
         <name>registerLoader</name>
@@ -77,9 +77,9 @@
           <declname>loader</declname>
         </param>
         <briefdescription>
-<para>Registers the specified plugin loader. </para>
         </briefdescription>
         <detaileddescription>
+<para>Registers the specified plugin loader</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>loader</parametername>
@@ -93,23 +93,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="50" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="49" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a156155bc2b7611c66b63822501d3e426" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a156155bc2b7611c66b63822501d3e426" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> *</type>
         <definition>virtual Plugin * endstone::PluginManager::getPlugin</definition>
         <argsstring>(const std::string &amp;name) const =0</argsstring>
         <name>getPlugin</name>
         <qualifiedname>endstone::PluginManager::getPlugin</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> std::string &amp;</type>
+          <type>const std::string &amp;</type>
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Checks if the given plugin is loaded and returns it when applicable. </para>
         </briefdescription>
         <detaileddescription>
-<para>Please note that the name of the plugin is case-sensitive.</para>
+<para>Checks if the given plugin is loaded and returns it when applicable. Please note that the name of the plugin is case-sensitive</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>name</parametername>
@@ -125,41 +124,40 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="60" column="21"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="58" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1aa91ce71b20fd55f651b2a9adad8e1533" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1aa91ce71b20fd55f651b2a9adad8e1533" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> * &gt;</type>
         <definition>virtual std::vector&lt; Plugin * &gt; endstone::PluginManager::getPlugins</definition>
         <argsstring>() const =0</argsstring>
         <name>getPlugins</name>
         <qualifiedname>endstone::PluginManager::getPlugins</qualifiedname>
         <briefdescription>
-<para>Gets a list of all currently loaded plugins. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets a list of all currently loaded plugins</para>
 <para><simplesect kind="return"><para>List of Plugins </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="67" column="26"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="65" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a4727c832fc835f645d111ce008a7c9d0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a4727c832fc835f645d111ce008a7c9d0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::PluginManager::isPluginEnabled</definition>
         <argsstring>(const std::string &amp;name) const =0</argsstring>
         <name>isPluginEnabled</name>
         <qualifiedname>endstone::PluginManager::isPluginEnabled</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> std::string &amp;</type>
+          <type>const std::string &amp;</type>
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Checks if the given plugin is enabled or not. </para>
         </briefdescription>
         <detaileddescription>
-<para>Please note that the name of the plugin is case-sensitive.</para>
+<para>Checks if the given plugin is enabled or not Please note that the name of the plugin is case-sensitive.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>name</parametername>
@@ -175,10 +173,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="77" column="19"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="74" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1af271c20893989ead66a7b2b65d2067fa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1af271c20893989ead66a7b2b65d2067fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
         <definition>virtual bool endstone::PluginManager::isPluginEnabled</definition>
         <argsstring>(Plugin *plugin) const =0</argsstring>
         <name>isPluginEnabled</name>
@@ -188,9 +186,9 @@
           <declname>plugin</declname>
         </param>
         <briefdescription>
-<para>Checks if the given plugin is enabled or not. </para>
         </briefdescription>
         <detaileddescription>
+<para>Checks if the given plugin is enabled or not</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>plugin</parametername>
@@ -206,7 +204,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="85" column="19"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="82" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a7f21fe6870ae38c909691398863ea6e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> *</type>
@@ -219,9 +217,9 @@
           <declname>file</declname>
         </param>
         <briefdescription>
-<para>Loads the plugin in the specified file. </para>
         </briefdescription>
         <detaileddescription>
+<para>Loads the plugin in the specified file</para>
 <para>File must be valid according to the current enabled <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> interfaces</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -238,7 +236,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="95" column="20"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="92" column="20"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a7955f44204bab938fb2647fa717d5405" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> * &gt;</type>
@@ -251,9 +249,9 @@
           <declname>directory</declname>
         </param>
         <briefdescription>
-<para>Loads the plugin contained within the specified directory. </para>
         </briefdescription>
         <detaileddescription>
+<para>Loads the plugin contained within the specified directory</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>directory</parametername>
@@ -269,7 +267,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="103" column="25"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="100" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ae31db542d6a5f82c406bf3e23d6ef2d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> * &gt;</type>
@@ -282,9 +280,9 @@
           <declname>files</declname>
         </param>
         <briefdescription>
-<para>Loads the plugins in the list of the files. </para>
         </briefdescription>
         <detaileddescription>
+<para>Loads the plugins in the list of the files</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>files</parametername>
@@ -300,10 +298,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="111" column="25"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="108" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1aa4ba7ce935f60390b5522a2bdb41a37b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::enablePlugin</definition>
         <argsstring>(Plugin &amp;plugin) const =0</argsstring>
         <name>enablePlugin</name>
@@ -313,10 +311,9 @@
           <declname>plugin</declname>
         </param>
         <briefdescription>
-<para>Enables the specified plugin. </para>
         </briefdescription>
         <detaileddescription>
-<para>Attempting to enable a plugin that is already enabled will have no effect.</para>
+<para>Enables the specified plugin Attempting to enable a plugin that is already enabled will have no effect</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>plugin</parametername>
@@ -330,25 +327,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="120" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="116" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a2f0223eca4a793a2265d943b0d8347f4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::enablePlugins</definition>
         <argsstring>() const =0</argsstring>
         <name>enablePlugins</name>
         <qualifiedname>endstone::PluginManager::enablePlugins</qualifiedname>
         <briefdescription>
-<para>Enable all the loaded plugins. </para>
         </briefdescription>
         <detaileddescription>
+<para>Enable all the loaded plugins </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="125" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="121" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::disablePlugin</definition>
         <argsstring>(Plugin &amp;plugin)=0</argsstring>
         <name>disablePlugin</name>
@@ -358,10 +355,9 @@
           <declname>plugin</declname>
         </param>
         <briefdescription>
-<para>Disables the specified plugin. </para>
         </briefdescription>
         <detaileddescription>
-<para>Attempting to disable a plugin that is not enabled will have no effect.</para>
+<para>Disables the specified plugin Attempting to disable a plugin that is not enabled will have no effect</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>plugin</parametername>
@@ -375,40 +371,40 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="134" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="129" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ab56ff89a7ecf2d6b912f95c77c1508d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::disablePlugins</definition>
         <argsstring>()=0</argsstring>
         <name>disablePlugins</name>
         <qualifiedname>endstone::PluginManager::disablePlugins</qualifiedname>
         <briefdescription>
-<para>Disables all the loaded plugins. </para>
         </briefdescription>
         <detaileddescription>
+<para>Disables all the loaded plugins </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="139" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="134" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::clearPlugins</definition>
         <argsstring>()=0</argsstring>
         <name>clearPlugins</name>
         <qualifiedname>endstone::PluginManager::clearPlugins</qualifiedname>
         <briefdescription>
-<para>Disables and removes all plugins. </para>
         </briefdescription>
         <detaileddescription>
+<para>Disables and removes all plugins </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="144" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="139" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::callEvent</definition>
         <argsstring>(Event &amp;event)=0</argsstring>
         <name>callEvent</name>
@@ -418,9 +414,9 @@
           <declname>event</declname>
         </param>
         <briefdescription>
-<para>Calls an event which will be passed to plugins. </para>
         </briefdescription>
         <detaileddescription>
+<para>Calls an event which will be passed to plugins.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>event</parametername>
@@ -434,10 +430,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="151" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="146" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a3f7b1b0a5e838c7b299a93e12a816ea6" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::registerEvent</definition>
         <argsstring>(std::string event, std::function&lt; void(Event &amp;)&gt; executor, EventPriority priority, Plugin &amp;plugin, bool ignore_cancelled)=0</argsstring>
         <name>registerEvent</name>
@@ -447,7 +443,7 @@
           <declname>event</declname>
         </param>
         <param>
-          <type>std::function&lt; <ref refid="classendstone_1_1Identifier" kindref="compound">void</ref>(<ref refid="classendstone_1_1Event" kindref="compound">Event</ref> &amp;)&gt;</type>
+          <type>std::function&lt; void(<ref refid="classendstone_1_1Event" kindref="compound">Event</ref> &amp;)&gt;</type>
           <declname>executor</declname>
         </param>
         <param>
@@ -459,13 +455,13 @@
           <declname>plugin</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">bool</ref></type>
+          <type>bool</type>
           <declname>ignore_cancelled</declname>
         </param>
         <briefdescription>
-<para>Registers the given event. </para>
         </briefdescription>
         <detaileddescription>
+<para>Registers the given event</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>event</parametername>
@@ -511,11 +507,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="163" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="158" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a9385adab1c50ebe9d50eade00567dfd0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
-        <definition>virtual Nullable&lt; Permission &gt; endstone::PluginManager::getPermission</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a6eec3de712d8eb401cba594c25702a6b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> *</type>
+        <definition>virtual Permission * endstone::PluginManager::getPermission</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>getPermission</name>
         <qualifiedname>endstone::PluginManager::getPermission</qualifiedname>
@@ -524,9 +520,9 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Gets a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> from its fully qualified name. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> from its fully qualified name</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>name</parametername>
@@ -536,28 +532,28 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, or nullptr if none </para>
+<simplesect kind="return"><para><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, or null if none </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="172" column="23"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="167" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
-        <definition>virtual NotNull&lt; Permission &gt; endstone::PluginManager::addPermission</definition>
-        <argsstring>(NotNull&lt; Permission &gt; perm)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ae2ac19f29b0e2d363d749a464dd32750" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
+        <definition>virtual Permission &amp; endstone::PluginManager::addPermission</definition>
+        <argsstring>(std::unique_ptr&lt; Permission &gt; perm)=0</argsstring>
         <name>addPermission</name>
         <qualifiedname>endstone::PluginManager::addPermission</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
+          <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
-<para>Adds a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> to this plugin manager. </para>
         </briefdescription>
         <detaileddescription>
+<para>Adds a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> to this plugin manager.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>perm</parametername>
@@ -567,37 +563,28 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The newly added permission. </para>
+<simplesect kind="return"><para><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, or nullptr if a permission is already defined with the given name of the new permission </para>
 </simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::runtime_error</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if a permission with the same name is already defined. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="181" column="21"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="175" column="24"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a8e228f95cb9ae2fa7691a0bab7a4ab15" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::removePermission</definition>
-        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm)=0</argsstring>
+        <argsstring>(Permission &amp;perm)=0</argsstring>
         <name>removePermission</name>
         <qualifiedname>endstone::PluginManager::removePermission</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
-<para>Removes a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> registration from this plugin manager. </para>
         </briefdescription>
         <detaileddescription>
+<para>Removes a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> registration from this plugin manager.</para>
 <para>If the specified permission does not exist in this plugin manager, nothing will happen. Removing a permission registration will <bold>not</bold> remove the permission from any Permissibles that have it.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -612,10 +599,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="191" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="185" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a88d24d0be87c7a5905c69638c667e324" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::removePermission</definition>
         <argsstring>(std::string name)=0</argsstring>
         <name>removePermission</name>
@@ -625,9 +612,9 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>Removes a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> registration from this plugin manager. </para>
         </briefdescription>
         <detaileddescription>
+<para>Removes a <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> registration from this plugin manager.</para>
 <para>If the specified permission does not exist in this plugin manager, nothing will happen. Removing a permission registration will <bold>not</bold> remove the permission from any Permissibles that have it.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -642,22 +629,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="201" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="195" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a4db90729887a2364ee67c085e368d033" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &gt;</type>
-        <definition>virtual std::vector&lt; NotNull&lt; Permission &gt; &gt; endstone::PluginManager::getDefaultPermissions</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a2a17944a7454c57e59e24d9da35c2603" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> * &gt;</type>
+        <definition>virtual std::vector&lt; Permission * &gt; endstone::PluginManager::getDefaultPermissions</definition>
         <argsstring>(PermissionLevel level) const =0</argsstring>
         <name>getDefaultPermissions</name>
         <qualifiedname>endstone::PluginManager::getDefaultPermissions</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a5f41ada04481978d28d91ff75eac7dbb" kindref="member">PermissionLevel</ref></type>
+          <type>PermissionLevel</type>
           <declname>level</declname>
         </param>
         <briefdescription>
-<para>Gets the default permissions for the given permission level. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets the default permissions for the given permission level</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>level</parametername>
@@ -673,22 +660,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="209" column="26"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="203" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1ad6b67b4bd1227605aa45915ce6c20cf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a6b871de71ea1884cf526b4c5880e732e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::recalculatePermissionDefaults</definition>
-        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm)=0</argsstring>
+        <argsstring>(Permission &amp;perm)=0</argsstring>
         <name>recalculatePermissionDefaults</name>
         <qualifiedname>endstone::PluginManager::recalculatePermissionDefaults</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
-<para>Recalculates the defaults for the given <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>. </para>
         </briefdescription>
         <detaileddescription>
+<para>Recalculates the defaults for the given <computeroutput><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref></computeroutput>.</para>
 <para>This will have no effect if the specified permission is not registered here.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -703,12 +690,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="218" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="212" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a7c911cf61109ca82feec1e34f87e757a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a368d558addb19a455e0616a134a32e51" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::subscribeToPermission</definition>
-        <argsstring>(std::string permission, const NotNull&lt; Permissible &gt; &amp;permissible)=0</argsstring>
+        <argsstring>(std::string permission, Permissible &amp;permissible)=0</argsstring>
         <name>subscribeToPermission</name>
         <qualifiedname>endstone::PluginManager::subscribeToPermission</qualifiedname>
         <param>
@@ -716,14 +703,13 @@
           <declname>permission</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
           <declname>permissible</declname>
         </param>
         <briefdescription>
-<para>Subscribes the given <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> for information about the requested <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, by name. </para>
         </briefdescription>
         <detaileddescription>
-<para>If the specified <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> changes in any form, the <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> will be asked to recalculate.</para>
+<para>Subscribes the given <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> for information about the requested <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, by name. If the specified <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> changes in any form, the <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> will be asked to recalculate.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>permission</parametername>
@@ -745,12 +731,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="227" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="221" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a2c0eb7387cc5d0d1a1b02ea00558a9f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a701f8e4b82cf233b04a0aeb5f9fba330" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::unsubscribeFromPermission</definition>
-        <argsstring>(std::string permission, const NotNull&lt; Permissible &gt; &amp;permissible)=0</argsstring>
+        <argsstring>(std::string permission, Permissible &amp;permissible)=0</argsstring>
         <name>unsubscribeFromPermission</name>
         <qualifiedname>endstone::PluginManager::unsubscribeFromPermission</qualifiedname>
         <param>
@@ -758,13 +744,13 @@
           <declname>permission</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
           <declname>permissible</declname>
         </param>
         <briefdescription>
-<para>Unsubscribes the given <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> for information about the requested <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, by name. </para>
         </briefdescription>
         <detaileddescription>
+<para>Unsubscribes the given <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> for information about the requested <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, by name.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>permission</parametername>
@@ -786,11 +772,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="235" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="229" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a6866cdd9b939a37c1fc8e7b7eff1cbc1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &gt;</type>
-        <definition>virtual std::unordered_set&lt; NotNull&lt; Permissible &gt; &gt; endstone::PluginManager::getPermissionSubscriptions</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a51aaf24ca653d67c3ea010637ecca94d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> * &gt;</type>
+        <definition>virtual std::unordered_set&lt; Permissible * &gt; endstone::PluginManager::getPermissionSubscriptions</definition>
         <argsstring>(std::string permission) const =0</argsstring>
         <name>getPermissionSubscriptions</name>
         <qualifiedname>endstone::PluginManager::getPermissionSubscriptions</qualifiedname>
@@ -799,9 +785,9 @@
           <declname>permission</declname>
         </param>
         <briefdescription>
-<para>Gets a set containing all subscribed Permissibles to the given permission, by name. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets a set containing all subscribed Permissibles to the given permission, by name</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>permission</parametername>
@@ -817,26 +803,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="243" column="33"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="237" column="33"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a0faf9815856e1fb7f5ca1106f0ad3549" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ad6f9c928e31f02639e0f2bc39a97bd96" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::subscribeToDefaultPerms</definition>
-        <argsstring>(PermissionLevel level, const NotNull&lt; Permissible &gt; &amp;permissible)=0</argsstring>
+        <argsstring>(PermissionLevel level, Permissible &amp;permissible)=0</argsstring>
         <name>subscribeToDefaultPerms</name>
         <qualifiedname>endstone::PluginManager::subscribeToDefaultPerms</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a5f41ada04481978d28d91ff75eac7dbb" kindref="member">PermissionLevel</ref></type>
+          <type>PermissionLevel</type>
           <declname>level</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
           <declname>permissible</declname>
         </param>
         <briefdescription>
-<para>Subscribes to the given Default permissions by permission level. </para>
         </briefdescription>
         <detaileddescription>
+<para>Subscribes to the given Default permissions by permission level</para>
 <para>If the specified defaults change in any form, the <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> will be asked to recalculate.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -859,26 +845,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="254" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="248" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a171610336ee51de11fe3d5ca31f1ba5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">void</ref></type>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a933fe9395fb93db5bcad5e687523ccbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
         <definition>virtual void endstone::PluginManager::unsubscribeFromDefaultPerms</definition>
-        <argsstring>(PermissionLevel level, const NotNull&lt; Permissible &gt; &amp;permissible)=0</argsstring>
+        <argsstring>(PermissionLevel level, Permissible &amp;permissible)=0</argsstring>
         <name>unsubscribeFromDefaultPerms</name>
         <qualifiedname>endstone::PluginManager::unsubscribeFromDefaultPerms</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a5f41ada04481978d28d91ff75eac7dbb" kindref="member">PermissionLevel</ref></type>
+          <type>PermissionLevel</type>
           <declname>level</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">const</ref> <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &amp;</type>
+          <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
           <declname>permissible</declname>
         </param>
         <briefdescription>
-<para>Unsubscribes from the given Default permissions by permission level. </para>
         </briefdescription>
         <detaileddescription>
+<para>Unsubscribes from the given Default permissions by permission level</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>level</parametername>
@@ -900,22 +886,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="262" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="256" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a7c1d3d6a56e07fd2712e3116e111f409" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &gt;</type>
-        <definition>virtual std::unordered_set&lt; NotNull&lt; Permissible &gt; &gt; endstone::PluginManager::getDefaultPermSubscriptions</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a9a414d170b547bce47ac00933a4f1020" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> * &gt;</type>
+        <definition>virtual std::unordered_set&lt; Permissible * &gt; endstone::PluginManager::getDefaultPermSubscriptions</definition>
         <argsstring>(PermissionLevel level) const =0</argsstring>
         <name>getDefaultPermSubscriptions</name>
         <qualifiedname>endstone::PluginManager::getDefaultPermSubscriptions</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a5f41ada04481978d28d91ff75eac7dbb" kindref="member">PermissionLevel</ref></type>
+          <type>PermissionLevel</type>
           <declname>level</declname>
         </param>
         <briefdescription>
-<para>Gets a set containing all subscribed Permissibles to the given default list, by permission level. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets a set containing all subscribed Permissibles to the given default list, by permission level</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>level</parametername>
@@ -931,18 +917,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="270" column="33"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="264" column="33"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a499766613cee4377253908fe911d88e0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &gt;</type>
-        <definition>virtual std::unordered_set&lt; NotNull&lt; Permission &gt; &gt; endstone::PluginManager::getPermissions</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ad2545d188bff41477fe3fd5264251cfc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> * &gt;</type>
+        <definition>virtual std::unordered_set&lt; Permission * &gt; endstone::PluginManager::getPermissions</definition>
         <argsstring>() const =0</argsstring>
         <name>getPermissions</name>
         <qualifiedname>endstone::PluginManager::getPermissions</qualifiedname>
         <briefdescription>
-<para>Gets a set of all registered permissions. </para>
         </briefdescription>
         <detaileddescription>
+<para>Gets a set of all registered permissions.</para>
 <para>This set is a copy and will not be modified live.</para>
 <para><simplesect kind="return"><para>Set containing all current registered permissions </para>
 </simplesect>
@@ -950,7 +936,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="280" column="33"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="274" column="33"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -958,20 +944,20 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/plugin/plugin_manager.h" line="38" column="1" bodyfile="include/endstone/plugin/plugin_manager.h" bodystart="38" bodyend="281"/>
+    <location file="include/endstone/plugin/plugin_manager.h" line="37" column="1" bodyfile="include/endstone/plugin/plugin_manager.h" bodystart="37" bodyend="275"/>
     <listofallmembers>
-      <member refid="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1ae2ac19f29b0e2d363d749a464dd32750" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>callEvent</name></member>
       <member refid="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>clearPlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1ab56ff89a7ecf2d6b912f95c77c1508d9" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1aa4ba7ce935f60390b5522a2bdb41a37b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1a2f0223eca4a793a2265d943b0d8347f4" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugins</name></member>
-      <member refid="classendstone_1_1PluginManager_1a4db90729887a2364ee67c085e368d033" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermissions</name></member>
-      <member refid="classendstone_1_1PluginManager_1a7c1d3d6a56e07fd2712e3116e111f409" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermSubscriptions</name></member>
-      <member refid="classendstone_1_1PluginManager_1a9385adab1c50ebe9d50eade00567dfd0" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermission</name></member>
-      <member refid="classendstone_1_1PluginManager_1a499766613cee4377253908fe911d88e0" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissions</name></member>
-      <member refid="classendstone_1_1PluginManager_1a6866cdd9b939a37c1fc8e7b7eff1cbc1" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissionSubscriptions</name></member>
+      <member refid="classendstone_1_1PluginManager_1a2a17944a7454c57e59e24d9da35c2603" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermissions</name></member>
+      <member refid="classendstone_1_1PluginManager_1a9a414d170b547bce47ac00933a4f1020" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermSubscriptions</name></member>
+      <member refid="classendstone_1_1PluginManager_1a6eec3de712d8eb401cba594c25702a6b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1ad2545d188bff41477fe3fd5264251cfc" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissions</name></member>
+      <member refid="classendstone_1_1PluginManager_1a51aaf24ca653d67c3ea010637ecca94d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissionSubscriptions</name></member>
       <member refid="classendstone_1_1PluginManager_1a156155bc2b7611c66b63822501d3e426" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1aa91ce71b20fd55f651b2a9adad8e1533" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a4727c832fc835f645d111ce008a7c9d0" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>isPluginEnabled</name></member>
@@ -982,15 +968,15 @@
       <member refid="classendstone_1_1PluginManager_1a773e9898c1364422297e68b04877ded6" prot="public" virt="non-virtual"><scope>endstone::PluginManager</scope><name>operator=</name></member>
       <member refid="classendstone_1_1PluginManager_1a281ccb3de8a92c07a4e29f7ad2156424" prot="public" virt="non-virtual"><scope>endstone::PluginManager</scope><name>PluginManager</name></member>
       <member refid="classendstone_1_1PluginManager_1a9abdd544558986b3037204b669bd3753" prot="public" virt="non-virtual"><scope>endstone::PluginManager</scope><name>PluginManager</name></member>
-      <member refid="classendstone_1_1PluginManager_1ad6b67b4bd1227605aa45915ce6c20cf7" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>recalculatePermissionDefaults</name></member>
+      <member refid="classendstone_1_1PluginManager_1a6b871de71ea1884cf526b4c5880e732e" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>recalculatePermissionDefaults</name></member>
       <member refid="classendstone_1_1PluginManager_1a3f7b1b0a5e838c7b299a93e12a816ea6" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>registerEvent</name></member>
       <member refid="classendstone_1_1PluginManager_1ac8aee762e697dfff805f6fcba27d973b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>registerLoader</name></member>
-      <member refid="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>removePermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1a8e228f95cb9ae2fa7691a0bab7a4ab15" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>removePermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a88d24d0be87c7a5905c69638c667e324" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>removePermission</name></member>
-      <member refid="classendstone_1_1PluginManager_1a0faf9815856e1fb7f5ca1106f0ad3549" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>subscribeToDefaultPerms</name></member>
-      <member refid="classendstone_1_1PluginManager_1a7c911cf61109ca82feec1e34f87e757a" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>subscribeToPermission</name></member>
-      <member refid="classendstone_1_1PluginManager_1a171610336ee51de11fe3d5ca31f1ba5b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>unsubscribeFromDefaultPerms</name></member>
-      <member refid="classendstone_1_1PluginManager_1a2c0eb7387cc5d0d1a1b02ea00558a9f5" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>unsubscribeFromPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1ad6f9c928e31f02639e0f2bc39a97bd96" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>subscribeToDefaultPerms</name></member>
+      <member refid="classendstone_1_1PluginManager_1a368d558addb19a455e0616a134a32e51" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>subscribeToPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1a933fe9395fb93db5bcad5e687523ccbc" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>unsubscribeFromDefaultPerms</name></member>
+      <member refid="classendstone_1_1PluginManager_1a701f8e4b82cf233b04a0aeb5f9fba330" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>unsubscribeFromPermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a648f03d094a5d49c697c6dbd3a94b9a8" prot="public" virt="virtual"><scope>endstone::PluginManager</scope><name>~PluginManager</name></member>
     </listofallmembers>
   </compounddef>

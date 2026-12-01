@@ -1,28 +1,27 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1ItemType" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::ItemType</compoundname>
     <basecompoundref refid="classendstone_1_1Registry_1_1Type" prot="public" virt="non-virtual">endstone::Registry&lt; T &gt;::Type</basecompoundref>
-    <includes refid="item__type_8h" local="no">endstone/inventory/item_type.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classendstone_1_1ItemType_1aee73c12bf0391b460432889b55496e59" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">constexpr</ref> <ref refid="classendstone_1_1Identifier" kindref="compound">auto</ref></type>
-        <definition>constexpr auto endstone::ItemType::Air</definition>
+        <type>auto</type>
+        <definition>auto endstone::ItemType::Air</definition>
         <argsstring></argsstring>
         <name>Air</name>
         <qualifiedname>endstone::ItemType::Air</qualifiedname>
-        <initializer>= <ref refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" kindref="member">ItemTypeId::minecraft</ref>(&quot;air&quot;)</initializer>
+        <initializer>= ItemTypeId::minecraft(&quot;air&quot;)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="30" column="27" bodyfile="include/endstone/inventory/item_type.h" bodystart="30" bodyend="-1"/>
+        <location file="include/endstone/inventory/item_type.h" line="27" column="27" bodyfile="include/endstone/inventory/item_type.h" bodystart="27" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1ItemType_1a1218189315a2083b2d08228fff42fa71" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1ItemType_1a1218189315a2083b2d08228fff42fa71" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
         <definition>std::string endstone::ItemType::getTranslationKey</definition>
         <argsstring>() const override=0</argsstring>
@@ -39,16 +38,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="37" column="18"/>
+        <location file="include/endstone/inventory/item_type.h" line="36" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ItemType_1a56354993700b0b0b130b2c891400c264" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1ItemType_1a56354993700b0b0b130b2c891400c264" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
         <definition>virtual std::string endstone::ItemType::getTranslationKey</definition>
         <argsstring>(int data) const =0</argsstring>
         <name>getTranslationKey</name>
         <qualifiedname>endstone::ItemType::getTranslationKey</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+          <type>int</type>
           <declname>data</declname>
         </param>
         <briefdescription>
@@ -70,10 +69,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="46" column="26"/>
+        <location file="include/endstone/inventory/item_type.h" line="45" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ItemType_1a0ed5eae24345de2c756b00eb6da0cdb9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1ItemType_1a0ed5eae24345de2c756b00eb6da0cdb9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>int</type>
         <definition>virtual int endstone::ItemType::getMaxStackSize</definition>
         <argsstring>() const =0</argsstring>
         <name>getMaxStackSize</name>
@@ -88,10 +87,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="53" column="18"/>
+        <location file="include/endstone/inventory/item_type.h" line="52" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ItemType_1ad6e45d72ee92f575f9913674f3beacd9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+      <memberdef kind="function" id="classendstone_1_1ItemType_1ad6e45d72ee92f575f9913674f3beacd9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>int</type>
         <definition>virtual int endstone::ItemType::getMaxDurability</definition>
         <argsstring>() const =0</argsstring>
         <name>getMaxDurability</name>
@@ -106,9 +105,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="60" column="18"/>
+        <location file="include/endstone/inventory/item_type.h" line="59" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ItemType_1afc38f163e45fb047c3f66d93131838eb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1ItemType_1afc38f163e45fb047c3f66d93131838eb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
         <definition>virtual ItemStack endstone::ItemType::createItemStack</definition>
         <argsstring>() const =0</argsstring>
@@ -124,16 +123,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="67" column="24"/>
+        <location file="include/endstone/inventory/item_type.h" line="66" column="24"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ItemType_1ae41d77467211c50202ccfc4b01e2a633" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1ItemType_1ae41d77467211c50202ccfc4b01e2a633" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
         <definition>virtual ItemStack endstone::ItemType::createItemStack</definition>
         <argsstring>(int amount) const =0</argsstring>
         <name>createItemStack</name>
         <qualifiedname>endstone::ItemType::createItemStack</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">int</ref></type>
+          <type>int</type>
           <declname>amount</declname>
         </param>
         <briefdescription>
@@ -155,11 +154,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="75" column="24"/>
+        <location file="include/endstone/inventory/item_type.h" line="74" column="24"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Represents an item type. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
@@ -187,7 +185,7 @@
         <link refid="classendstone_1_1Registry_1_1Type"/>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/inventory/item_type.h" line="28" column="1" bodyfile="include/endstone/inventory/item_type.h" bodystart="28" bodyend="76"/>
+    <location file="include/endstone/inventory/item_type.h" line="25" column="1" bodyfile="include/endstone/inventory/item_type.h" bodystart="25" bodyend="75"/>
     <listofallmembers>
       <member refid="classendstone_1_1ItemType_1aee73c12bf0391b460432889b55496e59" prot="public" virt="non-virtual"><scope>endstone::ItemType</scope><name>Air</name></member>
       <member refid="classendstone_1_1ItemType_1afc38f163e45fb047c3f66d93131838eb" prot="public" virt="pure-virtual"><scope>endstone::ItemType</scope><name>createItemStack</name></member>

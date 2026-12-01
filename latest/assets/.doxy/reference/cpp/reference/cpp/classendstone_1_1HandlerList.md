@@ -8,7 +8,7 @@
 
 
 
-_A list of event handlers._ [More...](#detailed-description)
+_A list of event handlers. Should be instantiated on a per-event basis._ 
 
 * `#include <endstone/event/handler_list.h>`
 
@@ -53,11 +53,10 @@ _A list of event handlers._ [More...](#detailed-description)
 | Type | Name |
 | ---: | :--- |
 |   | [**HandlerList**](#function-handlerlist) (std::string event) <br> |
-|  [**bool**](classendstone_1_1Identifier.md) | [**empty**](#function-empty) () const<br>_Checks whether this handler list has no registered handler._  |
-|  std::vector&lt; [**EventHandler**](classendstone_1_1EventHandler.md) \* &gt; | [**getHandlers**](#function-gethandlers) () const<br>_Get the baked registered handlers associated with this handler list._  |
-|  [**EventHandler**](classendstone_1_1EventHandler.md) \* | [**registerHandler**](#function-registerhandler) (std::unique\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; handler) <br>_Register a new handler._  |
-|  [**void**](classendstone_1_1Identifier.md) | [**unregister**](#function-unregister-12) ([**const**](classendstone_1_1Identifier.md) [**EventHandler**](classendstone_1_1EventHandler.md) & handler) <br>_Remove a handler from a specific order slot._  |
-|  [**void**](classendstone_1_1Identifier.md) | [**unregister**](#function-unregister-22) ([**const**](classendstone_1_1Identifier.md) [**Plugin**](classendstone_1_1Plugin.md) & plugin) <br>_Remove a specific plugin's handlers from this handler._  |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**getHandlers**](#function-gethandlers) () const<br> |
+|  std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; | [**registerHandler**](#function-registerhandler) (const std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; & handler) <br> |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-12) (const [**EventHandler**](classendstone_1_1EventHandler.md) & handler) <br> |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-22) (const [**Plugin**](classendstone_1_1Plugin.md) & plugin) <br> |
 
 
 
@@ -86,18 +85,12 @@ _A list of event handlers._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-|  [**void**](classendstone_1_1Identifier.md) | [**bake**](#function-bake) () const<br> |
+|  void | [**bake**](#function-bake) () const<br> |
+|  void | [**dropBaked**](#function-dropbaked) (std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; & removed) <br> |
 
 
 
 
-## Detailed Description
-
-
-Should be instantiated on a per-event basis. 
-
-
-    
 ## Public Functions Documentation
 
 
@@ -118,38 +111,15 @@ inline explicit endstone::HandlerList::HandlerList (
 
 
 
-### function empty 
-
-_Checks whether this handler list has no registered handler._ 
-```C++
-inline bool endstone::HandlerList::empty () const
-```
-
-
-
-
-
-**Returns:**
-
-`true` if nothing is listening for this event 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function getHandlers 
 
-_Get the baked registered handlers associated with this handler list._ 
 ```C++
-inline std::vector< EventHandler * > endstone::HandlerList::getHandlers () const
+inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::getHandlers () const
 ```
 
+
+
+Get the baked registered handlers associated with this handler list
 
 
 
@@ -170,13 +140,15 @@ the array of registered handlers
 
 ### function registerHandler 
 
-_Register a new handler._ 
 ```C++
-inline EventHandler * endstone::HandlerList::registerHandler (
-    std::unique_ptr< EventHandler > handler
+inline std::shared_ptr< EventHandler > endstone::HandlerList::registerHandler (
+    const std::shared_ptr< EventHandler > & handler
 ) 
 ```
 
+
+
+Register a new handler
 
 
 
@@ -190,7 +162,7 @@ inline EventHandler * endstone::HandlerList::registerHandler (
 
 **Returns:**
 
-the pointer to the registered handler 
+the registered handler, or nullptr if it handles a different event 
 
 
 
@@ -204,13 +176,15 @@ the pointer to the registered handler
 
 ### function unregister [1/2]
 
-_Remove a handler from a specific order slot._ 
 ```C++
-inline void endstone::HandlerList::unregister (
-    const  EventHandler & handler
+inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
+    const EventHandler & handler
 ) 
 ```
 
+
+
+Remove a handler from a specific order slot
 
 
 
@@ -219,6 +193,13 @@ inline void endstone::HandlerList::unregister (
 
 
 * `handler` [**Event**](classendstone_1_1Event.md) handler to remove 
+
+
+
+**Returns:**
+
+the handlers this list no longer holds, for the caller to release once it holds no lock 
+
 
 
 
@@ -231,13 +212,15 @@ inline void endstone::HandlerList::unregister (
 
 ### function unregister [2/2]
 
-_Remove a specific plugin's handlers from this handler._ 
 ```C++
-inline void endstone::HandlerList::unregister (
-    const  Plugin & plugin
+inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
+    const Plugin & plugin
 ) 
 ```
 
+
+
+Remove a specific plugin's handlers from this handler
 
 
 
@@ -246,6 +229,13 @@ inline void endstone::HandlerList::unregister (
 
 
 * `plugin` [**Plugin**](classendstone_1_1Plugin.md) to remove 
+
+
+
+**Returns:**
+
+the handlers this list no longer holds, for the caller to release once it holds no lock 
+
 
 
 
@@ -262,6 +252,21 @@ inline void endstone::HandlerList::unregister (
 
 ```C++
 inline void endstone::HandlerList::bake () const
+```
+
+
+
+
+<hr>
+
+
+
+### function dropBaked 
+
+```C++
+inline void endstone::HandlerList::dropBaked (
+    std::vector< std::shared_ptr< EventHandler > > & removed
+) 
 ```
 
 

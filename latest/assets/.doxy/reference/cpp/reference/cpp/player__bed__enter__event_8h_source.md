@@ -32,11 +32,12 @@ namespace endstone {
 
 class PlayerBedEnterEvent : public Cancellable<PlayerEvent> {
 public:
-    ENDSTONE_EVENT(PlayerBedEnterEvent);
-    explicit PlayerBedEnterEvent(const NotNull<Player> &player, Block &bed) : Cancellable(player), bed_(bed) {}
+    ENDSTONE_EVENT(PlayerBedEnterEvent)
+
+    explicit PlayerBedEnterEvent(Player &player, Block &bed) : Cancellable(player), bed_(bed) {}
 
     // /**
-    //  * Represents the default possible outcomes of this event.
+    //  * @brief Represents the default possible outcomes of this event.
     //  */
     // enum class BedEnterResult : int {
     //     /**
@@ -71,7 +72,7 @@ public:
     // }
 
     // /**
-    //  * This describes the default outcome of this event.
+    //  * @brief This describes the default outcome of this event.
     //  *
     //  * @return The bed enter result representing the default outcome of this event
     //  */
@@ -81,7 +82,7 @@ public:
     // }
     //
     // /**
-    //  * This controls the action to take with the bed that was clicked on.
+    //  * @brief This controls the action to take with the bed that was clicked on.
     //  *
     //  * @return the action to take with the interacted bed
     //  */
@@ -91,7 +92,7 @@ public:
     // }
     //
     // /**
-    //  * Sets the action to take with the interacted bed.
+    //  * @brief Sets the action to take with the interacted bed.
     //  *
     //  * - Result::Allow will result in the player sleeping, regardless of the default outcome described by
     //  * getBedEnterResult().
@@ -106,7 +107,7 @@ public:
     // }
     //
     // /**
-    //  * Gets the cancellation state of this event. Set to true if you want to prevent the player from sleeping.
+    //  * @brief Gets the cancellation state of this event. Set to true if you want to prevent the player from sleeping.
     //  *
     //  * @note Canceling the event has the same effect as setting useBed() to Result::Deny.
     //  *
@@ -119,7 +120,7 @@ public:
     // }
     //
     // /**
-    //  * Sets the cancellation state of this event. A canceled event will not be executed in the server, but
+    //  * @brief Sets the cancellation state of this event. A canceled event will not be executed in the server, but
     //  will
     //  * still pass to other plugins.
     //  *

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structstd_1_1formatter_3_01endstone_1_1nbt_1_1escape__view_01_4" kind="struct" language="C++" prot="public">
     <compoundname>std::formatter&lt; endstone::nbt::escape_view &gt;</compoundname>
     <basecompoundref prot="public" virt="non-virtual">std::formatter&lt; std::string_view &gt;</basecompoundref>
@@ -18,7 +18,7 @@
         <name>format</name>
         <qualifiedname>std::formatter&lt; endstone::nbt::escape_view &gt;::format</qualifiedname>
         <param>
-          <type>const endstone::nbt::escape_view &amp;</type>
+          <type>const <ref refid="structendstone_1_1nbt_1_1escape__view" kindref="compound">endstone::nbt::escape_view</ref> &amp;</type>
           <declname>v</declname>
         </param>
         <param>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/nbt/tag.h" line="878" column="10" bodyfile="include/endstone/nbt/tag.h" bodystart="878" bodyend="927"/>
+        <location file="include/endstone/nbt/tag.h" line="712" column="10" bodyfile="include/endstone/nbt/tag.h" bodystart="712" bodyend="761"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -60,7 +60,7 @@
         <label>std::formatter&lt; std::string_view &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/nbt/tag.h" line="876" column="1" bodyfile="include/endstone/nbt/tag.h" bodystart="876" bodyend="928"/>
+    <location file="include/endstone/nbt/tag.h" line="710" column="1" bodyfile="include/endstone/nbt/tag.h" bodystart="710" bodyend="762"/>
     <listofallmembers>
       <member refid="structstd_1_1formatter_3_01endstone_1_1nbt_1_1escape__view_01_4_1a20b5daea40ba28c88c9072c5dc133b76" prot="public" virt="non-virtual"><scope>std::formatter&lt; endstone::nbt::escape_view &gt;</scope><name>format</name></member>
     </listofallmembers>
