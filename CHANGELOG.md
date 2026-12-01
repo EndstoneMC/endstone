@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
 - Added `CommandMap::registerCommand<T>(args...)` to construct and register a command in one call.
+- Added the console-only `/restart` command, which stops the server and starts it again when it was launched with the `endstone` command.
 
 ### Changed
 

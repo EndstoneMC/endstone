@@ -36,6 +36,7 @@
 #include "endstone/core/command/defaults/pardon_ip_command.h"
 #include "endstone/core/command/defaults/plugins_command.h"
 #include "endstone/core/command/defaults/reload_command.h"
+#include "endstone/core/command/defaults/restart_command.h"
 #include "endstone/core/command/defaults/seed_command.h"
 #include "endstone/core/command/defaults/status_command.h"
 #include "endstone/core/command/defaults/version_command.h"
@@ -222,6 +223,7 @@ void EndstoneCommandMap::setDefaultCommands()
     registerCommand<PardonIpCommand>();
     registerCommand<PluginsCommand>();
     registerCommand<ReloadCommand>();
+    registerCommand<RestartCommand>();
     registerCommand<SeedCommand>();
     registerCommand<StatusCommand>();
     registerCommand<VersionCommand>();
