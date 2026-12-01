@@ -16,16 +16,21 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cctype>
+#include <charconv>
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <format>
 #include <fstream>
 #include <iostream>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <ranges>
 #include <regex>
 #include <sstream>
+#include <system_error>
 #include <thread>
 #include <unordered_map>
 #include <unordered_set>
@@ -180,6 +185,46 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
         endgate_enabled_ = tbl.at_path("proxies.endgate.enabled").value_or(false);
         endgate_forwarding_key_file_ =
             tbl.at_path("proxies.endgate.forwarding-key-file").value_or(endgate_forwarding_key_file_);
+
+        const auto parse_limit = [this](const toml::node &node, const std::string &name) -> std::optional<PacketLimit> {
+            const auto *limit = node.as_table();
+            const auto interval = limit ? (*limit)["interval"].value<double>() : std::nullopt;
+            const auto rate = limit ? (*limit)["max-packet-rate"].value<double>() : std::nullopt;
+            auto action = limit ? (*limit)["action"].value_or(std::string{"KICK"}) : std::string{};
+            std::ranges::transform(action, action.begin(), [](unsigned char c) { return std::toupper(c); });
+            if (!interval || !rate || !std::isfinite(*interval) || !std::isfinite(*rate) || *interval > 1.0e9 ||
+                (action != "KICK" && action != "DROP")) {
+                getLogger().error("Ignoring packet-limiter {}: it needs a finite interval of at most 1e9 seconds, a "
+                                  "finite max-packet-rate and an action of KICK or DROP.",
+                                  name);
+                return std::nullopt;
+            }
+            return PacketLimit{*interval, *rate, action == "KICK"};
+        };
+
+        if (const auto *limiter = tbl["packet-limiter"].as_table()) {
+            packet_limiter_.kick_message = (*limiter)["kick-message"].value_or(packet_limiter_.kick_message);
+            if (const auto *all = (*limiter)["all-packets"].as_table()) {
+                if (const auto limit = parse_limit(*all, "all-packets")) {
+                    packet_limiter_.all_packets = {limit->interval, limit->max_packet_rate, true};
+                }
+            }
+            if (const auto *overrides = (*limiter)["overrides"].as_table()) {
+                packet_limiter_.overrides.clear();
+                for (const auto &[key, value] : *overrides) {
+                    int packet_id = 0;
+                    const auto name = std::string{key.str()};
+                    const auto *end = name.data() + name.size();
+                    if (const auto [ptr, ec] = std::from_chars(name.data(), end, packet_id);
+                        ec != std::errc{} || ptr != end) {
+                        getLogger().error("Ignoring packet-limiter override {}: it is not a packet id.", name);
+                    }
+                    else if (const auto limit = parse_limit(value, name)) {
+                        packet_limiter_.overrides[packet_id] = *limit;
+                    }
+                }
+            }
+        }
     }
     catch (const toml::parse_error &err) {
         EndstoneServer::getLogger().error("Failed to parse config file: {}", err.what());
@@ -380,6 +425,11 @@ bool EndstoneServer::isEndgateEnabled() const
 const std::string &EndstoneServer::getEndgateForwardingKey() const
 {
     return endgate_forwarding_key_;
+}
+
+const PacketLimiter &EndstoneServer::getPacketLimiter() const
+{
+    return packet_limiter_;
 }
 
 void EndstoneServer::loadResourcePacks()

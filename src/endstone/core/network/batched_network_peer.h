@@ -15,16 +15,20 @@
 #pragma once
 
 #include <array>
+#include <cstdint>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 
 #include "bedrock/common_types.h"
 #include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/network/batched_network_peer.h"
 #include "bedrock/network/network_identifier.h"
 #include "bedrock/shared_constants.h"
+#include "endstone/core/network/intervalled_counter.h"
 
 namespace endstone::core {
 
@@ -48,10 +52,16 @@ private:
     [[nodiscard]] DataStatus readPacket(std::string &out_data, const PacketRecvTimepointPtr &timepoint_ptr);
     [[nodiscard]] ::BatchedNetworkPeer &batchingPeer();
     [[nodiscard]] EndstonePlayer *getPlayer(SubClientId sub_id);
+    [[nodiscard]] bool isAllowed(std::optional<std::uint32_t> raw_header);
+    void killForPacketSpam(const std::string &packet, SubClientId sub_id);
+    void disconnect(const std::string &message);
 
     NetworkIdentifier id_;
     std::shared_ptr<::BatchedNetworkPeer> async_peer_;
     std::array<WeakEntityRef, SharedConstants::NetworkMaxSubClients> players_;
+    std::optional<IntervalledCounter> all_packet_counts_;
+    std::unordered_map<int, IntervalledCounter> packet_specific_limits_;
+    bool stop_reading_packets_ = false;
 };
 
 }  // namespace endstone::core

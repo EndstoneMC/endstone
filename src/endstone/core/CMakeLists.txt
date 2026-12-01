@@ -88,6 +88,7 @@ add_library(endstone_core
         network/data_packet.cpp
         network/http_server.cpp
         network/http_signaling_server.cpp
+        network/intervalled_counter.cpp
         network/nethernet_address_cache.cpp
         permissions/default_permissions.cpp
         permissions/permissible_base.cpp

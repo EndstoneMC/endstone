@@ -14,8 +14,11 @@
 
 #include "endstone/core/network/batched_network_peer.h"
 
+#include <chrono>
 #include <cstdint>
+#include <format>
 #include <limits>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -170,6 +173,10 @@ EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id, std
     sent_packets_ = 0;
     async_enabled_ = false;
     async_peer_->async_enabled_ = true;
+
+    if (const auto &limit = EndstoneServer::getInstance().getPacketLimiter().all_packets; limit.isEnabled()) {
+        all_packet_counts_.emplace(static_cast<std::int64_t>(limit.interval * 1.0e9));
+    }
 }
 
 void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability /*reliability*/,
@@ -354,39 +361,107 @@ void EndstoneBatchedNetworkPeer::writePacket(std::string_view data, Compressibil
 NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_data,
                                                                const PacketRecvTimepointPtr &timepoint_ptr)
 {
-    if (incoming_data_->getUnreadLength() == 0) {
-        if (const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
-            status != DataStatus::HasData) {
-            return status;
+    while (!stop_reading_packets_) {
+        if (incoming_data_->getUnreadLength() == 0) {
+            if (const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
+                status != DataStatus::HasData) {
+                return status;
+            }
+            if (incoming_data_buffer_.empty()) {
+                return DataStatus::BrokenData;
+            }
+            incoming_data_.emplace(incoming_data_buffer_, false);
         }
-        if (incoming_data_buffer_.empty()) {
+
+        auto status = DataStatus::NoData;
+        if (incoming_data_->getUnreadLength() != 0) {
+            out_data.clear();
+            if (const auto length = incoming_data_->getUnsignedVarInt().discardError()) {
+                const auto start = incoming_data_->getReadPointer();
+                if (length.value() > incoming_data_->getUnreadLength()) {
+                    incoming_data_->setReadPointer(incoming_data_->getLength());
+                }
+                else {
+                    out_data.assign(incoming_data_->getView().substr(start, length.value()));
+                    incoming_data_->setReadPointer(start + length.value());
+                }
+            }
+            status = DataStatus::HasData;
+        }
+
+        if (incoming_data_->hasOverflowed()) {
+            incoming_data_buffer_.clear();
+            incoming_data_.emplace(incoming_data_buffer_, false);
             return DataStatus::BrokenData;
         }
-        incoming_data_.emplace(incoming_data_buffer_, false);
-    }
 
-    auto status = DataStatus::NoData;
-    if (incoming_data_->getUnreadLength() != 0) {
-        out_data.clear();
-        if (const auto length = incoming_data_->getUnsignedVarInt().discardError()) {
-            const auto start = incoming_data_->getReadPointer();
-            if (length.value() > incoming_data_->getUnreadLength()) {
-                incoming_data_->setReadPointer(incoming_data_->getLength());
-            }
-            else {
-                out_data.assign(incoming_data_->getView().substr(start, length.value()));
-                incoming_data_->setReadPointer(start + length.value());
+        if (status == DataStatus::HasData) {
+            ReadOnlyBinaryStream stream(out_data, false);
+            const auto raw_header = stream.getUnsignedVarInt().discardError();
+            if (!isAllowed(raw_header ? std::optional{raw_header.value()} : std::nullopt)) {
+                continue;
             }
         }
-        status = DataStatus::HasData;
+        return status;
+    }
+    return DataStatus::NoData;
+}
+
+bool EndstoneBatchedNetworkPeer::isAllowed(const std::optional<std::uint32_t> raw_header)
+{
+    const auto &limiter = EndstoneServer::getInstance().getPacketLimiter();
+    const auto time =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count();
+    const auto header = raw_header ? std::optional{PacketHeader::fromRaw(*raw_header)} : std::nullopt;
+    const auto sub_id = header ? header->getSenderSubId() : SubClientId::PrimaryClient;
+
+    if (all_packet_counts_) {
+        all_packet_counts_->updateAndAdd(1, time);
+        if (all_packet_counts_->getRate() >= limiter.all_packets.max_packet_rate) {
+            killForPacketSpam(header ? std::to_string(std::to_underlying(header->getPacketId())) : "unknown", sub_id);
+            return false;
+        }
+    }
+    if (!header) {
+        return true;
     }
 
-    if (incoming_data_->hasOverflowed()) {
-        incoming_data_buffer_.clear();
-        incoming_data_.emplace(incoming_data_buffer_, false);
-        return DataStatus::BrokenData;
+    const auto packet_id = std::to_underlying(header->getPacketId());
+    const auto limit = limiter.overrides.find(packet_id);
+    if (limit == limiter.overrides.end() || !limit->second.isEnabled()) {
+        return true;
     }
-    return status;
+    auto &counter =
+        packet_specific_limits_.try_emplace(packet_id, static_cast<std::int64_t>(limit->second.interval * 1.0e9))
+            .first->second;
+    counter.updateAndAdd(1, time);
+    if (counter.getRate() < limit->second.max_packet_rate) {
+        return true;
+    }
+    if (limit->second.kick) {
+        killForPacketSpam(std::to_string(packet_id), sub_id);
+    }
+    return false;
+}
+
+void EndstoneBatchedNetworkPeer::killForPacketSpam(const std::string &packet, const SubClientId sub_id)
+{
+    const auto &server = EndstoneServer::getInstance();
+    const auto *player = getPlayer(sub_id);
+    server.getLogger().warning(
+        "{} kicked for packet spamming: {}",
+        player ? player->getName() : std::format("{}", EndstoneSocketAddress::fromNetworkIdentifier(id_)), packet);
+    disconnect(server.getPacketLimiter().kick_message);
+}
+
+void EndstoneBatchedNetworkPeer::disconnect(const std::string &message)
+{
+    stop_reading_packets_ = true;
+    incoming_data_buffer_.clear();
+    incoming_data_.emplace(incoming_data_buffer_, false);
+    EndstoneServer::getInstance().getServer().getMinecraft()->getServerNetworkHandler()->disconnect(
+        id_, SubClientId::PrimaryClient, message);
 }
 
 ::BatchedNetworkPeer &EndstoneBatchedNetworkPeer::batchingPeer()

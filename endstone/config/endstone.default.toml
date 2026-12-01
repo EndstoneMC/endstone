@@ -19,3 +19,23 @@ ipv6 = false
 enabled = false
 # The file holding endgate's forwarding key, copied from keys/forwarding_key.pem in endgate's folder.
 forwarding-key-file = "keys/forwarding_key.pem"
+
+[packet-limiter]
+# The message shown to a client that is kicked for sending too many packets.
+kick-message = "Kicked for exceeding packet rate limit"
+# Kicks a client whose packets per second, averaged over interval seconds, reach max-packet-rate.
+# Every packet counts here, including those with an override below. A value of 0 or less disables it.
+all-packets = { interval = 7.0, max-packet-rate = 500.0 }
+
+# Limits for single packets by packet id, as in PacketReceiveEvent. Their action is KICK to kick the client
+# or DROP to discard the excess packets.
+# Turn an override off by setting its interval or max-packet-rate to 0, as deleting it brings it back.
+[packet-limiter.overrides]
+# Login: a second Login within an hour kicks the client.
+1 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# CommandRequest.
+77 = { interval = 1.0, max-packet-rate = 20.0, action = "DROP" }
+# NetworkStackLatency.
+115 = { interval = 4.0, max-packet-rate = 5.0, action = "DROP" }
+# ResourcePackChunkRequest: allows a large pack to download.
+84 = { interval = 100.0, max-packet-rate = 100.0, action = "KICK" }

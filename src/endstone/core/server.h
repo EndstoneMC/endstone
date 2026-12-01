@@ -49,6 +49,21 @@ class EndstoneIpBanList;
 class EndstoneMetrics;
 class EndstonePlayer;
 class EndstonePlayerBanList;
+
+struct PacketLimit {
+    double interval;
+    double max_packet_rate;
+    bool kick;
+
+    [[nodiscard]] bool isEnabled() const { return interval > 0.0 && max_packet_rate > 0.0; }
+};
+
+struct PacketLimiter {
+    std::string kick_message;
+    PacketLimit all_packets;
+    std::unordered_map<int, PacketLimit> overrides;
+};
+
 class EndstoneServer : public Server {
 public:
     explicit EndstoneServer();
@@ -154,6 +169,8 @@ public:
      */
     [[nodiscard]] const std::string &getEndgateForwardingKey() const;
 
+    [[nodiscard]] const PacketLimiter &getPacketLimiter() const;
+
     [[nodiscard]] ServerInstance &getServer() const;
     [[nodiscard]] RemoteConnector &getRemoteConnector() const;
     [[nodiscard]] bool isUsingNetherNet() const;
@@ -204,6 +221,10 @@ private:
     bool log_commands_ = true;
     bool config_invalid_ = false;
     bool endgate_enabled_ = false;
+    PacketLimiter packet_limiter_{
+        "Kicked for exceeding packet rate limit",
+        {7.0, 500.0, true},
+        {{1, {3600.0, 0.0005, true}}, {77, {1.0, 20.0, false}}, {115, {4.0, 5.0, false}}, {84, {100.0, 100.0, true}}}};
     std::string endgate_forwarding_key_file_ = "keys/forwarding_key.pem";
     std::string endgate_forwarding_key_;
     ServerTextSettings text_settings_;
