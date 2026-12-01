@@ -59,18 +59,18 @@ Now, activate the build virtual environment created by conan (only required for 
 
 === ":fontawesome-brands-windows: Command Prompt"
     ```cmd
-    .\build\Release\generators\conanbuild.bat
+    .\build\RelWithDebInfo\generators\conanbuild.bat
     ```
 
 === ":fontawesome-brands-windows: PowerShell"
     ```cmd
-    .\build\Release\generators\conanbuild.ps1
+    .\build\RelWithDebInfo\generators\conanbuild.ps1
     ```
 
 === ":fontawesome-brands-linux: Linux"
 
     ```shell
-    source ./build/Release/generators/conanbuild.sh
+    source ./build/RelWithDebInfo/generators/conanbuild.sh
     ```
 
 Run `cmake` and check the version:
@@ -83,8 +83,8 @@ cmake version 3.31.2
 ### Build with CMake
 
 ```shell
-cmake --preset conan-release
-cmake --build --preset conan-release
+cmake --preset conan-relwithdebinfo
+cmake --build --preset conan-relwithdebinfo
 ```
 
 ### Install

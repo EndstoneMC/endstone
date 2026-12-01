@@ -25,14 +25,12 @@ hooks into the BDS binary to expose a high-level Bukkit-like API for plugin deve
 
 - Clang 18+ (clang-cl) with the MSVC toolchain (Visual Studio 2022)
 - CMake
-- Ninja
 - Conan 2.0+
 
 **Linux:**
 
 - Clang 18+ with libc++
 - CMake
-- Ninja
 - Conan 2.0+
 
 ## Development Setup
