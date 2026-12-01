@@ -327,7 +327,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::_receivePacket(std::string &
         ReadOnlyBinaryStream stream(out_data, false);
         auto result = stream.getUnsignedVarInt().discardError();
         if (!result) {
-            return DataStatus::BrokenData;
+            return status;
         }
 
         const auto header = PacketHeader::fromRaw(result.value());
@@ -370,7 +370,9 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                                                                const PacketRecvTimepointPtr &timepoint_ptr)
 {
     while (!stop_reading_packets_) {
-        if (!login_finished_ && std::chrono::steady_clock::now() - created_ > std::chrono::seconds(30)) {
+        if (const auto elapsed = std::chrono::steady_clock::now() - created_;
+            !login_finished_ &&
+            (elapsed > std::chrono::seconds(30) || (!login_received_ && elapsed > std::chrono::seconds(10)))) {
             disconnect("Took too long to log in!");
             break;
         }
@@ -396,8 +398,26 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                     incoming_data_->setReadPointer(incoming_data_->getLength());
                 }
                 else {
-                    out_data.assign(incoming_data_->getView().substr(start, length.value()));
+                    const auto packet = incoming_data_->getView().substr(start, length.value());
                     incoming_data_->setReadPointer(start + length.value());
+                    if (!login_finished_) {
+                        const auto raw_header = ReadOnlyBinaryStream(packet, false).getUnsignedVarInt().discardError();
+                        const auto id = raw_header
+                                          ? std::optional{PacketHeader::fromRaw(raw_header.value()).getPacketId()}
+                                          : std::nullopt;
+                        if (packet.size() > (id == MinecraftPacketIds::Login ? 10U * 1024 * 1024 : 4096U)) {
+                            EndstoneServer::getInstance().getLogger().warning(
+                                "{} kicked for an oversized packet: {}",
+                                EndstoneSocketAddress::fromNetworkIdentifier(id_),
+                                id ? std::to_string(std::to_underlying(*id)) : "unknown");
+                            disconnect("Network Protocol Error");
+                            return DataStatus::BrokenData;
+                        }
+                        if (id == MinecraftPacketIds::Login) {
+                            login_received_ = true;
+                        }
+                    }
+                    out_data.assign(packet);
                 }
             }
             status = DataStatus::HasData;
