@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed assigning `ItemStack.type` leaving the item unchanged.
 - Fixed `ItemStack.set_item_meta()` accepting a `MapMeta` that holds map data for an item that is not a filled map.
 - Fixed iterating an `Inventory` never ending, and `inventory[index]` returning `None` past its end instead of raising `IndexError`.
+- Fixed an `Enchantment` used as a key in a dict or set not matching its id string.
 
 ## [0.11.16] - 2026-11-16
 
