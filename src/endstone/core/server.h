@@ -19,6 +19,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -37,6 +38,7 @@
 #include "endstone/core/scheduler/scheduler.h"
 #include "endstone/core/scoreboard/scoreboard.h"
 #include "endstone/core/signal_handler.h"
+#include "endstone/game_mode.h"
 #include "endstone/server.h"
 
 class RakNetConnector;
@@ -172,6 +174,15 @@ public:
     [[nodiscard]] const PacketLimiter &getPacketLimiter() const;
     [[nodiscard]] int getConnectionThrottle() const;
 
+    struct ServerListPing {
+        std::string motd;
+        std::string level_name;
+        GameMode game_mode;
+        int num_players;
+        int max_players;
+    };
+    [[nodiscard]] std::optional<ServerListPing> getServerListPing() const;
+
     [[nodiscard]] ServerInstance &getServer() const;
     [[nodiscard]] RemoteConnector &getRemoteConnector() const;
     [[nodiscard]] bool isUsingNetherNet() const;
@@ -215,6 +226,8 @@ private:
     std::size_t tick_index_ = 0;
     std::chrono::steady_clock::time_point tick_start_;
     bool tick_pending_ = false;
+    mutable std::mutex server_list_ping_lock_;
+    std::optional<ServerListPing> server_list_ping_;
     static std::atomic<bool> running_;
     bool has_stopped_ = false;
     // TODO(config): move the following the a separate class/struct

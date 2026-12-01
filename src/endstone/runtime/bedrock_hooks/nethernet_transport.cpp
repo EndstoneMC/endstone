@@ -26,12 +26,8 @@
 #include <nlohmann/json.hpp>
 
 #include "bedrock/deps/nethernet/simple_network_interface_impl.h"
-#include "bedrock/network/server_network_handler.h"
-#include "bedrock/server/server_instance.h"
 #include "bedrock/shared_constants.h"
-#include "bedrock/world/level/level.h"
 #include "endstone/core/game_mode.h"
-#include "endstone/core/level/level.h"
 #include "endstone/core/network/http_signaling_server.h"
 #include "endstone/core/server.h"
 #include "endstone/event/server/server_list_ping_event.h"
@@ -71,19 +67,15 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
     auto signaling_server = std::make_shared<endstone::core::EndstoneHttpSignalingServer>(
         port, std::move(bind_address), [](const endstone::core::HttpRequest &request) -> std::optional<std::string> {
             auto &server = endstone::core::EndstoneServer::getInstance();
-            const auto handler = server.getServer().getMinecraft()->getServerNetworkHandler();
-            if (handler->server_name_.empty()) {
+            const auto ping = server.getServerListPing();
+            if (!ping) {
                 return "";
             }
-            auto &level = *server.getEndstoneLevel();
-            const auto game_mode =
-                endstone::core::EndstoneGameMode::fromMinecraft(level.getHandle().getDefaultGameType());
             endstone::ServerListPingEvent event(
-                endstone::SocketAddress{request.remote_address, 0}, handler->server_name_, server.getProtocolVersion(),
+                endstone::SocketAddress{request.remote_address, 0}, ping->motd, server.getProtocolVersion(),
                 std::format("{}.{}.{}", SharedConstants::MajorVersion, SharedConstants::MinorVersion,
                             SharedConstants::PatchVersion),
-                static_cast<int>(server.getOnlinePlayers().size()), server.getMaxPlayers(), "", level.getName(),
-                game_mode, 0, 0);
+                ping->num_players, ping->max_players, "", ping->level_name, ping->game_mode, 0, 0);
             server.getPluginManager().callEvent(event);
             if (event.isCancelled()) {
                 return std::nullopt;

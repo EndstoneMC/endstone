@@ -63,6 +63,7 @@
 #include "endstone/core/command/command_map.h"
 #include "endstone/core/command/console_command_sender.h"
 #include "endstone/core/enchantments/enchantment.h"
+#include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_factory.h"
 #include "endstone/core/inventory/item_type.h"
 #include "endstone/core/level/chunk.h"
@@ -436,6 +437,12 @@ const PacketLimiter &EndstoneServer::getPacketLimiter() const
 int EndstoneServer::getConnectionThrottle() const
 {
     return endgate_enabled_ ? 0 : connection_throttle_;
+}
+
+std::optional<EndstoneServer::ServerListPing> EndstoneServer::getServerListPing() const
+{
+    std::scoped_lock lock(server_list_ping_lock_);
+    return server_list_ping_;
 }
 
 void EndstoneServer::loadResourcePacks()
@@ -1018,6 +1025,16 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
     for (const auto &p : getOnlinePlayers()) {
         auto *player = static_cast<EndstonePlayer *>(p);
         player->checkOpStatus();
+    }
+    if (current_tick % SharedConstants::TicksPerSecond == 0) {
+        std::optional<ServerListPing> ping;
+        if (const auto &motd = getServer().getMinecraft()->getServerNetworkHandler()->server_name_; !motd.empty()) {
+            ping = ServerListPing{motd, level_->getName(),
+                                  EndstoneGameMode::fromMinecraft(level_->getHandle().getDefaultGameType()),
+                                  static_cast<int>(getOnlinePlayers().size()), getMaxPlayers()};
+        }
+        std::scoped_lock lock(server_list_ping_lock_);
+        server_list_ping_ = std::move(ping);
     }
     tick_pending_ = true;
 }
