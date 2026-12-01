@@ -30,6 +30,7 @@
 #include <magic_enum/magic_enum.hpp>
 #include <toml++/toml.h>
 
+#include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/core/util/socket_address.h"
 #include "endstone/event/server/server_list_ping_event.h"
@@ -103,6 +104,11 @@ RakNet::RakPeer *gRakPeer = nullptr;
 static bool handleUnconnectedPing(RakNet::RNS2RecvStruct *recv)
 {
     if (recv->bytesRead < sizeof(unsigned char) + sizeof(RakNet::Time) + sizeof(OFFLINE_MESSAGE_DATA_ID)) {
+        return true;
+    }
+    if (!endstone::core::EndstoneServer::getInstance()
+             .getEndstonePluginManager()
+             .isEventRegistered<endstone::ServerListPingEvent>()) {
         return true;
     }
     char *ping_data;
