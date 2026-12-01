@@ -21,6 +21,19 @@
 #include <unordered_map>
 #include <utility>
 
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#endif
+
 #include "bedrock/network/batched_network_peer.h"
 #include "bedrock/network/compressed_network_peer.h"
 #include "bedrock/network/network_connection.h"
@@ -47,9 +60,19 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
         std::chrono::milliseconds(endstone::core::EndstoneServer::getInstance().getConnectionThrottle());
     const auto address = endstone::core::EndstoneSocketAddress::fromNetworkIdentifier(id);
     const auto &host = address.getHostname();
+    const auto is_loopback = [&host] {
+        in_addr v4{};
+        if (inet_pton(AF_INET, host.c_str(), &v4) == 1) {
+            return (ntohl(v4.s_addr) >> 24) == 127;
+        }
+        in6_addr v6{};
+        if (inet_pton(AF_INET6, host.c_str(), &v6) == 1) {
+            return IN6_IS_ADDR_LOOPBACK(&v6) || (IN6_IS_ADDR_V4MAPPED(&v6) && v6.s6_addr[12] == 127);
+        }
+        return false;
+    };
     auto throttled = false;
-    if (connection_throttle.count() > 0 && !host.empty() && !host.starts_with("127.") && host != "::1" &&
-        !host.starts_with("::ffff:127.")) {
+    if (connection_throttle.count() > 0 && !host.empty() && !is_loopback()) {
         const auto current_time = std::chrono::steady_clock::now();
         if (const auto last = throttle_tracker.find(host);
             last != throttle_tracker.end() && current_time - last->second < connection_throttle) {
