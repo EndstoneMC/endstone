@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the server crashing when a plugin kept an event's block and used it later.
 - Fixed the server crashing when a server-list ping arrived while a plugin registered or unregistered event listeners.
 - Fixed the server crashing when a plugin broadcast a message from another thread.
+- Fixed the default permission lists keeping a permission that `PluginManager.remove_permission()` had already freed.
+- Fixed `Permission.add_parent()` and `Permission.permissibles` reading an uninitialised field on a permission that was never registered with a plugin manager.
 
 ## [0.11.16] - 2026-11-16
 

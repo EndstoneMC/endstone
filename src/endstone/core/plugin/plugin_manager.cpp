@@ -635,7 +635,15 @@ void EndstonePluginManager::removePermission(Permission &perm)
 void EndstonePluginManager::removePermission(std::string name)
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    permissions_.erase(name);
+    const auto it = permissions_.find(name);
+    if (it == permissions_.end()) {
+        return;
+    }
+    auto *perm = it->second.get();
+    default_perms_.at(PermissionLevel::Default).get<1>().erase(perm);
+    default_perms_.at(PermissionLevel::Operator).get<1>().erase(perm);
+    default_perms_.at(PermissionLevel::Console).get<1>().erase(perm);
+    permissions_.erase(it);
 }
 
 std::vector<Permission *> EndstonePluginManager::getDefaultPermissions(PermissionLevel level) const
