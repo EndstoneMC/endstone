@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the server crashing when a plugin messaged players or sent them titles, sounds, forms or packets from another thread.
 - Fixed the default permission lists keeping a permission that `PluginManager.remove_permission()` had already freed.
 - Fixed `Permission.add_parent()` and `Permission.permissibles` reading an uninitialised field on a permission that was never registered with a plugin manager.
+- Fixed `Plugin.default_permission` never reaching the entries in `Plugin.permissions` that set no `default` of their own.
 
 ## [0.11.16] - 2026-11-16
 

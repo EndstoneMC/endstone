@@ -63,7 +63,7 @@ def _build_commands(commands: dict) -> list[Command]:
     return results
 
 
-def _build_permissions(permissions: dict) -> list[Permission]:
+def _build_permissions(permissions: dict, default_permission: PermissionDefault | None) -> list[Permission]:
     results = []
     for name, permission in permissions.items():
         if "default" in permission:
@@ -74,6 +74,8 @@ def _build_permissions(permissions: dict) -> list[Permission]:
                 permission["default"] = PermissionDefault.__members__[value.strip().replace(" ", "_").upper()]
             elif not isinstance(value, PermissionDefault):
                 raise TypeError(f"Invalid value for default permission: {value}")
+        elif default_permission is not None:
+            permission["default"] = default_permission
 
         permission = Permission(name, **permission)
         results.append(permission)
@@ -231,7 +233,7 @@ class PythonPluginLoader(PluginLoader):
         commands = _build_commands(commands)
 
         permissions = cls_attr.pop("permissions", {})
-        permissions = _build_permissions(permissions)
+        permissions = _build_permissions(permissions, cls_attr.get("default_permission"))
 
         plugin_description = PluginDescription(
             name=name,
