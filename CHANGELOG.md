@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a `MapRenderer` that removed itself from its `MapView` inside `render()` crashing the server.
 - Fixed a Linux server crashing at start when a preloaded allocator such as mimalloc mapped memory ahead of the server executable.
 - Fixed `EffectType.HERO_OF_THE_VILLAGE` naming no effect; it is now `minecraft:village_hero`.
+- Fixed `Enchantment.FORTUNE` missing from Python.
 
 ## [0.11.16] - 2026-11-16
 
