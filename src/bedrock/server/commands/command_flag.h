@@ -16,6 +16,7 @@
 #pragma once
 
 #include <cstdint>
+#include <utility>
 
 using CommandFlagSize = std::uint16_t;
 
@@ -70,15 +71,15 @@ enum class CommandTeacherFlag : CommandFlagSize {
 
 struct CommandFlag {
     // NOLINTBEGIN(*-explicit-constructor)
-    CommandFlag(CommandUsageFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandVisibilityFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandSyncFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandExecuteFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandTypeFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandCheatFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandAsyncFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandEditorFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
-    CommandFlag(CommandTeacherFlag flag) : flag(static_cast<CommandFlagSize>(flag)) {}
+    CommandFlag(CommandUsageFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandVisibilityFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandSyncFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandExecuteFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandTypeFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandCheatFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandAsyncFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandEditorFlag flag) : flag(std::to_underlying(flag)) {}
+    CommandFlag(CommandTeacherFlag flag) : flag(std::to_underlying(flag)) {}
     // NOLINTEND(*-explicit-constructor)
     explicit CommandFlag(CommandFlagSize flag) : flag(flag) {}
     CommandFlag() = default;

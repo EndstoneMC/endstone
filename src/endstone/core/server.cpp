@@ -28,6 +28,7 @@
 #include <thread>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 #include <boost/algorithm/string.hpp>
 #include <entt/locator/locator.hpp>
@@ -232,8 +233,8 @@ void EndstoneServer::setLevel(::Level &level)
     auto &text_settings =
         const_cast<ServerTextSettingsBitset &>(server_instance_->getServerTextSettings()->getEnabledServerTextEvents());
     text_settings_ = text_settings;
-    text_settings.reset(static_cast<std::underlying_type_t<ServerTextEvent>>(ServerTextEvent::PlayerConnection));
-    text_settings.reset(static_cast<std::underlying_type_t<ServerTextEvent>>(ServerTextEvent::PlayerChangedSkin));
+    text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
+    text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
     level._getPlayerDeathManager()->sender_.reset();  // player death
 
     // #blameMojang - MapItemSavedData tracks players for map updates but never cleans up on disconnect.
@@ -331,8 +332,7 @@ bool EndstoneServer::logCommands() const
 
 bool EndstoneServer::isServerTextEnabled(ServerTextEvent event) const
 {
-    return text_settings_.getEnabledServerTextEvents().test(
-        static_cast<std::underlying_type_t<ServerTextEvent>>(event));
+    return text_settings_.getEnabledServerTextEvents().test(std::to_underlying(event));
 }
 
 void EndstoneServer::loadResourcePacks()

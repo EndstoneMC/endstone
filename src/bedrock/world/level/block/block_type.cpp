@@ -1,5 +1,6 @@
 
 #include <ranges>
+#include <utility>
 // Copyright (c) 2024, The Endstone Project. (https://endstone.dev) All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,8 +24,7 @@
 
 bool BlockType::hasProperty(BlockProperty property) const
 {
-    return (static_cast<std::underlying_type_t<BlockProperty>>(property) &
-            static_cast<std::underlying_type_t<BlockProperty>>(properties_)) != 0;
+    return (std::to_underlying(property) & std::to_underlying(properties_)) != 0;
 }
 
 const Block *BlockType::tryGetStateFromLegacyData(DataID data) const

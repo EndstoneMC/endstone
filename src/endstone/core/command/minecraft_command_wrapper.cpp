@@ -14,6 +14,8 @@
 
 #include "endstone/core/command/minecraft_command_wrapper.h"
 
+#include <utility>
+
 #include <boost/algorithm/string/join.hpp>
 
 #include "bedrock/locale/i18n.h"
@@ -97,9 +99,9 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
     if (const auto *console = sender.asConsole(); console) {
         ::CompoundTag tag;
         {
-            tag.putByte("OriginType", static_cast<std::uint8_t>(CommandOriginType::DedicatedServer));
+            tag.putByte("OriginType", std::to_underlying(CommandOriginType::DedicatedServer));
             tag.putString("RequestId", mce::UUID::EMPTY.asString());
-            tag.putByte("CommandPermissionLevel", static_cast<std::uint8_t>(CommandPermissionLevel::Owner));
+            tag.putByte("CommandPermissionLevel", std::to_underlying(CommandPermissionLevel::Owner));
             tag.putString("DimensionId", "overworld");
         }
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
@@ -108,7 +110,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
     if (const auto *player = sender.asPlayer(); player) {
         ::CompoundTag tag;
         {
-            tag.putByte("OriginType", static_cast<std::uint8_t>(CommandOriginType::Player));
+            tag.putByte("OriginType", std::to_underlying(CommandOriginType::Player));
             tag.putInt64("PlayerId", player->getId());
         }
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
@@ -117,7 +119,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
     if (const auto *actor = sender.asActor(); actor) {
         ::CompoundTag tag;
         {
-            tag.putByte("OriginType", static_cast<std::uint8_t>(CommandOriginType::Entity));
+            tag.putByte("OriginType", std::to_underlying(CommandOriginType::Entity));
             tag.putInt64("EntityId", actor->getId());
         }
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));

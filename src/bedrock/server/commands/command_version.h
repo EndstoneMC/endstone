@@ -15,6 +15,7 @@
 #pragma once
 
 #include <cstdint>
+#include <utility>
 
 enum class CurrentCmdVersion : std::int32_t {
     ClonePartialBedBlockFix = 50,
@@ -30,5 +31,5 @@ struct CommandVersion {
     int from;
     int to;
 
-    inline static const int CurrentVersion = static_cast<int>(CurrentCmdVersion::Latest);
+    inline static const int CurrentVersion = std::to_underlying(CurrentCmdVersion::Latest);
 };

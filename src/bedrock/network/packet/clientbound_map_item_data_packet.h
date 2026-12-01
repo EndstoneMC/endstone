@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include "bedrock/world/level/saveddata/map_item_saved_data.h"
 
 struct ClientboundMapItemDataPacketPayload {
@@ -58,5 +60,5 @@ BEDROCK_STATIC_ASSERT_SIZE(ClientboundMapItemDataPacket, 208, 208);
 inline ClientboundMapItemDataPacket::Type operator|(ClientboundMapItemDataPacket::Type a,
                                                     ClientboundMapItemDataPacket::Type b)
 {
-    return static_cast<ClientboundMapItemDataPacket::Type>(static_cast<int32_t>(a) | static_cast<int32_t>(b));
+    return static_cast<ClientboundMapItemDataPacket::Type>(std::to_underlying(a) | std::to_underlying(b));
 }

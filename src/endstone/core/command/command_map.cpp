@@ -442,7 +442,7 @@ bool EndstoneCommandMap::registerCommand(std::shared_ptr<Command> command)
                     success = false;
                     break;  // early stop if any of the param in the usage is invalid
                 }
-                data.chained_subcommand_symbol = static_cast<int>(it->second);
+                data.chained_subcommand_symbol = std::to_underlying(it->second);
             }
             param_data.push_back(data);
         }

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <utility>
+
 enum class ActorCategory : std::uint32_t {
     None = 0,
     Player = 1 << 0,
@@ -47,6 +49,5 @@ enum class ActorCategory : std::uint32_t {
 
 constexpr ActorCategory operator&(const ActorCategory lhs, const ActorCategory rhs)
 {
-    return static_cast<ActorCategory>(static_cast<std::underlying_type_t<ActorCategory>>(lhs) &
-                                      static_cast<std::underlying_type_t<ActorCategory>>(rhs));
+    return static_cast<ActorCategory>(std::to_underlying(lhs) & std::to_underlying(rhs));
 }

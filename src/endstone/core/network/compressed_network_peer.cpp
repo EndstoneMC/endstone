@@ -181,7 +181,7 @@ NetworkPeer::DataStatus EndstoneCompressedNetworkPeer::_receivePacket(std::strin
         }
         algorithm = static_cast<PacketCompressionAlgorithm>(header.getRaw());
     }
-    else if (static_cast<std::uint16_t>(negotiated) > 0xff) {
+    else if (std::to_underlying(negotiated) > 0xff) {
         out_data = receive_buffer_;
         return DataStatus::HasData;
     }

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include "bedrock/network/packet.h"
 #include "bedrock/network/packet/cerealize/core/serialization_mode.h"
 #include "bedrock/world/actor/actor_runtime_id.h"
@@ -40,14 +42,11 @@ public:
     EmotePacket();
     EmotePacket(ActorRuntimeID, const std::string &, uint32_t, const std::string &, const std::string &);
     void setServerSide();
-    [[nodiscard]] bool isServerSide() const
-    {
-        return (payload.flags & static_cast<uint8_t>(Flags::SERVER_SIDE)) != 0;
-    }
+    [[nodiscard]] bool isServerSide() const { return (payload.flags & std::to_underlying(Flags::SERVER_SIDE)) != 0; }
     void setEmoteChatMute();
     [[nodiscard]] bool isEmoteChatMuted() const
     {
-        return (payload.flags & static_cast<uint8_t>(Flags::MUTE_EMOTE_CHAT)) != 0;
+        return (payload.flags & std::to_underlying(Flags::MUTE_EMOTE_CHAT)) != 0;
     }
 
     EmotePacketPayload payload;                                                        // +48

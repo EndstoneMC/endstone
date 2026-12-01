@@ -16,6 +16,7 @@
 
 #include <mutex>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include "endstone/plugin/service_manager.h"
@@ -47,7 +48,7 @@ public:
 
     bool operator==(const RegisteredServiceProvider &other) const
     {
-        return static_cast<int>(priority_) == static_cast<int>(other.getPriority());
+        return std::to_underlying(priority_) == std::to_underlying(other.getPriority());
     }
 
     bool operator!=(const RegisteredServiceProvider &other) const { return !(*this == other); }

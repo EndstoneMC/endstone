@@ -197,7 +197,7 @@ public:
     public:
         Symbol() = default;
         Symbol(size_t value) : value_(static_cast<int>(value)) {};
-        Symbol(HardNonTerminal value) : value_(static_cast<int>(value)) {};
+        Symbol(HardNonTerminal value) : value_(std::to_underlying(value)) {};
         Symbol(const Symbol &other) { value_ = other.value_; }
 
         bool operator==(const Symbol &other) const { return value_ == other.value_; }

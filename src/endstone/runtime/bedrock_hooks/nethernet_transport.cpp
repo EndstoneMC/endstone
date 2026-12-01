@@ -95,7 +95,7 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
                 {"level", event.getLevelName()},
                 {"players", event.getNumPlayers()},
                 {"maxPlayers", event.getMaxPlayers()},
-                {"gameType", static_cast<int>(endstone::core::EndstoneGameMode::toMinecraft(event.getGameMode()))},
+                {"gameType", std::to_underlying(endstone::core::EndstoneGameMode::toMinecraft(event.getGameMode()))},
             }
                 .dump();
         });

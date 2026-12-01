@@ -1,6 +1,7 @@
 
 #include <ranges>
 #include <unordered_map>
+#include <utility>
 // Copyright (c) 2024, The Endstone Project. (https://endstone.dev) All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -87,7 +88,7 @@ Dimension *EndstoneMapView::getDimension() const
 
 void EndstoneMapView::setDimension(const Dimension &dimension)
 {
-    getHandle().setDimensionId({static_cast<int>(dimension.getType())});
+    getHandle().setDimensionId({std::to_underlying(dimension.getType())});
 }
 
 std::vector<std::shared_ptr<MapRenderer>> EndstoneMapView::getRenderers() const

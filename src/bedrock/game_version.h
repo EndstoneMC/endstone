@@ -15,6 +15,7 @@
 #pragma once
 
 #include <string>
+#include <utility>
 
 class GameVersion {
     enum class Octet : uint32_t {
@@ -34,6 +35,6 @@ public:
     GameVersion(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
 protected:
-    uint32_t digit_[static_cast<std::underlying_type_t<Octet>>(Octet::NUM_OCTETS)];
+    uint32_t digit_[std::to_underlying(Octet::NUM_OCTETS)];
     std::string string_;
 };

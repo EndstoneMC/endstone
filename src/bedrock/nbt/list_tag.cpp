@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <format>
 #include <ranges>
+#include <utility>
 
 #include "bedrock/nbt/byte_tag.h"
 #include "bedrock/nbt/compound_tag.h"
@@ -45,7 +46,7 @@ void ListTag::write(IDataOutput &output) const
 
 void ListTag::write(IDataOutput &output, int depth) const
 {
-    output.writeByte(static_cast<std::uint8_t>(type_));
+    output.writeByte(std::to_underlying(type_));
     output.writeInt(static_cast<std::int32_t>(list_.size()));
     for (const auto &data : list_) {
         NbtIo::writeTagPayload(*data, output, depth + 1);

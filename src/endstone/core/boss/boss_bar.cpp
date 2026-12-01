@@ -19,6 +19,7 @@
 #include <mutex>
 #include <optional>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "bedrock/network/packet.h"
@@ -74,7 +75,7 @@ void sendAddActor(const ::Player &handle, const BossBarState &state)
                    pos.z};
     payload.data.data.emplace_back(std::make_unique<DataItem2<SynchedActorData::TypeInt64>>(
         DataItemType::Int64, static_cast<DataItem::ID>(ActorDataIDs::RESERVED_0),
-        SynchedActorData::TypeInt64{1} << static_cast<int>(ActorFlags::INVISIBLE)));
+        SynchedActorData::TypeInt64{1} << std::to_underlying(ActorFlags::INVISIBLE)));
     payload.data.data.emplace_back(std::make_unique<DataItem2<SynchedActorData::TypeFloat>>(
         DataItemType::Float, static_cast<DataItem::ID>(ActorDataIDs::RESERVED_038), 0.0F));
     handle.sendNetworkPacket(*packet);
@@ -114,7 +115,7 @@ EndstoneBossBar::EndstoneBossBar(std::string title, BarColor color, BarStyle sty
     : title_(std::move(title)), color_(color), style_(style)
 {
     for (auto const &flag : flags) {
-        flags_.set(static_cast<int>(flag));
+        flags_.set(std::to_underlying(flag));
     }
     auto &registry = getBossBarRegistry();
     std::lock_guard lock(registry.mutex);
@@ -169,13 +170,13 @@ void EndstoneBossBar::setStyle(BarStyle style)
 
 bool EndstoneBossBar::hasFlag(BarFlag flag) const
 {
-    return flags_.test(static_cast<int>(flag));
+    return flags_.test(std::to_underlying(flag));
 }
 
 void EndstoneBossBar::addFlag(BarFlag flag)
 {
     if (!hasFlag(flag)) {
-        flags_.set(static_cast<int>(flag));
+        flags_.set(std::to_underlying(flag));
         broadcast(BossEventUpdateType::UpdateProperties);
     }
 }
@@ -183,7 +184,7 @@ void EndstoneBossBar::addFlag(BarFlag flag)
 void EndstoneBossBar::removeFlag(BarFlag flag)
 {
     if (hasFlag(flag)) {
-        flags_.reset(static_cast<int>(flag));
+        flags_.reset(std::to_underlying(flag));
         broadcast(BossEventUpdateType::UpdateProperties);
     }
 }

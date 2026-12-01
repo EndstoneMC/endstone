@@ -16,6 +16,7 @@
 
 #include <map>
 #include <string>
+#include <utility>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/world/item/item.h"
@@ -183,7 +184,7 @@ void ItemDescriptor::serialize(BinaryStream &stream) const
         impl_ = std::move(impl_->resolve());
     }
     auto type = impl_ ? impl_->getType() : InternalType::Invalid;
-    stream.writeByte(static_cast<std::uint8_t>(type), "InternalType", nullptr);
+    stream.writeByte(std::to_underlying(type), "InternalType", nullptr);
     if (impl_) {
         impl_->serialize(stream);
     }

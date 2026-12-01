@@ -207,7 +207,7 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
     // Create packet send event
     auto payload = stream.getView().substr(stream.getReadPointer());
     const auto address = player ? player->getAddress() : EndstoneSocketAddress::fromNetworkIdentifier(id_);
-    PacketSendEvent e{player, static_cast<int>(header.getPacketId()), payload, address,
+    PacketSendEvent e{player, std::to_underlying(header.getPacketId()), payload, address,
                       static_cast<int>(header.getRecipientSubId())};
 
     // Patch specific outbound packets (deserialize -> modify -> re-serialize)
@@ -219,13 +219,13 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
         auto packet = MinecraftPackets::createPacket(header.getPacketId());
         if (!packet) {
             server.getLogger().critical("BatchedNetworkPeer::sendPacket: Unknown packet id: {}",
-                                        static_cast<int>(header.getPacketId()));
+                                        std::to_underlying(header.getPacketId()));
             return;
         }
 
         if (!packet->readNoHeader(stream, network.getPacketReflectionCtx(), header.getSenderSubId()).ignoreError()) {
             server.getLogger().critical("BatchedNetworkPeer::sendPacket: Failed to parse packet with id: {}",
-                                        static_cast<int>(packet->getId()));
+                                        std::to_underlying(packet->getId()));
             return;
         }
 
@@ -320,7 +320,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::_receivePacket(std::string &
 
         const auto payload = stream.getView().substr(stream.getReadPointer());
         const auto address = player ? player->getAddress() : EndstoneSocketAddress::fromNetworkIdentifier(id_);
-        PacketReceiveEvent e{player, static_cast<int>(header.getPacketId()), payload, address,
+        PacketReceiveEvent e{player, std::to_underlying(header.getPacketId()), payload, address,
                              static_cast<int>(header.getSenderSubId())};
         server.getPluginManager().callEvent(e);
         if (e.isCancelled()) {

@@ -14,6 +14,8 @@
 
 #include "bedrock/world/actor/actor.h"
 
+#include <utility>
+
 #include "bedrock/entity/components/actor_definition_identifier_component.h"
 #include "bedrock/entity/components/actor_equipment_component.h"
 #include "bedrock/entity/components/actor_game_type_component.h"
@@ -62,7 +64,7 @@ bool Actor::isType(ActorType type) const
 
 bool Actor::hasType(ActorType types) const
 {
-    if (static_cast<std::underlying_type_t<ActorType>>(types & ActorType::TypeMask)) {
+    if (std::to_underlying(types & ActorType::TypeMask)) {
         return types == getEntityTypeId();
     }
     return (types & getEntityTypeId()) == types;
@@ -472,7 +474,7 @@ const ItemStack &Actor::getOffhandSlot() const
 const ItemStack &Actor::getArmor(ArmorSlot slot) const
 {
     auto component = getPersistentComponent<ActorEquipmentComponent>();
-    return component->armor->getItem(static_cast<int>(slot));
+    return component->armor->getItem(std::to_underlying(slot));
 }
 
 bool Actor::isCreative() const

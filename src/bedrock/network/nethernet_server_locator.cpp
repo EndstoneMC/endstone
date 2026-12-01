@@ -26,7 +26,7 @@ void NetherNetServerLocator::ServerData::write(BinaryStream &stream) const
     stream.writeString(level_name, "level", nullptr);
     stream.writeVarInt(num_players, "players", nullptr);
     stream.writeVarInt(max_num_players, "maxPlayers", nullptr);
-    stream.writeVarInt(static_cast<int>(game_type), "gameType", nullptr);
+    stream.writeVarInt(std::to_underlying(game_type), "gameType", nullptr);
     stream.writeBool(is_editor_world, "editor", nullptr);
     stream.writeBool(is_hardcore, "hardcore", nullptr);
     stream.writeBool(supported_auth.accepts_online_auth, "onlineAuth", nullptr);

@@ -1,5 +1,6 @@
 
 #include <unordered_map>
+#include <utility>
 // Copyright (c) 2024, The Endstone Project. (https://endstone.dev) All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -97,8 +98,7 @@ std::string_view EndstoneDamageSource::toEndstone(ActorDamageCause cause)
         {ActorDamageCause::All, "all"},
     };
     if (!causes.contains(cause)) {
-        throw std::runtime_error("Unknown damage cause: " +
-                                 std::to_string(static_cast<std::underlying_type_t<ActorDamageCause>>(cause)));
+        throw std::runtime_error("Unknown damage cause: " + std::to_string(std::to_underlying(cause)));
     }
     return causes.at(cause);
 }

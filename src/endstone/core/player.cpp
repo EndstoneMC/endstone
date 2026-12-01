@@ -20,6 +20,7 @@
 #include <functional>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 #include <magic_enum/magic_enum.hpp>
 #include <nlohmann/json.hpp>
@@ -411,7 +412,7 @@ void EndstonePlayer::setWalkSpeed(float value) const
     updateAbilities();
     auto mutable_attr = getHandle().getMutableAttribute("minecraft:movement");
     Preconditions::checkState(mutable_attr.isValid(), "Attribute not found: minecraft:movement.");
-    mutable_attr->setDefaultValue(getWalkSpeed(), static_cast<int>(AttributeOperands::OPERAND_CURRENT));
+    mutable_attr->setDefaultValue(getWalkSpeed(), std::to_underlying(AttributeOperands::OPERAND_CURRENT));
 }
 
 Scoreboard &EndstonePlayer::getScoreboard() const
@@ -506,7 +507,7 @@ void EndstonePlayer::spawnParticle(std::string name, float x, float y, float z,
                                    std::optional<std::string> molang_variables_json) const
 {
     BinaryStream stream;
-    stream.writeByte(static_cast<int>(getDimension().getType()), "Dimension Id", nullptr);
+    stream.writeByte(std::to_underlying(getDimension().getType()), "Dimension Id", nullptr);
     stream.writeVarInt64(-1, "Actor Unique ID", nullptr);  // -1 = self
     stream.writeFloat(x, "X", nullptr);
     stream.writeFloat(y, "Y", nullptr);
@@ -518,7 +519,7 @@ void EndstonePlayer::spawnParticle(std::string name, float x, float y, float z,
     if (molang_variables_json.has_value()) {
         stream.writeString(molang_variables_json.value(), "Serialized Variable Map", nullptr);
     }
-    sendPacket(static_cast<int>(MinecraftPacketIds::SpawnParticleEffect), stream.getView());
+    sendPacket(std::to_underlying(MinecraftPacketIds::SpawnParticleEffect), stream.getView());
 }
 
 std::chrono::milliseconds EndstonePlayer::getPing() const
@@ -771,10 +772,10 @@ bool EndstonePlayer::handlePacket(Packet &packet)
             return false;
         }
         if (e.isMuted()) {
-            pk.payload.flags |= static_cast<uint8_t>(EmotePacket::Flags::MUTE_EMOTE_CHAT);
+            pk.payload.flags |= std::to_underlying(EmotePacket::Flags::MUTE_EMOTE_CHAT);
         }
         else {
-            pk.payload.flags &= ~static_cast<uint8_t>(EmotePacket::Flags::MUTE_EMOTE_CHAT);
+            pk.payload.flags &= ~std::to_underlying(EmotePacket::Flags::MUTE_EMOTE_CHAT);
         }
         return true;
     }
