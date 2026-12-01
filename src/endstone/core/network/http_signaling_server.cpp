@@ -228,7 +228,7 @@ void EndstoneHttpSignalingServer::_timeoutPendingJoin(const PendingKey &key)
 {
     if (pending_join_promises_.erase(key) > 0) {
         LoggerFactory::getLogger("HttpSignalingServer")
-            .warning("Timed out waiting for SDP answer for peer {} session {}", key.first.toString(), key.second);
+            .debug("Timed out waiting for SDP answer for peer {} session {}", key.first.toString(), key.second);
     }
 }
 
