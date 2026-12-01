@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
+
 ### Changed
 
 - The console prompt now appears right after the version banner instead of once the world has loaded, and Endstone no longer redirects the server's stdin during startup.
