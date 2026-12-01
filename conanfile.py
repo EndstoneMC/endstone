@@ -101,7 +101,7 @@ class EndstoneRecipe(ConanFile):
 
         tc = CMakeToolchain(self)
         if self.version:
-            tc.variables["ENDSTONE_VERSION_FULL"] = str(self.version)
+            tc.cache_variables["ENDSTONE_VERSION_FULL"] = str(self.version)
         sentry_bin = os.path.join(self.dependencies["sentry-native"].package_folder, "bin")
         tc.variables["SENTRY_NATIVE_BIN_DIR"] = sentry_bin.replace("\\", "/")
         if self.settings.os == "Linux":
