@@ -208,6 +208,9 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
 
     // Parse packet header
     auto header = PacketHeader::fromRaw(result.value());
+    if (header.getPacketId() == MinecraftPacketIds::ResourcePacksInfo) {
+        login_finished_ = true;
+    }
 
     endstone::Player *player = getPlayer(header.getRecipientSubId());
 
@@ -362,6 +365,11 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                                                                const PacketRecvTimepointPtr &timepoint_ptr)
 {
     while (!stop_reading_packets_) {
+        if (!login_finished_ && std::chrono::steady_clock::now() - created_ > std::chrono::seconds(30)) {
+            disconnect("Took too long to log in!");
+            break;
+        }
+
         if (incoming_data_->getUnreadLength() == 0) {
             if (const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
                 status != DataStatus::HasData) {

@@ -15,6 +15,7 @@
 #pragma once
 
 #include <array>
+#include <chrono>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -59,6 +60,8 @@ private:
     NetworkIdentifier id_;
     std::shared_ptr<::BatchedNetworkPeer> async_peer_;
     std::array<WeakEntityRef, SharedConstants::NetworkMaxSubClients> players_;
+    std::chrono::steady_clock::time_point created_ = std::chrono::steady_clock::now();
+    bool login_finished_ = false;
     std::optional<IntervalledCounter> all_packet_counts_;
     std::unordered_map<int, IntervalledCounter> packet_specific_limits_;
     bool stop_reading_packets_ = false;
