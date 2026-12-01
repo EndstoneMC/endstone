@@ -105,24 +105,25 @@ Bedrock::Result<int> ReadOnlyBinaryStream::getSignedInt()
 Bedrock::Result<unsigned int> ReadOnlyBinaryStream::getUnsignedVarInt()
 {
     unsigned int value = 0;
-    for (auto i = 0;; i += 7) {
+    for (auto i = 0; i < 35; i += 7) {
         auto byte_result = getByte();
         if (!byte_result.ignoreError()) {
             return BEDROCK_RETHROW(byte_result);
         }
         const auto byte = byte_result.discardError().value();
-        value |= (byte & 0x7F) << i;
+        value |= static_cast<unsigned int>(byte & 0x7F) << i;
         if ((byte & 0x80U) == 0) {
-            break;
+            return value;
         }
     }
-    return value;
+    return BEDROCK_NEW_ERROR_MESSAGE(std::errc::illegal_byte_sequence,
+                                     "BinaryStream getUnsignedVarInt() illegal byte sequence, read failed");
 }
 
 Bedrock::Result<std::uint64_t> ReadOnlyBinaryStream::getUnsignedVarInt64()
 {
     std::uint64_t value = 0;
-    for (auto i = 0;; i += 7) {
+    for (auto i = 0; i < 70; i += 7) {
         auto byte_result = getByte();
         if (!byte_result.ignoreError()) {
             return BEDROCK_RETHROW(byte_result);
@@ -130,10 +131,11 @@ Bedrock::Result<std::uint64_t> ReadOnlyBinaryStream::getUnsignedVarInt64()
         const auto byte = byte_result.discardError().value();
         value |= static_cast<std::uint64_t>(byte & 0x7F) << i;
         if ((byte & 0x80U) == 0) {
-            break;
+            return value;
         }
     }
-    return value;
+    return BEDROCK_NEW_ERROR_MESSAGE(std::errc::illegal_byte_sequence,
+                                     "BinaryStream getUnsignedVarInt64() illegal byte sequence, read failed");
 }
 
 Bedrock::Result<std::int64_t> ReadOnlyBinaryStream::getVarInt64()

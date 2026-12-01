@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <string>
+#include <system_error>
+
 #include <gtest/gtest.h>
 
 #include "bedrock/core/utility/binary_stream.h"
@@ -96,6 +99,58 @@ TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarIntMultiByte)
 
     // The whole buffer should have been consumed.
     EXPECT_EQ(stream.getUnreadLength(), 0U);
+}
+
+TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarIntMaxValue)
+{
+    std::string buffer = "\xFF\xFF\xFF\xFF\x0F";
+    ReadOnlyBinaryStream stream(buffer, false);
+    auto result = stream.getUnsignedVarInt();
+    EXPECT_TRUE(result.ignoreError());
+    EXPECT_EQ(result.discardError().value(), 0xFFFFFFFFU);
+    EXPECT_EQ(stream.getReadPointer(), 5U);
+}
+
+TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarIntTooLongProducesError)
+{
+    std::string buffer = "\xFF\xFF\xFF\xFF\xFF\x01";
+    ReadOnlyBinaryStream stream(buffer, false);
+    auto result = stream.getUnsignedVarInt();
+    EXPECT_FALSE(result.ignoreError());
+    EXPECT_EQ(result.asExpected().error().error, std::make_error_code(std::errc::illegal_byte_sequence));
+    EXPECT_EQ(stream.getReadPointer(), 5U);
+    EXPECT_FALSE(stream.hasOverflowed());
+}
+
+TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarIntTruncatesFifthByte)
+{
+    std::string buffer = "\xFF\xFF\xFF\xFF\x7F";
+    ReadOnlyBinaryStream stream(buffer, false);
+    auto result = stream.getUnsignedVarInt();
+    EXPECT_TRUE(result.ignoreError());
+    EXPECT_EQ(result.discardError().value(), 0xFFFFFFFFU);
+    EXPECT_EQ(stream.getReadPointer(), 5U);
+}
+
+TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarInt64MaxValue)
+{
+    std::string buffer = "\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\x01";
+    ReadOnlyBinaryStream stream(buffer, false);
+    auto result = stream.getUnsignedVarInt64();
+    EXPECT_TRUE(result.ignoreError());
+    EXPECT_EQ(result.discardError().value(), 0xFFFFFFFFFFFFFFFFULL);
+    EXPECT_EQ(stream.getReadPointer(), 10U);
+}
+
+TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarInt64TooLongProducesError)
+{
+    std::string buffer = "\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\x01";
+    ReadOnlyBinaryStream stream(buffer, false);
+    auto result = stream.getUnsignedVarInt64();
+    EXPECT_FALSE(result.ignoreError());
+    EXPECT_EQ(result.asExpected().error().error, std::make_error_code(std::errc::illegal_byte_sequence));
+    EXPECT_EQ(stream.getReadPointer(), 10U);
+    EXPECT_FALSE(stream.hasOverflowed());
 }
 
 TEST(ReadOnlyBinaryStreamTest, ReadOverflowProducesError)
