@@ -52,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed an `Enchantment` used as a key in a dict or set not matching its id string.
 - Fixed `Score.objective` reading freed memory once the `Score` it came from was dropped.
 - Fixed the server crashing when a plugin kept an event's block and used it later.
+- Fixed the server crashing when a server-list ping arrived while a plugin registered or unregistered event listeners.
 
 ## [0.11.16] - 2026-11-16
 
