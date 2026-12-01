@@ -38,6 +38,16 @@ all-packets = { interval = 7.0, max-packet-rate = 500.0 }
 [packet-limiter.overrides]
 # Login: a second Login within an hour kicks the client.
 1 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# ClientToServerHandshake: a second one within an hour kicks the client.
+4 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# Disconnect: a second one within 10 seconds kicks the client.
+5 = { interval = 10.0, max-packet-rate = 0.2, action = "KICK" }
+# ResourcePackClientResponse: 10 within 10 seconds kick the client.
+8 = { interval = 10.0, max-packet-rate = 1.0, action = "KICK" }
+# ClientCacheStatus: a second one within an hour kicks the client.
+129 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# RequestNetworkSettings: a second one within an hour kicks the client.
+193 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
 # CommandRequest.
 77 = { interval = 1.0, max-packet-rate = 20.0, action = "DROP" }
 # NetworkStackLatency.

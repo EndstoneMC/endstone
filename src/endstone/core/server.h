@@ -223,10 +223,17 @@ private:
     bool config_invalid_ = false;
     bool endgate_enabled_ = false;
     int connection_throttle_ = 4000;
-    PacketLimiter packet_limiter_{
-        "Kicked for exceeding packet rate limit",
-        {7.0, 500.0, true},
-        {{1, {3600.0, 0.0005, true}}, {77, {1.0, 20.0, false}}, {115, {4.0, 5.0, false}}, {84, {100.0, 100.0, true}}}};
+    PacketLimiter packet_limiter_{"Kicked for exceeding packet rate limit",
+                                  {7.0, 500.0, true},
+                                  {{1, {3600.0, 0.0005, true}},
+                                   {4, {3600.0, 0.0005, true}},
+                                   {5, {10.0, 0.2, true}},
+                                   {8, {10.0, 1.0, true}},
+                                   {77, {1.0, 20.0, false}},
+                                   {84, {100.0, 100.0, true}},
+                                   {115, {4.0, 5.0, false}},
+                                   {129, {3600.0, 0.0005, true}},
+                                   {193, {3600.0, 0.0005, true}}}};
     std::string endgate_forwarding_key_file_ = "keys/forwarding_key.pem";
     std::string endgate_forwarding_key_;
     ServerTextSettings text_settings_;

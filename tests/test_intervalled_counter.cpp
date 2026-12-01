@@ -87,3 +87,25 @@ TEST(IntervalledCounterTest, ResizesWrappedBuffer)
     counter.updateCurrentTime(100);
     EXPECT_EQ(counter.getSum(), 0);
 }
+
+namespace {
+int packetsToTrip(const double interval, const double max_packet_rate)
+{
+    IntervalledCounter counter(static_cast<std::int64_t>(interval * 1.0e9));
+    for (int i = 1; i <= 100; ++i) {
+        counter.updateAndAdd(1, i);
+        if (counter.getRate() >= max_packet_rate) {
+            return i;
+        }
+    }
+    return 0;
+}
+}  // namespace
+
+// NOLINTNEXTLINE
+TEST(IntervalledCounterTest, PreLoginPacketLimitsTripOnTheExpectedPacket)
+{
+    EXPECT_EQ(packetsToTrip(3600.0, 0.0005), 2);
+    EXPECT_EQ(packetsToTrip(10.0, 0.2), 2);
+    EXPECT_EQ(packetsToTrip(10.0, 1.0), 10);
+}
