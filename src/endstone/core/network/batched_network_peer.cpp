@@ -186,9 +186,13 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
 {
     const auto &server = EndstoneServer::getInstance();
     ReadOnlyBinaryStream peek(data, false);
-    if (const auto result = peek.getUnsignedVarInt().discardError();
-        result && !isPatched(PacketHeader::fromRaw(result.value()).getPacketId()) &&
-        !server.getEndstonePluginManager().isEventRegistered<PacketSendEvent>()) {
+    const auto raw_header = peek.getUnsignedVarInt().discardError();
+    const auto id = raw_header ? std::optional{PacketHeader::fromRaw(raw_header.value()).getPacketId()} : std::nullopt;
+    if (id == MinecraftPacketIds::ResourcePacksInfo || id == MinecraftPacketIds::ResourcePackChunkData ||
+        id == MinecraftPacketIds::StartGame) {
+        last_progress_ = std::chrono::steady_clock::now();
+    }
+    if (id && !isPatched(*id) && !server.getEndstonePluginManager().isEventRegistered<PacketSendEvent>()) {
         writePacket(data, compressible);
         return;
     }
@@ -370,9 +374,10 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                                                                const PacketRecvTimepointPtr &timepoint_ptr)
 {
     while (!stop_reading_packets_) {
-        if (const auto elapsed = std::chrono::steady_clock::now() - created_;
-            !login_finished_ &&
-            (elapsed > std::chrono::seconds(30) || (!login_received_ && elapsed > std::chrono::seconds(10)))) {
+        if (const auto now = std::chrono::steady_clock::now();
+            login_finished_ ? !initialized_ && now - last_progress_ > std::chrono::seconds(300)
+                            : now - created_ > std::chrono::seconds(30) ||
+                                  (!login_received_ && now - created_ > std::chrono::seconds(10))) {
             disconnect("Took too long to log in!");
             break;
         }
@@ -433,6 +438,16 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
             const auto raw_header = stream.getUnsignedVarInt().discardError();
             if (!isAllowed(raw_header ? std::optional{raw_header.value()} : std::nullopt)) {
                 continue;
+            }
+            if (raw_header && login_finished_ && !initialized_) {
+                const auto header = PacketHeader::fromRaw(raw_header.value());
+                if (header.getPacketId() == MinecraftPacketIds::SetLocalPlayerAsInit) {
+                    initialized_ = true;
+                }
+                else if (header.getPacketId() == MinecraftPacketIds::ResourcePackClientResponse ||
+                         header.getPacketId() == MinecraftPacketIds::ResourcePackChunkRequest) {
+                    last_progress_ = std::chrono::steady_clock::now();
+                }
             }
         }
         return status;

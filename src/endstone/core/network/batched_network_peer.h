@@ -66,6 +66,8 @@ private:
     std::chrono::steady_clock::time_point created_ = std::chrono::steady_clock::now();
     bool login_finished_ = false;
     bool login_received_ = false;
+    bool initialized_ = false;
+    std::chrono::steady_clock::time_point last_progress_;
     std::optional<IntervalledCounter> all_packet_counts_;
     std::unordered_map<int, IntervalledCounter> packet_specific_limits_;
     bool stop_reading_packets_ = false;
