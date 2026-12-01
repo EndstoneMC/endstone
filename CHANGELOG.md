@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `PlayerBedLeaveEvent` only being called when a player pressed the leave button, never when morning came or the bed broke, and reporting the respawn point as its `bed`.
 - Fixed `PlayerChatEvent.message` and `PlayerChatEvent.player` being ignored unless the format was changed as well.
 - Fixed `PlayerPortalEvent.to_location` being ignored.
+- Fixed a cancelled `PlayerJumpEvent` ignoring the `from_location` a listener set.
 
 ## [0.11.16] - 2026-11-16
 

@@ -262,7 +262,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         plugin_manager.callEvent(e);
         if (e.isCancelled()) {
             player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-            endstone_player.teleport(from);
+            endstone_player.teleport(e.getFrom());
             return;
         }
     }
