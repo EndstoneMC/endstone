@@ -7,6 +7,11 @@ log = true
 # Allow clients to use their own packs when texturepack-required is true.
 # Has no effect if texturepack-required is false.
 allow-client-packs = false
+# Milliseconds a client must wait before connecting again from the same address.
+# Loopback addresses are exempt, and a value of 0 or less disables it.
+# It is also disabled while endgate is enabled, as every player shares endgate's address.
+# Set it to 0 behind any other proxy.
+connection-throttle = 4000
 
 [network]
 # Whether to also listen on IPv6, using the server-portv6 from server.properties.

@@ -183,6 +183,7 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
         log_commands_ = tbl.at_path("commands.log").value_or(true);
         allow_client_packs_ = tbl.at_path("settings.allow-client-packs").value_or(false);
         endgate_enabled_ = tbl.at_path("proxies.endgate.enabled").value_or(false);
+        connection_throttle_ = tbl.at_path("settings.connection-throttle").value_or(connection_throttle_);
         endgate_forwarding_key_file_ =
             tbl.at_path("proxies.endgate.forwarding-key-file").value_or(endgate_forwarding_key_file_);
 
@@ -430,6 +431,11 @@ const std::string &EndstoneServer::getEndgateForwardingKey() const
 const PacketLimiter &EndstoneServer::getPacketLimiter() const
 {
     return packet_limiter_;
+}
+
+int EndstoneServer::getConnectionThrottle() const
+{
+    return endgate_enabled_ ? 0 : connection_throttle_;
 }
 
 void EndstoneServer::loadResourcePacks()

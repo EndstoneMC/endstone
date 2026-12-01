@@ -14,8 +14,11 @@
 
 #include "bedrock/network/network_system.h"
 
+#include <chrono>
 #include <memory>
 #include <optional>
+#include <string>
+#include <unordered_map>
 #include <utility>
 
 #include "bedrock/network/batched_network_peer.h"
@@ -24,7 +27,13 @@
 #include "endstone/core/network/batched_network_peer.h"
 #include "endstone/core/network/compressed_network_peer.h"
 #include "endstone/core/server.h"
+#include "endstone/core/util/socket_address.h"
 #include "endstone/runtime/hook.h"
+
+namespace {
+std::unordered_map<std::string, std::chrono::steady_clock::time_point> throttle_tracker;
+int throttle_counter = 0;
+}  // namespace
 
 bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::shared_ptr<NetworkPeer> &&peer,
                                             std::optional<WebKey> web_key)
@@ -34,8 +43,36 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
         return false;
     }
 
+    const auto connection_throttle =
+        std::chrono::milliseconds(endstone::core::EndstoneServer::getInstance().getConnectionThrottle());
+    const auto address = endstone::core::EndstoneSocketAddress::fromNetworkIdentifier(id);
+    const auto &host = address.getHostname();
+    auto throttled = false;
+    if (connection_throttle.count() > 0 && !host.empty() && !host.starts_with("127.") && host != "::1" &&
+        !host.starts_with("::ffff:127.")) {
+        const auto current_time = std::chrono::steady_clock::now();
+        if (const auto last = throttle_tracker.find(host);
+            last != throttle_tracker.end() && current_time - last->second < connection_throttle) {
+            last->second = current_time;
+            throttled = true;
+        }
+        else {
+            throttle_tracker[host] = current_time;
+        }
+        if (!throttled && ++throttle_counter > 200) {
+            throttle_counter = 0;
+            std::erase_if(throttle_tracker,
+                          [&](const auto &entry) { return current_time - entry.second > connection_throttle; });
+        }
+    }
+
     // BDS appends the new connection, while a lookup by id can find a closing one with the same id
     auto &connection = *connections_.back();
+    if (throttled) {
+        connection.should_close_connection_ = true;
+        connection.should_close_connection_reason_ = Connection::DisconnectFailReason::NotAllowed;
+        connection.closed_time = std::chrono::steady_clock::now();
+    }
     const auto compressed = connection.compressed_peer.lock();
     const auto batched = connection.batched_peer.lock();
     if (!compressed || !batched) {

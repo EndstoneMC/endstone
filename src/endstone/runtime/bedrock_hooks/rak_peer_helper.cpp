@@ -178,7 +178,6 @@ RakNet::StartupResult RakPeerHelper::peerStartup(RakNet::RakPeerInterface *peer,
     ConnectionDefinition new_def = def;
     if (peer && purpose == PeerPurpose::Gameplay) {
         new_def.max_num_connections = SharedConstants::NetworkDefaultMaxConnections;
-        // peer->SetLimitIPConnectionFrequency(true);  // limit connections from the same ip in 100 milliseconds.
         peer->SetIncomingDatagramEventHandler(handleIncomingDatagram);
         gRakPeer = static_cast<RakNet::RakPeer *>(peer);
     }

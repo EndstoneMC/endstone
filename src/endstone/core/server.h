@@ -170,6 +170,7 @@ public:
     [[nodiscard]] const std::string &getEndgateForwardingKey() const;
 
     [[nodiscard]] const PacketLimiter &getPacketLimiter() const;
+    [[nodiscard]] int getConnectionThrottle() const;
 
     [[nodiscard]] ServerInstance &getServer() const;
     [[nodiscard]] RemoteConnector &getRemoteConnector() const;
@@ -221,6 +222,7 @@ private:
     bool log_commands_ = true;
     bool config_invalid_ = false;
     bool endgate_enabled_ = false;
+    int connection_throttle_ = 4000;
     PacketLimiter packet_limiter_{
         "Kicked for exceeding packet rate limit",
         {7.0, 500.0, true},
