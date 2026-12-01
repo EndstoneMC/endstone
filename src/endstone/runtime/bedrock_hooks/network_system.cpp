@@ -71,6 +71,15 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
         }
         return false;
     };
+
+    // BDS appends the new connection, while a lookup by id can find a closing one with the same id
+    auto &connection = *connections_.back();
+    auto refusal = std::optional<Connection::DisconnectFailReason>{};
+    auto &server = endstone::core::EndstoneServer::getInstance();
+    if (!host.empty() && !server.isEndgateEnabled() && server.getIpBanList().isBanned(host)) {
+        refusal = Connection::DisconnectFailReason::Kicked;
+    }
+
     auto throttled = false;
     if (connection_throttle.count() > 0 && !host.empty() && !is_loopback()) {
         const auto current_time = std::chrono::steady_clock::now();
@@ -87,13 +96,14 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
             std::erase_if(throttle_tracker,
                           [&](const auto &entry) { return current_time - entry.second > connection_throttle; });
         }
+        if (throttled) {
+            refusal = Connection::DisconnectFailReason::NotAllowed;
+        }
     }
 
-    // BDS appends the new connection, while a lookup by id can find a closing one with the same id
-    auto &connection = *connections_.back();
-    if (throttled) {
+    if (refusal) {
         connection.should_close_connection_ = true;
-        connection.should_close_connection_reason_ = Connection::DisconnectFailReason::NotAllowed;
+        connection.should_close_connection_reason_ = *refusal;
         connection.closed_time = std::chrono::steady_clock::now();
     }
     const auto compressed = connection.compressed_peer.lock();
