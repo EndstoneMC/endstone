@@ -27,15 +27,9 @@
 
 #include "bedrock/entity/components/user_entity_identifier_component.h"
 #include "bedrock/network/packet.h"
-#include "bedrock/network/packet/boss_event_packet.h"
 #include "bedrock/network/packet/clientbound_map_item_data_packet.h"
-#include "bedrock/network/packet/correct_player_move_prediction_packet.h"
-#include "bedrock/network/packet/emote_packet.h"
-#include "bedrock/network/packet/mob_equipment_packet.h"
 #include "bedrock/network/packet/modal_form_request_packet.h"
 #include "bedrock/network/packet/play_sound_packet.h"
-#include "bedrock/network/packet/player_auth_input_packet.h"
-#include "bedrock/network/packet/player_skin_packet.h"
 #include "bedrock/network/packet/set_title_packet.h"
 #include "bedrock/network/packet/stop_sound_packet.h"
 #include "bedrock/network/packet/text_packet.h"
@@ -47,13 +41,9 @@
 #include "bedrock/server/server_instance.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
-#include "bedrock/world/actor/provider/actor_offset.h"
 #include "bedrock/world/level/level.h"
-#include "endstone/block/block.h"
 #include "endstone/color_format.h"
 #include "endstone/core/base64.h"
-#include "endstone/core/boss/boss_bar.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/form/form_codec.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_stack.h"
@@ -65,14 +55,7 @@
 #include "endstone/core/skin.h"
 #include "endstone/core/util/socket_address.h"
 #include "endstone/core/util/uuid.h"
-#include "endstone/event/player/player_bed_leave_event.h"
-#include "endstone/event/player/player_emote_event.h"
-#include "endstone/event/player/player_interact_event.h"
-#include "endstone/event/player/player_item_held_event.h"
 #include "endstone/event/player/player_join_event.h"
-#include "endstone/event/player/player_jump_event.h"
-#include "endstone/event/player/player_move_event.h"
-#include "endstone/event/player/player_skin_change_event.h"
 #include "endstone/form/action_form.h"
 #include "endstone/form/message_form.h"
 
@@ -680,203 +663,6 @@ void EndstonePlayer::sendMap(MapView &map)
     }
     pk.payload.map_pixels = handle.getPixels().copy();
     getHandle().sendNetworkPacket(*packet);
-}
-
-bool EndstonePlayer::handlePacket(Packet &packet)
-{
-    switch (packet.getId()) {
-    case MinecraftPacketIds::PlayerEquipment: {
-        auto &pk = static_cast<MobEquipmentPacket &>(packet);
-        auto from_slot = this->inventory_->getHeldItemSlot();
-        auto to_slot = pk.payload.selected_slot;
-        if (from_slot == to_slot) {
-            return true;
-        }
-        PlayerItemHeldEvent e(*this, from_slot, to_slot);
-        getServer().getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
-            this->inventory_->setHeldItemSlot(from_slot);
-            return false;
-        }
-        return true;
-    }
-    case MinecraftPacketIds::PlayerAction: {
-        auto &pk = static_cast<PlayerActionPacket &>(packet);
-        if (pk.payload.action == PlayerActionType::StopSleeping && getHandle().isSleeping()) {
-            std::unique_ptr<Block> bed;
-            if (getHandle().hasBedPosition()) {
-                const auto bed_position = getHandle().getBedPosition();
-                bed = getDimension().getBlockAt(bed_position.x, bed_position.y, bed_position.z);
-            }
-            else {
-                bed = getDimension().getBlockAt(getLocation());
-            }
-
-            PlayerBedLeaveEvent e(*this, *bed);
-            getServer().getPluginManager().callEvent(e);
-        }
-        return true;
-    }
-    case MinecraftPacketIds::PlayerSkin: {
-        auto &server = static_cast<EndstoneServer &>(getServer());
-        auto &pk = static_cast<PlayerSkinPacket &>(packet);
-        if (getHandle().getPersistentComponent<UserEntityIdentifierComponent>()->getClientUUID() == pk.payload.uuid) {
-            Message skin_change_message = Translatable(
-                ColorFormat::Yellow + (pk.payload.skin.getIsPersona() ? "%multiplayer.player.changeToPersona"
-                                                                      : "%multiplayer.player.changeToSkin"),
-                {getName()});
-            PlayerSkinChangeEvent e{*this, EndstoneSkin::fromMinecraft(pk.payload.skin), skin_change_message};
-            getServer().getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
-                auto new_packet = MinecraftPackets::createPacket(MinecraftPacketIds::PlayerSkin);
-                auto &new_pk = static_cast<PlayerSkinPacket &>(*new_packet);
-                new_pk.payload.uuid = pk.payload.uuid;
-                const auto &player_list = getHandle().getLevel().getPlayerList();
-                const auto it = std::ranges::find(player_list, pk.payload.uuid,
-                                                  [](const auto &pair) -> const mce::UUID & { return pair.first; });
-                new_pk.payload.skin = it != player_list.end() ? it->second.skin : getHandle().getSkin();
-                new_pk.payload.localized_new_skin_name = pk.payload.localized_old_skin_name;
-                new_pk.payload.localized_old_skin_name = pk.payload.localized_new_skin_name;
-                getHandle().sendNetworkPacket(new_pk);
-                return false;
-            }
-
-            skin_change_message = e.getSkinChangeMessage().value_or("");
-            if (server.isServerTextEnabled(ServerTextEvent::PlayerChangedSkin) &&
-                (!std::holds_alternative<std::string>(skin_change_message) ||
-                 !std::get<std::string>(skin_change_message).empty())) {
-                server.broadcastMessage(skin_change_message);
-            }
-        }
-        return true;
-    }
-    case MinecraftPacketIds::SetLocalPlayerAsInit: {
-        doFirstSpawn();
-        return true;
-    }
-    case MinecraftPacketIds::BossEvent: {
-        const auto &pk = static_cast<BossEventPacket &>(packet);
-        if (pk.payload.event_type == BossEventUpdateType::Query) {
-            EndstoneBossBar::resend(*this, pk.payload.boss_id);
-        }
-        return true;
-    }
-    case MinecraftPacketIds::Emote: {
-        auto &pk = static_cast<EmotePacket &>(packet);
-        if (pk.isServerSide()) {
-            return true;
-        }
-        PlayerEmoteEvent e(*this, pk.payload.piece_id, pk.isEmoteChatMuted());
-        getServer().getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
-            return false;
-        }
-        if (e.isMuted()) {
-            pk.payload.flags |= std::to_underlying(EmotePacket::Flags::MUTE_EMOTE_CHAT);
-        }
-        else {
-            pk.payload.flags &= ~std::to_underlying(EmotePacket::Flags::MUTE_EMOTE_CHAT);
-        }
-        return true;
-    }
-    case MinecraftPacketIds::PlayerAuthInputPacket: {
-        auto &pk = static_cast<PlayerAuthInputPacket &>(packet);
-        if (pk.getInput(PlayerAuthInputPacket::InputData::MissedSwing)) {
-            PlayerInteractEvent e{
-                *this,
-                PlayerInteractEvent::Action::LeftClickAir,
-                getInventory().getItemInMainHand(),
-                nullptr,
-                BlockFace::South,
-                std::nullopt,
-            };
-            getServer().getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
-                pk.setInput(PlayerAuthInputPacket::InputData::MissedSwing, false);
-            }
-        }
-
-        auto &actions = pk.payload.player_block_actions.actions_;
-        for (auto it = actions.begin(); it != actions.end();) {
-            const auto &action = *it;
-            if (action.player_action_type == PlayerActionType::StartDestroyBlock) {
-                const auto item = getInventory().getItemInMainHand();
-                const auto block = getDimension().getBlockAt(action.pos.x, action.pos.y, action.pos.z);
-                PlayerInteractEvent e{
-                    *this,
-                    PlayerInteractEvent::Action::LeftClickBlock,
-                    item,
-                    block.get(),
-                    static_cast<BlockFace>(action.facing),
-                    std::nullopt,
-                };
-                getServer().getPluginManager().callEvent(e);
-                if (e.isCancelled()) {
-                    it = actions.erase(it);
-                    continue;
-                }
-            }
-            ++it;
-        }
-
-        auto &actor = getHandle();
-        const auto pos = actor.getPosition();
-        const auto rot = actor.getRotation();
-        const auto &input = pk.payload;
-        const auto delta = input.pos - pos;
-        const auto delta_angle = input.rot - rot;
-        const auto on_ground = actor.isOnGround();
-
-        const Location from = getLocation();
-        const auto height_offset = ActorOffset::getHeightOffset(actor.getEntity());
-        const Location to{getDimension(), input.pos.x, input.pos.y - height_offset,
-                          input.pos.z,    input.rot.x, input.rot.y};
-
-        if (pk.getInput(PlayerAuthInputPacket::InputData::Jumping) && on_ground && delta.y > 0.0F) {
-            PlayerJumpEvent e{*this, from, to};
-            getServer().getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
-                actor.addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-                teleport(from);
-                return false;
-            }
-        }
-
-        // Prevent intensive event calls on tiny movement using the thresholds from Spigot
-        if (delta.lengthSquared() > 1.0F / 256 || delta_angle.lengthSquared() > 10.0F) {
-            PlayerMoveEvent e{*this, from, to};
-            getServer().getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
-                if (delta_angle.lengthSquared() > 0.0F) {
-                    actor.addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-                    teleport(from);
-                }
-                else {
-                    auto correction =
-                        MinecraftPackets::createPacket(MinecraftPacketIds::CorrectPlayerMovePredictionPacket);
-                    auto &payload = static_cast<CorrectPlayerMovePredictionPacket &>(*correction).payload;
-                    payload.pos = pos;
-                    payload.pos_delta = Vec3::ZERO;
-                    payload.vehicle_rotation = Vec2::ZERO;
-                    payload.vehicle_angular_velocity = std::nullopt;
-                    payload.tick = input.client_tick;
-                    payload.on_ground = on_ground;
-                    payload.prediction_type = RewindType::Player;
-                    actor.sendNetworkPacket(*correction);
-                }
-                return false;
-            }
-            if (to != e.getTo()) {
-                actor.addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-                teleport(e.getTo());
-                return false;
-            }
-        }
-        return true;
-    }
-    default:
-        return true;
-    }
 }
 
 void EndstonePlayer::onFormClose(std::uint32_t form_id, PlayerFormCloseReason /*reason*/)
