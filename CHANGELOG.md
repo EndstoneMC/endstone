@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `PlayerPortalEvent.to_location` being ignored.
 - Fixed a cancelled `PlayerJumpEvent` ignoring the `from_location` a listener set.
 - Fixed assigning `ItemStack.type` leaving the item unchanged.
+- Fixed `ItemStack.set_item_meta()` accepting a `MapMeta` that holds map data for an item that is not a filled map.
 
 ## [0.11.16] - 2026-11-16
 

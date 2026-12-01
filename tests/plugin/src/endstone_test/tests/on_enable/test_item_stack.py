@@ -136,3 +136,11 @@ def test_set_type_keeps_the_lore():
     item.type = "minecraft:iron_sword"
     assert item.type == "minecraft:iron_sword"
     assert item.item_meta.lore == ["kept"]
+
+
+def test_map_meta_with_a_map_id_is_not_applicable_to_a_sword():
+    meta = ItemStack("minecraft:filled_map").item_meta
+    meta.map_id = 1
+    item = ItemStack("minecraft:diamond_sword")
+    assert not item.set_item_meta(meta)
+    assert ItemStack("minecraft:filled_map").set_item_meta(meta)
