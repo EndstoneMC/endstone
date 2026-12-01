@@ -104,7 +104,7 @@ public:
      * @return A map containing items that couldn't be added.
      */
     template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
-    std::unordered_map<int, ItemStack> addItem(Args &&...items)
+    auto addItem(Args &&...items)
     {
         return addItem(std::vector<ItemStack>{std::forward<Args>(items)...});
     }
@@ -121,7 +121,7 @@ public:
      * @return A map containing items that couldn't be removed.
      */
     template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
-    std::unordered_map<int, ItemStack> removeItem(Args &&...items)
+    auto removeItem(Args &&...items)
     {
         return removeItem(std::vector<ItemStack>{std::forward<Args>(items)...});
     }
