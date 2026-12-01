@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The console prompt now appears right after the version banner instead of once the world has loaded, and Endstone no longer redirects the server's stdin during startup.
 - `Player.kick()` called from another thread raises an error, as in Paper.
+- The server stops at startup when `endstone.toml` cannot be parsed.
 
 ### Removed
 

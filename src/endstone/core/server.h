@@ -202,6 +202,7 @@ private:
     // TODO(config): move the following the a separate class/struct
     bool allow_client_packs_ = false;
     bool log_commands_ = true;
+    bool config_invalid_ = false;
     bool endgate_enabled_ = false;
     std::string endgate_forwarding_key_file_ = "keys/forwarding_key.pem";
     std::string endgate_forwarding_key_;
