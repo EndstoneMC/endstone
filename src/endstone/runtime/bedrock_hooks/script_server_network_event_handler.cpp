@@ -59,7 +59,9 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
     }
 
     // call endstone's chat event before the script api
-    endstone::PlayerChatEvent e{player->getEndstoneActor<endstone::core::EndstonePlayer>(), event.message, recipients};
+    auto &original_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
+    const auto original_message = event.message;
+    endstone::PlayerChatEvent e{original_player, event.message, recipients};
     auto original_format = e.getFormat();
 
     server.getPluginManager().callEvent(e);
@@ -95,8 +97,8 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
         return CANCEL;
     }
 
-    // Message has been changed, send new text messages and cancel the original event to avoid double sending
-    if (e.getMessage() != event.message) {
+    // Message or sender has been changed, send new text messages and cancel the original event to avoid double sending
+    if (e.getMessage() != original_message || &e.getPlayer() != &original_player) {
         player = &static_cast<endstone::core::EndstonePlayer &>(e.getPlayer()).getHandle();
         for (const auto &recipient : e.getRecipients()) {
             auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
@@ -107,6 +109,7 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
                 .body = TextPacketPayload::AuthorAndMessage{TextPacketType::Chat, player->getName(), e.getMessage()}};
             static_cast<endstone::core::EndstonePlayer *>(recipient)->getHandle().sendNetworkPacket(*packet);
         }
+        server.getLogger().info(message);
         return CANCEL;
     }
 
