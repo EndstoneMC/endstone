@@ -160,6 +160,85 @@ bool handleIncomingDatagram(RakNet::RNS2RecvStruct *recv)
     if (recv->data[0] == ID_UNCONNECTED_PING) {
         return handleUnconnectedPing(recv);
     }
+
+    RakNet::BitStream is((unsigned char *)recv->data, recv->bytesRead, false);
+    bool is_valid, is_ack, is_nak;
+    if (!is.Read(is_valid) || !is_valid) {
+        return true;
+    }
+    if (!is.Read(is_ack) || is_ack) {
+        return true;
+    }
+    if (!is.Read(is_nak) || is_nak) {
+        return true;
+    }
+    bool flag;
+    if (!is.Read(flag) || !is.Read(flag) || !is.Read(flag)) {
+        return true;
+    }
+    is.AlignReadToByteBoundary();
+    RakNet::uint24_t datagram_number;
+    if (!is.Read(datagram_number)) {
+        return true;
+    }
+    while (is.GetNumberOfUnreadBits() >= sizeof(RakNet::uint24_t) * 8) {
+        is.AlignReadToByteBoundary();
+        unsigned char reliability_bits = 0;
+        is.ReadBits(&reliability_bits, 3);
+        const auto reliability = static_cast<PacketReliability>(reliability_bits);
+        bool has_split_packet;
+        if (!is.Read(has_split_packet)) {
+            return true;
+        }
+        is.AlignReadToByteBoundary();
+        unsigned short s;
+        if (!is.ReadAlignedVar16((char *)&s)) {
+            return true;
+        }
+        const unsigned int data_bit_length = s;
+        if (reliability == RELIABLE || reliability == RELIABLE_SEQUENCED || reliability == RELIABLE_ORDERED) {
+            RakNet::uint24_t reliable_message_number;
+            if (!is.Read(reliable_message_number)) {
+                return true;
+            }
+        }
+        is.AlignReadToByteBoundary();
+        if (reliability == UNRELIABLE_SEQUENCED || reliability == RELIABLE_SEQUENCED) {
+            RakNet::uint24_t sequencing_index;
+            if (!is.Read(sequencing_index)) {
+                return true;
+            }
+        }
+        if (reliability == UNRELIABLE_SEQUENCED || reliability == RELIABLE_SEQUENCED ||
+            reliability == RELIABLE_ORDERED || reliability == RELIABLE_ORDERED_WITH_ACK_RECEIPT) {
+            RakNet::uint24_t ordering_index;
+            unsigned char ordering_channel;
+            if (!is.Read(ordering_index) || !is.ReadAlignedVar8((char *)&ordering_channel)) {
+                return true;
+            }
+        }
+        if (has_split_packet) {
+            unsigned int split_packet_count;
+            unsigned short split_packet_id;
+            unsigned int split_packet_index;
+            if (!is.ReadAlignedVar32((char *)&split_packet_count) || !is.ReadAlignedVar16((char *)&split_packet_id) ||
+                !is.ReadAlignedVar32((char *)&split_packet_index)) {
+                return true;
+            }
+            if (data_bit_length % 8 != 0 || split_packet_count == 0 || split_packet_index >= split_packet_count) {
+                return false;
+            }
+        }
+        if (data_bit_length == 0) {
+            return true;
+        }
+        is.AlignReadToByteBoundary();
+        const unsigned int data_byte_length = BITS_TO_BYTES(data_bit_length);
+        if (is.GetNumberOfUnreadBits() < BYTES_TO_BITS(data_byte_length)) {
+            return true;
+        }
+        is.IgnoreBytes(data_byte_length);
+    }
     return true;
 }
 

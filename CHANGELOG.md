@@ -69,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by `[packet-limiter]` and `settings.connection-throttle` in `endstone.toml`.
 - Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.
 - Connections from IP-banned addresses are now refused before they log in.
+- Drop malformed RakNet split-packet fragments to prevent a pre-authentication server crash (#460, #461).
 
 ## [0.11.16] - 2026-11-16
 
