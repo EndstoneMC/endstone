@@ -10,7 +10,7 @@ paths:
 
 - Write docs as `/** ... */` blocks, never `///`.
 - End the first sentence with a period, which `JAVADOC_AUTOBRIEF` in `mkdocs.yml` makes the brief; never write `@brief`.
-- Use only `@param`, `@return`, `@note`, `@see`, `@throws`, `@deprecated`.
+- Use only `@param`, `@tparam`, `@return`, `@note`, `@see`, `@throws`, `@deprecated`.
 - Separate paragraphs with a blank ` *` line; add no new `<p>` tags.
 - Match `@param` names to the signature exactly; fix the tag rather than renaming the parameter.
 - Add or drop `@param`/`@return` when a signature changes, and update the description when behaviour changes.
