@@ -14,12 +14,14 @@
 #pragma once
 
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <functional>
 #include <map>
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 
 #include <asio/steady_timer.hpp>
@@ -35,7 +37,8 @@ class EndstoneHttpSignalingServer : public HttpServer, public NetherNet::ISignal
 public:
     using ServerInfoCallback = std::function<std::optional<std::string>(const HttpRequest &request)>;
 
-    EndstoneHttpSignalingServer(std::uint16_t port, std::string bind_address, ServerInfoCallback get_server_info);
+    EndstoneHttpSignalingServer(std::uint16_t port, std::string bind_address, int connection_throttle,
+                                ServerInfoCallback get_server_info);
     ~EndstoneHttpSignalingServer() override;
 
     /** @see NetherNet::HttpSignalingServer::SendSignal */
@@ -75,6 +78,9 @@ private:
     std::map<PendingKey, std::shared_ptr<PendingJoin>> pending_join_promises_;
     std::atomic<NetherNet::ISignalingEventHandler *> event_handler_{nullptr};
     ServerInfoCallback get_server_info_;
+    std::chrono::milliseconds connection_throttle_;
+    std::unordered_map<std::string, std::chrono::steady_clock::time_point> throttle_tracker_;
+    int throttle_counter_ = 0;
 };
 
 }  // namespace endstone::core

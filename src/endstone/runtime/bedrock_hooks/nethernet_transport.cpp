@@ -65,7 +65,8 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
     }
 
     auto signaling_server = std::make_shared<endstone::core::EndstoneHttpSignalingServer>(
-        port, std::move(bind_address), [](const endstone::core::HttpRequest &request) -> std::optional<std::string> {
+        port, std::move(bind_address), endstone::core::EndstoneServer::getInstance().getConnectionThrottle(),
+        [](const endstone::core::HttpRequest &request) -> std::optional<std::string> {
             auto &server = endstone::core::EndstoneServer::getInstance();
             const auto ping = server.getServerListPing();
             if (!ping) {

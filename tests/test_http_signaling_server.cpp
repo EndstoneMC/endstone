@@ -70,7 +70,7 @@ protected:
     void SetUp() override
     {
         server = std::make_unique<EndstoneHttpSignalingServer>(
-            0, "", [this](const HttpRequest &request) -> std::optional<std::string> {
+            0, "", 0, [this](const HttpRequest &request) -> std::optional<std::string> {
                 if (cancel_metadata) {
                     return std::nullopt;
                 }
@@ -233,9 +233,9 @@ TEST_F(HttpSignalingServerTest, StopJoinsAndRefusesConnections)
 
 TEST_F(HttpSignalingServerTest, BindFailureIsReported)
 {
-    EndstoneHttpSignalingServer second(server->port(), "", {});
+    EndstoneHttpSignalingServer second(server->port(), "", 0, {});
     EXPECT_TRUE(second.start());
-    EndstoneHttpSignalingServer invalid(0, "not-an-address", {});
+    EndstoneHttpSignalingServer invalid(0, "not-an-address", 0, {});
     EXPECT_TRUE(invalid.start());
 }
 

@@ -24,6 +24,7 @@
 #include <asio/post.hpp>
 #include <asio/use_awaitable.hpp>
 
+#include "bedrock/shared_constants.h"
 #include "endstone/core/logger_factory.h"
 
 namespace endstone::core {
@@ -53,8 +54,10 @@ public:
 }  // namespace
 
 EndstoneHttpSignalingServer::EndstoneHttpSignalingServer(const std::uint16_t port, std::string bind_address,
+                                                         const int connection_throttle,
                                                          ServerInfoCallback get_server_info)
-    : HttpServer(port, std::move(bind_address)), get_server_info_(std::move(get_server_info))
+    : HttpServer(port, std::move(bind_address)), get_server_info_(std::move(get_server_info)),
+      connection_throttle_(connection_throttle)
 {
 }
 
@@ -101,6 +104,22 @@ std::optional<HttpResponse> EndstoneHttpSignalingServer::_handleJoinGET(const Ht
 
 asio::awaitable<HttpResponse> EndstoneHttpSignalingServer::_handleJoinPOST(const HttpRequest &request)
 {
+    if (std::error_code ec;
+        connection_throttle_.count() > 0 && !asio::ip::make_address(request.remote_address, ec).is_loopback()) {
+        const auto now = std::chrono::steady_clock::now();
+        if (const auto last = throttle_tracker_.find(request.remote_address);
+            last != throttle_tracker_.end() && now - last->second < connection_throttle_) {
+            last->second = now;
+            co_return HttpResponse::error(429, "Too Many Requests");
+        }
+        throttle_tracker_[request.remote_address] = now;
+        if (++throttle_counter_ > 200) {
+            throttle_counter_ = 0;
+            std::erase_if(throttle_tracker_,
+                          [&](const auto &entry) { return now - entry.second > connection_throttle_; });
+        }
+    }
+
     const auto text = request.path.substr(std::string_view("/v1/join/").size());
     const auto first = text.find_first_not_of(" \t\n\v\f\r");
     errno = 0;
@@ -117,6 +136,9 @@ asio::awaitable<HttpResponse> EndstoneHttpSignalingServer::_handleJoinPOST(const
         co_return HttpResponse::error(400, "Missing SDP offer in request body");
     }
 
+    if (pending_join_promises_.size() >= static_cast<std::size_t>(SharedConstants::NetworkDefaultMaxConnections)) {
+        co_return HttpResponse::error(503, "Service Unavailable");
+    }
     auto join = std::make_shared<PendingJoin>(io_context_);
     std::string_view host = request.host;
     std::string_view port_text;
