@@ -14,6 +14,9 @@
 
 #include "endstone/command/command_sender.h"
 
+#include <stdexcept>
+#include <utility>
+
 #include "bedrock/server/commands/command_origin.h"
 #include "bedrock/server/commands/command_origin_loader.h"
 #include "bedrock/world/actor/actor.h"
@@ -23,7 +26,7 @@
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 
-std::shared_ptr<endstone::CommandSender> CommandOrigin::getEndstoneSender(CommandOutput &output) const
+std::shared_ptr<endstone::CommandSender> CommandOrigin::getEndstoneSender(std::weak_ptr<CommandOutput> output) const
 {
     auto &server = endstone::core::EndstoneServer::getInstance();
     switch (getOriginType()) {
@@ -32,16 +35,20 @@ std::shared_ptr<endstone::CommandSender> CommandOrigin::getEndstoneSender(Comman
     }
     case CommandOriginType::Player:
     case CommandOriginType::Entity: {
-        return getEntity()->getEndstoneActorPtr();
+        auto *entity = getEntity();
+        if (!entity) {
+            throw std::runtime_error("Trying to access an actor that is no longer valid.");
+        }
+        return entity->getEndstoneActorPtr();
     }
     case CommandOriginType::CommandBlock: {
-        return std::make_shared<endstone::core::EndstoneBlockCommandSender>(*this, output);
+        return std::make_shared<endstone::core::EndstoneBlockCommandSender>(*this, std::move(output));
     }
     case CommandOriginType::MinecartCommandBlock:
         // TODO(permission): add CommandMinecart
     default: {
         // Fallback to command origin via a wrapper for unsupported types
-        auto sender = std::make_shared<endstone::core::CommandOriginWrapper>(*this, output);
+        auto sender = std::make_shared<endstone::core::CommandOriginWrapper>(*this, std::move(output));
         sender->recalculatePermissions();
         return sender;
     }

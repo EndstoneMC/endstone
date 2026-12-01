@@ -21,6 +21,8 @@
 #include "bedrock/locale/i18n.h"
 #include "bedrock/server/commands/command_origin_loader.h"
 #include "bedrock/server/commands/minecraft_commands.h"
+#include "endstone/core/command/block_command_sender.h"
+#include "endstone/core/command/command_origin_wrapper.h"
 #include "endstone/core/permissions/default_permissions.h"
 #include "endstone/core/server.h"
 
@@ -95,6 +97,13 @@ bool MinecraftCommandWrapper::execute(CommandSender &sender, const std::vector<s
 
 std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(CommandSender &sender)
 {
+    if (const auto *block = dynamic_cast<const EndstoneBlockCommandSender *>(&sender); block) {
+        return block->getOrigin().clone();
+    }
+    if (const auto *origin_wrapper = dynamic_cast<const CommandOriginWrapper *>(&sender); origin_wrapper) {
+        return origin_wrapper->getOrigin().clone();
+    }
+
     const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
     if (const auto *console = sender.asConsole(); console) {
         ::CompoundTag tag;

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "bedrock/server/commands/command_origin.h"
 #include "bedrock/server/commands/command_output.h"
 #include "endstone/command/block_command_sender.h"
@@ -22,7 +24,7 @@
 namespace endstone::core {
 class EndstoneBlockCommandSender : public ServerCommandSender<BlockCommandSender> {
 public:
-    EndstoneBlockCommandSender(const CommandOrigin &origin, CommandOutput &output);
+    EndstoneBlockCommandSender(const CommandOrigin &origin, std::weak_ptr<CommandOutput> output);
 
     [[nodiscard]] BlockCommandSender *asBlock() const override;
     void sendMessage(const Message &message) const override;
@@ -31,9 +33,11 @@ public:
     [[nodiscard]] PermissionLevel getPermissionLevel() const override;
     [[nodiscard]] std::unique_ptr<Block> getBlock() const override;
 
+    [[nodiscard]] const CommandOrigin &getOrigin() const;
+
 private:
-    const CommandOrigin &origin_;
-    CommandOutput &output_;
+    std::unique_ptr<CommandOrigin> origin_;
+    std::weak_ptr<CommandOutput> output_;
 };
 
 }  // namespace endstone::core

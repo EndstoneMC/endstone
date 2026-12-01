@@ -81,7 +81,8 @@ protected:
     virtual void _setUUID(const mce::UUID &uuid) = 0;  // 34
 
 public:
-    [[nodiscard]] std::shared_ptr<endstone::CommandSender> getEndstoneSender(CommandOutput &output) const;  // Endstone
+    [[nodiscard]] std::shared_ptr<endstone::CommandSender> getEndstoneSender(
+        std::weak_ptr<CommandOutput> output) const;  // Endstone
 
 protected:
     mce::UUID uuid_;

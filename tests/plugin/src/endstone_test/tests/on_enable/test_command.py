@@ -1,6 +1,11 @@
 import pytest
 from endstone import Server
-from endstone.command import CommandSenderWrapper
+from endstone.command import (
+    Command,
+    CommandExecutor,
+    CommandSender,
+    CommandSenderWrapper,
+)
 from endstone.lang import Translatable
 from endstone.plugin import Plugin, PluginCommand
 
@@ -71,3 +76,29 @@ def test_command_sender_wrapper(
         f"Expected message {expected} not found in {messages}"
     )
     command.executor = plugin
+
+
+def test_execute_sender_outlives_command(
+    server: Server, plugin: Plugin, command: PluginCommand
+) -> None:
+    senders = []
+
+    class KeepSender(CommandExecutor):
+        def on_command(
+            self, sender: CommandSender, command: Command, args: list[str]
+        ) -> bool:
+            senders.append(sender)
+            return True
+
+    command.executor = KeepSender()
+    try:
+        assert server.dispatch_command(
+            server.command_sender, "execute positioned 0 0 0 run test broadcast"
+        )
+    finally:
+        command.executor = plugin
+
+    assert len(senders) == 1
+    sender = senders[0]
+    sender.send_message("sent after the command finished")
+    assert server.dispatch_command(sender, "scoreboard objectives list")

@@ -14,6 +14,8 @@
 
 #include "endstone/core/command/block_command_sender.h"
 
+#include <utility>
+
 #include <endstone/core/block/block.h>
 
 #include "endstone/core/message.h"
@@ -40,8 +42,8 @@ public:
 };
 }  // namespace
 
-EndstoneBlockCommandSender::EndstoneBlockCommandSender(const CommandOrigin &origin, CommandOutput &output)
-    : ServerCommandSender(BlockPermissionBase::instance()), origin_(origin), output_(output)
+EndstoneBlockCommandSender::EndstoneBlockCommandSender(const CommandOrigin &origin, std::weak_ptr<CommandOutput> output)
+    : ServerCommandSender(BlockPermissionBase::instance()), origin_(origin.clone()), output_(std::move(output))
 {
 }
 
@@ -52,27 +54,35 @@ BlockCommandSender *EndstoneBlockCommandSender::asBlock() const
 
 void EndstoneBlockCommandSender::sendMessage(const Message &message) const
 {
+    const auto output = output_.lock();
+    if (!output) {
+        return;
+    }
     const auto tr = EndstoneMessage::toTranslatable(message);
     std::vector<CommandOutputParameter> params;
     for (const auto &param : tr.getParameters()) {
         params.emplace_back(param);
     }
-    output_.forceOutput(tr.getText(), params);
+    output->forceOutput(tr.getText(), params);
 }
 
 void EndstoneBlockCommandSender::sendErrorMessage(const Message &message) const
 {
+    const auto output = output_.lock();
+    if (!output) {
+        return;
+    }
     const auto tr = EndstoneMessage::toTranslatable(message);
     std::vector<CommandOutputParameter> params;
     for (const auto &param : tr.getParameters()) {
         params.emplace_back(param);
     }
-    output_.error(tr.getText(), params);
+    output->error(tr.getText(), params);
 }
 
 std::string EndstoneBlockCommandSender::getName() const
 {
-    return origin_.getName();
+    return origin_->getName();
 }
 
 PermissionLevel EndstoneBlockCommandSender::getPermissionLevel() const
@@ -82,6 +92,11 @@ PermissionLevel EndstoneBlockCommandSender::getPermissionLevel() const
 
 std::unique_ptr<Block> EndstoneBlockCommandSender::getBlock() const
 {
-    return EndstoneBlock::at(origin_.getDimension()->getBlockSourceFromMainChunkSource(), origin_.getBlockPosition());
+    return EndstoneBlock::at(origin_->getDimension()->getBlockSourceFromMainChunkSource(), origin_->getBlockPosition());
+}
+
+const CommandOrigin &EndstoneBlockCommandSender::getOrigin() const
+{
+    return *origin_;
 }
 }  // namespace endstone::core
