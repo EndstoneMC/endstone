@@ -384,6 +384,10 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
 
         auto first_in_batch = false;
         if (incoming_data_->getUnreadLength() == 0) {
+            if (incoming_data_buffer_.capacity() > 1024 * 1024) {
+                std::string().swap(incoming_data_buffer_);
+                incoming_data_.emplace(incoming_data_buffer_, false);
+            }
             const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
             if (status == DataStatus::NoData) {
                 return status;
