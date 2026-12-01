@@ -19,6 +19,7 @@ Formatting, naming and include order come from `.clang-format` and `.clang-tidy`
 - Do not join conditions with `&&` in an `#if`; branch on the outer condition first and nest the inner `#if` inside each branch.
 - Start every new file you author, in `src/bedrock` too, with the Apache-2.0 header copied from a sibling; vendored third-party files keep their own.
 - In `endstone::` code, qualify the bedrock type as `::X` when `endstone::X` exists, such as `::Biome` and `::BlockType`.
+- In the C++23 targets (`bedrock`, `endstone_core`, `endstone_runtime`, `endstone_test`), convert an enum to its underlying value with `std::to_underlying`, never `static_cast`; the public headers and Python bindings stay C++20 and keep `static_cast`.
 
 ## Includes and compile cost
 
