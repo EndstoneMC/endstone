@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
     {"BlockState::StateListNode::mHead", 267362512},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 86840808},
     {"DBChunkStorage::_hasChunk::cache_cap", 225498426},
@@ -49,8 +49,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbol
     {"_ZNK15CommandRegistry26serializeAvailableCommandsEv", 168761264},
     // CommandUtils
     {"_ZN12CommandUtils12getActorNameERK5Actor", 168454176},
-    // CraftingDataPacketPayload
-    {"_ZN25CraftingDataPacketPayload11fromRecipesERK7Recipesb", 143082000},
     // DedicatedServer
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 77018512},
     // Dimension
