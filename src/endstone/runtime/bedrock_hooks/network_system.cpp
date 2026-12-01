@@ -14,6 +14,7 @@
 
 #include "bedrock/network/network_system.h"
 
+#include <algorithm>
 #include <chrono>
 #include <memory>
 #include <optional>
@@ -98,6 +99,20 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
         }
         if (throttled) {
             refusal = Connection::DisconnectFailReason::NotAllowed;
+        }
+        else if (!refusal) {
+            const auto pending = std::count_if(connections_.begin(), connections_.end() - 1, [&](const auto &other) {
+                if (other->shouldCloseConnection()) {
+                    return false;
+                }
+                const auto other_batched =
+                    std::dynamic_pointer_cast<endstone::core::EndstoneBatchedNetworkPeer>(other->batched_peer.lock());
+                return other_batched && !other_batched->isLoginFinished() &&
+                       endstone::core::EndstoneSocketAddress::fromNetworkIdentifier(other->id).getHostname() == host;
+            });
+            if (pending >= 3) {
+                refusal = Connection::DisconnectFailReason::NotAllowed;
+            }
         }
     }
 
