@@ -535,6 +535,9 @@ EndstoneLevel *EndstoneServer::getEndstoneLevel() const
 std::vector<Player *> EndstoneServer::getOnlinePlayers() const
 {
     std::vector<Player *> result;
+    if (!level_) {
+        return result;
+    }
     level_->getHandle().forEachPlayer([&](const ::Player &player) {
         result.emplace_back(&player.getEndstoneActor<EndstonePlayer>());
         return true;
@@ -555,6 +558,9 @@ void EndstoneServer::setMaxPlayers(int max_players)
 
 Player *EndstoneServer::getPlayer(UUID id) const
 {
+    if (!level_) {
+        return nullptr;
+    }
     if (auto *player = level_->getHandle().getPlayer(EndstoneUUID::toMinecraft(id))) {
         return &player->getEndstoneActor<EndstonePlayer>();
     }
@@ -637,6 +643,9 @@ void EndstoneServer::reload()
 
 void EndstoneServer::reloadData()
 {
+    if (!level_) {
+        throw std::runtime_error("Level has not been loaded yet.");
+    }
     server_instance_->onRequestResourceReload();
     level_->getHandle().loadFunctionManager();
 }
@@ -699,6 +708,9 @@ Scoreboard *EndstoneServer::getScoreboard() const
 
 std::shared_ptr<Scoreboard> EndstoneServer::createScoreboard()
 {
+    if (!level_) {
+        throw std::runtime_error("Level has not been loaded yet.");
+    }
     auto registry = CommandSoftEnumRegistry();
     auto board = std::make_unique<ServerScoreboard>(registry, nullptr, level_->getHandle().getGameplayUserManager());
     board->setPacketSender(level_->getHandle().getPacketSender());
@@ -808,6 +820,9 @@ IRegistry *EndstoneServer::_getRegistry(const std::string &type) const
 
 MapView *EndstoneServer::getMap(std::int64_t id) const
 {
+    if (!level_) {
+        return nullptr;
+    }
     const auto *saved_data = level_->getHandle().getMapSavedData(ActorUniqueID(id));
     if (!saved_data) {
         return nullptr;
