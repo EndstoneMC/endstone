@@ -21,6 +21,7 @@ Ruff config is `pyproject.toml`.
 - Add new submodules in `endstone_python.cpp` through `def_submodule` with a one-line description.
 - Bind identifier constants with `.def_property_readonly_static("NAME", id(X::Y))`, using `id()` for `Identifier<T>` and `constant()` for anything else.
 - Bind every `Registry<T>::Type` through `def_registry_type(py::class_<T>(...))`; a type equal to its id string hashes that string.
+- Base `__hash__` and `__eq__` of an id-backed type on its fully qualified `namespace:key` form; parse a compared string as an `Identifier`.
 - Bind STL containers of handles as opaque with `bind_vector`, `bind_map` or `bind_set` from `endstone_python.h`.
 - Bind live recipient sets (`PlayerSet`, `CommandSenderSet`) as `MutableSet`-registered classes whose iteration is a snapshot raising "Set changed size during iteration".
 
