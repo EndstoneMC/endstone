@@ -135,6 +135,7 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
+            sender.sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
     }
@@ -147,6 +148,7 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
+            sender.sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
     }
@@ -168,6 +170,7 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
+            sender.sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
     }

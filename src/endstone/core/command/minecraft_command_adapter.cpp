@@ -44,8 +44,18 @@ void MinecraftCommandAdapter::execute(const CommandOrigin &origin, CommandOutput
         output.error(e.what(), {});
         return;
     }
-    if (command->execute(*sender, args_)) {
-        output.success();
+    try {
+        if (command->execute(*sender, args_)) {
+            output.success();
+        }
+    }
+    catch (const std::exception &e) {
+        auto command_line = command_name;
+        for (const auto &arg : args_) {
+            command_line += " " + arg;
+        }
+        server.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
+        output.error("An internal error occurred while attempting to perform this command", {});
     }
 }
 
