@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `Enchantment.FORTUNE` missing from Python.
 - Fixed the server crashing when a plugin kept the sender of a command run through `/execute` or a command block and used it after the command had finished.
 - Fixed `Server.dispatch_command()` rejecting the sender a command received from `/execute` or a command block.
+- Fixed `Server.dispatch_command()` collapsing the spaces inside a quoted argument of a vanilla command.
 
 ## [0.11.16] - 2026-11-16
 

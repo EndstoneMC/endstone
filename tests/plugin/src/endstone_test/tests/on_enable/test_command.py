@@ -102,3 +102,44 @@ def test_execute_sender_outlives_command(
     sender = senders[0]
     sender.send_message("sent after the command finished")
     assert server.dispatch_command(sender, "scoreboard objectives list")
+
+
+def test_dispatch_vanilla_command_keeps_quoted_spaces(server: Server) -> None:
+    scoreboard = server.scoreboard
+    server.dispatch_command(
+        server.command_sender, "scoreboard objectives remove qa_quoted"
+    )
+    try:
+        assert server.dispatch_command(
+            server.command_sender, 'scoreboard objectives add qa_quoted dummy "a  b"'
+        )
+        objective = scoreboard.get_objective("qa_quoted")
+        assert objective is not None
+        assert objective.display_name == "a  b"
+    finally:
+        server.dispatch_command(
+            server.command_sender, "scoreboard objectives remove qa_quoted"
+        )
+
+
+def test_dispatch_vanilla_command_normalises_label(server: Server) -> None:
+    scoreboard = server.scoreboard
+    server.dispatch_command(
+        server.command_sender, "scoreboard objectives remove qa_vanilla"
+    )
+    try:
+        assert server.dispatch_command(
+            server.command_sender, "/SCOREBOARD   objectives add qa_vanilla dummy"
+        )
+        assert scoreboard.get_objective("qa_vanilla") is not None
+        assert not server.dispatch_command(
+            server.command_sender, "scoreboard objectives add qa_vanilla dummy"
+        )
+        assert server.dispatch_command(
+            server.command_sender, "scoreboard objectives remove qa_vanilla"
+        )
+        assert scoreboard.get_objective("qa_vanilla") is None
+    finally:
+        server.dispatch_command(
+            server.command_sender, "scoreboard objectives remove qa_vanilla"
+        )
