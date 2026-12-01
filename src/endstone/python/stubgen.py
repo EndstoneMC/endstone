@@ -606,6 +606,8 @@ class StubGen:
         name = obj.name
         if name in SKIP_LIST:
             return False
+        if name.startswith("__pybind11"):
+            return False
         if is_private(name) and not self.include_private:
             return False
         # Drop pybind11's default __init__ (carries object.__init__'s docstring).
