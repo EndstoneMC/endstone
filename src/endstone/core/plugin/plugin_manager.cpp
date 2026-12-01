@@ -700,6 +700,7 @@ void EndstonePluginManager::subscribeToPermission(std::string permission, Permis
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::lock_guard lock(subs_mtx_);
     auto &map = perm_subs_.emplace(name, std::unordered_map<Permissible *, bool>()).first->second;
     map[&permissible] = true;
 }
@@ -708,6 +709,7 @@ void EndstonePluginManager::unsubscribeFromPermission(std::string permission, Pe
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = perm_subs_.find(name); it != perm_subs_.end()) {
         auto &map = it->second;
         map.erase(&permissible);
@@ -721,6 +723,7 @@ std::unordered_set<Permissible *> EndstonePluginManager::getPermissionSubscripti
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = perm_subs_.find(name); it != perm_subs_.end()) {
         std::unordered_set<Permissible *> subs;
         const auto &map = it->second;
@@ -734,12 +737,14 @@ std::unordered_set<Permissible *> EndstonePluginManager::getPermissionSubscripti
 
 void EndstonePluginManager::subscribeToDefaultPerms(PermissionLevel level, Permissible &permissible)
 {
+    std::lock_guard lock(subs_mtx_);
     auto &map = def_subs_.emplace(level, std::unordered_map<Permissible *, bool>()).first->second;
     map[&permissible] = true;
 }
 
 void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level, Permissible &permissible)
 {
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = def_subs_.find(level); it != def_subs_.end()) {
         auto &map = it->second;
         map.erase(&permissible);
@@ -751,6 +756,7 @@ void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level, P
 
 std::unordered_set<Permissible *> EndstonePluginManager::getDefaultPermSubscriptions(PermissionLevel level) const
 {
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = def_subs_.find(level); it != def_subs_.end()) {
         std::unordered_set<Permissible *> subs;
         const auto &map = it->second;

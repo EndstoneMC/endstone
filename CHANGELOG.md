@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `Score.objective` reading freed memory once the `Score` it came from was dropped.
 - Fixed the server crashing when a plugin kept an event's block and used it later.
 - Fixed the server crashing when a server-list ping arrived while a plugin registered or unregistered event listeners.
+- Fixed the server crashing when a plugin broadcast a message from another thread.
 
 ## [0.11.16] - 2026-11-16
 

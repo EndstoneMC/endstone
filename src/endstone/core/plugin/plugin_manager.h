@@ -16,6 +16,7 @@
 
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <shared_mutex>
 #include <string>
 #include <string_view>
@@ -121,6 +122,7 @@ private:
     std::unordered_map<PermissionLevel, linked_hash_set<Permission *>> default_perms_;
     std::unordered_map<std::string, std::unordered_map<Permissible *, bool>> perm_subs_;
     std::unordered_map<PermissionLevel, std::unordered_map<Permissible *, bool>> def_subs_;
+    mutable std::mutex subs_mtx_;
 };
 
 }  // namespace core
