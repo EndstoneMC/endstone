@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a cancelled `ServerListPingEvent` answering a NetherNet server-list ping with an error instead of not answering.
 - Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
 - Fixed a Linux server that could hang instead of stopping on Ctrl+C or SIGTERM.
+- Fixed `docker stop` not shutting the server down cleanly.
 - Fixed `str()` on a `Translatable` giving the object's address instead of its text.
 - Fixed `ServerLoadEvent` not being a `ServerEvent` in Python and `ServerLoadEvent.LoadType.RELOAD` missing even though `/reload` fires it.
 - Fixed the server crashing when a `STARTUP` plugin used `Server.online_players`, `Server.get_player()`, `Server.get_map()`, `Server.create_scoreboard()` or `Server.reload_data()` before the level loaded.

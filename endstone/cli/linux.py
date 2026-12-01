@@ -49,7 +49,7 @@ class LinuxBootstrap(Bootstrap):
         os.chmod(self.executable_path, st.st_mode | stat.S_IEXEC)
 
     def _run(self, *args, **kwargs) -> int:
-        process = subprocess.Popen(
+        self._process = subprocess.Popen(
             [str(self.executable_path.absolute())],
             text=True,
             encoding="utf-8",
@@ -58,6 +58,14 @@ class LinuxBootstrap(Bootstrap):
             *args,
             **kwargs,
         )
+
+        def _forward(signum, _frame):
+            try:
+                self._process.send_signal(signum)
+            except ProcessLookupError:
+                pass
+
+        signal.signal(signal.SIGTERM, _forward)
         # let the server process handle Ctrl+C, then relay its exit code
         signal.signal(signal.SIGINT, signal.SIG_IGN)
-        return process.wait()
+        return self._process.wait()
