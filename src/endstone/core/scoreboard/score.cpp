@@ -28,6 +28,8 @@ EndstoneScore::EndstoneScore(std::unique_ptr<EndstoneObjective> objective, Score
 {
 }
 
+EndstoneScore::~EndstoneScore() = default;
+
 ScoreEntry EndstoneScore::getEntry() const
 {
     return entry_;

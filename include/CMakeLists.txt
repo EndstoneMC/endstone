@@ -25,6 +25,8 @@ target_include_directories(endstone INTERFACE
         ${CMAKE_CURRENT_SOURCE_DIR}
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>)
 target_link_libraries(endstone INTERFACE nonstd::expected-lite)
+target_compile_features(endstone INTERFACE cxx_std_20)
+target_compile_definitions(endstone INTERFACE nsel_CONFIG_SELECT_EXPECTED=nsel_EXPECTED_NONSTD)
 if (WIN32)
     # Keep <Windows.h> from dragging in the min/max macros and the rarely-wanted extras
     target_compile_definitions(endstone INTERFACE NOMINMAX WIN32_LEAN_AND_MEAN)

@@ -34,6 +34,7 @@ add_executable(endstone_test
         test_vector.cpp
 )
 add_dependencies(endstone_test test_plugin)
+set_target_properties(endstone_test PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 find_package(asio REQUIRED)
 target_link_libraries(endstone_test PRIVATE endstone::core asio::asio GTest::gtest_main GTest::gmock_main)
 # CppPluginLoaderTest cases share the plugins/.local shadow-copy dir, whose

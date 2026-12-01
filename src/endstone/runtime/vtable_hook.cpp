@@ -16,6 +16,8 @@
 
 #include <funchook.h>
 
+#include <cstdio>
+#include <cstdlib>
 #include <unordered_map>
 
 namespace endstone::runtime::vhook {

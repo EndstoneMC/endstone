@@ -38,3 +38,4 @@ paths:
 - MSVC gives entt's `compressed_pair<std::vector, empty>` 32 bytes, so an entt `dense_set` or `dense_map` is 72 bytes on Windows and 56 on Linux.
 - Check a by-value parameter's triviality in BDS, not only the return type's; a `lea r8,[tmp]` at a BDS call site means BDS passes it by invisible reference.
 - After making a reconstructed type non-trivial for calls, check the by-value uses of every struct that embeds it; they become non-trivial too.
+- Pin expected-lite to its own implementation (`nsel_CONFIG_SELECT_EXPECTED=nsel_EXPECTED_NONSTD` on `endstone::endstone`); at C++23 it otherwise aliases `std::expected`, and `Bedrock::Result` must stay on the expected-lite class BDS uses.

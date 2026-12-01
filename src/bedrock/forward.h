@@ -251,7 +251,7 @@ class SearchQuery;
 class Seasons {};
 class ServerAudioContentRegistrationHandler;
 class ServerConnectionAuthValidator;
-class ServerInstanceEventHandler;
+class ServerInstanceEventHandler {};
 class ServerLocator;
 class ServerMetrics;
 struct ServerNetworkHandlerDependencies;

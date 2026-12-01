@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <functional>
 #include <vector>
 
 #include "bedrock/core/string/string_hash.h"

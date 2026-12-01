@@ -60,6 +60,7 @@ add_library(endstone_runtime SHARED
         windows.cpp
 )
 add_library(endstone::runtime ALIAS endstone_runtime)
+set_target_properties(endstone_runtime PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 set_target_properties(endstone_runtime PROPERTIES COMPILE_WARNING_AS_ERROR ON)
 target_link_libraries(endstone_runtime PRIVATE endstone::core funchook::funchook pybind11::embed tomlplusplus::tomlplusplus)
 if (MSVC)
