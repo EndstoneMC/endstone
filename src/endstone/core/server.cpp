@@ -15,6 +15,7 @@
 #include "endstone/core/server.h"
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <filesystem>
 #include <format>
@@ -136,6 +137,8 @@ std::string readContentKey(const ResourceLocation &location, Logger &logger)
     }
 }
 }  // namespace
+
+std::atomic<bool> EndstoneServer::running_{true};
 
 EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
 {
@@ -593,9 +596,7 @@ bool EndstoneServer::getOnlineMode() const
 
 void EndstoneServer::shutdown()
 {
-    static_cast<EndstoneScheduler &>(getScheduler()).runTask([this]() {
-        server_instance_->getMinecraft()->requestServerShutdown();
-    });
+    halt();
 }
 
 void EndstoneServer::reload()
@@ -885,6 +886,9 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
     // A frame can run several ticks, so the previous one ends where this one starts
     endTick();
 
+    if (!isRunning()) {
+        stopServer();
+    }
     scheduler_->mainThreadHeartbeat(current_tick);
     tick_function();
     for (const auto &p : getOnlinePlayers()) {
@@ -908,6 +912,25 @@ void EndstoneServer::endTick()
     current_mspt_ = mspt;
     average_mspt_[tick_index_] = mspt;
     tick_index_ = (tick_index_ + 1) % SharedConstants::TicksPerSecond;
+}
+
+bool EndstoneServer::isRunning()
+{
+    return running_;
+}
+
+void EndstoneServer::halt()
+{
+    running_ = false;
+}
+
+void EndstoneServer::stopServer()
+{
+    if (has_stopped_) {
+        return;
+    }
+    has_stopped_ = true;
+    server_instance_->getMinecraft()->requestServerShutdown();
 }
 
 ServerInstance &EndstoneServer::getServer() const

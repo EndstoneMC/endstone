@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <chrono>
 #include <memory>
 #include <mutex>
@@ -129,6 +130,8 @@ public:
     void startTick();
     void tick(std::uint64_t current_tick, const std::function<void()> &tick_function);
     void endTick();
+    [[nodiscard]] static bool isRunning();
+    static void halt();
     void init(ServerInstance &server_instance);
     void setLevel(::Level &level);
     void initRegistries();
@@ -153,6 +156,7 @@ private:
     void loadResourcePacks();
     void fixServerAnnouncement();
     [[nodiscard]] std::uint16_t getSignalingPort() const;
+    void stopServer();
 
     ServerInstance *server_instance_{nullptr};
     Logger &logger_;
@@ -180,6 +184,8 @@ private:
     std::size_t tick_index_ = 0;
     std::chrono::steady_clock::time_point tick_start_;
     bool tick_pending_ = false;
+    static std::atomic<bool> running_;
+    bool has_stopped_ = false;
     // TODO(config): move the following the a separate class/struct
     bool allow_client_packs_ = false;
     bool log_commands_ = true;

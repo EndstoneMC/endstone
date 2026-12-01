@@ -16,8 +16,6 @@
 
 #include <csignal>
 
-#include <entt/locator/locator.hpp>
-
 #include "endstone/core/server.h"
 
 #ifdef _WIN32
@@ -26,14 +24,6 @@
 
 namespace endstone::core {
 namespace {
-void request_server_shutdown()
-{
-    if (entt::locator<EndstoneServer>::has_value()) {
-        auto &server = EndstoneServer::getInstance();
-        server.shutdown();
-    }
-}
-
 #ifdef _WIN32
 BOOL WINAPI console_ctrl_handler(DWORD event)
 {
@@ -42,7 +32,7 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
     case CTRL_CLOSE_EVENT:
     case CTRL_SHUTDOWN_EVENT:
     case SIGTERM: {
-        request_server_shutdown();
+        EndstoneServer::halt();
         return TRUE;
     }
     default:
@@ -55,7 +45,7 @@ void console_signal_handler(int signal)
     switch (signal) {
     case SIGINT:
     case SIGTERM: {
-        request_server_shutdown();
+        EndstoneServer::halt();
         break;
     }
     default:
@@ -66,7 +56,7 @@ void console_signal_handler(int signal)
 #ifdef __linux__
 void console_signal_handler(int signum, siginfo_t *info, void *ctx)
 {
-    request_server_shutdown();
+    EndstoneServer::halt();
 }
 #endif
 }  // namespace
@@ -84,8 +74,8 @@ SignalHandler::SignalHandler()
     action.sa_flags = static_cast<int>(SA_SIGINFO | SA_NODEFER | SA_RESETHAND);
     sigfillset(&action.sa_mask);
     action.sa_sigaction = console_signal_handler;
-    sigaction(SIGINT, &action, nullptr);
-    sigaction(SIGTERM, &action, nullptr);
+    sigaction(SIGINT, &action, &prev_sigint_);
+    sigaction(SIGTERM, &action, &prev_sigterm_);
 #endif
 }
 
@@ -97,13 +87,8 @@ SignalHandler::~SignalHandler()
     signal(SIGTERM, SIG_DFL);
 #endif
 #ifdef __linux__
-    struct sigaction action;
-    memset(&action, 0, sizeof action);
-    action.sa_handler = SIG_DFL;
-    sigemptyset(&action.sa_mask);
-    action.sa_flags = 0;
-    sigaction(SIGINT, &action, nullptr);
-    sigaction(SIGTERM, &action, nullptr);
+    sigaction(SIGINT, &prev_sigint_, nullptr);
+    sigaction(SIGTERM, &prev_sigterm_, nullptr);
 #endif
 }
 
