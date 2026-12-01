@@ -331,8 +331,14 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                       "Gets or sets the message to send to all online players for this skin change.");
     bind_event<PlayerTeleportEvent, PlayerMoveEvent>(
         m, "PlayerTeleportEvent", "Called when a player is teleported from one location to another.");
-    bind_event<PlayerPortalEvent, PlayerTeleportEvent>(
-        m, "PlayerPortalEvent", "Called when a player is about to teleport because it is in contact with a portal.");
+    bind_event<PlayerPortalEvent, PlayerTeleportEvent>(m, "PlayerPortalEvent", R"doc(
+    Called when a player is about to teleport because it is in contact with a portal.
+
+    For a nether portal, `to_location` is initially just the starting point for the search for a portal to teleport
+    to. It will initially just be `from_location` scaled for dimension scaling.
+
+    For an end portal, `to_location` will initially be the exact destination.
+)doc");
     bind_event<PlayerPickupItemEvent, PlayerEvent, ICancellable>(
         m, "PlayerPickupItemEvent", "Called when a player picks an item up from the ground.")
         .def_property_readonly("item", &PlayerPickupItemEvent::getItem, py::return_value_policy::reference,
