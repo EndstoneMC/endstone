@@ -77,7 +77,12 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
     auto &connection = *connections_.back();
     auto refusal = std::optional<Connection::DisconnectFailReason>{};
     auto &server = endstone::core::EndstoneServer::getInstance();
-    if (!host.empty() && !server.isEndgateEnabled() && server.getIpBanList().isBanned(host)) {
+    if (host.empty()) {
+        if (id.getType() == NetworkIdentifier::Type::NetherNet) {
+            refusal = Connection::DisconnectFailReason::NotAllowed;
+        }
+    }
+    else if (!server.isEndgateEnabled() && server.getIpBanList().isBanned(host)) {
         refusal = Connection::DisconnectFailReason::Kicked;
     }
 
