@@ -14,23 +14,18 @@
 
 #include "bedrock/server/dedicated_server.h"
 
-#include <iostream>
-
 #include <entt/locator/locator.hpp>
 #include <pybind11/embed.h>
 
+#include "endstone/core/console/console.h"
 #include "endstone/core/logger_factory.h"
 #include "endstone/runtime/hook.h"
-#include "endstone/runtime/runtime.h"
 
 namespace py = pybind11;
 
 ServerExitCode DedicatedServer::start(const std::string &session_id,
                                        const Bedrock::ActivationArguments &args)
 {
-    // Save the current stdin, as it will be altered after the initialisation of python interpreter
-    endstone::runtime::stdin_save();
-
     // Initialise an isolated Python environment to avoid installing signal handlers
     // https://docs.python.org/3/c-api/init_config.html#init-isolated-conf
     PyConfig config;
@@ -44,12 +39,10 @@ ServerExitCode DedicatedServer::start(const std::string &session_id,
     // Release the GIL
     py::gil_scoped_release release{};
 
-    // Close stdin so that the ConsoleInputReader thread exits as soon as it begins
-    endstone::runtime::stdin_close();
-
     // Start the dedicated server (call origin)
     entt::locator<DedicatedServer *>::emplace(this);
     auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&DedicatedServer::start, this, session_id, args);
+    endstone::core::EndstoneConsole::getInstance().interrupt();
 
     // Clean up
     entt::locator<endstone::core::EndstoneServer>::reset();

@@ -41,7 +41,6 @@
 #include "bedrock/network/packet/remove_objective_packet.h"
 #include "bedrock/network/server_network_handler.h"
 #include "bedrock/platform/threading/assigned_thread.h"
-#include "bedrock/server/dedicated_server.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/server/server_map_data_manager.h"
 #include "bedrock/shared_constants.h"
@@ -81,7 +80,6 @@
 #include "endstone/event/server/map_initialize_event.h"
 #include "endstone/event/server/server_load_event.h"
 #include "endstone/plugin/plugin.h"
-#include "endstone/runtime/runtime.h"
 #include "endstone/util/format.h"
 
 namespace fs = std::filesystem;
@@ -290,11 +288,6 @@ void EndstoneServer::setLevel(::Level &level)
     enablePlugins(PluginLoadOrder::PostWorld);
     ServerLoadEvent event{ServerLoadEvent::LoadType::Startup};
     getPluginManager().callEvent(event);
-
-    // start accepting input
-    runtime::stdin_restore();
-    auto *server = entt::locator<DedicatedServer *>::value();
-    server->console_input_reader_->startEndstone();
 }
 
 void EndstoneServer::initRegistries()

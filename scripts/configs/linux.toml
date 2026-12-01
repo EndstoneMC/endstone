@@ -410,6 +410,26 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZN18ConsoleInputReader3runEPv"
+relative = false
+extra = 0
+# 1. find bytes "53 74 61 72 74 69 6E 67 20 53 65 72 76 65 72 00" = "Starting Server\0" (unique); its lone
+#    data xref is a `lea` inside a lambda of DedicatedServer::start, not in start itself
+# 2. go to DedicatedServer::start (see that entry); the reader is constructed right after the
+#    Version/Branch/Commit ID banner and before server.properties is read, at a `call pthread_create`
+# 3. the `lea rdx, <fn>` feeding that call is the thread entry, the anonymous libc++ __thread_proxy for
+#    ConsoleInputReader's constructor lambda; cut the pattern there, not on the prologue, which every other
+#    std::thread lambda shares; the pattern matches once
+# 4. confirm the body: it tests the read-console flag at +0x50, polls stdin and the eventfd at +0x60, reads
+#    bytes into a std::string, enqueues into the SPSCQueue at +0x40 (`cmp <reg>, 200h` = its 512-element
+#    blocks) and breaks on a 4-char "stop"
+# 5. BDS has no symbol for it; the name is Endstone's own and only has to match the detour exported by
+#    libendstone_runtime.so
+pattern = "48 8D 15 ? ? ? ? 48 8D BC 24 ? ? ? ? 31 F6 48 89 D9 E8"
+rip_relative = true
+rip_offset = 3
+
+[[signatures]]
 name = "_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE"
 relative = false
 extra = 0

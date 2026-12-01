@@ -16,6 +16,19 @@
 
 #include <iostream>
 
+#ifdef _WIN32
+#include <Windows.h>
+#else
+#include <poll.h>
+#include <strings.h>
+#include <unistd.h>
+
+#include <array>
+#include <cerrno>
+
+#include <sys/eventfd.h>
+#endif
+
 namespace endstone::core {
 namespace {
 bool is_true(const char *v)
@@ -40,37 +53,111 @@ EndstoneConsole::EndstoneConsole()
         rx_->bind_key_internal(replxx::Replxx::KEY::control('J'), "commit_line");
         rx_->history_load(".console_history");
     }
+#ifndef _WIN32
+    wake_fd_ = ::eventfd(0, EFD_CLOEXEC);
+#endif
 }
 EndstoneConsole::~EndstoneConsole()
 {
     if (rx_.has_value()) {
         rx_->history_save(".console_history");
     }
+#ifdef _WIN32
+    if (auto *thread = reader_.load()) {
+        CloseHandle(thread);
+    }
+#else
+    if (wake_fd_ >= 0) {
+        ::close(wake_fd_);
+    }
+#endif
 }
 
 std::optional<std::string> EndstoneConsole::readLine(const std::string &prompt)
 {
+#ifdef _WIN32
+    if (!reader_.load()) {
+        HANDLE thread = nullptr;
+        DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &thread, 0, FALSE,
+                        DUPLICATE_SAME_ACCESS);
+        reader_ = thread;
+    }
+    const bool interactive = rx_.has_value();
+#else
+    const char *term = std::getenv("TERM");
+    const bool interactive =
+        rx_.has_value() && ::isatty(STDIN_FILENO) &&
+        !(term && (!::strcasecmp(term, "dumb") || !::strcasecmp(term, "cons25") || !::strcasecmp(term, "emacs")));
+#endif
+    if (interrupted_) {
+        return std::nullopt;
+    }
     std::string line;
-    if (rx_.has_value()) {
+    if (interactive) {
         const char *cstr = rx_->input(prompt);
-        if (!cstr) {
+        if (!cstr || interrupted_) {
             return std::nullopt;
         }
         line = cstr;
-        if (!line.empty()) {
-            rx_->history_add(line);
-        }
     }
     else {
+#ifdef _WIN32
         std::getline(std::cin, line);
-        if (!std::cin.good()) {
+        if (!std::cin.good() || interrupted_) {
             return std::nullopt;
         }
+#else
+        auto pos = buffer_.find('\n');
+        while (pos == std::string::npos) {
+            std::array<pollfd, 2> fds{{{STDIN_FILENO, POLLIN, 0}, {wake_fd_, POLLIN, 0}}};
+            if (::poll(fds.data(), fds.size(), -1) < 0) {
+                if (errno == EINTR) {
+                    continue;
+                }
+                return std::nullopt;
+            }
+            if (fds[1].revents != 0) {
+                return std::nullopt;
+            }
+            std::array<char, 4096> buf;
+            const auto n = ::read(STDIN_FILENO, buf.data(), buf.size());
+            if (n < 0 && errno == EINTR) {
+                continue;
+            }
+            if (n <= 0) {
+                return std::nullopt;
+            }
+            buffer_.append(buf.data(), static_cast<std::size_t>(n));
+            pos = buffer_.find('\n');
+        }
+        line = buffer_.substr(0, pos);
+        buffer_.erase(0, pos + 1);
+#endif
         if (line.ends_with('\r')) {
             line.pop_back();
         }
     }
+    if (rx_.has_value() && !line.empty()) {
+        rx_->history_add(line);
+    }
     return line;
+}
+
+void EndstoneConsole::interrupt()
+{
+    interrupted_ = true;
+    if (rx_.has_value()) {
+        rx_->emulate_key_press(replxx::Replxx::KEY::ENTER);
+    }
+#ifdef _WIN32
+    if (auto *thread = reader_.load()) {
+        for (int i = 0; i < 100 && WaitForSingleObject(thread, 10) == WAIT_TIMEOUT; ++i) {
+            CancelSynchronousIo(thread);
+        }
+    }
+#else
+    ::eventfd_write(wake_fd_, 1);
+#endif
 }
 
 void EndstoneConsole::printAbove(std::string_view message)

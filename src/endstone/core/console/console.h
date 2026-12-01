@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <chrono>
 #include <replxx.hxx>
 #include <string>
@@ -25,10 +26,18 @@ public:
     ~EndstoneConsole();
     [[nodiscard]] std::optional<std::string> readLine(const std::string &prompt);
     void printAbove(std::string_view message);
+    void interrupt();
 
     static EndstoneConsole &getInstance();
 
 private:
     std::optional<replxx::Replxx> rx_;
+    std::atomic<bool> interrupted_ = false;
+#ifdef _WIN32
+    std::atomic<void *> reader_ = nullptr;
+#else
+    int wake_fd_ = -1;
+    std::string buffer_;
+#endif
 };
 }  // namespace endstone::core

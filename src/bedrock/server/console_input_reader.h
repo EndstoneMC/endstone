@@ -17,6 +17,7 @@
 #include <atomic>
 #include <string>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/threading/spsc_queue.h"
 #include "bedrock/platform/threading/thread.h"
 
@@ -24,10 +25,11 @@ class ConsoleInputReader {
 public:
     ConsoleInputReader();
     ~ConsoleInputReader();
-    void startEndstone();  // Endstone
+    ENDSTONE_HOOK static void *run(void *);  // Endstone
 
 private:
     SPSCQueue<std::string> console_input_;
     std::atomic<bool> read_console_ = false;
     Bedrock::Threading::Thread console_thread_;
+    // ...
 };
