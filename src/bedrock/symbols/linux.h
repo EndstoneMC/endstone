@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
     {"BlockState::StateListNode::mHead", 267362512},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 86840808},
     {"DBChunkStorage::_hasChunk::cache_cap", 225498426},
@@ -49,6 +49,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZNK15CommandRegistry26serializeAvailableCommandsEv", 168761264},
     // CommandUtils
     {"_ZN12CommandUtils12getActorNameERK5Actor", 168454176},
+    // ConsoleInputReader
+    {"_ZN18ConsoleInputReader3runEPv", 77395792},
     // DedicatedServer
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 77018512},
     // Dimension
@@ -88,6 +90,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZNK17MinecraftCommands14executeCommandER14CommandContextb", 168028352},
     // MinecraftPackets
     {"_ZN16MinecraftPackets12createPacketE18MinecraftPacketIds", 147950080},
+    // MinecraftServiceKeyManager
+    {"_ZNK26MinecraftServiceKeyManager9tryGetKeyERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE", 228753232},
     // Mob
     {"_ZN3Mob9knockbackEP5ActorfffRK19KnockbackParameters", 201186608},
     // NetherNet::LanThreadManager
