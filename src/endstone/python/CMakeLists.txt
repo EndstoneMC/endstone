@@ -32,11 +32,13 @@ pybind11_add_module(_python MODULE
 target_link_libraries(_python PRIVATE endstone::endstone pybind11::module)
 target_include_directories(_python PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_compile_definitions(_python PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES)
+set_target_properties(_python PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 
 if (WIN32)
     find_package(detours CONFIG REQUIRED)
     pybind11_add_module(_detours MODULE _detours.cpp)
     target_link_libraries(_detours PRIVATE detours::detours)
+    set_target_properties(_detours PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 endif ()
 
 if (MSVC)

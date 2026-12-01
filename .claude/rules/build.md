@@ -14,7 +14,7 @@ paths:
 
 - Keep every third-party dependency a Conan package; custom recipes live under `recipes/` (`funchook`, `raknet`).
 - Wire a new dependency with `self.requires(...)` in `conanfile.py`, `find_package(<name> CONFIG REQUIRED)` in the consuming `CMakeLists.txt`, and `<name>::<name>` in `target_link_libraries`.
-- Build plugins and `test_plugin` at the top-level C++20 default (`endstone::endstone` requires at least `cxx_std_20`); set `CXX_STANDARD 23` per target on `bedrock`, `endstone_core`, `endstone_runtime` and `endstone_test`, keep the Conan profile at `cppstd=20`, and keep expected-lite pinned to its own implementation.
+- Build plugins and `test_plugin` at the top-level C++20 default (`endstone::endstone` requires at least `cxx_std_20`); set `CXX_STANDARD 23` per target on `bedrock`, `endstone_core`, `endstone_runtime`, `endstone_test`, `_python` and `_detours`, keep the Conan profile at `cppstd=20`, and keep expected-lite pinned to its own implementation.
 - Do not guard the build type with `if(NOT CMAKE_BUILD_TYPE)`; pass the type or pin it in a preset.
 - Pass the version to CMake as a cache variable (`ENDSTONE_VERSION_FULL`); the numeric version and `ENDSTONE_API_VERSION` come from `project(endstone VERSION ...)` in `include/CMakeLists.txt`, which equals the release version, and the wheel version comes from the tag via setuptools-scm.
 - Activate the Conan build environment in the shell before `cmake --build`; without it `ninja` reports `no work to do` and the toolchain is not found.
