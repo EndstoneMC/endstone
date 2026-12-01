@@ -39,7 +39,7 @@ class EffectType:
     CONDUIT_POWER = "minecraft:conduit_power"
     SLOW_FALLING = "minecraft:slow_falling"
     BAD_OMEN = "minecraft:bad_omen"
-    HERO_OF_THE_VILLAGE = "minecraft:hero_of_the_village"
+    HERO_OF_THE_VILLAGE = "minecraft:village_hero"
     DARKNESS = "minecraft:darkness"
     TRIAL_OMEN = "minecraft:trial_omen"
     WIND_CHARGED = "minecraft:wind_charged"
