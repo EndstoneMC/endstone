@@ -5912,8 +5912,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The server now limits how fast a client may send packets and how often one address may connect, set by <code>[packet-limiter]</code> and <code>settings.connection-throttle</code> in <code>endstone.toml</code>.</li>
-<li>Clients that have not logged in within 30 seconds are now disconnected.</li>
+<li>The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by <code>[packet-limiter]</code> and <code>settings.connection-throttle</code> in <code>endstone.toml</code>.</li>
+<li>Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.</li>
+<li>Connections from IP-banned addresses are now refused before they log in.</li>
 </ul>
 <h2 id="01116-2026-11-16"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16">0.11.16</a> - 2026-11-16<a class="headerlink" href="#01116-2026-11-16" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
