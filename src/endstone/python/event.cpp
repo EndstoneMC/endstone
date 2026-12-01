@@ -135,8 +135,9 @@ void init_event(py::module_ &m, py::class_<Event> &event)
 
     // Block events
     bind_event<BlockEvent, Event>(m, "BlockEvent", "Represents an Block-related event")
-        .def_property_readonly("block", &BlockEvent::getBlock, py::return_value_policy::reference,
-                               "Gets the block involved in this event.");
+        .def_property_readonly(
+            "block", [](const BlockEvent &self) { return self.getBlock().clone(); },
+            "Gets the block involved in this event.");
     bind_event<BlockBreakEvent, BlockEvent, ICancellable>(m, "BlockBreakEvent",
                                                           "Called when a block is broken by a player.")
         .def_property_readonly("player", &BlockBreakEvent::getPlayer, py::return_value_policy::reference,
@@ -182,8 +183,9 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         "Represents events with a source block and a destination block, currently only applies to liquid "
         "(lava and water) and teleporting dragon eggs.\n"
         "If a Block From To event is cancelled, the block will not move (the liquid will not flow).")
-        .def_property_readonly("to_block", &BlockFromToEvent::getToBlock, py::return_value_policy::reference,
-                               "Gets the faced Block.");
+        .def_property_readonly(
+            "to_block", [](const BlockFromToEvent &self) { return self.getToBlock().clone(); },
+            "Gets the faced Block.");
     bind_event<BlockPistonEvent, BlockEvent, ICancellable>(m, "BlockPistonEvent",
                                                            "Called when a piston block is triggered")
         .def_property_readonly("direction", &BlockPistonEvent::getDirection,
@@ -227,13 +229,14 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                "Returns the player involved in this event.");
     auto player_bed_enter_event = bind_event<PlayerBedEnterEvent, PlayerEvent, ICancellable>(
         m, "PlayerBedEnterEvent", "Called when a player is almost about to enter the bed.");
-    player_bed_enter_event.def_property_readonly("bed", &PlayerBedEnterEvent::getBed,
-                                                 py::return_value_policy::reference,
-                                                 "Returns the bed block involved in this event.");
+    player_bed_enter_event.def_property_readonly(
+        "bed", [](const PlayerBedEnterEvent &self) { return self.getBed().clone(); },
+        "Returns the bed block involved in this event.");
 
     bind_event<PlayerBedLeaveEvent, PlayerEvent>(m, "PlayerBedLeaveEvent", "Called when a player is leaving a bed.")
-        .def_property_readonly("bed", &PlayerBedLeaveEvent::getBed, py::return_value_policy::reference,
-                               "Returns the bed block involved in this event.");
+        .def_property_readonly(
+            "bed", [](const PlayerBedLeaveEvent &self) { return self.getBed().clone(); },
+            "Returns the bed block involved in this event.");
     bind_event<PlayerChatEvent, PlayerEvent, ICancellable>(m, "PlayerChatEvent",
                                                            "Called when a player sends a chat message.")
         .def_property("message", &PlayerChatEvent::getMessage, &PlayerChatEvent::setMessage,
@@ -283,8 +286,12 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("item", &PlayerInteractEvent::getItem,
                                "Returns the item in hand represented by this event")
         .def_property_readonly("has_block", &PlayerInteractEvent::hasBlock, "Check if this event involved a block")
-        .def_property_readonly("block", &PlayerInteractEvent::getBlock, py::return_value_policy::reference,
-                               "Returns the clicked block")
+        .def_property_readonly(
+            "block",
+            [](const PlayerInteractEvent &self) -> std::unique_ptr<Block> {
+                return self.getBlock() ? self.getBlock()->clone() : nullptr;
+            },
+            "Returns the clicked block")
         .def_property_readonly("block_face", &PlayerInteractEvent::getBlockFace,
                                "Returns the face of the block that was clicked")
         .def_property_readonly("clicked_position", &PlayerInteractEvent::getClickedPosition,
