@@ -426,10 +426,11 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property("game_mode", &ServerListPingEvent::getGameMode, &ServerListPingEvent::setGameMode,
                       "Gets or sets the current game mode.");
 
-    auto server_load_event = bind_event<ServerLoadEvent, Event>(
+    auto server_load_event = bind_event<ServerLoadEvent, ServerEvent>(
         m, "ServerLoadEvent", "Called when either the server startup or reload has completed.");
     py::native_enum<ServerLoadEvent::LoadType>(server_load_event, "LoadType", "enum.Enum")
         .value("STARTUP", ServerLoadEvent::LoadType::Startup)
+        .value("RELOAD", ServerLoadEvent::LoadType::Reload)
         .export_values()
         .finalize();
     server_load_event.def_property_readonly("type", &ServerLoadEvent::getType);

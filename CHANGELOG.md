@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
 - Fixed a Linux server that could hang instead of stopping on Ctrl+C or SIGTERM.
 - Fixed `str()` on a `Translatable` giving the object's address instead of its text.
+- Fixed `ServerLoadEvent` not being a `ServerEvent` in Python and `ServerLoadEvent.LoadType.RELOAD` missing even though `/reload` fires it.
 
 ## [0.11.16] - 2026-11-16
 
