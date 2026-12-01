@@ -103,10 +103,11 @@ public:
      *
      * @return A map containing items that couldn't be added.
      */
-    template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
+    template <typename... Args, typename T = ItemStack,
+              typename = std::enable_if_t<(std::is_convertible_v<Args, T> && ...)>>
     auto addItem(Args &&...items)
     {
-        return addItem(std::vector<ItemStack>{std::forward<Args>(items)...});
+        return addItem(std::vector<T>{std::forward<Args>(items)...});
     }
 
     /**
@@ -120,10 +121,11 @@ public:
      * @param items The ItemStacks to remove
      * @return A map containing items that couldn't be removed.
      */
-    template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
+    template <typename... Args, typename T = ItemStack,
+              typename = std::enable_if_t<(std::is_convertible_v<Args, T> && ...)>>
     auto removeItem(Args &&...items)
     {
-        return removeItem(std::vector<ItemStack>{std::forward<Args>(items)...});
+        return removeItem(std::vector<T>{std::forward<Args>(items)...});
     }
 
     /**
