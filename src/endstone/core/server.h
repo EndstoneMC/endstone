@@ -16,6 +16,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <functional>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -99,6 +100,7 @@ public:
     void broadcastMessage(const Message &message) const override;
 
     [[nodiscard]] bool isPrimaryThread() const override;
+    bool deferToServerThread(std::function<void()> task) const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
     [[nodiscard]] Scoreboard *getScoreboard() const override;

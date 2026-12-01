@@ -18,6 +18,8 @@
 
 #include <algorithm>
 #include <functional>
+#include <memory>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -132,6 +134,9 @@ void EndstonePlayer::sendMessage(const Message &message) const
 {
     Preconditions::checkArgument(!std::visit([](const auto &msg) { return msg.empty(); }, message),
                                  "Message must not be empty");
+    if (deferToServerThread([message](EndstonePlayer &player) { player.sendMessage(message); })) {
+        return;
+    }
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
     auto &pk = static_cast<TextPacket &>(*packet);
     std::visit(overloaded{[&](const std::string &msg) {
@@ -241,11 +246,12 @@ void EndstonePlayer::transfer(std::string host, int port) const
     auto pk = std::static_pointer_cast<TransferPacket>(packet);
     pk->payload.destination = std::move(host);
     pk->payload.destination_port = port;
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::kick(std::string message) const
 {
+    Preconditions::checkState(server_.isPrimaryThread(), "Asynchronous player kick!");
     auto *component = getHandle().tryGetComponent<UserEntityIdentifierComponent>();
     server_.getServer().getMinecraft()->getServerNetworkHandler()->disconnectClientWithMessage(
         component->getNetworkId(), component->getSubClientId(), Connection::DisconnectFailReason::Kicked, message,
@@ -286,7 +292,7 @@ void EndstonePlayer::playSound(Location location, std::string sound, float volum
                        static_cast<int>(location.getZ())};
     pk->payload.volume = volume;
     pk->payload.pitch = pitch;
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::stopSound(std::string sound)
@@ -294,7 +300,7 @@ void EndstonePlayer::stopSound(std::string sound)
     const auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::StopSound);
     const auto pk = std::static_pointer_cast<StopSoundPacket>(packet);
     pk->payload.name = sound;
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::stopAllSounds()
@@ -302,7 +308,7 @@ void EndstonePlayer::stopAllSounds()
     const auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::StopSound);
     const auto pk = std::static_pointer_cast<StopSoundPacket>(packet);
     pk->payload.stop_all = true;
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::giveExp(int amount)
@@ -418,7 +424,7 @@ void EndstonePlayer::sendPopup(std::string message) const
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
     auto &pk = static_cast<TextPacket &>(*packet);
     pk.payload = {.body = TextPacketPayload::MessageAndParams{TextPacketType::Popup, message, {}}};
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::sendTip(std::string message) const
@@ -426,7 +432,7 @@ void EndstonePlayer::sendTip(std::string message) const
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
     auto &pk = static_cast<TextPacket &>(*packet);
     pk.payload = {.body = TextPacketPayload::MessageOnly{TextPacketType::Tip, message}};
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::sendToast(std::string title, std::string content) const
@@ -435,7 +441,7 @@ void EndstonePlayer::sendToast(std::string title, std::string content) const
     auto pk = std::static_pointer_cast<ToastRequestPacket>(packet);
     pk->payload.title = std::move(title);
     pk->payload.content = std::move(content);
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::sendTitle(std::string title, std::string subtitle) const
@@ -453,7 +459,7 @@ void EndstonePlayer::sendTitle(std::string title, std::string subtitle, int fade
         pk->payload.fade_in_time = fade_in;
         pk->payload.stay_time = stay;
         pk->payload.fade_out_time = fade_out;
-        getHandle().sendNetworkPacket(*packet);
+        sendNetworkPacket(packet);
     }
     {
         auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::SetTitle);
@@ -463,7 +469,7 @@ void EndstonePlayer::sendTitle(std::string title, std::string subtitle, int fade
         pk->payload.fade_in_time = fade_in;
         pk->payload.stay_time = stay;
         pk->payload.fade_out_time = fade_out;
-        getHandle().sendNetworkPacket(*packet);
+        sendNetworkPacket(packet);
     }
 }
 
@@ -472,7 +478,7 @@ void EndstonePlayer::resetTitle() const
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::SetTitle);
     auto pk = std::static_pointer_cast<SetTitlePacket>(packet);
     pk->payload.type = SetTitlePacketPayload::TitleType::Reset;
-    getHandle().sendNetworkPacket(*packet);
+    sendNetworkPacket(packet);
 }
 
 void EndstonePlayer::spawnParticle(std::string name, Location location) const
@@ -494,6 +500,11 @@ void EndstonePlayer::spawnParticle(std::string name, Location location,
 void EndstonePlayer::spawnParticle(std::string name, float x, float y, float z,
                                    std::optional<std::string> molang_variables_json) const
 {
+    if (deferToServerThread([name, x, y, z, molang_variables_json](EndstonePlayer &player) {
+            player.spawnParticle(name, x, y, z, molang_variables_json);
+        })) {
+        return;
+    }
     BinaryStream stream;
     stream.writeByte(std::to_underlying(getDimension().getType()), "Dimension Id", nullptr);
     stream.writeVarInt64(-1, "Actor Unique ID", nullptr);  // -1 = self
@@ -530,6 +541,9 @@ std::string EndstonePlayer::getLocale() const
 
 void EndstonePlayer::updateCommands() const
 {
+    if (deferToServerThread([](EndstonePlayer &player) { player.updateCommands(); })) {
+        return;
+    }
     const auto &command_map = server_.getCommandMap();
     const auto &registry = command_map.getHandle().getRegistry();
     AvailableCommandsPacket packet = registry.serializeAvailableCommands();
@@ -617,6 +631,9 @@ Skin EndstonePlayer::getSkin() const
 
 void EndstonePlayer::sendForm(FormVariant form)
 {
+    if (deferToServerThread([form](EndstonePlayer &player) { player.sendForm(form); })) {
+        return;
+    }
     if (isDead()) {
         return;
     }
@@ -634,6 +651,9 @@ void EndstonePlayer::sendForm(FormVariant form)
 
 void EndstonePlayer::closeForm()
 {
+    if (deferToServerThread([](EndstonePlayer &player) { player.closeForm(); })) {
+        return;
+    }
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::ClientboundCloseScreen);
     getHandle().sendNetworkPacket(*packet);
     forms_.clear();
@@ -641,12 +661,23 @@ void EndstonePlayer::closeForm()
 
 void EndstonePlayer::sendPacket(int packet_id, std::string_view payload) const
 {
+    if (deferToServerThread(
+            [packet_id, data = std::string(payload)](EndstonePlayer &player) { player.sendPacket(packet_id, data); })) {
+        return;
+    }
     DataPacket pk(packet_id, payload);
     getHandle().sendNetworkPacket(pk);
 }
 
 void EndstonePlayer::sendMap(MapView &map)
 {
+    if (deferToServerThread([id = map.getId()](EndstonePlayer &player) {
+            if (auto *view = player.server_.getMap(id)) {
+                player.sendMap(*view);
+            }
+        })) {
+        return;
+    }
     auto &handle = static_cast<EndstoneMapView &>(map).getHandle();
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::MapData);
     auto &pk = static_cast<ClientboundMapItemDataPacket &>(*packet);
@@ -866,6 +897,23 @@ void EndstonePlayer::initFromConnectionRequest(std::variant<std::reference_wrapp
 void EndstonePlayer::disconnect()
 {
     server_.removePlayerBoard(*this);
+}
+
+bool EndstonePlayer::deferToServerThread(std::function<void(EndstonePlayer &)> deliver) const
+{
+    return server_.deferToServerThread([handle = handle_, deliver = std::move(deliver)] {
+        if (auto *player = handle.tryUnwrap<::Player>()) {
+            deliver(player->getEndstoneActor<EndstonePlayer>());
+        }
+    });
+}
+
+void EndstonePlayer::sendNetworkPacket(std::shared_ptr<::Packet> packet) const
+{
+    if (deferToServerThread([packet](EndstonePlayer &player) { player.sendNetworkPacket(packet); })) {
+        return;
+    }
+    getHandle().sendNetworkPacket(*packet);
 }
 
 void EndstonePlayer::updateAbilities() const

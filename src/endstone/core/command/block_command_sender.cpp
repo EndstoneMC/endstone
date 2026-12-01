@@ -54,30 +54,40 @@ BlockCommandSender *EndstoneBlockCommandSender::asBlock() const
 
 void EndstoneBlockCommandSender::sendMessage(const Message &message) const
 {
-    const auto output = output_.lock();
-    if (!output) {
-        return;
+    auto send = [weak_output = output_, message] {
+        const auto output = weak_output.lock();
+        if (!output) {
+            return;
+        }
+        const auto tr = EndstoneMessage::toTranslatable(message);
+        std::vector<CommandOutputParameter> params;
+        for (const auto &param : tr.getParameters()) {
+            params.emplace_back(param);
+        }
+        output->forceOutput(tr.getText(), params);
+    };
+    if (!EndstoneServer::getInstance().deferToServerThread(send)) {
+        send();
     }
-    const auto tr = EndstoneMessage::toTranslatable(message);
-    std::vector<CommandOutputParameter> params;
-    for (const auto &param : tr.getParameters()) {
-        params.emplace_back(param);
-    }
-    output->forceOutput(tr.getText(), params);
 }
 
 void EndstoneBlockCommandSender::sendErrorMessage(const Message &message) const
 {
-    const auto output = output_.lock();
-    if (!output) {
-        return;
+    auto send = [weak_output = output_, message] {
+        const auto output = weak_output.lock();
+        if (!output) {
+            return;
+        }
+        const auto tr = EndstoneMessage::toTranslatable(message);
+        std::vector<CommandOutputParameter> params;
+        for (const auto &param : tr.getParameters()) {
+            params.emplace_back(param);
+        }
+        output->error(tr.getText(), params);
+    };
+    if (!EndstoneServer::getInstance().deferToServerThread(send)) {
+        send();
     }
-    const auto tr = EndstoneMessage::toTranslatable(message);
-    std::vector<CommandOutputParameter> params;
-    for (const auto &param : tr.getParameters()) {
-        params.emplace_back(param);
-    }
-    output->error(tr.getText(), params);
 }
 
 std::string EndstoneBlockCommandSender::getName() const

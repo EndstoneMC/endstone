@@ -250,8 +250,6 @@ public:
 
 protected:
     EndstoneServer &server_;
-
-private:
     WeakEntityRef handle_;
 };
 

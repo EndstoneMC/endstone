@@ -731,6 +731,15 @@ bool EndstoneServer::isPrimaryThread() const
     return std::this_thread::get_id() == server_thread;
 }
 
+bool EndstoneServer::deferToServerThread(std::function<void()> task) const
+{
+    if (isPrimaryThread()) {
+        return false;
+    }
+    getEndstoneScheduler().runTask(std::move(task));
+    return true;
+}
+
 ItemFactory &EndstoneServer::getItemFactory() const
 {
     return EndstoneItemFactory::instance();

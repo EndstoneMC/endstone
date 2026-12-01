@@ -31,6 +31,7 @@
 #include "endstone/player.h"
 #include "permissions/permissible_base.h"
 
+class Packet;
 class Player;
 class ServerNetworkHandler;
 
@@ -139,6 +140,9 @@ public:
 
 private:
     friend class ::ServerNetworkHandler;
+
+    bool deferToServerThread(std::function<void(EndstonePlayer &)> deliver) const;
+    void sendNetworkPacket(std::shared_ptr<::Packet> packet) const;
 
     UUID uuid_;
     std::string xuid_;
