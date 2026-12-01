@@ -14,21 +14,20 @@
 
 #include "endstone/core/network/compressed_network_peer.h"
 
-#include <algorithm>
-#include <utility>
-
 #include <libdeflate.h>
 #include <snappy.h>
+
+#include <utility>
 
 namespace endstone::core {
 
 namespace {
 constexpr int kStoreLevel = 0;
 constexpr int kCompressLevel = 6;
-constexpr std::size_t kMinInflateGuess = 1024;
 
 // One per thread, so a large batch does not stay allocated in every connection
 thread_local std::string send_scratch;
+thread_local std::string receive_scratch;
 }  // namespace
 
 void EndstoneCompressedNetworkPeer::CompressorDeleter::operator()(libdeflate_compressor *p) const
@@ -47,7 +46,7 @@ EndstoneCompressedNetworkPeer::EndstoneCompressedNetworkPeer(std::shared_ptr<Net
     peer_ = std::move(peer);
     compression_enabled_ = other.compression_enabled_;
     hybrid_compression_enabled_ = other.hybrid_compression_enabled_;
-    max_decompressed_size_ = other.max_decompressed_size_;
+    max_decompressed_size_ = 10 * 1024 * 1024;
     network_settings_ = other.network_settings_;
 }
 
@@ -87,21 +86,16 @@ bool EndstoneCompressedNetworkPeer::inflate(std::string_view input, std::string 
         }
     }
 
-    auto capacity = std::clamp(input.size() * 6, kMinInflateGuess, std::max(max_decompressed_size_, kMinInflateGuess));
-    while (true) {
-        out.resize(capacity);
-        std::size_t written = 0;
-        const auto result = libdeflate_deflate_decompress(decompressor_.get(), input.data(), input.size(), out.data(),
-                                                          capacity, &written);
-        if (result == LIBDEFLATE_SUCCESS) {
-            out.resize(written);
-            return true;
-        }
-        if (result != LIBDEFLATE_INSUFFICIENT_SPACE || capacity >= max_decompressed_size_) {
-            return false;
-        }
-        capacity = std::min(capacity * 2, max_decompressed_size_);
+    if (receive_scratch.size() < max_decompressed_size_) {
+        receive_scratch.resize(max_decompressed_size_);
     }
+    std::size_t written = 0;
+    if (libdeflate_deflate_decompress(decompressor_.get(), input.data(), input.size(), receive_scratch.data(),
+                                      max_decompressed_size_, &written) != LIBDEFLATE_SUCCESS) {
+        return false;
+    }
+    out.assign(receive_scratch.data(), written);
+    return true;
 }
 
 void EndstoneCompressedNetworkPeer::sendPacket(const std::string &data, Reliability reliability,
@@ -195,10 +189,13 @@ NetworkPeer::DataStatus EndstoneCompressedNetworkPeer::_receivePacket(std::strin
         if (!snappy::GetUncompressedLength(payload.data(), payload.size(), &size) || size > max_decompressed_size_) {
             return DataStatus::BrokenData;
         }
-        out_data.resize(size);
-        if (!snappy::RawUncompress(payload.data(), payload.size(), out_data.data())) {
+        if (receive_scratch.size() < max_decompressed_size_) {
+            receive_scratch.resize(max_decompressed_size_);
+        }
+        if (!snappy::RawUncompress(payload.data(), payload.size(), receive_scratch.data())) {
             return DataStatus::BrokenData;
         }
+        out_data.assign(receive_scratch.data(), size);
         return DataStatus::HasData;
     }
 

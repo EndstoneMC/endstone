@@ -33,6 +33,7 @@
 #include "bedrock/server/server_instance.h"
 #include "endstone/core/level/level.h"
 #include "endstone/core/map/map_view.h"
+#include "endstone/core/network/compressed_network_peer.h"
 #include "endstone/core/player.h"
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
@@ -163,9 +164,10 @@ Compressibility getCompressibleState(std::size_t compressible_bytes, std::size_t
 
 namespace endstone::core {
 
-EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id, std::shared_ptr<NetworkPeer> peer,
+EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id,
+                                                       std::shared_ptr<EndstoneCompressedNetworkPeer> peer,
                                                        std::shared_ptr<::BatchedNetworkPeer> async_peer)
-    : id_(std::move(id)), async_peer_(std::move(async_peer))
+    : id_(std::move(id)), async_peer_(std::move(async_peer)), compressed_peer_(peer)
 {
     peer_ = std::move(peer);
     compressible_bytes_ = 0;
@@ -210,6 +212,9 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
     auto header = PacketHeader::fromRaw(result.value());
     if (header.getPacketId() == MinecraftPacketIds::ResourcePacksInfo) {
         login_finished_ = true;
+        if (const auto compressed = compressed_peer_.lock()) {
+            compressed->setMaxDecompressedSize(16 * 1024 * 1024);
+        }
     }
 
     endstone::Player *player = getPlayer(header.getRecipientSubId());
@@ -371,11 +376,12 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
         }
 
         if (incoming_data_->getUnreadLength() == 0) {
-            if (const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
-                status != DataStatus::HasData) {
+            const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
+            if (status == DataStatus::NoData) {
                 return status;
             }
-            if (incoming_data_buffer_.empty()) {
+            if (status == DataStatus::BrokenData || incoming_data_buffer_.empty()) {
+                disconnect("Network Protocol Error");
                 return DataStatus::BrokenData;
             }
             incoming_data_.emplace(incoming_data_buffer_, false);
@@ -398,8 +404,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
         }
 
         if (incoming_data_->hasOverflowed()) {
-            incoming_data_buffer_.clear();
-            incoming_data_.emplace(incoming_data_buffer_, false);
+            disconnect("Network Protocol Error");
             return DataStatus::BrokenData;
         }
 
@@ -466,7 +471,7 @@ void EndstoneBatchedNetworkPeer::killForPacketSpam(const std::string &packet, co
 void EndstoneBatchedNetworkPeer::disconnect(const std::string &message)
 {
     stop_reading_packets_ = true;
-    incoming_data_buffer_.clear();
+    std::string().swap(incoming_data_buffer_);
     incoming_data_.emplace(incoming_data_buffer_, false);
     EndstoneServer::getInstance().getServer().getMinecraft()->getServerNetworkHandler()->disconnect(
         id_, SubClientId::PrimaryClient, message);
