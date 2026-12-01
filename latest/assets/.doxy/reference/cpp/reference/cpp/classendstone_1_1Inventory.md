@@ -164,7 +164,7 @@ A map containing items that couldn't be added.
 
 _Stores the given ItemStacks in the inventory._ 
 ```C++
-template<typename... Args, typename>
+template<typename... Args, typename T, typename>
 inline auto endstone::Inventory::addItem (
     Args &&... items
 ) 
@@ -861,7 +861,7 @@ A map containing items that couldn't be removed.
 
 _Removes the given ItemStacks from the inventory._ 
 ```C++
-template<typename... Args, typename>
+template<typename... Args, typename T, typename>
 inline auto endstone::Inventory::removeItem (
     Args &&... items
 ) 

@@ -51,16 +51,18 @@ public:
 
     virtual std::unordered_map<int, ItemStack> removeItem(std::vector<ItemStack> items) = 0;
 
-    template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
+    template <typename... Args, typename T = ItemStack,
+              typename = std::enable_if_t<(std::is_convertible_v<Args, T> && ...)>>
     auto addItem(Args &&...items)
     {
-        return addItem(std::vector<ItemStack>{std::forward<Args>(items)...});
+        return addItem(std::vector<T>{std::forward<Args>(items)...});
     }
 
-    template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
+    template <typename... Args, typename T = ItemStack,
+              typename = std::enable_if_t<(std::is_convertible_v<Args, T> && ...)>>
     auto removeItem(Args &&...items)
     {
-        return removeItem(std::vector<ItemStack>{std::forward<Args>(items)...});
+        return removeItem(std::vector<T>{std::forward<Args>(items)...});
     }
 
     [[nodiscard]] virtual std::vector<std::optional<ItemStack>> getContents() const = 0;
