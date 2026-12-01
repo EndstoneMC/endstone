@@ -44,7 +44,6 @@
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/core/skin.h"
-#include "endstone/event/player/player_bed_leave_event.h"
 #include "endstone/event/player/player_emote_event.h"
 #include "endstone/event/player/player_interact_event.h"
 #include "endstone/event/player/player_item_held_event.h"
@@ -104,30 +103,6 @@ void EndstonePacketHandler::handle(MobEquipmentPacket &packet)
     if (e.isCancelled()) {
         endstone_player.getInventory().setHeldItemSlot(from_slot);
         return;
-    }
-    handle();
-}
-
-template <>
-void EndstonePacketHandler::handle(PlayerActionPacket &packet)
-{
-    auto *player = getPlayer();
-    if (player == nullptr) {
-        return;
-    }
-    if (packet.payload.action == PlayerActionType::StopSleeping && player->isSleeping()) {
-        auto &endstone_player = player->getEndstoneActor<EndstonePlayer>();
-        std::unique_ptr<Block> bed;
-        if (player->hasBedPosition()) {
-            const auto bed_position = player->getBedPosition();
-            bed = endstone_player.getDimension().getBlockAt(bed_position.x, bed_position.y, bed_position.z);
-        }
-        else {
-            bed = endstone_player.getDimension().getBlockAt(endstone_player.getLocation());
-        }
-
-        PlayerBedLeaveEvent e(endstone_player, *bed);
-        endstone_player.getServer().getPluginManager().callEvent(e);
     }
     handle();
 }
@@ -360,11 +335,6 @@ std::shared_ptr<Packet> MinecraftPackets::createPacket(MinecraftPacketIds id)
     switch (id) {
     case MinecraftPacketIds::PlayerEquipment: {
         using Dispatcher = EndstonePacketHandlerDispatcher<MobEquipmentPacket>;
-        Dispatcher::set(&packet->handler_);
-        break;
-    }
-    case MinecraftPacketIds::PlayerAction: {
-        using Dispatcher = EndstonePacketHandlerDispatcher<PlayerActionPacket>;
         Dispatcher::set(&packet->handler_);
         break;
     }
