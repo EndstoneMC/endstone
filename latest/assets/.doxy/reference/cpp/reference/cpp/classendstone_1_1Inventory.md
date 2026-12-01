@@ -54,7 +54,7 @@ Inherited by the following classes: [endstone::PlayerInventory](classendstone_1_
 | Type | Name |
 | ---: | :--- |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**addItem**](#function-additem-12) (std::vector&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; items) = 0<br>_Stores the given ItemStacks in the inventory._  |
-|  std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**addItem**](#function-additem-22) (Args &&... items) <br>_Stores the given ItemStacks in the inventory._  |
+|  auto | [**addItem**](#function-additem-22) (Args &&... items) <br>_Stores the given ItemStacks in the inventory._  |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**all**](#function-all-12) (const std::string & type) const = 0<br>_Finds all slots in the inventory containing any ItemStacks with the given_ [_**ItemType**_](classendstone_1_1ItemType.md) _._ |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**all**](#function-all-22) (const [**ItemStack**](classendstone_1_1ItemStack.md) & item) const = 0<br>_Finds all slots in the inventory containing any ItemStacks with the given_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
 | virtual void | [**clear**](#function-clear-12) (int index) = 0<br>_Clears out a particular slot in the index._  |
@@ -75,7 +75,7 @@ Inherited by the following classes: [endstone::PlayerInventory](classendstone_1_
 | virtual void | [**remove**](#function-remove-12) (const std::string & type) = 0<br>_Removes all stacks in the inventory matching the given_ [_**ItemType**_](classendstone_1_1ItemType.md) _._ |
 | virtual void | [**remove**](#function-remove-22) (const [**ItemStack**](classendstone_1_1ItemStack.md) & item) = 0<br>_Removes all stacks in the inventory matching the given stack._  |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**removeItem**](#function-removeitem-12) (std::vector&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; items) = 0<br>_Removes the given ItemStacks from the inventory._  |
-|  std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**removeItem**](#function-removeitem-22) (Args &&... items) <br>_Removes the given ItemStacks from the inventory._  |
+|  auto | [**removeItem**](#function-removeitem-22) (Args &&... items) <br>_Removes the given ItemStacks from the inventory._  |
 | virtual void | [**setContents**](#function-setcontents) (std::vector&lt; std::optional&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; &gt; items) = 0<br>_Completely replaces the inventory's contents. Removes all existing contents and replaces it with the ItemStacks given in the array._  |
 | virtual void | [**setItem**](#function-setitem) (int index, std::optional&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; item) = 0<br>_Stores the_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _at the given index of the inventory._ |
 | virtual  | [**~Inventory**](#function-inventory) () = default<br> |
@@ -165,7 +165,7 @@ A map containing items that couldn't be added.
 _Stores the given ItemStacks in the inventory._ 
 ```C++
 template<typename... Args, typename>
-inline std::unordered_map< int, ItemStack > endstone::Inventory::addItem (
+inline auto endstone::Inventory::addItem (
     Args &&... items
 ) 
 ```
@@ -862,7 +862,7 @@ A map containing items that couldn't be removed.
 _Removes the given ItemStacks from the inventory._ 
 ```C++
 template<typename... Args, typename>
-inline std::unordered_map< int, ItemStack > endstone::Inventory::removeItem (
+inline auto endstone::Inventory::removeItem (
     Args &&... items
 ) 
 ```

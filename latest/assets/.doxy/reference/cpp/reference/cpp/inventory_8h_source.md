@@ -52,13 +52,13 @@ public:
     virtual std::unordered_map<int, ItemStack> removeItem(std::vector<ItemStack> items) = 0;
 
     template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
-    std::unordered_map<int, ItemStack> addItem(Args &&...items)
+    auto addItem(Args &&...items)
     {
         return addItem(std::vector<ItemStack>{std::forward<Args>(items)...});
     }
 
     template <typename... Args, typename = std::enable_if_t<(std::is_convertible_v<Args, ItemStack> && ...)>>
-    std::unordered_map<int, ItemStack> removeItem(Args &&...items)
+    auto removeItem(Args &&...items)
     {
         return removeItem(std::vector<ItemStack>{std::forward<Args>(items)...});
     }

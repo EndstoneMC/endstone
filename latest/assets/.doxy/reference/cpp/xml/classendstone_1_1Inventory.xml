@@ -197,7 +197,7 @@
         </inbodydescription>
         <location file="include/endstone/inventory/inventory.h" line="92" column="32"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1a4e7a3913358dbffeca37da0163626040" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1ac24c53c75c4ab05efb03bcd30a293f9a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename...</type>
@@ -209,8 +209,8 @@
             <defval>std::enable_if_t&lt;(std::is_convertible_v&lt;Args, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref>&gt; &amp;&amp; ...)&gt;</defval>
           </param>
         </templateparamlist>
-        <type>std::unordered_map&lt; int, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
-        <definition>std::unordered_map&lt; int, ItemStack &gt; endstone::Inventory::addItem</definition>
+        <type>auto</type>
+        <definition>auto endstone::Inventory::addItem</definition>
         <argsstring>(Args &amp;&amp;...items)</argsstring>
         <name>addItem</name>
         <qualifiedname>endstone::Inventory::addItem</qualifiedname>
@@ -241,9 +241,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="107" column="24" bodyfile="include/endstone/inventory/inventory.h" bodystart="107" bodyend="110"/>
+        <location file="include/endstone/inventory/inventory.h" line="107" column="10" bodyfile="include/endstone/inventory/inventory.h" bodystart="107" bodyend="110"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1af4c8ba6bdb00df1b84c31474bdc83ab1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1a4db318905ba08f7e08cd06061c7356e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename...</type>
@@ -255,8 +255,8 @@
             <defval>std::enable_if_t&lt;(std::is_convertible_v&lt;Args, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref>&gt; &amp;&amp; ...)&gt;</defval>
           </param>
         </templateparamlist>
-        <type>std::unordered_map&lt; int, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
-        <definition>std::unordered_map&lt; int, ItemStack &gt; endstone::Inventory::removeItem</definition>
+        <type>auto</type>
+        <definition>auto endstone::Inventory::removeItem</definition>
         <argsstring>(Args &amp;&amp;...items)</argsstring>
         <name>removeItem</name>
         <qualifiedname>endstone::Inventory::removeItem</qualifiedname>
@@ -287,7 +287,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="124" column="24" bodyfile="include/endstone/inventory/inventory.h" bodystart="124" bodyend="127"/>
+        <location file="include/endstone/inventory/inventory.h" line="124" column="10" bodyfile="include/endstone/inventory/inventory.h" bodystart="124" bodyend="127"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a854a21745cff37e51e07e3f108782e8e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; std::optional&lt; <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt; &gt;</type>
@@ -820,7 +820,7 @@ The returned map contains entries where, the key is the slot index, and the valu
     <location file="include/endstone/inventory/inventory.h" line="32" column="1" bodyfile="include/endstone/inventory/inventory.h" bodystart="32" bodyend="283"/>
     <listofallmembers>
       <member refid="classendstone_1_1Inventory_1a4b1a78b08dfbdd2203ea223900ff05b7" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>addItem</name></member>
-      <member refid="classendstone_1_1Inventory_1a4e7a3913358dbffeca37da0163626040" prot="public" virt="non-virtual"><scope>endstone::Inventory</scope><name>addItem</name></member>
+      <member refid="classendstone_1_1Inventory_1ac24c53c75c4ab05efb03bcd30a293f9a" prot="public" virt="non-virtual"><scope>endstone::Inventory</scope><name>addItem</name></member>
       <member refid="classendstone_1_1Inventory_1a60495dd646805843ec639e18dc8d2970" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>all</name></member>
       <member refid="classendstone_1_1Inventory_1a824c3d6e2d9fa00f6d903819565b5cdd" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>all</name></member>
       <member refid="classendstone_1_1Inventory_1a367187fb26cad50974f6a01f0df9e86c" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>clear</name></member>
@@ -841,7 +841,7 @@ The returned map contains entries where, the key is the slot index, and the valu
       <member refid="classendstone_1_1Inventory_1a6a34081f5a017d312d4aa43f5c94c197" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>remove</name></member>
       <member refid="classendstone_1_1Inventory_1af3402b278d0775d48a56593bf49ee52e" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>remove</name></member>
       <member refid="classendstone_1_1Inventory_1a291a4db7eea5fad04b4d17e9ca5691fc" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>removeItem</name></member>
-      <member refid="classendstone_1_1Inventory_1af4c8ba6bdb00df1b84c31474bdc83ab1" prot="public" virt="non-virtual"><scope>endstone::Inventory</scope><name>removeItem</name></member>
+      <member refid="classendstone_1_1Inventory_1a4db318905ba08f7e08cd06061c7356e9" prot="public" virt="non-virtual"><scope>endstone::Inventory</scope><name>removeItem</name></member>
       <member refid="classendstone_1_1Inventory_1a8dd3167ae044f0c6cbfc9d3621683dc7" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>setContents</name></member>
       <member refid="classendstone_1_1Inventory_1a6cdce67aedf9110c19d2b126771a5b9b" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>setItem</name></member>
       <member refid="classendstone_1_1Inventory_1ae4195380f173c841a5df5ddea12087ae" prot="public" virt="virtual"><scope>endstone::Inventory</scope><name>~Inventory</name></member>

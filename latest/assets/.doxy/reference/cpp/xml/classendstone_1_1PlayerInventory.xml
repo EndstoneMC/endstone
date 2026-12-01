@@ -372,7 +372,7 @@
     <location file="include/endstone/inventory/player_inventory.h" line="26" column="1" bodyfile="include/endstone/inventory/player_inventory.h" bodystart="26" bodyend="135"/>
     <listofallmembers>
       <member refid="classendstone_1_1Inventory_1a4b1a78b08dfbdd2203ea223900ff05b7" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>addItem</name></member>
-      <member refid="classendstone_1_1Inventory_1a4e7a3913358dbffeca37da0163626040" prot="public" virt="non-virtual"><scope>endstone::PlayerInventory</scope><name>addItem</name></member>
+      <member refid="classendstone_1_1Inventory_1ac24c53c75c4ab05efb03bcd30a293f9a" prot="public" virt="non-virtual"><scope>endstone::PlayerInventory</scope><name>addItem</name></member>
       <member refid="classendstone_1_1Inventory_1a60495dd646805843ec639e18dc8d2970" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>all</name></member>
       <member refid="classendstone_1_1Inventory_1a824c3d6e2d9fa00f6d903819565b5cdd" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>all</name></member>
       <member refid="classendstone_1_1Inventory_1a367187fb26cad50974f6a01f0df9e86c" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>clear</name></member>
@@ -400,7 +400,7 @@
       <member refid="classendstone_1_1Inventory_1a6a34081f5a017d312d4aa43f5c94c197" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>remove</name></member>
       <member refid="classendstone_1_1Inventory_1af3402b278d0775d48a56593bf49ee52e" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>remove</name></member>
       <member refid="classendstone_1_1Inventory_1a291a4db7eea5fad04b4d17e9ca5691fc" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>removeItem</name></member>
-      <member refid="classendstone_1_1Inventory_1af4c8ba6bdb00df1b84c31474bdc83ab1" prot="public" virt="non-virtual"><scope>endstone::PlayerInventory</scope><name>removeItem</name></member>
+      <member refid="classendstone_1_1Inventory_1a4db318905ba08f7e08cd06061c7356e9" prot="public" virt="non-virtual"><scope>endstone::PlayerInventory</scope><name>removeItem</name></member>
       <member refid="classendstone_1_1PlayerInventory_1afb8ac77897c7215b15c64c868035df51" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>setBoots</name></member>
       <member refid="classendstone_1_1PlayerInventory_1a9c78de5bc17f49d878297e832ee3ad8a" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>setChestplate</name></member>
       <member refid="classendstone_1_1Inventory_1a8dd3167ae044f0c6cbfc9d3621683dc7" prot="public" virt="pure-virtual"><scope>endstone::PlayerInventory</scope><name>setContents</name></member>
