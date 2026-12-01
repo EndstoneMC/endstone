@@ -382,6 +382,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
             break;
         }
 
+        auto first_in_batch = false;
         if (incoming_data_->getUnreadLength() == 0) {
             const auto status = peer_->_receivePacket(incoming_data_buffer_, timepoint_ptr);
             if (status == DataStatus::NoData) {
@@ -392,38 +393,51 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                 return DataStatus::BrokenData;
             }
             incoming_data_.emplace(incoming_data_buffer_, false);
+            first_in_batch = true;
         }
 
         auto status = DataStatus::NoData;
         if (incoming_data_->getUnreadLength() != 0) {
             out_data.clear();
+            std::optional<std::string_view> packet;
             if (const auto length = incoming_data_->getUnsignedVarInt().discardError()) {
                 const auto start = incoming_data_->getReadPointer();
                 if (length.value() > incoming_data_->getUnreadLength()) {
                     incoming_data_->setReadPointer(incoming_data_->getLength());
                 }
                 else {
-                    const auto packet = incoming_data_->getView().substr(start, length.value());
+                    packet = incoming_data_->getView().substr(start, length.value());
                     incoming_data_->setReadPointer(start + length.value());
-                    if (!login_finished_) {
-                        const auto raw_header = ReadOnlyBinaryStream(packet, false).getUnsignedVarInt().discardError();
-                        const auto id = raw_header
-                                          ? std::optional{PacketHeader::fromRaw(raw_header.value()).getPacketId()}
-                                          : std::nullopt;
-                        if (packet.size() > (id == MinecraftPacketIds::Login ? 10U * 1024 * 1024 : 4096U)) {
-                            EndstoneServer::getInstance().getLogger().warning(
-                                "{} kicked for an oversized packet: {}",
-                                EndstoneSocketAddress::fromNetworkIdentifier(id_),
-                                id ? std::to_string(std::to_underlying(*id)) : "unknown");
-                            disconnect("Network Protocol Error");
-                            return DataStatus::BrokenData;
-                        }
-                        if (id == MinecraftPacketIds::Login) {
-                            login_received_ = true;
-                        }
-                    }
-                    out_data.assign(packet);
                 }
+            }
+            if (!login_finished_) {
+                std::optional<MinecraftPacketIds> id;
+                if (packet) {
+                    if (const auto raw_header =
+                            ReadOnlyBinaryStream(*packet, false).getUnsignedVarInt().discardError()) {
+                        id = PacketHeader::fromRaw(raw_header.value()).getPacketId();
+                    }
+                }
+                const auto oversized =
+                    packet && packet->size() > (id == MinecraftPacketIds::Login ? 10U * 1024 * 1024 : 4096U);
+                if (oversized || (!login_received_ && first_in_batch && id != MinecraftPacketIds::Login &&
+                                  id != MinecraftPacketIds::RequestNetworkSettings)) {
+                    EndstoneServer::getInstance().getLogger().warning(
+                        "{} kicked for {} packet: {}", EndstoneSocketAddress::fromNetworkIdentifier(id_),
+                        oversized ? "an oversized" : "an unexpected",
+                        id ? std::to_string(std::to_underlying(*id)) : "unknown");
+                    disconnect("Network Protocol Error");
+                    return DataStatus::BrokenData;
+                }
+                if (id == MinecraftPacketIds::Login && !login_received_) {
+                    login_received_ = true;
+                    if (const auto compressed = compressed_peer_.lock()) {
+                        compressed->setMaxDecompressedSize(64 * 1024);
+                    }
+                }
+            }
+            if (packet) {
+                out_data.assign(*packet);
             }
             status = DataStatus::HasData;
         }
