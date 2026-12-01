@@ -1,11 +1,74 @@
 #include "bedrock/world/level/block/liquid_block.h"
 
+#include <memory>
+#include <optional>
+#include <string>
+
+#include "bedrock/world/level/block/block.h"
+#include "bedrock/world/level/block/block_descriptor.h"
+#include "bedrock/world/level/block/states/vanilla_block_states.h"
+#include "bedrock/world/level/block/vanilla_block_type_ids.h"
 #include "bedrock/world/level/block_source.h"
+#include "bedrock/world/level/dimension/dimension.h"
+#include "bedrock/world/level/material/material.h"
 #include "endstone/core/block/block.h"
+#include "endstone/core/block/block_data.h"
+#include "endstone/core/block/block_state.h"
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
+#include "endstone/event/block/block_form_event.h"
 #include "endstone/event/block/block_from_to_event.h"
 #include "endstone/runtime/hook.h"
+
+void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockPos const &changed_neighbor) const
+{
+    if (&region.getBlock(pos).getBlockType() != this || changed_neighbor.y < pos.y ||
+        !getMaterial().isType(MaterialType::Lava)) {
+        return;
+    }
+
+    const HashedString *formed;
+    if (region.getLiquidBlock(changed_neighbor).getMaterial().isType(MaterialType::Water)) {
+        formed = region.getBlock(pos).getState<int>(VanillaStateIds::LiquidDepth) != 0
+                   ? &VanillaBlockTypeIds::Cobblestone
+                   : &VanillaBlockTypeIds::Obsidian;
+    }
+    else if (region.getBlock(changed_neighbor).getBlockType().getName() == VanillaBlockTypeIds::BlueIce &&
+             region.getBlock({pos.x, pos.y - 1, pos.z}).getBlockType().getName() == VanillaBlockTypeIds::SoulSoil) {
+        formed = &VanillaBlockTypeIds::Basalt;
+    }
+    else {
+        return;
+    }
+
+    const auto *placed =
+        ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(formed->getString(), std::nullopt)
+            .tryGetBlockNoLogging();
+    if (placed == nullptr) {
+        return;
+    }
+
+    // Endstone begins
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    if (server.getEndstonePluginManager().isEventRegistered<endstone::BlockFormEvent>() &&
+        !region.isInstaticking(pos)) {
+        endstone::BlockFormEvent event{endstone::core::EndstoneBlock::at(region, pos),
+                                       std::make_unique<endstone::core::EndstoneBlockState>(
+                                           region.getDimension().getEndstoneDimension(), pos, *placed)};
+        server.getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            return;
+        }
+        const auto data = event.getNewState().getData();
+        placed = &static_cast<const endstone::core::EndstoneBlockData &>(*data).getHandle();
+    }
+    // Endstone ends
+
+    region.setBlock(pos, *placed, UPDATE_ALL, nullptr, {});
+    if (!region.isInstaticking(pos)) {
+        emitFizzParticle(region, pos);
+    }
+}
 
 void LiquidBlock::_trySpreadTo(BlockSource &region, BlockPos const &pos, int neighbor, BlockPos const &flow_from_pos,
                                FacingID flow_from_direction) const

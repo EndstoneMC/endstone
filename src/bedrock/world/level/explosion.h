@@ -18,6 +18,7 @@
 #include <unordered_set>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/shared_types/legacy/level_event.h"
 #include "bedrock/shared_types/legacy/level_sound_event.h"
 #include "bedrock/world/actor/actor_unique_id.h"
 #include "bedrock/world/level/block_pos.h"
