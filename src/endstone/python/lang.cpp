@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <format>
+
 #include "endstone_python.h"
 
 namespace py = pybind11;
@@ -27,7 +29,18 @@ void init_lang(py::module_ &m)
              }),
              py::arg("text"), py::arg("params") = py::none())
         .def_property_readonly("text", &Translatable::getText, "Get the text to be translated.")
-        .def_property_readonly("params", &Translatable::getParameters, "Get the translation parameters.");
+        .def_property_readonly("params", &Translatable::getParameters, "Get the translation parameters.")
+        .def("__str__", [](const Translatable &self) { return self.getText(); })
+        .def("__repr__", [](const Translatable &self) {
+            std::string params;
+            for (const auto &param : self.getParameters()) {
+                if (!params.empty()) {
+                    params += ", ";
+                }
+                params += param;
+            }
+            return std::format("Translatable(text='{}', params=[{}])", self.getText(), params);
+        });
 
     py::class_<Language>(m, "Language", "Represents the interface for translating text into different languages.")
         .def(
