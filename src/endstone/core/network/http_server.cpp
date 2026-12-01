@@ -18,17 +18,21 @@
 #include <charconv>
 #include <chrono>
 #include <cstddef>
+#include <exception>
 #include <format>
 #include <vector>
 
 #include <asio/as_tuple.hpp>
 #include <asio/cancel_after.hpp>
+#include <asio/cancel_at.hpp>
 #include <asio/co_spawn.hpp>
 #include <asio/detached.hpp>
 #include <asio/ip/v6_only.hpp>
 #include <asio/steady_timer.hpp>
 #include <asio/use_awaitable.hpp>
 #include <asio/write.hpp>
+
+#include "bedrock/shared_constants.h"
 
 namespace endstone::core {
 
@@ -121,13 +125,30 @@ asio::awaitable<void> HttpServer::_onListenReadEvent()
             co_await asio::steady_timer(io_context_, 100ms).async_wait(asio::as_tuple(asio::use_awaitable));
             continue;
         }
-        asio::co_spawn(io_context_, _serve(std::move(socket)), asio::detached);
+        auto address = socket.remote_endpoint(ec).address();
+        if (address.is_v6() && address.to_v6().is_v4_mapped()) {
+            address = asio::ip::make_address_v4(asio::ip::v4_mapped, address.to_v6());
+        }
+        if (ec || connection_count_ >= SharedConstants::NetworkDefaultMaxConnections ||
+            (!address.is_loopback() && connections_per_address_[address] >= 8)) {
+            socket.close(ec);
+            continue;
+        }
+        ++connection_count_;
+        ++connections_per_address_[address];
+        asio::co_spawn(io_context_, _serve(std::move(socket)), [this, address](std::exception_ptr) {
+            --connection_count_;
+            if (--connections_per_address_[address] == 0) {
+                connections_per_address_.erase(address);
+            }
+        });
     }
 }
 
 asio::awaitable<void> HttpServer::_serve(tcp::socket socket)
 {
     constexpr std::size_t max_request_size = 64 * 1024;
+    const auto deadline = std::chrono::steady_clock::now() + 5s;
     std::error_code ec;
     HttpRequest request;
     const auto remote = socket.remote_endpoint(ec).address();
@@ -141,14 +162,15 @@ asio::awaitable<void> HttpServer::_serve(tcp::socket socket)
     std::size_t total = 0;
     while (head_end == std::string::npos || buffer.size() < total) {
         const auto [error, size] = co_await socket.async_read_some(
-            asio::buffer(chunk), asio::cancel_after(30s, asio::as_tuple(asio::use_awaitable)));
+            asio::buffer(chunk), asio::cancel_at(deadline, asio::as_tuple(asio::use_awaitable)));
         if (error) {
             co_return;
         }
         buffer.append(chunk, size);
         if (buffer.starts_with("\x16\x03")) {
             constexpr char alert[] = {'\x15', '\x03', '\x01', '\x00', '\x02', '\x02', '\x28'};
-            co_await asio::async_write(socket, asio::buffer(alert), asio::as_tuple(asio::use_awaitable));
+            co_await asio::async_write(socket, asio::buffer(alert),
+                                       asio::cancel_at(deadline, asio::as_tuple(asio::use_awaitable)));
             co_return;
         }
         if (head_end == std::string::npos && (head_end = buffer.find("\r\n\r\n")) != std::string::npos) {
@@ -205,7 +227,7 @@ asio::awaitable<void> HttpServer::_serve(tcp::socket socket)
                     response->status_text,
                     response->content_type.empty() ? "" : std::format("Content-Type: {}\r\n", response->content_type),
                     response->body.size(), response->body);
-    co_await asio::async_write(socket, asio::buffer(out), asio::as_tuple(asio::use_awaitable));
+    co_await asio::async_write(socket, asio::buffer(out), asio::cancel_after(5s, asio::as_tuple(asio::use_awaitable)));
 }
 
 }  // namespace endstone::core

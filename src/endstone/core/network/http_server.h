@@ -14,6 +14,7 @@
 #pragma once
 
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -81,6 +82,8 @@ private:
     std::string bind_address_;
     std::optional<asio::ip::tcp::acceptor> listen_socket_;
     std::thread thread_;
+    int connection_count_ = 0;
+    std::map<asio::ip::address, int> connections_per_address_;
 };
 
 }  // namespace endstone::core
