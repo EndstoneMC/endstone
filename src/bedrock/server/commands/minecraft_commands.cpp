@@ -26,6 +26,22 @@ Command *MinecraftCommands::compileCommand(HashedString const &command_str, Comm
                         on_parser_error);
 }
 
+Command *MinecraftCommands::compileTransientCommand(HashedString const &command_str, CommandOrigin &origin,
+                                                    CurrentCmdVersion command_version,
+                                                    std::function<void(const std::string &)> on_parser_error,
+                                                    std::unique_ptr<Command> &owner)
+{
+    // compileCommand never evicts, so hand what this call added to the caller.
+    const auto cached = compiled_command_map_.contains(command_str);
+    auto *command = compileCommand(command_str, origin, command_version, std::move(on_parser_error));
+    if (!cached) {
+        if (auto node = compiled_command_map_.extract(command_str); !node.empty()) {
+            owner = std::move(node.mapped());
+        }
+    }
+    return command;
+}
+
 CommandOutputType MinecraftCommands::getOutputType(const CommandOrigin &origin)
 {
     switch (origin.getOriginType()) {

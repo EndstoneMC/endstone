@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the server crashing on startup on Windows when no display is connected.
+- Fixed every unique command line run by a player, the console or a plugin staying in memory until the server stops (#581).
 
 ## [0.11.16] - 2026-11-16
 
