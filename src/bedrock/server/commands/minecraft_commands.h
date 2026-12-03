@@ -14,6 +14,10 @@
 
 #pragma once
 
+#include <functional>
+#include <memory>
+#include <unordered_map>
+
 #include "bedrock/bedrock.h"
 #include "bedrock/core/utility/mc_result.h"
 #include "bedrock/server/commands/command_context.h"
@@ -53,13 +57,21 @@ public:
     ENDSTONE_HOOK MCRESULT executeCommand(CommandContext &ctx, bool suppress_output) const;
     Command *compileCommand(HashedString const &command_str, CommandOrigin &origin, CurrentCmdVersion command_version,
                             std::function<void(const std::string &)> on_parser_error);
+    // Endstone begins
+    Command *compileTransientCommand(HashedString const &command_str, CommandOrigin &origin,
+                                     CurrentCmdVersion command_version,
+                                     std::function<void(const std::string &)> on_parser_error,
+                                     std::unique_ptr<Command> &owner);
+    // Endstone ends
 
     static CommandOutputType getOutputType(const CommandOrigin &origin);
 
 private:
-    ICommandsContextProvider &context_provider_;
-    std::unique_ptr<CommandRegistry> registry_;
-    std::unique_ptr<CommandOutputSender> output_sender_;
-    CommandPermissionLevel operator_command_permission_level_{CommandPermissionLevel::Admin};
+    ICommandsContextProvider &context_provider_;                                               // +8 (+8)
+    std::unique_ptr<CommandRegistry> registry_;                                                // +16 (+16)
+    std::unique_ptr<CommandOutputSender> output_sender_;                                       // +24 (+24)
+    CommandPermissionLevel operator_command_permission_level_{CommandPermissionLevel::Admin};  // +32 (+32)
+    std::function<bool()> chat_permissions_callback_;                                          // +40 (+48)
+    std::unordered_map<HashedString, std::unique_ptr<Command>> compiled_command_map_;          // +104 (+96)
     // ...
 };

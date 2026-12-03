@@ -156,9 +156,10 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
             sender.sendErrorMessage("Unsupported sender type!");
             return false;
         }
-        const auto *compiled = getHandle().compileCommand(  //
+        std::unique_ptr<::Command> owner;
+        const auto *compiled = getHandle().compileTransientCommand(  //
             command_line, *command_origin, CurrentCmdVersion::Latest,
-            [&sender](auto const &err) { sender.sendErrorMessage(err); });
+            [&sender](auto const &err) { sender.sendErrorMessage(err); }, owner);
         if (!compiled) {
             return false;
         }

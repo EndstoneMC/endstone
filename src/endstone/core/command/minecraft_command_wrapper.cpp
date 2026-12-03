@@ -61,9 +61,10 @@ bool MinecraftCommandWrapper::execute(CommandSender &sender, const std::vector<s
     std::vector command_parts = {"/" + getName()};
     command_parts.insert(command_parts.end(), args.begin(), args.end());
     const auto full_command = boost::algorithm::join(command_parts, " ");
-    auto *command = minecraft_commands_.compileCommand(  //
+    std::unique_ptr<::Command> owner;
+    auto *command = minecraft_commands_.compileTransientCommand(  //
         full_command, *command_origin, CurrentCmdVersion::Latest,
-        [&sender](auto const &err) { sender.sendErrorMessage(err); });
+        [&sender](auto const &err) { sender.sendErrorMessage(err); }, owner);
 
     if (!command) {
         return false;
