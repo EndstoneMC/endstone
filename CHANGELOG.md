@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the server crashing on startup on Windows when no display is connected.
+- Fixed the chunk blending cache growing for as long as the server runs; past 32,768 entries it now drops the least recently used ones (#580).
 
 ## [0.11.16] - 2026-11-16
 

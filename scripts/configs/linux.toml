@@ -23,6 +23,16 @@ extra = 6
 pattern = "49 81 7F ? 0F 27 00 00 76"
 
 [[signatures]]
+name = "_ZN19ChunkBlenderFactory23getOrCreateChunkBlenderERK8ChunkPos"
+relative = false
+extra = 0
+# 1. find ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap; this is the function that contains it
+# 2. confirm the body: returns an empty shared_ptr when the byte at this+0xb8 is set, then takes the shared lock at
+#    this+0x28 and looks the ChunkPos up in the unordered_map at this+0
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC 18 01 00 00 48 89 54 24 18 49 89 FE 80 BE B8 00 00 00 01"
+
+[[signatures]]
 name = "_ZN21ChunkBuildOrderPolicy16updateInfluencesEv"
 relative = false
 extra = 0

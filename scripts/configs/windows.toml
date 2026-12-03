@@ -31,6 +31,16 @@ extra = 6
 pattern = "48 81 7E ? 10 27 00 00 0F 82"
 
 [[signatures]]
+name = "?getOrCreateChunkBlender@ChunkBlenderFactory@@QEAA?AV?$shared_ptr@VChunkBlender@@@std@@AEBVChunkPos@@@Z"
+relative = false
+extra = 0
+# 1. find ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap; this is the function that contains it
+# 2. confirm the body: returns an empty shared_ptr when the byte at this+0x48 is set, then takes the shared lock at
+#    this+0x40 and looks the ChunkPos up in the unordered_map at this+0
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC E8 01 00 00 48 8D AC 24 80 00 00 00 44 0F 29 B5 50 01 00 00 44 0F 29 AD 40 01 00 00 44 0F 29 A5 30 01 00 00 44 0F 29 9D 20 01 00 00 44 0F 29 95 10 01 00 00 44 0F 29 8D 00 01 00 00 44 0F 29 85 F0 00 00 00 0F 29 BD E0 00 00 00 0F 29 B5 D0 00 00 00 48 C7 85 C8 00 00 00 FE FF FF FF 80 79 48 01 75 ? 0F 57 C0 0F 11 02 48 89 D0 E9 ? ? ? ? 4D 89 C7 48 89 CE 48 89 95 ? ? ? ? 4C 8D 71 40"
+
+[[signatures]]
 name = "?updateInfluences@ChunkBuildOrderPolicy@@UEAAXXZ"
 relative = false
 extra = 0

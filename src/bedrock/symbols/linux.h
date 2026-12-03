@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbols = {{
     {"BlockState::StateListNode::mHead", 267362512},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 86840808},
     {"DBChunkStorage::_hasChunk::cache_cap", 225498426},
@@ -32,6 +32,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbol
     {"_ZNK9BlockType25tryGetStateFromLegacyDataEt", 213348608},
     // CampfireBlockActor
     {"_ZN18CampfireBlockActor14_finishCookingER11BlockSourcei", 222598688},
+    // ChunkBlenderFactory
+    {"_ZN19ChunkBlenderFactory23getOrCreateChunkBlenderERK8ChunkPos", 86833648},
     // ChunkBuildOrderPolicy
     {"_ZN21ChunkBuildOrderPolicy16updateInfluencesEv", 217139632},
     // CircuitSceneGraph

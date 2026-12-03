@@ -10,6 +10,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/actor.cpp
         bedrock_hooks/bedrock_event_logger.cpp
         bedrock_hooks/campfire_block_actor.cpp
+        bedrock_hooks/chunk_blender_factory.cpp
         bedrock_hooks/circuit_scene_graph.cpp
         bedrock_hooks/console_input_reader.cpp
         bedrock_hooks/dedicated_server.cpp

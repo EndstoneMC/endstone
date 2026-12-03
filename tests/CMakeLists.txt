@@ -10,6 +10,7 @@ add_executable(endstone_test
         bedrock/test_binary_stream.cpp
         bedrock/test_block_pos.cpp
         bedrock/test_check.cpp
+        bedrock/test_chunk_pos.cpp
         bedrock/test_function_ref.cpp
         bedrock/test_hashed_string.cpp
         bedrock/test_sem_version.cpp
@@ -25,6 +26,7 @@ add_executable(endstone_test
         test_logger_factory.cpp
         test_player_ban_list.cpp
         test_plugin_manager.cpp
+        test_recency_table.cpp
         test_scheduler.cpp
         test_service_manager.cpp
         test_text_formatter.cpp
