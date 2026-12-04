@@ -64,7 +64,7 @@ TEST_F(ConfigurationTest, InvalidAndMissingValues)
 {
     setEnv("ENDSTONE_CONFIG_TEST__DATABASE__PORT", "secret");
     endstone::Configuration config(path, "ENDSTONE_CONFIG_TEST");
-    EXPECT_THROW(config.getInt("database:port"), std::invalid_argument);
+    EXPECT_THROW((void)config.getInt("database:port"), std::invalid_argument);
     EXPECT_FALSE(config.get("missing"));
     EXPECT_FALSE(config.getBool("missing"));
 }
@@ -84,7 +84,7 @@ TEST_F(ConfigurationTest, SnapshotsAndEnvironmentOnly)
 TEST_F(ConfigurationTest, RejectsCollidingKeys)
 {
     std::ofstream(path) << "some-key = 1\nsome_key = 2\n";
-    EXPECT_THROW(endstone::Configuration(path), std::invalid_argument);
+    EXPECT_THROW((endstone::Configuration{path}), std::invalid_argument);
 }
 
 class CustomProvider : public endstone::ConfigurationProvider {
@@ -117,7 +117,7 @@ TEST_F(ConfigurationTest, RejectsAmbiguousProviderKeys)
 {
     endstone::ConfigurationBuilder builder;
     builder.addDefaults({{"some-key", "1"}, {"some_key", "2"}});
-    EXPECT_THROW(builder.build(), std::invalid_argument);
+    EXPECT_THROW((void)builder.build(), std::invalid_argument);
     EXPECT_THROW(builder.addProvider(nullptr), std::invalid_argument);
 }
 }  // namespace

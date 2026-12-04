@@ -26,7 +26,7 @@
 #ifdef _WIN32
 #include <stdlib.h>
 #else
-extern char **environ;
+extern "C" char **environ;
 #endif
 
 namespace endstone {
