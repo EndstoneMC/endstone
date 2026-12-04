@@ -32,7 +32,6 @@
 #include <boost/algorithm/string.hpp>
 #include <entt/locator/locator.hpp>
 #include <pybind11/pybind11.h>
-#include <toml++/toml.h>
 
 #include "bedrock/deps/nethernet/http_signaling_server.h"
 #include "bedrock/deps/nethernet/simple_network_interface_impl.h"
@@ -172,12 +171,19 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
     start_time_ = std::chrono::system_clock::now();
 
     try {
-        toml::table tbl = toml::parse_file("endstone.toml");
-        log_commands_ = tbl.at_path("commands.log").value_or(true);
-        allow_client_packs_ = tbl.at_path("settings.allow-client-packs").value_or(false);
-        if (const auto *servers = tbl.at_path("network.stun-servers").as_array()) {
-            for (const auto &node : *servers) {
-                auto uri = node.value_or(std::string{});
+        Configuration config("endstone.toml", "ENDSTONE");
+        log_commands_ = config.getBool("commands:log").value_or(true);
+        allow_client_packs_ = config.getBool("settings:allow-client-packs").value_or(false);
+        {
+            auto servers = config.getChildren("network:stun-servers");
+            std::sort(servers.begin(), servers.end(), [](const auto &a, const auto &b) {
+                if (a.size() != b.size()) {
+                    return a.size() < b.size();
+                }
+                return a < b;
+            });
+            for (const auto &index : servers) {
+                auto uri = config.get("network:stun-servers:" + index).value_or("");
                 if (uri.empty()) {
                     continue;
                 }
@@ -189,7 +195,7 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
             }
         }
     }
-    catch (const toml::parse_error &err) {
+    catch (const std::exception &err) {
         EndstoneServer::getLogger().error("Failed to parse config file: {}", err.what());
     }
 

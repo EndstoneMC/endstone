@@ -18,6 +18,15 @@ namespace py = pybind11;
 
 namespace endstone::python {
 
+class PyConfigurationProvider : public ConfigurationProvider, public py::trampoline_self_life_support {
+public:
+    using ConfigurationProvider::ConfigurationProvider;
+    [[nodiscard]] ConfigurationValues load() const override
+    {
+        PYBIND11_OVERRIDE_PURE(ConfigurationValues, ConfigurationProvider, load);
+    }
+};
+
 class PyPlugin : public Plugin, public py::trampoline_self_life_support {
 public:
     using Plugin::Plugin;
@@ -110,6 +119,30 @@ PluginDescription createPluginDescription(
 
 void init_plugin(py::module &m)
 {
+    py::class_<ConfigurationProvider, PyConfigurationProvider, py::smart_holder>(
+        m, "ConfigurationProvider", "A source of configuration paths and string values.")
+        .def(py::init<>())
+        .def("load", &ConfigurationProvider::load);
+
+    py::class_<Configuration>(m, "Configuration", "Read-only snapshot of configuration providers.")
+        .def("get", &Configuration::get, py::arg("path"))
+        .def("get_bool", &Configuration::getBool, py::arg("path"))
+        .def("get_int", &Configuration::getInt, py::arg("path"))
+        .def("get_float", &Configuration::getDouble, py::arg("path"))
+        .def("get_children", &Configuration::getChildren, py::arg("path"));
+
+    py::class_<ConfigurationBuilder>(m, "ConfigurationBuilder")
+        .def(py::init<>())
+        .def("add_provider", &ConfigurationBuilder::addProvider, py::arg("provider"),
+             py::return_value_policy::reference_internal)
+        .def("add_defaults", &ConfigurationBuilder::addDefaults, py::arg("values"),
+             py::return_value_policy::reference_internal)
+        .def("add_toml", &ConfigurationBuilder::addToml, py::arg("path"),
+             py::return_value_policy::reference_internal)
+        .def("add_environment", &ConfigurationBuilder::addEnvironment, py::arg("prefix"),
+             py::return_value_policy::reference_internal)
+        .def("build", &ConfigurationBuilder::build);
+
     py::native_enum<PluginLoadOrder>(m, "PluginLoadOrder", "enum.Enum",
                                      "Represents the order in which a plugin should be initialized and enabled.")
         .value("STARTUP", PluginLoadOrder::Startup)
@@ -182,7 +215,8 @@ void init_plugin(py::module &m)
         .def("get_command", &Plugin::getCommand, py::return_value_policy::reference, py::arg("name"),
              "Gets the command with the given name, specific to this plugin.")
         .def_property_readonly("data_folder", &Plugin::getDataFolder,
-                               "Returns the folder that the plugin data's files are located in.");
+                               "Returns the folder that the plugin data's files are located in.")
+        .def("_get_configuration", &Plugin::getConfiguration, py::arg("prefix") = "");
 
     plugin_loader  //
         .def(py::init<Server &>(), py::arg("server"))
