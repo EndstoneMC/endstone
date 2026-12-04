@@ -198,6 +198,7 @@ nav:
       - Register commands: tutorials/register-commands.md
       - Register event listeners: tutorials/register-event-listeners.md
       - Schedule tasks: tutorials/schedule-tasks.md
+      - Configuration and environment: tutorials/configuration.md
       - Publish your plugin: tutorials/publish-your-plugin.md
 
   - Reference:

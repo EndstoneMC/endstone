@@ -6,12 +6,17 @@ import lazy_loader as lazy
 import tomlkit
 from importlib_resources import as_file, files
 
+from endstone._python.plugin import Configuration
+from endstone._python.plugin import ConfigurationBuilder, ConfigurationProvider
 from endstone._python.plugin import Plugin as _Plugin
 from endstone._python.plugin import PluginDescription
 from endstone.event import Event
 
 
 class Plugin(_Plugin):
+    # Optional environment variable prefix for the read-only configuration.
+    config_prefix = None
+
     # Metadata
     version = None
     api_version = None
@@ -62,7 +67,7 @@ class Plugin(_Plugin):
         self._listeners.append(listener)
 
         for attr_name in dir(listener):
-            if attr_name == "config":
+            if attr_name in ("config", "configuration"):
                 continue
 
             func = getattr(listener, attr_name)
@@ -87,6 +92,15 @@ class Plugin(_Plugin):
             self.server.plugin_manager.register_event(
                 getattr(event_cls, "NAME", event_cls.__name__), func, priority, self, ignore_cancelled
             )
+
+    @property
+    def configuration(self) -> Configuration:
+        """Return a fresh C++ configuration snapshot with environment overrides.
+
+        Unlike ``config``, this is read-only and never writes ENV values to disk.
+        Paths use colons, e.g. ``configuration.get_int("database:port")``.
+        """
+        return self._get_configuration(self.config_prefix or "")
 
     @property
     def config(self) -> dict:
@@ -188,4 +202,4 @@ __getattr__, __dir__, __all__ = lazy.attach(
     },
 )
 
-__all__.extend(["Plugin", "PluginDescription"])
+__all__.extend(["Configuration", "ConfigurationBuilder", "ConfigurationProvider", "Plugin", "PluginDescription"])

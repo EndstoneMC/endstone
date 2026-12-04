@@ -28,7 +28,6 @@
 #include <vector>
 
 #include <magic_enum/magic_enum.hpp>
-#include <toml++/toml.h>
 
 #include "endstone/core/server.h"
 #include "endstone/core/util/socket_address.h"
@@ -161,9 +160,9 @@ struct IPSupport : RakPeerHelper::IPSupportInterface {
     [[nodiscard]] bool useIPv4Only() const override
     {
         try {
-            return !toml::parse_file("endstone.toml").at_path("network.ipv6").value_or(false);
+            return !endstone::Configuration("endstone.toml", "ENDSTONE").getBool("network:ipv6").value_or(false);
         }
-        catch (const toml::parse_error &) {
+        catch (const std::exception &) {
             return true;
         }
     }

@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "endstone/command/command_executor.h"
+#include "endstone/configuration.h"
 #include "endstone/logger.h"
 #include "endstone/permissions/permission.h"
 #include "endstone/plugin/plugin_description.h"
@@ -132,6 +133,12 @@ public:
      * @return The folder
      */
     [[nodiscard]] const std::filesystem::path &getDataFolder() const { return data_folder_; }
+
+    /** Returns a new read-only configuration snapshot. An empty prefix disables ENV overrides. */
+    [[nodiscard]] Configuration getConfiguration(const std::string &prefix = "") const
+    {
+        return Configuration(data_folder_ / "config.toml", prefix);
+    }
 
     template <typename EventType, typename T>
     void registerEvent(void (T::*func)(EventType &), T &instance, EventPriority priority = EventPriority::Normal,

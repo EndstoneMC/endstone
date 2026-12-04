@@ -13,6 +13,9 @@ from endstone.event import Event, EventPriority
 from endstone.permissions import Permissible, Permission, PermissionDefault, PermissionLevel
 
 __all__ = [
+    "Configuration",
+    "ConfigurationBuilder",
+    "ConfigurationProvider",
     "Plugin",
     "PluginCommand",
     "PluginDescription",
@@ -213,12 +216,34 @@ class PluginDescription:
         Gives the list of permissions the plugin will register at runtime, immediately proceeding enabling.
         """
 
+class ConfigurationProvider:
+    def __init__(self) -> None: ...
+    def load(self) -> dict[str, str]: ...
+
+class ConfigurationBuilder:
+    def __init__(self) -> None: ...
+    def add_provider(self, provider: ConfigurationProvider) -> ConfigurationBuilder: ...
+    def add_defaults(self, values: dict[str, str]) -> ConfigurationBuilder: ...
+    def add_toml(self, path: str | pathlib.Path) -> ConfigurationBuilder: ...
+    def add_environment(self, prefix: str) -> ConfigurationBuilder: ...
+    def build(self) -> Configuration: ...
+
+class Configuration:
+    """Read-only snapshot of TOML and environment configuration."""
+
+    def get(self, path: str) -> str | None: ...
+    def get_bool(self, path: str) -> bool | None: ...
+    def get_int(self, path: str) -> int | None: ...
+    def get_float(self, path: str) -> float | None: ...
+    def get_children(self, path: str) -> list[str]: ...
+
 class Plugin:
     """
     Represents a Plugin
     """
 
     version = None
+    config_prefix: str | None = None
     api_version = None
     description = None
     load = None
@@ -242,6 +267,9 @@ class Plugin:
             listener (object): The listener object containing event handler methods
                 to be registered.
         """
+
+    @property
+    def configuration(self) -> Configuration: ...
 
     @property
     def config(self) -> dict:
