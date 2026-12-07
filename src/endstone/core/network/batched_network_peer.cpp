@@ -30,6 +30,7 @@
 #include "bedrock/server/server_instance.h"
 #include "endstone/core/level/level.h"
 #include "endstone/core/map/map_view.h"
+#include "endstone/core/network/nethernet_address_cache.h"
 #include "endstone/core/player.h"
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
@@ -170,6 +171,16 @@ EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id, std
     sent_packets_ = 0;
     async_enabled_ = false;
     async_peer_->async_enabled_ = true;
+    if (id_.getType() == NetworkIdentifier::Type::NetherNet) {
+        NetherNetAddressCache::getInstance().addConnection(id_.nether_net_id);
+    }
+}
+
+EndstoneBatchedNetworkPeer::~EndstoneBatchedNetworkPeer()
+{
+    if (id_.getType() == NetworkIdentifier::Type::NetherNet) {
+        NetherNetAddressCache::getInstance().removeConnection(id_.nether_net_id);
+    }
 }
 
 void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability /*reliability*/,
