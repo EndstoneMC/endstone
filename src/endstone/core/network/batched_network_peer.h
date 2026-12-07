@@ -34,6 +34,7 @@ class EndstoneBatchedNetworkPeer : public ::BatchedNetworkPeer {
 public:
     EndstoneBatchedNetworkPeer(NetworkIdentifier id, std::shared_ptr<NetworkPeer> peer,
                                std::shared_ptr<::BatchedNetworkPeer> async_peer);
+    ~EndstoneBatchedNetworkPeer() override;
 
     void sendPacket(const std::string &data, Reliability reliability, Compressibility compressible) override;
     [[nodiscard]] NetworkStatus getNetworkStatus() const override;

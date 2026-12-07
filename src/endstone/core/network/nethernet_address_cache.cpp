@@ -13,7 +13,9 @@
 // limitations under the License.
 #include "endstone/core/network/nethernet_address_cache.h"
 
+#include <algorithm>
 #include <string>
+#include <utility>
 
 namespace endstone::core {
 
@@ -40,28 +42,56 @@ void NetherNetAddressCache::addSession(const NetherNet::NetworkID &id, const std
     }
 
     const std::lock_guard lock(mutex_);
-    if (by_ufrag_.insert_or_assign(std::string(ufrag), id).second) {
-        ufrag_order_.emplace_back(ufrag);
+    const auto now = Clock::now();
+    auto key = std::string(ufrag);
+    if (by_ufrag_.size() >= MAX_PENDING_SESSIONS && !by_ufrag_.contains(key)) {
+        std::erase_if(by_ufrag_, [&](const auto &entry) { return now - entry.second.added > PENDING_TIMEOUT; });
+        if (by_ufrag_.size() >= MAX_PENDING_SESSIONS) {
+            return;
+        }
     }
-    while (ufrag_order_.size() > MAX_PENDING_SESSIONS) {
-        by_ufrag_.erase(ufrag_order_.front());
-        ufrag_order_.pop_front();
-    }
+    by_ufrag_.insert_or_assign(std::move(key), Session{id, now});
 }
 
 void NetherNetAddressCache::addAddress(const webrtc::Candidate &candidate, const SocketAddress &address)
 {
     const std::lock_guard lock(mutex_);
-    const auto it = by_ufrag_.find(candidate.username_);
-    if (it == by_ufrag_.end()) {
+    const auto session = by_ufrag_.find(candidate.username_);
+    if (session == by_ufrag_.end()) {
         return;
     }
-    if (by_id_.insert_or_assign(it->second, address).second) {
-        id_order_.emplace_back(it->second);
+    const auto id = session->second.id;
+    const auto now = Clock::now();
+    if (by_id_.size() >= MAX_PENDING_SESSIONS && !by_id_.contains(id)) {
+        std::erase_if(by_id_, [&](const auto &entry) {
+            return entry.second.connections == 0 && now - entry.second.added > PENDING_TIMEOUT;
+        });
+        const auto pending =
+            std::ranges::count_if(by_id_, [](const auto &entry) { return entry.second.connections == 0; });
+        if (static_cast<std::size_t>(pending) >= MAX_PENDING_SESSIONS) {
+            return;
+        }
     }
-    while (id_order_.size() > MAX_PENDING_SESSIONS) {
-        by_id_.erase(id_order_.front());
-        id_order_.pop_front();
+    auto &entry = by_id_[id];
+    entry.address = address;
+    entry.added = now;
+}
+
+void NetherNetAddressCache::addConnection(const NetherNet::NetworkID &id)
+{
+    const std::lock_guard lock(mutex_);
+    if (const auto it = by_id_.find(id); it != by_id_.end()) {
+        ++it->second.connections;
+    }
+}
+
+void NetherNetAddressCache::removeConnection(const NetherNet::NetworkID &id)
+{
+    const std::lock_guard lock(mutex_);
+    if (const auto it = by_id_.find(id);
+        it != by_id_.end() && it->second.connections > 0 && --it->second.connections == 0) {
+        // Kept a little longer: a client reconnecting with the same NetworkID may already have replaced it.
+        it->second.added = Clock::now();
     }
 }
 
@@ -72,7 +102,7 @@ SocketAddress NetherNetAddressCache::get(const NetherNet::NetworkID &id)
     if (it == by_id_.end()) {
         return {};
     }
-    return it->second;
+    return it->second.address;
 }
 
 }  // namespace endstone::core

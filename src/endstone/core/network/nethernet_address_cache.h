@@ -13,7 +13,8 @@
 // limitations under the License.
 #pragma once
 
-#include <deque>
+#include <chrono>
+#include <cstddef>
 #include <map>
 #include <mutex>
 #include <string>
@@ -26,13 +27,15 @@
 namespace endstone::core {
 
 /**
- * @brief Remembers the remote address of a NetherNet peer until its player is constructed.
+ * @brief Remembers the remote address of a NetherNet peer for as long as its connection is open.
  *
  * NetherNet hands the address and the NetworkID to two different layers, so the two are joined on the
  * remote ICE ufrag. Both writers run on NetherNet threads; readers run on the server thread.
  *
  * Lookups do not consume: the login IP-ban check, the player constructor and every packet event all
- * ask for the same address. Entries fall out by insertion order once the bound is reached.
+ * ask for the same address. An address is kept while a connection with its NetworkID is open; other
+ * entries expire after PENDING_TIMEOUT. A full table refuses new entries instead of evicting a join
+ * in progress, so a flood of signaling cannot strip the address from a connecting player.
  */
 class NetherNetAddressCache {
 public:
@@ -40,17 +43,30 @@ public:
 
     void addSession(const NetherNet::NetworkID &id, std::string_view sdp);
     void addAddress(const webrtc::Candidate &candidate, const SocketAddress &address);
+    void addConnection(const NetherNet::NetworkID &id);
+    void removeConnection(const NetherNet::NetworkID &id);
     [[nodiscard]] SocketAddress get(const NetherNet::NetworkID &id);
 
 private:
+    using Clock = std::chrono::steady_clock;
+
     // Signalling is reachable by anyone who can open the port, so both maps are bounded.
     static constexpr std::size_t MAX_PENDING_SESSIONS = 256;
+    static constexpr auto PENDING_TIMEOUT = std::chrono::seconds(30);
+
+    struct Session {
+        NetherNet::NetworkID id;
+        Clock::time_point added;
+    };
+    struct Address {
+        SocketAddress address;
+        Clock::time_point added;
+        std::size_t connections = 0;
+    };
 
     std::mutex mutex_;
-    std::map<std::string, NetherNet::NetworkID> by_ufrag_;
-    std::map<NetherNet::NetworkID, SocketAddress> by_id_;
-    std::deque<std::string> ufrag_order_;
-    std::deque<NetherNet::NetworkID> id_order_;
+    std::map<std::string, Session> by_ufrag_;
+    std::map<NetherNet::NetworkID, Address> by_id_;
 };
 
 }  // namespace endstone::core
