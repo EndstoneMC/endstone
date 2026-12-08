@@ -42,7 +42,7 @@ void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockP
     }
 
     const auto *placed =
-        ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(formed->getString(), std::nullopt)
+        ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(std::string(formed->getString()), std::nullopt)
             .tryGetBlockNoLogging();
     if (placed == nullptr) {
         return;

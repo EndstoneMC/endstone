@@ -30,7 +30,7 @@ EndstoneBlock::EndstoneBlock(BlockSource &block_source, BlockPos block_pos)
 
 std::string EndstoneBlock::getType() const
 {
-    return block_source_.get().getBlock(block_pos_).getName().getString();
+    return std::string(block_source_.get().getBlock(block_pos_).getName().getString());
 }
 
 void EndstoneBlock::setType(std::string type)

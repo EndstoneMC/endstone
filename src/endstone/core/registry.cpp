@@ -102,7 +102,7 @@ std::unique_ptr<Registry<BlockType>> EndstoneRegistry<BlockType, ::BlockType>::c
     const auto &server = EndstoneServer::getInstance();
     const auto &level = server.getEndstoneLevel()->getHandle();
     level.getBlockTypeRegistry()->forEachBlockType([&](const ::BlockType &block_type) {
-        std::string id = block_type.getName().getString();
+        std::string id = std::string(block_type.getName().getString());
         registry->cache_.emplace(id, std::make_unique<EndstoneBlockType>(block_type));
         return true;
     });
