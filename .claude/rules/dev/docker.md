@@ -44,7 +44,7 @@ paths:
 
 - `entrypoint.sh` remaps `endstone` to `PUID` and `PGID` with `usermod -o` and `groupmod -o`, chowns only the files in `/data` not owned by `endstone`, then runs `exec gosu endstone "$@"`.
 - Started as non-root, `entrypoint.sh` runs `exec "$@"` unchanged.
-- `healthcheck.py` is a stdlib-only RakNet unconnected ping to `127.0.0.1` that exits 0 only on a pong; `SERVER_PORT` overrides port 19132.
+- `healthcheck.py` is a stdlib-only `GET /v1/join` over plain HTTP to `127.0.0.1` that exits 0 only on a 200; `SERVER_PORT` overrides port 19132.
 - Declare `HEALTHCHECK` with `--start-period=120s --interval=30s --timeout=5s --retries=5`, and keep the script's socket timeout below 5 s.
 
 ## Compose and registries
