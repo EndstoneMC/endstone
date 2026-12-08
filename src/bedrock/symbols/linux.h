@@ -11,23 +11,22 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 69426632},
     {"DBChunkStorage::_hasChunk::cache_cap", 222811386},
     {"Enchant::mEnchants", 267987824},
     {"LevelChunk::tickImpl::seed", 266253344},
     {"MinecraftWorkerPool::ASYNC", 268367536},
-    {"PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable", 264865904},
-    {"PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable", 264865976},
     {"getI18n::result", 266978360},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 191940448},
     // ActorFactory
     {"_ZN12ActorFactory18createSpawnedActorERK25ActorDefinitionIdentifierP5ActorRK4Vec3RK4Vec2", 182844192},
     // BedrockLog::LogDetails
+    {"_ZN10BedrockLog10LogDetails7log_fmtE9LogAreaIDjNSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEiiN3fmt3v1117basic_string_viewIcEENS8_17basic_format_argsINS8_7contextEEE", 260068592},
     // BlockDescriptor::ResolveHelper
-    {"_ZN15BlockDescriptor13ResolveHelper7resolveEb", 90160928},
+    {"_ZN15BlockDescriptor13ResolveHelper7resolveEb", 211825104},
     // BlockType
     {"_ZNK9BlockType14spawnResourcesER11BlockSourceRK8BlockPosRK5BlockR7IRandomRK20ResourceDropsContextPK5Actor", 210540800},
     {"_ZNK9BlockType25tryGetStateFromLegacyDataEt", 210532704},
@@ -116,7 +115,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbol
     {"_ZN6Player4takeER5Actorii", 202464704},
     // PlayerLocationSender
     {"_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE", 212751472},
-    {"_ZNK20PlayerLocationSender25_shouldSendPositionPacketERK4Vec3RK13DimensionTypebRKNSt3__18optionalIS0_EERKNS_18PlayerLocationDataE", 212752704},
     // PlayerTickManager
     {"_ZN17PlayerTickManager23processPlayerNetworkingERK4Tick", 212757760},
     // RepositoryFactory

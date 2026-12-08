@@ -50,8 +50,8 @@ pattern = "49 81 BE ? ? ? ? 2F 75 00 00"
 name = "_ZN9Dimension19sendPacketForEntityERK5ActorRK6PacketPK6Player"
 relative = false
 extra = 0
-# 1. locate the Dimension vtable (see Dimension::forEachPlayer); sendPacketForEntity is slot 5 (+0x28)
-# 2. confirm the body: clears the vector at this+0x3e8, passes a function_ref to this vtable +0x58 (forEachPlayer),
+# 1. locate the Dimension vtable (see Dimension::forEachPlayer); sendPacketForEntity is slot 6 (+0x30)
+# 2. confirm the body: clears the vector at this+0x3e8, passes a function_ref to this vtable +0x60 (forEachPlayer),
 #    then calls the level's (this+0xa0) vtable +0xa48 (getPacketSender) and that vtable +0x40 (sendToClients)
 # 3. confirm vs the old named DB
 # function prologue
@@ -61,16 +61,19 @@ pattern = "41 57 41 56 53 48 83 EC 30 48 89 D3 49 89 FE 48 89 4C 24 08 4C 8D BF 
 name = "_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE"
 relative = false
 extra = -331
-# 1. find bytes "31 38 4F 76 65 72 77 6F 72 6C 64 44 69 6D 65 6E 73 69 6F 6E 00" = "18OverworldDimension\0" (the RTTI
-#    name); the R_X86_64_RELATIVE reloc whose addend is that string is type_info+8, and the reloc whose addend is
-#    that type_info is the vtable's type_info slot - the address point is the next qword
-# 2. forEachPlayer is slot 11 (+0x58), shared by every Dimension vtable
+# 1. find bytes "FF 90 28 0A 00 00" = `call [rax+0xa28]` through the Level vtable (getActiveUsers): 7 sites in 7
+#    functions on 1.26.70 by a whole-.text scan; two are ~0x2a0 bytes, this one (0x299) and a near-identical twin
+#    right after it (0x2a7)
+# 2. forEachPlayer is slot 12 (+0x60) of five Dimension vtables (the R_X86_64_RELATIVE relocs whose addend is it),
+#    each 0x30 after the sendPacketForEntity slot; 1.26.70 has no "18OverworldDimension" RTTI name, so these
+#    vtables have a zero offset_to_top and a null typeinfo
 # 3. confirm by its body: reads the level from this+0xa0, calls its vtable +0xa28 (getActiveUsers), steps 0x18-byte
 #    weak refs with the lock inlined, calls Player::tryGetFromEntity(ctx, false) (`xor esi, esi`) and inlines the
 #    DimensionTypeComponent lookup (0xaf993816) before calling the function_ref
-# 4. a near-identical function follows it, so the pattern anchors on the tryGetFromEntity call and the
-#    DimensionTypeComponent lookup, 0x14b bytes into the function
+# 4. because of the twin, the pattern anchors on the tryGetFromEntity call and the DimensionTypeComponent lookup,
+#    0x14b bytes into the function; it is unique on 1.26.70 by a whole-.text scan
 # 5. confirm vs the old named DB
+# tryGetFromEntity call and DimensionTypeComponent lookup, 0x14b bytes in
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
 
 [[signatures]]
@@ -137,64 +140,19 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 94 24 ? ? ? ? 48
 name = "_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE"
 relative = false
 extra = 0
-# 1. find the RTTI name containing "20PlayerLocationSender35checkPlayerPairsAndMaybeSendPackets" (a
-#    std::__function::__func); the code that leas its vtable address point (and the sendPacketsHidingAllPlayers
-#    twin) is Level::_subTick
-# 2. right after each lea, _subTick passes the functor in rdx to one direct call: that callee is this function
-# 3. confirm the body: rdi is never read, rsi is the users vector walked in a nested loop, and the functor is
-#    called through its vtable per pair
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0" (one copy); its one xref
+#    (0xcb69df3 on 1.26.70) is in Level::_subTick
+# 2. _subTick makes two direct calls to this function (0xcb68cc1 and 0xcb68e1f on 1.26.70), each passing in rdx a
+#    std::function whose __func vtable address point is lea'd into rcx just before
+# 3. it has two more callers (0xcae53f0 and 0xcae58c0 on 1.26.70), small out-of-line wrappers, four in all
+# 4. confirm the body: rdi is never read, rsi is the users vector walked in a nested loop, and the functor is
+#    called through its vtable per pair (`call [rax+0x30]`, operator()); the pattern is unique on 1.26.70 by a
+#    whole-.text scan and lands on the FDE start
+# 5. confirm vs 1.26.65: the vtables _subTick leas carry the typeinfo name
+#    "NSt3__110__function6__funcIZN20PlayerLocationSender35checkPlayerPairsAndMaybeSendPackets...", which 1.26.70
+#    no longer has
+# function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 68 48 89 54 24 ? 4C 8B 26"
-
-[[signatures]]
-name = "_ZNK20PlayerLocationSender25_shouldSendPositionPacketERK4Vec3RK13DimensionTypebRKNSt3__18optionalIS0_EERKNS_18PlayerLocationDataE"
-relative = false
-extra = 0
-# 1. the checkPlayerPairsAndMaybeSendPackets __func's operator() (vtable slot 6) calls this twice
-# 2. confirm the body: there is no this; the caller loads the simulation distance (sender+0x78) into xmm0 and
-#    passes the dimension by value in esi. It starts with `cmp byte ptr [r8+0xC], 1` (the new data's position)
-#    and calls atan2f and fmodf through the PLT
-# 3. confirm vs the Windows twin
-pattern = "41 80 78 ? 01 75 ? 45 0F B6 48 ? 41 F6 D1"
-
-[[signatures]]
-name = "PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable"
-relative = false
-extra = 0
-# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
-#    Level::_subTick
-# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each passing in rdx a std::function whose
-#    __func vtable address point is lea'd into rcx just before; this is the second call, right after a direct
-#    call taking the same sender and users vector (0xcae4ed0 in 1.26.70)
-# 3. _forEachClientPlayerPair has two more callers, byte-identical out-of-line wrappers that lea the same two
-#    vtables, so the pattern takes the _subTick site; it is unique in the 1.26.70 and 1.26.65 binaries
-# 4. confirm the vtable has 7 slots (no RTTI in 1.26.70) and its operator() (slot 6) calls
-#    _shouldSendPositionPacket twice
-# 5. confirm vs 1.26.65: the same lea's vtable has the typeinfo name
-#    "NSt3__110__function6__funcIZN20PlayerLocationSender35checkPlayerPairsAndMaybeSendPackets..."
-# vtable lea before the second _forEachClientPlayerPair call in Level::_subTick
-pattern = "48 8B 85 ? ? ? ? 48 83 C6 ? 48 8D 0D ? ? ? ? 48 89 4C 24"
-rip_relative = true
-rip_offset = 14
-
-[[signatures]]
-name = "PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable"
-relative = false
-extra = 0
-# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
-#    Level::_subTick
-# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each passing in rdx a std::function whose
-#    __func vtable address point is lea'd into rcx just before; this is the first call, after the gamerule
-#    check `imul eax, eax, 0xEEEEEEEF; cmp eax, 0x12`
-# 3. _forEachClientPlayerPair has two more callers, byte-identical out-of-line wrappers that lea the same two
-#    vtables, so the pattern takes the _subTick site; it is unique in the 1.26.70 and 1.26.65 binaries
-# 4. confirm the vtable has 7 slots (no RTTI in 1.26.70), sits right after the check-pairs one, and its
-#    operator() (slot 6) does not call _shouldSendPositionPacket
-# 5. confirm vs 1.26.65: the same lea's vtable has the typeinfo name
-#    "NSt3__110__function6__funcIZN20PlayerLocationSender27sendPacketsHidingAllPlayers..."
-# vtable lea before the first _forEachClientPlayerPair call in Level::_subTick
-pattern = "48 8B B5 ? ? ? ? 48 83 C6 ? 48 8D 0D ? ? ? ? 48 89 4C 24"
-rip_relative = true
-rip_offset = 14
 
 [[signatures]]
 name = "_ZN17PlayerTickManager23processPlayerNetworkingERK4Tick"
@@ -285,25 +243,43 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 49 89 CE 49 89 D7 49 89 F4 48 89 FB 48 8B 46 ? 48 85 C0"
 
 [[signatures]]
-name = "_ZN10BedrockLog10LogDetails4_logE9LogAreaIDjPKciiNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE"
+name = "_ZN10BedrockLog10LogDetails7log_fmtE9LogAreaIDjNSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEiiN3fmt3v1117basic_string_viewIcEENS8_17basic_format_argsINS8_7contextEEE"
 relative = false
 extra = 0
-# 1. find "Server stop requested." (a message logged through the diagnostic chain); its xref is the `lea` at
-#    that log call, and the `call` after the arg-setup targets Bedrock::Diagnostics::log
-# 2. walk its single-call forwarders down: Diagnostics::log -> a jmp thunk -> BedrockLog::log_va -> _log_va -> _log
-#    (the sink that takes the already formatted std::string)
-# 3. confirm each hop vs the old named DB (the "{}:{:03}" formatter is the tell)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 4C 89 8C 24 ? ? ? ? 4C 89 84 24 ? ? ? ? 48 89 8C 24 ? ? ? ? 89 54 24 ? 89 74 24 ? 49 89 FF 48 8B BC 24 ? ? ? ?"
+# 1. find bytes "7B 7D 3A 7B 3A 30 33 7D 00" = "{}:{:03}\0" (the timestamp format; one copy, one code xref at
+#    0xf805770 on 1.26.70 by a whole-.text rip-ref scan); the FDE holding that xref is the target
+# 2. confirm its four direct callers: the free BedrockLog::log_fmt 0xf7fd1c0 (261 callers) at 0xf7fd36e and
+#    0xf7fd3eb, and two inlined copies of it that pass channel 0 straight in, the setrlimit failure path
+#    ("Failed to up file descriptor limit {}", call at 0xf7f6978) and the assert handler ("runAssertHandler",
+#    call at 0xf803364)
+# 3. on 1.26.70 LogDetails::_log is inlined here, so the hook relocates from _log to this out-of-line caller: it
+#    opens with the per-LogDetails filter (`cmp byte [rdi+0x28], 1`, `test [rbx+0x19c], ebp`, `bt` on [rbx+0x1a0]
+#    after `cmp r13d, 0x35`), formats the fmt string_view and format_args taken from the stack (call at 0xf805573),
+#    then runs the old _log body; the function name arrives as a string_view in rcx:r8
+# 4. the pattern is unique on 1.26.70 by a whole-.text scan and lands on the FDE start; it does not match 1.26.65
+# 5. confirm vs 1.26.65's _log 0xf680320: its three callees are instruction-identical here apart from addresses,
+#    the prefix builder (4075 bytes, 0xf6808f0 -> 0xf805b20), BedrockLogOut (444 bytes, sole caller, holds "!!! ERROR:
+#    Unable to format log output message !!!"; 0xf678cb0 -> 0xf7fe260) and _logToFile (128 bytes, 0xf67d160 ->
+#    0xf802d00)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 4C 89 8C 24 ? ? ? ? 4C 89 84 24 ? ? ? ? 48 89 8C 24 ? ? ? ? 89 D5 41 89 F5"
 
 [[signatures]]
 name = "_ZN15BlockDescriptor13ResolveHelper7resolveEb"
 relative = false
 extra = 0
-# 1. search the ASCII bytes of "No block descriptor to resolve during deferred resolution" + a 00 terminator (unique)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
+# 1. find bytes "4E 6F 20 62 6C 6F 63 6B 20 64 65 73 63 72 69 70 74 6F 72 20 74 6F 20 72 65 73 6F 6C 76 65 20 64 75
+#    72 69 6E 67 20 64 65 66 65 72 72 65 64 20 72 65 73 6F 6C 75 74 69 6F 6E 00" = "No block descriptor to resolve
+#    during deferred resolution\0" (one copy, one xref: a `lea rcx` inside this function)
+# 2. take the .eh_frame_hdr FDE containing that xref; its initial_location is the target (~0xb93 bytes on 1.26.70)
+# 3. on 1.26.70 the prologue's `mov [rsp+8], rdi` became `mov r13, rdi`, and the old pattern then matched an
+#    unrelated switch function instead; check the step 1 xref lies inside the resolved FDE on every bump
+# 4. the pattern is unique on 1.26.70 by a whole-.text scan, matching only the FDE start
+# 5. confirm identity: the same function references "Unknown block during Deferred BlockDescriptor resolution: %s\n",
+#    has 23 direct callers (24 on 1.26.65) and opens `mov rsi, [rdi]; mov ecx, [rsi+0x80]; lea edx, [rcx-1];
+#    cmp edx, 2` (+0x78 on 1.26.65)
 # function prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 F0 48 89 7C 24 ?"
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 F0 49 89 FD 48 8B 37"
 
 [[signatures]]
 name = "_ZNK9BlockType25tryGetStateFromLegacyDataEt"
@@ -1083,16 +1059,16 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D5 49 89 F6 49 8
 name = "_ZN9NetherNet20TransportFactoryImpl24createTransportInterfaceERKNS_9NetworkIDERKNS_22TransportConfigurationEPNS_37INetherNetTransportInterfaceCallbacksE"
 relative = false
 extra = 0
-# 1. find bytes "4E 39 4E 65 74 68 65 72 4E 65 74 31 32 5F 47 4C 4F 42 41 4C 5F 5F 4E 5F 31 32 30 54 72 61
-#    6E 73 70 6F 72 74 46 61 63 74 6F 72 79 49 6D 70 6C 45" = "N9NetherNet12_GLOBAL__N_120Transport
-#    FactoryImplE" (unique), the typeinfo name of the anonymous-namespace factory
-# 2. its lone data xref is the name field of the typeinfo, which starts 8 bytes earlier; that object's
-#    lone data xref in turn is the typeinfo slot of the vtable, which starts another 8 bytes earlier
-# 3. the vptr is vtable+0x10, so slot 5 is vtable+0x38: the slots run ~D1, ~D0, setLoggingLevel,
-#    suspendTransport, resumeTransport, createTransportInterface, destroyTransportInterface,
-#    createSocketFactory, the same order as windows, and +0x28 from the vptr is the slot createTransport
-#    calls
+# 1. find bytes "66 C7 44 24 ? 7F 1D" = `mov word [rsp+d], 0x1d7f`, the default UDP port that
+#    NetherNetTransportFactory::createTransport stores into its stack TransportConfiguration, followed by
+#    `mov dword [rsp+d+4], 0x7d0` and `mov eax, 0xdeadbeef`; one site on 1.26.70 by a whole-.text scan, in
+#    createTransport (0x86ffba0, no direct callers); 1.26.65 encodes it with a disp32, "66 C7 84 24 ? ? ? ? 7F 1D"
+# 2. createTransport's only `call [rax+0x28]` (0x8700197 on 1.26.70) is the factory call: slot 5 from the vptr
+# 3. 1.26.70 has no "N9NetherNet12_GLOBAL__N_120TransportFactoryImplE" typeinfo name, so take the vtable whose
+#    vptr+0x28 reloc holds the target; it has a zero offset_to_top and a null typeinfo, and its slots run ~D1, ~D0,
+#    setLoggingLevel, suspendTransport, resumeTransport, createTransportInterface, destroyTransportInterface,
+#    createSocketFactory, the same order as windows
 # 4. confirm: four args with `this`, a mutex around a map find on the NetworkID that bumps mRef and
-#    returns impl+0x48 on a hit, and on a miss allocates 648 and runs the SimpleNetworkInterfaceImpl
-#    ctor with the configuration
+#    returns impl+0x48 on a hit, and on a miss allocates 0x2f0 and runs the SimpleNetworkInterfaceImpl
+#    ctor with the configuration; the pattern is unique on 1.26.70 by a whole-.text scan at the FDE start
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 58 48 89 4C 24 50 48 89"

@@ -11,20 +11,19 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 151756346},
     {"DBChunkStorage::_hasChunk::cache_cap", 22054288},
     {"Enchant::mEnchants", 234698344},
     {"LevelChunk::tickImpl::seed", 234015328},
     {"MinecraftWorkerPool::ASYNC", 234462080},
-    {"PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable", 194313856},
-    {"PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable", 194313904},
     // Actor
     {"?teleportTo@Actor@@UEAAXAEBVVec3@@_NHH1@Z", 24564352},
     // ActorFactory
     {"?createSpawnedActor@ActorFactory@@QEAA?AV?$OwnerPtr@VEntityContext@@@@AEBUActorDefinitionIdentifier@@PEAVActor@@AEBVVec3@@AEBVVec2@@@Z", 43290272},
     // BedrockLog::LogDetails
+    {"?_log@LogDetails@BedrockLog@@AEAAXW4LogAreaID@@IV?$basic_string_view@DU?$char_traits@D@std@@@std@@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@5@@Z", 9707632},
     // BlockDescriptor::ResolveHelper
     {"?resolve@ResolveHelper@BlockDescriptor@@QEAAX_N@Z", 52837200},
     // BlockType
@@ -115,7 +114,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbol
     {"?teleportTo@Player@@UEAAXAEBVVec3@@_NHH1@Z", 24215280},
     // PlayerLocationSender
     {"?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z", 49982880},
-    {"?_shouldSendPositionPacket@PlayerLocationSender@@AEBA_NAEBVVec3@@AEBUDimensionType@@_NAEBV?$optional@VVec3@@@std@@AEBUPlayerLocationData@1@@Z", 49983584},
     // PlayerTickManager
     {"?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z", 49989120},
     // RepositoryFactory

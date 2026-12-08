@@ -192,16 +192,23 @@ rip_relative = true
 rip_offset = 13
 
 [[signatures]]
-name = "?_log@LogDetails@BedrockLog@@AEAAXW4LogAreaID@@IPEBDHHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+name = "?_log@LogDetails@BedrockLog@@AEAAXW4LogAreaID@@IV?$basic_string_view@DU?$char_traits@D@std@@@std@@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@5@@Z"
 relative = false
 extra = 0
-# 1. find "Starting Server" (the message logged by start@DedicatedServer); its xref is the `lea` at that log call, and
-#    the `call` after the arg-setup targets Bedrock::Diagnostics::log
-# 2. walk the forwarder chain log_va / log_fmt down to _log: the sink that takes the already formatted std::string;
-#    _log is also found by the timestamp-divisor constants 0x346dc5d63886594b / 0x20c49ba5e353f7cf / 0xd6bf94d5e57a42bd
-#    plus the string '{}:{:03}'
-# 3. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4D 89 CE 44 89 C7 41 89 D5 48 89 CE"
+# 1. find bytes "7B 7D 3A 7B 3A 30 33 7D 00" = "{}:{:03}\0" (the timestamp format; one copy, one code xref at 0x9422d5
+#    on 1.26.70 by a whole-.text rip-ref scan); the .pdata function holding that xref is the target
+# 2. confirm its callers: two direct calls (0x939db2, 0x939e70), both in the free BedrockLog::log_fmt 0x939b40
+#    (224 callers), each after its inlined per-LogDetails filter (`cmp byte [r15+0x50], 1`, `test [r15+0x1cc], ebx`,
+#    `bt` on [r15+0x1d0]) and its formatting call
+# 3. on 1.26.70 the function parameter became a std::string_view: log_fmt copies it to the stack and passes its
+#    address in r9; area stays in edx, priority in r8d, and the 7th argument still points to the formatted
+#    std::string, whose trailing '\n' the body checks first
+# 4. the pattern is unique on 1.26.70 by a whole-.text scan and lands on the .pdata BeginAddress
+# 5. confirm vs 1.26.65's _log 0x2abcb0: the same lone "{}:{:03}" xref, and the same sole callee holding
+#    "!!! ERROR: Unable to format log output message !!!" (BedrockLogOut, 579 bytes, one caller), called with the
+#    priority in ecx
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 4D ? 44 89 C7 41 89 D6"
 
 [[signatures]]
 name = "?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z"
@@ -215,55 +222,6 @@ extra = 0
 #    UserEntityIdentifierComponent, hash 0x0B845379), calls the functor's slot +0x10 per pair and slot +0x20 at
 #    the end
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 4C 89 45 ? 48 8B 3A"
-
-[[signatures]]
-name = "?_shouldSendPositionPacket@PlayerLocationSender@@AEBA_NAEBVVec3@@AEBUDimensionType@@_NAEBV?$optional@VVec3@@@std@@AEBUPlayerLocationData@1@@Z"
-relative = false
-extra = 0
-# 1. the check-pairs functor _subTick passes to _forEachClientPlayerPair has a large _Do_call (impl vtable slot
-#    +0x10); the callee it calls twice with six arguments is _shouldSendPositionPacket
-# 2. confirm the body: it tests byte [arg6+0xC] == 1, compares the distance with the float at this+0x78, uses
-#    432.0 and 2304.0, and calls atan2f and fmodf
-# 3. confirm vs the old named DB
-pattern = "48 83 EC 78 44 0F 29 54 24 ? 44 0F 29 4C 24 ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 48 8B 84 24 ? ? ? ?"
-
-[[signatures]]
-name = "PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable"
-relative = false
-extra = 0
-# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
-#    Level::_subTick
-# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each with r8 = a std::function whose
-#    _Func_impl_no_alloc vftable is lea'd just before; this is the second call, after the loop over the
-#    gameplay users that calls _updatePlayerData
-# 3. the pattern is unique in the 1.26.70 and 1.26.65 exes
-# 4. confirm the vftable's _Do_call (slot +0x10) calls _shouldSendPositionPacket twice; its _Target_type
-#    (slot +0x18) calls abort in 1.26.70
-# 5. confirm vs 1.26.65: the same lea's slot +0x18 returns the type descriptor
-#    ".?AV<lambda_11>@?0??checkPlayerPairsAndMaybeSendPackets@PlayerLocationSender@@..."
-# vftable lea before the second _forEachClientPlayerPair call in Level::_subTick
-pattern = "48 8B B0 ? ? ? ? 48 83 C2 ? 48 8D 05 ? ? ? ? 48 89 85"
-rip_relative = true
-rip_offset = 14
-
-[[signatures]]
-name = "PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable"
-relative = false
-extra = 0
-# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
-#    Level::_subTick
-# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each with r8 = a std::function whose
-#    _Func_impl_no_alloc vftable is lea'd just before; this is the first call, after the gamerule check
-#    `imul eax, eax, 0x8AF8AF8B; cmp eax, 0x12`
-# 3. the pattern is unique in the 1.26.70 and 1.26.65 exes
-# 4. confirm the vftable sits right after the check-pairs one and its _Do_call (slot +0x10) does not call
-#    _shouldSendPositionPacket
-# 5. confirm vs 1.26.65: the same lea's slot +0x18 returns the type descriptor
-#    ".?AV<lambda_12>@?0??sendPacketsHidingAllPlayers@PlayerLocationSender@@..."
-# vftable lea before the first _forEachClientPlayerPair call in Level::_subTick
-pattern = "48 83 C2 ? 48 8D 0D ? ? ? ? 48 89 8D ? ? ? ? 48 89 85"
-rip_relative = true
-rip_offset = 7
 
 [[signatures]]
 name = "?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z"
@@ -1199,16 +1157,17 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? 
 name = "?createTransportInterface@TransportFactoryImpl@NetherNet@@QEAAPEAVINetherNetTransportInterface@2@AEBUNetworkID@2@AEBUTransportConfiguration@2@PEAVINetherNetTransportInterfaceCallbacks@2@@Z"
 relative = false
 extra = 0
-# 1. find bytes "4E 65 74 68 65 72 4E 65 74 54 72 61 6E 73 70 6F 72 74 46 61 63 74 6F 72 79 2E 63 70 70"
-#    = "NetherNetTransportFactory.cpp" (unique); its xrefs sit inside
-#    NetherNetTransportFactory::createTransport, which fills a TransportConfiguration on the stack
-#    (signaling channel variant, udp min/max, the hard-coded false at +0xc48) and hands it to the factory
+# 1. find bytes "66 C7 85 ? ? ? ? 7F 1D 48 C7 85 ? ? ? ? D0 07 00 00" = `mov word [rbp+d], 0x1d7f; mov qword
+#    [rbp+d+4], 0x7d0`, the default UDP port pair; one site on 1.26.70 and on 1.26.65 by a whole-.text scan, in
+#    NetherNetTransportFactory::createTransport, which fills a TransportConfiguration on the stack from rbp+0xc70
+#    (1.26.70) and hands it to the factory; the "NetherNetTransportFactory.cpp" literal is absent from both builds
 # 2. createTransport has exactly one call that returns the INetherNetTransportInterface* it wraps in the
-#    unique_ptr it returns - that call target is CreateNetherNetTransportInterface (0x13d bytes)
+#    unique_ptr it returns - that call target is CreateNetherNetTransportInterface (0x130 bytes on 1.26.65 and
+#    1.26.70)
 # 3. CreateNetherNetTransportInterface only forwards: it runs the getGlobalFactory magic static, locks
-#    GLOBAL_FACTORY.mMutex, and makes a single virtual call through mFactory at vtable+0x28 (slot 5),
+#    GLOBAL_FACTORY.mMutex, and makes a single virtual call through mFactory at vtable+0x20 (slot 4),
 #    passing localID/configuration/pCallbacks straight through - that target is createTransportInterface
 # 4. confirm: four args with `this`, a mutex around a map find on the NetworkID that bumps mRef and
-#    returns impl+0x48 on a hit, and on a miss allocates 0x2b8 and runs the SimpleNetworkInterfaceImpl
-#    ctor with the configuration
+#    returns impl+0x48 on a hit, and on a miss allocates 0x348 and runs the SimpleNetworkInterfaceImpl
+#    ctor with the configuration; the pattern is unique on 1.26.70 by a whole-.text scan at the .pdata start
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 4C 89 CB 4D 89 C7 48 89 D6"
