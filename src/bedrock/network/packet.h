@@ -287,7 +287,14 @@ enum class MinecraftPacketIds : int {
     ServerboundCursorItemDrag = 358,
     ClientboundPlayAudioContent = 359,
     ServerboundRegisterAudioContent = 360,
-    EndId = 361,
+    Chat = 361,
+    ServerboundRequestOnlineMusicPlayback = 362,
+    ClientboundOnlineMusicPlaybackResponse = 363,
+    PlayerToggleArmorVisibilityRequestPacket = 364,
+    ClientboundMusicPlaybackFailure = 365,
+    VirtualContainerOpen = 366,
+    VirtualContainerClose = 367,
+    EndId = 368,
 };
 
 class NetEventCallback;

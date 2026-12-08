@@ -57,6 +57,7 @@ struct TextPacketPayload {
         TextPacketType type;
         std::string message;
         std::vector<std::string> params;
+        bool queue;
     };
     bool localize = false;
     std::string xuid;
@@ -75,4 +76,4 @@ public:
     TextPacketPayload payload;
     SerializationMode serialization_mode;
 };
-BEDROCK_STATIC_ASSERT_SIZE(TextPacket, 248, 208);
+BEDROCK_STATIC_ASSERT_SIZE(TextPacket, 248, 216);

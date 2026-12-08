@@ -309,13 +309,6 @@ struct PlayerCursorItemReleaseEvent {
 };
 static_assert(sizeof(PlayerCursorItemReleaseEvent) == 176);
 
-struct PlayerItemAttackEntityBeforeEvent {
-    WeakRef<EntityContext> player;
-    WeakRef<EntityContext> target_entity;
-    std::optional<Vec3> aim_direction;
-};
-static_assert(sizeof(PlayerItemAttackEntityBeforeEvent) == 64);
-
 template <typename Return>
 struct PlayerGameplayEvent;
 
@@ -340,8 +333,8 @@ template <>
 struct PlayerGameplayEvent<CoordinatorResult>
     : ConstEventVariant<PlayerMeCommandEvent, PlayerSayCommandEvent, PlayerTellCommandEvent, PlayerTellRawCommandEvent,
                         PlayerTitleCommandEvent, PlayerTitleRawCommandEvent, PlayerGetExperienceOrbEvent,
-                        PlayerInteractEvent, PlayerItemAttackEntityBeforeEvent, PlayerInteractWithEntityBeforeEvent,
-                        PlayerInteractWithBlockBeforeEvent> {};
+                        PlayerInteractEvent, PlayerInteractWithEntityBeforeEvent, PlayerInteractWithBlockBeforeEvent> {
+};
 BEDROCK_STATIC_ASSERT_SIZE(PlayerGameplayEvent<CoordinatorResult>, 232, 232);
 
 template <typename Return>

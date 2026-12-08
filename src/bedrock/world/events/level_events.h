@@ -71,6 +71,8 @@ struct WorldClockRestartEvent {
     gsl::not_null<WorldClock *> clock;
     int new_time;
 };
+// TODO(fixme): check the name
+struct UnknownLevelEvent8 {};
 
 template <typename Return>
 struct LevelGameplayEvent;
@@ -79,7 +81,7 @@ template <>
 struct LevelGameplayEvent<void>
     : ConstEventVariant<LevelTickingAreaFinishedLoadingEvent, LevelAddedActorEvent, LevelBroadcastEvent,
                         LevelSoundBroadcastEvent, LevelDayCycleEvent, LevelStartLeaveGameEvent,
-                        LevelGameRuleChangeEvent, ScriptingWorldInitializeEvent> {};
+                        LevelGameRuleChangeEvent, ScriptingWorldInitializeEvent, UnknownLevelEvent8> {};
 
 template <typename Return>
 struct MutableLevelGameplayEvent;
