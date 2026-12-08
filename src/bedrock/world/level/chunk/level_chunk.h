@@ -14,9 +14,11 @@
 
 #pragma once
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
+#include <unordered_set>
 #include <vector>
 
 #include "bedrock/bedrock.h"
@@ -93,6 +95,12 @@ private:
     std::unique_ptr<BlockTickingQueue> tick_queue_;
     std::unique_ptr<BlockTickingQueue> random_tick_queue_;
     std::unique_ptr<BlockNamedTickEventManager> block_named_tick_event_manager_;
+    // TODO(fixme): check the name
+    std::vector<std::uint64_t> unknown0_;
+    // TODO(fixme): check the name
+    std::unordered_set<std::uint64_t> unknown1_;
+    // TODO(fixme): check the name
+    std::uint64_t unknown2_;
     NeighborChangedQueue neighbor_changed_queue_;
     std::vector<SubChunk> sub_chunks_;
     // ...

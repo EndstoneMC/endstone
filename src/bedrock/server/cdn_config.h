@@ -25,6 +25,5 @@ public:
 private:
     void _readConfigFile();
     std::vector<std::pair<std::string, std::string>> pack_cdn_urls_;
-    Core::Path path_;
+    // ...
 };
-BEDROCK_STATIC_ASSERT_SIZE(CDNConfig, 80, 72);

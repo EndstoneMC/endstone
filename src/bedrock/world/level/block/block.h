@@ -128,6 +128,8 @@ private:
     gsl::not_null<BlockType *> block_type_;
     CachedComponentData cached_component_data_;
     BlockComponentDirectData direct_data_;
+    // TODO(fixme): check the name
+    std::uint64_t unknown_;
     std::vector<HashedString> tags_;
     BlockSerializationId serialization_id_;
     HashType64 serialization_id_hash_;
@@ -137,4 +139,4 @@ private:
     const DataID data_;
     bool has_runtime_id_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(Block, 296, 304);
+BEDROCK_STATIC_ASSERT_SIZE(Block, 304, 312);
