@@ -146,5 +146,9 @@ enum class ActorFlags {
     USES_UNIFORM_AIR_DRAG = 128,
     NAMEPLATE_DEPTH_TESTED = 129,
     NOT_PICKABLE_FROM_INSIDE = 130,
-    Count = 131,
+    // TODO(fixme): check the name
+    UNKNOWN_131 = 131,
+    // TODO(fixme): check the name
+    UNKNOWN_132 = 132,
+    Count = 133,
 };
