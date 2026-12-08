@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <cstdint>
+#include <memory>
 #include <optional>
 #include <vector>
 
@@ -25,9 +27,7 @@
 #include "bedrock/platform/threading/condition_variable.h"
 #include "bedrock/platform/threading/thread.h"
 #include "bedrock/scripting/server_script_manager.h"
-#include "bedrock/server/cdn_config.h"
 #include "bedrock/server/server_initialization.h"
-#include "bedrock/server/server_text_settings.h"
 #include "bedrock/util/timer.h"
 #include "bedrock/world/events/server_instance_event_coordinator.h"
 #include "bedrock/world/game_callbacks.h"
@@ -45,25 +45,27 @@ public:
     ENDSTONE_HOOK ServerInitialization::ServerInitResult initializeServer(ServerInstanceInitArguments &&args);
     explicit ServerInstance(ServerInstanceArguments &&);
     enum InstanceState : unsigned int {
-        Running = 0,
-        Suspended = 1,
-        WaitingLeaveGame = 2,
-        Stopped = 3,
-        NotStarted = 4,
+        // TODO(fixme): check the name
+        Unknown0 = 0,
+        Running = 1,
+        Suspended = 2,
+        WaitingLeaveGame = 3,
+        Stopped = 4,
+        NotStarted = 5,
     };
 
     Minecraft *getMinecraft();
     ServerNetworkSystem &getNetwork();
     PacketSender &getPacketSender();
     Bedrock::NotNullNonOwnerPtr<ServerInstanceEventCoordinator> getEventCoordinator();
-    Bedrock::NonOwnerPointer<CDNConfig> getCDNConfig() const;
-    Bedrock::NonOwnerPointer<ServerTextSettings> getServerTextSettings() const;
 
 public:
     std::chrono::steady_clock::time_point last_sync_time;
 
 private:
     friend class endstone::core::EndstoneServer;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown0_;
     const bool is_dedicated_server_;
     std::unique_ptr<Minecraft> minecraft_;
     std::shared_ptr<ServerNetworkSystem> network_;
@@ -71,8 +73,9 @@ private:
     std::unique_ptr<Timer> sim_timer_;
     std::unique_ptr<Timer> real_timer_;
     std::unique_ptr<Scheduler> scheduler_;
-    std::unique_ptr<EducationOptions> education_options_;
     LevelStorage *storage_;
+    // TODO(fixme): check the name
+    std::shared_ptr<std::uint64_t> unknown1_;
     std::atomic_bool in_update_;
     std::atomic<int> write_ref_counter_;
     std::atomic_bool thread_should_join_;
@@ -82,6 +85,10 @@ private:
     Bedrock::Threading::Thread server_instance_thread_;
     Bedrock::Threading::Mutex resume_mutex_;
     Bedrock::Threading::ConditionVariable resume_signal_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown2_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown3_;
     std::unique_ptr<Scripting::RegistryManager> script_registry_manager_;
     std::unique_ptr<ServerScriptManager> server_script_manager_;
     std::function<void(const char *)> script_watchdog_critical_error_callback_;
@@ -97,13 +104,12 @@ private:
     bool enable_item_stack_net_manager_;
     bool enable_realms_stories_;
     bool flagged_for_early_destruction_;
-    ServiceRegistrationToken<ServerInstance> service_registration_token_;
+    // TODO(fixme): check the name
+    std::shared_ptr<ServiceRegistrationToken<ServerInstance>> service_registration_token_;
     bool has_scheduled_leave_game_;
     std::optional<std::vector<WorldSaveAndExitPackTelemetryData>> world_save_and_exit_pack_telemetry_;
     bool critical_disk_error_telemetry_sent_;
     std::unique_ptr<Editor::IEditorManager> editor_manager_;
-    Bedrock::NonOwnerPointer<CDNConfig> cdn_config_;
-    Bedrock::NonOwnerPointer<ServerTextSettings> server_text_settings_;
     Bedrock::NotNullNonOwnerPtr<cereal::ReflectionCtx> cereal_context_;
     std::unique_ptr<LinkedAssetValidator> linked_asset_validator_;
     // ...
