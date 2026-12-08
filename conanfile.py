@@ -26,7 +26,6 @@ class EndstoneRecipe(ConanFile):
         "mimalloc/*:shared": True,
         "mimalloc/*:override": True,
         "mimalloc/*:inject": True,
-        "raknet/*:minecraft_version": "r26u3",
         "spdlog/*:use_std_fmt": True,
     }
 
@@ -63,7 +62,6 @@ class EndstoneRecipe(ConanFile):
         self.requires("ms-gsl/4.2.2")
         self.requires("nlohmann_json/3.12.0")
         self.requires("pybind11/3.0.1")
-        self.requires("raknet/4.081-mojang")
         self.requires("replxx/0.0.4")
         self.requires("sentry-native/0.14.2")
         self.requires("snappy/1.2.1")

@@ -21,9 +21,12 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <netinet/in.h>
+#include <sys/socket.h>
 #endif
-
-#include <RakNetTypes.h>
 
 #include <cstdint>
 #include <string>
@@ -31,6 +34,13 @@
 #include "bedrock/bedrock.h"
 #include "bedrock/common_types.h"
 #include "bedrock/deps/nethernet/network_id.h"
+
+namespace RakNet {
+struct RakNetGUID {
+    std::uint64_t g;
+    std::uint16_t system_index;
+};
+}  // namespace RakNet
 
 class NetworkIdentifier {
 public:
