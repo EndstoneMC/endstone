@@ -14,14 +14,20 @@
 
 #pragma once
 
-#include <PacketPriority.h>
-
 #include "bedrock/common_types.h"
 #include "bedrock/core/utility/binary_stream.h"
 #include "bedrock/network/network_identifier.h"
 #include "bedrock/network/network_peer.h"
 #include "bedrock/network/packet/cerealize/core/serialization_mode.h"
 #include "bedrock/platform/result.h"
+
+enum PacketPriority {
+    IMMEDIATE_PRIORITY = 0,
+    HIGH_PRIORITY = 1,
+    MEDIUM_PRIORITY = 2,
+    LOW_PRIORITY = 3,
+    NUMBER_OF_PRIORITIES = 4,
+};
 
 enum class MinecraftPacketIds : int {
     KeepAlive = 0,
