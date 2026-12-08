@@ -45,6 +45,7 @@
 #include "bedrock/network/nethernet_connector.h"
 #include "bedrock/network/packet/remove_objective_packet.h"
 #include "bedrock/network/server_network_handler.h"
+#include "bedrock/network/server_network_handler_dependencies.h"
 #include "bedrock/platform/threading/assigned_thread.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/server/server_map_data_manager.h"
@@ -309,7 +310,15 @@ void EndstoneServer::setLevel(::Level &level)
     // enable packet rate limiter
     (void)dispatchCommand(getCommandSender(), "reloadpacketlimitconfig");
 
-    // TODO(fixme): clear BDS's join and skin-change text events once ServerTextSettings' 1.26.70 home is known
+    // prevent BDS from sending these messages by default - we allow plugin to override these messages
+    if (const auto &dependencies = server_instance_->getMinecraft()->getServerNetworkHandler()->dependencies_;
+        dependencies && dependencies->server_text_settings_) {
+        auto &text_settings =
+            const_cast<ServerTextSettingsBitset &>(dependencies->server_text_settings_->getEnabledServerTextEvents());
+        text_settings_ = text_settings;
+        text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
+        text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
+    }
     level._getPlayerDeathManager()->sender_.reset();  // player death
 
     // #blameMojang - MapItemSavedData tracks players for map updates but never cleans up on disconnect.
