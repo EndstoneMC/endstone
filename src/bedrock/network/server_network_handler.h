@@ -33,6 +33,7 @@
 #include "bedrock/network/network_identifier.h"
 #include "bedrock/network/network_server_config.h"
 #include "bedrock/network/packet/login_packet.h"
+#include "bedrock/network/server_network_handler_dependencies.h"
 #include "bedrock/network/server_network_system.h"
 #include "bedrock/network/sub_client_connection_request.h"
 #include "bedrock/network/xbox_live_user_observer.h"
@@ -165,5 +166,19 @@ private:
     std::unique_ptr<TaskGroup> io_task_group_;
     bool is_trial_;
     std::unordered_map<PackIdVersion, std::string> pack_id_to_content_key_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown_polymorphic0_;
+    // TODO(fixme): check the name; the key matches NetworkIdentifier by size only
+    std::unordered_map<NetworkIdentifier, std::unique_ptr<std::uint64_t>> unknown_map_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown_ptr0_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown_polymorphic1_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown_polymorphic2_;
+    // TODO(fixme): check the name
+    Bedrock::NonOwnerPointer<std::uint64_t> unknown_non_owner_;
+    // TODO(fixme): check the name
+    std::unique_ptr<ServerNetworkHandlerDependencies> dependencies_;
     // ...
 };
