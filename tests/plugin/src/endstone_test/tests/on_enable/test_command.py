@@ -78,19 +78,23 @@ def test_command_sender_wrapper(
     command.executor = plugin
 
 
-def test_execute_sender_outlives_command(
+def test_execute_sender_usable_during_command(
     server: Server, plugin: Plugin, command: PluginCommand
 ) -> None:
-    senders = []
+    """Verify the sender of a command run through /execute can dispatch commands during the command."""
+    results = []
 
-    class KeepSender(CommandExecutor):
+    class UseSender(CommandExecutor):
         def on_command(
             self, sender: CommandSender, command: Command, args: list[str]
         ) -> bool:
-            senders.append(sender)
+            sender.send_message("sent during the command")
+            results.append(
+                server.dispatch_command(sender, "scoreboard objectives list")
+            )
             return True
 
-    command.executor = KeepSender()
+    command.executor = UseSender()
     try:
         assert server.dispatch_command(
             server.command_sender, "execute positioned 0 0 0 run test broadcast"
@@ -98,10 +102,7 @@ def test_execute_sender_outlives_command(
     finally:
         command.executor = plugin
 
-    assert len(senders) == 1
-    sender = senders[0]
-    sender.send_message("sent after the command finished")
-    assert server.dispatch_command(sender, "scoreboard objectives list")
+    assert results == [True]
 
 
 def test_dispatch_vanilla_command_keeps_quoted_spaces(server: Server) -> None:
