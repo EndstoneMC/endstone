@@ -110,9 +110,9 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
                 if (other->shouldCloseConnection()) {
                     return false;
                 }
-                const auto other_batched =
-                    std::dynamic_pointer_cast<endstone::core::EndstoneBatchedNetworkPeer>(other->batched_peer.lock());
-                return other_batched && !other_batched->isLoginFinished() &&
+                const auto other_batched = other->batched_peer.lock();
+                const auto *endstone_batched = endstone::core::EndstoneBatchedNetworkPeer::from(other_batched.get());
+                return endstone_batched && !endstone_batched->isLoginFinished() &&
                        endstone::core::EndstoneSocketAddress::fromNetworkIdentifier(other->id).getHostname() == host;
             });
             if (pending >= 3) {

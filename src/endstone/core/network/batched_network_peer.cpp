@@ -164,13 +164,17 @@ Compressibility getCompressibleState(std::size_t compressible_bytes, std::size_t
 
 namespace endstone::core {
 
+const void *EndstoneBatchedNetworkPeer::vtable_ = nullptr;
+
 EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id,
                                                        std::shared_ptr<EndstoneCompressedNetworkPeer> peer,
                                                        std::shared_ptr<::BatchedNetworkPeer> async_peer)
     : id_(std::move(id)), async_peer_(std::move(async_peer)), compressed_peer_(peer)
 {
+    vtable_ = *reinterpret_cast<void *const *>(this);
     peer_ = std::move(peer);
     compressible_bytes_ = 0;
+    unknown_ = -1;
     incoming_data_.emplace(incoming_data_buffer_, false);
     sent_packets_ = 0;
     async_enabled_ = false;
@@ -183,6 +187,14 @@ EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id,
     if (limiter.all_packets.interval > 0.0 && limiter.decompressed_bytes_per_second > 0.0) {
         decompressed_bytes_.emplace(static_cast<std::int64_t>(limiter.all_packets.interval * 1.0e9));
     }
+}
+
+EndstoneBatchedNetworkPeer *EndstoneBatchedNetworkPeer::from(::BatchedNetworkPeer *peer)
+{
+    if (!peer || *reinterpret_cast<void *const *>(peer) != vtable_) {
+        return nullptr;
+    }
+    return static_cast<EndstoneBatchedNetworkPeer *>(peer);
 }
 
 void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability /*reliability*/,
