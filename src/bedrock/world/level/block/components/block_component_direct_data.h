@@ -16,6 +16,7 @@
 
 #include <cstdint>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/container/dense_enum_map.h"
 #include "bedrock/shared_types/legacy/facing.h"
 #include "bedrock/voxel_shape/registry_handle.h"
@@ -43,6 +44,8 @@ struct BlockComponentDirectData {
     bool use_new_tessellation;
     bool needs_legacy_top_rotation;
     bool is_opaque_full_block;
+    // TODO(fixme): check the name
+    std::uint8_t unknown0;
     Brightness light_emission;
     Brightness light;
     LavaFlammable lava_flammable;
@@ -52,8 +55,13 @@ struct BlockComponentDirectData {
     float friction;
     float destroy_speed;
     DetectionRule water_detection_rule;
+    // TODO(fixme): check the name
+    std::uint8_t unknown1;
     VoxelShapes::RegistryHandle occlusion_shape_handle;
     FaceShapeHandles occlusion_shape_handles_by_face;
     LayerBitMask finalized;
     class BlockDestructibleByMiningComponent const *destructible_by_mining_component;
+    // TODO(fixme): check the name
+    const void *unknown_component;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BlockComponentDirectData, 0x68, 0x68);
