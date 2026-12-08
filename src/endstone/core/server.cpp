@@ -309,12 +309,7 @@ void EndstoneServer::setLevel(::Level &level)
     // enable packet rate limiter
     (void)dispatchCommand(getCommandSender(), "reloadpacketlimitconfig");
 
-    // prevent BDS from sending these messages by default - we allow plugin to override these messages
-    auto &text_settings =
-        const_cast<ServerTextSettingsBitset &>(server_instance_->getServerTextSettings()->getEnabledServerTextEvents());
-    text_settings_ = text_settings;
-    text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
-    text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
+    // TODO(fixme): clear BDS's join and skin-change text events once ServerTextSettings' 1.26.70 home is known
     level._getPlayerDeathManager()->sender_.reset();  // player death
 
     // #blameMojang - MapItemSavedData tracks players for map updates but never cleans up on disconnect.
