@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `BlockFormEvent` never being called when lava turns into obsidian, cobblestone or basalt.
 - Fixed `ItemType` and `BlockType` not matching their id string in a dict or set, and `BlockType` equality.
 - Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (#579).
+- Fixed a server crash when an item carries an unknown enchantment id.
 
 ### Security
 
