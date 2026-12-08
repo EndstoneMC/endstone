@@ -1,4 +1,4 @@
-version = "1.26.65"
+version = "1.26.70"
 platform = "windows"
 executable = "bedrock_server.exe"
 filename = "bedrock_server"
@@ -7,15 +7,16 @@ filename = "bedrock_server"
 name = "BlockState::StateListNode::mHead"
 relative = false
 extra = 0
-# 1. find bytes "63 6F 6E 64 69 74 69 6F 6E 61 6C 5F 62 69 74 00" = "conditional_bit\0" (unique); its lone
-#    data xref is in a giant unity static-initializer (_GLOBAL__sub_I_unity_*) that constructs the
-#    VanillaStates BlockStates and links each into the StateListNode list
-# 2. right by the ConditionalBit HashedString construction the init does the intrusive prepend:
-#    `v = mHead; if (mHead) mHead->mPrev = &ConditionalBit.mNode; node.mNext = v; mHead = &node` - the
-#    rip-relative load/store of that head pointer is BlockState::StateListNode::mHead
-# 3. confirm vs the old named DB (cross-check: the same global is the list head walked by
-#    BlockState::forEachState and updated by the CustomBlockStateVariant ctor / state atexit destructors)
-pattern = "48 39 0D ? ? ? ? 74 ? 48 8B 0D ? ? ? ? 48 85 C0 74 ? 48 89 01 48 8B 05 ? ? ? ? 48 8B 0D"
+# 1. find bytes "63 6F 6E 64 69 74 69 6F 6E 61 6C 5F 62 69 74 00" = "conditional_bit\0" (unique); its xrefs sit in
+#    the unity static-initializers that construct the VanillaStates BlockStates and link each into the
+#    StateListNode list
+# 2. the list head is the global every state's atexit destructor unlinks from:
+#    `lea rcx,[node]; mov rax,[node]; cmp [rip+X],rcx` - histogram X over .text (161 hits in 1.26.65, 163 in
+#    1.26.70, all one global); the je after it widened to rel32 in 1.26.70, so the old unlink pattern died
+# 3. the pattern is the intrusive prepend in the out-of-line node-linking function (0x1f38500 in 1.26.70):
+#    `mov rcx,[mHead]; test rcx,rcx; je; mov [rcx+8],rax; mov [rax],rcx` (unique in the 1.26.70 exe)
+# 4. confirm vs the old named DB: same reference population (state atexit unlinks, a few prepends, 3 lea readers)
+pattern = "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 89 41 ? 48 89 08"
 rip_relative = true
 rip_offset = 3
 
@@ -86,16 +87,18 @@ name = "Enchant::mEnchants"
 relative = false
 extra = 0
 # 1. find bytes "65 6E 63 68 61 6E 74 6D 65 6E 74 2E 70 72 6F 74 65 63 74 2E 61 6C 6C 00"
-#    = "enchantment.protect.all\0" (unique); its lone data xref is inside Enchant::initEnchants (the huge
-#    ~0x36ce function that registers every Enchant)
-# 2. initEnchants references the Enchant::mEnchants global (a std::vector<std::unique_ptr<Enchant>>) near
-#    its top - it resets the vector then push_backs each enchant; that rip-relative vector load is
-#    mEnchants (cross-check: the same global is read by the tiny Enchant::isCompatibleWith and freed by
-#    the mEnchants atexit destructor)
-# 3. confirm the global vs the old named DB (std::vector<std::unique_ptr<Enchant>>)
-pattern = "48 8B 1D ? ? ? ? 48 8B 3D ? ? ? ? 48 39 FB 75 ? EB"
+#    = "enchantment.protect.all\0" (unique); its lone data xref is inside Enchant::initEnchants
+# 2. since 1.26.70 the enchant list is member 0 (a std::vector<std::unique_ptr<Enchant>>) of an 88-byte
+#    function-local static: both initEnchants callers run its thread-safe guard, then pass `lea rcx,[static]` as
+#    `this`, so initEnchants no longer touches a global vector itself
+# 3. the pattern is the bounds-checked index in the out-of-line getEnchant accessor (called with `lea rcx,[type]`
+#    from EnchantCommand::execute, "commands.enchant.notFound"): `movzx eax,byte [rcx]; mov rdx,[end];
+#    mov rcx,[begin]; sub rdx,rcx` - resolve the begin load (unique in the 1.26.70 exe)
+# 4. the static is built during server start-up, before any Endstone read; confirm vs the old named DB that
+#    begin[type] is the Enchant* the old Enchant::mEnchants held
+pattern = "0F B6 01 48 8B 15 ? ? ? ? 48 8B 0D ? ? ? ? 48 29 CA"
 rip_relative = true
-rip_offset = 3
+rip_offset = 13
 
 [[signatures]]
 name = "?getI18n@@YAAEAVI18n@@XZ"
@@ -138,12 +141,16 @@ name = "?createSpawnedActor@ActorFactory@@QEAA?AV?$OwnerPtr@VEntityContext@@@@AE
 relative = false
 extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 61 67 65 6E 74 2E 63 72 65 61 74 65 61 67 65 6E 74 2E 66 61 69 6C 65 64 00"
-#    = "commands.agent.createagent.failed\0" (unique); its xrefs are in the two agent createAgent functions
-#    (both call createSpawnedActor)
-# 2. follow either createAgent's call to this function - it spawns the agent actor and returns an
-#    OwnerPtr<EntityContext>
-# 3. confirm the callee vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 4C 89 CF 4C 89 C3 48 89 D6 49 89 CE 4C 8B"
+#    = "commands.agent.createagent.failed\0" (unique); its three xrefs sit in one agent createAgent function
+# 2. createAgent's 11th direct call is this function (76 callers in 1.26.65 and 1.26.70) - it spawns the agent
+#    actor and returns an OwnerPtr<EntityContext> through rdx, with the Vec3/Vec2 pointers on the stack
+# 3. the pattern is its call site in a 4-caller spawner (0x17d2810 in 1.26.70): `xor r9d,r9d; call; nop;
+#    cmp byte [rbp+X],1; jne; mov rcx,rbx; mov dl,1` (unique in the 1.26.70 exe)
+# 4. confirm the callee vs the old named DB
+# call site (unique)
+pattern = "E8 ? ? ? ? 90 80 BD ? ? ? ? ? 0F 85 ? ? ? ? 48 89 D9 B2"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?getActivePlayerCount@Level@@UEBAHXZ"
@@ -154,7 +161,7 @@ extra = 0
 #    _Do_call (impl vtable +0x10) until it returns false, and destroys the std::function at the end
 # 2. getActivePlayerCount is the ~0x45 caller that loads the GameplayUserManager from this+0x458, passes a
 #    std::function whose _Do_call is `inc qword [rcx+8]; mov al, 1` with r8b = 1, and returns the low dword of the count
-# 3. confirm it is Level vtable slot +0x6e0, right before getActiveUsersCount
+# 3. confirm it is the Level vtable slot right before getActiveUsersCount (+0x6e0 in 1.26.65, +0x6e8 in 1.26.70)
 # 4. confirm vs the old named DB
 # function prologue
 pattern = "48 83 EC 68 48 8B 89 ? ? ? ? 48 C7 44 24 20 00 00 00 00 48 8D 05 ? ? ? ? 48 89 44 24 28 48 8D 44 24 20"
@@ -236,10 +243,12 @@ relative = false
 extra = 0
 # 1. search the ASCII bytes of "No block descriptor to resolve during deferred resolution" + a 00
 #    terminator (unique in the binary)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 89 D0"
+# 2. its lone data xref is a `lea` inside this function, which also holds the unique
+#    "Unknown block during Deferred BlockDescriptor resolution: %s\n"
+# 3. walk up to the .pdata start; the bool arg stays in dl (no longer copied to eax first in 1.26.70)
+# 4. confirm vs the old named DB
+# function prologue (every call site is a two-call chain)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 48 89 CE 48 8B 01 8B 88 ? ? ? ? 44 8D 41"
 
 [[signatures]]
 name = "?tryGetStateFromLegacyData@BlockType@@QEBAPEBVBlock@@G@Z"
@@ -247,11 +256,15 @@ relative = false
 extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 69 76 65 2E 69 74 65 6D 2E 6E 6F 74 46 6F 75 6E 64 00"
 #    = "commands.give.item.notFound\0" (unique - both its xrefs are in the caller CommandItem::createInstance)
-# 2. follow createInstance's call to this function - the legacy block-state resolver (takes a u16 legacy
-#    data value, returns a const Block*)
-# 3. confirm the callee vs the old named DB (size/args/return-shape)
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 89 D7 48 89 CE 44 0F B7 E2"
+# 2. createInstance's 8th direct call is this function - the legacy block-state resolver (takes a u16 legacy
+#    data value in dx, returns a const Block*; 61 callers in 1.26.65 and 1.26.70)
+# 3. the pattern is that call site: `mov edx,r9d; call; nop; test rax,rax; je; mov r9d,[rbp+X];
+#    mov qword [rsp+0x20],0` (unique in the 1.26.70 exe)
+# 4. confirm the callee vs the old named DB (size/args/return-shape)
+# call site in CommandItem::createInstance (unique)
+pattern = "E8 ? ? ? ? 90 48 85 C0 74 ? 44 8B 8D ? ? ? ? 48 C7 44 24"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?spawnResources@BlockType@@QEBAXAEAVBlockSource@@AEBVBlockPos@@AEBVBlock@@AEAVIRandom@@AEBUResourceDropsContext@@PEBVActor@@@Z"
@@ -271,17 +284,19 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45
 name = "?_finishCooking@CampfireBlockActor@@AEAAXAEAVBlockSource@@H@Z"
 relative = false
 extra = 0
-# 1. the CAMPFIRE_TAG / SOUL_CAMPFIRE_TAG HashedString globals are zero-init, built at runtime by a
-#    unity initializer that calls HashedString::HashedString(&global, "campfire") and (..., "soul_campfire")
-#    back to back (alongside "furnace"/"blast_furnace"/"smoker"). find the literal "soul_campfire" (more
-#    distinctive than "campfire"); its lone code xref is that initializer, whose store right after the
-#    ctor call gives the SOUL_CAMPFIRE_TAG global address (the next ctor up gives CAMPFIRE_TAG)
-# 2. data-xref either tag global: only 3 functions reference both. _finishCooking is the largest - it
-#    picks CAMPFIRE_TAG vs SOUL_CAMPFIRE_TAG by block type, calls Recipes::getFurnaceRecipeResult on the
-#    cooking-slot item, then spawns the result ItemStack via a guarded indirect call (the sibling
-#    getCampfireTag is a tiny one-of-two selector; _addFurnaceRecipeResults registers recipes)
-# 3. confirm the shape vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 45 89 C6 48 89 D7"
+# 1. CampfireBlockActor::tick is the only caller: it calls _finishCooking four times, once per cooking slot
+#    (r8d = 0..3), the last one followed by a virtual call with edx = 0x32; tick is 0xaa0 in 1.26.65 and 0xcb5
+#    in 1.26.70
+# 2. _finishCooking (0x266 in both) compares the block type with one 27-xref block-id global, picks one of two
+#    tag globals, calls Recipes::getFurnaceRecipeResult on the cooking-slot item and spawns the result
+# 3. the pattern is the 4th call site in tick: `mov r8d,3; call; mov rax,[r14]; mov rax,[rax+8]; mov rcx,r14;
+#    mov edx,0x32; call [rip]; test eax,eax; je` (unique in the 1.26.70 exe; the old prologue also hit a webrtc fn)
+# 4. confirm the shape vs the old named DB; the "campfire"/"soul_campfire" literals now feed per-tag registry
+#    calls in a unity initializer, not HashedString globals, so that route is dead
+# call site in CampfireBlockActor::tick (unique)
+pattern = "E8 ? ? ? ? 49 8B 06 48 8B 40 ? 4C 89 F1 BA ? ? ? ? FF 15 ? ? ? ? 85 C0 74"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?update@CircuitSceneGraph@@QEAAXPEAVBlockSource@@@Z"
@@ -304,9 +319,14 @@ extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 65 6E 65 72 69 63 2E 64 69 73 61 62 6C 65 64 2E 65 64 69 74 6F 72 4C 6F 63 6B 65 64 00"
 #    = "commands.generic.disabled.editorLocked\0" (unique; the plain "commands.generic.disabled" key it
 #    also uses is shared, so pick the .editorLocked one)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4D 89 C4 48 89 D7 48 89 CB 4C 8B 71 10"
+# 2. its lone data xref is a `lea` inside this function ("commands.generic.blocked_edu" is unique to it too)
+# 3. the pattern is its call site in MinecraftCommands::executeCommand ("commands.generic.invalidOrigin"):
+#    `call; nop; mov eax,[rbp+X]; test eax,eax; lea rcx,[rip]; lea rdx,[rip]` (unique in the 1.26.70 exe)
+# 4. confirm vs the old named DB
+# call site in MinecraftCommands::executeCommand (unique)
+pattern = "E8 ? ? ? ? 90 8B 85 ? ? ? ? 85 C0 48 8D 0D ? ? ? ? 48 8D 15"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?load@CommandOriginLoader@@SA?AV?$unique_ptr@VCommandOrigin@@U?$default_delete@VCommandOrigin@@@std@@@std@@AEBVCompoundTag@@AEAVServerLevel@@@Z"
@@ -401,8 +421,11 @@ extra = 0
 #    std::string name: checks isInstanceOf@ActorClassTree, reads the RedactableString name tag via two
 #    Actor vtable slots, else builds the display name (buildActorDisplayName) and localizes it - note
 #    getI18n is INLINED here (the I18nImpl singleton lazy-init: guard + I18nImpl ctor + atexit), the tell
-# 3. confirm vs the old named DB (CommandUtils::getActorName, 11 callers incl. SpreadPlayers/Teleport execute)
-pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D3 48 89 CE 48 89 D1 BA ? ? ? ? E8"
+# 3. in 1.26.70 it is SpreadPlayersCommand::execute's 16th direct call (41 callers in 1.26.65 and 1.26.70); the
+#    isInstanceOf(0x40) head became a type-id call followed by `cmp al,0x40`
+# 4. confirm vs the old named DB (CommandUtils::getActorName, incl. SpreadPlayers/Teleport execute callers)
+# function prologue (the short call sites are generic SSO checks)
+pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D3 48 89 CE 48 89 D1 E8"
 
 [[signatures]]
 name = "?run@ConsoleInputReader@@SAPEAXPEAX@Z"
@@ -455,14 +478,15 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? 
 name = "?getItemBurnDuration@FurnaceBlockActor@@SAMAEBVItem@@M@Z"
 relative = false
 extra = 0
-# 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 66 75 65 6C 00" = "minecraft:fuel\0" (unique); its xrefs are the
-#    functions that fetch the item's FuelItemComponent, each calling the same static helper when the item has none
-# 2. among those callers take the small bool one that checks the ItemStackBase, then Item::isComponentBased, then
-#    getComponent("minecraft:fuel"), computes fmaxf(1.0, 200 * duration / 10), and otherwise calls the helper with 200.0
-#    the call target is getItemBurnDuration: a ~0x3df function that compares the block type name hash against
-#    dozens of VanillaBlockTypeIds globals and returns 0.5 / 1.5 / 80 / 20 / 0.25 multiples of the burn interval
-# 3. confirm the target vs the old named DB (static, takes const Item& + float, returns float)
-pattern = "56 48 83 EC 50 0F 29 7C 24 40 0F 29 74 24 30 48 8B B1 78 01 00 00 F3 0F 10 B1 B0 01 00 00 48 85 F6 0F 84 ? ? ? ? 48 8B 86 E0 00 00 00 0F 57 C0 48 3B 05 ? ? ? ? 0F 84 ? ? ? ?"
+# 1. scan .text for `movss xmm1,[rip+X]; call T` (F3 0F 10 0D ? ? ? ? E8) where X holds 200.0f; the only T is
+#    this function (two such callers; "minecraft:fuel" has only 2 xrefs in 1.26.70, so the old string hop died)
+# 2. confirm the body: it compares the block type id at [item+0x188]->+0xe8 (1.26.65: +0x178 / +0xe0) against 60
+#    VanillaBlockTypeIds globals (`cmp rax,[rip+X]; je`) and returns 0.5 / 1.5 / 80 / 20 / 0.25 multiples of xmm1
+# 3. since 1.26.70 it is a frameless leaf with no .pdata entry; the start is the target of all 3 E8 callers and
+#    follows CC padding
+# 4. confirm the target vs the old named DB (static, takes const Item& + float, returns float)
+# function prologue (unique; call sites are not a third shorter)
+pattern = "48 8B 91 ? ? ? ? F3 0F 10 91 ? ? ? ? 48 85 D2"
 
 [[signatures]]
 # name is arbitrary, this is actually hooking a lambda function
@@ -528,10 +552,12 @@ extra = 0
 #    mCanPlaceOn then mCanDestroy block-name vectors - followed by ItemStackBase::_updateCompareHashes
 # 2. step into either lambda: it reads an int count, then loops { IDataInput::readString(&block);
 #    _loadBlocksForCanPlaceOnCanDestroy(vec, &block); free block; } - the target is the call right after
-#    readString
-# 3. confirm the callee vs the old named DB (static, takes a vector<const BlockType*>& and a string&,
-#    returns _N)
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D3 48 89 CE 0F 57 C0 0F 29 45 ? 48 C7 45 ? ? ? ? ? 48 C7 45"
+#    readString (the lambda's 3rd direct call; 8 callers in 1.26.65 and 1.26.70)
+# 3. 1.26.70 inlined an FNV-1a hash into it (0x4c1 -> 0x966 bytes; 0xcbf29ce484222325 / 0x100000001b3 immediates)
+# 4. confirm the callee vs the old named DB (static, takes a vector<const BlockType*>& and a string&,
+#    returns _N; references "minecraft:")
+# function prologue (unique; every call site is 42 bytes or more)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 D3 48 89 4D ? 0F 57 C0"
 
 [[signatures]]
 name = "?_setItem@ItemStackBase@@AEAA_NH_N@Z"
@@ -618,9 +644,15 @@ extra = 0
 #    VanillaBlockTypeIds::Obsidian / ::Cobblestone / ::Basalt (the basalt arm additionally compares the
 #    neighbour against ::BlueIce and the block below against ::SoulSoil) -> setBlock(pos, block, 3) ->
 #    emitFizzParticle unless isInstaticking
-# 4. confirm vs the old named DB (private (AEBA), args (BlockSource&, const BlockPos&, const BlockPos&),
-#    void return); the prologue below is unique in the 1.26.44 exe
-pattern = "41 57 41 56 56 57 53 48 81 EC 80 00 00 00 4C 89 CB 4C 89 C6"
+# 4. 1.26.70 added one more water arm (an extra `cmp byte [r14+0x28],5` and two more getDefaultBlockState calls)
+# 5. both _solidify calls sit in one 0x59a caller; the pattern is the first: `mov r8,rdi; mov r9,rsi; call;
+#    lea rsi,[rsp+X]; xor r12d,r12d; lea rdi,[rsp+X]` (unique in the 1.26.70 exe)
+# 6. confirm vs the old named DB (private (AEBA), args (BlockSource&, const BlockPos&, const BlockPos&),
+#    void return)
+# call site (unique)
+pattern = "E8 ? ? ? ? 48 8D 74 24 ? 45 31 E4 48 8D 7C 24"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z"
@@ -659,12 +691,14 @@ name = "?compileCommand@MinecraftCommands@@QEAAPEAVCommand@@AEBVHashedString@@AE
 relative = false
 extra = 0
 # 1. locate run@Command first - it is string-locatable (see its entry, "commands.generic.disabled.editorLocked")
-# 2. find run@Command's xref call site inside MinecraftCommands::runCommand - a tiny function that compiles
-#    then runs: compileCommand(...) -> null-check -> CommandOutput ctor -> Command::run(cmd, ...)
-# 3. compileCommand is the FIRST call there; its returned Command* is the value that is null-checked and
-#    then passed to the run call
-# 4. confirm the callee vs the old named DB
-pattern = "E8 ? ? ? ? 48 85 C0 74 ? C7 45 ? 00 00 00 00 0F 57 C0 0F 11 45"
+# 2. since 1.26.70 Command::run's callers include a 0xf4 helper that builds the CommandOutput, calls run and
+#    tears down; that helper's caller MinecraftCommands::runCommand (0x7e) compiles then runs:
+#    compileCommand(...) -> null-check -> helper(cmd, origin)
+# 3. compileCommand is the FIRST call there: `call; test rax,rax; je; mov rdx,rax; mov r8,rsi; call helper`
+#    (unique in the 1.26.70 exe)
+# 4. cross-check: "Command response could not compile commands" sits in its other caller, which makes it the
+#    2nd direct call; confirm the callee vs the old named DB
+pattern = "E8 ? ? ? ? 48 85 C0 74 ? 48 89 C2 49 89 F0 E8"
 rip_relative = true
 rip_offset = 1
 
@@ -675,9 +709,13 @@ extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 65 6E 65 72 69 63 2E 69 6E 76 61 6C 69 64 4F 72 69 67 69 6E 00"
 #    = "commands.generic.invalidOrigin\0" (unique)
 # 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 45 89 CF 4C 89 C3"
+# 3. the pattern is its call site in a 0x552 virtual (no direct callers) that unpacks the returned MCRESULT:
+#    `xor r9d,r9d; call; mov eax,[rbp+X]; mov edx,eax; mov ecx,eax; shr ecx,8` (unique in the 1.26.70 exe)
+# 4. confirm vs the old named DB
+# call site (unique)
+pattern = "E8 ? ? ? ? 8B 85 ? ? ? ? 89 C2 89 C1 C1 E9"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?createPacket@MinecraftPackets@@SA?AV?$shared_ptr@VPacket@@@std@@W4MinecraftPacketIds@@@Z"
@@ -699,10 +737,13 @@ extra = -16
 # 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0"; its xref is in
 #    MinecraftWorkerPool::createSingletons, which moves the first createWorkerPool result into this global
 #    (a Bedrock::NonOwnerPointer<WorkerPool>; the raw WorkerPool* sits at +0x10)
-# 2. take the read of that pointer in ChunkSource::checkAndLaunchChunkGenerationTasks, where the async pool's
-#    worker count (end - begin of the workers vector at +0x20/+0x28) sets the 2n / 6n task caps
+# 2. take the read of that pointer in ChunkSource::checkAndLaunchChunkGenerationTasks (12 callers, each passing
+#    dl = 0/1), where the async pool's worker count (end - begin of the workers vector at +0x20/+0x28) sets the
+#    2n / 6n task caps (`add ecx,ecx`, then `lea eax,[rcx+rcx*2]`); another reader has the same load and shr, so
+#    keep the `add ecx,ecx` (unique in the 1.26.70 exe)
 # 3. resolve the rip-relative load and subtract 16 to reach the NonOwnerPointer itself
-pattern = "48 8B 05 ? ? ? ? 4C 8B 60 28 4C 2B 60 20 49 C1 EC 03 45 01 E4 48 8B 46 40"
+# 4. confirm vs the old named DB: createSingletons stores the global at the same offset in both builds
+pattern = "48 8B 05 ? ? ? ? 48 8B 48 ? 48 2B 48 ? 48 C1 E9 ? 01 C9 48 89 8D"
 rip_relative = true
 rip_offset = 3
 
@@ -715,8 +756,11 @@ extra = 0
 # 2. in the OLD named DB, read knockback's slot relative to teleportTo's (in 1.26.20 it is +0x3A0 above
 #    teleportTo's slot)
 # 3. read the same slot in the new vtable -> Mob::knockback (ServerPlayer::knockback is a 5-byte thunk to it)
-# function prologue (grown to unique)
-pattern = "55 41 57 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ?"
+# 4. the slot is not stable: Actor gained virtuals in 1.26.70, moving it from slot 136 to 141 in all 69 Mob-derived
+#    vftables (Linux 137 -> 142); count the vftables holding the candidate, it must be the same population
+# 5. confirm vs the old named DB (0x6b8 bytes in 1.26.65 and 1.26.70)
+# function prologue (grown to unique; the call site spans CC padding)
+pattern = "55 41 57 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD"
 
 [[signatures]]
 name = "?onNewIncomingConnection@NetworkSystem@@EEAA_NAEBVNetworkIdentifier@@$$QEAV?$shared_ptr@VNetworkPeer@@@std@@V?$optional@VWebKey@@@4@@Z"
@@ -728,7 +772,11 @@ extra = 0
 #    NetworkSystem's primary vtable right after the destructor, and incoming is the earlier slot
 # 3. confirm vs the old named DB: it walks mConnections comparing NetworkIdentifier before building the connection
 # 4. 1.26.60 gave the function a trailing 4th argument (r9)
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 70 ? ? ? ? 4C 89 4D 60"
+# 5. since 1.26.70 it carries its own name: find "6F 6E 4E 65 77 49 6E 63 6F 6D 69 6E 67 43 6F 6E 6E 65 63 74 69 6F 6E
+#    20 66 6F 72 20 7B 7D 00" = "onNewIncomingConnection for {}\0" (unique, one xref) and the marker
+#    "virtual NetworkSystem::onNewIncomingConnection"; it is slot 1 after the 0x2d dtor in both NetworkSystem vftables
+# function prologue (virtual)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 4C 89 4D ? 4C 89 C7 48 89 55 ? 48 89 CE 4C 8B B9 ? ? ? ? 4C 8B A1"
 
 [[signatures]]
 name = "?tick@PistonBlockActor@@UEAAXAEAVBlockSource@@@Z"
@@ -766,9 +814,12 @@ extra = 0
 # 3. that payload ctor has exactly ONE caller - Player::completeUsingItem - which builds the packet from
 #    the in-use item's id and sends it via mPacketSender->sendToClient (it also fires
 #    ItemEventCoordinator::sendEvent and ends by calling Player::stopUsingItem)
-# 4. confirm vs the old named DB (Player member, no args, returns void)
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 48 89 CE 48 8D 91 ? ? ? ?"
+# 4. in 1.26.65 and 1.26.70 the payload ctor is inlined: completeUsingItem itself stores the packet vftable (the
+#    only non-packet-glue code xref of it) and has a single caller; 1.26.70 opens with a function-local-static
+#    TLS guard check
+# 5. confirm vs the old named DB (Player member, no args, returns void)
+# function prologue (the sole call site sits behind a jmp and a call chain)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 CE 8B 05 ? ? ? ? 8B 0D ? ? ? ? 65 48 8B 14 25"
 
 [[signatures]]
 name = "?drop@Player@@UEAA_NAEBVItemStack@@_N@Z"
@@ -844,43 +895,23 @@ extra = 0
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD ? ? 00 00"
 
 [[signatures]]
-name = "?Send_Windows_Linux_360NoVDP@RNS2_Windows_Linux_360@RakNet@@KAHHPEAURNS2_SendParameters@2@PEBDI@Z"
-relative = false
-extra = 0
-# 1. search the ASCII bytes of "sendto failed with code %s (%i) for char %i and length %i for %s.\n"
-#    + a 00 terminator (unique)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? FE FF FF FF 48 89 D6 48 89 CB 48 8B 89 ? ? ? ? 48 85 C9 74"
-
-[[signatures]]
-name = "?peerStartup@RakPeerHelper@@QEAA?AW4StartupResult@RakNet@@PEAVRakPeerInterface@3@AEBUConnectionDefinition@@W4PeerPurpose@1@@Z"
-relative = false
-extra = 0
-# 1. find bytes "52 61 6B 50 65 65 72 48 65 6C 70 65 72 3A 3A 70 65 65 72 53 74 61 72 74 75 70 00"
-#    = "RakPeerHelper::peerStartup\0" (the function's own name as a log string; unique)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "E8 ? ? ? ? 83 F8 ? 0F 92 C3"
-rip_relative = true
-rip_offset = 1
-
-[[signatures]]
 name = "?createSources@RepositoryFactory@@UEBA?AV?$shared_ptr@VRepositorySources@@@std@@AEBVIResourcePackRepository@@@Z"
 relative = false
 extra = 0
 # 1. reach the ResourcePackRepository ctor via the unique string "Resource Repository Async Group" (the async TaskGroup
 #    name); its lone data xref is a `lea` inside that ctor
-# 2. in the ctor, when the supplied IRepositoryFactory arg is null, it `operator new(8)` a default RepositoryFactory,
-#    stores &RepositoryFactory::vftable into it (-> mFactory), then immediately makes a virtual call through that
-#    vtable's SLOT 1 to build the shared_ptr<RepositorySources> that becomes mSources - that callee is createSources
-# 3. take RepositoryFactory's 3-slot vtable (the lea right after operator new in the ctor): slot 0 = the deleting dtor
-#    (may show ICF-folded with an unrelated empty dtor), slot 1 = createSources, slot 2 = createIO@RepositoryFactory;
-#    slot 1 is the target
+# 2. in the ctor, when the supplied IRepositoryFactory arg is null, it allocates a default RepositoryFactory
+#    (1.26.65: 8 bytes; 1.26.70: 0x10 bytes through the allocator object, `mov edx,0x10; call [rax+8]`, with a
+#    byte member zeroed at +8), stores &RepositoryFactory::vftable into it (-> mFactory at +0x50), then
+#    immediately makes a virtual call through that vtable's SLOT 1 (`mov rax,[rax+8]`) to build the
+#    shared_ptr<RepositorySources> that becomes mSources - that callee is createSources
+# 3. take RepositoryFactory's 3-slot vtable (the lea right after the allocation in the ctor): slot 0 = the deleting
+#    dtor (0x23 bytes, may show ICF-folded with an unrelated empty dtor), slot 1 = createSources, slot 2 =
+#    createIO@RepositoryFactory (0x50 bytes); slot 1 is the target
 # 4. confirm by its body: lock_shared ServiceLocator<AppPlatform>, RepositorySourceOptions::create(repository,
 #    platform), then make_shared<RepositorySources>(options); confirm vs the old named DB
-# function prologue
-pattern = "55 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 C7 48 89 D6 48 8D 1D ? ? ? ? 48 89 D9 E8 ? ? ? ?"
+# function prologue (virtual; grown past the ServiceLocator lock boilerplate to unique)
+pattern = "55 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 C3 48 89 D6 48 89 CF 4C 8D 35 ? ? ? ? 4C 89 F1 E8 ? ? ? ? F0 48 FF 05 ? ? ? ? 4C 89 F1 E8 ? ? ? ? 48 8B 05 ? ? ? ? 48 85 C0 74 ? 80 38"
 
 [[signatures]]
 name = "?_sendMessage@SayCommand@@CAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$optional@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@3@0AEBUCommandOriginIdentity@@AEAVLevel@@@Z"
@@ -937,13 +968,14 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? 
 name = "?initializeServer@ServerInstance@@QEAA?AUServerInitResult@ServerInitialization@@$$QEAUServerInstanceInitArguments@@@Z"
 relative = false
 extra = 0
-# 1. find bytes "53 65 72 76 65 72 49 6E 73 74 61 6E 63 65 20 54 68 72 65 61 64 00" = "ServerInstance Thread\0"
-#    (unique; prefer this message over the "ServerInstance::initializeServer" label, which byte-matches 5
-#    strings/lambda names and is only unique with its trailing 00)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 B8 ? ? ? ? E8 ? ? ? ? 48 29 C4 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 C3 48 89 95 ? ? ? ?"
+# 1. find bytes "45 78 70 65 72 69 6D 65 6E 74 28 73 29 20 61 63 74 69 76 65 3A 20 7B 7D 00" = "Experiment(s)
+#    active: {}\0" (unique); "ServerInstance Thread\0" left this function in 1.26.70
+# 2. its lone data xref is a `lea` inside this function, which also holds the "ServerInstance::initializeServer - ..."
+#    check labels
+# 3. walk up to the .pdata start; this, the ServerInitResult sret (rdx) and the args (r8) are unchanged
+# 4. confirm vs the old named DB
+# function prologue (unique; the call site is longer)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 B8 ? ? ? ? E8 ? ? ? ? 48 29 C4 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4D 89 C5 48 89 95 ? ? ? ? 48 89 CF 49 8B 80"
 
 [[signatures]]
 name = "?tryGetKey@MinecraftServiceKeyManager@@QEBA?AV?$optional@VWebKey@@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z"
@@ -963,8 +995,13 @@ relative = false
 extra = 0
 # 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 70 6C 61 79 65 72 2E 30 00" = "minecraft:player.0\0" (unique)
 # 2. its data xrefs (both of them) are `lea`s inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 40 ? ? ? ? 4C 89 C7 48 89 D6 49 89 CE"
+# 3. the pattern is its only call site: `lea r9,[rbp+X]; mov rdx,rbx; call; nop; test al,al; je;
+#    movzx r15d,byte [rbx+X]; mov rcx,rbx` (unique in the 1.26.70 exe)
+# 4. confirm vs the old named DB
+# call site (unique)
+pattern = "E8 ? ? ? ? 90 84 C0 74 ? 44 0F B6 BB ? ? ? ? 48 89 D9"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?updateServerAnnouncement@ServerNetworkHandler@@QEAAXXZ"
@@ -977,9 +1014,15 @@ extra = 0
 # 3. alt route if that direct call is gone (it was removed in 1.26.32): locate serializeAvailableCommands
 #    (string-locatable); in its caller sendLoginMessageLocal, updateServerAnnouncement is the very FIRST
 #    call (just above _sendLevelData/_sendAdditionalLevelData)
-# 4. confirm vs the old named DB
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 80 B9 ? ? ? ? 01 0F 85 ? ? ? ? 48"
+# 4. in 1.26.65 and 1.26.70 it is the first big function after _onPlayerLeft's stub run (0x96, 0x42, six 0x3a);
+#    its head tests byte [this+0x398] == 1 and qword [this+0x3b8] != 0, then counts players (component hash
+#    0x85b93800); 1.26.70 outlined the MOTD formatting into a sole-caller helper
+# 5. the pattern is its call site in a 0x16a caller: `call; cmp byte [rip+X],0; jne; mov rcx,r14; call`
+#    (unique in the 1.26.70 exe); confirm vs the old named DB
+# call site (unique)
+pattern = "E8 ? ? ? ? 80 3D ? ? ? ? ? 75 ? 4C 89 F1 E8"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z"
@@ -998,17 +1041,16 @@ pattern = "55 56 57 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 89 D7 48 89 CE 4
 name = "??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z"
 relative = false
 extra = 0
-# 1. find bytes "73 63 6F 72 65 62 6F 61 72 64 00" = standalone "scoreboard\0" (unique) - the LevelStorage
-#    DB key _readFromLevelStorage loads. In 1.26.32 _readFromLevelStorage + deserialize@ServerScoreboard are
-#    inlined into the ctor, so this key now lives inside the ctor itself
-# 2. its data xrefs are the read path (this ctor), the write path (serialize/_writeToLevelStorage), and a
-#    /scoreboard command fn. The ctor is the one whose TOP calls the base Scoreboard::Scoreboard ctor, then
-#    `lea rax, <ServerScoreboard vtable>; mov [this], rax` (the vtable store), stores the LevelStorage* arg
-#    (+0x308) and wires the GameplayUserManager NonOwnerPointer (the r9/4th arg), before the inlined NBT
-#    read ("DisplayObjectives" / "LastUniqueID" / "dummy" default criteria)
-# 3. confirm vs the old named DB (ctor args: CommandSoftEnumRegistry, LevelStorage*, not_null<NonOwnerPointer<GameplayUserManager>>); caller_count 1 = ServerLevel::_initializeScoreboard. Size ballooned 0x3d4 -> 0x3032 from the inlining
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 4D 40 4C 89 C6"
+# 1. find bytes "4C 61 73 74 55 6E 69 71 75 65 49 44 00" = "LastUniqueID\0" (unique, one xref in 1.26.65 and
+#    1.26.70); the standalone "scoreboard\0" key no longer has an xref in the ctor
+# 2. its xref is inside the ctor, which inlines the NBT read ("Entries" / "Objectives" / "DisplayObjectives" /
+#    "dummy" default criteria); its TOP calls the base Scoreboard::Scoreboard ctor, then
+#    `lea rax, <ServerScoreboard vtable>; mov [this], rax` (the vtable store) and allocates 0x50, after spilling
+#    r9 (the GameplayUserManager NonOwnerPointer) and keeping r8 (LevelStorage*) in rsi
+# 3. 1.26.70 outlined the per-objective/per-score NBT readers again (0x2b16 -> 0x108b bytes)
+# 4. confirm vs the old named DB (ctor args: CommandSoftEnumRegistry, LevelStorage*, not_null<NonOwnerPointer<GameplayUserManager>>); caller_count 1 = ServerLevel::_initializeScoreboard
+# function prologue (unique; the sole call site is over 32 bytes)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
 
 [[signatures]]
 name = "?_updateChunkPublisherView@ServerPlayer@@MEAAXAEBVVec3@@M@Z"
@@ -1034,7 +1076,10 @@ extra = 0
 # 3. confirm the body: it walks the texture vector at this+0x70 in 0x38-byte steps comparing cvtsi2ss bounds with
 #    the viewer distance, calls setTexturePath, then the virtual at +0x50 (calculateIsVisible) and
 #    `or byte ptr [rsi+0x88], 2`
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 49 89 D4 48 89 CE"
+# 4. slot 8 in 1.26.65 and 1.26.70; the 1.26.65 prologue matched three functions in 1.26.70, so it now runs to the
+#    first member loads (0x444 bytes in both)
+# function prologue (grown to unique)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 49 89 D4 48 89 CE 4C 8B 69 ? 48 8B 41"
 
 [[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"
@@ -1072,20 +1117,30 @@ extra = 0
 #    candidate pair, and its lone code xref sits ~0x286 (win) / ~0x175 (linux) into the function
 # 2. walk up to the function start - on linux take the .eh_frame FDE covering the xref, on windows the .pdata
 #    RUNTIME_FUNCTION; the prologue loads `this`, the Connection* arg and the IceSwitchReason int
-# 3. confirm vs the old named DB
-pattern = "48 8B C4 48 89 58 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC C0 09 00 00"
+# 3. webrtc was rebuilt for 1.26.70 (new vcpkg path, no /GS cookie), so its prologue changed wholesale; the
+#    pattern is the call site in the "Selected connection destroyed." function: `xor edx,edx; mov r8d,9; call;
+#    nop; mov rcx,[rsi+X]; mov rax,[rcx]; mov edx,9; call [rax+X]` (unique in the 1.26.70 exe)
+# 4. confirm vs the old named DB
+# call site (unique)
+pattern = "E8 ? ? ? ? 90 48 8B 8E ? ? ? ? 48 8B 01 BA ? ? ? ? FF 50"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?ReceiveFromSignalingChannel@SimpleNetworkInterfaceImpl@NetherNet@@AEAAXUNetworkID@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4SignalingChannelId@2@@Z"
 relative = false
 extra = 0
-# 1. find bytes "72 65 63 65 69 76 65 64 20 73 69 67 6E 61 6C 20 66 72 6F 6D 20 5B 25 73 5D 3A 20 25 2E 2A 73"
-#    = "received signal from [%s]: %.*s" (unique); it is the first log line of the function and its lone
-#    code xref sits ~0x14c (win) / ~0x76 (linux) in
+# 1. find bytes "72 65 63 65 69 76 65 64 20 73 69 67 6E 61 6C 20 66 72 6F 6D 20 5B 7B 7D 5D 3A 20 7B 7D 00"
+#    = "received signal from [{}]: {}\0" (unique; 1.26.65 had the printf form "received signal from [%s]: %.*s");
+#    it is the first log line of the function and its lone code xref sits ~0x7c (win) / ~0x76 (linux) in
 # 2. walk up to the function start - .pdata RUNTIME_FUNCTION (win) / .eh_frame FDE (linux); the body
-#    parses the signal into a variant<ConnectRequest, ConnectResponse, ConnectError, CandidateAdd>
-# 3. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 45 89 CF 4C 89 C6"
+#    parses the signal into a variant<ConnectRequest, ConnectResponse, ConnectError, CandidateAdd> (the
+#    signal-type parse is an outlined callee since 1.26.70)
+# 3. cross-check: its two callers are 0x83 / 0x7c lambdas passing r9d = 0 / 1, and it reads the string_view
+#    through r8 (16-byte movups); the 1.26.65 prologue hit a webrtc ICE-candidate parser in 1.26.70
+# 4. confirm vs the old named DB
+# function prologue (both call sites are security-cookie epilogues)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 44 89 CE 4D 89 C6 48 89 D3 48 89 CF 4C 8D BD ? ? ? ? 48 89 D1"
 
 [[signatures]]
 name = "?SendLanBroadcastResponse@LanThreadManager@NetherNet@@UEAAXAEBVSocketAddress@webrtc@@UNetworkID@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
