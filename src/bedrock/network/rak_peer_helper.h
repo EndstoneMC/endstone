@@ -46,9 +46,6 @@ public:
         Count = 2,
     };
 
-    ENDSTONE_HOOK RakNet::StartupResult peerStartup(RakNet::RakPeerInterface *, ConnectionDefinition const &,
-                                                    PeerPurpose);
-
 private:
     RakNet::StartupResult startup_result_;  // +0
     int ipv4_index_;                        // +4

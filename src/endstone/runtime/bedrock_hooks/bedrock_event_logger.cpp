@@ -32,12 +32,6 @@ void BedrockLog::LogDetails::_log(LogAreaID area, unsigned int priority, const c
         return;
     }
 
-    if (area == LogAreaID::Server && priority == static_cast<unsigned int>(Bedrock::LogLevel::Type::Error) &&
-        function && std::string_view(function).ends_with("NotUsingNetherNet")) {
-        // Suppress the transport type error when running on RakNet
-        return;
-    }
-
     static auto &logger = endstone::core::LoggerFactory::getLogger("");
     endstone::Logger::Level log_level;
     switch (priority) {

@@ -1,6 +1,5 @@
 from pathlib import Path
 
-import tomlkit
 from endstone import Server
 from endstone.cli import _properties as properties
 from endstone.level import Dimension
@@ -40,17 +39,10 @@ def test_server_properties(plugin: Plugin, server: Server) -> None:
         encoding="utf-8", newline=""
     ) as file:
         props = properties.load(file)
-    with (server_folder / "endstone.toml").open(encoding="utf-8") as file:
-        ipv6 = tomlkit.load(file).get("network", {}).get("ipv6", False)
 
     assert props.get_bool("online-mode") == server.online_mode
     assert props.get_int("server-port") == server.port
-    if props.get("transport", "nethernet") == "nethernet":
-        assert props.get_int("server-port") == server.port_v6
-    elif ipv6:
-        assert props.get_int("server-portv6") == server.port_v6
-    else:
-        assert server.port_v6 == 0
+    assert props.get_int("server-port") == server.port_v6
 
 
 def test_get_player(server: Server):

@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The devtools window and `/devtools` command, superseded by [bedrock-data](https://github.com/EndstoneMC/bedrock-data).
 - The `network.stun-servers` setting in `endstone.toml`. NetherNet servers now advertise the address players connect to.
+- The `network.ipv6` setting in `endstone.toml`.
 
 ### Fixed
 
