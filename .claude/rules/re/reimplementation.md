@@ -19,3 +19,5 @@ paths:
 - Never copy a BDS name table or its bound into a reimplementation; `CommandRegistry::symbolToString` reads static tables whose non-terminal bound grows between releases.
 - Keep a body that builds a packet on the stack as a symbol, unless the packet is only handed to a sender; then build it with `MinecraftPackets::createPacket` and fill its payload, since the factory makes the same vtable and default payload and adds only the receive-side `handler_`.
 - Never take `HardNonTerminal` values from BDS's `symbolToString` name table; its order is not the enum's.
+- An argument-promoted LTO clone of a pure leaf predicate can be reimplemented 1:1 as the header declares it, which removes the symbol; verify by disassembling the compiled object next to the BDS body and with a Unicorn differential against the BDS body.
+- Before briefing a no-new-symbols reimplementation, list the body's callees and inlined member reads on forward-declared, symbol-less types; they pull those types into scope.

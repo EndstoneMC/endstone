@@ -20,6 +20,8 @@ paths:
 - Prefer calling a secondary-base virtual normally from a hooked non-virtual member over hooking it.
 - Wrap a platform-only hook in `#ifdef _WIN32` / `#elif __linux__`, modelled on `bedrock_hooks/leaves_block.cpp`.
 - Choose the hook point from the call graph on both platforms; hook the one function every path funnels through (such as `Player::stopSleepInBed`), not a function one platform inlines and not the client packet behind one path.
+- Hook the same function on both platforms unless that is impossible, and record why the hook points split, such as `LogDetails::log_fmt` on Linux versus `_log` on Windows in 1.26.70.
+- A hook that type-tests a BDS `std::variant` (`get_if`) falls through silently when a member is inserted before it; re-read the variant index offset in its consumer's ctor every bump.
 - Find a hook site by naming Paper's moment, locating the routine that applies it through a sound, particle, stat, loot, `setBlock` or format-string anchor, and walking `xrefs_to` callers up to the single funnel with validation above and mutation below.
 - Confirm non-player paths reach the funnel.
 - Prefer a BDS gameplay handler, then a function hook on a single chokepoint, and use an `EndstonePacketHandler::handle` overload only for pure client intent.

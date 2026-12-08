@@ -33,6 +33,7 @@ Tool names below are the ida-pro plugin's `mcp__plugin_ida-pro_idalib__*` tools 
 
 - Build headless databases with `idat.exe`, never `ida.exe`; IDA 9 has no `idat64.exe`, one `idat.exe` handles both bitnesses and writes `.i64`.
 - Log `idat` with `-L`, never `-B`, which writes a giant `.asm`.
+- Never SIGSTOP a harness background job: the wrapper reports it exited and reaps the process group, which lost an analysis.
 - Keep databases under `bedrock-symbols/<arch>/<version>/` beside the repo, `<arch>` being `win32_server_x64` or `linux_server_x64`.
 - Fetch a preview binary by hand, check its SHA-256 and extract it to `bedrock-symbols/<arch>/<X.Y.Z.N>/`; `fetch_bds.py` reads only release metadata.
 - Pass `-Opdb:off` to `idat` only when no `.pdb` sits beside the binary; relaunch with it when `idat` sits at a PDB prompt with CPU near 0 and the log ending at the prompt.
@@ -61,6 +62,7 @@ Tool names below are the ida-pro plugin's `mcp__plugin_ida-pro_idalib__*` tools 
 - When Hex-Rays reports "call analysis failed" on such a database at `_invoke_watson` calls or direct calls passing stack arguments, patch those calls to `nop` in a private copy only.
 - `rename` every located helper to its mangled name in the target database as you go.
 - Capstone 5 reports `disp_size` 2 for a 66-prefixed instruction; take a displacement's width from ModRM instead, 4 for rip-relative or mod 2 and 1 for mod 1.
+- Cap call-closure walks at about 32 KB per function and cache derived lists, not capstone instruction objects; detail costs 1-2 KB per instruction and one giant function pulls gigabytes.
 
 ## Signatures
 

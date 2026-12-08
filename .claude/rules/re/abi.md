@@ -12,11 +12,12 @@ paths:
 - A packet payload with alignment <= 4 starts inside `Packet`'s tail padding on Itanium, so the Windows size is the Linux size + 8.
 - A payload with an 8-aligned first member cannot use the tail padding, so both platforms get the same size.
 - A base class that grows shifts every derived member on both platforms.
-- Count 2 destructor slots per class on Itanium and 1 on MSVC when comparing vtables across platforms.
+- Count 2 destructor slots per class on Itanium and 1 on MSVC when comparing vtables across platforms; `// N` slot comments in `src/bedrock` headers count the virtual destructor as one slot, which is two on Linux.
 - MSVC lays out same-name virtual overloads grouped and in reverse declaration order; declare them in source order and account for it in slot arithmetic.
 - Declare every virtual of a class and of its interfaces; an undeclared override shifts Itanium vtable slots.
 - A secondary-interface override sits only in the secondary base's vftable on MSVC and also adds a slot to the primary vtable on Itanium; call it through the interface on both.
 - A virtual introduced in a secondary base has `this` already adjusted on MSVC, without a thunk, so its body addresses members at base-relative offsets; destructors are introduced in the primary base and do get thunks.
+- A Windows `NetEventCallback` handler sees `this` at `SNH+0x10`; confirm such a shift by comparing a shared member load before reading offsets.
 - Itanium passes the derived `this` to a secondary-base virtual and adjusts it with a non-virtual thunk.
 - Keep `detail::fp_cast` operands member pointers with zero `this` adjustment.
 - Qualify unqualified virtual calls inside a reimplementation.

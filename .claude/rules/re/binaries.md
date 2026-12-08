@@ -7,7 +7,9 @@ paths:
 
 ## Vtables
 
-- Use Linux RTTI vtables as the bulk oracle for vtable shape; Windows Minecraft code has no RTTI.
+- Use Linux RTTI vtables as the bulk oracle for vtable shape on a build that carries them; 1.26.70 Linux has none for game classes and Windows Minecraft code never had any.
+- Never use `typeid`, `dynamic_cast` or `std::function::target` and `target_type` on a BDS object in 1.26.70: the Linux `__func` vtables lack target slots and the Windows `_Target_type` calls abort; grep for them every bump.
+- Identify a BDS vtable without RTTI by the D1 self-store, symbol slots, strings and the derived-class population.
 - Find an Itanium vtable through its RTTI: mangled name in `.rodata`, then the `.data.rel.ro` qword pointing at it, then the code pointers after the slot equal to the `type_info` address.
 - Search the typeinfo name on its trailing NUL and validate it through the typeinfo that points at it; the name is not always NUL-preceded.
 - Rebuild `.data.rel.ro` from `.rela.dyn` `R_X86_64_RELATIVE` addends before reading PIE vtable slots; `offset_to_top` is not relocated.
@@ -66,6 +68,7 @@ paths:
 - MSVC sizes: `std::string` 32 with capacity 15 at `+24` and SSO bit `0x80000000000000`, `std::vector` 24 with a sized delete from `end - begin`, `std::unordered_map` and `unordered_set` 64 with load factor `1.0f`, mask 7, 8 buckets and a 32-byte sentinel node.
 - MSVC sizes: `shared_ptr` and `weak_ptr` 16, `Bedrock::NonOwnerPointer` 24, both with an atomic refcount and virtual `__on_zero`, and `unique_ptr` 8 with a virtual deleting dtor for polymorphic `T`.
 - MSVC sizes: `std::function` 64, `BaseGameVersion` 32, `Core::Cache` 72, `AABB` 24, `HashedString` 48, `mce::Color` 16.
+- Check `HashedString`'s layout every bump; it became a `variant<std::string, string_view>` in 1.26.70 and moved every by-value embedder.
 - A `unique_ptr` to `shared_ptr` flip keeps the offset and shifts every later member by 8; tell them apart by release kind (atomic refcount with virtual `__on_zero` versus inline delete), not by the delta.
 - A getter returning `shared_ptr::get()` keeps working while every later member is 8 bytes out.
 - After finding a `unique_ptr` to `shared_ptr` flip, look for its siblings in related ownership classes of the same release.
@@ -76,6 +79,15 @@ paths:
 - If a hook already called the original with that `this` and returned, `this` is fine and the fault is a member offset.
 - A newly added `std::lock_guard` shows as inlined `_Mtx_lock` and `_Mtx_unlock`, an `INT_MAX-1` sentinel and `_Throw_Cpp_error(5/6)` and moves no member.
 - A vanished `__shared_ptr_emplace<T>` means nothing calls `make_shared<T>` any more, which usually pairs with a member changing from `shared_ptr<T>` to `unique_ptr<T>`.
+- A `make_shared` payload whose `__on_zero_shared` equals an old inline dtor means the member is now a `shared_ptr`.
+- A libc++ `__shared_ptr_pointer<T*, default_delete<T>>::__on_zero_shared` gives the `sizeof` and dtor of a non-polymorphic class held by `shared_ptr`.
+- A block-copied run plus a store past its tail padding means a sub-object, not flat members.
+- An insert right after an embedded struct can be that struct's growth; read the embedded struct's own writer in both builds before placing it.
+- Pair a reworked function's stores by what they do (role), never by position.
+- An enumerator inserted at 0 shows as `test eax,eax` becoming `cmp eax,1`, with every stored constant +1.
+- A default-all `std::bitset<N>` member is initialised with `movabs reg,(1<<N)-1`; scan for it to find inlined ctors and setters.
+- A name-keyed setter (string compares, each storing one byte) labels a run of bool members.
+- A virtual turned into a data read leaves an uncalled one-instruction getter in its TU.
 - Take a command parameter type's size from a command's `setup`: each `CommandParameterData` carries a 16-byte `[-1, param type, offset, set_offset]` constant beside its `ParseRuleFor<T>` `lea`, and the command factory's `operator new` immediate bounds the last member.
 
 ## Packets and cereal
@@ -147,7 +159,7 @@ paths:
 - A runtime-init `HashedString` id dead-ends the string-to-global walk; use the vtable scan, since FNV id hashes are inlined and invariant.
 - Disambiguate a string mapping to several functions by name-independent tells: a code xref, caller and callee order, loop versus straight-line shape, and a vtable data xref.
 - Tag a recipe `- N xrefs` when its string is not a clean 1:1.
-- Try locate anchors in this order: direct string, a string-locatable neighbour, a magic constant, a packet vtable through its RTTI name, a vtable slot map, a data global through its initializer.
+- Try locate anchors in this order: direct string, a string-locatable neighbour, a magic constant, a packet vtable through its RTTI name where the build has RTTI, a vtable slot map, a data global through its initializer.
 - Read a `Bedrock::type_id<Ctx, T>` id at runtime, never from the source or a past build: ids are lazy function-local statics from a counter starting at 0, handed out in the order the context's first consumer asks, which changes between builds; build a `CommandParameterData` with that id, never a literal such as `{0}`.
 - Read a command parameter's grammar, packet and `createCommand` symbol as `enum_or_postfix_symbol`, else `chained_subcommand_symbol`, else `parse_rule->symbol`; `createCommand` runs `parse_override`, else `parse_rule->parse`, on the stored `signature.overloads`, so `registerOverloadInternal` on a copy changes nothing.
 - Never anchor a pattern on a hard-enum `ParseRuleFor<T>::instance`: it is `{null, 0}` on Windows and a return-0 stub on Linux; the parse comes from the enum's own function through `registerOverloadInternal`.
@@ -171,8 +183,10 @@ paths:
 - Compare the ASCII and UTF-16 strings reached by rip-relative references inside the function extent; a genuine match gives a near-identical or superset set, large disjointness is a false match, and a genuine match losing old anchors is not routine.
 - Weight strings by distinctiveness: a string present in more than 0.2% of a few thousand sampled functions is generic, and the allocator strings (`void *operator new(size_t)`, `We failed to allocate %zu bytes.`, `pointer || size == 0`, the `MemoryOperators.cpp` path) are always dropped.
 - For a string-less function compare the string set of its call closure 2-4 levels deep.
+- For a string-less function, pair old and new callers and count calls at the same offset inside each caller; a wrong match pairs zero callers.
 - Verify a data global by section membership plus the reference population; globals have no `.pdata`, prologue, strings or alignment guarantee.
 - Sort resolved offsets by RVA and print `new - old` on a hotfix: insertions step up with RVA, a negative delta or flipped order marks a wrong match; PE sections are page-aligned, so a global's delta of 0 while code shifted is correct, and a reshuffled link order makes the bands a hint, never an arbiter.
+- Audit every resolved entry, not only the misses: a unique prologue pattern can silently move to a lookalike when the target's own codegen changes, so check that the recipe's anchor-string xref falls inside the resolved FDE or `.pdata` extent.
 - Compare about 256 bytes at the new and old offset and require at least 90% byte equality; `.bss` data has no file content, so use section membership and delta.
 - On a build with no PDB, borrow the previous build's PDB name for a function at the same RVA only with at least 90% byte equality, checked per function.
 

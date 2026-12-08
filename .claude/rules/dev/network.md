@@ -5,7 +5,6 @@ paths:
   - "src/endstone/core/network/**"
   - "src/endstone/runtime/bedrock_hooks/network_system.cpp"
   - "src/endstone/runtime/bedrock_hooks/packet.cpp"
-  - "src/endstone/runtime/bedrock_hooks/rak_peer_helper.cpp"
   - "src/endstone/runtime/bedrock_hooks/lan_thread_manager.cpp"
   - "src/endstone/runtime/bedrock_hooks/nethernet_transport.cpp"
   - "src/endstone/runtime/bedrock_hooks/p2p_transport_channel.cpp"
@@ -45,23 +44,19 @@ paths:
 - Two separately serialized vectors can be parallel arrays the producer fills together; rewrite both.
 - Behind a proxy, fill `SelfSignedId` with the player UUID or use a trusted token so MsaId is set; BDS writes no save when every id is empty.
 
-## RakNet
+## Client input
 
-- Patch RakNet parsing vulnerabilities in the incoming-datagram handler installed through `SetIncomingDatagramEventHandler` (return false to drop).
-- Bound ACK and NAK ranges, which are 24-bit wrapping datagram numbers.
 - Bound client input that reaches an Endstone reimplementation as BDS bounds it, such as NBT nesting depth and certificate chain sizes.
-- Keep the RakNet hooks, datagram patches and `network.ipv6` while BDS still accepts `transport=raknet`; add NetherNet features alongside the RakNet path.
-- Call the non-virtual `RakPeer::GetOfflinePingResponse` from the recipe's `RakPeer`, whose member layout must match Mojang's up to the locked mutex.
 - Close connections with `NetworkSystem::setCloseConnection`, never `closeConnection`, which runs `onConnectionClosed` a second time over freed objects.
 
 ## Transport
 
 - Determine the transport from the NetworkSession's `mTransportLayer`, not the connector.
-- Never `static_cast` the remote connector or the innermost peer to RakNet types; under NetherNet they are `ServerNetherNetConnector` and a WebRTC peer.
-- `NetworkIdentifier::getAddress` returns an empty string for NetherNet and RakNet ids; derive the address from the peer GUID (RakNet) or network id (NetherNet).
+- Never `static_cast` the remote connector or the innermost peer to a concrete transport type; they are `ServerNetherNetConnector` and a WebRTC peer.
+- `NetworkIdentifier::getAddress` returns an empty string for NetherNet ids; derive the address from the network id.
 - Read ping from NetworkStatus `current_ping`, which is one-way milliseconds under NetherNet; never `average_ping`.
-- `server.properties` `transport` accepts `raknet` and `nethernet`, parsed by FNV-1a hash of the value.
-- On every bump re-check the `SendLanBroadcastResponse` `data` type, the `createTransportInterface` and `Port::SendBindingErrorResponse` patterns, whether BDS still links RakNet, `server-udp-ports` sharing, the `RakPeer` offline-ping layout and `isValid` on synthesised packets.
+- 1.26.70 has no transport choice: NetherNet is the only transport, and HTTP signaling runs on `server-port` over TCP.
+- On every bump re-check the `SendLanBroadcastResponse` `data` type, the `createTransportInterface` and `Port::SendBindingErrorResponse` patterns, `server-udp-ports` sharing and `isValid` on synthesised packets.
 
 ## NetherNet
 
@@ -74,8 +69,8 @@ paths:
 - A NetherNet client's identity `cpk` must equal the key used in the login token; a mismatch gets Disconnect 46 (NotAuthenticated) after Login with no server log.
 - The server identity key is `keys/server_identity_key.pem` (P-384) and signs NetherNet assertions and the login ServerToClientHandshake JWT; when absent BDS generates an in-memory key per start and only `/serveridentity save` persists it.
 - iOS clients open TCP and send a TLS ClientHello, so put a TLS terminator in front of the signaling port; media still goes direct over UDP.
-- When the signaling port is in use, `createTransportInterface` logs BDS's RakNet port-in-use sentence and "Exiting program", then calls `std::exit(1)` as BDS does; any other start failure is logged and the server runs without signaling. The CLI has no port pre-check.
+- When the signaling port is in use, `createTransportInterface` logs BDS's port-in-use sentence and "Exiting program", then calls `std::exit(1)` as BDS does; any other start failure is logged and the server runs without signaling. The CLI has no port pre-check.
 - The signaling acceptor sets `SO_REUSEADDR` on Linux, so a stopped server's lingering sockets never block a restart; only a live listener does.
 - Call virtuals through the object instead of hooking them, such as `INetherNetTransportInterface::SetRelayConfig`, and apply such calls in `setLevel`, never from `EndstoneServer::init`.
 - Hook `NetherNet::LanThreadManager::SendLanBroadcastResponse` for the LAN ping payload.
-- Under `transport=nethernet` a ping is LAN discovery or a `GET /v1/join` to `EndstoneHttpSignalingServer`, which answers with the server info `ServerListPingEvent` fills.
+- A ping is LAN discovery or a `GET /v1/join` to `EndstoneHttpSignalingServer`, which answers with the server info `ServerListPingEvent` fills.

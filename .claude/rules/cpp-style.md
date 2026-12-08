@@ -34,7 +34,7 @@ Formatting, naming and include order come from `.clang-format` and `.clang-tidy`
 - Never construct a `std::regex` in an inline function, least of all a virtual one.
 - Measure compile cost with `-ftime-trace`, aggregated by header self-parse time times include count and by template instantiation totals; fix the top offenders and re-measure, trimming a header to cut its self cost and forward-declaring it out of a hub to cut its inclusive cost.
 - Keep `include/endstone/` header-only, with forward declarations, few includes and minimal inline bodies.
-- Guard the include of RakNet headers (`RakNetTypes.h`, `RakPeerInterface.h`, `SocketIncludes.h`) with `#ifdef _WIN32`, and `#ifndef`-guard `WIN32_LEAN_AND_MEAN` and `NOMINMAX` there; never define them globally.
+- Guard the include of Windows socket headers (`winsock2.h`, `ws2tcpip.h`) with `#ifdef _WIN32`, and `#ifndef`-guard `WIN32_LEAN_AND_MEAN` and `NOMINMAX` there; never define them globally.
 - Keep includes in `include/endstone/endstone.hpp` alphabetical; insert new entries, never reorder existing ones.
 - Qualify BDS types that share a name with an Endstone type (`::Actor`, `::Player`) inside `endstone::core`; `CommandSelector<Actor>` there picks `endstone::Actor`, compiles, and fails only at link.
 - Never range-for over a member of a temporary (`for (x : *f().member_)`); before C++23 the temporary dies before the body runs, so bind it to a local first.

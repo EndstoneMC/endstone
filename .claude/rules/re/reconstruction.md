@@ -14,6 +14,7 @@ paths:
 - Port `unsigned long` as `std::uint64_t`. Use BDS vocabulary types such as `brstd::function_ref`, not `std::function`.
 - Model a reference member as `T &` with a user-declared, undefined constructor. Never substitute `T *`. A class with a `const bool` member declares its constructor too, or `-Wuninitialized` breaks the build.
 - Model real pointee types (`std::unique_ptr<Bar>`, `Bar *`, function pointers) and forward-declare them. Never use `void *` for a member whose type is known.
+- Model a BDS `Core::*FileStream` member as its real chain (`std::iostream` plus `FileStdStreamBuf`), never `std::fstream`; libc++ `fstream` is 0x158 against the real 0x130.
 - Define a pointee Endstone never dereferences as an empty `class Foo {};` in `forward.h` when `std::unique_ptr<Foo>` needs a complete type.
 - Size a bitset or array indexed by an enum from its sentinel, or `magic_enum::enum_count<E>()` when the enum has none. Keep a literal only when no enum indexes it.
 - Pin layout with `BEDROCK_STATIC_ASSERT_SIZE` on every class that is not truncated. Use no explicit offsets and no manual padding; use `NO_UNIQUE_ADDRESS` (`bedrock/platform/brstd/associative_adapter.h`) on empty members, never plain `[[no_unique_address]]`.

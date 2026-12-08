@@ -30,6 +30,7 @@ Ruff config is `pyproject.toml`.
 - Never let a raw `T&`, `T*` or `unique_ptr` cross the binding boundary.
 - Cast through the bound type when returning `std::ref(*this)` to Python; deduction picks the unbound type.
 - Hand events to the Python executor as `NotNull<Event>`, never `Event *` or `Event &`.
+- On v0.11 a handle passed to Python as `std::ref` is a borrow valid only for the callback; never backport a v0.12 "keep it after the callback" fix or test without its `NotNull` signature.
 - Never bind a registry entry, event member or handle-managed object with `return_value_policy::reference`; return a handle.
 - Never bind containers of borrowed raw pointers (`reference_internal`) where C++ can erase the owner.
 - A custom `type_caster` throws the intended exception for a right-typed, wrong-valued argument and returns `false` only for a type mismatch.

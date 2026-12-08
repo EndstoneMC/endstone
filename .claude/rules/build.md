@@ -12,7 +12,7 @@ paths:
 
 ## Conan and CMake
 
-- Keep every third-party dependency a Conan package; custom recipes live under `recipes/` (`funchook`, `raknet`).
+- Keep every third-party dependency a Conan package; custom recipes live under `recipes/` (`funchook`).
 - Wire a new dependency with `self.requires(...)` in `conanfile.py`, `find_package(<name> CONFIG REQUIRED)` in the consuming `CMakeLists.txt`, and `<name>::<name>` in `target_link_libraries`.
 - Build plugins and `test_plugin` at the top-level C++20 default (`endstone::endstone` requires at least `cxx_std_20`); set `CXX_STANDARD 23` per target on `bedrock`, `endstone_core`, `endstone_runtime`, `endstone_test`, `_python` and `_detours`, keep the Conan profile at `cppstd=20`, and keep expected-lite pinned to its own implementation.
 - Do not guard the build type with `if(NOT CMAKE_BUILD_TYPE)`; pass the type or pin it in a preset.
@@ -20,6 +20,7 @@ paths:
 - Activate the Conan build environment in the shell before `cmake --build`; without it `ninja` reports `no work to do` and the toolchain is not found.
 - Run Conan from the repo root so `.conanrc` selects the project cache.
 - Never configure a sibling build directory such as `build-ninja/`; delete a stale tree and reconfigure it in place.
+- Inside a worktree run Python scripts with `uv run --no-project` or `uv run --script`; a bare `uv run` builds the whole project.
 - Run `git apply` on an exported tree only from outside the repo's work tree; inside a subfolder of it, git silently skips every path outside that folder.
 - Cap builds at 16 jobs (`CMAKE_BUILD_PARALLEL_LEVEL=16`, `tools.build:jobs=16`) at below-normal priority, one build at a time.
 - Verify one reconstruction translation unit alone with `ninja -C build/RelWithDebInfo src/bedrock/CMakeFiles/bedrock.dir/<path>.cpp.obj`.
@@ -47,8 +48,6 @@ paths:
 - Patch upstream `FetchContent` and `ExternalProject_Add` to try `find_package` first with a bundled fallback; confirm `find_package(<dep> CONFIG QUIET)` really succeeds.
 - Keep recipe `patches/` flat, distinguish by filename prefix, and select per version in `conandata.yml`.
 - Apply per-option patches in `build()`, never in `source()`.
-- BDS runs its own compiled RakNet: `recipes/raknet` patches never change live packet handling.
-- Keep the `raknet` recipe on one version string and select the vtable patch with the `minecraft_version` option; apply it in `build()`.
 - Write a `test_package` with `test_type = "explicit"` that links `<name>::<name>` and exercises a real entrypoint, so a clean exit proves it works; mark an inlined hook target `NOINLINE` and `volatile`.
 - Validate a recipe on Windows and Linux, also with non-default options.
 - Export a recipe from the committed tree, not a CRLF working copy.

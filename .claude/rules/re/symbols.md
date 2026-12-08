@@ -45,9 +45,11 @@ paths:
 - Use the full-DWARF Linux debug build of an older version to recover bodies of tiny header methods inlined in stripped builds.
 - Confirm a static-initialised data entry such as `ParseRuleFor<T>::instance` in the full-DWARF Linux database through the named `CommandRegistry::parse<T>` its initializer loads.
 - Delete an entry when its last consumer is gone: a live hook, a `BEDROCK_CALL` in a `src/bedrock` definition, or a `BEDROCK_VAR`.
+- Add no symbol entries on a bump; the set only shrinks or is re-cut or re-signed in place.
+- A class static can become a guarded function-local static; a data entry on it skips the guard, so read it only after construction, since a zeroed MSVC `unordered_map` crashes on `find`.
 - Make every entry resolve on every build.
 - Audit liveness against the runtime DLL's export table, never `ENDSTONE_HOOK` markers in headers.
-- When a function is inlined on one platform only and hooked, relocate the hook on that platform to the out-of-line caller and reconstruct the trigger condition.
+- When a function is inlined on one platform only, move its existing entry to the out-of-line caller it was inlined into and reconstruct the caller's filter or condition.
 - Re-read a mutable BDS global before writing a symbol constant into it.
 - Strip `//` and `/* */` comments before counting header virtuals against a binary vtable; a virtual that became non-virtual or vanished can cancel an added one.
 
@@ -96,7 +98,9 @@ paths:
 - Pick the recipe approach by bucket: unique string, generic-only strings (call site in a named caller, packet vtable or vtable slot map), or none.
 - Write each recipe from the named reference database; only the new pattern and its address check need the target database.
 - Anchor recipes on version-stable things: a unique string with xref such as a validation label, specific log or error message, command or translation key or NBT key, a vtable slot of a named virtual, a call from an already-located function, or a distinctive immediate.
+- Anchor Linux recipe steps on strings, immediates or vtable relocations, not on typeinfo names; keep a typeinfo name only as the identity check against an older RTTI-bearing build.
 - Never anchor on boilerplate strings (`NonOwnerPointer` asserts, source paths, `"%s"`); search exact keys NUL-terminated.
+- BDS log anchors are fmt-style `{}` strings, not printf `%s`.
 - Treat an unfindable recipe step as drift, not as the function being gone.
 - A changed `__PRETTY_FUNCTION__` return type confirms identity and marks the config's mangled name stale.
 - A rare `NonOwnerPointer<X>::_get()` instantiation identifies a function by what it touches.

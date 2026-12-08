@@ -44,7 +44,7 @@ paths:
 - Do not accept a perfect size match without a string or constant check; it may be the target's caller.
 - Anchor identity on a self-naming marker string (a `<Class>::<method>` trace literal) referenced from one site in both versions.
 - Validate a hand-rolled scanner on the previous binary before trusting a negative result, and ask IDA when a plainly existing string scans as unreferenced.
-- Do not assume protocol numbers increase monotonically. Collect the `cmp` immediates of `ServerNetworkHandler::_validateLoginPacket` (the version is in that set, reproduced first on the previous version), never filter by a plausible successor and never count raw dwords across `.text`; confirm with the RakNet MOTD builder.
+- Do not assume protocol numbers increase monotonically. Collect the `cmp` immediates of `ServerNetworkHandler::_validateLoginPacket` (the version is in that set, reproduced first on the previous version), never filter by a plausible successor and never count raw dwords across `.text`; confirm with the `protocol` field of the NetherNet `/v1/join` JSON.
 - String-set similarity measures the function class, so a singleton-accessor family scores about 0.96 for every member; pair it with the marker string of the entry's locate recipe.
 - A low structural score on Windows and Linux independently means the code changed; low on one platform means that platform's offset is wrong.
 - Cross-validate a reverse-engineered payload member by member against the `bedrock-protocol` schema.
