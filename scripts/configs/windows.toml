@@ -228,6 +228,44 @@ extra = 0
 pattern = "48 83 EC 78 44 0F 29 54 24 ? 44 0F 29 4C 24 ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 48 8B 84 24 ? ? ? ?"
 
 [[signatures]]
+name = "PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable"
+relative = false
+extra = 0
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
+#    Level::_subTick
+# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each with r8 = a std::function whose
+#    _Func_impl_no_alloc vftable is lea'd just before; this is the second call, after the loop over the
+#    gameplay users that calls _updatePlayerData
+# 3. the pattern is unique in the 1.26.70 and 1.26.65 exes
+# 4. confirm the vftable's _Do_call (slot +0x10) calls _shouldSendPositionPacket twice; its _Target_type
+#    (slot +0x18) calls abort in 1.26.70
+# 5. confirm vs 1.26.65: the same lea's slot +0x18 returns the type descriptor
+#    ".?AV<lambda_11>@?0??checkPlayerPairsAndMaybeSendPackets@PlayerLocationSender@@..."
+# vftable lea before the second _forEachClientPlayerPair call in Level::_subTick
+pattern = "48 8B B0 ? ? ? ? 48 83 C2 ? 48 8D 05 ? ? ? ? 48 89 85"
+rip_relative = true
+rip_offset = 14
+
+[[signatures]]
+name = "PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable"
+relative = false
+extra = 0
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
+#    Level::_subTick
+# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each with r8 = a std::function whose
+#    _Func_impl_no_alloc vftable is lea'd just before; this is the first call, after the gamerule check
+#    `imul eax, eax, 0x8AF8AF8B; cmp eax, 0x12`
+# 3. the pattern is unique in the 1.26.70 and 1.26.65 exes
+# 4. confirm the vftable sits right after the check-pairs one and its _Do_call (slot +0x10) does not call
+#    _shouldSendPositionPacket
+# 5. confirm vs 1.26.65: the same lea's slot +0x18 returns the type descriptor
+#    ".?AV<lambda_12>@?0??sendPacketsHidingAllPlayers@PlayerLocationSender@@..."
+# vftable lea before the first _forEachClientPlayerPair call in Level::_subTick
+pattern = "48 83 C2 ? 48 8D 0D ? ? ? ? 48 89 8D ? ? ? ? 48 89 85"
+rip_relative = true
+rip_offset = 7
+
+[[signatures]]
 name = "?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z"
 relative = false
 extra = 0

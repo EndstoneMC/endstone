@@ -157,6 +157,46 @@ extra = 0
 pattern = "41 80 78 ? 01 75 ? 45 0F B6 48 ? 41 F6 D1"
 
 [[signatures]]
+name = "PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable"
+relative = false
+extra = 0
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
+#    Level::_subTick
+# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each passing in rdx a std::function whose
+#    __func vtable address point is lea'd into rcx just before; this is the second call, right after a direct
+#    call taking the same sender and users vector (0xcae4ed0 in 1.26.70)
+# 3. _forEachClientPlayerPair has two more callers, byte-identical out-of-line wrappers that lea the same two
+#    vtables, so the pattern takes the _subTick site; it is unique in the 1.26.70 and 1.26.65 binaries
+# 4. confirm the vtable has 7 slots (no RTTI in 1.26.70) and its operator() (slot 6) calls
+#    _shouldSendPositionPacket twice
+# 5. confirm vs 1.26.65: the same lea's vtable has the typeinfo name
+#    "NSt3__110__function6__funcIZN20PlayerLocationSender35checkPlayerPairsAndMaybeSendPackets..."
+# vtable lea before the second _forEachClientPlayerPair call in Level::_subTick
+pattern = "48 8B 85 ? ? ? ? 48 83 C6 ? 48 8D 0D ? ? ? ? 48 89 4C 24"
+rip_relative = true
+rip_offset = 14
+
+[[signatures]]
+name = "PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable"
+relative = false
+extra = 0
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 73 75 62 74 69 63 6B 00" = "Level - subtick\0"; its one xref is in
+#    Level::_subTick
+# 2. _subTick makes two direct calls to _forEachClientPlayerPair, each passing in rdx a std::function whose
+#    __func vtable address point is lea'd into rcx just before; this is the first call, after the gamerule
+#    check `imul eax, eax, 0xEEEEEEEF; cmp eax, 0x12`
+# 3. _forEachClientPlayerPair has two more callers, byte-identical out-of-line wrappers that lea the same two
+#    vtables, so the pattern takes the _subTick site; it is unique in the 1.26.70 and 1.26.65 binaries
+# 4. confirm the vtable has 7 slots (no RTTI in 1.26.70), sits right after the check-pairs one, and its
+#    operator() (slot 6) does not call _shouldSendPositionPacket
+# 5. confirm vs 1.26.65: the same lea's vtable has the typeinfo name
+#    "NSt3__110__function6__funcIZN20PlayerLocationSender27sendPacketsHidingAllPlayers..."
+# vtable lea before the first _forEachClientPlayerPair call in Level::_subTick
+pattern = "48 8B B5 ? ? ? ? 48 83 C6 ? 48 8D 0D ? ? ? ? 48 89 4C 24"
+rip_relative = true
+rip_offset = 14
+
+[[signatures]]
 name = "_ZN17PlayerTickManager23processPlayerNetworkingERK4Tick"
 relative = false
 extra = 0

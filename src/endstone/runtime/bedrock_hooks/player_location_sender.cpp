@@ -16,15 +16,15 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <functional>
 #include <optional>
-#include <string_view>
-#include <typeinfo>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/entity/components/player_component.h"
+#include "bedrock/symbol.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
 #include "bedrock/world/level/level.h"
@@ -40,17 +40,27 @@ enum class PairAction : std::uint8_t {
     HideAll,
 };
 
-PairAction classify(const std::type_info &type)
+PairAction classify(
+    const std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> &action)
 {
+    static const auto *check_pairs =
+        BEDROCK_VAR(const void *, "PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable");
+    static const auto *hide_all =
+        BEDROCK_VAR(const void *, "PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable");
+
 #ifdef _WIN32
-    const std::string_view name = type.raw_name();
+    const auto *callable = reinterpret_cast<void *const *>(&action)[7];
 #else
-    const std::string_view name = type.name();
+    const auto *callable = reinterpret_cast<void *const *>(&action)[4];
 #endif
-    if (name.find("checkPlayerPairsAndMaybeSendPackets") != std::string_view::npos) {
+    if (!callable) {
+        return PairAction::Other;
+    }
+    const auto *vtable = *static_cast<void *const *>(callable);
+    if (vtable == check_pairs) {
         return PairAction::CheckPairs;
     }
-    if (name.find("sendPacketsHidingAllPlayers") != std::string_view::npos) {
+    if (vtable == hide_all) {
         return PairAction::HideAll;
     }
     return PairAction::Other;
@@ -147,7 +157,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
 {
     // #blameMojang - vanilla looks each pair up in a flat map ordered by a hash it recomputes on every probe.
-    const auto kind = action ? classify(action.target_type()) : PairAction::Other;
+    const auto kind = classify(action);
     if (kind == PairAction::Other) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
                                     std::move(action));

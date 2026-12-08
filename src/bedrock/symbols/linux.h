@@ -11,13 +11,15 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 69426632},
     {"DBChunkStorage::_hasChunk::cache_cap", 222811386},
     {"Enchant::mEnchants", 267987824},
     {"LevelChunk::tickImpl::seed", 266253344},
     {"MinecraftWorkerPool::ASYNC", 268367536},
+    {"PlayerLocationSender::checkPlayerPairsAndMaybeSendPackets::action_vtable", 264865904},
+    {"PlayerLocationSender::sendPacketsHidingAllPlayers::action_vtable", 264865976},
     {"getI18n::result", 266978360},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 191940448},
