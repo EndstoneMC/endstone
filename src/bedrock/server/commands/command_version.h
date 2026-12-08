@@ -24,7 +24,9 @@ enum class CurrentCmdVersion : std::int32_t {
     RedstoneCircuitStateChangeFix = 53,
     TimeCommandPreventNegativeTime = 54,
     TimeCommandClocksRelease = 55,
-    Latest = 55,
+    GameTestRunSetMultiTag = 56,
+    SameActorBlockReplacementRetainsItemsFix = 57,
+    Latest = 57,
 };
 
 struct CommandVersion {

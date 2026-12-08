@@ -91,7 +91,7 @@ struct PlayerAuthInputPacketPayload {
         SneakReleasedRaw = 62,
         SneakPressedRaw = 63,
         SneakCurrentRaw = 64,
-        InternalUpdate = 65,
+        SwapOffhand = 65,
         INPUT_NUM = 66,
     };
 

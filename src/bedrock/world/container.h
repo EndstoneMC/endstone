@@ -103,6 +103,7 @@ enum class ContainerType : std::int8_t {
     CRAFTER = 36,
     DATA_DRIVEN_CONTAINER = 37,
     DISC_PRESS = 38,
+    VIRTUAL_CONTAINER = 39,
 };
 
 class Container {

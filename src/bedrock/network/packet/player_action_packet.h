@@ -59,7 +59,7 @@ enum class PlayerActionType : int {
     StopFlying = 35,
     DEPRECATED_ClientAckServerData = 36,
     StartUsingItem = 37,
-    InternalUpdate = 38,
+    SwapOffhand = 38,
     Count = 39,
 };
 
