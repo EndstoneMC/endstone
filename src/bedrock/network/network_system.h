@@ -64,6 +64,7 @@ private:
     ENDSTONE_HOOK bool onNewIncomingConnection(const NetworkIdentifier &id, std::shared_ptr<NetworkPeer> &&peer,
                                                std::optional<WebKey> web_key) override;  // Endstone: hook
     void _sendInternal(const NetworkIdentifier &id, const Packet &packet, const std::string &data);
+    // TODO(fixme): check the name
     gsl::not_null<std::unique_ptr<
         Bedrock::PubSub::Publisher<void(const Json::Value &), Bedrock::PubSub::ThreadModel::MultiThreaded,
                                    Bedrock::PubSub::ReturnPolicyType::Aggregate>>>

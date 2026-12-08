@@ -58,7 +58,18 @@ private:
     // TODO(fixme): check the name
     std::uint64_t unknown0_;
     // TODO(fixme): check the name
-    std::optional<std::array<std::uint64_t, 3>> unknown1_;
+    struct Unknown1 {
+        // TODO(fixme): check the name
+        std::uint64_t id;
+        // TODO(fixme): check the name
+        ContainerID container_id;
+        // TODO(fixme): check the name
+        std::uint32_t state;
+        // TODO(fixme): check the name
+        std::optional<std::uint8_t> close_reason;
+    };
+    // TODO(fixme): check the name
+    std::optional<Unknown1> unknown1_;
     uint32_t max_chunk_radius_;
     bool is_initial_player_load_happening_;
     bool is_teacher_;
