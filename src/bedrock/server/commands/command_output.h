@@ -15,10 +15,12 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/server/commands/command_property_bag.h"
 
 enum class CommandOutputMessageType {
@@ -46,7 +48,9 @@ private:
     CommandOutputMessageType type_;    // +0
     std::string message_id_;           // +8
     std::vector<std::string> params_;  // +40
+    std::optional<std::string> raw_message_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(CommandOutputMessage, 104, 88);
 
 class CommandOutputParameter {
 public:
