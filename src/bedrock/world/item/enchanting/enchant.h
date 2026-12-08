@@ -15,9 +15,12 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 #include <string>
-#include <string_view>
+#include <unordered_map>
+#include <vector>
 
+#include "bedrock/core/string/string_hash.h"
 #include "bedrock/world/actor/actor_damage_source.h"
 #include "bedrock/world/item/item_instance.h"
 
@@ -133,16 +136,46 @@ public:
         Available = 1,
     };
 
-    Enchant(EnchantmentType, Frequency, std::string_view, std::string_view, VillagerTrading, int, int);
-    Enchant(EnchantmentType, Frequency, std::string_view, std::string_view, std::string_view, VillagerTrading, int,
-            int);
+    // TODO(fixme): check the name
+    struct Definition {
+        // TODO(fixme): check the name
+        EnchantmentType enchant_type;
+        // TODO(fixme): check the name
+        Frequency frequency;
+        // TODO(fixme): check the name
+        int max_level;
+        // TODO(fixme): check the name
+        int min_cost;
+        // TODO(fixme): check the name
+        int min_cost_per_level;
+        // TODO(fixme): check the name
+        int max_cost;
+        // TODO(fixme): check the name
+        int max_cost_per_level;
+        // TODO(fixme): check the name
+        VillagerTrading villager_trading;
+        // TODO(fixme): check the name
+        int primary_slots;
+        // TODO(fixme): check the name
+        int secondary_slots;
+        // TODO(fixme): check the name
+        bool is_treasure_only;
+        // TODO(fixme): check the name
+        bool is_discoverable;
+    };
+
+    // TODO(fixme): check the name
+    struct Registry {
+        // TODO(fixme): check the name
+        std::vector<std::unique_ptr<Enchant>> enchants;
+        // TODO(fixme): check the name
+        std::unordered_map<HashedString, EnchantmentType> name_to_type;
+    };
+
+    Enchant(HashedString, HashedString, std::string, Definition);
 
     virtual ~Enchant();
     [[nodiscard]] virtual bool isCompatibleWith(EnchantmentType) const = 0;
-    [[nodiscard]] virtual int getMinCost(int) const = 0;
-    [[nodiscard]] virtual int getMaxCost(int) const = 0;
-    [[nodiscard]] virtual int getMinLevel() const = 0;
-    [[nodiscard]] virtual int getMaxLevel() const = 0;
     [[nodiscard]] virtual int getDamageProtection(int, const ActorDamageSource &) const = 0;
     [[nodiscard]] virtual float getAfterBreachArmorFraction(int, float) const = 0;
     [[nodiscard]] virtual float getDamageBonus(int, const Actor &, const Actor &) const = 0;
@@ -152,13 +185,10 @@ public:
     virtual void doPostHurt(ItemInstance &, Actor &, Actor &, int) const = 0;
     [[nodiscard]] virtual bool isMeleeDamageEnchant() const = 0;
     [[nodiscard]] virtual bool isProtectionEnchant() const = 0;
-    [[nodiscard]] virtual bool isTreasureOnly() const = 0;
-    [[nodiscard]] virtual bool isDiscoverable() const = 0;
 
-private:
-    [[nodiscard]] virtual bool _isValidEnchantmentTypeForCategory(EnchantmentType) const = 0;
-
-public:
+    // TODO(fixme): check the name
+    [[nodiscard]] int getMinLevel() const;
+    [[nodiscard]] int getMaxLevel() const;
     Frequency getFrequency() const;
     bool canEnchant(const ItemInstance &, bool) const;
     bool canEnchant(int slot, bool allow_non_vanilla) const;
@@ -181,17 +211,16 @@ public:
     static const std::vector<std::unique_ptr<Enchant>> &getEnchants();  // Endstone
 
 protected:
-    const EnchantmentType enchant_type_;
-    const Frequency frequency_;
-    const bool is_available_in_villager_trading_;
-    const int primary_slots_;
-    const int secondary_slots_;
     const int compatibility_;
 
 private:
     const std::string description_;
     const HashedString string_id_;
     const HashedString script_string_id_;
+    // TODO(fixme): check the name
+    const Definition definition_;
     bool is_disabled_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(Enchant, 168, 144);
+BEDROCK_STATIC_ASSERT_SIZE(Enchant::Definition, 44, 44);
+BEDROCK_STATIC_ASSERT_SIZE(Enchant::Registry, 88, 64);
+BEDROCK_STATIC_ASSERT_SIZE(Enchant, 208, 184);
