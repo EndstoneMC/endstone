@@ -30,7 +30,6 @@ int ServerNetworkHandler::getMaxNumPlayers() const
 
 int ServerNetworkHandler::setMaxNumPlayers(int max_players)
 {
-
     auto result = 0;
     if (max_players <= SharedConstants::NetworkDefaultMaxConnections) {
         // TODO:
@@ -48,7 +47,6 @@ int ServerNetworkHandler::setMaxNumPlayers(int max_players)
     if (max_num_players_ != max_players) {
         max_num_players_ = max_players;
         updateServerAnnouncement();
-        app_.onNetworkMaxPlayersChanged(max_num_players_);
     }
     return result;
 }

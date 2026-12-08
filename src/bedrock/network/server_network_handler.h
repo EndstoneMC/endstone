@@ -99,6 +99,7 @@ private:
                                    SubClientConnectionRequest const &connection_request,
                                    const PlayerAuthenticationInfo &player_info, SubClientId subid);
     [[nodiscard]] bool _isServerTextEnabled(ServerTextEvent const &) const;
+    [[nodiscard]] int _getActiveAndInProgressPlayerCount(mce::UUID exclude_player) const;
 
 protected:
     class Client {
@@ -125,7 +126,8 @@ protected:
     std::unordered_map<NetworkIdentifier, std::unique_ptr<Client>> clients_;  // +88
 
 private:
-    GameCallbacks &callbacks_;  // +152
+    // TODO(fixme): check the name
+    std::optional<std::uint8_t> unknown_optional_;
     Bedrock::NonOwnerPointer<ILevel> level_;
     ServerPlayerLoader player_loader_;  // +184
     ServerNetworkSystem &network_;      // +208
@@ -138,12 +140,11 @@ private:
     PermissionsFile *permissions_file_;
     DenyList server_deny_list_;
     NetworkServerConfig network_server_config_;
-    std::shared_ptr<ScriptPackSettingsCache> pack_settings_cache_;
+    Bedrock::NotNullNonOwnerPtr<ScriptPackSettingsCache> pack_settings_cache_;
     bool has_displayed_pack_errors_;
     NetworkIdentifier my_id_;
     int max_chunk_radius_;
     MinecraftCommands &minecraft_commands_;
-    IMinecraftApp &app_;
     Bedrock::NonOwnerPointer<TextFilteringProcessor> text_filtering_processor_;
     std::unique_ptr<ClientBlobCache::Server::ActiveTransfersManager> client_cache_manager_;
     std::unordered_map<NetworkIdentifierWithSubId, Json::Value> server_storage_for_clients_connecting_attempt_;
@@ -158,8 +159,6 @@ private:
     std::vector<mce::UUID> known_emote_piece_ids_;
     std::unordered_map<std::uint64_t, std::unordered_map<std::string, std::shared_ptr<ResourcePackFileUploadManager>>>
         resource_upload_managers_;
-    gsl::not_null<std::shared_ptr<Bedrock::Threading::SharedAsync<void>>> previous_upload_;
-    gsl::not_null<std::unique_ptr<ResourcePackPathLifetimeHelpers::ResourcePackPathCache>> resource_pack_path_cache_;
     gsl::not_null<std::unique_ptr<ServerConnectionAuthValidator>> connection_auth_validator_;
     gsl::not_null<std::unique_ptr<TaskGroup>> network_task_group_;
     gsl::not_null<std::unique_ptr<AsyncJoinTaskManager>> async_join_task_manager_;
