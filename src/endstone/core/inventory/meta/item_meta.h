@@ -275,8 +275,11 @@ private:
         tag.forEachCompoundTag([&](const ::CompoundTag &enchant_tag) {
             auto type = enchant_tag.getShort("id");
             auto lvl = enchant_tag.getShort("lvl") & 0xffff;
-            if (const auto *ench = Enchantment::get(EnchantmentId::minecraft(
-                    Enchant::getEnchant(static_cast<EnchantmentType>(type))->getStringId().getString()))) {
+            const auto *enchant = Enchant::getEnchant(static_cast<EnchantmentType>(type));
+            if (!enchant) {
+                return;
+            }
+            if (const auto *ench = Enchantment::get(EnchantmentId::minecraft(enchant->getStringId().getString()))) {
                 enchantments[std::string(ench->getId())] = lvl;
             }
         });
