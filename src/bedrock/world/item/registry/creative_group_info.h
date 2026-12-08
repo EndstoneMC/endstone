@@ -29,7 +29,7 @@ public:
     CreativeGroupInfo(CreativeItemRegistryPtr, SharedTypes::CreativeItemCategory, std::uint32_t);
 
     CreativeItemGroupCategoryPtr getGroupCategory();
-    const std::string &getName() const;
+    std::string getName() const;
     const ItemInstance &getIcon() const;
     SharedTypes::CreativeItemCategory getCreativeCategory() const;
     std::uint32_t getIndex() const;

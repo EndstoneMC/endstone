@@ -41,9 +41,9 @@ const std::string &ActorDefinitionIdentifier::getInitEvent() const
     return init_event_;
 }
 
-const std::string &ActorDefinitionIdentifier::getCanonicalName() const
+std::string ActorDefinitionIdentifier::getCanonicalName() const
 {
-    return canonical_name_.getString();
+    return std::string(canonical_name_.getString());
 }
 
 const HashedString &ActorDefinitionIdentifier::getCanonicalHash() const
@@ -66,7 +66,7 @@ void ActorDefinitionIdentifier::_initialize()
     if (canonical_name_.empty()) {
         canonical_name_ = namespace_ + NAMESPACE_SEPARATOR + identifier_;
     }
-    full_name_ = canonical_name_.getString() + EVENT_BEGIN + init_event_ + EVENT_END;
+    full_name_ = std::string(canonical_name_.getString()) + EVENT_BEGIN + init_event_ + EVENT_END;
 }
 
 void ActorDefinitionIdentifier::_extractIdentifier(const std::string &name, ActorDefinitionIdentifier &id)

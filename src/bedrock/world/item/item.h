@@ -208,7 +208,7 @@ public:
     bool operator==(const Item &other) const;
     bool operator!=(const Item &other) const;
     [[nodiscard]] std::int16_t getId() const;
-    [[nodiscard]] const std::string &getFullItemName() const;
+    [[nodiscard]] std::string getFullItemName() const;
     [[nodiscard]] const HashedString &getFullNameHash() const;
     [[nodiscard]] std::string getSerializedName() const;
     [[nodiscard]] const BaseGameVersion &getRequiredBaseGameVersion() const;

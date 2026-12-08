@@ -34,9 +34,9 @@ std::int16_t Item::getId() const
     return id_;
 }
 
-const std::string &Item::getFullItemName() const
+std::string Item::getFullItemName() const
 {
-    return full_name_.getString();
+    return std::string(full_name_.getString());
 }
 
 const HashedString &Item::getFullNameHash() const

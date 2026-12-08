@@ -29,7 +29,7 @@ public:
     [[nodiscard]] const std::string &getNamespace() const;
     [[nodiscard]] const std::string &getIdentifier() const;
     [[nodiscard]] const std::string &getInitEvent() const;
-    [[nodiscard]] const std::string &getCanonicalName() const;
+    [[nodiscard]] std::string getCanonicalName() const;
     [[nodiscard]] const HashedString &getCanonicalHash() const;
     [[nodiscard]] const std::string &getFullName() const;
     [[nodiscard]] bool isVanilla() const;

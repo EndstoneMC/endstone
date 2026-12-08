@@ -39,7 +39,7 @@ public:
 
     virtual ~Biome() = 0;
 
-    [[nodiscard]] const std::string &getFullName() const { return hash.getString(); }
+    [[nodiscard]] std::string getFullName() const { return std::string(hash.getString()); }
 
     [[nodiscard]] const std::string getNameWithoutNamespace() const;
 

@@ -118,9 +118,9 @@ const std::string &BlockType::getDescriptionId() const
     return description_id;
 }
 
-const std::string &BlockType::getRawNameId() const
+std::string BlockType::getRawNameId() const
 {
-    return name_info_.raw_name.getString();
+    return std::string(name_info_.raw_name.getString());
 }
 
 const std::string &BlockType::getNamespace() const
