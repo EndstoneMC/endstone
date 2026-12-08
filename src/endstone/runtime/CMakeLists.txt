@@ -3,11 +3,13 @@ project(endstone_runtime LANGUAGES CXX)
 
 set(PYBIND11_FINDPYTHON ON)
 find_package(pybind11 CONFIG REQUIRED)
+find_package(fmt CONFIG REQUIRED)
 find_package(funchook CONFIG REQUIRED)
 find_package(tomlplusplus REQUIRED)
 
 add_library(endstone_runtime SHARED
         bedrock_hooks/actor.cpp
+        bedrock_hooks/bedrock_event_logger.cpp
         bedrock_hooks/campfire_block_actor.cpp
         bedrock_hooks/circuit_scene_graph.cpp
         bedrock_hooks/console_input_reader.cpp
@@ -61,7 +63,7 @@ add_library(endstone_runtime SHARED
 add_library(endstone::runtime ALIAS endstone_runtime)
 set_target_properties(endstone_runtime PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 set_target_properties(endstone_runtime PROPERTIES COMPILE_WARNING_AS_ERROR ON)
-target_link_libraries(endstone_runtime PRIVATE endstone::core funchook::funchook pybind11::embed tomlplusplus::tomlplusplus)
+target_link_libraries(endstone_runtime PRIVATE endstone::core fmt::fmt-header-only funchook::funchook pybind11::embed tomlplusplus::tomlplusplus)
 if (MSVC)
     target_link_libraries(endstone_runtime PRIVATE dbghelp.lib ws2_32.lib)
     target_link_options(endstone_runtime PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
