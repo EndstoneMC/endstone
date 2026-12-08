@@ -26,13 +26,15 @@ pattern = "49 81 7F ? 0F 27 00 00 76"
 name = "_ZN21ChunkBuildOrderPolicy16updateInfluencesEv"
 relative = false
 extra = 0
-# 1. find bytes "32 31 43 68 75 6E 6B 42 75 69 6C 64 4F 72 64 65 72 50 6F 6C 69 63 79 00" =
-#    "21ChunkBuildOrderPolicy\0" (the RTTI name) and walk type_info to the vtable address point
-# 2. updateInfluences is slot 7 (+0x38): D1, D0, getChunkRebuildPriority, registerForUpdates,
+# 1. find bytes "41 20 74 61 73 6B 20 67 72 6F 75 70 20 66 6F 72 20 4C 65 76 65 6C 43 68 75 6E 6B 20 67 65 6E 65 72
+#    61 74 69 6F 6E 00" = "A task group for LevelChunk generation\0" (one copy, one xref by a whole-.text rip-ref scan)
+# 2. the function holding that xref (~0x146f bytes on 1.26.70) leas exactly one 8-slot vtable address point, from the
+#    inlined ChunkBuildOrderPolicy ctor; 1.26.70 has no RTTI, so its header is a zero offset_to_top and a null typeinfo
+# 3. updateInfluences is slot 7 (+0x38): D1, D0, getChunkRebuildPriority, registerForUpdates,
 #    unregisterForUpdates, setPlayerInfluence, setTickingAreaInfluence, updateInfluences
-# 3. confirm the body: copies the influence map (singly-linked list from this+0x18) into a fresh vector of
+# 4. confirm the body: copies the influence map (singly-linked list from this+0x18) into a fresh vector of
 #    24-byte entries, then swaps it in under a SpinLock that yields after 3000 spins
-# 4. confirm vs the old named DB
+# 5. confirm vs 1.26.65: the same vtable is reached from the RTTI name "21ChunkBuildOrderPolicy\0"
 # function prologue
 pattern = "41 57 41 56 41 55 41 54 53 48 83 EC 40 48 89 FB 0F 57 C0 0F 29 04 24 48 C7 44 24 10 00 00 00 00 4C 8B 7F 18"
 
@@ -100,11 +102,14 @@ rip_offset = 13
 name = "_ZNK5Level20getActivePlayerCountEv"
 relative = false
 extra = 0
-# 1. find bytes "31 31 53 65 72 76 65 72 4C 65 76 65 6C 00" = "11ServerLevel\0" (the RTTI name) and walk to its vtable as
-#    for Dimension::forEachPlayer; getActivePlayerCount is slot 221 (+0x6e8)
-# 2. confirm the body: loads the GameplayUserManager from this+0x418 and calls its forEachActivePlayer variant that
+# 1. find bytes "4C 65 76 65 6C 20 43 68 75 6E 6B 20 53 61 76 65 00" = "Level Chunk Save\0" (one copy, two xrefs by a
+#    whole-.text rip-ref scan); the larger function (~0xc107 bytes on 1.26.70) is Level::Level
+# 2. Level::Level leas exactly one 415-slot vtable address point, Level's (no RTTI in 1.26.70: a zero offset_to_top and
+#    a null typeinfo); ServerLevel's vtable has the same slot here
+# 3. getActivePlayerCount is slot 222 (+0x6f0) on 1.26.70; the 1.26.65 recipe had slot 221 (+0x6e8)
+# 4. confirm the body: loads the GameplayUserManager from this+0x418 and calls its forEachActivePlayer variant that
 #    passes include_removed = true (`mov esi, 1` before Player::tryGetFromEntity) with a counting std::function
-# 3. confirm vs the old named DB
+# 5. confirm vs 1.26.65: the vtable is the one the RTTI name "11ServerLevel\0" leads to
 # function prologue
 pattern = "41 56 53 48 83 EC 48 48 8B BF ? ? ? ? 48 C7 44 24 08 00 00 00 00 48 8D 05"
 
@@ -184,24 +189,33 @@ pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
 name = "_ZN14ServerWaypoint6updateERK6Player"
 relative = false
 extra = 0
-# 1. find the RTTI name "14ServerWaypoint"; update is slot 9 (+0x48) of its vtable
-# 2. cross-check: slot 9 of the "20ServerEntityWaypoint" vtable (ServerEntityWaypoint::update) ends with a `jmp`
-#    to it
-# 3. confirm the body: it walks the texture vector at this+0x60 in 0x30-byte steps comparing cvtsi2ss bounds with
+# 1. find bytes "74 65 78 74 75 72 65 73 2F 75 69 2F 6C 6F 63 61 74 6F 72 5F 62 61 72 5F 64 6F 74 5F 30 00" =
+#    "textures/ui/locator_bar_dot_0\0" (one copy, two xrefs by a whole-.text rip-ref scan); the
+#    ~0x10e8-byte function holding one is VanillaWaypointManager::update
+# 2. it leas three 12-slot vtable address points in turn (the inlined player waypoint ctor); no RTTI in 1.26.70
+# 3. update is slot 9 (+0x48) of the first; slot 9 of the other two is a ~0xa74-byte override whose call to this
+#    function is its only direct caller
+# 4. confirm the body: it walks the texture vector at this+0x60 in 0x30-byte steps comparing cvtsi2ss bounds with
 #    the viewer distance, then calls the virtual at +0x58 (calculateIsVisible)
+# 5. confirm vs 1.26.65: the three vtables carry the RTTI names "14ServerWaypoint", "20ServerEntityWaypoint" and
+#    "20ServerPlayerWaypoint"
+# function prologue
 pattern = "55 41 57 41 56 41 54 53 48 83 EC 60 49 89 F6 48 89 FB 4C 8B 67 60 48 8B 47 68"
 
 [[signatures]]
 name = "_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb"
 relative = false
 extra = 0
-# 1. find the RTTI names "14ServerWaypoint", "20ServerEntityWaypoint" and "20ServerPlayerWaypoint"; the function
-#    that leas all three vtable address points in turn (the inlined player waypoint constructor) and calls
-#    ServerWaypointGroup::getAllHandlesWithActorID is VanillaWaypointManager::update
-# 2. confirm: its only caller is ServerPlayer::normalTick, which passes ecx = (gamerule 17 == 1) and calls
+# 1. find bytes "74 65 78 74 75 72 65 73 2F 75 69 2F 6C 6F 63 61 74 6F 72 5F 62 61 72 5F 64 6F 74 5F 30 00" =
+#    "textures/ui/locator_bar_dot_0\0" (one copy, two xrefs by a whole-.text rip-ref scan); the
+#    target is the larger function (~0x10e8 bytes on 1.26.70), the other is ~0x1a8 bytes
+# 2. it leas three 12-slot vtable address points in turn, the inlined player waypoint constructor
+# 3. confirm: its only caller is ServerPlayer::normalTick, which passes ecx = (gamerule 17 == 1) and calls
 #    ServerLocatorBar::update next; the body compares that flag with byte [rdi+0x10] and calls the Level virtuals
 #    at +0xA00 (getPlayerList) and +0x1F8 (fetchEntity)
-# 3. confirm vs the Windows twin
+# 4. confirm vs 1.26.65: the three vtables carry the RTTI names "14ServerWaypoint", "20ServerEntityWaypoint" and
+#    "20ServerPlayerWaypoint"; confirm vs the Windows twin
+# function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F5 48 89 FD 38 4F ?"
 
 [[signatures]]
@@ -327,14 +341,15 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 D5 49 89 F6 48 89 F
 name = "_ZN17CircuitSceneGraph6updateEP11BlockSource"
 relative = false
 extra = 0
-# 1. find the typeinfo name "21PoweredBlockComponent\0"; the typeinfo whose name pointer relocates to it is
-#    _ZTI21PoweredBlockComponent, and the vtable whose slot -1 relocates to that typeinfo is
-#    _ZTV21PoweredBlockComponent
-# 2. three functions lea the vtable address point: two small ones (~0x69, ~0x1f5) and
-#    CircuitSceneGraph::update, the huge one (~0x683e) that inlines the whole remove/add/relationship pass
-# 3. confirm update: CircuitSystem::updateDependencies (~0x16) calls it on this+8 and then clears the bool at
-#    +0x128, and update's head walks mPendingRemoves at this+0xf0/0xf8
-# 4. confirm vs the old named DB
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 74 69 63 6B 20 72 65 64 73 74 6F 6E 65 00" = "Level - tick redstone\0" (one
+#    copy, one xref by a whole-.text rip-ref scan); it sits in Level::_subTick
+# 2. _subTick leas nine 7-slot std::function __func vtables; one's operator() (slot 6) is a 0x2b-byte function that
+#    calls its argument's vtable +0x70, then calls this function on [arg+0x1d0]+8 and clears byte +0x128 of
+#    [arg+0x1d0]
+# 3. the target has exactly two direct callers, that operator() and CircuitSystem::updateDependencies (0x16 bytes:
+#    `add rdi, 8`, the call, then `mov byte [rbx+0x128], 0`); update's head walks mPendingRemoves at this+0xf0/0xf8
+# 4. confirm vs 1.26.65: three functions lea the vtable the typeinfo name "21PoweredBlockComponent\0" leads to, two
+#    small ones (~0x69, ~0x1f5) and this function
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 B4 24 ? ? ? ? 49 89 FF 4C 8B A7"
 
@@ -431,11 +446,14 @@ rip_offset = 1
 name = "_ZNK15CommandRegistry26serializeAvailableCommandsEv"
 relative = false
 extra = 0
-# 1. AvailableCommandsPacket's vtable is RTTI-named `_ZTV23AvailableCommandsPacket`
-# 2. xref its address point (`_ZTV23AvailableCommandsPacket + 0x10`): the code xrefs are the packet's
-#    ctors/dtor plus the functions that build it inline; serializeAvailableCommands is the large builder that
-#    constructs an AvailableCommandsPacket and returns it (not the tiny ctor/dtor/getName)
-# 3. confirm vs the old named DB
+# 1. find bytes "41 76 61 69 6C 61 62 6C 65 43 6F 6D 6D 61 6E 64 73 50 61 63 6B 65 74 00" = "AvailableCommandsPacket\0"
+#    (one copy, two xrefs); one is the 13-byte getName, slot 3 of the packet's 18-slot vtable (no RTTI in 1.26.70:
+#    a zero offset_to_top and a null typeinfo)
+# 2. eleven functions lea that vtable's address point; serializeAvailableCommands is the ~0x1c97-byte builder that
+#    constructs the packet and returns it, called directly by two of the others (~0x154 and ~0x1e6f bytes)
+# 3. the pattern is the call in the ~0x154-byte caller; it is unique on 1.26.70 by a whole-.text scan
+# 4. confirm vs 1.26.65: the vtable is `_ZTV23AvailableCommandsPacket`
+# call to it from the ~0x154-byte caller
 pattern = "E8 ? ? ? ? ? ? ? 4C 89 FF 48 89 DE 4C 89 E2 31 C9"
 rip_relative = true
 rip_offset = 1
@@ -486,11 +504,14 @@ rip_offset = 1
 name = "_ZN9Explosion7explodeER7IRandom"
 relative = false
 extra = 0
-# 1. Level's vtable is RTTI-named `_ZTV5Level`; it declares two adjacent explode virtuals - the full-param one
-#    and the tiny Level::explode(Explosion&) - read their slot indices in the old named DB
-# 2. step into the tiny Level::explode(Explosion&): it bails on client-side, gets the IRandom, then tail-calls
-#    Explosion::explode(explosion, random) - that call is the target
-# 3. confirm vs the old named DB (member of Explosion, takes IRandom&, returns bool)
+# 1. find bytes "4C 65 76 65 6C 20 43 68 75 6E 6B 20 53 61 76 65 00" = "Level Chunk Save\0" (one copy, two xrefs by a
+#    whole-.text rip-ref scan); the larger function (~0xc107 bytes on 1.26.70) is Level::Level, which leas exactly
+#    one 415-slot vtable address point, Level's (no RTTI in 1.26.70)
+# 2. slots 122 and 123 are the two adjacent explode virtuals: the full-param one (~0x18b bytes) and the 0x25-byte
+#    Level::explode(Explosion&); both call Explosion::explode, its only two direct callers
+# 3. the pattern is the call in the full-param one; it is unique on 1.26.70 by a whole-.text scan
+# 4. confirm vs 1.26.65: the same slots of `_ZTV5Level` (member of Explosion, takes IRandom&, returns bool)
+# call to it from the full-param Level::explode
 pattern = "E8 ? ? ? ? 89 C3 48 8B 7C 24 ? 48 85 FF 74 ? 66 66 66 66 66 2E 0F 1F 84 00"
 rip_relative = true
 rip_offset = 1
@@ -515,10 +536,14 @@ pattern = "48 8B 8F ? ? ? ? F3 0F 10 8F ? ? ? ? 48 85 C9"
 name = "_ZNK4Item12readUserDataER13ItemStackBaseR10IDataInputR20ReadOnlyBinaryStream"
 relative = false
 extra = 0
-# 1. Item's vtable is RTTI-named `_ZTV4Item`
-# 2. read readUserData's slot index in `_ZTV4Item` in the old named DB and take the same slot in the new
-#    vtable (it tail-calls _loadBlocksForCanPlaceOnCanDestroy)
-# 3. confirm vs the old named DB
+# 1. find bytes "49 74 65 6D 20 27 63 6F 6D 70 6F 6E 65 6E 74 73 27 20 73 68 6F 75 6C 64 20 62 65 20 61 20 6A 73 6F
+#    6E 20 6F 62 6A 65 63 74 00" = "Item 'components' should be a json object\0" (one copy, one xref); the function
+#    holding it is slot 2 of 109 item vtables on 1.26.70 (no RTTI: a zero offset_to_top and a null typeinfo)
+# 2. slot 98 (+0x310) is readUserData in 108 of them; the last overrides slot 98 with a 0x23-byte forwarder whose
+#    call to readUserData is its only direct caller and the pattern site
+# 3. confirm the body: it tail-calls _loadBlocksForCanPlaceOnCanDestroy
+# 4. confirm vs 1.26.65: the same slot of `_ZTV4Item`
+# call to it from the slot-98 forwarder
 pattern = "E8 ? ? ? ? 48 89 DF E8 ? ? ? ? 49 89 46 ? 48 83 C4"
 rip_relative = true
 rip_offset = 1
@@ -654,17 +679,17 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 49 89 CF 48 89 D3 49 89 F6 4
 name = "_ZN15MainChunkSource14getRandomChunkER6Random"
 relative = false
 extra = 0
-# 1. find bytes "31 35 4D 61 69 6E 43 68 75 6E 6B 53 6F 75 72 63 65 00" = "15MainChunkSource\0" (the RTTI name,
-#    unique); the R_X86_64_RELATIVE reloc whose addend is that string is type_info+8, and the reloc whose addend
-#    is that type_info is the vtable's type_info slot - the address point is the next qword
-# 2. getRandomChunk is slot 5 (+0x28) of that vtable: D1, D0, then ChunkSource::shutdown and isShutdownDone (tiny
-#    stubs shared by every ChunkSource vtable), getExistingChunk (a ChunkPos hash lookup with the 0x9e3779b9
-#    hash-combine on this+0x70), then getRandomChunk
+# 1. find bytes "56 49 4C 4C 41 47 45 5F 00" = "VILLAGE_\0" (one copy, three xrefs in three functions by a whole-.text
+#    rip-ref scan); the ~0x12f2-byte one leas two 42-slot vtable address points (no RTTI in 1.26.70)
+# 2. MainChunkSource's is the one whose slot 5 is ~0x109 bytes (the other's slot 5 is a 10-byte stub); getRandomChunk
+#    is that slot 5 (+0x28): D1, D0, then ChunkSource::shutdown and isShutdownDone (tiny stubs shared by every
+#    ChunkSource vtable), getExistingChunk, then getRandomChunk
 # 3. confirm by its body: sret in rdi, this in rsi; it reads the chunk map size at this+0x88 and returns an empty
 #    shared_ptr when it is 0, calls Random vtable +0x18 (nextInt(int)), walks the singly-linked node list from
 #    this+0x80 to the drawn index, locks the weak_ptr at node+0x18/+0x20 and returns the chunk only if its load
 #    state byte is >= 0xB (ChunkState::Loaded)
-# 4. confirm vs the old named DB
+# 4. confirm vs 1.26.65: the vtable is the one the RTTI name "15MainChunkSource\0" leads to
+# function prologue
 pattern = "41 56 53 50 49 89 F6 48 89 FB 48 8B B6 88 00 00 00 48 85 F6 0F 84 ? ? ? ? 48 8B 02 48 89 D7 FF 50 18 4D 8B B6 80 00 00 00"
 
 [[signatures]]
@@ -720,11 +745,14 @@ rip_offset = 1
 name = "_ZN16MinecraftPackets12createPacketE18MinecraftPacketIds"
 relative = false
 extra = 0
-# 1. AvailableCommandsPacket's vtable is RTTI-named `_ZTV23AvailableCommandsPacket`; among its address-point
-#    xrefs is the bare default ctor (??0AvailableCommandsPacket)
-# 2. the bare ctor's ONE caller is make_packet<AvailableCommandsPacket>, whose ONE caller is this function
-#    (the big MinecraftPacketIds -> packet factory switch)
-# 3. confirm vs the old named DB
+# 1. find bytes "72 65 61 64 4E 6F 48 65 61 64 65 72 20 66 61 69 6C 65 64 21 20 70 61 63 6B 65 74 49 64 3A 20 7B 7D
+#    00" = "readNoHeader failed! packetId: {}\0" (one copy, one xref); it sits in the NetworkSystem packet loop
+# 2. that function calls the factory once, `mov esi, r13d; call X; cmp qword [rsp+d], 0`; X opens `push rbx;
+#    mov rbx, rdi; cmp esi, 0x170; ja` (the packet-id bound, 0x170 on 1.26.70) and jumps through a table indexed by
+#    packet id: that is createPacket, with four direct callers
+# 3. confirm vs 1.26.65: `_ZTV23AvailableCommandsPacket`'s bare default ctor has one caller,
+#    make_packet<AvailableCommandsPacket>, whose one caller is this function
+# function prologue
 pattern = "53 48 89 FB 81 FE ? ? ? ? 77 ?"
 
 [[signatures]]
@@ -745,10 +773,13 @@ rip_offset = 3
 name = "_ZN3Mob9knockbackEP5ActorfffRK19KnockbackParameters"
 relative = false
 extra = 0
-# 1. Player's vtable is RTTI-named `_ZTV6Player`; knockback is a Mob virtual inherited into Player's vtable
-#    (Mob's own vtable is `_ZTV3Mob`)
-# 2. read knockback's slot index in `_ZTV6Player` in the old named DB and take the same slot in the new vtable
-# 3. confirm vs the old named DB (damps motion + applies knockback rules)
+# 1. find bytes "76 61 72 69 61 62 6C 65 2E 69 73 5F 70 61 70 65 72 64 6F 6C 6C 00" = "variable.is_paperdoll\0" (one
+#    copy, one xref); the function holding it is Player::Player (~0x3755 bytes on 1.26.70)
+# 2. Player::Player leas exactly one 249-slot vtable address point, Player's (no RTTI in 1.26.70)
+# 3. knockback is slot 142 (+0x470) of it, a Mob virtual shared by every Mob-derived vtable; ServerPlayer's slot 142
+#    is a 0x16-byte forwarder whose call is the target's only direct caller
+# 4. confirm vs 1.26.65: the same slot of `_ZTV6Player` (damps motion + applies knockback rules)
+# function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D7 0F 29 54 24 ? 0F 29 4C 24"
 
 [[signatures]]
@@ -770,14 +801,13 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 8C 24 ? ? ? ? 48
 name = "_ZN16PistonBlockActor4tickER11BlockSource"
 relative = false
 extra = 0
-# 1. PistonBlockActor's vtable is RTTI-named `_ZTV16PistonBlockActor`
-# 2. the RTTI slot index is NOT version-stable - it DRIFTED (the 1.26.20 slot now holds a base-class stub in
-#    1.26.32), so don't trust a stored slot. read the WHOLE vtable and pick tick as the lone huge override
-#    (~0x14xx, 0 direct callers = pure virtual) in the PistonBlockActor code cluster (near load) - by content,
-#    not slot index
+# 1. find bytes "4E 65 77 53 74 61 74 65 00" = "NewState\0" (one copy, one xref); the function holding it is
+#    PistonBlockActor::load, slot 2 of the 71-slot PistonBlockActor vtable (no RTTI in 1.26.70)
+# 2. tick is slot 43 (+0x158) of that vtable on 1.26.70, the lone huge override (~0x1519 bytes); slot indices
+#    drift between versions (the 1.26.20 slot held a base-class stub in 1.26.32), so pick it by content
 # 3. confirm tick by its body: piston state machine over PistonState 0/1/2/3, stepping mProgress by +/-0.5
 #    toward 1.0f / 0.0, building a moving-block AABB and calling _moveCollidedEntities / _spawnBlocks
-# 4. confirm vs the old named DB
+# 4. confirm vs 1.26.65: the vtable is `_ZTV16PistonBlockActor`
 # function prologue (grown to unique)
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 FB FF 47 50 49 89 F6 F6 47 54 01 74 ? 49 8B 06 4C 89 F7 48 89 DE ? ? ? ? ? ? 48 8B 03 48 89 DF 4C 89 F6 ? ? ? ? ? ? 80 63 54 FE 80 BB ? ? ? ? 01"
 
@@ -811,12 +841,14 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 D3 89 F5 49 89 FE 4
 name = "_ZN6Player15startSleepInBedERK8BlockPosbf"
 relative = false
 extra = 0
-# 1. startSleepInBed is virtual: read _ZTV6Player and take the slot DIRECTLY ABOVE stopSleepInBed
-#    (locate stopSleepInBed from its own entry) - the pair is adjacent in every version, though the
-#    absolute index drifts (204/205 in 1.26.45, 203/204 in 1.26.51)
-# 2. confirm by the argument shape: (BlockPos const&, bool, float) spills xmm0 with `movaps [rsp+N],
+# 1. find bytes "33 20 73 74 6F 70 53 6C 65 65 70 20 62 65 64 20 70 6F 73 00" = "3 stopSleep bed pos\0" (one copy,
+#    one xref); the function holding it is Player::stopSleepInBed, slot 204 of Player's 249-slot vtable on 1.26.70
+# 2. startSleepInBed is the slot directly above (203); the pair is adjacent in every version, though the absolute
+#    index drifts (204/205 in 1.26.45, 203/204 in 1.26.51)
+# 3. confirm by the argument shape: (BlockPos const&, bool, float) spills xmm0 with `movaps [rsp+N],
 #    xmm0`, keeps the bool in ebp (`mov ebp, edx`), then calls through [this+0x1d0]
-# 3. NOTE: the old "1 startSleepInBed" label string no longer exists in the binary - do not look for it
+# 4. the old "1 startSleepInBed" label string no longer exists in the binary - do not look for it
+# 5. confirm vs 1.26.65: the same pair of slots in `_ZTV6Player`
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 0F 29 84 24 ? ? ? ? 89 D5"
 
@@ -824,11 +856,15 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 0F 29 84 24 ? ? ? ? 89
 name = "_ZN6Player17completeUsingItemEv"
 relative = false
 extra = 0
-# 1. CompletedUsingItemPacket's vtable is RTTI-named `_ZTV24CompletedUsingItemPacket`
-# 2. among its address-point xrefs (ctor/dtor + builder), Player::completeUsingItem is the builder in the
-#    Player code cluster: it constructs the packet from the in-use item, sends it, and ends by calling
-#    Player::stopUsingItem
-# 3. confirm vs the old named DB (Player member, no args, returns void)
+# 1. find bytes "43 6F 6D 70 6C 65 74 65 64 55 73 69 6E 67 49 74 65 6D 50 61 63 6B 65 74 00" =
+#    "CompletedUsingItemPacket\0" (one copy, two xrefs); one is the 13-byte getName, slot 3 of the packet's 18-slot
+#    vtable (no RTTI in 1.26.70)
+# 2. eight functions lea that vtable's address point; Player::completeUsingItem is the largest (~0xc3a bytes): it
+#    constructs the packet from the in-use item, sends it, and ends by calling Player::stopUsingItem
+# 3. the pattern is the `cmp eax, 1; je` tail-jump to it in the function at 0xc5b2b10 (1.26.70); it is unique by a
+#    whole-.text scan
+# 4. confirm vs 1.26.65: the vtable is `_ZTV24CompletedUsingItemPacket` (Player member, no args, returns void)
+# je tail-jump to it
 pattern = "83 F8 01 0F 84 ? ? ? ? 85 C0 75 ? 48 8B BF "
 rip_relative = true
 rip_offset = 5
@@ -837,19 +873,26 @@ rip_offset = 5
 name = "_ZN6Player4dropERK9ItemStackb"
 relative = false
 extra = 0
-# 1. Player's vtable is RTTI-named `_ZTV6Player` (IDA: "vtable for Player")
-# 2. read drop's slot index in `_ZTV6Player` in the old named DB and take the same slot in the new vtable
-# 3. confirm vs the old named DB (player item-drop)
+# 1. find bytes "76 61 72 69 61 62 6C 65 2E 69 73 5F 70 61 70 65 72 64 6F 6C 6C 00" = "variable.is_paperdoll\0" (one
+#    copy, one xref); the function holding it is Player::Player, which leas exactly one 249-slot vtable address
+#    point, Player's (no RTTI in 1.26.70)
+# 2. drop is slot 116 (+0x3a0) of it on 1.26.70
+# 3. confirm vs 1.26.65: the same slot of `_ZTV6Player` (player item-drop)
+# function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 FB 48 8B BF ? ? ? ? 48 85 FF 0F 84 ? ? ? ? 49 89 F6 89 D5"
 
 [[signatures]]
 name = "_ZN6Player4takeER5Actorii"
 relative = false
 extra = 0
-# 1. TakeItemActorPacket's vtable is RTTI-named `_ZTV19TakeItemActorPacket`
-# 2. among its address-point xrefs, Player::take is the builder in the Player code cluster: it gets both
-#    actors' runtime ids, constructs the packet and sends it
-# 3. confirm vs the old named DB (Player member, args (Actor&, int, int))
+# 1. find bytes "54 61 6B 65 49 74 65 6D 41 63 74 6F 72 50 61 63 6B 65 74 00" = "TakeItemActorPacket\0" (one copy,
+#    two xrefs); one is the 13-byte getName, slot 3 of the packet's 18-slot vtable (no RTTI in 1.26.70)
+# 2. nine functions lea that vtable's address point; two are large builders, a ~0x177a-byte one with no direct
+#    callers and Player::take (~0x14cc bytes) with two: it gets both actors' runtime ids, constructs the packet
+#    and sends it
+# 3. the pattern is the call to it in one of those two callers (0xbde4600 on 1.26.70)
+# 4. confirm vs 1.26.65: the vtable is `_ZTV19TakeItemActorPacket` (Player member, args (Actor&, int, int))
+# call to it from one of its two callers
 pattern = "E8 ? ? ? ? 84 C0 74 ? ? ? ? 48 89 DF 5B 41 5C"
 rip_relative = true
 rip_offset = 1
@@ -974,10 +1017,14 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? 00 00 00 89 D3 49 89 FC 48 8
 name = "_ZN12ServerPlayer15changeDimensionE13DimensionType"
 relative = false
 extra = 0
-# 1. ServerPlayer's vtable is RTTI-named `_ZTV12ServerPlayer`
-# 2. read changeDimension's slot index in `_ZTV12ServerPlayer` in the old named DB and take the same slot in
-#    the new vtable
-# 3. confirm vs the old named DB (builds a ChangeDimensionRequest + requestPlayerChangeDimension)
+# 1. find bytes "50 6C 61 79 65 72 20 53 70 61 77 6E 65 64 3A 20 7B 7D 20 78 75 69 64 3A 20 7B 7D 2C 20 70 66 69 64
+#    3A 20 7B 7D 00" = "Player Spawned: {} xuid: {}, pfid: {}\0" (one copy, one xref); the function holding it is
+#    ServerPlayer::_logInitialSpawn, whose only .data.rel.ro reference is the last slot (249) of ServerPlayer's
+#    250-slot vtable (no RTTI in 1.26.70)
+# 2. changeDimension is slot 88 (+0x2c0) of that vtable on 1.26.70
+# 3. confirm vs 1.26.65: the same slot of `_ZTV12ServerPlayer` (builds a ChangeDimensionRequest +
+#    requestPlayerChangeDimension)
+# function prologue
 pattern = "53 48 83 EC ? 89 F2 48 89 FB 48 8B 4F"
 
 [[signatures]]
@@ -999,11 +1046,13 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 ? 49 89 D6
 name = "_ZN14WeatherManager13updateWeatherEfifi"
 relative = false
 extra = 0
-# 1. Level's vtable is RTTI-named `_ZTV5Level`; Level::updateWeather is a slot in it
-# 2. read updateWeather's slot index in `_ZTV5Level` in the old named DB and take the same slot in the new
-#    vtable -> a thunk that tail-jumps to WeatherManager::updateWeather
-# 3. follow the thunk's jmp to WeatherManager::updateWeather and walk to its prologue
-# 4. confirm vs the old named DB
+# 1. find bytes "4C 65 76 65 6C 20 43 68 75 6E 6B 20 53 61 76 65 00" = "Level Chunk Save\0" (one copy, two xrefs by a
+#    whole-.text rip-ref scan); the larger function (~0xc107 bytes on 1.26.70) is Level::Level, which leas exactly
+#    one 415-slot vtable address point, Level's (no RTTI in 1.26.70)
+# 2. slot 361 (+0xb48) on 1.26.70 is Level::updateWeather, a 12-byte thunk that forwards to
+#    WeatherManager::updateWeather and is its only direct caller
+# 3. confirm vs 1.26.65: the same slot of `_ZTV5Level`
+# function prologue
 pattern = "55 41 57 41 56 41 54 53 48 81 EC ? ? ? ? 89 D5 0F 29 4C 24"
 
 [[signatures]]

@@ -63,7 +63,7 @@ extra = 0
 # 2. pick the ~0xcd one that reads the level from this+0xc0, steps a vector of 0x18-byte weak refs, calls
 #    StackResultStorageEntity's ctor, Player::tryGetFromEntity(ctx, false) and Actor::getDimensionId, compares the
 #    result with this+0x1a0 and calls the function_ref ([rsi] with [rsi+8]), stopping when it returns false
-# 3. confirm it is slot 10 (+0x50) of every Dimension vtable and has no direct callers
+# 3. confirm it is slot 11 (+0x58) of every Dimension vtable (five on 1.26.70) and has no direct callers
 # 4. confirm vs the old named DB
 # function prologue
 pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 89 ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15 ? ? ? ? 48 8B 18 4C 8B 60 ? 4C 39 E3 74 ? 4C 8D 74 24 ? EB ? 0F 1F 40 ? 48 83 C3 18 4C 39 E3 74 ? 4C 89 F1 48 89 DA E8 ? ? ? ? 80 7C 24 ? 00 74 ? 4C 89 F1 31 D2"
@@ -72,8 +72,8 @@ pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ?
 name = "?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z"
 relative = false
 extra = 0
-# 1. locate Dimension::forEachPlayer (see its entry); sendPacketForEntity is slot 4 (+0x20) of the same vtables
-# 2. confirm the ~0xd2 body: clears the vector at this+0x3f0, passes a function_ref to this vtable +0x50
+# 1. locate Dimension::forEachPlayer (see its entry); sendPacketForEntity is slot 5 (+0x28) of the same vtables
+# 2. confirm the ~0xdd body: clears the vector at this+0x3f0, passes a function_ref to this vtable +0x58
 #    (forEachPlayer), then calls the level's (this+0xc0) vtable +0xa40 (getPacketSender) and that vtable +0x38
 #    (sendToClients) with the vector
 # 3. the lambda it passes skips the excluded player and players without a UserEntityIdentifierComponent, then
@@ -298,13 +298,16 @@ rip_offset = 1
 name = "?update@CircuitSceneGraph@@QEAAXPEAVBlockSource@@@Z"
 relative = false
 extra = 0
-# 1. find the RTTI type descriptor ".?AVPoweredBlockComponent@@" and follow its complete object locator to the
-#    PoweredBlockComponent vtable
-# 2. exactly two functions lea that vtable: CircuitSystem::create<PoweredBlockComponent> (~0x2aa) and
-#    CircuitSceneGraph::update, the huge one (~0x685d) that inlines the whole remove/add/relationship pass
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 74 69 63 6B 20 72 65 64 73 74 6F 6E 65 00" = "Level - tick redstone\0" (one
+#    copy, one xref by a whole-.text rip-ref scan); it sits in Level::_subTick
+# 2. _subTick leas a std::function _Func_impl vftable whose _Do_call (slot +0x10) is a 0x3a-byte function: it calls
+#    its argument's vtable +0x68, then calls this function on [arg+0x200]+8 and clears byte +0x1b8 of [arg+0x200];
+#    that call is the target's only direct caller (update is ~0x5906 bytes on 1.26.70)
 # 3. confirm update by its head walking mPendingRemoves at this+0x180/0x188, and by its relationship pass
 #    looking up mPowerAssociationMap at this+0x80 and calling removeSource through vtable slot +0x60
-# 4. confirm vs the old named DB (member, takes BlockSource*, returns void)
+# 4. the ".?AVPoweredBlockComponent@@" type descriptor older recipes started from is absent from the 1.26.65 and
+#    1.26.70 exes
+# 5. confirm vs the old named DB (member, takes BlockSource*, returns void)
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 66 44 0F 7F 9D 70 02 00 00"
 
@@ -781,12 +784,12 @@ extra = 0
 # 1. find the unique NBT key "LastProgress" (a PistonBlockActor serialization key); its lone data xref is
 #    a `lea` inside PistonBlockActor::load (the piston block-actor deserializer - reads Progress /
 #    LastProgress / State / NewState / Sticky / AttachedBlocks)
-# 2. load is a virtual: its address is a slot in the PistonBlockActor vtable (its other data xrefs are
-#    that vtable + the RTTI locator). DO NOT use a fixed slot offset - it drifted hard (load+0x40 in
+# 2. load is a virtual: its address is a slot in the PistonBlockActor vtable (its only .rdata reference;
+#    there is no RTTI locator). DO NOT use a fixed slot offset - it drifted hard (load+0x40 in
 #    1.26.20 -> load+0x108 in 1.26.32, base virtuals inserted between). Instead read the WHOLE primary
 #    vtable: base-class slots repeat one shared stub address, while PistonBlockActor's own overrides
 #    point into the piston code cluster (same neighbourhood as load). tick is the lone HUGE override
-#    (~0x141e, 0 direct callers = pure virtual); func_profile the override addrs and pick it by size
+#    (~0x140f on 1.26.70, 0 direct callers); func_profile the override addrs and pick it by size
 # 3. confirm tick by its body: piston state machine over PistonState 0/1/2/3, stepping this->mProgress
 #    (float member @ +0xB4) by +/-0.5 toward 1.0f (0x3F800000) / 0.0; the giveaway arm is
 #    `mState != Expanding(1) else { next = Expanded(2); if (mProgress < 1.0f) advance }`; builds a
