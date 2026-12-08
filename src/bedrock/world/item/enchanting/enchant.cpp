@@ -43,14 +43,14 @@ const HashedString &Enchant::getStringId() const
     return string_id_;
 }
 
-Enchant::Type Enchant::getEnchantType() const
+EnchantmentType Enchant::getEnchantType() const
 {
     return enchant_type_;
 }
 
-const Enchant *Enchant::getEnchant(const Type &type)
+const Enchant *Enchant::getEnchant(const EnchantmentType &type)
 {
-    if (type > Type::NumEnchantments) {
+    if (type > EnchantmentType::NumEnchantments) {
         return nullptr;
     }
     return getEnchants().at(static_cast<int>(type)).get();

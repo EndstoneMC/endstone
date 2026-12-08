@@ -21,55 +21,55 @@
 #include "bedrock/world/actor/actor_damage_source.h"
 #include "bedrock/world/item/item_instance.h"
 
+enum class EnchantmentType : std::uint8_t {
+    Protection = 0,
+    FireProtection = 1,
+    FeatherFalling = 2,
+    BlastProtection = 3,
+    ProjectileProtection = 4,
+    Thorns = 5,
+    Respiration = 6,
+    DepthStrider = 7,
+    AquaAffinity = 8,
+    Sharpness = 9,
+    Smite = 10,
+    BaneOfArthropods = 11,
+    Knockback = 12,
+    FireAspect = 13,
+    Looting = 14,
+    Efficiency = 15,
+    SilkTouch = 16,
+    Unbreaking = 17,
+    Fortune = 18,
+    Power = 19,
+    Punch = 20,
+    Flame = 21,
+    Infinity = 22,
+    LuckOfTheSea = 23,
+    Lure = 24,
+    FrostWalker = 25,
+    Mending = 26,
+    CurseOfBinding = 27,
+    CurseOfVanishing = 28,
+    Impaling = 29,
+    Riptide = 30,
+    Loyalty = 31,
+    Channeling = 32,
+    Multishot = 33,
+    Piercing = 34,
+    QuickCharge = 35,
+    SoulSpeed = 36,
+    SwiftSneak = 37,
+    WindBurst = 38,
+    Density = 39,
+    Breach = 40,
+    Lunge = 41,
+    NumEnchantments,
+    InvalidEnchantment,
+};
+
 class Enchant {
 public:
-    enum class Type : std::uint8_t {
-        Protection = 0,
-        FireProtection = 1,
-        FeatherFalling = 2,
-        BlastProtection = 3,
-        ProjectileProtection = 4,
-        Thorns = 5,
-        Respiration = 6,
-        DepthStrider = 7,
-        AquaAffinity = 8,
-        Sharpness = 9,
-        Smite = 10,
-        BaneOfArthropods = 11,
-        Knockback = 12,
-        FireAspect = 13,
-        Looting = 14,
-        Efficiency = 15,
-        SilkTouch = 16,
-        Unbreaking = 17,
-        Fortune = 18,
-        Power = 19,
-        Punch = 20,
-        Flame = 21,
-        Infinity = 22,
-        LuckOfTheSea = 23,
-        Lure = 24,
-        FrostWalker = 25,
-        Mending = 26,
-        CurseOfBinding = 27,
-        CurseOfVanishing = 28,
-        Impaling = 29,
-        Riptide = 30,
-        Loyalty = 31,
-        Channeling = 32,
-        Multishot = 33,
-        Piercing = 34,
-        QuickCharge = 35,
-        SoulSpeed = 36,
-        SwiftSneak = 37,
-        WindBurst = 38,
-        Density = 39,
-        Breach = 40,
-        Lunge = 41,
-        NumEnchantments,
-        InvalidEnchantment,
-    };
-
     enum class Frequency : int {
         Common = 30,
         Uncommon = 10,
@@ -133,11 +133,12 @@ public:
         Available = 1,
     };
 
-    Enchant(Type, Frequency, std::string_view, std::string_view, VillagerTrading, int, int);
-    Enchant(Type, Frequency, std::string_view, std::string_view, std::string_view, VillagerTrading, int, int);
+    Enchant(EnchantmentType, Frequency, std::string_view, std::string_view, VillagerTrading, int, int);
+    Enchant(EnchantmentType, Frequency, std::string_view, std::string_view, std::string_view, VillagerTrading, int,
+            int);
 
     virtual ~Enchant();
-    [[nodiscard]] virtual bool isCompatibleWith(Type) const = 0;
+    [[nodiscard]] virtual bool isCompatibleWith(EnchantmentType) const = 0;
     [[nodiscard]] virtual int getMinCost(int) const = 0;
     [[nodiscard]] virtual int getMaxCost(int) const = 0;
     [[nodiscard]] virtual int getMinLevel() const = 0;
@@ -155,7 +156,7 @@ public:
     [[nodiscard]] virtual bool isDiscoverable() const = 0;
 
 private:
-    [[nodiscard]] virtual bool _isValidEnchantmentTypeForCategory(Type) const = 0;
+    [[nodiscard]] virtual bool _isValidEnchantmentTypeForCategory(EnchantmentType) const = 0;
 
 public:
     Frequency getFrequency() const;
@@ -169,18 +170,18 @@ public:
     std::string getDescriptionId() const;
     const HashedString &getStringId() const;
     const HashedString &getScriptStringId() const;
-    Type getEnchantType() const;
+    EnchantmentType getEnchantType() const;
     bool isAvailableInVillagerTrading() const;
     bool isAvailable() const;
     void setDisabled();
     bool isDisabled() const;
 
-    static const Enchant *getEnchant(const Type &type);
+    static const Enchant *getEnchant(const EnchantmentType &type);
     static const Enchant *getEnchantFromName(const HashedString &name);
     static const std::vector<std::unique_ptr<Enchant>> &getEnchants();  // Endstone
 
 protected:
-    const Type enchant_type_;
+    const EnchantmentType enchant_type_;
     const Frequency frequency_;
     const bool is_available_in_villager_trading_;
     const int primary_slots_;
