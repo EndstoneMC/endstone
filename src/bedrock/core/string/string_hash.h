@@ -16,7 +16,10 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
+#include <variant>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/hash/hash_types.h"
 
 class HashedString {
@@ -34,7 +37,8 @@ public:
     HashedString &operator=(HashedString &&other) noexcept;
 
     [[nodiscard]] HashType64 getHash() const;
-    [[nodiscard]] const std::string &getString() const;
+    // TODO(fixme): check the name
+    [[nodiscard]] std::string_view getString() const;
     [[nodiscard]] const char *c_str() const;  // NOLINT(*-identifier-naming)
     [[nodiscard]] bool empty() const;
     void clear();
@@ -77,10 +81,11 @@ public:
     }
 
 private:
-    HashType64 str_hash_{0};                  // +0
-    std::string str_;                         // +8
-    mutable const HashedString *last_match_;  // +40
+    HashType64 str_hash_{0};
+    std::variant<std::string, std::string_view> str_;
+    mutable const HashedString *last_match_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(HashedString, 56, 48);
 
 namespace std {
 template <>

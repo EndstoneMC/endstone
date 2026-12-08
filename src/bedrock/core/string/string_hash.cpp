@@ -14,11 +14,16 @@
 
 #include "bedrock/core/string/string_hash.h"
 
+#include <utility>
+
 HashedString::HashedString(std::nullptr_t) : last_match_(nullptr) {}
 
 HashedString::HashedString(const std::string &str) : str_hash_(computeHash(str)), str_(str), last_match_(nullptr) {}
 
-HashedString::HashedString(char const *str) : str_hash_(computeHash(str)), str_(str), last_match_(nullptr) {}
+HashedString::HashedString(char const *str)
+    : str_hash_(computeHash(str)), str_(std::in_place_index<0>, str), last_match_(nullptr)
+{
+}
 
 HashedString::HashedString(const HashedString &other)
     : str_hash_(other.str_hash_), str_(other.str_), last_match_(nullptr)
@@ -28,23 +33,25 @@ HashedString::HashedString(const HashedString &other)
 HashedString::HashedString(HashedString &&other) noexcept
     : str_hash_(other.str_hash_), str_(std::move(other.str_)), last_match_(nullptr)
 {
+    other.str_hash_ = 0;
+    other.last_match_ = nullptr;
 }
 
 HashedString &HashedString::operator=(const HashedString &other)
 {
-    if (this != &other) {
-        str_ = other.str_;
-        str_hash_ = other.str_hash_;
-        last_match_ = nullptr;
-    }
+    str_ = other.str_;
+    str_hash_ = other.str_hash_;
+    last_match_ = nullptr;
     return *this;
 }
 
 HashedString &HashedString::operator=(HashedString &&other) noexcept
 {
-    str_ = other.str_;
+    str_ = std::move(other.str_);
     str_hash_ = other.str_hash_;
-    last_match_ = nullptr;
+    last_match_ = other.last_match_;
+    other.str_hash_ = 0;
+    other.last_match_ = nullptr;
     return *this;
 }
 
@@ -53,24 +60,24 @@ HashType64 HashedString::getHash() const
     return str_hash_;
 }
 
-const std::string &HashedString::getString() const
+std::string_view HashedString::getString() const
 {
-    return str_;
+    return std::visit([](const auto &str) { return std::string_view{str}; }, str_);
 }
 
 const char *HashedString::c_str() const
 {
-    return str_.c_str();
+    return getString().data();
 }
 
 bool HashedString::empty() const
 {
-    return str_.empty();
+    return getString().empty();
 }
 
 void HashedString::clear()
 {
-    str_.clear();
+    std::visit([](auto &str) { str = {}; }, str_);
     str_hash_ = 0;
     last_match_ = nullptr;
 }
@@ -81,7 +88,7 @@ bool HashedString::operator==(const HashedString &other) const
         if (last_match_ == &other && other.last_match_ == this) {
             return true;
         }
-        if (str_ == other.str_) {
+        if (getString() == other.getString()) {
             last_match_ = &other;
             other.last_match_ = this;
             return true;

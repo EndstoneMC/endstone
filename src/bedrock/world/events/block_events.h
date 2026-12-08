@@ -14,7 +14,6 @@
 
 #pragma once
 
-#include <cstddef>
 #include <memory>
 #include <string>
 #include <unordered_set>
@@ -37,8 +36,6 @@ struct BlockPatternEvent {
     const Vec3 pos;
     const WeakRef<EntityContext> entity;
     const std::shared_ptr<BlockSourceHandle> block_source_handle;
-    // TODO(fixme): check the name
-    std::byte unknown[8];
 };
 struct BlockRandomTickEvent {};
 struct BlockPatternPreEvent : BlockPatternEvent {};
