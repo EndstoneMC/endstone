@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -170,4 +171,6 @@ protected:
     ActorTerrainInterlockData terrain_interlock_data_;  // +120
     Bedrock::Safety::RedactableString custom_name_;     // +144
     std::string filtered_custom_name_;                  // +216
+    // TODO(fixme): check the name
+    std::uint32_t unknown_;
 };

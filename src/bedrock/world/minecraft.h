@@ -15,6 +15,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <memory>
 #include <string>
 
@@ -54,6 +55,8 @@ private:
     PermissionsFile *permissions_file_;
     std::shared_ptr<PrivateKeyManager> server_keys_;
     std::shared_ptr<MinecraftServiceKeyManager> minecraft_service_keys_;
+    // TODO(fixme): check the name
+    std::shared_ptr<std::uint64_t> unknown_;
     std::string save_game_path_;
     // Bedrock::NonOwnerPointer<Core::FilePathManager> file_path_manager_;
     ServerMetrics *server_metrics_;

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <array>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <string>
@@ -53,6 +55,10 @@ private:
     InventoryMenu inventory_menu_;
     ContainerID container_counter_;
     CallbackToken close_container_token_;
+    // TODO(fixme): check the name
+    std::uint64_t unknown0_;
+    // TODO(fixme): check the name
+    std::optional<std::array<std::uint64_t, 3>> unknown1_;
     uint32_t max_chunk_radius_;
     bool is_initial_player_load_happening_;
     bool is_teacher_;

@@ -27,19 +27,23 @@ public:
     bool setStack(std::unique_ptr<ResourcePackStack> stack, ResourcePackStackType stack_type);
 
 private:
-    std::unordered_set<gsl::not_null<ResourcePackListener *>> listeners_set_;      // +240
-    std::unique_ptr<ResourcePackStack> level_stack_;                               // +304
-    std::unique_ptr<ResourcePackStack> global_stack_;                              // +312
-    std::unique_ptr<ResourcePackStack> treatment_stack_;                           // +320
-    std::unique_ptr<ResourcePackStack> base_game_stack_;                           // +328
-    std::unique_ptr<PackSourceReport> loading_report_;                             // +336
-    std::string locale_code_;                                                      // +344
-    bool initializing_;                                                            // +376
-    bool pending_restack_;                                                         // +377
-    bool use_global_pack_stack_;                                                   // +378
-    bool gameplay_resources_loaded_;                                               // +379
-    Bedrock::Threading::SharedMutex full_stack_access_;                            // +384
-    Bedrock::NotNullNonOwnerPtr<const IContentTierManager> content_tier_manager_;  // +392
-    SemVersion full_stack_min_engine_version_DEPRECATED_DONOTUSE_;                 // +416 NOLINT
+    std::unordered_set<gsl::not_null<ResourcePackListener *>> listeners_set_;  // +240
+    std::unique_ptr<ResourcePackStack> level_stack_;                           // +304
+    std::unique_ptr<ResourcePackStack> global_stack_;                          // +312
+    std::unique_ptr<ResourcePackStack> treatment_stack_;                       // +320
+    std::unique_ptr<ResourcePackStack> base_game_stack_;                       // +328
+    std::unique_ptr<PackSourceReport> loading_report_;                         // +336
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown0_;
+    // TODO(fixme): check the name
+    std::unique_ptr<std::uint64_t> unknown1_;
+    std::string locale_code_;
+    bool initializing_;
+    bool pending_restack_;
+    bool use_global_pack_stack_;
+    bool gameplay_resources_loaded_;
+    Bedrock::Threading::SharedMutex full_stack_access_;
+    Bedrock::NotNullNonOwnerPtr<const IContentTierManager> content_tier_manager_;
+    SemVersion full_stack_min_engine_version_DEPRECATED_DONOTUSE_;  // NOLINT
 };
-BEDROCK_STATIC_ASSERT_SIZE(ResourcePackManager, 440, 544);
+BEDROCK_STATIC_ASSERT_SIZE(ResourcePackManager, 440, 560);

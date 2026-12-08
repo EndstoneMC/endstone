@@ -460,6 +460,8 @@ protected:
     std::unique_ptr<CompoundTag> loaded_actor_property_bag_;
     ActorDefinitionPtr actor_definition_ptr_;
     std::string filtered_name_tag_;
+    // TODO(fixme): check the name
+    std::uint32_t unknown_;
     ActorTerrainInterlockData terrain_interlock_data_;
     bool was_hurt_this_tick_;
     bool was_hurt_last_tick_;
