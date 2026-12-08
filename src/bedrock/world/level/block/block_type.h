@@ -14,13 +14,16 @@
 
 #pragma once
 
+#include <cstddef>
 #include <map>
+#include <memory>
 #include <optional>
 #include <unordered_map>
 
 #include <entt/core/enum.hpp>
 #include <gsl/span>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/common_types.h"
 #include "bedrock/core/container/cache.h"
 #include "bedrock/core/math/color.h"
@@ -112,10 +115,10 @@ enum class BlockProperty : std::uint64_t {
 class BlockType {
 public:
     struct NameInfo {
-        HashedString raw_name;            // +0
-        std::string namespace_name;       // +48
-        HashedString full_name;           // +80
-        std::string pre_flattening_name;  // +128
+        HashedString raw_name;  // +0
+        std::string namespace_name;
+        HashedString full_name;
+        std::string pre_flattening_name;
     };
     static constexpr int UPDATE_NEIGHBORS = 1;
     static constexpr int UPDATE_CLIENTS = 2;
@@ -345,7 +348,7 @@ public:
     [[nodiscard]] const std::vector<HashedString> &getTags() const;
     [[nodiscard]] const Material &getMaterial() const;
     [[nodiscard]] const std::string &getDescriptionId() const;
-    [[nodiscard]] const std::string &getRawNameId() const;
+    [[nodiscard]] std::string getRawNameId() const;
     [[nodiscard]] const std::string &getNamespace() const;
     [[nodiscard]] const HashedString &getName() const;
     bool anyOf(std::initializer_list<std::reference_wrapper<const HashedString>>) const;
@@ -364,23 +367,22 @@ public:
     std::string description_id;  // +8
 
 private:
-    Material material_;                                    // +40
-    BlockComponentStorage components_;                     // +48
-    NameInfo name_info_;                                   // +144
-    BlockProperty properties_;                             // +304
-    std::string creative_group_;                           // +312
-    float thickness_;                                      // +344
-    float translucency_;                                   // +348
-    SharedTypes::CreativeItemCategory creative_category_;  // +352
-    BlockActorType block_entity_type_;                     // +353
-    BlockRenderLayer render_layer_;                        // +354
+    Material material_;                 // +40
+    BlockComponentStorage components_;  // +48
+    NameInfo name_info_;                // +144
+    BlockProperty properties_;
+    std::string creative_group_;
+    float thickness_;
+    float translucency_;
+    SharedTypes::CreativeItemCategory creative_category_;
+    BlockActorType block_entity_type_;
+    BlockRenderLayer render_layer_;
     bool fancy_ : 1;
     bool render_layer_can_render_as_opaque_ : 1;
     bool can_slide_ : 1;
     bool can_react_to_neighbors_during_instatick_ : 1;
     bool falling_ : 1;
     bool is_hidden_in_commands_ : 1;
-    bool allows_runes_ : 1;
     bool can_be_broken_from_falling_ : 1;
     bool can_be_original_surface_ : 1;
     bool solid_ : 1;
@@ -396,11 +398,10 @@ private:
 
 protected:
     bool return_default_block_on_unidentified_block_state_ : 1;
-    Brightness light_block_;     // +358
-    Brightness light_emission_;  // +359
-    Color map_color_;            // +360
-    float friction_;             // +376
-    TintMethod tint_method_;     // +380
+    Brightness light_block_;
+    Brightness light_emission_;
+    float friction_;          // +376
+    TintMethod tint_method_;  // +380
 
 private:
     BlockClientPredictionOverridesSet client_prediction_overrides_;                                       // +381
@@ -438,4 +439,9 @@ public:
 private:
     std::vector<std::shared_ptr<AlteredStateCollection>> altered_state_collections_;  // +800
     BlockEvents::BlockEventManager event_manager_;                                    // +824
+    // TODO(fixme): check the name
+    std::shared_ptr<BlockComponentEventSubscriber> block_component_event_subscriber_;
+    // TODO(fixme): check the name
+    std::byte unknown_[16];
 };
+BEDROCK_STATIC_ASSERT_SIZE(BlockType, 888, 936);
