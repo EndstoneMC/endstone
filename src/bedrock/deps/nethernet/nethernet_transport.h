@@ -65,13 +65,19 @@ struct TransportConfiguration {
     static const std::size_t MAX_KNOWN_MAPPED_ADDRESS_RANGES = 16;
     MappedAddressRange known_mapped_address_ranges[16];
     int known_mapped_address_range_count;
+    // TODO(fixme): check the name
+    std::optional<std::string> unknown_address;
     DefaultSignalingInterface default_signaling_channel;
     int negotiation_timeout_in_seconds;
     std::uint16_t min_udp_port;
     std::uint16_t max_udp_port;
     bool global_udp_port;
+    // TODO(fixme): check the name
+    bool unknown_flag;
+    // TODO(fixme): check the name
+    std::optional<std::int64_t> unknown_values[4];
 };
-BEDROCK_STATIC_ASSERT_SIZE(TransportConfiguration, 3152, 2504);
+BEDROCK_STATIC_ASSERT_SIZE(TransportConfiguration, 3256, 2600);
 
 class INetherNetTransportInterfaceCallbacks {
 public:

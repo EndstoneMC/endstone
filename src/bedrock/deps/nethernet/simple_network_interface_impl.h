@@ -16,8 +16,10 @@
 
 #include <atomic>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -74,6 +76,8 @@ private:
 #endif
     bool disable_lan_signaling_;
     bool disable_trickle_ice_;
+    // TODO(fixme): check the name
+    std::optional<std::int64_t> unknown_values_[4];
     std::shared_ptr<ISignalingInterface> signaling_interface_;
 
     friend class TransportFactoryImpl;
