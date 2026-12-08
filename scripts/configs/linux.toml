@@ -1,4 +1,4 @@
-version = "1.26.65"
+version = "1.26.70"
 platform = "linux"
 executable = "bedrock_server"
 filename = "bedrock_server"
@@ -80,13 +80,18 @@ extra = 0
 # 1. find bytes "65 6E 63 68 61 6E 74 6D 65 6E 74 2E 70 72 6F 74 65 63 74 2E 61 6C 6C 00"
 #    = "enchantment.protect.all\0" (unique); its lone data xref is inside Enchant::initEnchants (the huge
 #    function that registers every Enchant)
-# 2. near its top initEnchants resets the Enchant::mEnchants vector (std::vector<std::unique_ptr<Enchant>>)
-#    then push_backs each enchant; that rip-relative vector load is mEnchants
-# 3. confirm vs the old named DB (also read by Enchant::isCompatibleWith)
-# rip-relative load in Enchant::initEnchants
-pattern = "48 8B 1D ? ? ? ? 4C 8B 3D ? ? ? ? 4D 89 FE"
+# 2. since 1.26.70 the vector (std::vector<std::unique_ptr<Enchant>>) is the first member of a 64-byte
+#    function-local static (vector, then an unordered_map) guarded by the byte right after it; the server-init
+#    caller takes that guard, then calls initEnchants with rdi = the static, which is mEnchants
+# 3. confirm by reference population: about 200 rip refs from about 50 functions, almost all behind a
+#    `movzx eax, byte [rip+guard]; test al, al` lazy-init check
+# 4. the pattern is the by-type getter (~0xa3): the guard check, then `movzx eax, byte [rdi]` and the
+#    bounds-checked begin[type] read (end - begin, `sar 3`, `jbe`); resolve its `mov rcx, [rip+mEnchants]`
+# 5. confirm vs the old named DB (Enchant::isCompatibleWith also indexes it)
+# rip-relative load in the by-type enchant getter
+pattern = "0F B6 07 48 8B 15 ? ? ? ? 48 8B 0D ? ? ? ? 48 29 CA"
 rip_relative = true
-rip_offset = 10
+rip_offset = 13
 
 [[signatures]]
 name = "_ZNK5Level20getActivePlayerCountEv"
@@ -107,11 +112,12 @@ extra = 0
 # 1. find the LCG step constant 5F F3 6E 3C (add eax, imm32) inside LevelChunk::tickImpl; the function steps
 #    one global 32-bit seed (x = 3x + 0x3C6EF35F) at two sites, lightning and the random-tick sample loop
 #    (the weather column's xchg writes a per-chunk field instead)
-# 2. take the random-tick site: add eax,0x3C6EF35F; xchg [rip+X],eax; then the reload of the same global
+# 2. take the random-tick site, the last of the three in .text order: add eax,0x3C6EF35F; xchg [rip+X],eax;
+#    then the reload of the same global (into r13d on 1.26.70)
 # 3. confirm the xchg and the mov right after it address the same global; resolve that rip-relative load
-pattern = "05 5F F3 6E 3C 87 05 ? ? ? ? 8B 1D ? ? ? ? 89 D9"
+pattern = "05 5F F3 6E 3C 87 05 ? ? ? ? 44 8B 2D ? ? ? ? 45 89 EE"
 rip_relative = true
-rip_offset = 13
+rip_offset = 14
 
 [[signatures]]
 name = "_ZN10LevelChunk8tickImplER11BlockSourceRK4TickNSt3__18functionIFvvEEE"
@@ -122,8 +128,10 @@ extra = 0
 # 3. confirm the prologue tests mReadOnly (cmp byte [rdi+0x5a], 0) and then try-locks the block-entity mutex
 # 4. confirm the std::function argument (rcx) is invoked through its __f_ (+0x20) vtable +0x30 right after the
 #    Level::isClientSide check (Level vtable +0x9f0) - that is the spawner callback
+# 5. confirm vs the old named DB: the "2 _deserializeEntity" and "minecraft:set_trap" strings are referenced
+#    only here in both builds
 # function prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 94 24 ? ? ? ? 80 7F 5A 00"
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 94 24 ? ? ? ? 48 89 34 24 80 7F"
 
 [[signatures]]
 name = "_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE"
@@ -162,13 +170,17 @@ pattern = "41 57 41 56 53 48 81 EC ? ? ? ? 48 89 F3 49 89 FE 48 8B 07 48 85 C0"
 name = "_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f"
 relative = false
 extra = 0
-# 1. ServerPlayer's vtable is RTTI-named `_ZTV12ServerPlayer`; _updateChunkPublisherView is its last slot (247,
-#    +0x7b8), one of the two virtuals ServerPlayer adds to Player's
-# 2. confirm the body: vtable +0x28 and +0x38 on the chunk build order policy at [[ChunkViewSource+0x28]+0x3a8],
-#    then the 16-block move check before ChunkViewSource::move and the NetworkChunkPublisherUpdatePacket send
-# 3. preReplicationTick calls it through vtable +0x7b8; confirm vs the old named DB
+# 1. find bytes "50 6C 61 79 65 72 20 53 70 61 77 6E 65 64 3A 20 7B 7D 20 78 75 69 64 3A 20 7B 7D 2C 20 70 66 69 64
+#    3A 20 7B 7D 00" = "Player Spawned: {} xuid: {}, pfid: {}\0" (unique); its lone xref is ServerPlayer::_logInitialSpawn
+# 2. 1.26.70 has no RTTI type names; _logInitialSpawn's only .data.rel.ro reference is the last slot (249) of
+#    ServerPlayer's 250-slot vtable, and _updateChunkPublisherView is the slot just before it (248, +0x7c0)
+# 3. the derived SimulatedPlayer vtable differs from it at slots 3, 8, 9, 22 and in the tail, and stubs slot 248
+#    with a bare `ret`
+# 4. confirm the body: spills the float arg, floors the Vec3 in rsi into a BlockPos, calls vtable +0x688 on this,
+#    then hands off to the chunk publisher at this+0x7c8 with the float
+# 5. preReplicationTick calls it through the vtable; confirm vs the old named DB
 # function prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? F3 0F 11 44 24 ? 49 89 FE"
+pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
 
 [[signatures]]
 name = "_ZN14ServerWaypoint6updateERK6Player"
@@ -224,10 +236,13 @@ name = "_ZN12ActorFactory18createSpawnedActorERK25ActorDefinitionIdentifierP5Act
 relative = false
 extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 61 67 65 6E 74 2E 63 72 65 61 74 65 61 67 65 6E 74 2E 66 61 69 6C 65 64 00"
-#    = "commands.agent.createagent.failed\0" (unique); its xrefs are the two agent createAgent functions
-# 2. follow either createAgent's call to this function - it spawns the agent actor and returns an OwnerPtr<EntityContext>
-# 3. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 58 49 89 CE 49 89 D7 49 89 F4 48 89 FB 48 8D 7C 24 ?"
+#    = "commands.agent.createagent.failed\0" (unique); its three xrefs sit in one agent createAgent function
+# 2. follow createAgent's call to this function, the direct call right after its call to a ~0x2a6-byte callee -
+#    it spawns the agent actor and returns an OwnerPtr<EntityContext>
+# 3. confirm the shape: sret in rdi, this in rsi, and r8/r9 forwarded into the first callee; ~80 callers
+# 4. confirm vs the old named DB
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 49 89 CE 49 89 D7 49 89 F4 48 89 FB 48 8B 46 ? 48 85 C0"
 
 [[signatures]]
 name = "_ZN10BedrockLog10LogDetails4_logE9LogAreaIDjPKciiNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE"
@@ -259,9 +274,10 @@ extra = 0
 # 2. follow createInstance's call to this function (its only large callee, ~0xbb5): it is a legacy-data ->
 #    Block CACHE - a hashtable keyed by the u16 legacy value, building the "minecraft:" name + resolving the
 #    block on a miss, so it reads like a hashtable insert/lookup (NOT a plain switch - don't reject it for that)
-# 3. confirm by behaviour, not address neighbourhood (it may sit in a cluster next to unrelated functions)
+# 3. confirm by behaviour, not address neighbourhood (it may sit in a cluster next to unrelated functions); it
+#    has ~90 callers and builds the name from the "minecraft:" / "name" / "val" movabs literals
 # function prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 F5 49 89 FE 4C 8D A7 ? ? ? ?"
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 F5 49 89 FE 48 81 C7 ? ? ? ? 48 89 BC 24"
 
 [[signatures]]
 name = "_ZNK9BlockType14spawnResourcesER11BlockSourceRK8BlockPosRK5BlockR7IRandomRK20ResourceDropsContextPK5Actor"
@@ -314,7 +330,10 @@ extra = 0
 #    = "commands.generic.blocked_edu\0" (unique; the plain "commands.generic.disabled" key it also uses is shared)
 # 2. its lone data xref is a `lea` inside this function
 # 3. walk up to the prologue
-pattern = "E8 ? ? ? ? 41 39 5F ? 74"
+# 4. the pattern is a call site in a small (~0x1af) caller that also writes the "failedEntities" movabs literal:
+#    the call followed by `cmp [r14+disp8], ebp; jne`
+# 5. confirm vs the old named DB: the six command strings it references are its own in both builds
+pattern = "E8 ? ? ? ? 41 39 6E ? 0F 85 ? ? ? ? 4D 85 FF"
 rip_relative = true
 rip_offset = 1
 
@@ -384,7 +403,11 @@ extra = 0
 #    = "INVALID_CHAINED_SUBCOMMAND\0" (unique)
 # 2. its lone data xref is a `lea` inside this function
 # 3. walk up to the prologue
-pattern = "E8 ? ? ? ? 48 8D 74 24 ? 4C 8D 44 24"
+# 4. the pattern is the call site in the caller that also references "commands.generic.player.notFound": the
+#    call, then the two `lea`s and `mov rdi, r15; mov edx, r12d` that set up the next call; the shorter
+#    1.26.65 form also matched an unrelated call in a different function
+# 5. confirm vs the old named DB
+pattern = "E8 ? ? ? ? 48 8D 74 24 ? 4C 8D 44 24 ? 4C 89 FF 44 89 E2"
 rip_relative = true
 rip_offset = 1
 
@@ -433,10 +456,13 @@ rip_offset = 3
 name = "_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE"
 relative = false
 extra = 0
-# 1. find bytes "53 74 61 72 74 69 6E 67 20 53 65 72 76 65 72 00" = "Starting Server\0" (unique)
-# 2. its lone data xref is a `lea` inside this function (logged at startup, just above the "Version: %s" log)
+# 1. find bytes "73 65 74 74 69 6E 67 20 75 70 20 73 65 72 76 65 72 20 6C 6F 67 67 69 6E 67 2E 2E 2E 00"
+#    = "setting up server logging...\0" (unique); "Starting Server\0" is referenced from a lambda of this
+#    function, not from the function itself
+# 2. its lone data xref is a `lea` inside this function
 # 3. walk up to the prologue (its sole caller is main)
-pattern = "E8 ? ? ? ? 89 C5 48 8D BC 24 ? ? ? ? E8 ? ? ? ? ? ? ? 48 89 DF"
+# 4. the pattern is that call site in main: the call, `mov ebp, eax`, a `lea rdi, [rsp+X]` and a destructor call
+pattern = "E8 ? ? ? ? 89 C5 48 8D BC 24 ? ? ? ? E8 ? ? ? ? 49 8B 06 31 DB"
 rip_relative = true
 rip_offset = 1
 
@@ -457,14 +483,17 @@ rip_offset = 1
 name = "_ZN17FurnaceBlockActor19getItemBurnDurationERK4Itemf"
 relative = false
 extra = 0
-# 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 66 75 65 6C 00" = "minecraft:fuel\0" (unique); its xrefs are the
-#    functions that fetch the item's FuelItemComponent, each calling the same static helper when the item has none
-# 2. among those callers take the small bool one that checks the ItemStackBase, then Item::isComponentBased, then
-#    getComponent("minecraft:fuel"), computes fmaxf(1.0, 200 * duration / 10), and otherwise calls the helper with 200.0
-#    the call target is getItemBurnDuration: a ~0x3a9 function that compares the block type name hash against
-#    dozens of VanillaBlockTypeIds globals and returns 0.5 / 1.5 / 80 / 20 / 0.25 multiples of the burn interval
-# 3. confirm the target vs the old named DB (static, takes const Item& + float, returns float)
-pattern = "41 56 53 48 83 EC 18 48 8B 9F 38 01 00 00 F3 0F 10 97 68 01 00 00 48 85 DB 0F 84 ? ? ? ? 0F 28 C8 48 8B 83 C8 00 00 00 0F 57 C0"
+# 1. find bytes "53 74 6F 72 65 64 58 50 49 6E 74 00" = "StoredXPInt\0" (unique); its two xrefs are
+#    FurnaceBlockActor::load and ::save; since 1.26.70 the fuel check no longer references "minecraft:fuel"
+# 2. load and save are slots 2 and 3 of three 80-slot vtables (furnace, blast furnace, smoker; no RTTI names);
+#    slot 77 is the small (~0xf9) bool fuel check: Item::isComponentBased, the fuel component lookup,
+#    fmaxf(1.0, 200 * duration / 10), and otherwise a call with xmm0 = 200.0 - that call is the target
+# 3. confirm the target: no prologue pushes; it loads the item's block type ([rdi+0x148]) and a float at
+#    [rdi+0x178], compares the block type name hash against ~60 VanillaBlockTypeIds globals and returns
+#    0.5 / 1.5 / 80 / 20 / 0.25 multiples of the burn interval
+# 4. confirm the target vs the old named DB (static, takes const Item& + float, returns float)
+# function prologue
+pattern = "48 8B 8F ? ? ? ? F3 0F 10 8F ? ? ? ? 48 85 C9"
 
 [[signatures]]
 name = "_ZNK4Item12readUserDataER13ItemStackBaseR10IDataInputR20ReadOnlyBinaryStream"
@@ -510,8 +539,16 @@ extra = 0
 # 1. locate Item::readUserData first (see that entry)
 # 2. readUserData reads the CanPlaceOn/CanDestroy block-name lists and calls _loadBlocksForCanPlaceOnCanDestroy
 #    on each (the call right after an IDataInput::readString) - follow that call
-# 3. confirm vs the old named DB (static, takes a vector<const BlockType*>& and a string&)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 48 89 7C 24 ? 0F 57 C0 0F 29 44 24 ? 48 C7 44 24 ? ? ? ? ? 44 0F B6 36"
+# 3. both readUserData call sites need 40+ bytes to be unique, so the pattern is a call site in another caller:
+#    find bytes "27 20 69 73 20 6E 6F 74 20 61 20 73 75 70 70 6F 72 74 65 64 20 63 6F 6D 70 6F 6E 65 6E 74 2E 00"
+#    = "' is not a supported component.\0" (unique); its lone xref is the ~0xb70 item-component JSON reader that
+#    also references "blocks"; its call followed by `mov ebp, eax` and two string-flag tests is the target
+# 4. confirm the target: static, rdi = the vector, rsi = the string; FNV-1a constants and the "minecraf" movabs
+#    literal; ~11 callers
+# 5. confirm vs the old named DB (static, takes a vector<const BlockType*>& and a string&)
+pattern = "E8 ? ? ? ? 89 C5 F6 04 24 ? 75 ? F6 84 24 ? ? ? ? ? 74"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "_ZN13ItemStackBase8_setItemEib"
@@ -580,21 +617,22 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 45 89 CD 4D 89 C4 89 4C 24 ?
 name = "_ZNK15LiquidBlockBase9_solidifyER11BlockSourceRK8BlockPosS4_"
 relative = false
 extra = 0
-# 1. the liquid cluster has no strings; anchor on LiquidBlockBase::emitFizzParticle - the ~0x2c0 fn
-#    carrying the LevelEvent-1004 (Fizz) halfword ("EC 03") about 0xd9 bytes in, followed by an 8x
-#    smoke-particle loop at velocity ((rand - rand) * 0.8 + 2.6) * 1000 (0.8f=0x3F4CCCCD,
-#    2.6f=0x40266666), the whole body gated on a `cmp byte [rdi+0x21], 1` (BlockSource::mPublicSource)
-# 2. emitFizzParticle has exactly three callers: LiquidBlock::_tick, LiquidBlock::_trySpreadTo (the
-#    entry above) and _solidify - the only one reaching it through a single isInstaticking-guarded
-#    tail call. _solidify is also the small one (~0x2e0): it neither ticks nor spreads, it just reads
-#    IConstBlockSource::getLiquidBlock (vtable +0x30) on the changed neighbour and branches on the material
+# 1. the liquid cluster has no strings; anchor on LiquidBlockBase::emitFizzParticle - the ~0x19d fn
+#    carrying the LevelEvent-1004 (Fizz) immediate 0x3EC, followed by an 8x smoke-particle loop at velocity
+#    ((rand - rand) * 0.8 + 2.6) * 1000 (0.8f=0x3F4CCCCD and 2.6f=0x40266666, rip-loaded from .rodata); it is
+#    the smaller of the two functions that load both floats and hold 0x3EC
+# 2. emitFizzParticle has exactly three direct callers: LiquidBlock::_tick (~0x1484), LiquidBlock::_trySpreadTo
+#    (the entry above, ~0x478) and _solidify, the smallest (~0x38f on 1.26.70): it neither ticks nor spreads, it
+#    just reads IConstBlockSource::getLiquidBlock (vtable +0x30) on the changed neighbour and branches on the
+#    material
 # 3. confirm by content: a mMaterial type-6 (Lava) bail, a type-5 (Water) neighbour test, a
 #    VanillaStates::LiquidDepth state read, and BlockTypeRegistry::getDefaultBlockState called with
 #    VanillaBlockTypeIds::Obsidian / ::Cobblestone / ::Basalt (the basalt arm additionally compares the
 #    neighbour against ::BlueIce and the block below against ::SoulSoil) -> setBlock(pos, block, 3)
 # 4. confirm vs the old named DB (args (BlockSource&, const BlockPos&, const BlockPos&), void return);
-#    the prologue below is unique in the 1.26.44 bedrock_server
-pattern = "41 57 41 56 41 54 53 48 83 EC 48 49 89 CF 48 89 D3 49 89 F6 49 89 FC 48 8B 06"
+#    1.26.70 adds a second water-material arm and pushes all six callee-saved registers
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 49 89 CF 48 89 D3 49 89 F6 49 89 FC 48 8B 06 48 89 F7"
 
 [[signatures]]
 name = "_ZN15MainChunkSource14getRandomChunkER6Random"
@@ -638,13 +676,17 @@ rip_offset = 15
 name = "_ZN17MinecraftCommands14compileCommandERK12HashedStringR13CommandOrigin17CurrentCmdVersionNSt3__18functionIFvRKNS6_12basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEEEEE"
 relative = false
 extra = 0
-# 1. locate run@Command first (string-locatable - see its entry)
-# 2. find run@Command's call site inside MinecraftCommands::runCommand - a tiny function that compiles then
-#    runs: compileCommand(...) -> null-check -> CommandOutput ctor -> Command::run(cmd, ...)
-# 3. compileCommand is the FIRST call there; its returned Command* is null-checked then passed to the run call
+# 1. find bytes "43 6F 6D 6D 61 6E 64 20 72 65 73 70 6F 6E 73 65 20 63 6F 75 6C 64 20 6E 6F 74 20 63 6F 6D 70 69
+#    6C 65 20 63 6F 6D 6D 61 6E 64 73 00" = "Command response could not compile commands\0" (unique); its lone xref
+#    is CommandResponseBase::_executeAction, which inlines _compileCommands
+# 2. _executeAction makes one direct call to compileCommand, above that log; the pattern is that call site: the
+#    call, `mov rbp, rax`, then `mov rdi, [rsp+X]; cmp rdi, r13; je`
+# 3. confirm the target: this, HashedString&, CommandOrigin&, the version in ecx and the std::function by
+#    reference in r8 are all spilled at entry; a small forwarder sits right before it in .text
 # 4. confirm vs the old named DB
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 4C 89 44 24 ? 48 89 54 24 ? 49 89 F4"
+pattern = "E8 ? ? ? ? 48 89 C5 48 8B BC 24 ? ? ? ? 4C 39 EF 74"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "_ZNK17MinecraftCommands14executeCommandER14CommandContextb"
@@ -697,11 +739,16 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D7 0F 29 54 24 ?
 name = "_ZN13NetworkSystem23onNewIncomingConnectionERK17NetworkIdentifierONSt3__110shared_ptrI11NetworkPeerEENS3_8optionalI6WebKeyEE"
 relative = false
 extra = 0
-# 1. use NetworkSystem's RTTI vtable `_ZTV13NetworkSystem` and take the primary (offset-to-top 0) one
-# 2. Connector::ConnectionCallbacks is the first base, so onNewIncomingConnection is the 3rd slot; the four trivial port
-#    accessors sit 0x20 apart further down and pin the layout
-# 3. 1.26.60 gave the function a trailing 4th argument (rcx)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 78 49 89 D4"
+# 1. find bytes "6F 6E 4E 65 77 49 6E 63 6F 6D 69 6E 67 43 6F 6E 6E 65 63 74 69 6F 6E 20 66 6F 72 20 7B 7D 00"
+#    = "onNewIncomingConnection for {}\0" (unique, new in 1.26.70); its lone xref is inside this function
+# 2. walk up to the .eh_frame FDE start
+# 3. cross-check the vtable (1.26.70 has no RTTI names): it is slot 2 of a 7-slot primary vtable whose group is
+#    [(0, 7), (-16, 4)], after the 1.26.65 group [(0, 15), (-8, 6), (-16, 4)] lost its port accessors and the -8
+#    secondary; a second vtable shares slots 2-6
+# 4. 1.26.60 gave the function a trailing 4th argument (rcx), still spilled at entry
+# 5. confirm vs the old named DB: the head walks this+0xa0..0xa8 comparing the NetworkIdentifier's +0x18
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 8C 24 ? ? ? ? 48 89 D5 49 89 F6 48 89 FB"
 
 [[signatures]]
 name = "_ZN16PistonBlockActor4tickER11BlockSource"
@@ -792,37 +839,18 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
-name = "_ZN6RakNet22RNS2_Windows_Linux_36027Send_Windows_Linux_360NoVDPEiPNS_19RNS2_SendParametersEPKcj"
-relative = false
-extra = 0
-# 1. search the ASCII bytes of "sendto failed with code %s (%i) for char %i and length %i for %s." + a 00 (unique)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 48 89 F3 8B AF"
-
-[[signatures]]
-name = "_ZN13RakPeerHelper11peerStartupEPN6RakNet16RakPeerInterfaceERK20ConnectionDefinitionNS_11PeerPurposeE"
-relative = false
-extra = 0
-# 1. find "Port [%d] may be in use by another process. Free up port and re-run" + a 00 (unique; logged by
-#    peerStartup when the bind fails), or the "LogIPSupport" label it also references
-# 2. its data xref is a `lea` inside RakPeerHelper::peerStartup (it logs IPv4/IPv6 support then starts the peer)
-# 3. walk up to the prologue
-pattern = "E8 ? ? ? ? 83 F8 ? 40 0F 92 C5"
-rip_relative = true
-rip_offset = 1
-
-[[signatures]]
 name = "_ZNK17RepositoryFactory13createSourcesERK23IResourcePackRepository"
 relative = false
 extra = 0
-# 1. RepositoryFactory's vtable is RTTI-named `_ZTV17RepositoryFactory`
-# 2. createSources is slot 2 of the primary address point (complete dtor, deleting dtor, createSources,
-#    createIO) - the 4-slot vtable is unchanged between 1.26.45 and 1.26.51
-# 3. confirm by its body: lock AppPlatform, RepositorySourceOptions::create, make_shared<RepositorySources>
-# 4. confirm vs the old named DB
+# 1. find bytes "70 72 65 6D 69 75 6D 63 61 63 68 65 00" = "premiumcache\0" (unique); its lone xref is inside
+#    this function ("packcache\0" also works)
+# 2. walk up to the .eh_frame FDE start
+# 3. cross-check the vtable (1.26.70 has no RTTI names): createSources is slot 2 of RepositoryFactory's 4-slot
+#    vtable (complete dtor, deleting dtor, createSources, createIO), its only .data.rel.ro reference
+# 4. confirm by its body: lock AppPlatform, RepositorySourceOptions::create, make_shared<RepositorySources>
+# 5. confirm vs the old named DB
 # function prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D7 49 89 FD 48 8D 3D ? ? ? ? E8 ? ? ? ?"
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D4 49 89 F6 48 89 FD 48 8D 3D ? ? ? ? E8"
 
 [[signatures]]
 name = "_ZN10SayCommand12_sendMessageERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKNS0_8optionalIS6_EES8_RK21CommandOriginIdentityR5Level"
@@ -854,7 +882,10 @@ extra = 0
 # 1. find "Experiment(s) active: " + a 00 (unique; logged by initializeServer when experiments are on)
 # 2. its data xref is a `lea` inside ServerInstance::initializeServer
 # 3. walk up to the prologue (it calls ResourcePackStack::deserialize)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 D3 48 89 BC 24 ? ? ? ? 48 8B 82 ? ? ? ? 48 C7 82 ? ? ? ? 00 00 00 00"
+# 4. confirm the shape: sret in rdi, this in rsi, the init arguments in rdx; it first moves a unique_ptr out of
+#    the arguments into this
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 BC 24 ? ? ? ? 48 8B 82 ? ? ? ? 48 89 54 24"
 
 [[signatures]]
 name = "_ZNK26MinecraftServiceKeyManager9tryGetKeyERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE"
@@ -875,7 +906,10 @@ extra = 0
 # 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 70 6C 61 79 65 72 2E 30 00" = "minecraft:player.0\0" (unique)
 # 2. its data xrefs are `lea`s inside this function
 # 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 58 49 89 D7 49 89 F6 49"
+# 4. the pattern is its sole direct call site: the call, `test al, al; jne`, then two loads through r13
+pattern = "E8 ? ? ? ? 84 C0 75 ? 49 8B 8D ? ? ? ? 48 8B B9"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "_ZN20ServerNetworkHandler20_validateLoginPacketERK17NetworkIdentifierRK11LoginPacket"
@@ -894,11 +928,11 @@ extra = 0
 #    (unique); its lone data xref is in ServerNetworkHandler::_onPlayerLeft
 # 2. updateServerAnnouncement is the function immediately after _onPlayerLeft in .text (true in both 1.26.45
 #    and 1.26.51); _onPlayerLeft does NOT call it - it has ~8 call sites from other ServerNetworkHandler members
-# 3. confirm by its body: it bails unless [this+0x2f0] == 1, then dereferences a
-#    Bedrock::NonOwnerPointer<ILevel> (assert string "T *Bedrock::NonOwnerPointer<ILevel>::_get() const")
+# 3. confirm by its body: it bails unless byte [this+0x2f8] == 1, then tests the string at this+0x308; on
+#    1.26.70 the MOTD/hex part ("0123456789abcdef") is outlined into a ~0x6c5 callee whose only caller it is
 # 4. confirm vs the old named DB
 # function prologue (grown to unique)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 80 BF ? ? ? ? 01 0F 85 ? ? ? ? 49 89 FC"
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 48 89 FB 80 BF ? ? ? ? ? 0F 85 ? ? ? ? 0F B6 83 ? ? ? ? A8"
 
 [[signatures]]
 name = "_ZN20ServerNetworkHandler27disconnectClientWithMessageERK17NetworkIdentifier11SubClientIdN10Connection20DisconnectFailReasonERKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS6_8optionalISC_EE"
@@ -940,7 +974,10 @@ extra = 0
 #    vtable into this, stores the LevelStorage* arg, and wires the GameplayUserManager NonOwnerPointer (4th arg)
 # 3. confirm vs the old named DB (args: CommandSoftEnumRegistry, LevelStorage*, not_null<NonOwnerPointer<...>>);
 #    sole caller is ServerLevel::_initializeScoreboard
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 10 49 89 D6 48 89 FD 48 8B 06"
+# 4. on 1.26.70 the objective, display-objective and score readers are outlined into four callees whose only
+#    caller is the ctor; "LastUniqueID\0" keeps its two xrefs in the ctor itself
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 ? 49 89 D6 48 89 FB 48 8B 06"
 
 [[signatures]]
 name = "_ZN14WeatherManager13updateWeatherEfifi"
@@ -969,27 +1006,37 @@ pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 D5 49 89 F7 48 89 F
 name = "_ZN9NetherNet26SimpleNetworkInterfaceImpl27ReceiveFromSignalingChannelENS_9NetworkIDENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEENS_18SignalingChannelIdE"
 relative = false
 extra = 0
-# 1. find bytes "72 65 63 65 69 76 65 64 20 73 69 67 6E 61 6C 20 66 72 6F 6D 20 5B 25 73 5D 3A 20 25 2E 2A 73"
-#    = "received signal from [%s]: %.*s" (unique); it is the first log line of the function and its lone
-#    code xref sits ~0x14c (win) / ~0x76 (linux) in
-# 2. walk up to the function start - .pdata RUNTIME_FUNCTION (win) / .eh_frame FDE (linux); the body
-#    parses the signal into a variant<ConnectRequest, ConnectResponse, ConnectError, CandidateAdd>
-# 3. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 CB 8B 84 24 ? ? ? ? B9"
+# 1. find bytes "72 65 63 65 69 76 65 64 20 73 69 67 6E 61 6C 20 66 72 6F 6D 20 5B 7B 7D 5D 3A 20 7B 7D 00"
+#    = "received signal from [{}]: {}\0" (unique; the printf form "received signal from [%s]: %.*s" before
+#    1.26.70); it is the first log line of the function and its lone code xref sits ~0x8e in on linux
+# 2. walk up to the function start - .pdata RUNTIME_FUNCTION (win) / .eh_frame FDE (linux); on linux the body
+#    that parses the signal into a variant<ConnectRequest, ConnectResponse, ConnectError, CandidateAdd> is
+#    outlined into its sole callee, the only function holding the CONNECTREQUEST / CONNECTRESPONSE /
+#    CONNECTERROR / CANDIDATEADD movabs literals
+# 3. confirm the head: `mov ebx, ecx` (SignalingChannelId), then the NetworkID variant index read from the stack
+#    and visited; its two callers are 0x40- and 0x35-byte lambdas
+# 4. confirm vs the old named DB
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 89 CB 8B 84 24 ? ? ? ? B9"
 
 [[signatures]]
 name = "_ZN9NetherNet16LanThreadManager24SendLanBroadcastResponseERKN6webrtc13SocketAddressENS_9NetworkIDENSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE"
 relative = false
 extra = 0
 # 1. find bytes "52 65 63 65 69 76 65 64 20 64 69 73 63 6F 76 65 72 79 20 72 65 71 75 65 73 74" = "Received discovery
-#    request" (unique); its lone xref is in SimpleNetworkInterfaceImpl::OnLanEvent (DiscoveryRequest), which then calls
-#    getLanDiscovery() and the ILanDiscovery virtual at [vtable+0x30]
+#    request" (unique; "Received discovery request from \"{}\" with network id \"{}\"" on 1.26.70); its lone xref is in
+#    SimpleNetworkInterfaceImpl::OnLanEvent (DiscoveryRequest), which then calls getLanDiscovery() and the
+#    ILanDiscovery virtual at [vtable+0x30]
 # 2. that slot 6 of the LanThreadManager ILanDiscovery vtable is SendLanBroadcastResponse (win); on Linux it is slot 17
 #    of the PRIMARY LanThreadManager vtable (no thunk)
-# 3. the NetherNet NetworkID.cpp assert strings are gone from the body in 1.26.60; confirm by slot index and neighbour
-#    sizes
-# 4. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D5 49 89 F6 49 89 FC"
+# 3. 1.26.70 has no RTTI names: the LanThreadManager vtable group is the only one shaped [(0, 22), (-64, 13),
+#    (-280, 2), (-336, 11)] (offset-to-top, slot count); slot 17 is its only .data.rel.ro reference
+# 4. the NetherNet NetworkID.cpp assert strings are gone from the body in 1.26.60; confirm by slot index, neighbour
+#    sizes and the 0x47C immediate; three 0x8dc-byte functions and a 0x7ca-byte one share the first 10
+#    instructions, so the pattern runs to the `lea r15, [rdi+0x40]`
+# 5. confirm vs the old named DB
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D5 49 89 F6 49 89 FC 48 8D 9C 24 ? ? ? ? 4C 8D 7F"
 
 [[signatures]]
 # name is arbitrary, this is actually hooking NetherNet::(anonymous namespace)::TransportFactoryImpl
