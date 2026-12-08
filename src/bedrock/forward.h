@@ -353,9 +353,11 @@ class ImageBuffer;
 }
 namespace Core {
 class FileHandlePool;
+class FileImpl;
 class FilePathManager;
 class FileStorageArea;
 class FileSystem;
+class FileSystemImpl;
 class LevelStorageResult;
 class Random;
 class StorageAreaState;

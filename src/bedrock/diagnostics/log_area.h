@@ -14,6 +14,9 @@
 
 #pragma once
 
+#include <bitset>
+#include <utility>
+
 namespace BedrockLog {
 enum LogCategory : unsigned int {
     LogArea = 0,
@@ -88,3 +91,10 @@ enum class LogAreaID : unsigned int {
     Dimensions,
     NumLogAreas,
 };
+
+namespace BedrockLog {
+class LogAreaFilter : std::bitset<std::to_underlying(LogAreaID::NumLogAreas)> {
+public:
+    using std::bitset<std::to_underlying(LogAreaID::NumLogAreas)>::test;  // Endstone
+};
+}  // namespace BedrockLog
