@@ -89,9 +89,7 @@ def test_execute_sender_usable_during_command(
             self, sender: CommandSender, command: Command, args: list[str]
         ) -> bool:
             sender.send_message("sent during the command")
-            results.append(
-                server.dispatch_command(sender, "scoreboard objectives list")
-            )
+            results.append(server.dispatch_command(sender, "list"))
             return True
 
     command.executor = UseSender()
