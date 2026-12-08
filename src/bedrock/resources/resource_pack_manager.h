@@ -46,4 +46,4 @@ private:
     Bedrock::NotNullNonOwnerPtr<const IContentTierManager> content_tier_manager_;
     SemVersion full_stack_min_engine_version_DEPRECATED_DONOTUSE_;  // NOLINT
 };
-BEDROCK_STATIC_ASSERT_SIZE(ResourcePackManager, 440, 560);
+BEDROCK_STATIC_ASSERT_SIZE(ResourcePackManager, 456, 560);

@@ -67,4 +67,4 @@ private:
     ContentIdentity current_premium_world_template_identity_;
     gsl::not_null<std::unique_ptr<ResourcePackRepositoryRefreshQueue>> refresher_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(ResourcePackRepository, 408, 360);
+BEDROCK_STATIC_ASSERT_SIZE(ResourcePackRepository, 400, 360);
