@@ -108,6 +108,8 @@ public:
     virtual void DisableLANSignaling() = 0;
     virtual void EnableTrickleIce() = 0;
     virtual void DisableTrickleIce() = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown20() = 0;
     virtual Subscription RegisterEventHandler(ISignalingEventHandler *) = 0;
     virtual Subscription RegisterEventHandler(ILanEventHandler *) = 0;
 };

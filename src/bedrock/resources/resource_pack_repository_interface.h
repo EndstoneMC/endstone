@@ -73,7 +73,6 @@ public:
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const IContentKeyProvider> getKeyProvider() const = 0;
     virtual PackManifestFactory &getPackManifestFactory() = 0;
     [[nodiscard]] virtual PackSettingsFactory &getPackSettingsFactory() const = 0;
-    virtual PackSourceFactory &getPackSourceFactory() = 0;
     [[nodiscard]] virtual std::vector<ResourcePack *> getPacksByResourceLocation(PackOrigin) const = 0;
     [[nodiscard]] virtual std::vector<ResourcePack *> getPacksByType(PackType) const = 0;
     [[nodiscard]] virtual std::vector<gsl::not_null<std::shared_ptr<ResourcePack>>> getPacksByCategory(

@@ -39,5 +39,7 @@ public:
     [[nodiscard]] virtual NetworkIdentifier getNetworkIdentifier() const = 0;
     virtual bool setApplicationHandshakeCompleted(const NetworkIdentifier &) = 0;
     virtual void setDisableLanSignaling(bool) = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown21() = 0;
 };
 BEDROCK_STATIC_ASSERT_SIZE(RemoteConnector, 120, 128);

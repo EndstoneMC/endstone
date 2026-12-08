@@ -258,6 +258,12 @@ public:
     virtual void doEnterWaterSplashEffect() = 0;
     virtual void doExitWaterSplashEffect() = 0;
     virtual void doWaterSplashEffect() = 0;
+    virtual bool checkSpawnRules(bool) = 0;
+    [[nodiscard]] virtual bool checkSpawnObstruction() const = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown134() = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown135() = 0;
 
 protected:
     [[nodiscard]] virtual bool _shouldProvideFeedbackOnHandContainerItemSet(HandSlot, ItemStack const &) const = 0;
@@ -267,6 +273,8 @@ protected:
 public:
     virtual void readAdditionalSaveData(CompoundTag const &, DataLoadHelper &) = 0;
     virtual void addAdditionalSaveData(CompoundTag &) const = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown141() = 0;
 
 public:
     Actor(ILevel &, EntityContext &);

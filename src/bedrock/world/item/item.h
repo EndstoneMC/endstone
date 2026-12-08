@@ -34,8 +34,6 @@
 #include "bedrock/world/item/vanilla_item_tag.h"
 #include "bedrock/world/level/block/block_type.h"
 
-using BlockShape = std::int64_t;
-
 class ILevel;
 class ItemStackBase;
 class Level;
@@ -90,7 +88,6 @@ public:
     virtual std::unique_ptr<CompoundTag> buildNetworkTag() const = 0;
     virtual void initializeFromNetwork(CompoundTag const &) = 0;
     virtual std::vector<std::string> validateFromNetwork(CompoundTag const &) = 0;
-    virtual BlockShape getBlockShape() const = 0;
     virtual bool canBeDepleted() const = 0;
     virtual bool canDestroySpecial(Block const &) const = 0;
     virtual int getLevelDataForAuxValue(int) const = 0;

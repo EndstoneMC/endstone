@@ -162,6 +162,8 @@ public:
     [[nodiscard]] virtual Actor *fetchEntity(ActorUniqueID, bool) const = 0;
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const ActorFetcher> getActorFetcher() const = 0;
     [[nodiscard]] virtual Actor *getRuntimeEntity(ActorRuntimeID, bool) const = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown66() = 0;
     virtual Bedrock::NotNullNonOwnerPtr<ActorRuntimeIDManager> getActorRuntimeIDManager() = 0;
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const ActorRuntimeIDManager> getActorRuntimeIDManager()
         const = 0;
@@ -413,8 +415,6 @@ public:
     virtual EntitySystems &getEntitySystems() = 0;
     virtual WeakRef<EntityContext> getLevelEntity() = 0;
     [[nodiscard]] virtual WeakRef<const EntityContext> getLevelEntity() const = 0;
-    [[nodiscard]] virtual Bedrock::NonOwnerPointer<VolumeEntityManagerServer> tryGetVolumeEntityManagerServer()
-        const = 0;
     virtual void runCommand(HashedString const &, CommandOrigin &, CommandOriginSystem, CurrentCmdVersion) = 0;
     virtual void runCommand(Command &, CommandOrigin &, CommandOriginSystem) = 0;
     [[nodiscard]] virtual PlayerCapabilities::ISharedController const &getCapabilities() const = 0;
@@ -519,6 +519,10 @@ public:
     [[nodiscard]] virtual const cereal::ReflectionCtx &cerealContext() const = 0;
     virtual void subChunkTickAndSendRequests() = 0;
     virtual void digestServerBlockProperties(const StartGamePacket &) = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown400() = 0;
+    // TODO(fixme): check the name
+    virtual void _unknown401() = 0;
 
 protected:
     virtual PlayerDeathManager *_getPlayerDeathManager() = 0;

@@ -49,7 +49,6 @@ public:
     ~Mob() override = 0;
     ENDSTONE_HOOK virtual void knockback(Actor *, float damage, float xd, float zd,
                                          const KnockbackParameters &parameters);
-    virtual void spawnAnim() = 0;
     virtual void setSprinting(bool) = 0;
     // virtual LevelSoundEvent getDeathSound() = 0;
     [[nodiscard]] virtual float getSpeed() const = 0;
@@ -58,8 +57,6 @@ public:
     virtual void damageCarriedItemOnAttack(Actor &target, float) = 0;
     virtual void aiStep() = 0;
     virtual void pushActors() = 0;
-    virtual bool checkSpawnRules(bool) = 0;
-    [[nodiscard]] virtual bool checkSpawnObstruction() const = 0;
     [[nodiscard]] virtual int getItemUseDuration() const = 0;
     [[nodiscard]] virtual float getItemUseStartupProgress() const = 0;
     [[nodiscard]] virtual float getItemUseIntervalProgress() const = 0;
@@ -83,18 +80,12 @@ public:
     virtual void onBorn(Actor &, Actor &) = 0;
     virtual bool setItemSlot(EquipmentSlot, ItemStack const &) = 0;
     virtual void setTransitioningSitting(bool) = 0;
-
-protected:
-    [[nodiscard]] virtual float _getWalkTargetValue(BlockPos const &) const = 0;
-
-public:
     virtual bool canExistWhenDisallowMob() = 0;
 
 protected:
     virtual std::unique_ptr<BodyControl> initBodyControl() = 0;
     virtual void newServerAiStep() = 0;
     // virtual void tickDeath() = 0;
-    [[nodiscard]] virtual AABB _getAdjustedAABBForSpawnCheck(AABB const &, Vec3 const &) const = 0;
 
 public:
     static Mob *tryGetFromEntity(EntityContext &entity, bool include_removed = false);
