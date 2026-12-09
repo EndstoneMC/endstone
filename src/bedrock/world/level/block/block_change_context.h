@@ -19,6 +19,7 @@
 #include <utility>
 #include <variant>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/server/commands/command_version.h"
 #include "bedrock/world/level/block_pos.h"
 
@@ -75,3 +76,4 @@ private:
     bool tick_scheduling_enabled_ = true;
     std::optional<NeighborChangeHistory> neighbor_change_history_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BlockChangeContext, 56, 64);
