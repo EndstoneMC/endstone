@@ -14,6 +14,8 @@
 
 #include "bedrock/world/actor/actor.h"
 
+#include <cmath>
+#include <limits>
 #include <utility>
 
 #include "bedrock/entity/components/actor_definition_identifier_component.h"
@@ -46,6 +48,22 @@
 #include "bedrock/world/level/block/states/vanilla_block_states.h"
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "bedrock/world/level/level.h"
+
+namespace {
+int clampAttributeToInt(float value)
+{
+    if (value <= 0.0f) {
+        return 0;
+    }
+    if (value >= 2147483648.0f) {
+        return std::numeric_limits<int>::max();
+    }
+    if (std::isnan(value)) {
+        return std::numeric_limits<int>::min() + 1;
+    }
+    return static_cast<int>(std::ceil(value));
+}
+}  // namespace
 
 bool Actor::getStatusFlag(ActorFlags flag) const
 {
@@ -379,9 +397,10 @@ int Actor::getHealth() const
     if (const auto *component = entity_context_.tryGetComponent<AttributesComponent>(); component) {
         const auto *instance = component->attributes.getInstance("minecraft:health");
         if (!instance) {
+            // Endstone: throws on a missing minecraft:health, an invariant worth surfacing
             throw std::runtime_error("Attribute not found by name: minecraft:health");
         }
-        return static_cast<int>(std::ceilf(instance->getCurrentValue()));
+        return clampAttributeToInt(instance->getCurrentValue());
     }
     return 0;
 }
@@ -391,9 +410,10 @@ int Actor::getMaxHealth() const
     if (const auto *component = entity_context_.tryGetComponent<AttributesComponent>(); component) {
         const auto *instance = component->attributes.getInstance("minecraft:health");
         if (!instance) {
+            // Endstone: throws on a missing minecraft:health, an invariant worth surfacing
             throw std::runtime_error("Attribute not found by name: minecraft:health");
         }
-        return static_cast<int>(std::ceilf(instance->getMaxValue()));
+        return clampAttributeToInt(instance->getMaxValue());
     }
     return 0;
 }
