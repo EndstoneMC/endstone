@@ -46,7 +46,7 @@ void ListTag::write(IDataOutput &output) const
 
 void ListTag::write(IDataOutput &output, int depth) const
 {
-    output.writeByte(std::to_underlying(type_));
+    output.writeByte(std::to_underlying(list_.empty() ? type_ : list_[0]->getId()));
     output.writeInt(static_cast<std::int32_t>(list_.size()));
     for (const auto &data : list_) {
         NbtIo::writeTagPayload(*data, output, depth + 1);
