@@ -17,6 +17,8 @@
 #include <array>
 #include <utility>
 
+#include <gsl/gsl>
+
 namespace Bedrock {
 template <typename TWrappedPtr, typename TEnum>
 class DenseEnumMapIterator {
