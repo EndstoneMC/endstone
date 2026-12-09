@@ -19,9 +19,12 @@
 
 #include "bedrock/bedrock.h"
 #include "bedrock/crypto/asymmetric/asymmetric.h"
+#include "bedrock/platform/result.h"
 
 class WebKey {
 public:
+    static Bedrock::Result<WebKey> fromRawPublicKey(const std::string &public_key);
+    // Endstone: defined inline, BDS has no symbol for this overload
     static WebKey fromRawPublicKey(std::string public_key, Crypto::Asymmetric::System type)
     {
         return {type, std::move(public_key)};
