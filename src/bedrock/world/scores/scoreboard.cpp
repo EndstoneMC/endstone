@@ -159,6 +159,9 @@ void Scoreboard::resetPlayerScore(const ScoreboardId &id)
     const ScoreboardId scoreboard_id = id;
     for (auto &[key, value] : objectives_) {
         resetPlayerScore(scoreboard_id, *value);
+        if (!getScoreboardIdentityRef(scoreboard_id)) {
+            break;
+        }
     }
 }
 
