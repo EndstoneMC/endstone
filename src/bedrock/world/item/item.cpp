@@ -46,11 +46,11 @@ const HashedString &Item::getFullNameHash() const
 
 std::string Item::getSerializedName() const
 {
-    std::string_view raw_name = raw_name_id_.getStringView();
-    if (raw_name.ends_with(".tile")) {
-        raw_name.remove_suffix(5);
+    std::string name(raw_name_id_.getStringView());
+    if (const auto pos = name.find("tile."); pos != std::string::npos) {
+        name = name.substr(pos + 5);
     }
-    return namespace_ + ":" + std::string(raw_name);
+    return namespace_ + ":" + name;
 }
 
 const BaseGameVersion &Item::getRequiredBaseGameVersion() const
