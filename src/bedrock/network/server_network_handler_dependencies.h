@@ -31,6 +31,18 @@ struct ServerNetworkAllowLists {
     EditorAllowList &editor_allow_list;
 };
 
+class IServerNetworkHandlerImpl {
+public:
+    virtual ~IServerNetworkHandlerImpl() = 0;
+    virtual void addClientBlobCacheStats(const ClientBlobCacheStats &) const = 0;
+    virtual void collectTransferData(const ClientBlobCache::Server::ActiveTransfersManager &) const = 0;
+    virtual void collectServerDataCachingOff(const std::string &, const SubChunkPos &) = 0;
+    virtual void signAllMultiplayerServicesIntoSignalingService(ServerNetworkSystem &) const = 0;
+    virtual void onInternetUpdate() = 0;
+    virtual void onNetworkMaxPlayersChanged(std::uint32_t) = 0;
+    // ...
+};
+
 struct ServerNetworkHandlerDependencies {
     std::unique_ptr<IServerNetworkHandlerImpl> interface;
     std::unique_ptr<ServerTextSettings> text_settings;

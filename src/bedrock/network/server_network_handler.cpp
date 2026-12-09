@@ -56,6 +56,7 @@ int ServerNetworkHandler::setMaxNumPlayers(int max_players)
     if (max_num_players_ != max_players) {
         max_num_players_ = max_players;
         updateServerAnnouncement();
+        impl_->dependencies.interface->onNetworkMaxPlayersChanged(max_num_players_);
     }
     return result;
 }
