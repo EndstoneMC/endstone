@@ -50,7 +50,7 @@ const Block *getAir(const Level &level)
 
 void warmRandomTicks(const LevelChunk &chunk)
 {
-    static const auto *seed_global = BEDROCK_VAR(const std::uint32_t *, "LevelChunk::tickImpl::seed");
+    static const auto *seed_global = BEDROCK_VAR(const std::uint32_t *, "LevelChunkConstants::RANDVALUE");
 
     auto &level = chunk.getLevel();
     const auto *rule = level.getGameRules().getRule(GameRuleId(GameRules::RANDOM_TICK_SPEED));

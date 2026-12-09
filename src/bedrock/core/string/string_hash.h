@@ -37,8 +37,7 @@ public:
     HashedString &operator=(HashedString &&other) noexcept;
 
     [[nodiscard]] HashType64 getHash() const;
-    // TODO(fixme): check the name
-    [[nodiscard]] std::string_view getString() const;
+    [[nodiscard]] std::string_view getStringView() const;
     [[nodiscard]] const char *c_str() const;  // NOLINT(*-identifier-naming)
     [[nodiscard]] bool empty() const;
     void clear();

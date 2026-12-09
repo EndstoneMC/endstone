@@ -28,6 +28,11 @@
 #include "bedrock/resources/pack_source_factory.h"
 #include "bedrock/resources/resource_pack_stack.h"
 
+enum class ResourcePackSelectionPolicy : int {
+    Default = 0,
+    PreferDevelopmentIfSameOrNewer = 1,
+};
+
 class IResourcePackRepository : public Bedrock::EnableNonOwnerReferences {
 public:
     virtual void getResourcePacksByPackId(std::vector<PackInstanceId> const &, std::vector<PackInstance> &) const = 0;
@@ -37,8 +42,8 @@ public:
                                                                        Core::Path const &) const = 0;
     [[nodiscard]] virtual std::vector<ResourcePack *> getResourcePacksByUUID(mce::UUID const &) const = 0;
     [[nodiscard]] virtual ResourcePack *getResourcePackForPackIdOwned(PackIdVersion const &) const = 0;
-    [[nodiscard]] virtual std::shared_ptr<ResourcePack> getResourcePackSatisfiesPackId(PackIdVersion const &,
-                                                                                       bool) const = 0;
+    [[nodiscard]] virtual std::shared_ptr<ResourcePack> getResourcePackSatisfiesPackId(
+        PackIdVersion const &, bool, ResourcePackSelectionPolicy) const = 0;
     [[nodiscard]] virtual ResourcePack *getResourcePackContainingModule(PackIdVersion const &) const = 0;
     [[nodiscard]] virtual Bedrock::Threading::Async<std::shared_ptr<ResourcePack>> getResourcePackInPath(
         Core::Path const &) const = 0;
@@ -48,7 +53,7 @@ public:
     [[nodiscard]] virtual std::shared_ptr<ResourcePack> getVanillaPack() const = 0;
     virtual bool setServicePacks(std::vector<PackIdVersion>) = 0;
     virtual void addServicePacksToStack(ResourcePackStack &) const = 0;
-    virtual void addSystemPacksToStack(ResourcePackStack &, std::optional<std::string>) const = 0;
+    virtual void addSystemPacksToStack(ResourcePackStack &) const = 0;
     virtual void addCachedResourcePacks(ContentKeyMap const *) = 0;
     virtual void addWorldResourcePacks(Core::Path const &) = 0;
     virtual void addPremiumWorldTemplateResourcePacks(Core::Path const &, ContentIdentity const &) = 0;

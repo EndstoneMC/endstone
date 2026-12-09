@@ -114,7 +114,7 @@ NetworkPeer::Reliability Packet::getReliability() const
 
 void Packet::setReceiveTimestamp(const NetworkPeer::PacketRecvTimepoint &recv_timepoint)
 {
-    recv_timepoint_ = recv_timepoint;
+    receive_timepoint_ = recv_timepoint;
 }
 
 void Packet::handle(const NetworkIdentifier &id, NetEventCallback &callback, std::shared_ptr<Packet> &packet)

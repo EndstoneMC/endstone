@@ -34,8 +34,8 @@ public:
     [[nodiscard]] virtual ActorSpawnRuleGroup *getSpawnRulesMutable() const = 0;
     [[nodiscard]] virtual SpawnGroupRegistry const *getSpawnGroupRegistry() const = 0;
     [[nodiscard]] virtual br::spawn::EntityTypeCache *getEntityTypeCache() const = 0;
-    virtual Mob *spawnMob(BlockSource &region, ActorDefinitionIdentifier const &id, Actor *spawner, Vec3 const &pos,
-                          bool natural_spawn, bool surface, bool from_spawner);
+    virtual Actor *spawnActor(BlockSource &region, ActorDefinitionIdentifier const &id, Actor *spawner, Vec3 const &pos,
+                              bool natural_spawn, bool surface, bool from_spawner);
     virtual ItemActor *spawnItem(BlockSource &region, ItemStack const &inst, Actor *spawner, Vec3 const &pos,
                                  int throw_time);
     virtual Actor *spawnProjectile(BlockSource &region, ActorDefinitionIdentifier const &id, Actor *spawner,
@@ -46,7 +46,7 @@ public:
     virtual void incrementSpawnableTickedMob() = 0;
     [[nodiscard]] virtual int getSpawnableTickedMobCountPrevious() const = 0;
     virtual std::unordered_set<::ActorUniqueID> spawnMobGroup(BlockSource &, std::string const &, Vec3 const &, bool,
-                                                              bool, std::function<void(::Mob &)> &&) = 0;
+                                                              bool, std::function<void(Actor &)> &&) = 0;
     virtual br::spawn::SpawnPlacements &getSpawnPlacements() = 0;
     [[nodiscard]] virtual std::tuple<std::array<SpawnCategory::Type, 8>, uint64_t> filteredSpawningCategories(
         br::spawn::State const &, bool, bool, bool) const;

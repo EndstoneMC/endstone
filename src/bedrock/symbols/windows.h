@@ -15,8 +15,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"BlockState::StateListNode::mHead", 234668800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 151756346},
     {"DBChunkStorage::_hasChunk::cache_cap", 22054288},
-    {"Enchant::mEnchants", 234698344},
-    {"LevelChunk::tickImpl::seed", 234015328},
+    {"EnchantmentRegistry::instanceMutable::me", 234698344},
+    {"LevelChunkConstants::RANDVALUE", 234015328},
     {"MinecraftWorkerPool::ASYNC", 234462080},
     // Actor
     {"?teleportTo@Actor@@UEAAXAEBVVec3@@_NHH1@Z", 24564352},
@@ -48,6 +48,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"?symbolToString@CommandRegistry@@AEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VSymbol@1@@Z", 11062800},
     // CommandUtils
     {"?getActorName@CommandUtils@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBVActor@@@Z", 10972960},
+    // ComplexInventoryTransaction
+    {"?handle@ComplexInventoryTransaction@@UEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z", 45091360},
     // ConsoleInputReader
     {"?run@ConsoleInputReader@@SAPEAXPEAX@Z", 8659328},
     // DedicatedServer
@@ -60,7 +62,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     // FurnaceBlockActor
     {"?getItemBurnDuration@FurnaceBlockActor@@SAMAEBVItem@@M@Z", 110136080},
     // InventoryTransaction
-    {"?executeFull@InventoryTransaction@@QEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z", 45091360},
     {"?executeWorldInteraction@InventoryTransaction@@SA?AW4InventoryTransactionError@@PEAXAEAVPlayer@@AEBVInventoryAction@@@Z", 45121184},
     // Item
     {"?readUserData@Item@@UEBAXAEAVItemStackBase@@AEAVIDataInput@@AEAVReadOnlyBinaryStream@@@Z", 33495376},

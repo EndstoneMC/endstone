@@ -18,6 +18,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/threading/task_group.h"
 #include "bedrock/forward.h"
 #include "bedrock/gamerefs/owner_ptr.h"
@@ -41,7 +42,9 @@ class Level;
 struct DerivedDimensionArguments {
     ILevel &level;
     brstd::move_only_function<std::unique_ptr<TaskGroup>(std::string_view)> create_task_group;
+    std::unique_ptr<IClientDimensionExtensions> client_extensions;
 };
+BEDROCK_STATIC_ASSERT_SIZE(DerivedDimensionArguments, 80, 96);
 
 class IDimension {
 public:
@@ -90,7 +93,7 @@ public:
     [[nodiscard]] virtual bool isValidSpawn(int, int) const = 0;
     [[nodiscard]] virtual Color getBrightnessDependentFogColor(const Color &, float) const = 0;
     [[nodiscard]] virtual Height getCloudHeight() const = 0;
-    [[nodiscard]] virtual HashedString getDefaultBiome() const = 0;
+    [[nodiscard]] virtual BiomeIdType getDefaultBiomeId() const = 0;
     [[nodiscard]] virtual bool mayRespawnViaBed() const = 0;
     [[nodiscard]] virtual BlockPos getSpawnPos() const = 0;
     [[nodiscard]] virtual int getSpawnYPosition() const = 0;
@@ -128,7 +131,9 @@ private:
     std::string type_id_;
     DimensionType id_;
     const DimensionIdType registry_id_;
-    bool ultra_warm_;  // +422
+    const bool is_transient_;
+    const bool block_ticking_enabled_;
+    bool ultra_warm_;
     bool has_ceiling_;
     bool has_skylight_;
     Brightness sky_darken_;
@@ -145,4 +150,5 @@ private:
     std::unique_ptr<CircuitSystem> circuit_system_;
     const int CIRCUIT_TICK_RATE;
     int circuit_system_tick_rate_;
+    // ...
 };

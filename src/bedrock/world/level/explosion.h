@@ -40,7 +40,7 @@ private:
     bool fire_;
     bool breaking_;
     bool allow_underwater_;
-    bool can_toggle_block_;
+    bool can_toggle_blocks_;
     float damage_scaling_;
     bool ignore_block_explosion_resistance_;
     LevelEvent particle_type_;

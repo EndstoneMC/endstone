@@ -232,12 +232,11 @@ protected:
     std::string texture_atlas_file_;
     int frame_count_;
     bool animates_in_toolbar_;
-    bool is_mirrored_art_;
     std::uint8_t use_anim_;
     std::string hover_text_color_format_;
     int icon_frame_;
     int atlas_frame_;
-    int atlas_total_frame_;
+    int atlas_total_frames_;
     std::string icon_name_;
     std::string atlas_name_;
 
@@ -255,26 +254,27 @@ protected:
     bool is_stacked_by_data_ : 1;
     bool requires_world_builder_ : 1;
     bool explodable_ : 1;
-    bool fire_resistat_ : 1;
+    bool fire_resistant_ : 1;
     bool should_despawn_ : 1;
-    bool ignores_permission_ : 1;
+    bool ignores_permissions_ : 1;
     int max_use_duration_;
     BaseGameVersion min_required_base_game_version_;
     const BlockType *block_type_;
     SharedTypes::CreativeItemCategory creative_category_;
     Item *crafting_remaining_item_;
-    std::string creative_group_;  // +400
+    std::string creative_group_;
     float furnace_burn_interval_modifier_;
     float furnace_xp_multiplier_;
-    ItemCommandVisibility is_hidden_in_command_;
+    ItemCommandVisibility is_hidden_in_commands_;
     Rarity base_rarity_;
     Interactions::Mining::MineBlockItemEffectType mine_block_type_;
     std::unique_ptr<class FoodItemComponentLegacy> food_component_legacy_;
-    std::unique_ptr<class SeedItemComponentLegacy> seed_component_legacy_;
+    std::unique_ptr<class SeedItemComponentLegacy> seed_component_;
     std::unique_ptr<class CameraItemComponentLegacy> camera_component_legacy_;
     std::vector<std::function<void()>> on_reset_bai_callbacks_;
     std::vector<ItemTag> tags_;
 
 private:
     OffhandAllowed allow_offhand_ : 2;
+    bool mob_equipment_prefers_offhand_ : 1;
 };

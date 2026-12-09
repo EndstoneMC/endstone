@@ -252,20 +252,21 @@ void ServerPlayer::changeDimension(DimensionType to_id)
 
     auto &server = endstone::core::EndstoneServer::getInstance();
     auto &player = getEndstoneActor<endstone::core::EndstonePlayer>();
-    ChangeDimensionRequest request(getDimensionId(), to_id, getPosition(), Vec3::ZERO, true, false);
+    ChangeDimensionRequest request(getDimensionId(), to_id, getPosition(), Vec3::ZERO, true, false,
+                                   DimensionChangeSource::Portal);
     static_cast<IPlayerDimensionTransferer &>(
         getLevel().getPlayerDimensionTransferManager()->getPlayerDimensionTransferConnector())
         .setTransitionLocation(*this, request, *to_dimension.unwrap());
 
     const auto finds_exit_portal =
-        request.from_dimension != VanillaDimensions::TheEnd && request.to_dimension != VanillaDimensions::TheEnd;
+        request.from_dimension_id != VanillaDimensions::TheEnd && request.to_dimension_id != VanillaDimensions::TheEnd;
     const auto search_start =
         finds_exit_portal
-            ? to_dimension.unwrap()->translatePosAcrossDimension(request.from_position, request.from_dimension)
-            : request.to_position;
+            ? to_dimension.unwrap()->translatePosAcrossDimension(request.from_location, request.from_dimension_id)
+            : request.to_location;
     const auto from_location =
-        endstone::core::EndstoneLocation::toEndstone(request.from_position, request.from_dimension);
-    const auto to_location = endstone::core::EndstoneLocation::toEndstone(search_start, request.to_dimension);
+        endstone::core::EndstoneLocation::toEndstone(request.from_location, request.from_dimension_id);
+    const auto to_location = endstone::core::EndstoneLocation::toEndstone(search_start, request.to_dimension_id);
     endstone::PlayerPortalEvent e(player, from_location, to_location);
     server.getPluginManager().callEvent(e);
     if (e.isCancelled() || !isAlive()) {
@@ -282,14 +283,14 @@ void ServerPlayer::changeDimension(DimensionType to_id)
         static_cast<endstone::core::EndstoneDimension &>(to.getDimension()).getHandle().getDimensionId();
     const Vec3 target{to.getX(), to.getY(), to.getZ()};
     if (!finds_exit_portal) {
-        if (target_id == request.from_dimension) {
+        if (target_id == request.from_dimension_id) {
             addOrRemoveComponent<endstone::core::InternalTeleportFlagComponent>(true);
         }
         player.teleport(to);
         return;
     }
 
-    _setDimensionTransitionComponent(request.from_dimension, target_id, 300);
+    _setDimensionTransitionComponent(request.from_dimension_id, target_id, 300);
     auto &transition = getEntity().getOrAddComponent<DimensionTransitionComponent>();
     auto entrance = target;
     const auto &portal_forcer = getLevel().getPortalForcer();
@@ -315,12 +316,12 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     }
     transition.portal_entrance_position = entrance;
     transition.portal_entrance_dimension = target_id;
-    if (target_id == request.from_dimension) {
+    if (target_id == request.from_dimension_id) {
         addOrRemoveComponent<endstone::core::InternalTeleportFlagComponent>(true);
         teleportTo(entrance, true, 3, 1, false);
         return;
     }
-    getLevel().requestPlayerChangeDimension(
-        *this,
-        ChangeDimensionRequest(request.from_dimension, target_id, request.from_position, entrance, false, false));
+    getLevel().requestPlayerChangeDimension(*this, ChangeDimensionRequest(request.from_dimension_id, target_id,
+                                                                          request.from_location, entrance, false, false,
+                                                                          DimensionChangeSource::Portal));
 }

@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <unordered_set>
 
+#include "bedrock/core/utility/unique_owner_pointer.h"
 #include "bedrock/platform/threading/mutex_details.h"
 #include "bedrock/resources/resource_pack_loader.h"
 #include "bedrock/resources/resource_pack_stack.h"
@@ -27,16 +28,13 @@ public:
     bool setStack(std::unique_ptr<ResourcePackStack> stack, ResourcePackStackType stack_type);
 
 private:
-    std::unordered_set<gsl::not_null<ResourcePackListener *>> listeners_set_;  // +240
-    std::unique_ptr<ResourcePackStack> level_stack_;                           // +304
-    std::unique_ptr<ResourcePackStack> global_stack_;                          // +312
-    std::unique_ptr<ResourcePackStack> treatment_stack_;                       // +320
-    std::unique_ptr<ResourcePackStack> base_game_stack_;                       // +328
-    std::unique_ptr<PackSourceReport> loading_report_;                         // +336
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown0_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown1_;
+    std::unordered_set<gsl::not_null<ResourcePackListener *>> listeners_;
+    std::unique_ptr<ResourcePackStack> level_stack_;
+    std::unique_ptr<ResourcePackStack> global_stack_;
+    std::unique_ptr<ResourcePackStack> treatment_stack_;
+    std::unique_ptr<ResourcePackStack> base_game_stack_;
+    std::unique_ptr<PackSourceReport> loading_report_;
+    gsl::not_null<Bedrock::UniqueOwnerPointer<OfflineMusicPackManager>> offline_music_pack_manager_;
     std::string locale_code_;
     bool initializing_;
     bool pending_restack_;

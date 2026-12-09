@@ -71,14 +71,43 @@ enum class EnchantmentType : std::uint8_t {
     InvalidEnchantment,
 };
 
+namespace Enchantment {
+enum class Frequency : int {
+    Common = 30,
+    Uncommon = 10,
+    Rare = 3,
+    VeryRare = 1,
+};
+
+enum class VillagerTrading : int {
+    NotAvailable = 0,
+    Available = 1,
+};
+
+struct Cost {
+    std::int32_t base;
+    std::int32_t per_level_above;
+};
+
+struct Definition {
+    EnchantmentType type;
+    Frequency frequency;
+    int max_level;
+    Cost min_cost;
+    Cost max_cost;
+    VillagerTrading villager_trading;
+    int primary_slots;
+    int secondary_slots;
+    bool treasure_only;
+    bool discoverable;
+};
+}  // namespace Enchantment
+BEDROCK_STATIC_ASSERT_SIZE(Enchantment::Cost, 8, 8);
+BEDROCK_STATIC_ASSERT_SIZE(Enchantment::Definition, 44, 44);
+
 class Enchant {
 public:
-    enum class Frequency : int {
-        Common = 30,
-        Uncommon = 10,
-        Rare = 3,
-        VeryRare = 1,
-    };
+    using Frequency = Enchantment::Frequency;
 
     enum Slot : std::uint32_t {  // NOLINTBEGIN
         NONE = 0U,
@@ -131,48 +160,7 @@ public:
         LOYALTY_RIPTIDE = 6,
     };  // NOLINTEND
 
-    enum class VillagerTrading : int {
-        NotAvailable = 0,
-        Available = 1,
-    };
-
-    // TODO(fixme): check the name
-    struct Definition {
-        // TODO(fixme): check the name
-        EnchantmentType enchant_type;
-        // TODO(fixme): check the name
-        Frequency frequency;
-        // TODO(fixme): check the name
-        int max_level;
-        // TODO(fixme): check the name
-        int min_cost;
-        // TODO(fixme): check the name
-        int min_cost_per_level;
-        // TODO(fixme): check the name
-        int max_cost;
-        // TODO(fixme): check the name
-        int max_cost_per_level;
-        // TODO(fixme): check the name
-        VillagerTrading villager_trading;
-        // TODO(fixme): check the name
-        int primary_slots;
-        // TODO(fixme): check the name
-        int secondary_slots;
-        // TODO(fixme): check the name
-        bool is_treasure_only;
-        // TODO(fixme): check the name
-        bool is_discoverable;
-    };
-
-    // TODO(fixme): check the name
-    struct Registry {
-        // TODO(fixme): check the name
-        std::vector<std::unique_ptr<Enchant>> enchants;
-        // TODO(fixme): check the name
-        std::unordered_map<HashedString, EnchantmentType> name_to_type;
-    };
-
-    Enchant(HashedString, HashedString, std::string, Definition);
+    Enchant(HashedString, HashedString, std::string, Enchantment::Definition);
 
     virtual ~Enchant();
     [[nodiscard]] virtual bool isCompatibleWith(EnchantmentType) const = 0;
@@ -186,7 +174,6 @@ public:
     [[nodiscard]] virtual bool isMeleeDamageEnchant() const = 0;
     [[nodiscard]] virtual bool isProtectionEnchant() const = 0;
 
-    // TODO(fixme): check the name
     [[nodiscard]] int getMinLevel() const;
     [[nodiscard]] int getMaxLevel() const;
     Frequency getFrequency() const;
@@ -217,10 +204,16 @@ private:
     const std::string description_;
     const HashedString string_id_;
     const HashedString script_string_id_;
-    // TODO(fixme): check the name
-    const Definition definition_;
+    const Enchantment::Definition definition_;
     bool is_disabled_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(Enchant::Definition, 44, 44);
-BEDROCK_STATIC_ASSERT_SIZE(Enchant::Registry, 88, 64);
 BEDROCK_STATIC_ASSERT_SIZE(Enchant, 208, 184);
+
+class EnchantmentRegistry {
+    friend class Enchant;  // Endstone
+
+private:
+    std::vector<std::unique_ptr<Enchant>> enchants_;
+    std::unordered_map<HashedString, EnchantmentType> enchant_name_to_type_;
+};
+BEDROCK_STATIC_ASSERT_SIZE(EnchantmentRegistry, 88, 64);

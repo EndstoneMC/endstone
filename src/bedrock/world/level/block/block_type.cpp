@@ -120,7 +120,7 @@ const std::string &BlockType::getDescriptionId() const
 
 std::string BlockType::getRawNameId() const
 {
-    return std::string(name_info_.raw_name.getString());
+    return std::string(name_info_.raw_name.getStringView());
 }
 
 const std::string &BlockType::getNamespace() const
@@ -146,7 +146,7 @@ const Block &BlockType::getDefaultState() const
 
 const BaseGameVersion &BlockType::getRequiredBaseGameVersion() const
 {
-    return min_required_game_version_;
+    return min_required_base_game_version_;
 }
 
 std::int16_t BlockType::getBlockItemId() const

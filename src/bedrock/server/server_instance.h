@@ -23,6 +23,7 @@
 #include "bedrock/core/file/storage_area_state_listener.h"
 #include "bedrock/core/threading/spsc_queue.h"
 #include "bedrock/core/utility/service_locator.h"
+#include "bedrock/core/utility/unique_owner_pointer.h"
 #include "bedrock/network/loopback_packet_sender.h"
 #include "bedrock/platform/threading/condition_variable.h"
 #include "bedrock/platform/threading/thread.h"
@@ -45,8 +46,7 @@ public:
     ENDSTONE_HOOK ServerInitialization::ServerInitResult initializeServer(ServerInstanceInitArguments &&args);
     explicit ServerInstance(ServerInstanceArguments &&);
     enum InstanceState : unsigned int {
-        // TODO(fixme): check the name
-        Unknown0 = 0,
+        RunningInitialization = 0,
         Running = 1,
         Suspended = 2,
         WaitingLeaveGame = 3,
@@ -64,8 +64,7 @@ public:
 
 private:
     friend class endstone::core::EndstoneServer;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown0_;
+    std::unique_ptr<LevelDataLease> level_data_lease_;
     const bool is_dedicated_server_;
     std::unique_ptr<Minecraft> minecraft_;
     std::shared_ptr<ServerNetworkSystem> network_;
@@ -74,8 +73,7 @@ private:
     std::unique_ptr<Timer> real_timer_;
     std::unique_ptr<Scheduler> scheduler_;
     LevelStorage *storage_;
-    // TODO(fixme): check the name
-    std::shared_ptr<std::uint64_t> unknown1_;
+    std::shared_ptr<const Bedrock::LevelDb::ProfilingStatistics> storage_profiling_statistics_;
     std::atomic_bool in_update_;
     std::atomic<int> write_ref_counter_;
     std::atomic_bool thread_should_join_;
@@ -85,10 +83,7 @@ private:
     Bedrock::Threading::Thread server_instance_thread_;
     Bedrock::Threading::Mutex resume_mutex_;
     Bedrock::Threading::ConditionVariable resume_signal_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown2_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown3_;
+    Bedrock::UniqueOwnerPointer<ServerPackSettingsFactory> server_pack_settings_factory_;
     std::unique_ptr<Scripting::RegistryManager> script_registry_manager_;
     std::unique_ptr<ServerScriptManager> server_script_manager_;
     std::function<void(const char *)> script_watchdog_critical_error_callback_;
@@ -104,8 +99,7 @@ private:
     bool enable_item_stack_net_manager_;
     bool enable_realms_stories_;
     bool flagged_for_early_destruction_;
-    // TODO(fixme): check the name
-    std::shared_ptr<ServiceRegistrationToken<ServerInstance>> service_registration_token_;
+    std::shared_ptr<void> service_registration_token_;
     bool has_scheduled_leave_game_;
     std::optional<std::vector<WorldSaveAndExitPackTelemetryData>> world_save_and_exit_pack_telemetry_;
     bool critical_disk_error_telemetry_sent_;

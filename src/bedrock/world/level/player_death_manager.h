@@ -39,7 +39,7 @@ private:
     friend class endstone::core::EndstoneServer;
 
     Bedrock::PubSub::Publisher<void(Player &), Bedrock::PubSub::ThreadModel::MultiThreaded> on_player_death_publisher_;
-    std::unique_ptr<IPlayerDeathManagerProxy> proxy_;  // +136
-    Bedrock::NonOwnerPointer<PacketSender> sender_;    // +144
+    std::unique_ptr<IPlayerDeathManagerProxy> player_death_manager_proxy_;
+    Bedrock::NonOwnerPointer<PacketSender> packet_sender_;
 };
 BEDROCK_STATIC_ASSERT_SIZE(PlayerDeathManager, 168, 128);

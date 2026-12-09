@@ -27,7 +27,7 @@ struct ForceSendSpatialDataValue : NewType<unsigned int> {};
 
 class SpatialActorNetworkData {
 public:
-    Actor *actor;
+    Actor *entity;
     bool has_initialized_last_sent;
     bool auto_send;
     MoveActorAbsoluteData last_sent_move_data;

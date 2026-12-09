@@ -94,7 +94,7 @@ extra = -331
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
 
 [[signatures]]
-name = "Enchant::mEnchants"
+name = "EnchantmentRegistry::instanceMutable::me"
 relative = false
 extra = 0
 # 1. find bytes "65 6E 63 68 61 6E 74 6D 65 6E 74 2E 70 72 6F 74 65 63 74 2E 61 6C 6C 00"
@@ -108,7 +108,8 @@ extra = 0
 # 4. the pattern is the by-type getter (~0xa3): the guard check, then `movzx eax, byte [rdi]` and the
 #    bounds-checked begin[type] read (end - begin, `sar 3`, `jbe`); resolve its `mov rcx, [rip+mEnchants]`
 # 5. Enchant::isCompatibleWith also indexes it
-# 6. identity: the key is a plain data key; the 1.26.70 .symtab has no `Enchant::mEnchants`, and 0xff92b70 is
+# 6. identity: the key is the real 1.26.70 name of the function-local static `EnchantmentRegistry::instanceMutable::me`;
+#    at 0xff92b70 the .symtab entry is
 #    `_ZZN19EnchantmentRegistry15instanceMutableEvE2me.llvm.15375670251450097306` (st_size 0x40), whose member 0 is
 #    the enchant vector
 # rip-relative load in the by-type enchant getter
@@ -133,7 +134,7 @@ extra = 0
 pattern = "41 56 53 48 83 EC 48 48 8B BF ? ? ? ? 48 C7 44 24 08 00 00 00 00 48 8D 05"
 
 [[signatures]]
-name = "LevelChunk::tickImpl::seed"
+name = "LevelChunkConstants::RANDVALUE"
 relative = false
 extra = 0
 # 1. find the LCG step constant 5F F3 6E 3C (add eax, imm32) inside LevelChunk::tickImpl; the function steps
@@ -142,8 +143,8 @@ extra = 0
 # 2. take the random-tick site, the last of the three in .text order: add eax,0x3C6EF35F; xchg [rip+X],eax;
 #    then the reload of the same global (into r13d on 1.26.70)
 # 3. confirm the xchg and the mov right after it address the same global; resolve that rip-relative load
-# 4. identity: the key is a plain data key; the 1.26.70 .symtab local `_ZN19LevelChunkConstantsL9RANDVALUEE.0`
-#    (st_size 0x4) is at 0xfdeb420
+# 4. identity: the key is the real 1.26.70 name `LevelChunkConstants::RANDVALUE`, the .symtab local
+#    `_ZN19LevelChunkConstantsL9RANDVALUEE.0` (st_size 0x4) at 0xfdeb420
 pattern = "05 5F F3 6E 3C 87 05 ? ? ? ? 44 8B 2D ? ? ? ? 45 89 EE"
 rip_relative = true
 rip_offset = 14
@@ -1144,15 +1145,15 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 4D 89 C6 89 4C 24 0C"
 
 [[signatures]]
-name = "_ZNK20InventoryTransaction11executeFullER6Playerb"
+name = "_ZNK27ComplexInventoryTransaction6handleER6Playerb"
 relative = false
 extra = 0
 # 1. find the lambda vtable run of InventoryTransaction::getExecuteFunction (see executeWorldInteraction below)
 # 2. the one function that loads those vtables (~0x1104, unique xref into the run) is
 #    ComplexInventoryTransaction::handle, into which InventoryTransaction::executeFull is inlined: rdi is the
 #    transaction, rsi the Player&, dl is_sender_authority, and it walks the action map at this+0x20
-# 3. identity: key-documented; the 1.26.70 .symtab has no `InventoryTransaction::executeFull`, and the target is
-#    `_ZNK27ComplexInventoryTransaction6handleER6Playerb` at 0xc5bbbf0 (st_size 0x1104)
+# 3. identity: the key is the real 1.26.70 name, the .symtab entry `_ZNK27ComplexInventoryTransaction6handleER6Playerb`
+#    at 0xc5bbbf0 (st_size 0x1104)
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? 00 00 00 89 D3 49 89 FC 48 89 74 24 ? 48 8B BE ? ? 00 00 48 8B 07 FF 90 ? ? 00 00 89 5C 24 ?"
 
 [[signatures]]

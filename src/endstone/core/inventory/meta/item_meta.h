@@ -279,7 +279,7 @@ private:
             if (!enchant) {
                 return;
             }
-            if (const auto *ench = Enchantment::get(EnchantmentId::minecraft(enchant->getStringId().getString()))) {
+            if (const auto *ench = Enchantment::get(EnchantmentId::minecraft(enchant->getStringId().getStringView()))) {
                 enchantments[std::string(ench->getId())] = lvl;
             }
         });

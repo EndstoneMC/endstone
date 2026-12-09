@@ -394,7 +394,7 @@ protected:
     NetworkPeer::Reliability reliability_{NetworkPeer::Reliability::ReliableOrdered};  // + 12
     SubClientId sender_sub_id_{SubClientId::PrimaryClient};                            // + 16
     bool is_handled_{false};                                                           // + 17
-    NetworkPeer::PacketRecvTimepoint recv_timepoint_;                                  // + 24
+    NetworkPeer::PacketRecvTimepoint receive_timepoint_;
 
 private:
     const IPacketHandlerDispatcher *handler_{nullptr};             // + 32

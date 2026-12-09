@@ -33,12 +33,12 @@ public:
     StrictEntityContext &operator=(StrictEntityContext &&other);
     bool operator==(const StrictEntityContext &other) const;
     bool operator!=(const StrictEntityContext &other) const;
-    [[nodiscard]] bool isNull() const { return entity_id_ == entt::null; }
-    [[nodiscard]] EntityId _getEntityId() const { return entity_id_; }
+    [[nodiscard]] bool isNull() const { return entity_ == entt::null; }
+    [[nodiscard]] EntityId _getEntityId() const { return entity_; }
 
 protected:
     [[nodiscard]] std::uint32_t _getRegistryId() const { return registry_id_; }
 
-    EntityId entity_id_;         // +0
-    std::uint32_t registry_id_;  // +4
+    EntityId entity_;
+    std::uint32_t registry_id_;
 };

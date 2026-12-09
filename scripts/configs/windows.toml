@@ -92,7 +92,7 @@ extra = 0
 pattern = "56 57 53 48 83 EC 60 4C 89 C6 48 89 CB 48 8B 05 ? ? ? ? 48 31 E0"
 
 [[signatures]]
-name = "Enchant::mEnchants"
+name = "EnchantmentRegistry::instanceMutable::me"
 relative = false
 extra = 0
 # 1. find bytes "65 6E 63 68 61 6E 74 6D 65 6E 74 2E 70 72 6F 74 65 63 74 2E 61 6C 6C 00"
@@ -104,8 +104,8 @@ extra = 0
 #    from EnchantCommand::execute, "commands.enchant.notFound"): `movzx eax,byte [rcx]; mov rdx,[end];
 #    mov rcx,[begin]; sub rdx,rcx` - resolve the begin load (unique in the 1.26.70 exe)
 # 4. the static is built during server start-up, before any Endstone read
-# 5. identity: the key is a plain data key; the 1.26.70 PDB has no `Enchant::mEnchants`, and the resolved RVA
-#    0xdfd3668 is the PDB public
+# 5. identity: the key is the real 1.26.70 name of the function-local static `EnchantmentRegistry::instanceMutable::me`;
+#    at the resolved RVA 0xdfd3668 the PDB public is
 #    `?me@?1??instanceMutable@EnchantmentRegistry@@SAAEAV2@XZ@4V2@A.llvm.12266183394836274856` (88 bytes), whose
 #    member 0 is the enchant vector
 pattern = "0F B6 01 48 8B 15 ? ? ? ? 48 8B 0D ? ? ? ? 48 29 CA"
@@ -197,7 +197,7 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD 10 02 00 00"
 
 [[signatures]]
-name = "LevelChunk::tickImpl::seed"
+name = "LevelChunkConstants::RANDVALUE"
 relative = false
 extra = 0
 # 1. find the LCG step constant 5F F3 6E 3C (add eax, imm32) inside LevelChunk::tickImpl; the function steps
@@ -205,8 +205,8 @@ extra = 0
 #    (the weather column's xchg writes a per-chunk field instead)
 # 2. take the random-tick site: add eax,0x3C6EF35F; xchg [rip+X],eax; then the reload of the same global
 # 3. confirm the xchg and the mov right after it address the same global; resolve that rip-relative load
-# 4. identity: the key is a plain data key; the 1.26.70 PDB has no public for the global, and the data symbol at the
-#    resolved RVA 0xdf2ca60 is `LevelChunkConstants::RANDVALUE` (size 4)
+# 4. identity: the key is the real 1.26.70 name `LevelChunkConstants::RANDVALUE`, the PDB data symbol (size 4) at the
+#    resolved RVA 0xdf2ca60
 pattern = "05 5F F3 6E 3C 87 05 ? ? ? ? 8B 05 ? ? ? ? C1 F8 02"
 rip_relative = true
 rip_offset = 13
@@ -928,16 +928,15 @@ extra = 0
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 9D ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 45 ?"
 
 [[signatures]]
-name = "?executeFull@InventoryTransaction@@QEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z"
+name = "?handle@ComplexInventoryTransaction@@UEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z"
 relative = false
 extra = 0
 # 1. find the lambda vtable run of InventoryTransaction::getExecuteFunction (see executeWorldInteraction below)
 # 2. the vtable run has two data xrefs: a 14-byte stub and one 0x1375-byte function,
 #    ComplexInventoryTransaction::handle, into which InventoryTransaction::executeFull is inlined; rcx is the
 #    transaction, rdx the Player&, r8b is_sender_authority, and it walks the action map at this+0x50
-# 3. identity: key-documented; the 1.26.70 PDB has no `InventoryTransaction::executeFull`, and the target is the
-#    public `?handle@ComplexInventoryTransaction@@UEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z` at RVA
-#    0x2b00a20
+# 3. identity: the key is the real 1.26.70 name, the PDB public
+#    `?handle@ComplexInventoryTransaction@@UEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z` at RVA 0x2b00a20
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? 00 00 48 8D AC 24 80 00 00 00 0F 29 B5 ? ? 00 00 48 C7 85 ? ? 00 00 FE FF FF FF 44 89 C3 49 89 CD 48 89 55 ? 48 8B 8A ? ? 00 00"
 
 [[signatures]]

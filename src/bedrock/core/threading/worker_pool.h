@@ -43,4 +43,5 @@ protected:
 
 public:  // Endstone: protected -> public
     float min_backlog_duration_seconds_;
+    // ...
 };

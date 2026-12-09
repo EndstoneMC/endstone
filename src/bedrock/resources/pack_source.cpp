@@ -97,11 +97,6 @@ void PackSource::_setReport(PackSourceReport &&report)
     container_->lockShared([&](PackStorage &storage) { storage.report = report; });
 }
 
-PackSource::PackSource(PackSourceOptions options)
-    : io_(std::move(options.io)), container_(std::make_unique<PackStorageContainer>())
-{
-}
-
 void CompositePackSource::addPackSource(PackSource *pack_source)
 {
     pack_sources_.emplace_back(pack_source);

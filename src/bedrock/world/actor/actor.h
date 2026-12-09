@@ -123,7 +123,7 @@ public:
 
     virtual void outOfWorld() = 0;
     virtual void reloadHardcoded(ActorInitializationMethod, VariantParameterList const &) = 0;
-    virtual void reloadHardcodedClient(ActorInitializationMethod, VariantParameterList const &) = 0;
+    virtual void reloadHardcodedClient(ActorInitializationMethod) = 0;
     virtual void initializeComponents(ActorInitializationMethod, VariantParameterList const &) = 0;
     virtual void reloadComponents(ActorInitializationMethod, VariantParameterList const &) = 0;
 
@@ -134,7 +134,7 @@ protected:
 public:
     virtual bool hasComponent(HashedString const &) = 0;
     virtual ~Actor() = 0;
-    virtual void resetUserPos(bool) = 0;
+    virtual void resetUserPos(ActorResetRule) = 0;
     virtual ActorType getOwnerEntityType() = 0;
     virtual void remove() = 0;
     [[nodiscard]] virtual Vec3 getFiringPos() const = 0;
@@ -153,7 +153,7 @@ public:
     virtual void normalTick() = 0;
     virtual void baseTick() = 0;
     virtual void passengerTick() = 0;
-    virtual bool startRiding(Actor &) = 0;
+    virtual bool startRiding(Actor &, bool) = 0;
     virtual void addPassenger(Actor &) = 0;
     [[nodiscard]] virtual std::string getExitTip(std::string const &, InputMode, NewInteractionModel) const = 0;
     [[nodiscard]] virtual std::string getEntityLocNameString() const = 0;
@@ -218,7 +218,7 @@ public:
     virtual void changeDimension(ChangeDimensionPacket const &) = 0;
     [[nodiscard]] virtual ActorUniqueID getControllingPlayer() const = 0;
     virtual float causeFallDamageToActor(float, float, ActorDamageSource) = 0;
-    virtual void onSyncedDataUpdate(int) = 0;
+    virtual void onSynchedDataUpdate(int) = 0;
     virtual bool canAddPassenger(Actor &) const = 0;
     [[nodiscard]] virtual bool canPickupItem(ItemStack const &) const = 0;
     [[nodiscard]] virtual bool canBePulledIntoVehicle() const = 0;
@@ -250,7 +250,7 @@ public:
     virtual void kill() = 0;
     virtual void die(ActorDamageSource const &) = 0;
     [[nodiscard]] virtual bool shouldDropDeathLoot() const = 0;
-    virtual void applySnapshot(EntityContext const &, EntityContext const &) = 0;
+    virtual void applySnapshot(EntityContext const &, MovementDataExtractionUtility::SnapshotAccessor const &) = 0;
     virtual void onPush(Actor &) = 0;
     [[nodiscard]] virtual std::optional<BlockPos> getLastDeathPos() const = 0;
     [[nodiscard]] virtual std::optional<DimensionType> getLastDeathDimension() const = 0;
@@ -260,21 +260,20 @@ public:
     virtual void doWaterSplashEffect() = 0;
     virtual bool checkSpawnRules(bool) = 0;
     [[nodiscard]] virtual bool checkSpawnObstruction() const = 0;
-    // TODO(fixme): check the name
-    virtual void _unknown134() = 0;
-    // TODO(fixme): check the name
-    virtual void _unknown135() = 0;
+    virtual float _getWalkTargetValue(BlockPos const &) = 0;
+    virtual void spawnAnim() = 0;
 
 protected:
     [[nodiscard]] virtual bool _shouldProvideFeedbackOnHandContainerItemSet(HandSlot, ItemStack const &) const = 0;
     [[nodiscard]] virtual bool _shouldProvideFeedbackOnArmorSet(ArmorSlot, ItemStack const &) const = 0;
-    virtual ActorHurtResult _hurt(ActorDamageSource const &, float, bool, bool) = 0;
+    virtual ActorHurtResult _hurt(ActorDamageSource const &, float, HurtParameters const &) = 0;
 
 public:
     virtual void readAdditionalSaveData(CompoundTag const &, DataLoadHelper &) = 0;
     virtual void addAdditionalSaveData(CompoundTag &) const = 0;
-    // TODO(fixme): check the name
-    virtual void _unknown141() = 0;
+
+protected:
+    virtual AABB _getAdjustedAABBForSpawnCheck(AABB const &, Vec3 const &) const = 0;
 
 public:
     Actor(ILevel &, EntityContext &);
@@ -457,11 +456,10 @@ public:
 protected:
     Color hurt_color_;
     std::unique_ptr<ActorDefinitionDiffList> definition_list_;
-    std::unique_ptr<CompoundTag> loaded_actor_property_bag_;
+    std::unique_ptr<CompoundTag> loaded_actor_property_tag_;
     ActorDefinitionPtr actor_definition_ptr_;
     std::string filtered_name_tag_;
-    // TODO(fixme): check the name
-    std::uint32_t unknown_;
+    std::uint32_t filtered_name_tag_revision_;
     ActorTerrainInterlockData terrain_interlock_data_;
     bool was_hurt_this_tick_;
     bool was_hurt_last_tick_;

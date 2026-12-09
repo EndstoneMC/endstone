@@ -65,18 +65,18 @@ public:
     [[nodiscard]] Block const *tryGetBlockNoLogging() const;
 
 private:
-    ResolveHelper resolve_helper_;                // +0
-    HashedString block_name_;                     // +8
-    bool is_complex_alias_;                       // +64
-    std::shared_ptr<ExpressionNode> tags_;        // +72
-    std::vector<State> states_;                   // +88
-    std::vector<ResolvedState> resolved_states_;  // +112
-    CompareType compare_type_;                    // +136
-    bool content_log_on_error_;                   // +140
-    const Block *block_;                          // +144
-    bool valid_;                                  // +152
-    bool is_deferred_;                            // +153
-    SpinLock lock_;                               // +160
+    ResolveHelper resolve_helper_;
+    HashedString block_name_;
+    bool is_complex_alias_;
+    std::shared_ptr<ExpressionNode> tags_;
+    std::vector<State> raw_states_;
+    std::vector<ResolvedState> resolved_states_;
+    CompareType compare_type_;
+    bool content_log_on_error_;
+    const Block *block_;
+    bool valid_;
+    bool is_deferred_;
+    SpinLock lock_;
 };
 
 namespace ScriptModuleMinecraft::ScriptBlockUtils {

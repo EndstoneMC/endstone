@@ -51,11 +51,10 @@ private:
 
     Bedrock::NonOwnerPointer<Minecraft> minecraft_;
     Bedrock::NonOwnerPointer<Core::FileSystem> file_system_;
+    std::unique_ptr<const IServerProduct> product_;
     Bedrock::UniqueOwnerPointer<ServerInstanceEventCoordinator> server_instance_event_coordinator_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown_;
     std::atomic<bool> wants_to_quit_;
     std::atomic<ServerExitCode> result_;
     std::unique_ptr<ConsoleInputReader> console_input_reader_;
-    //...
+    // ...
 };

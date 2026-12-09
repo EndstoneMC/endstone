@@ -41,9 +41,9 @@ void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockP
         return;
     }
 
-    const auto *placed =
-        ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(std::string(formed->getString()), std::nullopt)
-            .tryGetBlockNoLogging();
+    const auto *placed = ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(
+                             std::string(formed->getStringView()), std::nullopt)
+                             .tryGetBlockNoLogging();
     if (placed == nullptr) {
         return;
     }

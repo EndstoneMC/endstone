@@ -25,6 +25,8 @@
 #include "bedrock/shared_types/legacy/level_event.h"
 #include "bedrock/shared_types/legacy/level_sound_event.h"
 #include "bedrock/world/events/event_variant.h"
+#include "bedrock/world/level/block_pos.h"
+#include "bedrock/world/level/dimension/dimension.h"
 #include "bedrock/world/level/storage/game_rules.h"
 
 class Level;
@@ -60,7 +62,13 @@ struct LevelWeatherChangedEvent {
     int rain_time;
     int lightning_time;
 };
-struct ScriptingWorldInitializeEvent {};
+struct ScriptingWorldInitializeEvent {
+    ScriptingWorldInitializeEvent(ServerLevel &, ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry &,
+                                  ScriptModuleMinecraft::IScriptItemCustomComponentRegistry &);
+    ServerLevel &level;
+    ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry &block_custom_component_registry;
+    ScriptModuleMinecraft::IScriptItemCustomComponentRegistry &item_custom_component_registry;
+};
 struct LevelTickingAreaFinishedLoadingEvent {
     mce::UUID id;
 };
@@ -71,8 +79,12 @@ struct WorldClockRestartEvent {
     gsl::not_null<WorldClock *> clock;
     int new_time;
 };
-// TODO(fixme): check the name
-struct UnknownLevelEvent8 {};
+struct PortalActivateEvent {
+    PortalActivateEvent(WeakRef<EntityContext>, Dimension &, BlockPos);
+    WeakRef<EntityContext> player;
+    Dimension &dimension;
+    BlockPos pos;
+};
 
 template <typename Return>
 struct LevelGameplayEvent;
@@ -81,7 +93,7 @@ template <>
 struct LevelGameplayEvent<void>
     : ConstEventVariant<LevelTickingAreaFinishedLoadingEvent, LevelAddedActorEvent, LevelBroadcastEvent,
                         LevelSoundBroadcastEvent, LevelDayCycleEvent, LevelStartLeaveGameEvent,
-                        LevelGameRuleChangeEvent, ScriptingWorldInitializeEvent, UnknownLevelEvent8> {};
+                        LevelGameRuleChangeEvent, ScriptingWorldInitializeEvent, PortalActivateEvent> {};
 
 template <typename Return>
 struct MutableLevelGameplayEvent;

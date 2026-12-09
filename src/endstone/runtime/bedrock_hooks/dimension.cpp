@@ -85,11 +85,11 @@ void Dimension::sendPacketForEntity(const Actor &actor, const Packet &packet, co
     // #blameMojang - every player in the level is asked whether the actor is relevant, three unique id lookups
     // and a hash each. Fix: read the actor's id once and look it up in each player's nearby actors.
     const auto *actor_id = actor.tryGetComponent<const ActorUniqueIDComponent>();
-    if (!actor_id || !actor_id->unique_id.isValid()) {
+    if (!actor_id || !actor_id->actor_unique_id.isValid()) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::sendPacketForEntity, this, actor, packet, except);
         return;
     }
-    const auto id = actor_id->unique_id;
+    const auto id = actor_id->actor_unique_id;
     std::vector<NetworkIdentifierWithSubId> recipients;
     auto fallback = false;
     forEachPlayer([&](Player &player) {
@@ -97,11 +97,11 @@ void Dimension::sendPacketForEntity(const Actor &actor, const Packet &packet, co
             return true;
         }
         const auto *player_id = player.tryGetComponent<ActorUniqueIDComponent>();
-        if (!player_id || !player_id->unique_id.isValid()) {
+        if (!player_id || !player_id->actor_unique_id.isValid()) {
             fallback = true;
             return false;
         }
-        if (player_id->unique_id != id && !static_cast<ServerPlayer &>(player).getNearbyActors().contains(id)) {
+        if (player_id->actor_unique_id != id && !static_cast<ServerPlayer &>(player).getNearbyActors().contains(id)) {
             return true;
         }
         if (const auto *user = player.tryGetComponent<UserEntityIdentifierComponent>()) {

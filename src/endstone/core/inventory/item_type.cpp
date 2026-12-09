@@ -22,7 +22,7 @@ EndstoneItemType::EndstoneItemType(const ::Item &item) : item_(item) {}
 
 ItemTypeId EndstoneItemType::getId() const
 {
-    return item_.getFullNameHash().getString();
+    return item_.getFullNameHash().getStringView();
 }
 
 std::string EndstoneItemType::getTranslationKey() const

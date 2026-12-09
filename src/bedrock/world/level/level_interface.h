@@ -46,7 +46,6 @@
 #include "bedrock/util/tag_registry.h"
 #include "bedrock/world/actor/actor_factory.h"
 #include "bedrock/world/actor/actor_sound_identifier.h"
-#include "bedrock/world/actor/death/tick_death_setting.h"
 #include "bedrock/world/actor/player/layered_abilities.h"
 #include "bedrock/world/actor/player/permissions_handler.h"
 #include "bedrock/world/events/actor_event_coordinator.h"
@@ -90,6 +89,10 @@
 namespace ServerInitialization {
 class IServerInitializer;
 }
+
+namespace Bedrock::Threading {
+using CountReference = std::shared_ptr<void *>;
+}  // namespace Bedrock::Threading
 
 using DimensionOwnerFactory = OwnerPtrFactory<Dimension, DerivedDimensionArguments &&>;
 
@@ -162,8 +165,7 @@ public:
     [[nodiscard]] virtual Actor *fetchEntity(ActorUniqueID, bool) const = 0;
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const ActorFetcher> getActorFetcher() const = 0;
     [[nodiscard]] virtual Actor *getRuntimeEntity(ActorRuntimeID, bool) const = 0;
-    // TODO(fixme): check the name
-    virtual void _unknown66() = 0;
+    [[nodiscard]] virtual StrictEntityContext getRuntimeStrictEntity(ActorRuntimeID, bool) const = 0;
     virtual Bedrock::NotNullNonOwnerPtr<ActorRuntimeIDManager> getActorRuntimeIDManager() = 0;
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const ActorRuntimeIDManager> getActorRuntimeIDManager()
         const = 0;
@@ -288,7 +290,7 @@ public:
     virtual void save() = 0;
     virtual void saveLevelData() = 0;
     virtual void saveGameData() = 0;
-    virtual std::shared_ptr<void *> requestTimedStorageDeferment() = 0;
+    virtual Bedrock::Threading::CountReference requestTimedStorageDeferment() = 0;
     virtual TickingAreasManager &getTickingAreasMgr() = 0;
     virtual void addTickingAreaList(DimensionType, std::shared_ptr<TickingAreaList> const &) = 0;
     virtual void sendServerLegacyParticle(ParticleType, Vec3 const &, Vec3 const &, int) = 0;
@@ -424,8 +426,6 @@ public:
     virtual Bedrock::NotNullNonOwnerPtr<PlayerMovementSettingsManager> getPlayerMovementSettingsManager() = 0;
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const PlayerMovementSettingsManager>
     getPlayerMovementSettingsManager() const = 0;
-    // [[nodiscard]] virtual const TickDeathSettings &getTickDeathSettings() const = 0;
-    // virtual void setTickDeathSettings(const TickDeathSettings &) = 0;
     [[nodiscard]] virtual bool canUseSkin(SerializedSkinRef const &, NetworkIdentifier const &,
                                           ActorUniqueID const &) const = 0;
     [[nodiscard]] virtual Bedrock::NonOwnerPointer<const TrustedSkinHelper> getTrustedSkinHelper() const = 0;
@@ -519,10 +519,8 @@ public:
     [[nodiscard]] virtual const cereal::ReflectionCtx &cerealContext() const = 0;
     virtual void subChunkTickAndSendRequests() = 0;
     virtual void digestServerBlockProperties(const StartGamePacket &) = 0;
-    // TODO(fixme): check the name
-    virtual void _unknown400() = 0;
-    // TODO(fixme): check the name
-    virtual void _unknown401() = 0;
+    virtual Bedrock::NotNullNonOwnerPtr<EAS::EASManager> getEASManager() = 0;
+    [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const EAS::EASManager> getEASManager() const = 0;
 
 protected:
     virtual PlayerDeathManager *_getPlayerDeathManager() = 0;

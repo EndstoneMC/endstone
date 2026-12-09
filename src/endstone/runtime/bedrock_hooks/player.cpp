@@ -152,7 +152,7 @@ BedSleepingResult Player::getBedResult(const BlockPos &bed_pos)
     return BedSleepingResult::OTHER_PROBLEM;
 }
 
-BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool a2, float a3)
+BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool set_respawn, float sleep_offset)
 {
     auto bed_result = getBedResult(bed_block_pos);
     if (bed_result == BedSleepingResult::OK) {
@@ -167,7 +167,7 @@ BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool a2
         }
     }
 
-    return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::startSleepInBed, this, bed_block_pos, a2, a3);
+    return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::startSleepInBed, this, bed_block_pos, set_respawn, sleep_offset);
 }
 
 void Player::stopSleepInBed(bool forceful_wake_up, bool update_level_list)

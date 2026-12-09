@@ -132,7 +132,6 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     const auto *callable = reinterpret_cast<void *const *>(&action)[4];
 #endif
     const auto *vtable = callable ? *static_cast<void *const *>(callable) : nullptr;
-    // Only the check-pairs action comes twice in a row; hiding all players destroys the sender.
     if (!check_pairs_action && vtable == last_action) {
         check_pairs_action = vtable;
     }

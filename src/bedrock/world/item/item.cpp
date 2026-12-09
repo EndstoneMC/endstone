@@ -36,7 +36,7 @@ std::int16_t Item::getId() const
 
 std::string Item::getFullItemName() const
 {
-    return std::string(full_name_.getString());
+    return std::string(full_name_.getStringView());
 }
 
 const HashedString &Item::getFullNameHash() const
@@ -46,7 +46,7 @@ const HashedString &Item::getFullNameHash() const
 
 std::string Item::getSerializedName() const
 {
-    std::string_view raw_name = raw_name_id_.getString();
+    std::string_view raw_name = raw_name_id_.getStringView();
     if (raw_name.ends_with(".tile")) {
         raw_name.remove_suffix(5);
     }

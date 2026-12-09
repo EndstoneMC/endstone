@@ -32,7 +32,7 @@ struct BlockLiquidDetectionComponent {
     static bool liquidCanFlowIntoFromDirection(const Block &block, FacingID flow_into_facing,
                                                const GetBlockFunction &get_block, const BlockPos &pos)
     {
-        auto mask = block.getDirectData().getWaterDetectionRule().stop_flow_directions.stops_flow_directions_mask;
+        auto mask = block.getDirectData().getWaterDetectionRule().stops_flow_directions.stops_flow_directions_mask;
         if ((mask & Facing::FACINGMASK[flow_into_facing]) == Facing::FACINGMASK[flow_into_facing]) {
             return false;
         }

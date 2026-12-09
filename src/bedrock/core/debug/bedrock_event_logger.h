@@ -18,7 +18,7 @@
 #include <string_view>
 
 #ifdef __linux__
-#include <cstdlib>  // malloc for fmt/format.h
+#include <cstdlib>
 
 #include <fmt/base.h>
 #endif

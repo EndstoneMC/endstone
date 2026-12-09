@@ -15,8 +15,13 @@
 #pragma once
 
 #include <cstdint>
+#include <map>
+#include <memory>
+#include <string>
+#include <string_view>
 
 #include "bedrock/common_types.h"
+#include "bedrock/core/string/string_hash.h"
 #include "bedrock/world/level/biome/components/biome_component_storage.h"
 #include "bedrock/world/level/biome/mob_spawner_data.h"
 #include "bedrock/world/level/block_pos.h"
@@ -39,7 +44,7 @@ public:
 
     virtual ~Biome() = 0;
 
-    [[nodiscard]] std::string getFullName() const { return std::string(hash.getString()); }
+    [[nodiscard]] std::string_view getFullName() const;
 
     [[nodiscard]] const std::string getNameWithoutNamespace() const;
 
@@ -54,7 +59,7 @@ public:
     float depth;
     float scale;
     int map_water_color;
-    const float water_transparency;
+    const float map_water_transparency;
     bool rain;
     OceanRuinConfiguration ocean_ruin_config;
 
@@ -66,4 +71,6 @@ private:
     const BiomeIdType id_;
     BiomeComponentStorage biome_component_storage_;
     const HashedString hash;
+    std::map<std::string, std::unique_ptr<EAS::IEnvironmentAttribute>, std::less<>> environment_attributes_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(Biome, 472, 472);

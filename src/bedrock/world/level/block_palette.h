@@ -35,7 +35,7 @@ public:
     [[nodiscard]] virtual const Block &getBlock(const BlockRuntimeId &) const = 0;
 
 protected:
-    virtual void assignBlockNetworkId(const Block &, BlockRuntimeId) const = 0;
+    virtual void assignBlockNetworkId(const Block &, std::uint64_t) const = 0;
 
 public:
     [[nodiscard]] std::size_t getNumBlockNetworkIds() const { return block_from_network_id_.size(); }

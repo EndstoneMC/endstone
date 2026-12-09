@@ -28,6 +28,7 @@ public:
     void forEachCreativeItemInstance(std::function<bool(const ItemInstance &)>) const;
 
 private:
-    std::vector<CreativeItemEntry> creative_items_;   // +24
-    std::vector<CreativeGroupInfo> creative_groups_;  // +48
+    std::vector<CreativeItemEntry> creative_items_;
+    std::vector<CreativeGroupInfo> creative_groups_;
+    // ...
 };

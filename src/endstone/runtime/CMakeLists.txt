@@ -12,6 +12,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/bedrock_event_logger.cpp
         bedrock_hooks/campfire_block_actor.cpp
         bedrock_hooks/circuit_scene_graph.cpp
+        bedrock_hooks/complex_inventory_transaction.cpp
         bedrock_hooks/console_input_reader.cpp
         bedrock_hooks/dedicated_server.cpp
         bedrock_hooks/dimension.cpp

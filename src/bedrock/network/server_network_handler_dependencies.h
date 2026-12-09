@@ -20,21 +20,23 @@
 
 #include "bedrock/bedrock.h"
 #include "bedrock/core/utility/non_owner_pointer.h"
+#include "bedrock/events/server_telemetry_data.h"
 #include "bedrock/forward.h"
+#include "bedrock/server/server_graphics_settings.h"
 #include "bedrock/server/server_text_settings.h"
 
+struct ServerNetworkAllowLists {
+    ServerNetworkAllowLists(AllowList &, EditorAllowList &);
+    AllowList &allow_list;
+    EditorAllowList &editor_allow_list;
+};
+
 struct ServerNetworkHandlerDependencies {
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown_polymorphic_;
-    // TODO(fixme): check the name
-    std::unique_ptr<ServerTextSettings> server_text_settings_;
-    // TODO(fixme): check the name
-    Bedrock::NonOwnerPointer<std::uint64_t> unknown_non_owner_;
-    // TODO(fixme): check the name
-    bool unknown_flag_;
-    // TODO(fixme): check the name
-    std::string unknown_strings_[4];
-    // TODO(fixme): check the name
-    std::uint64_t unknown_tail_[2];
+    std::unique_ptr<IServerNetworkHandlerImpl> interface;
+    std::unique_ptr<ServerTextSettings> text_settings;
+    Bedrock::NonOwnerPointer<CDNConfig> cdn_config;
+    ServerGraphicsSettings graphics_settings;
+    Social::Events::ServerTelemetryData server_telemetry_data;
+    ServerNetworkAllowLists allow_lists;
 };
 BEDROCK_STATIC_ASSERT_SIZE(ServerNetworkHandlerDependencies, 192, 160);

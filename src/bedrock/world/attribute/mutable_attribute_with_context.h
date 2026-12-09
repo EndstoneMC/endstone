@@ -17,6 +17,7 @@
 #include <memory>
 #include <optional>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/platform/uuid.h"
 #include "bedrock/world/attribute/attribute_buff.h"
 #include "bedrock/world/attribute/attribute_modifier.h"
@@ -26,14 +27,23 @@ class BaseAttributeMap;
 struct MutableAttributeWithContext;
 struct ValidMutableAttributeWithContext;
 
+enum class AttributeModificationReason : std::uint8_t {
+    Standard = 0,
+    AuthoritativeServerUpdate = 1,
+};
+
 struct AttributeModificationContext {
     AttributeModificationContext() = default;
-    AttributeModificationContext(BaseAttributeMap *attribute_map) : attribute_map(attribute_map) {}
+    AttributeModificationContext(BaseAttributeMap *attribute_map)
+        : attribute_map(attribute_map), modification_reason(AttributeModificationReason::Standard)
+    {
+    }
     AttributeModificationContext(const MutableAttributeWithContext);
     AttributeModificationContext(ValidMutableAttributeWithContext);
     BaseAttributeMap *attribute_map;
+    AttributeModificationReason modification_reason;
 };
-static_assert(sizeof(AttributeModificationContext) == 8);
+BEDROCK_STATIC_ASSERT_SIZE(AttributeModificationContext, 16, 16);
 
 struct AttributeInstanceForwarder {
     AttributeInstanceForwarder() = default;
@@ -70,6 +80,7 @@ struct AttributeInstanceForwarder {
     AttributeInstance *instance;
     AttributeModificationContext context;
 };
+BEDROCK_STATIC_ASSERT_SIZE(AttributeInstanceForwarder, 24, 24);
 
 struct MutableAttributeWithContext {
     MutableAttributeWithContext() = default;
@@ -86,4 +97,4 @@ struct MutableAttributeWithContext {
     AttributeInstance *instance;
     AttributeModificationContext context;
 };
-static_assert(sizeof(MutableAttributeWithContext) == 16);
+BEDROCK_STATIC_ASSERT_SIZE(MutableAttributeWithContext, 24, 24);

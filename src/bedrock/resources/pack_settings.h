@@ -24,7 +24,8 @@
 using PackSettingValue = std::variant<float, bool, std::string, std::vector<std::string>>;
 struct PackSettingValueAndDefault {
     PackSettingValue value;
-    PackSettingValue default_value;
+    // Endstone: default -> default_
+    PackSettingValue default_;
 };
 using PackSettingsNameValueMap = std::unordered_map<std::string, PackSettingValueAndDefault>;
 

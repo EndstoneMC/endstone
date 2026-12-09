@@ -48,7 +48,7 @@ private:
     CommandOutputMessageType type_;    // +0
     std::string message_id_;           // +8
     std::vector<std::string> params_;  // +40
-    std::optional<std::string> raw_message_;
+    std::optional<std::string> raw_message_json_;
 };
 BEDROCK_STATIC_ASSERT_SIZE(CommandOutputMessage, 104, 88);
 
@@ -77,8 +77,8 @@ private:
     void addMessage(const std::string &message_id, const std::vector<CommandOutputParameter> &params,
                     CommandOutputMessageType);
 
-    CommandOutputType type_;                      // +0
-    std::unique_ptr<CommandPropertyBag> data_;    // +8
+    CommandOutputType type_;  // +0
+    std::unique_ptr<CommandPropertyBag> bag_;
     std::vector<CommandOutputMessage> messages_;  // +16
     int success_count_{0};                        // +40
     bool has_player_text_{false};                 // +44

@@ -26,10 +26,11 @@ ItemStackBase::ItemStackBase()
     ItemStackBase::setNull(std::nullopt);
 }
 
-ItemStackBase::ItemStackBase(const BlockType &block, int count)
+ItemStackBase::ItemStackBase(const Block &block, int count, const CompoundTag *user_data)
 {
-    block_ = &block.getRenderBlock();
-    init(block, count);
+    block_ = &block;
+    init(block.getBlockType(), count);
+    setUserData(user_data ? user_data->clone() : nullptr);
     _checkForItemWorldCompatibility();
 }
 
@@ -87,7 +88,7 @@ ItemStackBase &ItemStackBase::operator=(const ItemStackBase &rhs)
         aux_value_ = rhs.aux_value_;
         item_ = rhs.item_;
         block_ = rhs.block_;
-        valid_deprecated_ = rhs.valid_deprecated_;
+        valid_deprecated_see_comment_ = rhs.valid_deprecated_see_comment_;
         pick_up_time_ = rhs.pick_up_time_;
         show_pick_up_ = rhs.show_pick_up_;
         was_picked_up_ = rhs.was_picked_up_;
@@ -106,7 +107,7 @@ ItemStackBase::~ItemStackBase() = default;
 
 void ItemStackBase::reinit(Item const &item, int count, int aux_value) {}
 
-void ItemStackBase::reinit(BlockType const &block, int count) {}
+void ItemStackBase::reinit(Block const &block, int count) {}
 
 void ItemStackBase::reinit(std::string_view name, int count, int aux_value) {}
 
@@ -204,7 +205,7 @@ std::string ItemStackBase::toDebugString() const
 
 bool ItemStackBase::isNull() const
 {
-    if (!valid_deprecated_) {
+    if (!valid_deprecated_see_comment_) {
         return true;
     }
     if (const auto *item = getItem(); item && item->getFullNameHash() == BedrockBlockNames::Air) {
@@ -375,7 +376,7 @@ const Block *ItemStackBase::getBlock() const
 
 std::int16_t ItemStackBase::getId() const
 {
-    if (!valid_deprecated_) {
+    if (!valid_deprecated_see_comment_) {
         return Item::INVALID_ITEM_ID;
     }
     if (item_.isNull()) {
@@ -399,7 +400,7 @@ bool ItemStackBase::isBlock() const
 
 bool ItemStackBase::isValid_DeprecatedSeeComment() const
 {
-    return valid_deprecated_;
+    return valid_deprecated_see_comment_;
 }
 
 ItemStackBase::operator bool() const

@@ -57,7 +57,7 @@ const HashedString &Enchant::getStringId() const
 
 EnchantmentType Enchant::getEnchantType() const
 {
-    return definition_.enchant_type;
+    return definition_.type;
 }
 
 const Enchant *Enchant::getEnchant(const EnchantmentType &type)
@@ -71,12 +71,12 @@ const Enchant *Enchant::getEnchant(const EnchantmentType &type)
 
 const Enchant *Enchant::getEnchantFromName(const HashedString &name)
 {
-    static auto &registry = *BEDROCK_VAR(Registry *, "Enchant::mEnchants");
+    static auto &registry = *BEDROCK_VAR(EnchantmentRegistry *, "EnchantmentRegistry::instanceMutable::me");
     auto type = EnchantmentType::NumEnchantments;
-    if (const auto it = registry.name_to_type.find(name); it != registry.name_to_type.end()) {
+    if (const auto it = registry.enchant_name_to_type_.find(name); it != registry.enchant_name_to_type_.end()) {
         const auto index = std::to_underlying(it->second);
-        if (registry.enchants.size() > index && registry.enchants[index]) {
-            type = registry.enchants[index]->getEnchantType();
+        if (registry.enchants_.size() > index && registry.enchants_[index]) {
+            type = registry.enchants_[index]->getEnchantType();
         }
     }
     return getEnchant(type);
@@ -84,6 +84,6 @@ const Enchant *Enchant::getEnchantFromName(const HashedString &name)
 
 const std::vector<std::unique_ptr<Enchant>> &Enchant::getEnchants()
 {
-    static auto &registry = *BEDROCK_VAR(Registry *, "Enchant::mEnchants");
-    return registry.enchants;
+    static auto &registry = *BEDROCK_VAR(EnchantmentRegistry *, "EnchantmentRegistry::instanceMutable::me");
+    return registry.enchants_;
 }

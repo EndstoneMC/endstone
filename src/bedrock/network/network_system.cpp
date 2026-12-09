@@ -75,18 +75,3 @@ void NetworkSystem::setCloseConnection(const NetworkIdentifier &id,
         connection->closed_time = std::chrono::steady_clock::now();
     }
 }
-
-void NetworkSystem::_sendInternal(const NetworkIdentifier &id, const Packet &packet, const std::string &data)
-{
-    const auto *connection = _getConnectionFromId(id);
-    if (!connection || connection->shouldCloseConnection()) {
-        return;
-    }
-    if (!connection->peer) {
-        return;
-    }
-    if (packet_observer_) {
-        packet_observer_->packetSentTo(id, packet, data.size());
-    }
-    connection->peer->sendPacket(data, packet.getReliability(), packet.getCompressible());
-}

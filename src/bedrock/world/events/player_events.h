@@ -30,6 +30,7 @@
 #include "bedrock/world/events/event_variant.h"
 #include "bedrock/world/item/item_stack.h"
 #include "bedrock/world/level/dimension/dimension.h"
+#include "bedrock/world/level/dimension_change_source.h"
 #include "bedrock/world/level/game_type.h"
 
 struct PlayerAddEvent {
@@ -219,6 +220,7 @@ struct PlayerDimensionChangeAfterEvent {
     Vec3 from_location;
     DimensionType to_dimension;
     Vec3 to_location;
+    DimensionChangeSource source;
 };
 struct PlayerFormResponseEvent {
     WeakRef<EntityContext> player;

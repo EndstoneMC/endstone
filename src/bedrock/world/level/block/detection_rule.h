@@ -33,7 +33,7 @@ struct BlockedDirections {
 
 struct DetectionRule {
     bool can_contain_liquid;
-    BlockedDirections stop_flow_directions;
+    BlockedDirections stops_flow_directions;
     LiquidReaction on_liquid_touches;
     LiquidType liquid_type;
     bool clip_against_collider;

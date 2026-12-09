@@ -50,6 +50,7 @@ class ActorEventBroadcaster;
 class ActorFetcher;
 class ActorInfoRegistry;
 class ActorInteraction;
+struct ActorLink;
 class ActorRotationComponent;
 class ActorRuntimeIDManager;
 class ActorSpawnRuleGroup;
@@ -68,11 +69,13 @@ class BaseLightTextureImageBuilder;
 class BasicTimer {};
 class BehaviorFactory;
 class BiomeComponentFactory;
+class BiomeDefinitionListPacket;
 struct BiomeJsonDocumentGlueResolvedBiomeData;
 class BiomeManager;
 class BlendingDataProvider;
 struct BlockAnimateTickData;
 class BlockDefinitionGroup;
+class BlockEnvironmentAttributeNotificationComponent;
 class BlockEventDispatcher;
 class BlockGraphicsModeChangeContext;
 class BlockItem;
@@ -85,6 +88,7 @@ class Bounds;
 struct BreakingItemParticleData;
 class CameraPresets;
 class CameraRegistry;
+class CDNConfig;
 class ChalkboardBlockActor;
 class ChangeDimensionPacket;
 class ChestBlockActor;
@@ -130,17 +134,22 @@ class FrameUpdateContextBase;
 class GameEventDispatcher {};
 class GameMode;
 class GameModuleServer;
+class GameSpecificNetEventCallback;
 class GameTestLevelListener {};
+class GameTestNetworkAdapter;
 class GetCollisionShapeInterface;
 class HitResultWrapper;
 class HudContainerManagerModel;
+struct HurtParameters;
 class I18n;
 class I18nObserver;
 class IAddActorEntityProxy;
+class IClientDimensionExtensions {};
 class IContainerRegistryAccess;
 class IContainerRegistryTracker;
 class IContentTierManager;
 class IDynamicContainerSerialization;
+class IEduSystems;
 class IFileAccess;
 class IFoodItemComponent;
 class IGameModuleShared;
@@ -155,6 +164,8 @@ class InternalComponentRegistry;
 class InvalidPacks {};
 class IOptionsReader;
 class IServerNetworkController;
+class IServerNetworkHandlerImpl;
+class IServerProduct;
 class ISparseContainerSetListener;
 class ISubChunkLighter {};
 class ItemComponent;
@@ -175,6 +186,7 @@ class LevelChunkMetaDataDictionary;
 class LevelChunkMetaDataManager;
 class LevelChunkPerformanceTelemetry;
 class LevelChunkVolumeData;
+class LevelDataLease;
 class LevelEventManager;
 class LevelSoundManager;
 class LevelStorageObserver;
@@ -182,6 +194,7 @@ class LevelStorageWriteBatch;
 class LinkedAssetValidator {};
 class LocalConnector;
 class LootTables;
+struct MessToken;
 class MinecraftGameTest {};
 class MinecraftServiceKeyManager;
 class MobAnimationComponent;
@@ -194,6 +207,7 @@ class NavigationComponent;
 class NetworkChunkPublisher;
 class NetworkSessionOwner;
 class NetworkStatistics {};
+class OfflineMusicPackManager;
 class OptionRegistry;
 class Options;
 class PackedItemUseLegacyInventoryTransaction {};
@@ -253,9 +267,11 @@ class Seasons {};
 class ServerAudioContentRegistrationHandler;
 class ServerConnectionAuthValidator;
 class ServerInstanceEventHandler {};
+class ServerLevel;
 class ServerLocator;
 class ServerMetrics;
 struct ServerNetworkHandlerDependencies;
+class ServerPackSettingsFactory;
 class ServerParticleManager;
 class ServerPlayer;
 class ServerPlayerSleepManager;
@@ -299,6 +315,7 @@ class WorldSaveAndExitPackTelemetryData {};
 class WorldSessionEndPoint {};
 
 // Enums
+enum class ActorResetRule : std::uint8_t;
 enum class ArmorMaterialType;
 enum class BehaviorStatus;
 enum BlockActorRendererId : std::uint8_t;
@@ -340,7 +357,10 @@ class AutomationClient;
 }
 namespace Bedrock {
 class ActivationArguments;
+namespace LevelDb {
+class ProfilingStatistics;
 }
+}  // namespace Bedrock
 namespace br::worldgen {
 struct SpawnerData;
 class StructureSetRegistry;
@@ -370,11 +390,17 @@ class ActiveTransfersManager;
 namespace SpawnCategory {
 enum Type : int32_t;
 }
+namespace EAS {
+class EASManager;
+class IEnvironmentAttribute {};
+}  // namespace EAS
 namespace Editor {
 class IEditorManager {};
+class IEditorPlayer;
 }  // namespace Editor
 namespace NetherNet {
 class IIdentityAssertionGenerator;
+class ISocketFactory;
 }  // namespace NetherNet
 namespace ServerConfiguration {
 struct ServerConfigurationJoinInfo;

@@ -18,6 +18,7 @@
 #include <memory>
 
 #include "bedrock/input/input_mode.h"
+#include "bedrock/world/gamemode/interaction_result.h"
 #include "bedrock/world/item/equipment_slot.h"
 #include "bedrock/world/item/item_stack.h"
 #include "bedrock/world/level/block/block_type.h"
@@ -54,4 +55,5 @@ public:
 
 protected:
     Player &player_;
+    // ...
 };

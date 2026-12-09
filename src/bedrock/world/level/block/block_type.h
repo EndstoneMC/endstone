@@ -272,7 +272,7 @@ public:
     [[nodiscard]] virtual Flip getFaceFlip(FacingID, Block const &) const = 0;
     virtual void animateTickBedrockLegacy(BlockAnimateTickData const &) const = 0;
     virtual void animateTick(BlockAnimateTickData const &) const = 0;
-    [[nodiscard]] virtual Brightness getLightEmission(Block const &) const = 0;
+    [[nodiscard]] float getLightEmission() const;
     // [[nodiscard]] virtual BlockType &init() = 0;
     [[nodiscard]] virtual Block const *tryLegacyUpgrade(DataID) const = 0;
     [[nodiscard]] virtual bool dealsContactDamage(Actor const &, Block const &, bool) const = 0;
@@ -295,6 +295,7 @@ public:
     [[nodiscard]] virtual const HashedString &getCullingLayer() const = 0;
     [[nodiscard]] virtual float getBounciness(IConstBlockSource const &, BlockPos const &) const = 0;
     [[nodiscard]] virtual Brightness getLight(Block const &) const = 0;
+    [[nodiscard]] virtual Brightness getLightEmission(Block const &) const = 0;
     [[nodiscard]] virtual Brightness getEmissiveBrightness(Block const &) const = 0;
     [[nodiscard]] virtual mce::Color getMapColor(BlockSource &, BlockPos const &, Block const &) const = 0;
     [[nodiscard]] virtual Block const &getInitialDefaultState() = 0;
@@ -400,27 +401,27 @@ protected:
     bool return_default_block_on_unidentified_block_state_ : 1;
     Brightness light_block_;
     Brightness light_emission_;
-    float friction_;          // +376
-    TintMethod tint_method_;  // +380
+    float friction_;
+    TintMethod tint_method_;
 
 private:
-    BlockClientPredictionOverridesSet client_prediction_overrides_;                                       // +381
-    NewBlockID id_;                                                                                       // +382
-    BaseGameVersion min_required_game_version_;                                                           // +384
-    std::vector<HashedString> tags_;                                                                      // +416
-    AABB visual_shape_;                                                                                   // +440
-    std::uint32_t bits_used_;                                                                             // +464
-    std::uint32_t total_bits_used_;                                                                       // +468
-    std::map<std::uint64_t, BlockStateInstance> states_;                                                  // +472
-    std::unordered_map<HashedString, std::uint64_t> state_name_map_;                                      // +488
-    std::vector<std::unique_ptr<Block>> block_permutations_;                                              // +552
-    const Block *default_state_;                                                                          // +576
-    std::vector<std::unique_ptr<BlockTrait::IGetPlacementBlockCallback>> get_placement_block_callbacks_;  // +584
-    Core::Cache<std::uint16_t, const Block *, const Block *> legacy_data_lookup_table_;                   // +608
-    std::unique_ptr<BlockStateGroup> block_state_group_;                                                  // +680
-    std::unique_ptr<IResourceDropsStrategy> resource_drops_strategy_;                                     // +688
-    IntRange experience_drop_;                                                                            // +696
-    NetEaseBlockComponentStorage net_ease_component_storage_;                                             // +704
+    BlockClientPredictionOverridesSet client_prediction_overrides_;
+    NewBlockID id_;
+    BaseGameVersion min_required_base_game_version_;
+    std::vector<HashedString> tags_;
+    AABB visual_shape_;
+    std::uint32_t bits_used_;
+    std::uint32_t total_bits_used_;
+    std::map<std::uint64_t, BlockStateInstance> states_;
+    std::unordered_map<HashedString, std::uint64_t> state_name_map_;
+    std::vector<std::unique_ptr<Block>> block_permutations_;
+    const Block *default_state_;
+    std::vector<std::unique_ptr<BlockTrait::IGetPlacementBlockCallback>> get_placement_block_callbacks_;
+    Core::Cache<std::uint16_t, const Block *, const Block *> legacy_data_lookup_table_;
+    std::unique_ptr<BlockStateGroup> block_state_group_;
+    std::unique_ptr<IResourceDropsStrategy> resource_drops_strategy_;
+    IntRange experience_drop_range_;
+    NetEaseBlockComponentStorage net_ease_component_storage_;
 
 public:
     struct AlteredStateCollection {
@@ -439,9 +440,7 @@ public:
 private:
     std::vector<std::shared_ptr<AlteredStateCollection>> altered_state_collections_;  // +800
     BlockEvents::BlockEventManager event_manager_;                                    // +824
-    // TODO(fixme): check the name
     std::shared_ptr<BlockComponentEventSubscriber> block_component_event_subscriber_;
-    // TODO(fixme): check the name
-    std::byte unknown_[16];
+    std::shared_ptr<VoxelShapes::VoxelShapeRegistry> shape_registry_;
 };
 BEDROCK_STATIC_ASSERT_SIZE(BlockType, 888, 936);

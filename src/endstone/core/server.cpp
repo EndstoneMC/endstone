@@ -311,15 +311,15 @@ void EndstoneServer::setLevel(::Level &level)
     (void)dispatchCommand(getCommandSender(), "reloadpacketlimitconfig");
 
     // prevent BDS from sending these messages by default - we allow plugin to override these messages
-    if (const auto &dependencies = server_instance_->getMinecraft()->getServerNetworkHandler()->dependencies_;
-        dependencies && dependencies->server_text_settings_) {
-        auto &text_settings =
-            const_cast<ServerTextSettingsBitset &>(dependencies->server_text_settings_->getEnabledServerTextEvents());
+    if (const auto &text_settings_owner =
+            server_instance_->getMinecraft()->getServerNetworkHandler()->impl_->dependencies.text_settings;
+        text_settings_owner) {
+        auto &text_settings = const_cast<ServerTextSettingsBitset &>(text_settings_owner->getEnabledServerTextEvents());
         text_settings_ = text_settings;
         text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
         text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
     }
-    level._getPlayerDeathManager()->sender_.reset();  // player death
+    level._getPlayerDeathManager()->packet_sender_.reset();  // player death
 
     // #blameMojang - MapItemSavedData tracks players for map updates but never cleans up on disconnect.
     // Each stale tracker pins a 256x256 chunk area in memory. Players come and go, memory only goes up.

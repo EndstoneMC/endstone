@@ -63,8 +63,9 @@ private:
     bool is_primary_user_;
     bool overrides_player_appearance_;
     std::string profile_hash_;
+    std::string persona_custom_skin_id_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(SerializedSkinImpl, 528, 448);
+BEDROCK_STATIC_ASSERT_SIZE(SerializedSkinImpl, 560, 472);
 
 const mce::Image &SerializedSkinRef::getImageData() const
 {

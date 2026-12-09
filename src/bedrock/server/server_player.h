@@ -30,6 +30,15 @@
 #include "bedrock/world/actor/player/player_party_info.h"
 #include "bedrock/world/inventory/inventory_menu.h"
 
+enum class VirtualContainerCloseReason : std::uint8_t {
+    PlayerClosed = 0,
+    PlayerLeft = 1,
+    ServerClosed = 2,
+    UserBusy = 3,
+    PlayerDied = 4,
+    PlayerSpectating = 5,
+};
+
 class ServerPlayer : public Player {
 public:
     using OnPlayerLoadedCallback = std::function<void(ServerPlayer &)>;
@@ -39,13 +48,12 @@ public:
                  mce::UUID, const std::string &, PlayerAuthenticationType, const PlayerAuthenticationInfo &, int, bool,
                  EntityContext &, PlatformType, InputMode, SyncedClientOptionsComponent);
     ~ServerPlayer() override = 0;
-    ENDSTONE_HOOK void changeDimension(DimensionType toId) override;  // TODO(fixme): enable the hook
+    ENDSTONE_HOOK void changeDimension(DimensionType toId) override;
 
 protected:
     [[nodiscard]] virtual int _getSpawnChunkLimit() const = 0;
     ENDSTONE_HOOK virtual void _updateChunkPublisherView(const Vec3 &position, float min_distance);
-    // TODO(fixme): check the name
-    virtual void _unknown249() = 0;
+    virtual void _logInitialSpawn() const = 0;
     PlatformType platform_type_;
     std::string language_code_;
 
@@ -55,26 +63,24 @@ private:
     InventoryMenu inventory_menu_;
     ContainerID container_counter_;
     CallbackToken close_container_token_;
-    // TODO(fixme): check the name
-    std::uint64_t unknown0_;
-    // TODO(fixme): check the name
-    struct Unknown1 {
-        // TODO(fixme): check the name
-        std::uint64_t id;
-        // TODO(fixme): check the name
-        ContainerID container_id;
-        // TODO(fixme): check the name
-        std::uint32_t state;
-        // TODO(fixme): check the name
-        std::optional<std::uint8_t> close_reason;
+    std::uint64_t next_virtual_container_session_id_;
+    enum class VirtualContainerSessionPhase : int {
+        Open = 0,
+        Closing = 1,
+        Finalizing = 2,
     };
-    // TODO(fixme): check the name
-    std::optional<Unknown1> unknown1_;
+    struct VirtualContainerSession {
+        std::uint64_t id;
+        ContainerID container_id;
+        VirtualContainerSessionPhase phase;
+        std::optional<VirtualContainerCloseReason> server_close_reason;
+    };
+    std::optional<VirtualContainerSession> virtual_container_session_;
     uint32_t max_chunk_radius_;
     bool is_initial_player_load_happening_;
     bool is_teacher_;
     bool is_external_communication_allowed_;
-    bool local_player_initialized_;  // +3531
+    bool local_player_initialized_;
     bool waiting_for_ticking_areas_preload_;
     Tick prev_shield_blocking_tick_;
     uint32_t client_view_radius_;

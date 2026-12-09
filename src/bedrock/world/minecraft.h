@@ -54,9 +54,8 @@ private:
     std::shared_ptr<GameModuleServer> game_module_server_;
     PermissionsFile *permissions_file_;
     std::shared_ptr<PrivateKeyManager> server_keys_;
-    std::shared_ptr<MinecraftServiceKeyManager> minecraft_service_keys_;
-    // TODO(fixme): check the name
-    std::shared_ptr<std::uint64_t> unknown_;
+    std::shared_ptr<MinecraftServiceKeyManager> auth_service_key_manager_;
+    std::shared_ptr<MinecraftServiceKeyManager> entitlements_service_key_manager_;
     std::string save_game_path_;
     // Bedrock::NonOwnerPointer<Core::FilePathManager> file_path_manager_;
     ServerMetrics *server_metrics_;

@@ -40,6 +40,7 @@ private:
     std::unique_ptr<NetherNet::INetherNetTransportInterface,
                     std::function<void(NetherNet::INetherNetTransportInterface *)>>
         transport_;
+    // ...
 
     friend class endstone::core::EndstoneServer;
     friend class ::ServerInstanceLifecycleListener;

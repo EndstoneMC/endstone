@@ -59,18 +59,44 @@ class ServerNetworkHandler : public Bedrock::Threading::EnableQueueForMainThread
                              public Social::MultiplayerServiceObserver,
                              public Social::XboxLiveUserObserver,
                              public IPlayerConnectionConnector {
+    class TransferBuilderBatcher;
+    struct Impl {
+        const ServerNetworkHandlerDependencies dependencies;
+    };
+
 public:
-    ServerNetworkHandler(GameCallbacks &, const Bedrock::NonOwnerPointer<ILevel> &,
-                         const std::optional<ServerConfiguration::ServerConfigurationJoinInfo> &,
-                         const Social::Events::ServerTelemetryData &, ServerNetworkSystem &, PrivateKeyManager &,
+    ServerNetworkHandler(const Bedrock::NonOwnerPointer<ILevel> &, ServerNetworkSystem &, PrivateKeyManager &,
                          Bedrock::NotNullNonOwnerPtr<MinecraftServiceKeyManager>, ServerLocator &, PacketSender &,
-                         AllowList &, EditorAllowList &, PermissionsFile *, const KeyManager &, int, int,
-                         MinecraftCommands &, IMinecraftApp &, const std::unordered_map<PackIdVersion, std::string> &,
-                         Scheduler &, Bedrock::NonOwnerPointer<TextFilteringProcessor>, optional_ref<MinecraftGameTest>,
-                         ServiceReference<AppConfigs>, NetworkServerConfig, std::shared_ptr<ScriptPackSettingsCache>,
+                         PermissionsFile *, const KeyManager &, int, int, MinecraftCommands &,
+                         const std::unordered_map<PackIdVersion, std::string> &, Scheduler &,
+                         Bedrock::NonOwnerPointer<TextFilteringProcessor>, optional_ref<MinecraftGameTest>,
+                         NetworkServerConfig, Bedrock::NotNullNonOwnerPtr<ServerPackSettingsFactory>,
                          ServerNetworkHandlerDependencies &&);
 
     ~ServerNetworkHandler() override = 0;
+    void onValidPacketReceived(const NetworkIdentifier &, MinecraftPacketIds, SubClientId, SubClientId) override = 0;
+    Bedrock::PubSub::Connector<void(const NetworkIdentifierWithSubId &)> &getOnPlayerNetworkDisconnectedConnector()
+        override = 0;
+    Bedrock::PubSub::Connector<void(const NetworkIdentifierWithSubId &, const BlockPos &, unsigned int,
+                                    DimensionType)> &
+    getOnPlayerNetworkConnectedConnector() override = 0;
+    void onInvalidPlayerJoinedLobby(const mce::UUID &, const std::string &) override = 0;
+    void onPlayerJoinedLobby(const Social::OnlineId &, const Social::Nonce &) override = 0;
+    void onPlayerLeftLobby(const Social::OnlineId &) override = 0;
+    void onXboxUserBlocked(const std::string &) override = 0;
+    void onXboxUserUnblocked(const std::string &) override = 0;
+    void onPlayerReady(Player &) override = 0;
+    void onDisconnect(const NetworkIdentifier &, const Connection::DisconnectFailReason,
+                      const Connection::DisconnectionStage, const std::string &, const std::string &, bool,
+                      const std::string &) override = 0;
+    IncomingPacketFilterResult allowIncomingPacketId(const NetworkIdentifierWithSubId &, MinecraftPacketIds,
+                                                     size_t) override = 0;
+    OutgoingPacketFilterResult allowOutgoingPacket(const std::vector<NetworkIdentifierWithSubId> &,
+                                                   const Packet &) override = 0;
+    virtual void sendSubClientLoginMessageLocal(const NetworkIdentifier &, const SubClientConnectionRequest &,
+                                                const PlayerAuthenticationInfo &, SubClientId) = 0;
+    void onTick() override = 0;
+    void onConnect(const NetworkIdentifier &) override = 0;
 
     ENDSTONE_HOOK void disconnectClientWithMessage(const NetworkIdentifier &id, SubClientId sub_id,
                                                    Connection::DisconnectFailReason disconnect_reason,
@@ -88,6 +114,9 @@ public:
     void disconnect(NetworkIdentifier const &network_id, SubClientId sub_client_id,
                     std::string const &reason);  // Endstone
 
+protected:
+    virtual void completeHandshake(const NetworkIdentifier &) = 0;
+
 private:
     friend class endstone::core::EndstoneServer;
     friend class NetworkConnection;
@@ -95,6 +124,9 @@ private:
     friend class NetherNet::TransportFactoryImpl;
     ENDSTONE_HOOK virtual std::optional<PlayerAuthenticationInfo> _validateLoginPacket(const NetworkIdentifier &source,
                                                                                        const LoginPacket &packet);
+    virtual void _onClientAsyncAuthorized(const NetworkIdentifier &, const ConnectionRequest &,
+                                          const PlayerAuthenticationInfo &, const std::optional<MessToken> &) = 0;
+    virtual ServerPlayer *_getServerPlayer(const NetworkIdentifier &, SubClientId) = 0;
     // TODO: do not hook this method, listen for packet and then try get from sub player lists
     ServerPlayer &_createNewPlayer(NetworkIdentifier const &source,
                                    SubClientConnectionRequest const &connection_request,
@@ -124,24 +156,23 @@ protected:
         std::unordered_map<SubClientId, PlayerAuthenticationInfo> sub_client_player_info_;
         LoginState login_state_;
     };
-    std::unordered_map<NetworkIdentifier, std::unique_ptr<Client>> clients_;  // +88
+    std::unordered_map<NetworkIdentifier, std::unique_ptr<Client>> clients_;
 
 private:
-    // TODO(fixme): check the name
-    std::optional<std::uint8_t> unknown_optional_;
+    std::optional<bool> managed_chat_enabled_for_session_;
     Bedrock::NonOwnerPointer<ILevel> level_;
-    ServerPlayerLoader player_loader_;  // +184
-    ServerNetworkSystem &network_;      // +208
+    ServerPlayerLoader player_loader_;
+    ServerNetworkSystem &network_;
     PrivateKeyManager &server_keys_;
-    gsl::not_null<std::unique_ptr<ServerAudioContentRegistrationHandler>> server_audio_content_registration_handler_;
+    gsl::not_null<std::unique_ptr<ServerAudioContentRegistrationHandler>> audio_content_registration_handler_;
     ServerLocator &server_locator_;
-    gsl::not_null<PacketSender *> packet_sender_;  // +240
+    gsl::not_null<PacketSender *> packet_sender_;
     AllowList &allow_list_;
-    EditorAllowList &editor_allow_list_;  // +256
+    EditorAllowList &editor_allow_list_;
     PermissionsFile *permissions_file_;
     DenyList server_deny_list_;
     NetworkServerConfig network_server_config_;
-    Bedrock::NotNullNonOwnerPtr<ScriptPackSettingsCache> pack_settings_cache_;
+    Bedrock::NotNullNonOwnerPtr<ServerPackSettingsFactory> pack_settings_factory_;
     bool has_displayed_pack_errors_;
     NetworkIdentifier my_id_;
     int max_chunk_radius_;
@@ -155,7 +186,7 @@ private:
     bool allow_incoming_;
     std::unique_ptr<IServerNetworkController> server_network_controller_;
     std::string server_name_;
-    int max_num_players_;  // +968
+    int max_num_players_;
     std::unordered_set<mce::UUID> known_emote_piece_id_lookup_;
     std::vector<mce::UUID> known_emote_piece_ids_;
     std::unordered_map<std::uint64_t, std::unordered_map<std::string, std::shared_ptr<ResourcePackFileUploadManager>>>
@@ -166,19 +197,12 @@ private:
     std::unique_ptr<TaskGroup> io_task_group_;
     bool is_trial_;
     std::unordered_map<PackIdVersion, std::string> pack_id_to_content_key_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown_polymorphic0_;
-    // TODO(fixme): check the name; the key matches NetworkIdentifier by size only
-    std::unordered_map<NetworkIdentifier, std::unique_ptr<std::uint64_t>> unknown_map_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown_ptr0_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown_polymorphic1_;
-    // TODO(fixme): check the name
-    std::unique_ptr<std::uint64_t> unknown_polymorphic2_;
-    // TODO(fixme): check the name
-    Bedrock::NonOwnerPointer<std::uint64_t> unknown_non_owner_;
-    // TODO(fixme): check the name
-    std::unique_ptr<ServerNetworkHandlerDependencies> dependencies_;
+    std::unique_ptr<GameSpecificNetEventCallback> game_specific_net_event_callback_;
+    std::unordered_map<NetworkIdentifier, std::unique_ptr<TransferBuilderBatcher>> transfer_builder_batcher_;
+    std::unique_ptr<GameTestNetworkAdapter> game_test_adapter_;
+    std::unique_ptr<const BiomeDefinitionListPacket> biome_definition_list_without_cscg_;
+    std::unique_ptr<const BiomeDefinitionListPacket> biome_definition_list_with_cscg_;
+    Bedrock::NonOwnerPointer<IEduSystems> edu_systems_;
+    gsl::not_null<std::unique_ptr<Impl>> impl_;
     // ...
 };

@@ -18,7 +18,10 @@
 
 const ItemStack ItemStack::EMPTY_ITEM{};
 
-ItemStack::ItemStack(const BlockType &block, int count) : ItemStackBase(block, count) {}
+ItemStack::ItemStack(const Block &block, int count, const CompoundTag *user_data)
+    : ItemStackBase(block, count, user_data)
+{
+}
 
 ItemStack::ItemStack(const ItemInstance &item_instance) : ItemStackBase(item_instance) {}
 
@@ -32,9 +35,9 @@ ItemStack::ItemStack(Item const &item, int count, int aux_value, CompoundTag con
 {
 }
 
-void ItemStack::reinit(const BlockType &block, int count)
+void ItemStack::reinit(const Block &block, int count)
 {
-    const ItemStack rhs(block, count);
+    const ItemStack rhs(block, count, nullptr);
     operator=(rhs);
 }
 
@@ -53,20 +56,20 @@ void ItemStack::reinit(const std::string_view name, const int count, const int a
 void ItemStack::setNull(std::optional<std::string> basic_string)
 {
     ItemStackBase::setNull(basic_string);
-    network_id_ = ItemStackNetIdVariant();
+    net_id_variant_ = ItemStackNetIdVariant();
 }
 
 std::string ItemStack::toString() const
 {
-    return ItemStackBase::toString() + network_id_.toString();
+    return ItemStackBase::toString() + net_id_variant_.toString();
 }
 
 std::string ItemStack::toDebugString() const
 {
-    return ItemStackBase::toDebugString() + network_id_.toString();
+    return ItemStackBase::toDebugString() + net_id_variant_.toString();
 }
 
 const ItemStackNetIdVariant &ItemStack::getItemStackNetIdVariant() const
 {
-    return network_id_;
+    return net_id_variant_;
 }

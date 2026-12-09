@@ -22,7 +22,7 @@ EndstoneBlockData::EndstoneBlockData(::Block &block) : block_(block) {}
 
 std::string EndstoneBlockData::getType() const
 {
-    return std::string(block_.getBlockType().getName().getString());
+    return std::string(block_.getBlockType().getName().getStringView());
 }
 
 BlockStates EndstoneBlockData::getBlockStates() const

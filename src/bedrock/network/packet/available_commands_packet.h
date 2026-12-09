@@ -51,7 +51,7 @@ public:
 
     struct ParamData {
         std::string name;
-        std::uint32_t parse_symbols;
+        std::uint32_t parse_symbol;
         bool optional;
         std::uint8_t param_options;
     };
@@ -62,13 +62,13 @@ public:
     };
 
     struct CommandData {
-        std::string name;                                        // +0
-        std::string description;                                 // +32
-        CommandFlagSize flags;                                   // +64
-        CommandPermissionLevel permission_level;                 // +66
-        std::vector<OverloadData> overloads;                     // +72
-        std::vector<std::uint32_t> chained_subcommands_indexes;  // +96
-        int alias_enum = -1;                                     // +120
+        std::string name;
+        std::string description;
+        CommandFlagSize flags;
+        CommandPermissionLevel permission;
+        std::vector<OverloadData> overloads;
+        std::vector<std::uint32_t> chained_subcommand_indexes;
+        int alias_enum = -1;
     };
     std::vector<std::string> enum_values;
     std::vector<std::string> postfixes;

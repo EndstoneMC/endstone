@@ -32,7 +32,7 @@ public:
     void onAttributeModified(AttributeInstance const &instance);
 
     [[nodiscard]] const AttributeInstance *getInstance(const HashedString &name) const;
-    [[nodiscard]] MutableAttributeWithContext getMutableInstanceWithContext(const HashedString &name);
+    [[nodiscard]] MutableAttributeWithContext getMutableInstanceWithContext(const HashedString &name);  // Endstone
 
 private:
     void _onAttributeModified(const AttributeInstance &instance);

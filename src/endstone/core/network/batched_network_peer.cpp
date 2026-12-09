@@ -174,7 +174,7 @@ EndstoneBatchedNetworkPeer::EndstoneBatchedNetworkPeer(NetworkIdentifier id,
     vtable_ = *reinterpret_cast<void *const *>(this);
     peer_ = std::move(peer);
     compressible_bytes_ = 0;
-    unknown_ = -1;
+    max_batch_size_ = -1;
     incoming_data_.emplace(incoming_data_buffer_, false);
     sent_packets_ = 0;
     async_enabled_ = false;

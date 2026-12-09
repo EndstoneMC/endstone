@@ -152,7 +152,12 @@ Tag::Type ListTag::getType() const
 
 void ListTag::add(std::unique_ptr<Tag> tag)
 {
-    type_ = tag->getId();
+    if (list_.empty()) {
+        type_ = tag->getId();
+    }
+    else if (tag->getId() != type_) {
+        return;
+    }
     list_.push_back(std::move(tag));
 }
 

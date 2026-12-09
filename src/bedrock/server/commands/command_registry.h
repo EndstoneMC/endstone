@@ -306,7 +306,8 @@ public:
     };
     struct ConstrainedValue {
         Symbol value;
-        Symbol enum_symbol;
+        // Endstone: enum -> enum_
+        Symbol enum_;
         std::vector<unsigned char> constraints;
     };
     struct ParamSymbols {

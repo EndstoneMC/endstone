@@ -33,7 +33,7 @@ std::vector<Identifier<Enchantment>> EndstoneRegistry<Enchantment, Enchant>::ide
 {
     std::vector<Identifier<Enchantment>> keys;
     for (const auto &enchant : Enchant::getEnchants()) {
-        keys.emplace_back(EnchantmentId::minecraft(enchant->getStringId().getString()));
+        keys.emplace_back(EnchantmentId::minecraft(enchant->getStringId().getStringView()));
     }
     return keys;
 }
@@ -56,7 +56,7 @@ std::vector<Identifier<ItemType>> EndstoneRegistry<ItemType, ::Item>::identifier
 {
     std::vector<Identifier<ItemType>> keys;
     for (const auto &name : ItemRegistryManager::getItemRegistry().getNameToItemMap() | std::views::keys) {
-        keys.emplace_back(name.getString());
+        keys.emplace_back(name.getStringView());
     }
     return keys;
 }
@@ -102,7 +102,7 @@ std::unique_ptr<Registry<BlockType>> EndstoneRegistry<BlockType, ::BlockType>::c
     const auto &server = EndstoneServer::getInstance();
     const auto &level = server.getEndstoneLevel()->getHandle();
     level.getBlockTypeRegistry()->forEachBlockType([&](const ::BlockType &block_type) {
-        std::string id = std::string(block_type.getName().getString());
+        std::string id = std::string(block_type.getName().getStringView());
         registry->cache_.emplace(id, std::make_unique<EndstoneBlockType>(block_type));
         return true;
     });

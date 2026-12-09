@@ -14,15 +14,26 @@
 
 #include "bedrock/network/nethernet_server_locator.h"
 
+#include <cstdint>
 #include <system_error>
 #include <utility>
 
+std::string NetherNetServerLocator::ServerData::getAppVersion() const
+{
+    return app_version.asString();
+}
+
+void NetherNetServerLocator::ServerData::setAppVersion(std::string value)
+{
+    SemVersion::fromString(value, app_version, SemVersion::ParseOption::NoWildcards);
+}
+
 void NetherNetServerLocator::ServerData::write(BinaryStream &stream) const
 {
-    stream.writeByte(VERSION_NUMBER, "dataVersion", nullptr);
+    stream.writeByte(version, "dataVersion", nullptr);
     stream.writeString(server_name, "name", nullptr);
     stream.writeVarInt(protocol_version, "protocol", nullptr);
-    stream.writeString(app_version, "version", nullptr);
+    stream.writeString(getAppVersion(), "version", nullptr);
     stream.writeString(level_name, "level", nullptr);
     stream.writeVarInt(num_players, "players", nullptr);
     stream.writeVarInt(max_num_players, "maxPlayers", nullptr);
@@ -46,43 +57,43 @@ Bedrock::Result<void> NetherNetServerLocator::ServerData::read(ReadOnlyBinaryStr
         return BEDROCK_NEW_ERROR(std::errc::not_supported);
     }
 
-    auto name_result = stream.getString(stream.getLength());
+    auto name_result = stream.getString(SIZE_MAX);
     if (!name_result.ignoreError()) {
         return BEDROCK_RETHROW(name_result);
     }
     server_name = std::move(name_result.discardError().value());
 
-    auto protocol_result = stream.getVarInt64();
+    auto protocol_result = stream.getVarInt();
     if (!protocol_result.ignoreError()) {
         return BEDROCK_RETHROW(protocol_result);
     }
-    protocol_version = static_cast<std::int32_t>(protocol_result.discardError().value());
+    protocol_version = protocol_result.discardError().value();
 
-    auto version_result = stream.getString(stream.getLength());
+    auto version_result = stream.getString(SIZE_MAX);
     if (!version_result.ignoreError()) {
         return BEDROCK_RETHROW(version_result);
     }
-    app_version = std::move(version_result.discardError().value());
+    setAppVersion(std::move(version_result.discardError().value()));
 
-    auto level_result = stream.getString(stream.getLength());
+    auto level_result = stream.getString(SIZE_MAX);
     if (!level_result.ignoreError()) {
         return BEDROCK_RETHROW(level_result);
     }
     level_name = std::move(level_result.discardError().value());
 
-    auto players_result = stream.getVarInt64();
+    auto players_result = stream.getVarInt();
     if (!players_result.ignoreError()) {
         return BEDROCK_RETHROW(players_result);
     }
-    num_players = static_cast<int>(players_result.discardError().value());
+    num_players = players_result.discardError().value();
 
-    auto max_players_result = stream.getVarInt64();
+    auto max_players_result = stream.getVarInt();
     if (!max_players_result.ignoreError()) {
         return BEDROCK_RETHROW(max_players_result);
     }
-    max_num_players = static_cast<int>(max_players_result.discardError().value());
+    max_num_players = max_players_result.discardError().value();
 
-    auto game_type_result = stream.getVarInt64();
+    auto game_type_result = stream.getVarInt();
     if (!game_type_result.ignoreError()) {
         return BEDROCK_RETHROW(game_type_result);
     }
@@ -112,13 +123,13 @@ Bedrock::Result<void> NetherNetServerLocator::ServerData::read(ReadOnlyBinaryStr
     }
     supported_auth.accepts_self_signed_auth = self_signed_auth_result.discardError().value();
 
-    auto nonce_result = stream.getString(stream.getLength());
+    auto nonce_result = stream.getString(SIZE_MAX);
     if (!nonce_result.ignoreError()) {
         return BEDROCK_RETHROW(nonce_result);
     }
     nonce.value = std::move(nonce_result.discardError().value());
 
-    auto connection_result = stream.getVarInt64();
+    auto connection_result = stream.getVarInt();
     if (!connection_result.ignoreError()) {
         return BEDROCK_RETHROW(connection_result);
     }

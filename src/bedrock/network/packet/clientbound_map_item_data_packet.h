@@ -26,13 +26,13 @@ struct ClientboundMapItemDataPacketPayload {
         Creation = 8,
     };
 
-    ActorUniqueID map_id;                                     // +0
-    Type type;                                                // +8
-    uint8_t dimension;                                        // +12
-    bool locked;                                              // +13
-    BlockPos map_origin;                                      // +16
-    std::vector<ActorUniqueID> map_ids;                       // +32, only filled on the creation path
-    int8_t scale;                                             // +56
+    ActorUniqueID map_id;
+    Type type;
+    uint8_t dimension;
+    bool locked;
+    BlockPos map_origin;
+    std::vector<ActorUniqueID> creation_map_ids;
+    int8_t scale;
     std::vector<MapItemTrackedActor::UniqueId> unique_ids;    // +64
     std::vector<std::shared_ptr<MapDecoration>> decorations;  // +88
     int width;                                                // +112

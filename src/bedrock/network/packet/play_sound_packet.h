@@ -25,7 +25,7 @@
 #include "bedrock/world/actor/actor_runtime_id.h"
 
 struct SoundAttachOptions {
-    ActorRuntimeID entity_to_attach_to_id;
+    ActorRuntimeID attach_to_id;
 };
 BEDROCK_STATIC_ASSERT_SIZE(SoundAttachOptions, 8, 8);
 

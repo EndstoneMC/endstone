@@ -146,9 +146,7 @@ enum class ActorFlags {
     USES_UNIFORM_AIR_DRAG = 128,
     NAMEPLATE_DEPTH_TESTED = 129,
     NOT_PICKABLE_FROM_INSIDE = 130,
-    // TODO(fixme): check the name
-    UNKNOWN_131 = 131,
-    // TODO(fixme): check the name
-    UNKNOWN_132 = 132,
+    USING_ITEM_IN_OFFHAND = 131,
+    HIDE_ARMOR = 132,
     Count = 133,
 };

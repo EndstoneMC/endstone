@@ -16,6 +16,7 @@
 
 #include <memory>
 
+#include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/forward.h"
 #include "bedrock/world/level/gameplay_user_manager.h"
 #include "bedrock/world/level/storage/level_storage.h"
@@ -43,16 +44,16 @@ public:
     [[nodiscard]] bool isClientSide() const override;
 
 private:
-    std::unique_ptr<BasicTimer> save_timer_;                                        // +784 (+552)
-    LevelStorage *level_storage_;                                                   // +792 (+560)
-    bool is_dirty_;                                                                 // +800 (+568)
-    Bedrock::NotNullNonOwnerPtr<GameplayUserManager> gameplay_user_manager_;        // +808 (+576)
-    std::vector<const Objective *> tracked_objectives_;                             // +816 (+600)
-    PacketSender *packet_sender_;                                                   // +832 (+624)
-    ScoreboardId last_unique_scoreboard_id_;                                        // +848 (+632)
-    std::weak_ptr<void *> on_save_subscription_;                                    // +856 (+648)
-    std::weak_ptr<void *> on_level_storage_manager_start_leave_game_subscription_;  // +872 (+664)
-    std::weak_ptr<void *> on_remove_actor_entity_references_subscription_;          // +888 (+680)
-    std::weak_ptr<void *> on_gameplay_user_removed_subscription_;                   // +904 (+696)
+    std::unique_ptr<BasicTimer> save_timer_;
+    LevelStorage *level_storage_;
+    bool is_dirty_;
+    Bedrock::NotNullNonOwnerPtr<GameplayUserManager> gameplay_user_manager_;
+    std::vector<const Objective *> tracked_objectives_;
+    PacketSender *packet_sender_;
+    ScoreboardId last_unique_sbid_;
+    Bedrock::PubSub::Subscription on_save_subscription_;
+    Bedrock::PubSub::Subscription on_level_storage_manager_start_leave_game_subscription_;
+    Bedrock::PubSub::Subscription on_remove_actor_entity_references_subscription_;
+    Bedrock::PubSub::Subscription on_gameplay_user_removed_subscription_;
 };
 BEDROCK_STATIC_ASSERT_SIZE(ServerScoreboard, 928, 696);

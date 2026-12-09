@@ -38,8 +38,7 @@ private:
 
     BinaryStream outgoing_data_;
     std::size_t compressible_bytes_;
-    // TODO(fixme): check the name
-    std::int64_t unknown_;
+    std::size_t max_batch_size_;
     std::string incoming_data_buffer_;
     std::optional<ReadOnlyBinaryStream> incoming_data_;
     std::unique_ptr<TaskGroup> task_group_;

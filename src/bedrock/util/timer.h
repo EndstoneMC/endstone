@@ -44,10 +44,7 @@ private:
     float frame_step_alignment_remainder_;
     float last_time_step_;
     float overflow_time_;
-    int64_t last_ms_;
-    int64_t last_ms_sys_time_;
     int64_t last_time_ms_;
-    float adjust_time_;
     float stepping_tick_;
     std::function<std::int64_t()> get_time_ms_callback_;
     static constexpr int MAX_TICKS_PER_UPDATE = 10;

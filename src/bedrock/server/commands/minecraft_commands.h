@@ -60,6 +60,6 @@ private:
     ICommandsContextProvider &context_provider_;
     std::unique_ptr<CommandRegistry> registry_;
     std::unique_ptr<CommandOutputSender> output_sender_;
-    CommandPermissionLevel operator_command_permission_level_{CommandPermissionLevel::Admin};
+    CommandPermissionLevel op_permission_level_{CommandPermissionLevel::Admin};
     // ...
 };

@@ -15,8 +15,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"BlockState::StateListNode::mHead", 268166800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 69426632},
     {"DBChunkStorage::_hasChunk::cache_cap", 222811386},
-    {"Enchant::mEnchants", 267987824},
-    {"LevelChunk::tickImpl::seed", 266253344},
+    {"EnchantmentRegistry::instanceMutable::me", 267987824},
+    {"LevelChunkConstants::RANDVALUE", 266253344},
     {"MinecraftWorkerPool::ASYNC", 268367536},
     {"getI18n::result", 266978360},
     // Actor
@@ -49,6 +49,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZNK15CommandRegistry26serializeAvailableCommandsEv", 162968464},
     // CommandUtils
     {"_ZN12CommandUtils12getActorNameERK5Actor", 162721648},
+    // ComplexInventoryTransaction
+    {"_ZNK27ComplexInventoryTransaction6handleER6Playerb", 207338480},
     // ConsoleInputReader
     {"_ZN18ConsoleInputReader3runEPv", 67942704},
     // DedicatedServer
@@ -62,7 +64,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZN17FurnaceBlockActor19getItemBurnDurationERK4Itemf", 219204768},
     // InventoryTransaction
     {"_ZN20InventoryTransaction23executeWorldInteractionEPvR6PlayerRK15InventoryAction", 207377984},
-    {"_ZNK20InventoryTransaction11executeFullER6Playerb", 207338480},
     // Item
     {"_ZNK4Item12readUserDataER13ItemStackBaseR10IDataInputR20ReadOnlyBinaryStream", 206481616},
     // ItemInstance

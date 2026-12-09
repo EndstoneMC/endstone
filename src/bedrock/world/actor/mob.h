@@ -39,7 +39,7 @@ struct BuiltInMobComponents {
     gsl::not_null<DeathTickingComponent *> death_ticking_component;
     gsl::not_null<MobAnimationComponent *> mob_animation_component;
     gsl::not_null<MobHurtTimeComponent *> mob_hurt_time_component;
-    gsl::not_null<MobWalkAnimationComponent *> mob_walk_animation_component;
+    gsl::not_null<MobWalkAnimationComponent *> walk_animation_component;
 };
 
 class Mob : public Actor {
@@ -54,7 +54,7 @@ public:
     [[nodiscard]] virtual float getSpeed() const = 0;
     virtual void setSpeed(float) = 0;
     virtual void hurtEffects(ActorDamageSource const &, float, HurtEffectsSettings const &) = 0;
-    virtual void damageCarriedItemOnAttack(Actor &target, float) = 0;
+    virtual void damageItemOnAttack(Actor &target, float, HandSlot) = 0;
     virtual void aiStep() = 0;
     virtual void pushActors() = 0;
     [[nodiscard]] virtual int getItemUseDuration() const = 0;
@@ -71,7 +71,7 @@ public:
     virtual void sendArmor(std::bitset<static_cast<std::size_t>(ArmorSlot::_count)>) = 0;
     [[nodiscard]] virtual std::vector<ItemStack const *> getAllHandEquipment() const = 0;
     [[nodiscard]] virtual std::vector<ItemStack const *> getAllEquipment() const = 0;
-    virtual void dropEquipmentOnDeath(ActorDamageSource const &, int) = 0;
+    virtual void dropEquipmentOnDeath(ActorDamageSource const &) = 0;
     virtual void dropEquipmentOnDeath() = 0;
     virtual void clearVanishEnchantedItemsOnDeath() = 0;
     virtual void sendInventory(bool should_select_slot) = 0;

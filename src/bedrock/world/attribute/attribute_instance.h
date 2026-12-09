@@ -41,7 +41,7 @@ public:
     void setDefaultValueOnly(float new_default_value, AttributeModificationContext context);
     [[nodiscard]] float getCurrentValue() const;
     void setMaxValue(float max, AttributeModificationContext context);
-    void setMinValue(float min, AttributeModificationContext context);
+    void setMinValue(float min, AttributeModificationContext context);  // Endstone
     void setCurrentValue(float value, AttributeModificationContext context);
     std::optional<float> addBuff(const AttributeBuff &, AttributeModificationContext);
 
@@ -51,8 +51,8 @@ private:
     void _setDirty(AttributeModificationContext context);
 
     const Attribute *attribute_;
-    std::vector<void *> modifier_list_;
-    std::vector<void *> temporal_buffs_;
+    std::vector<AttributeModifier> modifier_list_;
+    std::vector<TemporalAttributeBuff> temporal_buffs_;
     std::vector<AttributeInstanceHandle> listeners_;
     std::shared_ptr<AttributeInstanceDelegate> delegate_;
     union {

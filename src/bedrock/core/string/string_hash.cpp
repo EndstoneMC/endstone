@@ -60,19 +60,19 @@ HashType64 HashedString::getHash() const
     return str_hash_;
 }
 
-std::string_view HashedString::getString() const
+std::string_view HashedString::getStringView() const
 {
     return std::visit([](const auto &str) { return std::string_view{str}; }, str_);
 }
 
 const char *HashedString::c_str() const
 {
-    return getString().data();
+    return getStringView().data();
 }
 
 bool HashedString::empty() const
 {
-    return getString().empty();
+    return getStringView().empty();
 }
 
 void HashedString::clear()
@@ -88,7 +88,7 @@ bool HashedString::operator==(const HashedString &other) const
         if (last_match_ == &other && other.last_match_ == this) {
             return true;
         }
-        if (getString() == other.getString()) {
+        if (getStringView() == other.getStringView()) {
             last_match_ = &other;
             other.last_match_ = this;
             return true;

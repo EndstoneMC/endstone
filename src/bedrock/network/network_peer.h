@@ -17,6 +17,9 @@
 #include <chrono>
 #include <functional>
 
+#include "bedrock/bedrock.h"
+#include "bedrock/network/sctp_recovery_profile.h"
+
 namespace endstone::core {
 class EndstoneBatchedNetworkPeer;     // Endstone
 class EndstoneCompressedNetworkPeer;  // Endstone
@@ -52,9 +55,10 @@ struct NetworkSettingOptions {
     float client_throttle_scalar;
     bool raknet_join_flood_protection_enabled;
     bool encryption_disabled;
+    SctpRecoveryProfile sctp_recovery_profile;
     DevConnectionQuality dev_connection_quality;
 };
-static_assert(sizeof(NetworkSettingOptions) == 20);
+BEDROCK_STATIC_ASSERT_SIZE(NetworkSettingOptions, 20, 20);
 
 class NetworkPeer {
 public:

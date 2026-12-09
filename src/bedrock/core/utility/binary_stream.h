@@ -39,6 +39,7 @@ public:
     Bedrock::Result<int> getSignedInt();
     Bedrock::Result<unsigned int> getUnsignedVarInt();
     Bedrock::Result<std::uint64_t> getUnsignedVarInt64();
+    Bedrock::Result<int> getVarInt();
     Bedrock::Result<std::int64_t> getVarInt64();
     Bedrock::Result<std::string> getString(std::size_t max_length);
     [[nodiscard]] std::string_view getView() const;

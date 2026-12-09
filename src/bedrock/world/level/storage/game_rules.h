@@ -57,7 +57,7 @@ private:
     bool allow_use_in_command_;
     bool allow_use_in_scripting_;
     bool is_default_set_;
-    bool requires_cheat_;
+    bool requires_cheats_;
     bool can_be_modified_by_player_;
     TagDataNotFoundCallback tag_not_found_callback_;
     ValidateValueCallback validate_value_callback_;

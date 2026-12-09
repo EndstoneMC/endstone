@@ -31,6 +31,7 @@
 #include "bedrock/world/level/chunk/neighbor_changed_queue.h"
 #include "bedrock/world/level/chunk/sub_chunk.h"
 #include "bedrock/world/level/chunk_pos.h"
+#include "bedrock/world/level/notifications/level_chunk_environment_attribute_notifications.h"
 #include "bedrock/world/level/tick.h"
 
 class BlockSource;
@@ -83,7 +84,7 @@ private:
     bool had_serialized_entities_;
     std::string serialized_entities_buffer_;
     std::string failed_serialized_entities_buffer_;
-    std::vector<void *> unresolved_actor_links_;
+    std::vector<ActorLink> unresolved_actor_links_;
     std::atomic<ChunkState> load_state_;
     std::atomic<bool> is_current_load_state_indeterminate_;
     ChunkTerrainDataState terrain_data_state_;
@@ -95,12 +96,8 @@ private:
     std::unique_ptr<BlockTickingQueue> tick_queue_;
     std::unique_ptr<BlockTickingQueue> random_tick_queue_;
     std::unique_ptr<BlockNamedTickEventManager> block_named_tick_event_manager_;
-    // TODO(fixme): check the name
-    std::vector<std::uint64_t> unknown0_;
-    // TODO(fixme): check the name
-    std::unordered_set<std::uint64_t> unknown1_;
-    // TODO(fixme): check the name
-    std::uint64_t unknown2_;
+    EnvironmentAttributeBlockNotifications::LevelChunkEnvironmentAttributeNotifications
+        environment_attribute_notifications_;
     NeighborChangedQueue neighbor_changed_queue_;
     std::vector<SubChunk> sub_chunks_;
     // ...

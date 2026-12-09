@@ -193,18 +193,18 @@ void Actor::setPosDelta(const Vec3 &pos_delta)
 
 Vec2 const &Actor::getRotation() const
 {
-    return built_in_components_.actor_rotation_component->rotation_degree;
+    return built_in_components_.actor_rotation_component->rot;
 }
 
 const Vec2 &Actor::getRotationPrev() const
 {
-    return built_in_components_.actor_rotation_component->rotation_degree_previous;
+    return built_in_components_.actor_rotation_component->rot_prev;
 }
 
 void Actor::setRotationWrapped(const Vec2 &rot)
 {
-    RotationUtility::setRot(rot, built_in_components_.actor_rotation_component->rotation_degree,
-                            built_in_components_.actor_rotation_component->rotation_degree_previous);
+    RotationUtility::setRot(rot, built_in_components_.actor_rotation_component->rot,
+                            built_in_components_.actor_rotation_component->rot_prev);
 }
 
 AABB const &Actor::getAABB() const
@@ -225,11 +225,11 @@ ActorRuntimeID Actor::getRuntimeID() const
 ActorUniqueID Actor::getOrCreateUniqueID() const
 {
     auto component = getPersistentComponent<ActorUniqueIDComponent const>();
-    if (component->unique_id.raw_id != -1) {
-        return component->unique_id;
+    if (component->actor_unique_id.raw_id != -1) {
+        return component->actor_unique_id;
     }
     auto unique_id = level_->getNewUniqueID();
-    return entity_context_.getOrAddComponent<ActorUniqueIDComponent>(unique_id).unique_id;
+    return entity_context_.getOrAddComponent<ActorUniqueIDComponent>(unique_id).actor_unique_id;
 }
 
 Actor *Actor::getVehicle() const
@@ -312,7 +312,7 @@ void Actor::_setDimensionTransitionComponent(DimensionType from_id, DimensionTyp
     component.portal_entrance_position = getPosition();
     component.portal_entrance_dimension = from_id;
     component.portal_entrance_axis = axis;
-    component.existing_target_position.reset();
+    component.exisiting_target_position.reset();
 }
 
 // void Actor::_setHeightOffset(float offset)

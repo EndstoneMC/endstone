@@ -40,12 +40,11 @@ struct BlockComponentDirectData {
     class BlockGeometryComponent const *block_geometry_component;
     // class BlockBakedMaterialDataComponent const *block_baked_material_data_component;
     // class BlockItemVisualComponent const *block_item_visual_component;
-    bool is_full_block_geometry;
+    bool is_full_block;
     bool use_new_tessellation;
     bool needs_legacy_top_rotation;
     bool is_opaque_full_block;
-    // TODO(fixme): check the name
-    std::uint8_t unknown0;
+    bool can_climb;
     Brightness light_emission;
     Brightness light;
     LavaFlammable lava_flammable;
@@ -55,13 +54,11 @@ struct BlockComponentDirectData {
     float friction;
     float destroy_speed;
     DetectionRule water_detection_rule;
-    // TODO(fixme): check the name
-    std::uint8_t unknown1;
+    bool can_hold_position_while_sneaking;
     VoxelShapes::RegistryHandle occlusion_shape_handle;
     FaceShapeHandles occlusion_shape_handles_by_face;
     LayerBitMask finalized;
     class BlockDestructibleByMiningComponent const *destructible_by_mining_component;
-    // TODO(fixme): check the name
-    const void *unknown_component;
+    const class BlockEnvironmentAttributeNotificationComponent *environment_attribute_notification_component;
 };
-BEDROCK_STATIC_ASSERT_SIZE(BlockComponentDirectData, 0x68, 0x68);
+BEDROCK_STATIC_ASSERT_SIZE(BlockComponentDirectData, 104, 104);

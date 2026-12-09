@@ -27,8 +27,9 @@ struct BlockDescriptor {
             integer = 2,
         };
 
-        std::string string_value;
-        std::int32_t int_value;
+        std::string string;
+        // Endstone: int -> int_
+        std::int32_t int_;
         Type type;
     };
 

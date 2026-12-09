@@ -51,6 +51,7 @@ private:
     std::unique_ptr<PackMetadata> metadata_;
     std::unique_ptr<const std::vector<PackIdVersion>> dependencies_upgrade_;
     std::uint8_t revision_;
+    // ...
 };
 
 using NotNullPack = gsl::not_null<std::shared_ptr<Pack>>;

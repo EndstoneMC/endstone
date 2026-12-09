@@ -14,9 +14,9 @@
 
 #include "bedrock/world/actor/player/player_item_in_use.h"
 
+#include "bedrock/entity/components/deal_kinetic_damage_component.h"
 #include "bedrock/entity/components/item_in_use_component.h"
 #include "bedrock/world/item/item.h"
-#include "bedrock/world/item/vanilla_item_tags.h"
 
 const ItemStack &PlayerItemInUse::getItemInUse() const
 {
@@ -32,24 +32,11 @@ int PlayerItemInUse::getDuration(const EntityContext &entity) const
     return item_in_use->duration;
 }
 
-void PlayerItemInUse::setItemInUse(const ItemStack &new_item, EntityContext &owner, int duration,
-                                   PlayerInventorySlotData slot)
-{
-    item_ = new_item;
-    should_emit_game_events = item_.getItem()->shouldEmitInUseGameEvents();
-    slot_ = slot;
-    auto &item_in_use = owner.getOrAddComponent<ItemInUseComponent>();
-    item_in_use.item = item_.getItemPtr();
-    item_in_use.duration = duration;
-    if (item_.hasTag(VanillaItemTags::Trident)) {
-        owner.getOrAddComponent<ItemInUseTicksDuringMovementComponent>();
-    }
-}
-
 void PlayerItemInUse::clearItemInUse(EntityContext &entity)
 {
     item_.setNull(std::nullopt);
     entity.removeComponent<ItemInUseComponent>();
     entity.removeComponent<ItemInUseTicksDuringMovementComponent>();
+    entity.removeComponent<DealKineticDamageComponent>();
     slot_ = {-1, CONTAINER_ID_NONE};
 }

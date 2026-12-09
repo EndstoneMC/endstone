@@ -14,7 +14,9 @@
 
 #pragma once
 
-#include <cstdarg>
+#include <cstdlib>
+
+#include <fmt/base.h>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/core/utility/enable_non_owner_references.h"
@@ -37,7 +39,7 @@ public:
     virtual void onSuspend() = 0;
     virtual void onResume() = 0;
     [[nodiscard]] virtual const GlobalConfiguration &getGlobalConfig() const = 0;
-    virtual void _logMessage(LogSeverity, const char *, va_list) const = 0;
+    virtual void _logMessage(LogSeverity, fmt::string_view, fmt::format_args) const = 0;
     virtual void setLoggingLevel(LogSeverity) = 0;
 };
 

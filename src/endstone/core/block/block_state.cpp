@@ -39,7 +39,7 @@ std::unique_ptr<Block> EndstoneBlockState::getBlock() const
 
 std::string EndstoneBlockState::getType() const
 {
-    return std::string(block_->getName().getString());
+    return std::string(block_->getName().getStringView());
 }
 
 void EndstoneBlockState::setType(std::string type)

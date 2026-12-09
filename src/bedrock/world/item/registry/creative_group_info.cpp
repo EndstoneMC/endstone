@@ -16,7 +16,7 @@
 
 std::string CreativeGroupInfo::getName() const
 {
-    return std::string(name_.getString());
+    return std::string(name_.getStringView());
 }
 
 const ItemInstance &CreativeGroupInfo::getIcon() const

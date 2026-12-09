@@ -16,10 +16,12 @@
 
 #include <optional>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/world/actor/actor_damage_cause.h"
 #include "bedrock/world/actor/actor_damage_source.h"
 #include "bedrock/world/actor/hurt_effects_settings.h"
 #include "bedrock/world/attribute/amplifier.h"
+#include "bedrock/world/effect/effect_duration.h"
 
 enum class AttributeBuffType : int {
     Hunger = 0,
@@ -88,3 +90,19 @@ public:
     [[nodiscard]] bool isSerializable() const override;
 };
 static_assert(sizeof(InstantaneousAttributeBuff) == 120);
+
+class TemporalAttributeBuff : public AttributeBuff {
+public:
+    [[nodiscard]] virtual bool shouldBuff() const = 0;
+    [[nodiscard]] virtual bool isComplete() const = 0;
+    [[nodiscard]] bool isInstantaneous() const override = 0;
+    [[nodiscard]] bool isSerializable() const override = 0;
+    void setDurationAmplifier(std::shared_ptr<Amplifier>) override = 0;
+
+private:
+    EffectDuration duration_;
+    int life_timer_;
+    float base_amount_;
+    bool is_serializable_;
+};
+BEDROCK_STATIC_ASSERT_SIZE(TemporalAttributeBuff, 136, 136);

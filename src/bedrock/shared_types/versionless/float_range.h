@@ -14,7 +14,12 @@
 
 #pragma once
 
-struct TickDeathSettings {
-    bool enabled;
+#include "bedrock/bedrock.h"
+
+namespace SharedTypes {
+struct FloatRange {
+    float min;
+    float max;
 };
-static_assert(sizeof(TickDeathSettings) == 1);
+BEDROCK_STATIC_ASSERT_SIZE(FloatRange, 8, 8);
+}  // namespace SharedTypes

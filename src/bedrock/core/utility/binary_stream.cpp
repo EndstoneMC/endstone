@@ -138,6 +138,16 @@ Bedrock::Result<std::uint64_t> ReadOnlyBinaryStream::getUnsignedVarInt64()
                                      "BinaryStream getUnsignedVarInt64() illegal byte sequence, read failed");
 }
 
+Bedrock::Result<int> ReadOnlyBinaryStream::getVarInt()
+{
+    auto result = getUnsignedVarInt();
+    if (!result.ignoreError()) {
+        return BEDROCK_RETHROW(result);
+    }
+    const auto value = result.discardError().value();
+    return static_cast<int>(value >> 1) ^ -static_cast<int>(value & 1);
+}
+
 Bedrock::Result<std::int64_t> ReadOnlyBinaryStream::getVarInt64()
 {
     auto result = getUnsignedVarInt64();
