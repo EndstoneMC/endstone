@@ -301,13 +301,14 @@ void ServerPlayer::changeDimension(DimensionType to_id)
         const auto source_record = portal_forcer._findPortal(transition.portal_entrance_dimension,
                                                              BlockPos(transition.portal_entrance_position),
                                                              PortalForcer::PORTAL_SEARCH_RADIUS, source_block_pos);
-        const auto normalized =
-            source_record
-                ? PortalForcer::_getNormalizedPortalPosition(transition.portal_entrance_position, *source_record)
-                : 0.5F;
-        Vec3 position;
-        auto axis = PortalAxis::Unknown;
-        PortalForcer::_applyNormalizedPortalPosition(position, axis, normalized, *exit_record);
+        Vec3 position = exit_block_pos;
+        if (source_record) {
+            auto axis = PortalAxis::Unknown;
+            PortalForcer::_applyNormalizedPortalPosition(
+                position, axis,
+                PortalForcer::_getNormalizedPortalPosition(transition.portal_entrance_position, *source_record),
+                *exit_record);
+        }
         BlockPos found_block_pos;
         if (portal_forcer._findPortal(target_id, BlockPos(position), PortalForcer::PORTAL_SEARCH_RADIUS,
                                       found_block_pos) == exit_record) {
