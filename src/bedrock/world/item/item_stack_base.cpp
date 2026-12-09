@@ -235,7 +235,8 @@ bool ItemStackBase::matchesItem(const ItemStackBase &other) const  // NOLINT(*-n
         }
     }
 
-    if (aux_value_ != other.aux_value_) {
+    if (other.aux_value_ != ItemDescriptor::ANY_AUX_VALUE && aux_value_ != ItemDescriptor::ANY_AUX_VALUE &&
+        aux_value_ != other.aux_value_) {
         return false;
     }
 
