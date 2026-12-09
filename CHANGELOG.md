@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `Server.dispatch_command()` rejecting the sender a command received from `/execute` or a command block.
 - Fixed `Server.dispatch_command()` collapsing the spaces inside a quoted argument of a vanilla command.
 - Fixed `ActorDeathEvent` sometimes not being called when a mob died.
+- Fixed setting `Mob.max_health` below a mob's health leaving the health above the new maximum.
 - Fixed `PlayerBedLeaveEvent` only being called when a player pressed the leave button, never when morning came or the bed broke, and reporting the respawn point as its `bed`.
 - Fixed `PlayerChatEvent.message` and `PlayerChatEvent.player` being ignored unless the format was changed as well.
 - Fixed `PlayerPortalEvent.to_location` being ignored.
