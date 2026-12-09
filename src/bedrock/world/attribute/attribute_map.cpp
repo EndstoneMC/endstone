@@ -14,8 +14,6 @@
 
 #include "bedrock/world/attribute/attribute_map.h"
 
-#include <stdexcept>
-
 const AttributeInstance &BaseAttributeMap::getInstance(const Attribute &attribute) const
 {
     return getInstance(attribute.getIDValue());
@@ -25,7 +23,8 @@ const AttributeInstance &BaseAttributeMap::getInstance(std::uint32_t id_value) c
 {
     const auto it = instance_map_.find(id_value);
     if (it == instance_map_.end()) {
-        throw std::runtime_error("Invalid attribute id.");
+        static const AttributeInstance invalid_instance{};
+        return invalid_instance;
     }
     return (*it).second;
 }
