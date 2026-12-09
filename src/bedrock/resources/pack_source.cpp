@@ -39,7 +39,11 @@ PackSourceReport &PackSourceReport::operator=(PackSourceReport &&rhs)
 
 void PackSourceReport::addReport(PackIdVersion const &pack_id, PackReport &&report)
 {
-    impl_->reports_[pack_id] = std::move(report);
+    if (pack_id == PackIdVersion{}) {
+        impl_->orphan_reports_.emplace_back(std::move(report));
+        return;
+    }
+    impl_->reports_.try_emplace(pack_id).first->second = std::move(report);
 }
 
 bool PackSourceReport::hasErrors() const
