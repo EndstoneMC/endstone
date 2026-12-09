@@ -90,7 +90,11 @@ ItemDescriptor::ItemEntry InternalItemDescriptor::getItem() const
 std::map<std::string, std::string> InternalItemDescriptor::toMap() const
 {
     std::map<std::string, std::string> result;
-    result["name"] = getFullName();
+    auto name = getFullName();
+    if (item_entry_.aux_value != ItemDescriptor::ANY_AUX_VALUE) {
+        name += ":" + std::to_string(item_entry_.aux_value);
+    }
+    result["name"] = name;
     return result;
 }
 
