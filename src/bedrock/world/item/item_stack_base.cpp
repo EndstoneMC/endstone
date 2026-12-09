@@ -105,12 +105,6 @@ ItemStackBase &ItemStackBase::operator=(const ItemStackBase &rhs)
 
 ItemStackBase::~ItemStackBase() = default;
 
-void ItemStackBase::reinit(Item const &item, int count, int aux_value) {}
-
-void ItemStackBase::reinit(Block const &block, int count) {}
-
-void ItemStackBase::reinit(std::string_view name, int count, int aux_value) {}
-
 ItemDescriptor ItemStackBase::getDescriptor() const
 {
     if (block_) {

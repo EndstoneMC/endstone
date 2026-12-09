@@ -41,9 +41,9 @@ protected:
 
 public:
     virtual ~ItemStackBase();
-    virtual void reinit(Item const &, int, int);
-    virtual void reinit(Block const &, int);
-    virtual void reinit(std::string_view name, int count, int aux_value);
+    virtual void reinit(Item const &, int, int) = 0;
+    virtual void reinit(Block const &, int) = 0;
+    virtual void reinit(std::string_view name, int count, int aux_value) = 0;
     [[nodiscard]] ItemDescriptor getDescriptor() const;
     virtual void setNull(std::optional<std::string>);
     [[nodiscard]] virtual explicit operator bool() const;
