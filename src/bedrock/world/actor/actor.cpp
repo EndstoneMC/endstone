@@ -431,6 +431,7 @@ const std::string &Actor::getNameTag() const
 void Actor::setNameTag(const std::string &name)
 {
     entity_data.set(static_cast<SynchedActorData::ID>(ActorDataIDs::NAME), name);
+    filtered_name_tag_.clear();
     name_tag_hash = HashedString(name).getHash();
 }
 
