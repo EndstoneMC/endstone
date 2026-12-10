@@ -9,6 +9,7 @@ paths:
 - Do not model per-platform `std` layout differences with `#ifdef` (`std::string` and `std::unordered_map` sizes, `unique_ptr<T, std::function>` pointer order); declare the member as the header does.
 - Never transfer a byte delta between platforms; derive Windows and Linux sizes separately.
 - Itanium allocates derived members from the base's `dsize`, MSVC from its `sizeof`; print both with `clang++ --target=x86_64-pc-linux-gnu -Xclang -fdump-record-layouts` and the Windows target.
+- libc++ starts a `std::variant`'s storage one alignment step in, +8 for an 8-aligned variant, when its first non-empty alternative starts with a `std::optional`: the variant and the optional share empty constructor and assignment bases, which cannot sit at one address. Measure such a layout with `-fdump-record-layouts` in the CI image, `ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20`, since Windows has no libc++ headers.
 - A packet payload with alignment <= 4 starts inside `Packet`'s tail padding on Itanium, so the Windows size is the Linux size + 8.
 - A payload with an 8-aligned first member cannot use the tail padding, so both platforms get the same size.
 - A base class that grows shifts every derived member on both platforms.

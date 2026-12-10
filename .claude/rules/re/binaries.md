@@ -89,6 +89,7 @@ paths:
 - A name-keyed setter (string compares, each storing one byte) labels a run of bool members.
 - A virtual turned into a data read leaves an uncalled one-instruction getter in its TU.
 - Take a command parameter type's size from a command's `setup`: each `CommandParameterData` carries a 16-byte `[-1, param type, offset, set_offset]` constant beside its `ParseRuleFor<T>` `lea`, and the command factory's `operator new` immediate bounds the last member.
+- Find a type in the Android client's DWARF by prefiltering compilation units for the 4-byte `.debug_str` offset of its NUL-terminated name, then parse only the units that contain it.
 
 ## Packets and cereal
 

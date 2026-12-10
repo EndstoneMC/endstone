@@ -36,6 +36,7 @@ paths:
 ## Functions and bodies
 
 - Declare, never define, a member function Endstone does not call. Never invent a body, hash or constructor, and leave an unreadable constant undefined.
+- When BDS inlines an overload, so it has no symbol, and Endstone defines it inline, mark it with `// Endstone: defined inline, BDS has no symbol for this overload` on the line above.
 - Call BDS functions Endstone does not reconstruct through `BEDROCK_CALL`, `BEDROCK_CTOR` or `BEDROCK_VAR` from `bedrock/symbol.h`; a symbol missing from the platform table is a compile error.
 - Write the declaration from the reference header first, then update the symbol config `name` to its mangling. Never derive a signature from the PDB's public name.
 - Declare a virtual Endstone never defines as pure (`= 0`) even where BDS's is not pure. One such line is one slot whatever its signature.
