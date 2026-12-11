@@ -14,6 +14,7 @@
 
 #include "bedrock/core/utility/binary_stream.h"
 
+#include <bit>
 #include <format>
 
 #include "bedrock/core/utility/serialize_simple_types.h"
@@ -252,11 +253,7 @@ void BinaryStream::writeUnsignedInt(uint32_t value, char const *doc_field_name, 
 }
 void BinaryStream::writeSignedBigEndianInt(int32_t value, char const *doc_field_name, char const *doc_field_notes)
 {
-#if defined(_MSC_VER)
-    auto v = _byteswap_ulong(value);
-#else
-    auto v = __builtin_bswap32(value);
-#endif
+    auto v = std::byteswap(value);
     write(&v, sizeof(v));
 }
 

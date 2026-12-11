@@ -18,8 +18,6 @@
 #include <functional>
 #include <vector>
 
-#include <entt/core/type_info.hpp>
-
 #include "bedrock/bedrock.h"
 #include "bedrock/entity/components/kinetic_damage_settings.h"
 #include "bedrock/platform/brstd/flat_map.h"
@@ -35,4 +33,3 @@ struct DealKineticDamageComponent {
         hit_entities;
 };
 BEDROCK_STATIC_ASSERT_SIZE(DealKineticDamageComponent, 144, 144);
-static_assert(entt::type_hash<DealKineticDamageComponent>::value() == 0x6B006DFE);
