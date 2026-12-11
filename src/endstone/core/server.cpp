@@ -337,8 +337,7 @@ void EndstoneServer::setLevel(::Level &level)
     on_chunk_load_ = level.getLevelChunkEventManager()->getOnChunkLoadedConnector().connect(
         [&](ChunkSource & /*chunk_source*/, LevelChunk &lc, int /*closest_player_distance_squared*/) -> void {
             if (lc.getState() >= ChunkState::Loaded) {
-                const auto chunk = std::make_unique<EndstoneChunk>(lc);
-                ChunkLoadEvent e(*chunk);
+                ChunkLoadEvent e(std::make_shared<EndstoneChunk>(lc));
                 getPluginManager().callEvent(e);
             }
         },
@@ -346,8 +345,7 @@ void EndstoneServer::setLevel(::Level &level)
 
     on_chunk_unload_ = level.getLevelChunkEventManager()->getOnChunkDiscardedConnector().connect(
         [&](LevelChunk &lc) -> void {
-            const auto chunk = std::make_unique<EndstoneChunk>(lc);
-            ChunkUnloadEvent e(*chunk);
+            ChunkUnloadEvent e(std::make_shared<EndstoneChunk>(lc));
             getPluginManager().callEvent(e);
         },
         Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
