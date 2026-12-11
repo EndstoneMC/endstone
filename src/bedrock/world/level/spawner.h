@@ -22,6 +22,7 @@
 #include <gsl/gsl>
 
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/world/actor/item/item_actor.h"
 
 class Spawner {
@@ -51,6 +52,6 @@ public:
     [[nodiscard]] virtual std::tuple<std::array<SpawnCategory::Type, 8>, uint64_t> filteredSpawningCategories(
         br::spawn::State const &, bool, bool, bool) const;
     virtual void spawnForChunk(BlockSource &, LevelChunkVolumeData const &, br::spawn::State &,
-                               gsl::span<::SpawnCategory::Type>, IRandom &) const;
+                               brstd::span<::SpawnCategory::Type>, IRandom &) const;
     virtual void spawnMobsForChunkGeneration(BlockSource &, Biome const &, ChunkPos, IRandom &) const;
 };

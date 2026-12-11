@@ -22,8 +22,8 @@
 #include <vector>
 
 #include "bedrock/bedrock.h"
-#include "bedrock/core/utility/buffer_span.h"
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/platform/threading/mutex_details.h"
 #include "bedrock/platform/threading/spin_lock.h"
 #include "bedrock/world/level/block_pos.h"
@@ -64,7 +64,7 @@ public:
     [[nodiscard]] ChunkSource *getGenerator() const;
     [[nodiscard]] Dimension &getDimension() const;
     [[nodiscard]] Level &getLevel() const;
-    [[nodiscard]] buffer_span<SubChunk> getAllSubChunks() const;
+    [[nodiscard]] brstd::span<const SubChunk> getAllSubChunks() const;
 
 private:
     ENDSTONE_HOOK void tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback);

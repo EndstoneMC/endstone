@@ -80,7 +80,7 @@ ActorUniqueID MapItemSavedData::getMapId() const
     return map_id_;
 }
 
-buffer_span<unsigned int> MapItemSavedData::getPixels() const
+brstd::span<const unsigned int> MapItemSavedData::getPixels() const
 {
     return pixels_;
 }

@@ -21,6 +21,7 @@
 #include <gsl/gsl>
 
 #include "bedrock/core/threading/async.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/resources/content_source_repository.h"
 #include "bedrock/resources/invalid_packs.h"
 #include "bedrock/resources/invalid_packs_filter_group.h"
@@ -87,7 +88,7 @@ public:
     [[nodiscard]] virtual std::vector<InvalidPack> getInvalidPacks(PackType) const = 0;
     [[nodiscard]] virtual std::vector<InvalidPack> getInvalidPacks(InvalidPacksFilterGroup const &) const = 0;
     [[nodiscard]] virtual std::vector<InvalidPack> getInvalidPacks(PackOrigin) const = 0;
-    virtual void deletePacks(gsl::span<const ResourceLocation>, std::string_view) = 0;
+    virtual void deletePacks(brstd::span<const ResourceLocation>, std::string_view) = 0;
     virtual void deletePack(ResourceLocation const &, std::string_view) = 0;
     virtual void deletePackFiles(ResourceLocation const &, std::string_view) = 0;
     virtual void postDeletePack(ResourceLocation const &) = 0;

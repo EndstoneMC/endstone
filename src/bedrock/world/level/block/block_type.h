@@ -21,7 +21,6 @@
 #include <unordered_map>
 
 #include <entt/core/enum.hpp>
-#include <gsl/span>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/common_types.h"
@@ -30,6 +29,7 @@
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/optional_ref.h"
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/resources/base_game_version.h"
 #include "bedrock/util/int_range.h"
 #include "bedrock/util/random.h"
@@ -353,7 +353,7 @@ public:
     [[nodiscard]] const std::string &getNamespace() const;
     [[nodiscard]] const HashedString &getName() const;
     bool anyOf(std::initializer_list<std::reference_wrapper<const HashedString>>) const;
-    bool anyOf(const gsl::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const;
+    bool anyOf(const brstd::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const;
     [[nodiscard]] const Block &getDefaultState() const;
     [[nodiscard]] const BaseGameVersion &getRequiredBaseGameVersion() const;
     [[nodiscard]] std::int16_t getBlockItemId() const;

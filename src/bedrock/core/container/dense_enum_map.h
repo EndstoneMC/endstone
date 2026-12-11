@@ -19,6 +19,8 @@
 
 #include <gsl/gsl>
 
+#include "bedrock/platform/brstd/span.h"
+
 namespace Bedrock {
 template <typename TWrappedPtr, typename TEnum>
 class DenseEnumMapIterator {
@@ -66,8 +68,8 @@ public:
     const_reference indexDirect(const size_type) const;
     void fill(const_reference);
     void swap(DenseEnumMap &);
-    gsl::span<int> asSpan();
-    gsl::span<const int> asSpan() const;
+    brstd::span<TValue, MaxSize> asSpan();
+    brstd::span<const TValue, MaxSize> asSpan() const;
     size_type size();
     reference front();
     const_reference front() const;

@@ -697,7 +697,8 @@ void EndstonePlayer::sendMap(MapView &map)
         pk.payload.unique_ids.emplace_back(unique_id);
         pk.payload.decorations.emplace_back(decoration);
     }
-    pk.payload.map_pixels = handle.getPixels().copy();
+    const auto pixels = handle.getPixels();
+    pk.payload.map_pixels.assign(pixels.begin(), pixels.end());
     getHandle().sendNetworkPacket(*packet);
 }
 

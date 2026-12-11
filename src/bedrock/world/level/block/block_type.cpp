@@ -133,7 +133,7 @@ const HashedString &BlockType::getName() const
     return name_info_.full_name;
 }
 
-bool BlockType::anyOf(const gsl::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const
+bool BlockType::anyOf(const brstd::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const
 {
     return std::ranges::any_of(block_type_ids,
                                [this](const auto &block_type_id) { return block_type_id.get() == getName(); });

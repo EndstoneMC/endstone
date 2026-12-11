@@ -404,10 +404,10 @@ void BinaryStream::_writeArray(std::function<void(BinaryStream &)> &&size_writer
     writer(*this);
 }
 
-void BinaryStream::writeRawBytes(buffer_span<unsigned char> bytes, char const *doc_field_name,
+void BinaryStream::writeRawBytes(brstd::span<const unsigned char> bytes, char const *doc_field_name,
                                  char const *doc_field_notes)
 {
-    write(bytes.data(), bytes.byte_size());
+    write(bytes.data(), bytes.size_bytes());
 }
 
 void BinaryStream::writeStream(BinaryStream &stream, char const *doc_field_name, char const *doc_field_notes)
