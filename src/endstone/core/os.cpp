@@ -24,12 +24,17 @@
 #include <iterator>
 #include <optional>
 #include <sstream>
+#include <stdexcept>
 #include <string_view>
+#include <system_error>
 #include <vector>
 
 #ifdef _WIN32
 #include <windows.h>
 #include <winver.h>
+// ProcessSnapshot.h and Psapi.h must be included after Windows.h
+#include <ProcessSnapshot.h>
+#include <Psapi.h>
 #else
 #include <sched.h>
 #include <unistd.h>
@@ -42,9 +47,9 @@
 
 namespace endstone::core::os {
 
-namespace {
-
 #ifdef _WIN32
+
+namespace {
 
 struct WindowsVersion {
     int major = 0;
@@ -134,7 +139,46 @@ int processorsInJobObject(DWORD &active_processor_groups)
     return processors;
 }
 
+}  // namespace
+
+std::size_t thread_count()
+{
+    HPSS snapshot = nullptr;
+    DWORD error = PssCaptureSnapshot(GetCurrentProcess(), PSS_CAPTURE_THREADS, 0, &snapshot);
+    if (error != ERROR_SUCCESS) {
+        throw std::system_error(static_cast<int>(error), std::system_category(), "PssCaptureSnapshot failed");
+    }
+
+    PSS_THREAD_INFORMATION info;
+    error = PssQuerySnapshot(snapshot, PSS_QUERY_THREAD_INFORMATION, &info, sizeof(info));
+    PssFreeSnapshot(GetCurrentProcess(), snapshot);
+    if (error != ERROR_SUCCESS) {
+        throw std::system_error(static_cast<int>(error), std::system_category(), "PssQuerySnapshot failed");
+    }
+    return info.ThreadsCaptured;
+}
+
+std::size_t used_physical_memory()
+{
+    PROCESS_MEMORY_COUNTERS pmc;
+    if (GetProcessMemoryInfo(GetCurrentProcess(), &pmc, sizeof(pmc))) {
+        return pmc.WorkingSetSize;
+    }
+    throw std::system_error(static_cast<int>(GetLastError()), std::system_category(), "GetProcessMemoryInfo failed");
+}
+
+long long committed_virtual_memory_size()
+{
+    PROCESS_MEMORY_COUNTERS pmc{};
+    if (GetProcessMemoryInfo(GetCurrentProcess(), &pmc, sizeof(PROCESS_MEMORY_COUNTERS)) == 0) {
+        return -1;
+    }
+    return static_cast<long long>(pmc.PagefileUsage);
+}
+
 #else
+
+namespace {
 
 struct CgroupController {
     bool v2 = false;
@@ -425,9 +469,52 @@ int schedulerProcessorCount()
     return count;
 }
 
-#endif
+std::size_t get_proc_status(std::string_view key)
+{
+    std::ifstream file("/proc/self/status");
+    if (!file.is_open()) {
+        throw std::runtime_error("Failed to open /proc/self/status");
+    }
+
+    std::string line;
+    while (std::getline(file, line)) {
+        if (line.size() > key.size() && line.substr(0, key.size()) == key && line[key.size()] == ':') {
+            return std::stoi(line.substr(key.size() + 1));
+        }
+    }
+
+    throw std::runtime_error(std::format("Key {} not found in {}", key, "/proc/self/status"));
+}
 
 }  // namespace
+
+std::size_t thread_count()
+{
+    return get_proc_status("Threads");
+}
+
+std::size_t used_physical_memory()
+{
+    return get_proc_status("VmRSS") * 1024;
+}
+
+long long committed_virtual_memory_size()
+{
+    const auto stat = firstLine("/proc/self/stat").value_or("");
+    const auto comm_end = stat.rfind(')');
+    std::istringstream fields(comm_end == std::string::npos ? "" : stat.substr(comm_end + 1));
+    std::string skipped;
+    for (int field = 3; field < 23; ++field) {
+        fields >> skipped;
+    }
+    unsigned long vsize = 0;
+    if (!(fields >> vsize)) {
+        throw std::runtime_error("Unable to get virtual memory usage");
+    }
+    return static_cast<long long>(vsize);
+}
+
+#endif
 
 std::string name()
 {

@@ -18,7 +18,4 @@
 
 namespace endstone::core {
 std::string_view get_platform();
-std::size_t get_thread_count();
-std::size_t get_used_physical_memory();
-std::size_t get_total_virtual_memory();
 }  // namespace endstone::core

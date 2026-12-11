@@ -29,12 +29,12 @@
 #ifdef _WIN32
 #include <Windows.h>
 #else
-#include <sys/mman.h>
 #include <unistd.h>
+
+#include <sys/mman.h>
 #endif
 
 #include "bedrock/symbol.h"
-#include "endstone/core/platform.h"
 
 namespace endstone::runtime::hook {
 namespace {

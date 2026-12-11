@@ -24,7 +24,6 @@
 #include <system_error>
 #include <unordered_map>
 
-#include "endstone/core/platform.h"
 #include "endstone/runtime/hook.h"
 
 enum SymTagEnum {

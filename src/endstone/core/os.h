@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <string>
 
 namespace endstone::core::os {
@@ -54,6 +55,19 @@ namespace endstone::core::os {
  * @see os::active_processor_count in src/hotspot/os/linux/os_linux.cpp
  */
 [[nodiscard]] int active_processor_count();
+
+/**
+ * The virtual memory committed to the process, in bytes: the pagefile usage on Windows, the virtual size elsewhere.
+ *
+ * @see com.sun.management.OperatingSystemMXBean#getCommittedVirtualMemorySize
+ * @see getCommittedVirtualMemorySize0 in src/jdk.management/windows/native/libmanagement_ext/OperatingSystemImpl.c
+ * @see getCommittedVirtualMemorySize0 in src/jdk.management/linux/native/libmanagement_ext/UnixOperatingSystem.c
+ */
+[[nodiscard]] long long committed_virtual_memory_size();
+
+[[nodiscard]] std::size_t thread_count();
+
+[[nodiscard]] std::size_t used_physical_memory();
 
 /**
  * The name Windows gets from its version, build number and product type.
