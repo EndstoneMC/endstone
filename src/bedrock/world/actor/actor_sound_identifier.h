@@ -23,7 +23,7 @@ public:
     ActorSoundIdentifier() : identifier_(EMPTY_IDENTIFIER) {}
 
 private:
-    inline static ActorDefinitionIdentifier EMPTY_IDENTIFIER;
+    inline static ActorDefinitionIdentifier EMPTY_IDENTIFIER;  // Endstone
     const ActorDefinitionIdentifier &identifier_;
     Bedrock::NonOwnerPointer<const ActorFetcher> actor_fetcher_;
     ActorUniqueID actor_id_ = ActorUniqueID::INVALID_ID;

@@ -71,9 +71,9 @@ public:
         layers_.at(static_cast<int>(AbilitiesLayer::Base)).setAbility(index, value);
     }
 
-    PermissionsHandler &getPermissionHandler() { return permissions_; }
+    PermissionsHandler &getPermissionsHandler() { return permissions_; }
 
-    [[nodiscard]] const PermissionsHandler &getPermissionHandler() const { return permissions_; }
+    [[nodiscard]] const PermissionsHandler &getPermissionsHandler() const { return permissions_; }
 
     [[nodiscard]] CommandPermissionLevel getCommandPermissions() const { return permissions_.command_permissions; }
 

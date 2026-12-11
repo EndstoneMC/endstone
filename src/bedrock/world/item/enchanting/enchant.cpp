@@ -14,7 +14,19 @@
 
 #include "bedrock/world/item/enchanting/enchant.h"
 
+#include <utility>
+
 #include "bedrock/symbol.h"
+
+int Enchant::getMinLevel() const
+{
+    return 1;
+}
+
+int Enchant::getMaxLevel() const
+{
+    return definition_.max_level;
+}
 
 bool Enchant::canEnchant(int slot, bool allow_non_vanilla) const
 {
@@ -27,7 +39,7 @@ bool Enchant::canEnchant(int slot, bool allow_non_vanilla) const
         return false;
     }
 
-    if (slot & primary_slots_ || slot & secondary_slots_) {
+    if (slot & definition_.primary_slots || slot & definition_.secondary_slots) {
         return true;
     }
     return false;
@@ -43,31 +55,35 @@ const HashedString &Enchant::getStringId() const
     return string_id_;
 }
 
-Enchant::Type Enchant::getEnchantType() const
+EnchantmentType Enchant::getEnchantType() const
 {
-    return enchant_type_;
+    return definition_.type;
 }
 
-const Enchant *Enchant::getEnchant(const Type &type)
+const Enchant *Enchant::getEnchant(const EnchantmentType &type)
 {
-    if (type > Type::NumEnchantments) {
-        return nullptr;
-    }
-    return getEnchants().at(static_cast<int>(type)).get();
-}
-
-const Enchant *Enchant::getEnchantFromName(const HashedString &name)
-{
-    for (const auto &enchant : getEnchants()) {
-        if (enchant->getStringId() == name) {
-            return enchant.get();
-        }
+    const auto &enchants = getEnchants();
+    if (enchants.size() > std::to_underlying(type)) {
+        return enchants[std::to_underlying(type)].get();
     }
     return nullptr;
 }
 
+const Enchant *Enchant::getEnchantFromName(const HashedString &name)
+{
+    static auto &registry = *BEDROCK_VAR(EnchantmentRegistry *, "EnchantmentRegistry::instanceMutable::me");
+    auto type = EnchantmentType::NumEnchantments;
+    if (const auto it = registry.enchant_name_to_type_.find(name); it != registry.enchant_name_to_type_.end()) {
+        const auto index = std::to_underlying(it->second);
+        if (registry.enchants_.size() > index && registry.enchants_[index]) {
+            type = registry.enchants_[index]->getEnchantType();
+        }
+    }
+    return getEnchant(type);
+}
+
 const std::vector<std::unique_ptr<Enchant>> &Enchant::getEnchants()
 {
-    static auto &enchants = *BEDROCK_VAR(std::vector<std::unique_ptr<Enchant>> *, "Enchant::mEnchants");
-    return enchants;
+    static auto &registry = *BEDROCK_VAR(EnchantmentRegistry *, "EnchantmentRegistry::instanceMutable::me");
+    return registry.enchants_;
 }

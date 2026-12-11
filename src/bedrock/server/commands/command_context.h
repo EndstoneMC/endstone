@@ -22,14 +22,14 @@
 
 class CommandContext {
 public:
-    CommandContext(std::string command, std::unique_ptr<CommandOrigin> origin, int version)
-        : command_(std::move(command)), origin_(std::move(origin)), version_(version)
+    CommandContext(const std::string &command, std::unique_ptr<CommandOrigin> origin, int version)
+        : command_(command), origin_(std::move(origin)), version_(version)
     {
     }
 
     [[nodiscard]] const std::string &getCommand() const { return command_; }
 
-    [[nodiscard]] CommandOrigin &getOrigin() const { return *origin_; }
+    [[nodiscard]] const CommandOrigin &getCommandOrigin() const { return *origin_; }
 
 private:
     std::string command_;                    // +0

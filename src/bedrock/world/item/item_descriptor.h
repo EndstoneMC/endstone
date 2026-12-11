@@ -29,7 +29,7 @@ class Item;
 class ItemDescriptor {
 public:
     static constexpr int ANY_AUX_VALUE = 0x7FFF;
-    static constexpr HashType64 EMPTY_INGREDIENT_HASH = 0xB7F87A68;
+    static constexpr HashType EMPTY_INGREDIENT_HASH = 0xB7F87A68;
     explicit ItemDescriptor() = default;
     explicit ItemDescriptor(const Block &);
     explicit ItemDescriptor(const BlockType &);
@@ -66,8 +66,7 @@ public:
         ComplexAlias = 5,
     };
 
-    class BaseDescriptor {
-    public:
+    struct BaseDescriptor {
         [[nodiscard]] virtual std::unique_ptr<BaseDescriptor> clone() const = 0;
         [[nodiscard]] virtual bool sameItems(BaseDescriptor const &, bool) const;
         [[nodiscard]] virtual bool sameItem(ItemEntry const &, bool) const = 0;
@@ -91,5 +90,3 @@ public:
 private:
     mutable std::unique_ptr<BaseDescriptor> impl_;
 };
-
-struct ItemTagDescriptor;

@@ -16,9 +16,9 @@
 
 #include <functional>
 
-#include "bedrock/core/utility/buffer_span.h"
 #include "bedrock/core/utility/serialize_simple_types.h"
 #include "bedrock/platform/brstd/function_ref.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/platform/result.h"
 
 class ReadOnlyBinaryStream {
@@ -39,6 +39,7 @@ public:
     Bedrock::Result<int> getSignedInt();
     Bedrock::Result<unsigned int> getUnsignedVarInt();
     Bedrock::Result<std::uint64_t> getUnsignedVarInt64();
+    Bedrock::Result<int> getVarInt();
     Bedrock::Result<std::int64_t> getVarInt64();
     Bedrock::Result<std::string> getString(std::size_t max_length);
     [[nodiscard]] std::string_view getView() const;
@@ -114,7 +115,7 @@ public:
     }
 
 public:
-    void writeRawBytes(buffer_span<unsigned char> bytes, char const *doc_field_name, char const *doc_field_notes);
+    void writeRawBytes(brstd::span<const unsigned char> bytes, char const *doc_field_name, char const *doc_field_notes);
     void writeStream(BinaryStream &, char const *doc_field_name, char const *doc_field_notes);
     void writeUnsignedChar(unsigned char value, char const *doc_field_name, char const *doc_field_notes);
 

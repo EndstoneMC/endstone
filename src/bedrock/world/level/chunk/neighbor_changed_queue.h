@@ -27,7 +27,8 @@
 class Block;
 class LevelChunk;
 
-struct ChunkBlockPos {
+class ChunkBlockPos {
+public:
     std::uint8_t x;
     std::uint8_t z;
     std::uint16_t y;

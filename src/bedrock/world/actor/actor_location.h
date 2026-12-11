@@ -14,6 +14,7 @@
 
 #pragma once
 
+namespace SharedTypes::Legacy {
 enum class ActorLocation {
     Feet = 0,
     Body = 1,
@@ -26,3 +27,6 @@ enum class ActorLocation {
     Mouth = 8,
     Count = 9
 };
+}  // namespace SharedTypes::Legacy
+
+using ActorLocation = SharedTypes::Legacy::ActorLocation;

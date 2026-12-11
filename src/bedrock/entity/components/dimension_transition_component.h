@@ -30,5 +30,5 @@ struct DimensionTransitionComponent {
     Vec3 portal_entrance_position;
     DimensionType portal_entrance_dimension;
     PortalAxis portal_entrance_axis;
-    std::optional<Vec3> existing_target_position;
+    std::optional<Vec3> exisiting_target_position;
 };

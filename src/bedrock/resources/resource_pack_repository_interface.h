@@ -21,12 +21,18 @@
 #include <gsl/gsl>
 
 #include "bedrock/core/threading/async.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/resources/content_source_repository.h"
 #include "bedrock/resources/invalid_packs.h"
 #include "bedrock/resources/invalid_packs_filter_group.h"
 #include "bedrock/resources/pack_source.h"
 #include "bedrock/resources/pack_source_factory.h"
 #include "bedrock/resources/resource_pack_stack.h"
+
+enum class ResourcePackSelectionPolicy : int {
+    Default = 0,
+    PreferDevelopmentIfSameOrNewer = 1,
+};
 
 class IResourcePackRepository : public Bedrock::EnableNonOwnerReferences {
 public:
@@ -37,8 +43,8 @@ public:
                                                                        Core::Path const &) const = 0;
     [[nodiscard]] virtual std::vector<ResourcePack *> getResourcePacksByUUID(mce::UUID const &) const = 0;
     [[nodiscard]] virtual ResourcePack *getResourcePackForPackIdOwned(PackIdVersion const &) const = 0;
-    [[nodiscard]] virtual std::shared_ptr<ResourcePack> getResourcePackSatisfiesPackId(PackIdVersion const &,
-                                                                                       bool) const = 0;
+    [[nodiscard]] virtual std::shared_ptr<ResourcePack> getResourcePackSatisfiesPackId(
+        PackIdVersion const &, bool, ResourcePackSelectionPolicy) const = 0;
     [[nodiscard]] virtual ResourcePack *getResourcePackContainingModule(PackIdVersion const &) const = 0;
     [[nodiscard]] virtual Bedrock::Threading::Async<std::shared_ptr<ResourcePack>> getResourcePackInPath(
         Core::Path const &) const = 0;
@@ -48,7 +54,7 @@ public:
     [[nodiscard]] virtual std::shared_ptr<ResourcePack> getVanillaPack() const = 0;
     virtual bool setServicePacks(std::vector<PackIdVersion>) = 0;
     virtual void addServicePacksToStack(ResourcePackStack &) const = 0;
-    virtual void addSystemPacksToStack(ResourcePackStack &, std::optional<std::string>) const = 0;
+    virtual void addSystemPacksToStack(ResourcePackStack &) const = 0;
     virtual void addCachedResourcePacks(ContentKeyMap const *) = 0;
     virtual void addWorldResourcePacks(Core::Path const &) = 0;
     virtual void addPremiumWorldTemplateResourcePacks(Core::Path const &, ContentIdentity const &) = 0;
@@ -72,7 +78,6 @@ public:
     virtual void requestReloadUserPacks() = 0;
     [[nodiscard]] virtual Bedrock::NotNullNonOwnerPtr<const IContentKeyProvider> getKeyProvider() const = 0;
     virtual PackManifestFactory &getPackManifestFactory() = 0;
-    [[nodiscard]] virtual PackSettingsFactory &getPackSettingsFactory() const = 0;
     virtual PackSourceFactory &getPackSourceFactory() = 0;
     [[nodiscard]] virtual std::vector<ResourcePack *> getPacksByResourceLocation(PackOrigin) const = 0;
     [[nodiscard]] virtual std::vector<ResourcePack *> getPacksByType(PackType) const = 0;
@@ -83,7 +88,7 @@ public:
     [[nodiscard]] virtual std::vector<InvalidPack> getInvalidPacks(PackType) const = 0;
     [[nodiscard]] virtual std::vector<InvalidPack> getInvalidPacks(InvalidPacksFilterGroup const &) const = 0;
     [[nodiscard]] virtual std::vector<InvalidPack> getInvalidPacks(PackOrigin) const = 0;
-    virtual void deletePacks(gsl::span<const ResourceLocation>, std::string_view) = 0;
+    virtual void deletePacks(brstd::span<const ResourceLocation>, std::string_view) = 0;
     virtual void deletePack(ResourceLocation const &, std::string_view) = 0;
     virtual void deletePackFiles(ResourceLocation const &, std::string_view) = 0;
     virtual void postDeletePack(ResourceLocation const &) = 0;

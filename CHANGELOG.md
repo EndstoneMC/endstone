@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added support for BDS version 1.26.70.
 - Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
 - Added `CommandMap::registerCommand<T>(args...)` to construct and register a command in one call.
 - Added the console-only `/restart` command, which kicks every player, stops the server and starts it again when it was launched with the `endstone` command.
@@ -25,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The devtools window and `/devtools` command, superseded by [bedrock-data](https://github.com/EndstoneMC/bedrock-data).
 - The `network.stun-servers` setting in `endstone.toml`. NetherNet servers now advertise the address players connect to.
+- The `network.ipv6` setting in `endstone.toml`.
 
 ### Fixed
 
@@ -42,10 +44,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `EffectType.HERO_OF_THE_VILLAGE` naming no effect; it is now `minecraft:village_hero`.
 - Fixed `Enchantment.FORTUNE` missing from Python.
 - Fixed a plugin command that throws an exception giving its sender no error, as Paper does.
-- Fixed the server crashing when a plugin kept the sender of a command run through `/execute` or a command block and used it after the command had finished.
+- Fixed an unregistered command or alias staying in the command list sent to players.
 - Fixed `Server.dispatch_command()` rejecting the sender a command received from `/execute` or a command block.
 - Fixed `Server.dispatch_command()` collapsing the spaces inside a quoted argument of a vanilla command.
 - Fixed `ActorDeathEvent` sometimes not being called when a mob died.
+- Fixed setting `Mob.max_health` below a mob's health leaving the health above the new maximum.
 - Fixed `PlayerBedLeaveEvent` only being called when a player pressed the leave button, never when morning came or the bed broke, and reporting the respawn point as its `bed`.
 - Fixed `PlayerChatEvent.message` and `PlayerChatEvent.player` being ignored unless the format was changed as well.
 - Fixed `PlayerPortalEvent.to_location` being ignored.
@@ -64,12 +67,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `BlockFormEvent` never being called when lava turns into obsidian, cobblestone or basalt.
 - Fixed `ItemType` and `BlockType` not matching their id string in a dict or set, and `BlockType` equality.
 - Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (#579).
+- Fixed a server crash when an item carries an unknown enchantment id.
 
 ### Security
 
 - The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by `[packet-limiter]` and `settings.connection-throttle` in `endstone.toml`.
 - Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.
 - Connections from IP-banned addresses are now refused before they log in.
+- Drop malformed RakNet split-packet fragments to prevent a pre-authentication server crash (#460, #461).
 
 ## [0.11.16] - 2026-11-16
 

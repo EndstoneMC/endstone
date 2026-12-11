@@ -16,8 +16,11 @@
 
 #include <cstdint>
 #include <optional>
+#include <utility>
 #include <variant>
 
+#include "bedrock/bedrock.h"
+#include "bedrock/server/commands/command_version.h"
 #include "bedrock/world/level/block_pos.h"
 
 class Actor;
@@ -44,7 +47,8 @@ enum class StatelessBlockChangeContext : std::uint8_t {
     ExtraBlock = 5,
     DelayedMultiBlock = 6,
     SupportLost = 7,
-    Count = 8,
+    EnvironmentAttributeNotification = 8,
+    Count = 9,
 };
 
 class NeighborChangeHistory {
@@ -68,7 +72,8 @@ public:
 
 private:
     BlockChangeContextSource context_source_;
-    int command_version_ = 0;
+    int command_version_ = std::to_underlying(CurrentCmdVersion::Latest);
     bool tick_scheduling_enabled_ = true;
     std::optional<NeighborChangeHistory> neighbor_change_history_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BlockChangeContext, 56, 64);

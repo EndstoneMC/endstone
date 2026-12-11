@@ -19,19 +19,17 @@
 class Timer {
 public:
     Timer(float, std::function<std::int64_t()>);
-    [[nodiscard]] std::uint64_t getTicks() const;
+    [[nodiscard]] std::uint64_t getTicksDue() const;
     [[nodiscard]] float getAlpha() const;
     [[nodiscard]] float getTimeScale() const;
-    [[nodiscard]] float getTime() const;
+    [[nodiscard]] float getLastUpdateTimestampSeconds() const;
     void setTimeScale(float time_scale);
-    void advanceTime(float preferred_frame_step);
-    void advanceTimeQuickly();
-    void skipTime();
+    void advanceTime(float preferred_frame_step, bool force_only_single_tick);
     void stepTick(int num_steps);
     [[nodiscard]] bool stepping() const;
     void resetTimePassed();
     [[nodiscard]] float getMaxTimePerUpdate() const;
-    [[nodiscard]] float getLastTimestep() const;
+    [[nodiscard]] float getLastUpdateDeltaSeconds() const;
     [[nodiscard]] float getTicksPerSecond() const;
     int popOverflowTicks();
 
@@ -44,10 +42,7 @@ private:
     float frame_step_alignment_remainder_;
     float last_time_step_;
     float overflow_time_;
-    int64_t last_ms_;
-    int64_t last_ms_sys_time_;
     int64_t last_time_ms_;
-    float adjust_time_;
     float stepping_tick_;
     std::function<std::int64_t()> get_time_ms_callback_;
     static constexpr int MAX_TICKS_PER_UPDATE = 10;

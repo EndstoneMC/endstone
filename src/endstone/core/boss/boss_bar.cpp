@@ -138,7 +138,7 @@ void EndstoneBossBar::setTitle(std::string title)
 {
     if (title_ != title) {
         title_ = std::move(title);
-        broadcast(BossEventUpdateType::UpdateName);
+        broadcast(BossEventUpdateType::Update_Name);
     }
 }
 
@@ -151,7 +151,7 @@ void EndstoneBossBar::setColor(BarColor color)
 {
     if (color_ != color) {
         color_ = color;
-        broadcast(BossEventUpdateType::UpdateStyle);
+        broadcast(BossEventUpdateType::Update_Style);
     }
 }
 
@@ -164,7 +164,7 @@ void EndstoneBossBar::setStyle(BarStyle style)
 {
     if (style_ != style) {
         style_ = style;
-        broadcast(BossEventUpdateType::UpdateStyle);
+        broadcast(BossEventUpdateType::Update_Style);
     }
 }
 
@@ -177,7 +177,7 @@ void EndstoneBossBar::addFlag(BarFlag flag)
 {
     if (!hasFlag(flag)) {
         flags_.set(std::to_underlying(flag));
-        broadcast(BossEventUpdateType::UpdateProperties);
+        broadcast(BossEventUpdateType::Update_Properties);
     }
 }
 
@@ -185,7 +185,7 @@ void EndstoneBossBar::removeFlag(BarFlag flag)
 {
     if (hasFlag(flag)) {
         flags_.reset(std::to_underlying(flag));
-        broadcast(BossEventUpdateType::UpdateProperties);
+        broadcast(BossEventUpdateType::Update_Properties);
     }
 }
 
@@ -199,7 +199,7 @@ void EndstoneBossBar::setProgress(float progress)
     Preconditions::checkArgument(progress >= 0.0 && progress <= 1.0, "Progress must be between 0.0 and 1.0");
     if (progress_ != progress) {
         progress_ = progress;
-        broadcast(BossEventUpdateType::UpdatePercent);
+        broadcast(BossEventUpdateType::Update_Percent);
     }
 }
 

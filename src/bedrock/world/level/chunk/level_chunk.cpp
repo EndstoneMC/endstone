@@ -14,12 +14,12 @@
 
 #include "bedrock/world/level/chunk/level_chunk.h"
 
-const std::atomic<ChunkState> &LevelChunk::getState() const
+ChunkState LevelChunk::getState() const
 {
-    return load_state_;
+    return load_state_.load();
 }
 
-Tick LevelChunk::getLastTick() const
+const Tick &LevelChunk::getLastTick() const
 {
     return last_tick_;
 }
@@ -49,12 +49,12 @@ Dimension &LevelChunk::getDimension() const
     return dimension_;
 }
 
-Level &LevelChunk::getLevel() const
+ILevel &LevelChunk::getLevel() const
 {
     return level_;
 }
 
-buffer_span<SubChunk> LevelChunk::getAllSubChunks() const
+brstd::span<const SubChunk> LevelChunk::getAllSubChunks() const
 {
     return sub_chunks_;
 }

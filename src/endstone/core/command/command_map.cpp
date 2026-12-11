@@ -308,7 +308,7 @@ void EndstoneCommandMap::removeEnumValueFromExisting(const std::string &enum_nam
 
     auto &enum_data = registry.enums_.at(enum_index);
     for (auto it = enum_data.values.begin(); it != enum_data.values.end();) {
-        if (it->first == CommandRegistry::Symbol::fromEnumValueIndex(enum_value_index).value()) {
+        if (it->first == enum_value_index) {
             it = enum_data.values.erase(it);
         }
         else {

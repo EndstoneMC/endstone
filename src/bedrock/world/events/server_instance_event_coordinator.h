@@ -22,4 +22,5 @@ class ServerInstanceEventCoordinator : public EventCoordinator<ServerInstanceEve
 public:
 protected:
     std::unique_ptr<ServerInstanceEventHandler> server_instance_event_handler_;
+    // ...
 };

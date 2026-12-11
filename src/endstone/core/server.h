@@ -41,7 +41,6 @@
 #include "endstone/game_mode.h"
 #include "endstone/server.h"
 
-class RakNetConnector;
 class RemoteConnector;
 class ServerInstance;
 
@@ -187,8 +186,6 @@ public:
     [[nodiscard]] ServerInstance &getServer() const;
     [[nodiscard]] RemoteConnector &getRemoteConnector() const;
     [[nodiscard]] bool isUsingNetherNet() const;
-    // Only valid on the RakNet transport.
-    [[nodiscard]] RakNetConnector &getRakNetConnector() const;
 
     [[nodiscard]] static EndstoneServer &getInstance();
     static void setMainThread(std::thread::id thread_id);
@@ -197,7 +194,6 @@ private:
     friend class EndstonePlayer;
     void enablePlugin(Plugin &plugin);
     void loadResourcePacks();
-    void fixServerAnnouncement();
     [[nodiscard]] std::uint16_t getSignalingPort() const;
     void stopServer();
 

@@ -19,24 +19,22 @@
 #include "bedrock/core/threading/task_group.h"
 #include "bedrock/core/utility/binary_stream.h"
 #include "bedrock/forward.h"
+#include "bedrock/network/connector.h"
 #include "bedrock/network/net_event_callback.h"
 #include "bedrock/network/network_connection.h"
 #include "bedrock/network/network_enable_disable_listener.h"
 #include "bedrock/network/packet_observer_interface.h"
 #include "bedrock/network/packet_serialization_controller.h"
-#include "bedrock/network/rak_peer_helper.h"
-#include "bedrock/network/raknet_connector.h"
+#include "bedrock/network/remote_connector.h"
 #include "bedrock/platform/threading/mutex_details.h"
 
-class NetworkSystem : public RakNetConnector::ConnectionCallbacks,
-                      public RakPeerHelper::IPSupportInterface,
-                      public NetworkEnableDisableListener {
+class NetworkSystem : public Connector::ConnectionCallbacks, public NetworkEnableDisableListener {
 public:
     Bedrock::NotNullNonOwnerPtr<RemoteConnector> getRemoteConnector();
     [[nodiscard]] Bedrock::NotNullNonOwnerPtr<const RemoteConnector> getRemoteConnector() const;
     void send(const NetworkIdentifier &network_id, const Packet &packet, SubClientId sender_sub_id);
     void sendToMultiple(const std::vector<NetworkIdentifierWithSubId> &recipients, const Packet &packet);
-    [[nodiscard]] NetworkPeer *getPeerForUser(const NetworkIdentifier &id) const;
+    NetworkPeer *getPeerForUser(const NetworkIdentifier &id);
     void setCloseConnection(const NetworkIdentifier &id, Connection::DisconnectFailReason close_connection_reason);
     void closeConnection(const NetworkIdentifier &id, const Connection::DisconnectFailReason reason,
                          const std::string &message_from_server);
@@ -66,6 +64,8 @@ private:
     ENDSTONE_HOOK bool onNewIncomingConnection(const NetworkIdentifier &id, std::shared_ptr<NetworkPeer> &&peer,
                                                std::optional<WebKey> web_key) override;  // Endstone: hook
     void _sendInternal(const NetworkIdentifier &id, const Packet &packet, const std::string &data);
+    Bedrock::PubSub::PublisherPtr<void(const Json::Value &), Bedrock::PubSub::ThreadModel::MultiThreaded>
+        session_summary_publisher_;
     std::unique_ptr<RemoteConnector> remote_connector_;
     std::unique_ptr<ServerLocator> server_locator_;
     std::size_t current_connection_;
@@ -85,9 +85,6 @@ private:
         NetEventCallback &callbacks_obj;
     };
     std::unique_ptr<IncomingPacketQueue> incoming_packets_[4];
-    bool use_ipv6_only_;
-    uint16_t default_game_port_;
-    uint16_t default_game_port_v6_;
     bool is_lan_discovery_enabled_;
     std::unique_ptr<NetworkStatistics> network_statistics_;
     bool websockets_enabled_;
@@ -95,9 +92,5 @@ private:
     bool raw_recording_enabled_;
     gsl::not_null<std::unique_ptr<cereal::ReflectionCtx>> reflection_ctx_;             // +560
     gsl::not_null<std::unique_ptr<IPacketSerializationController>> packet_overrides_;  // +568
-    gsl::not_null<std::unique_ptr<
-        Bedrock::PubSub::Publisher<void(const Json::Value &), Bedrock::PubSub::ThreadModel::MultiThreaded,
-                                   Bedrock::PubSub::ReturnPolicyType::Aggregate>>>
-        session_summary_publisher_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(NetworkSystem, 584, 528);
+BEDROCK_STATIC_ASSERT_SIZE(NetworkSystem, 576, 528);

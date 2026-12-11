@@ -14,14 +14,20 @@
 
 #pragma once
 
-#include <PacketPriority.h>
-
 #include "bedrock/common_types.h"
 #include "bedrock/core/utility/binary_stream.h"
 #include "bedrock/network/network_identifier.h"
 #include "bedrock/network/network_peer.h"
 #include "bedrock/network/packet/cerealize/core/serialization_mode.h"
 #include "bedrock/platform/result.h"
+
+enum PacketPriority {
+    IMMEDIATE_PRIORITY = 0,
+    HIGH_PRIORITY = 1,
+    MEDIUM_PRIORITY = 2,
+    LOW_PRIORITY = 3,
+    NUMBER_OF_PRIORITIES = 4,
+};
 
 enum class MinecraftPacketIds : int {
     KeepAlive = 0,
@@ -190,8 +196,8 @@ enum class MinecraftPacketIds : int {
     FilterTextPacket_DEPRECATED = 163,
     ClientBoundDebugRendererPacket = 164,
     SyncActorProperty = 165,
-    AddVolumeEntityPacket = 166,
-    RemoveVolumeEntityPacket = 167,
+    AddVolumeEntityPacket_DEPRECATED = 166,
+    RemoveVolumeEntityPacket_DEPRECATED = 167,
     SimulationTypePacket = 168,
     NpcDialoguePacket = 169,
     EduUriResourcePacket = 170,
@@ -287,7 +293,14 @@ enum class MinecraftPacketIds : int {
     ServerboundCursorItemDrag = 358,
     ClientboundPlayAudioContent = 359,
     ServerboundRegisterAudioContent = 360,
-    EndId = 361,
+    Chat = 361,
+    ServerboundRequestOnlineMusicPlayback = 362,
+    ClientboundOnlineMusicPlaybackResponse = 363,
+    PlayerToggleArmorVisibilityRequestPacket = 364,
+    ClientboundMusicPlaybackFailure = 365,
+    VirtualContainerOpen = 366,
+    VirtualContainerClose = 367,
+    EndId = 368,
 };
 
 class NetEventCallback;
@@ -381,7 +394,7 @@ protected:
     NetworkPeer::Reliability reliability_{NetworkPeer::Reliability::ReliableOrdered};  // + 12
     SubClientId sender_sub_id_{SubClientId::PrimaryClient};                            // + 16
     bool is_handled_{false};                                                           // + 17
-    NetworkPeer::PacketRecvTimepoint recv_timepoint_;                                  // + 24
+    NetworkPeer::PacketRecvTimepoint receive_timepoint_;
 
 private:
     const IPacketHandlerDispatcher *handler_{nullptr};             // + 32

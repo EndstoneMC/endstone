@@ -39,5 +39,6 @@ public:
     [[nodiscard]] virtual NetworkIdentifier getNetworkIdentifier() const = 0;
     virtual bool setApplicationHandshakeCompleted(const NetworkIdentifier &) = 0;
     virtual void setDisableLanSignaling(bool) = 0;
+    [[nodiscard]] virtual NetherNet::ISocketFactory *getSocketFactory() const = 0;
 };
 BEDROCK_STATIC_ASSERT_SIZE(RemoteConnector, 120, 128);

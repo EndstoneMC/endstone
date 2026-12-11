@@ -16,8 +16,10 @@
 
 #include <atomic>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -66,15 +68,16 @@ private:
     webrtc::scoped_refptr<webrtc::PeerConnectionFactory> peer_connection_factory_;
     std::mutex api_level_mutex_;
     std::mutex rtc_config_mutex_;
-    // TODO(fixme): webrtc::PeerConnectionInterface::RTCConfiguration
 #ifdef _WIN32
     std::byte rtc_config_[416];
 #elif __linux__
     std::byte rtc_config_[408];
 #endif
-    bool disable_lan_signaling_;
-    bool disable_trickle_ice_;
+    std::atomic_bool disable_lan_signaling_;
+    std::atomic_bool disable_trickle_ice_;
+    const SctpOptions sctp_options_;
     std::shared_ptr<ISignalingInterface> signaling_interface_;
+    // ...
 
     friend class TransportFactoryImpl;
     friend class endstone::core::EndstoneServer;

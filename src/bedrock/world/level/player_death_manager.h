@@ -14,15 +14,19 @@
 
 #pragma once
 
+#include "bedrock/bedrock.h"
+#include "bedrock/core/utility/non_owner_pointer.h"
 #include "bedrock/core/utility/pub_sub/publisher.h"
 #include "bedrock/core/utility/pub_sub/thread_model.h"
 #include "bedrock/forward.h"
+#include "bedrock/world/actor/actor_unique_id.h"
 
-class IPlayerDeathManagerProxy : public Bedrock::EnableNonOwnerReferences {
+class IPlayerDeathManagerProxy {
 public:
-    ~IPlayerDeathManagerProxy() override = 0;
+    virtual ~IPlayerDeathManagerProxy() = 0;
     [[nodiscard]] virtual Actor *fetchActor(ActorUniqueID) const = 0;
     [[nodiscard]] virtual bool shouldShowDeathMessages() const = 0;
+    virtual void onWorldOwnerHasDied() = 0;
 };
 
 class IPlayerDeathManagerConnector {
@@ -39,7 +43,7 @@ private:
     friend class endstone::core::EndstoneServer;
 
     Bedrock::PubSub::Publisher<void(Player &), Bedrock::PubSub::ThreadModel::MultiThreaded> on_player_death_publisher_;
-    std::unique_ptr<IPlayerDeathManagerProxy> proxy_;  // +136
-    Bedrock::NonOwnerPointer<PacketSender> sender_;    // +144
+    std::unique_ptr<IPlayerDeathManagerProxy> player_death_manager_proxy_;
+    Bedrock::NonOwnerPointer<PacketSender> packet_sender_;
 };
 BEDROCK_STATIC_ASSERT_SIZE(PlayerDeathManager, 168, 128);

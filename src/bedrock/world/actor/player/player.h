@@ -16,15 +16,18 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <unordered_map>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/core/sound/sound_system_types.h"
 #include "bedrock/core/timing/time.h"
+#include "bedrock/core/utility/non_owner_pointer.h"
 #include "bedrock/core/utility/pub_sub/publisher.h"
 #include "bedrock/network/packet_sender.h"
 #include "bedrock/platform/build_platform.h"
 #include "bedrock/server/commands/command_permission_level.h"
+#include "bedrock/social/local_user_id.h"
 #include "bedrock/textobject/text_object.h"
 #include "bedrock/world/actor/mob.h"
 #include "bedrock/world/actor/player/layered_abilities.h"
@@ -59,9 +62,9 @@ enum class BedSleepingResult : int {  // NOLINTBEGIN
 
 class Player : public Mob {
 public:
-    Player(Level &, PacketSender &, GameType, bool, const NetworkIdentifier &, SubClientId, mce::UUID,
-           const std::string &, const std::string &, PlayerAuthenticationType, const PlayerAuthenticationInfo &,
-           EntityContext &, const std::string &, const std::string &);
+    Player(ILevel &, PacketSender &, GameType, bool, const NetworkIdentifier &, SubClientId, mce::UUID,
+           const std::string &, PlayerAuthenticationType, const PlayerAuthenticationInfo &, EntityContext &,
+           const std::string &, const std::string &);
 
     ~Player() override = 0;
     ENDSTONE_HOOK void teleportTo(const Vec3 &, bool, int, int, bool) override;
@@ -85,7 +88,7 @@ public:
     virtual void moveSpawnView(Vec3 const &, DimensionType) = 0;
     virtual void checkMovementStats(Vec3 const &) = 0;
     [[nodiscard]] virtual StructureFeatureType getCurrentStructureFeature() const = 0;
-    virtual bool isAutoJumpEnabled() = 0;
+    [[nodiscard]] virtual bool isAutoJumpEnabled() const = 0;
     virtual void respawn() = 0;
     virtual void resetRot() = 0;
     virtual bool isInTrialMode() = 0;
@@ -95,15 +98,16 @@ public:
     virtual void openChalkboard(ChalkboardBlockActor &, bool) = 0;
     virtual void openNpcInteractScreen(std::shared_ptr<INpcDialogueData>) = 0;
     virtual void openInventory() = 0;
-    virtual void displayChatMessage(std::string const &, std::string const &) = 0;
-    virtual void displayClientMessage(std::string const &) = 0;
+    virtual void displayChatMessage(std::string const &, std::string const &, std::optional<std::string>) = 0;
+    virtual void displayClientMessage(std::string const &, std::optional<std::string>) = 0;
     virtual void displayTextObjectMessage(TextObjectRoot const &, std::string const &, std::string const &) = 0;
     virtual void displayTextObjectWhisperMessage(ResolvedTextObject const &, std::string const &,
                                                  std::string const &) = 0;
     virtual void displayTextObjectWhisperMessage(std::string const &, std::string const &, std::string const &) = 0;
-    virtual void displayWhisperMessage(std::string const &, std::string const &, std::string const &,
-                                       std::string const &) = 0;
-    ENDSTONE_HOOK virtual BedSleepingResult startSleepInBed(BlockPos const &bed_block_pos, bool a2, float a3);
+    virtual void displayWhisperMessage(std::string const &, std::string const &, std::optional<std::string>,
+                                       std::string const &, std::string const &) = 0;
+    ENDSTONE_HOOK virtual BedSleepingResult startSleepInBed(BlockPos const &bed_block_pos, bool set_respawn,
+                                                            float sleep_offset);
     ENDSTONE_HOOK virtual void stopSleepInBed(bool forceful_wake_up, bool update_level_list);
     virtual bool canStartSleepInBed() = 0;
     virtual void openSign(BlockPos const &, bool) = 0;
@@ -113,13 +117,9 @@ public:
     virtual void stopLoading() = 0;
     virtual void setPlayerGameType(GameType) = 0;
     virtual void initHUDContainerManager() = 0;
-
-protected:
-    virtual void _crit(Actor &) = 0;
-
-public:
+    virtual void emitCriticalHitParticles(Actor const &, int) = 0;
     [[nodiscard]] virtual IMinecraftEventing *getEventing() const = 0;
-    virtual std::string getUserId() = 0;
+    [[nodiscard]] virtual Social::LocalUserId getUserId() const = 0;
     virtual void addExperience(int) = 0;
     virtual void addLevels(int) = 0;
     virtual void setContainerData(IContainerManager &, int, int) = 0;
@@ -153,7 +153,7 @@ protected:
 
 public:
     virtual void setAbilities(LayeredAbilities const &) = 0;
-    [[nodiscard]] virtual void *getEditorPlayer() const = 0;
+    [[nodiscard]] virtual Bedrock::NonOwnerPointer<Editor::IEditorPlayer> getEditorPlayer() const = 0;
     virtual void destroyEditorPlayer() = 0;
 
     static Player *tryGetFromEntity(EntityContext &entity, bool include_removed = false);
@@ -190,7 +190,7 @@ public:
     [[nodiscard]] int getPlayerLevel() const;
     [[nodiscard]] float getLevelProgress() const;
 
-    static int getXpNeededForLevelRange(int start, int end);
+    [[nodiscard]] std::uint32_t getXpNeededForLevelRange(int start, int end) const;
 
     // Endstone begins
     BedSleepingResult getBedResult(BlockPos const &bed_pos);  // moved from startSleepInBed into separate method
@@ -356,6 +356,7 @@ private:
     bool is_hosting_player_;
     bool prev_blocked_using_shield_;
     bool prev_blocked_using_damaged_shield_;
+    bool prev_shield_transition_blocking_;
     bool used_potion_;
     PlayerDestroyProgressCacheComponent &destroy_progress_cache_;
 };

@@ -16,7 +16,7 @@
 
 #include "bedrock/world/level/level.h"
 
-Bedrock::NonOwnerPointer<ServerNetworkHandler> GameSession::getServerNetworkHandler() const
+Bedrock::NonOwnerPointer<ServerNetworkHandler> GameSession::getServerNetworkHandler()
 {
     return *server_network_handler_;
 }

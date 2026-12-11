@@ -14,8 +14,12 @@
 
 #pragma once
 
+#include <cstdint>
+#include <cstring>
 #include <source_location>
 #include <string_view>
+
+#include "bedrock/bedrock.h"
 
 namespace brstd {
 struct source_location {
@@ -24,26 +28,32 @@ struct source_location {
         return location;
     };
     source_location(std::source_location &&location)
-        : source_location_(location), file_name_size_(std::strlen(source_location_.file_name())),
-          function_name_size_(std::strlen(source_location_.function_name()))
+        : file_name_(location.file_name()), function_name_(location.function_name()), line_(location.line()),
+          column_(location.column()), file_name_size_(std::strlen(file_name_)),
+          function_name_size_(std::strlen(function_name_))
     {
     }
 
-    [[nodiscard]] const char *file_name() const { return source_location_.file_name(); }
+    [[nodiscard]] const char *file_name() const { return file_name_; }
 
-    [[nodiscard]] const char *function_name() const { return source_location_.function_name(); }
+    [[nodiscard]] const char *function_name() const { return function_name_; }
 
-    [[nodiscard]] std::uint_least32_t line() const { return source_location_.line(); }
+    [[nodiscard]] std::uint_least32_t line() const { return line_; }
 
-    [[nodiscard]] std::uint_least32_t column() const { return source_location_.column(); }
+    [[nodiscard]] std::uint_least32_t column() const { return column_; }
 
-    [[nodiscard]] std::string_view file_name_view() const { return {file_name(), file_name_size_}; }
+    [[nodiscard]] std::string_view file_name_view() const { return {file_name_, file_name_size_}; }
 
-    [[nodiscard]] std::string_view function_name_view() const { return {function_name(), file_name_size_}; }
+    [[nodiscard]] std::string_view function_name_view() const { return {function_name_, function_name_size_}; }
 
 private:
-    std::source_location source_location_;
-    uint32_t file_name_size_;
-    uint32_t function_name_size_;
+    const char *const file_name_;
+    const char *const function_name_;
+    const std::uint_least32_t line_;
+    const std::uint_least32_t column_;
+    const std::uint32_t file_name_size_;
+    const std::uint32_t function_name_size_;
 };
 }  // namespace brstd
+
+BEDROCK_STATIC_ASSERT_SIZE(brstd::source_location, 32, 32);

@@ -1,68 +1,61 @@
 ---
 paths:
-  - "CMakeLists.txt"
   - "**/CMakeLists.txt"
   - "conanfile.py"
   - "recipes/**"
   - "pyproject.toml"
-  - ".github/**"
+  - ".conan2/profiles/**"
+  - ".conanrc"
+  - "codecov.yml"
+  - ".github/dependabot.yml"
+  - ".github/workflows/**"
+  - ".github/actions/**"
 ---
 
-# Build
+# Build and CI
 
-## Conan and CMake
+## Conan
 
-- Keep every third-party dependency a Conan package; custom recipes live under `recipes/` (`funchook`, `raknet`).
-- Wire a new dependency with `self.requires(...)` in `conanfile.py`, `find_package(<name> CONFIG REQUIRED)` in the consuming `CMakeLists.txt`, and `<name>::<name>` in `target_link_libraries`.
-- Build plugins and `test_plugin` at the top-level C++20 default (`endstone::endstone` requires at least `cxx_std_20`); set `CXX_STANDARD 23` per target on `bedrock`, `endstone_core`, `endstone_runtime`, `endstone_test`, `_python` and `_detours`, keep the Conan profile at `cppstd=20`, and keep expected-lite pinned to its own implementation.
-- Do not guard the build type with `if(NOT CMAKE_BUILD_TYPE)`; pass the type or pin it in a preset.
-- Pass the version to CMake as a cache variable (`ENDSTONE_VERSION_FULL`); the numeric version and `ENDSTONE_API_VERSION` come from `project(endstone VERSION ...)` in `include/CMakeLists.txt`, which equals the release version, and the wheel version comes from the tag via setuptools-scm.
-- Activate the Conan build environment in the shell before `cmake --build`; without it `ninja` reports `no work to do` and the toolchain is not found.
-- Run Conan from the repo root so `.conanrc` selects the project cache.
-- Never configure a sibling build directory such as `build-ninja/`; delete a stale tree and reconfigure it in place.
-- Run `git apply` on an exported tree only from outside the repo's work tree; inside a subfolder of it, git silently skips every path outside that folder.
+- The profile pins `&:build_type=RelWithDebInfo` for Endstone while dependencies build as `Release`, so the build tree is `build/RelWithDebInfo` and `conan-relwithdebinfo` is the only preset Conan generates. Which configurations check the size asserts is in `abi` `references/layout/size-asserts.md`.
+- Run Conan from the repository root, so `.conanrc` (`conan_home=./.conan2`) selects the project cache.
+- Keep the profile at `compiler.cppstd=20`.
+- Keep every third-party dependency a Conan package, with a custom recipe under `recipes/` where conancenter has none or the project patches it. Add or change a recipe with the `add-dependency` skill.
+- Wire a new dependency with three edits: `self.requires("<name>/<version>")` in `conanfile.py`, `find_package(<name> CONFIG REQUIRED)` in the consuming `CMakeLists.txt`, and `<name>::<name>` in its `target_link_libraries`. A dependency the hooks use goes in `src/endstone/runtime/CMakeLists.txt`.
+
+## CMake
+
+- Plugins and `test_plugin` build at the top-level C++20 default (`set(CMAKE_CXX_STANDARD 20)`; `endstone::endstone` requires `cxx_std_20`). Set `CXX_STANDARD 23` per target on `bedrock`, `endstone_core`, `endstone_runtime`, `endstone_test`, `_python` and `_detours`.
+- Keep expected-lite on its own implementation: `endstone` defines `nsel_CONFIG_SELECT_EXPECTED=nsel_EXPECTED_NONSTD`, so plugins see `nonstd::expected` on every standard.
+- Pass the build type, or pin it in a preset, rather than writing an `if(NOT CMAKE_BUILD_TYPE)` guard.
+- The numeric version and `ENDSTONE_API_VERSION` (major.minor) come from `project(endstone VERSION ...)` in `include/CMakeLists.txt`, which equals the release version. `conanfile.py` passes the full version as the cache variable `ENDSTONE_VERSION_FULL`, which falls back to `PROJECT_VERSION`. The wheel version comes from the git tag through setuptools-scm (`[tool.conan-py-build.version] provider = "setuptools_scm"`), so `pyproject.toml` has no `version =` field to edit.
+
+## Local builds
+
+- Without the Conan build environment `CLAUDE.md` activates, the toolchain is not found and `ninja` reports `no work to do`.
+- Delete a stale `build/RelWithDebInfo` and reconfigure it in place; a sibling tree such as `build-ninja/` is a finding.
 - Cap builds at 16 jobs (`CMAKE_BUILD_PARALLEL_LEVEL=16`, `tools.build:jobs=16`) at below-normal priority, one build at a time.
-- Verify one reconstruction translation unit alone with `ninja -C build/RelWithDebInfo src/bedrock/CMakeFiles/bedrock.dir/<path>.cpp.obj`.
 
-## Wheels
+## The wheel
 
-- Do not pin the Python interpreter; `conan-py-build` injects it.
-- Do not put `--build=...` in `[tool.conan-py-build].extra-arguments`; it is forwarded to `conan export-pkg`.
-- Copy every built wheel into `wheelhouse/` and bump `SETUPTOOLS_SCM_PRETEND_VERSION` between diagnostic builds.
-- Run `uv build` for another project from a neutral directory with `--no-config`.
-- Start endstone from the repo root with `PYTHONSAFEPATH=1`.
-- Do not run `cibuildwheel` from the main checkout; mount the repo `.conan2` through `CIBW_CONTAINER_ENGINE` `create_args` and drop `.conanrc` from a source copy.
-- Linux wheels build in the `manylinux_2_31` clang image set in `[tool.cibuildwheel.linux]`.
+- Let `conan-py-build` inject the Python interpreter for the wheel.
+- `[tool.conan-py-build].extra-arguments` is forwarded to `conan export-pkg`, so it holds only settings and confs, such as `-s=&:build_type=RelWithDebInfo` and `-c=tools.build:skip_test=True`.
+- Copy every built wheel into `wheelhouse/`, and bump `SETUPTOOLS_SCM_PRETEND_VERSION` between diagnostic builds, since pip skips a version already installed.
+- To build a wheel of a project other than Endstone, run `uv build --no-config` from a directory outside this checkout, so Endstone's `[tool.uv]` `config-settings` (`build-dir = "./build"`) stay out of it.
+- Linux wheels build in `ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20`, set as `manylinux-x86_64-image` in `[tool.cibuildwheel.linux]`; its glibc 2.31 floor tags them `manylinux_2_31`.
+- Run `cibuildwheel` from a copy of the source: mount the repository's `.conan2` through `CIBW_CONTAINER_ENGINE`'s `create_args`, as `build.yml` does with `--volume ${{ github.workspace }}/.conan2:/project/.conan2`, and drop `.conanrc` from the copy.
+- cibuildwheel tests each wheel with `pytest {package}/tests --ignore={package}/tests/plugin` and repairs it with `uv run --script scripts/repair_wheel.py -o endstone -p endstone -w {dest_dir} {wheel}`.
 
-## Recipes
+## CI workflows
 
-- Lay out a recipe as `recipes/<name>/config.yml` plus `recipes/<name>/all/{conandata.yml,conanfile.py,patches/,test_package/}`.
-- Name recipes lowercase kebab-case and set `license` to the SPDX identifier of upstream's LICENSE; set `url` to the Endstone project and `homepage` to upstream; set `exports_sources = "patches/*"` when patching.
-- Pin sources by URL and sha256 in `conandata.yml`; add one named source per upstream submodule from `https://github.com/<owner>/<repo>/archive/<sha>.tar.gz` at the commit `git ls-tree` shows, and unpack it with `get(..., destination=<submodule path>)`.
-- Offer `shared` and `fPIC` options, drop `fPIC` on Windows, and `rm_safe("compiler.cppstd")` and `rm_safe("compiler.libcxx")` for pure C libraries.
-- List only Conan packages in `requirements()`; handle bundled upstream dependencies in `source()` and `package()` by copying the bundled library, and set `cpp_info.requires` for a Conan dependency, or the link has unresolved symbols.
-- When the package reports `Library '<name>-static' not found`, upstream's `OUTPUT_NAME` differs from `cpp_info.libs`; read the package's `lib/` folder.
-- Reject unsupported arch or OS in `validate()` with `ConanInvalidConfiguration`; use `cmake_layout(self, src_folder="src")`, `CMakeToolchain` and `CMakeDeps`.
-- Copy `LICENSE` to `licenses/` and remove `lib/cmake` in `package()`; declare `cpp_info.libs`, `cmake_file_name`, `cmake_target_name`, Windows `system_libs` and `cpp_info.requires` in `package_info()`.
-- Patch upstream `FetchContent` and `ExternalProject_Add` to try `find_package` first with a bundled fallback; confirm `find_package(<dep> CONFIG QUIET)` really succeeds.
-- Keep recipe `patches/` flat, distinguish by filename prefix, and select per version in `conandata.yml`.
-- Apply per-option patches in `build()`, never in `source()`.
-- BDS runs its own compiled RakNet: `recipes/raknet` patches never change live packet handling.
-- Keep the `raknet` recipe on one version string and select the vtable patch with the `minecraft_version` option; apply it in `build()`.
-- Write a `test_package` with `test_type = "explicit"` that links `<name>::<name>` and exercises a real entrypoint, so a clean exit proves it works; mark an inlined hook target `NOINLINE` and `volatile`.
-- Validate a recipe on Windows and Linux, also with non-default options.
-- Export a recipe from the committed tree, not a CRLF working copy.
-- Publish recipes to the `endstone` Cloudsmith remote recipe-only, never prebuilt binaries.
-- Do not ask for the Cloudsmith API key in chat; upload auth is `conan remote login` with a personal API key over HTTP Basic, run by the user; entitlement tokens are read-only.
+- `ci.yml` runs on pull requests (opened, synchronize, reopened, ready_for_review), on pushes to `main`, `develop` and `v*`, and on dispatch, filtered to code paths, never on tags. It builds RelWithDebInfo on `ubuntu-22.04` and `windows-2022`, checks the stubs (`rules/python.md`) and runs `ctest --preset conan-relwithdebinfo`. Its `coverage` job builds Endstone as Debug with Release dependencies on `ubuntu-22.04` and uploads to Codecov.
+- `build.yml` builds the wheels, the matrix `cp311` to `cp315` on `ubuntu-latest` as `manylinux_x86_64` and `windows-2022` as `win_amd64`; then `bundle` and `docker`, which both need `wheels`; and on a tag in `EndstoneMC/endstone`, `release`, which needs `wheels` and `bundle`, publishes to PyPI and creates the GitHub release from the version's CHANGELOG section (`rules/changelog.md`).
+- `build.yml` runs on pushes to `main`, `develop` and `v*`, on `v*` tags and on dispatch. Outside tags and dispatch, `wheels` runs only when the `changes` job's `code` filter matches: `src/**`, `include/**`, `endstone/**`, `tests/**`, `recipes/**`, `scripts/**`, `CMakeLists.txt`, `conanfile.py`, `pyproject.toml`, `.conan2/**`, `.conanrc`, `.github/bundle/**`, `.github/docker/**`, `docker/**`, `.github/workflows/build.yml`, `.github/actions/**`.
+- `docker.yml` builds the nightly image, `docs.yml` publishes the documentation on pushes to `develop` and on `v*` tags that touch its paths, and `stale.yml` marks issues and pull requests stale after 60 days and closes them 15 days later.
+- No workflow runs `scripts/dump_symbols.py`, downloads BDS or starts a server. CI builds with the committed symbol tables and runs `ctest`, so a missing key that code reads through `src/bedrock/symbols/<platform>.h` fails CI at compile time, while a detour whose key is missing and a wrong address pass CI and show only on a live server.
+- Keep both Codecov statuses, project and patch, informational (`codecov.yml`). Dependabot (`.github/dependabot.yml`) bumps pip dependencies and actions weekly against `develop`.
+- Tag releases from the local checkout: a tag created inside a workflow with `GITHUB_TOKEN` triggers no workflows.
 
-## CI
+## Conan cache in CI
 
-- Treat CI as three workflows: `ci.yml` (PR and push), `docker.yml` (nightly image), `build.yml` (wheels, bundle, docker, PyPI, GitHub release; the only one that fires on a tag push).
-- Run `wheels` (the matrix in `[tool.cibuildwheel]`) first in `build.yml`; `bundle`, `docker` and `release` (PyPI, GitHub release with the CHANGELOG section) depend on it.
-- Gate `build.yml` heavy jobs on its path filter (`src/** include/** endstone/** tests/** recipes/** scripts/**`).
-- Key Conan caches per OS and build type, and purge them with `gh cache delete` when a host-built dependency leaks into a wheel build.
-- Keep both codecov statuses (project and patch) informational.
-- Do not create tags inside a workflow with `GITHUB_TOKEN`; its pushes trigger no workflows.
-- Bump actions through dependabot.
-- Rerun a failed `build.yml` job on its own (one wheel job, `release` or `docker`); never re-tag, and `docker` is independent of `release`.
-- Check CI after every push, through to the end.
+- The cache key is `${{ runner.os }}-conan-<build-type>-<hash of conanfile.py and .conan2/profiles/*>` (`.github/actions/conan-cache/restore` and `save`). Only `build.yml`'s `wheels` job saves it, Release binaries per OS (the Linux ones built inside `manylinux_2_31`), on a push or dispatch that is not a tag, after a cache miss; every other job restores only.
+- When a host-built dependency leaks into a wheel build, such as a glibc symbol mismatch like `_dl_find_object` from a host-built cpptrace, delete the affected cache entries: list them with `gh cache list --json id,key` and remove each with `gh cache delete <id>`.

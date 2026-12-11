@@ -18,6 +18,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/threading/task_group.h"
 #include "bedrock/forward.h"
 #include "bedrock/gamerefs/owner_ptr.h"
@@ -41,6 +42,18 @@ class Level;
 struct DerivedDimensionArguments {
     ILevel &level;
     brstd::move_only_function<std::unique_ptr<TaskGroup>(std::string_view)> create_task_group;
+    std::unique_ptr<IClientDimensionExtensions> client_extensions;
+};
+BEDROCK_STATIC_ASSERT_SIZE(DerivedDimensionArguments, 80, 96);
+
+struct DimensionArguments {
+    DerivedDimensionArguments derived;
+    DimensionType dim_id;
+    DimensionHeightRange height_range;
+    std::string name;
+    std::string type_id;
+    bool is_transient;
+    bool block_ticking_enabled;
 };
 
 class IDimension {
@@ -55,13 +68,13 @@ public:
     virtual void initializeWithLevelStorageManagerConnector(ILevelStorageManagerConnector &) = 0;
     virtual BiomeRegistry &getBiomeRegistry() = 0;
     [[nodiscard]] virtual BiomeRegistry const &getBiomeRegistry() const = 0;
-    virtual Vec3 translatePosAcrossDimension(Vec3 const &, DimensionType) = 0;
+    [[nodiscard]] virtual Vec3 translatePosAcrossDimension(Vec3 const &, DimensionType) const = 0;
     virtual void forEachPlayer(brstd::function_ref<bool(Player &)>) const = 0;
-    virtual Actor *fetchEntity(ActorUniqueID, bool) = 0;
+    [[nodiscard]] virtual Actor *fetchEntity(ActorUniqueID, bool) const = 0;
     [[nodiscard]] virtual BlockSource &getBlockSourceFromMainChunkSource() const = 0;
     virtual void buildPlayersForPositionPacket(const BlockPos &, const Player *,
                                                std::vector<NetworkIdentifierWithSubId> &) const = 0;
-    virtual void updatePoiBlockStateChange(const BlockPos &, const Block &, const Block &) const = 0;
+    virtual void updatePoiBlockStateChange(BlockPos, const Block &, const Block &) const = 0;
 };
 
 class Dimension : public IDimension,
@@ -71,7 +84,7 @@ class Dimension : public IDimension,
                   public EnableGetWeakRef<Dimension>,
                   public std::enable_shared_from_this<Dimension> {
 public:
-    Dimension(ILevel &, DimensionType, DimensionHeightRange, Scheduler &, std::string);
+    Dimension(DimensionArguments &&args);
     ~Dimension() override;
     ENDSTONE_HOOK void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
     ENDSTONE_HOOK void forEachPlayer(brstd::function_ref<bool(Player &)> callback) const override;
@@ -90,7 +103,7 @@ public:
     [[nodiscard]] virtual bool isValidSpawn(int, int) const = 0;
     [[nodiscard]] virtual Color getBrightnessDependentFogColor(const Color &, float) const = 0;
     [[nodiscard]] virtual Height getCloudHeight() const = 0;
-    [[nodiscard]] virtual HashedString getDefaultBiome() const = 0;
+    [[nodiscard]] virtual BiomeIdType getDefaultBiomeId() const = 0;
     [[nodiscard]] virtual bool mayRespawnViaBed() const = 0;
     [[nodiscard]] virtual BlockPos getSpawnPos() const = 0;
     [[nodiscard]] virtual int getSpawnYPosition() const = 0;
@@ -101,7 +114,7 @@ public:
     [[nodiscard]] ChunkSource &getChunkSource() const;
     Weather &getWeather() const;
     CircuitSystem &getCircuitSystem();
-    [[nodiscard]] bool isRedstoneTick() const;
+    bool isRedstoneTick();
     [[nodiscard]] const std::string &getName() const;
     [[nodiscard]] const std::string &getTypeId() const;
     WeakRef<Dimension> getWeakRef();
@@ -110,7 +123,7 @@ public:
 private:
     std::vector<ActorChunkTransferEntry> actor_chunk_transfer_queue_;  // +104
     std::unordered_map<ChunkKey, std::vector<ActorUnloadedChunkTransferEntry>> actor_unloaded_chunk_transfer_queue_;
-    Level *level_;
+    ILevel &level_;
     DimensionHeightRange height_range_;
     std::int16_t sea_level_;
     std::uint8_t monster_spawn_block_light_limit_;
@@ -128,7 +141,9 @@ private:
     std::string type_id_;
     DimensionType id_;
     const DimensionIdType registry_id_;
-    bool ultra_warm_;  // +422
+    const bool is_transient_;
+    const bool block_ticking_enabled_;
+    bool ultra_warm_;
     bool has_ceiling_;
     bool has_skylight_;
     Brightness sky_darken_;
@@ -145,4 +160,5 @@ private:
     std::unique_ptr<CircuitSystem> circuit_system_;
     const int CIRCUIT_TICK_RATE;
     int circuit_system_tick_rate_;
+    // ...
 };

@@ -4,11 +4,11 @@ project(bedrock LANGUAGES CXX)
 find_package(base64 REQUIRED)
 find_package(Boost REQUIRED)
 find_package(expected-lite QUIET)
+find_package(fmt CONFIG REQUIRED)
 find_package(EnTT REQUIRED)
 find_package(glm REQUIRED)
 find_package(magic_enum REQUIRED)
 find_package(Microsoft.GSL REQUIRED)
-find_package(raknet REQUIRED)
 
 add_library(bedrock STATIC
         shared_constants.cpp
@@ -56,6 +56,7 @@ add_library(bedrock STATIC
         resources/resource_pack.cpp
         resources/resource_pack_manager.cpp
         resources/resource_pack_stack.cpp
+        server/allow_list.cpp
         server/server_instance.cpp
         server/commands/command.cpp
         server/commands/command_origin.cpp
@@ -142,7 +143,7 @@ target_include_directories(bedrock PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../)
 target_compile_definitions(bedrock PUBLIC ENTT_SPARSE_PAGE=2048)
 target_compile_definitions(bedrock PUBLIC ENTT_PACKED_PAGE=128)
 target_compile_definitions(bedrock PUBLIC ENTT_NO_MIXIN)
-target_link_libraries(bedrock PUBLIC endstone::endstone aklomp::base64 boost::boost EnTT::EnTT glm::glm magic_enum::magic_enum Microsoft.GSL::GSL nonstd::expected-lite raknet::raknet)
+target_link_libraries(bedrock PUBLIC endstone::endstone aklomp::base64 boost::boost EnTT::EnTT fmt::fmt-header-only glm::glm magic_enum::magic_enum Microsoft.GSL::GSL nonstd::expected-lite)
 if (MSVC)
     target_link_options(bedrock PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
     target_compile_options(bedrock PRIVATE /O2 /DNDEBUG /Zi /Gy)

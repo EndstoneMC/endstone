@@ -21,10 +21,10 @@ enum class BossEventUpdateType : std::uint8_t {
     PlayerAdded = 1,
     Remove = 2,
     PlayerRemoved = 3,
-    UpdatePercent = 4,
-    UpdateName = 5,
-    UpdateProperties = 6,
-    UpdateStyle = 7,
+    Update_Percent = 4,
+    Update_Name = 5,
+    Update_Properties = 6,
+    Update_Style = 7,
     Query = 8,
 };
 

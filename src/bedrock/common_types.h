@@ -29,7 +29,7 @@ using RuntimeActorList = std::vector<Actor *>;
 using MobList = std::vector<std::shared_ptr<class MobSpawnerData>>;
 using MobCategoryMap = std::array<WeightedRandomList<br::worldgen::SpawnerData>, 8UL>;
 
-enum class SubClientId : std::uint8_t {
+enum SubClientId : std::uint8_t {
     Server = 0,
     PrimaryClient = 0,
     Client2 = 1,

@@ -16,9 +16,17 @@
 
 #include "bedrock/game_version.h"
 #include "bedrock/options/education_options.h"
+#include "bedrock/world/actor/player/abilities.h"
+#include "bedrock/world/actor/player/permissions_handler.h"
 #include "bedrock/world/level/storage/experiment_storage.h"
+#include "bedrock/world/level/storage/game_rules.h"
 #include "bedrock/world/level/storage/storage_version.h"
 #include "bedrock/world/level/storage/world_template_level_data.h"
+
+enum class LevelDataType {
+    Full = 0,
+    SlimCache = 1,
+};
 
 struct AdventureSettings {
     bool no_pvm;
@@ -31,7 +39,7 @@ static_assert(sizeof(AdventureSettings) == 5);
 
 class LevelData : public IEducationOptions {
 public:
-    explicit LevelData(const bool);
+    explicit LevelData(const bool, LevelDataType);
     LevelData(const CompoundTag &);
 
     [[nodiscard]] int getNetworkVersion() const { return network_version_; }

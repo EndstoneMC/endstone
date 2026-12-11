@@ -18,31 +18,32 @@
 #include <set>
 #include <string>
 
+#include "bedrock/forward.h"
 #include "bedrock/platform/threading/mutex_details.h"
 #include "bedrock/world/level/block/block.h"
 #include "bedrock/world/level/block/block_type.h"
 
 class BlockPalette {
-public:
-    enum class PaletteType : int {
+    enum class PaletteType {
         Sequential = 0,
         Hashed = 1,
     };
 
+public:
     virtual ~BlockPalette() = 0;
-    [[nodiscard]] virtual PaletteType getPaletteType() const = 0;
+    virtual PaletteType getPaletteType() = 0;
     virtual void appendBlock(const Block &) = 0;
     [[nodiscard]] virtual const Block &getBlock(const BlockRuntimeId &) const = 0;
 
 protected:
-    virtual void assignBlockNetworkId(const Block &, BlockRuntimeId) const = 0;
+    virtual void assignBlockNetworkId(const Block &, std::uint64_t) const = 0;
 
 public:
     [[nodiscard]] std::size_t getNumBlockNetworkIds() const { return block_from_network_id_.size(); }
 
-private:
+protected:
     Bedrock::Threading::Mutex legacy_block_states_conversion_warning_mutex_;    // +8
     std::set<std::pair<int, int>> legacy_block_states_conversion_warning_set_;  // +88
-    std::vector<Block *> block_from_network_id_;                                // +104
+    std::vector<const Block *> block_from_network_id_;                          // +104
     Level *level_;                                                              // +128
 };

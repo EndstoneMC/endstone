@@ -20,6 +20,7 @@
 #include <variant>
 
 #include "bedrock/core/string/string_hash.h"
+#include "bedrock/core/utility/enable_non_owner_references.h"
 #include "bedrock/core/utility/pub_sub/publisher.h"
 #include "bedrock/resources/base_game_version.h"
 #include "bedrock/util/new_type.h"
@@ -57,7 +58,7 @@ private:
     bool allow_use_in_command_;
     bool allow_use_in_scripting_;
     bool is_default_set_;
-    bool requires_cheat_;
+    bool requires_cheats_;
     bool can_be_modified_by_player_;
     TagDataNotFoundCallback tag_not_found_callback_;
     ValidateValueCallback validate_value_callback_;
@@ -135,14 +136,15 @@ public:
         PLAYER_SLEEPING_PERCENTAGE = 36,
         PROJECTILES_CAN_BREAK_BLOCKS = 37,
         TNT_EXPLOSION_DROP_DECAY = 38,
-        VANILLA_GAME_RULE_COUNT = 39,
-        GLOBAL_MUTE = 39,
-        ALLOW_DESTRUCTIVE_OBJECTS = 40,
-        ALLOW_MOBS = 41,
-        CODE_BUILDER = 42,
-        EDU_CLOUD_SAVE = 43,
-        EDU_GAME_RULE_COUNT = 44,
-        GAME_RULE_COUNT = 44,
+        ALLOW_HIDE_ARMOR = 39,
+        VANILLA_GAME_RULE_COUNT = 40,
+        GLOBAL_MUTE = 40,
+        ALLOW_DESTRUCTIVE_OBJECTS = 41,
+        ALLOW_MOBS = 42,
+        CODE_BUILDER = 43,
+        EDU_CLOUD_SAVE = 44,
+        EDU_GAME_RULE_COUNT = 45,
+        GAME_RULE_COUNT = 45,
     };  // NOLINTEND
 
 private:

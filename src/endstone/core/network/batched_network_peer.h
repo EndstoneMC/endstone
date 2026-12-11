@@ -42,6 +42,7 @@ class EndstoneBatchedNetworkPeer : public ::BatchedNetworkPeer {
 public:
     EndstoneBatchedNetworkPeer(NetworkIdentifier id, std::shared_ptr<EndstoneCompressedNetworkPeer> peer,
                                std::shared_ptr<::BatchedNetworkPeer> async_peer);
+    [[nodiscard]] static EndstoneBatchedNetworkPeer *from(::BatchedNetworkPeer *peer);
 
     void sendPacket(const std::string &data, Reliability reliability, Compressibility compressible) override;
     [[nodiscard]] NetworkStatus getNetworkStatus() const override;
@@ -61,6 +62,7 @@ private:
     void killForPacketSpam(const std::string &packet, SubClientId sub_id);
     void disconnect(const std::string &message);
 
+    static const void *vtable_;
     NetworkIdentifier id_;
     std::shared_ptr<::BatchedNetworkPeer> async_peer_;
     std::weak_ptr<EndstoneCompressedNetworkPeer> compressed_peer_;

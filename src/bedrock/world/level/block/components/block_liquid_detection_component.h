@@ -25,14 +25,15 @@ struct BlockLiquidDetectionComponent {
     static bool canContainLiquid(const Block &block);
     static bool isLiquidBlocking(const Block &block)
     {
-        return block.getDirectData().getWaterDetectionRule().on_liquid_touches == BLOCKING;
+        return block.getDirectData().getWaterDetectionRule().on_liquid_touches ==
+               SharedTypes::v1_26_0::LiquidReaction::BLOCKING;
     }
     static bool canBeDestroyedByLiquidSpread(const Block &block);
     static bool liquidSpreadCausesSpawn(const Block &block);
     static bool liquidCanFlowIntoFromDirection(const Block &block, FacingID flow_into_facing,
                                                const GetBlockFunction &get_block, const BlockPos &pos)
     {
-        auto mask = block.getDirectData().getWaterDetectionRule().stop_flow_directions.stops_flow_directions_mask;
+        auto mask = block.getDirectData().getWaterDetectionRule().stops_flow_directions.stops_flow_directions_mask;
         if ((mask & Facing::FACINGMASK[flow_into_facing]) == Facing::FACINGMASK[flow_into_facing]) {
             return false;
         }

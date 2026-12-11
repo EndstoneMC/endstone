@@ -26,9 +26,9 @@ class Material {
 public:
     explicit Material(MaterialType, Material::Settings);
     [[nodiscard]] bool isType(MaterialType type) const { return type == type_; }
-    [[nodiscard]] bool isSolidBlocking() const { return !never_buildable_ && blocks_motions_; }
+    [[nodiscard]] bool isSolidBlocking() const { return !never_buildable_ && blocks_motion_; }
     [[nodiscard]] bool isLiquid() const { return liquid_; }
-    [[nodiscard]] bool getBlocksMotion() const { return blocks_motions_; }
+    [[nodiscard]] bool getBlocksMotion() const { return blocks_motion_; }
     [[nodiscard]] bool getBlocksPrecipitation() const { return blocks_precipitation_; }
     [[nodiscard]] bool isSolid() const { return solid_; }
     [[nodiscard]] bool isSuperHot() const { return super_hot_; }
@@ -48,7 +48,7 @@ private:
     MaterialType type_;
     bool never_buildable_ : 1;
     bool liquid_ : 1;
-    bool blocks_motions_ : 1;
+    bool blocks_motion_ : 1;
     bool blocks_precipitation_ : 1;
     bool solid_ : 1;
     bool super_hot_ : 1;

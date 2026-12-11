@@ -14,18 +14,41 @@
 
 #pragma once
 
+namespace absl {
+template <typename Signature>
+class AnyInvocable;
+}  // namespace absl
+
 namespace webrtc {
+
+class Location;
+class TimeDelta;
 
 class TaskQueueBase {
 public:
     virtual void Delete() = 0;
     // ...
+
+protected:
+    struct PostTaskTraits {};
+    struct PostDelayedTaskTraits {
+        bool high_precision;
+    };
+    virtual void PostTaskImpl(absl::AnyInvocable<void() &&>, const PostTaskTraits &, const Location &) = 0;
+    virtual void PostDelayedTaskImpl(absl::AnyInvocable<void() &&>, TimeDelta, const PostDelayedTaskTraits &,
+                                     const Location &) = 0;
+    virtual ~TaskQueueBase();
 };
 
 class Thread : public TaskQueueBase {
 public:
-    virtual ~Thread();
+    ~Thread() override;
     // ...
+
+protected:
+    void PostTaskImpl(absl::AnyInvocable<void() &&>, const PostTaskTraits &, const Location &) override;
+    void PostDelayedTaskImpl(absl::AnyInvocable<void() &&>, TimeDelta, const PostDelayedTaskTraits &,
+                             const Location &) override;
 };
 
 }  // namespace webrtc

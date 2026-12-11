@@ -14,12 +14,6 @@ allow-client-packs = false
 # Set it to 0 behind any other proxy.
 connection-throttle = 4000
 
-[network]
-# Whether to also listen on IPv6, using the server-portv6 from server.properties.
-# Disabled by default: the server exits when it cannot bind that port, and many
-# hosts and containers have no IPv6 at all.
-ipv6 = false
-
 [proxies.endgate]
 # Only accept players who join through endgate.
 enabled = false

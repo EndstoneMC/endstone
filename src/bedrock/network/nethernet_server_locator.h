@@ -18,6 +18,7 @@
 #include <string>
 
 #include "bedrock/certificates/identity/player_authentication_info.h"
+#include "bedrock/core/sem_ver/sem_version.h"
 #include "bedrock/core/utility/binary_stream.h"
 #include "bedrock/network/connection_type.h"
 #include "bedrock/network/nonce.h"
@@ -30,7 +31,7 @@ public:
         std::uint8_t version;
         std::string server_name;
         std::int32_t protocol_version;
-        std::string app_version;
+        SemVersion app_version;
         std::string level_name;
         GameType game_type;
         std::int32_t num_players;
@@ -41,7 +42,11 @@ public:
         Social::Nonce nonce;
         Social::ConnectionType connection_type;
 
-        void write(BinaryStream &stream) const;                 // Endstone
+        [[nodiscard]] std::string getAppVersion() const;
+        void setAppVersion(std::string value);
+
+        void write(BinaryStream &stream) const;                    // Endstone
         Bedrock::Result<void> read(ReadOnlyBinaryStream &stream);  // Endstone
     };
 };
+BEDROCK_STATIC_ASSERT_SIZE(NetherNetServerLocator::ServerData, 160, 136);

@@ -20,7 +20,8 @@
 #include <gsl/gsl>
 
 template <typename T>
-struct SharedCounter {
+class SharedCounter {
+public:  // Endstone: private -> public
     T *ptr{nullptr};
     std::atomic<int> share_count{1};
     std::atomic<int> weak_count{0};

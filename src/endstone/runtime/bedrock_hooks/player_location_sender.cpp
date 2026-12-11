@@ -16,9 +16,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <functional>
 #include <optional>
-#include <string_view>
-#include <typeinfo>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -34,28 +33,6 @@
 #include "endstone/runtime/hook.h"
 
 namespace {
-enum class PairAction : std::uint8_t {
-    Other,
-    CheckPairs,
-    HideAll,
-};
-
-PairAction classify(const std::type_info &type)
-{
-#ifdef _WIN32
-    const std::string_view name = type.raw_name();
-#else
-    const std::string_view name = type.name();
-#endif
-    if (name.find("checkPlayerPairsAndMaybeSendPackets") != std::string_view::npos) {
-        return PairAction::CheckPairs;
-    }
-    if (name.find("sendPacketsHidingAllPlayers") != std::string_view::npos) {
-        return PairAction::HideAll;
-    }
-    return PairAction::Other;
-}
-
 enum class SentState : std::uint8_t {
     Absent,
     Nullopt,
@@ -137,6 +114,8 @@ private:
     std::uint32_t used_ = 0;
 };
 
+const void *check_pairs_action = nullptr;
+const void *last_action = nullptr;
 const PlayerLocationSender *sent_positions_owner = nullptr;
 SentPositions sent_positions;
 std::optional<Bedrock::PubSub::Subscription> on_gameplay_user_removed;
@@ -147,10 +126,21 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
 {
     // #blameMojang - vanilla looks each pair up in a flat map ordered by a hash it recomputes on every probe.
-    const auto kind = action ? classify(action.target_type()) : PairAction::Other;
-    if (kind == PairAction::Other) {
+#ifdef _WIN32
+    const auto *callable = reinterpret_cast<void *const *>(&action)[7];
+#else
+    const auto *callable = reinterpret_cast<void *const *>(&action)[4];
+#endif
+    const auto *vtable = callable ? *static_cast<void *const *>(callable) : nullptr;
+    if (!check_pairs_action && vtable == last_action) {
+        check_pairs_action = vtable;
+    }
+    last_action = vtable;
+    if (!check_pairs_action || vtable != check_pairs_action) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
                                     std::move(action));
+        sent_positions.clear();
+        sent_positions_owner = nullptr;
         return;
     }
 
@@ -207,12 +197,12 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     };
 
     const auto run_action = [&](const UserEntityIdentifierComponent &user, const Player &viewer, const Player &observed,
-                                const SentPosition *entry) {
+                                const SentPosition &entry) {
         window.keys.clear();
         window.values.clear();
-        if (entry && entry->state == SentState::Position) {
+        if (entry.state == SentState::Position) {
             window.keys.emplace_back(viewer_id, observed.getOrCreateUniqueID());
-            window.values.emplace_back(entry->position);
+            window.values.emplace_back(entry.position);
         }
         auto real = std::move(sender->sent_player_data_).extract();
         sender->sent_player_data_.replace(std::move(window.keys), std::move(window.values));
@@ -223,12 +213,6 @@ void PlayerLocationSender::_forEachClientPlayerPair(
 
     const auto should_send = [&](const Player &viewer, const OptionalPosition &prev, const PlayerLocationData &data) {
         return sender->_shouldSendPositionPacket(viewer.getPosition(), viewer_dimension, false, prev, data);
-    };
-
-    const auto hide_pair = [&](const UserEntityIdentifierComponent &user, const Player &viewer,
-                               const Player &observed) {
-        bind_sender(viewer);
-        run_action(user, viewer, observed, nullptr);
     };
 
     const auto check_pair = [&](const UserEntityIdentifierComponent &user, const Player &viewer,
@@ -267,7 +251,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
             }
         }
 
-        run_action(user, viewer, observed, &entry);
+        run_action(user, viewer, observed, entry);
         const auto pair = std::pair{viewer_id, observed_player.id};
         entry = {};
         for (std::size_t i = 0; i < window.keys.size(); ++i) {
@@ -283,11 +267,5 @@ void PlayerLocationSender::_forEachClientPlayerPair(
         }
     };
 
-    if (kind == PairAction::HideAll) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users, hide_pair);
-        sent_positions.clear();
-        sent_positions_owner = nullptr;
-        return;
-    }
     ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users, check_pair);
 }

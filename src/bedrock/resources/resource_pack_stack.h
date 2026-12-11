@@ -35,20 +35,19 @@ public:
 
 class PackInstance {
 public:
-    PackInstance(NotNullResourcePack pack, int subpack_index, bool is_dependent, PackSettings *pack_settings);
+    PackInstance(NotNullResourcePack pack, int subpack_index, bool is_dependent);
 
     [[nodiscard]] const PackManifest &getManifest() const;
 
     PackReport pack_report;
 
 private:
-    PackSettings *pack_settings_;
     NotNullResourcePack pack_;
     PackStats stats_{};
     int subpack_index_;
     std::uint8_t revision_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(PackInstance, 296, 272);
+BEDROCK_STATIC_ASSERT_SIZE(PackInstance, 288, 264);
 
 class ResourcePackStack {
     using PackInstanceStack = std::vector<PackInstance>;

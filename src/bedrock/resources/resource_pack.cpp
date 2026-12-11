@@ -14,7 +14,7 @@
 
 #include "bedrock/resources/resource_pack.h"
 
-PackManifest &ResourcePack::getManifest() const
+const PackManifest &ResourcePack::getManifest() const
 {
     return impl_->pack_->getManifest();
 }

@@ -18,9 +18,9 @@
 
 #include "bedrock/locale/i18n.h"
 
-CommandOutputMessage::CommandOutputMessage(CommandOutputMessageType type, std::string message_id,
+CommandOutputMessage::CommandOutputMessage(CommandOutputMessageType type, std::string_view message_id,
                                            std::vector<std::string> &&params)
-    : type_(type), message_id_(std::move(message_id)), params_(std::move(params))
+    : type_(type), message_id_(message_id), params_(std::move(params))
 {
 }
 
@@ -56,21 +56,21 @@ void CommandOutput::success()
     success_count_++;
 }
 
-void CommandOutput::forceOutput(const std::string &message_id, const std::vector<CommandOutputParameter> &params)
+void CommandOutput::forceOutput(std::string_view message_id, const std::vector<CommandOutputParameter> &params)
 {
     if (type_ != CommandOutputType::None) {
         addMessage(message_id, params, CommandOutputMessageType::Success);
     }
 }
 
-void CommandOutput::error(const std::string &message_id, const std::vector<CommandOutputParameter> &params)
+void CommandOutput::error(std::string_view message_id, const std::vector<CommandOutputParameter> &params)
 {
     if (type_ != CommandOutputType::None) {
         addMessage(message_id, params, CommandOutputMessageType::Error);
     }
 }
 
-int CommandOutput::getSuccessCount() const
+std::uint32_t CommandOutput::getSuccessCount() const
 {
     return success_count_;
 }
@@ -85,7 +85,7 @@ const std::vector<CommandOutputMessage> &CommandOutput::getMessages() const
     return messages_;
 }
 
-void CommandOutput::addMessage(const std::string &message_id, const std::vector<CommandOutputParameter> &params,
+void CommandOutput::addMessage(std::string_view message_id, const std::vector<CommandOutputParameter> &params,
                                CommandOutputMessageType type)
 {
     if (type_ == CommandOutputType::LastOutput) {

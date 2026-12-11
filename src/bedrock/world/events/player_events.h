@@ -17,7 +17,6 @@
 #include "bedrock/deps/json/value.h"
 #include "bedrock/entity/enums/client_input_lock_category.h"
 #include "bedrock/entity/gamerefs_entity/gamerefs_entity.h"
-#include "bedrock/events/client_joined_event_data.h"
 #include "bedrock/gameplayhandlers/coordinator_result.h"
 #include "bedrock/gamerefs/weak_ref.h"
 #include "bedrock/input/input_mode.h"
@@ -30,6 +29,7 @@
 #include "bedrock/world/events/event_variant.h"
 #include "bedrock/world/item/item_stack.h"
 #include "bedrock/world/level/dimension/dimension.h"
+#include "bedrock/world/level/dimension_change_source.h"
 #include "bedrock/world/level/game_type.h"
 
 struct PlayerAddEvent {
@@ -219,6 +219,7 @@ struct PlayerDimensionChangeAfterEvent {
     Vec3 from_location;
     DimensionType to_dimension;
     Vec3 to_location;
+    DimensionChangeSource source;
 };
 struct PlayerFormResponseEvent {
     WeakRef<EntityContext> player;
@@ -309,13 +310,6 @@ struct PlayerCursorItemReleaseEvent {
 };
 static_assert(sizeof(PlayerCursorItemReleaseEvent) == 176);
 
-struct PlayerItemAttackEntityBeforeEvent {
-    WeakRef<EntityContext> player;
-    WeakRef<EntityContext> target_entity;
-    std::optional<Vec3> aim_direction;
-};
-static_assert(sizeof(PlayerItemAttackEntityBeforeEvent) == 64);
-
 template <typename Return>
 struct PlayerGameplayEvent;
 
@@ -340,8 +334,8 @@ template <>
 struct PlayerGameplayEvent<CoordinatorResult>
     : ConstEventVariant<PlayerMeCommandEvent, PlayerSayCommandEvent, PlayerTellCommandEvent, PlayerTellRawCommandEvent,
                         PlayerTitleCommandEvent, PlayerTitleRawCommandEvent, PlayerGetExperienceOrbEvent,
-                        PlayerInteractEvent, PlayerItemAttackEntityBeforeEvent, PlayerInteractWithEntityBeforeEvent,
-                        PlayerInteractWithBlockBeforeEvent> {};
+                        PlayerInteractEvent, PlayerInteractWithEntityBeforeEvent, PlayerInteractWithBlockBeforeEvent> {
+};
 BEDROCK_STATIC_ASSERT_SIZE(PlayerGameplayEvent<CoordinatorResult>, 232, 232);
 
 template <typename Return>

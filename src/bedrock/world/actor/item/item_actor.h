@@ -35,7 +35,7 @@ public:
     bool isFireImmune() const override;
 
 protected:
-    ActorHurtResult _hurt(const ActorDamageSource &, float, bool, bool) override;
+    ActorHurtResult _hurt(const ActorDamageSource &, float, const HurtParameters &) override;
     void addAdditionalSaveData(CompoundTag &) const override;
     void readAdditionalSaveData(const CompoundTag &, DataLoadHelper &) override;
 
@@ -79,5 +79,5 @@ private:
     int lifetime_;
     bool is_in_item_frame_;
     bool is_from_fishing_;
-    std::optional<ItemRenderAdjustments> render_adjustment_;
+    std::optional<ItemRenderAdjustments> render_adjustments_;
 };

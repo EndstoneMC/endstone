@@ -14,8 +14,6 @@
 
 #include "endstone/core/player.h"
 
-#include <RakPeerInterface.h>
-
 #include <algorithm>
 #include <functional>
 #include <memory>
@@ -197,8 +195,8 @@ bool EndstonePlayer::teleport(const Location &location)
         const auto to_dimension =
             static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
         getHandle().getLevel().requestPlayerChangeDimension(
-            getHandle(),
-            ChangeDimensionRequest{from_dimension, to_dimension, from_location, to_location, false, false});
+            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension, from_location, to_location, false, false,
+                                                DimensionChangeSource::TeleportCommand});
     }
     else {
         getHandle().teleportTo(to_location, true, 3, 1, false);
@@ -351,8 +349,8 @@ void EndstonePlayer::setExpLevel(int level)
 int EndstonePlayer::getTotalExp() const
 {
     auto progress = getExpProgress();
-    auto base = ::Player::getXpNeededForLevelRange(0, getExpLevel());
-    auto xp_for_next_level = static_cast<float>(::Player::getXpNeededForLevelRange(getExpLevel(), getExpLevel() + 1));
+    auto base = static_cast<int>(getHandle().getXpNeededForLevelRange(0, getExpLevel()));
+    auto xp_for_next_level = static_cast<float>(getHandle().getXpNeededForLevelRange(getExpLevel(), getExpLevel() + 1));
     return base + static_cast<int>(std::round(progress * xp_for_next_level));
 }
 
@@ -557,14 +555,14 @@ void EndstonePlayer::updateCommands() const
         if (command && command->isRegistered() && command->testPermissionSilently(*static_cast<const Player *>(this))) {
             if (auto symbol = registry.findEnumValue(name); symbol.value() != 0) {
                 auto symbol_index = static_cast<std::uint32_t>(symbol.toIndex());
-                if (it->permission_level >= CommandPermissionLevel::Host) {
+                if (it->permission >= CommandPermissionLevel::Host) {
                     constraints_to_remove.emplace(symbol_index, SemanticConstraint::RequiresHostPermissions);
                 }
-                else if (it->permission_level > CommandPermissionLevel::Any) {
+                else if (it->permission > CommandPermissionLevel::Any) {
                     constraints_to_remove.emplace(symbol_index, SemanticConstraint::RequiresElevatedPermissions);
                 }
             }
-            it->permission_level = CommandPermissionLevel::Any;
+            it->permission = CommandPermissionLevel::Any;
             ++it;
         }
         else {
@@ -699,7 +697,8 @@ void EndstonePlayer::sendMap(MapView &map)
         pk.payload.unique_ids.emplace_back(unique_id);
         pk.payload.decorations.emplace_back(decoration);
     }
-    pk.payload.map_pixels = handle.getPixels().copy();
+    const auto pixels = handle.getPixels();
+    pk.payload.map_pixels.assign(pixels.begin(), pixels.end());
     getHandle().sendNetworkPacket(*packet);
 }
 

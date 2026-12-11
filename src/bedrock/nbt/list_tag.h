@@ -53,9 +53,9 @@ public:
     [[nodiscard]] std::uint8_t getByte(int index) const;
     [[nodiscard]] int size() const;
     [[nodiscard]] std::unique_ptr<ListTag> copyList() const;
-    [[nodiscard]] const CompoundTag *getCompound(int index) const;
-    CompoundTag *getCompound(int index);
-    void erase(int index);
+    [[nodiscard]] const CompoundTag *getCompound(std::size_t index) const;
+    CompoundTag *getCompound(std::size_t index);
+    void erase(std::size_t index);
     void popBack();
     void forEachCompoundTag(brstd::function_ref<void(const CompoundTag &)> func) const;
 

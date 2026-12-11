@@ -84,7 +84,7 @@ struct CommandFlag {
     explicit CommandFlag(CommandFlagSize flag) : flag(flag) {}
     CommandFlag() = default;
 
-    CommandFlag operator|(const CommandFlag &other) const
+    CommandFlag operator|(CommandFlag other) const
     {
         return CommandFlag{static_cast<CommandFlagSize>(flag | other.flag)};
     }
@@ -95,12 +95,9 @@ struct CommandFlag {
         return *this;
     }
 
-    CommandFlag operator&(const CommandFlag &other) const
-    {
-        return CommandFlag{static_cast<CommandFlagSize>(flag & other.flag)};
-    }
+    bool operator&(CommandFlag other) const;
 
-    bool operator==(const CommandFlag &other) const { return flag == other.flag; }
+    bool operator==(CommandFlag other) const { return flag == other.flag; }
 
     [[nodiscard]] bool hasFlags(CommandFlag other) const { return (flag & other.flag) == other.flag; }
 

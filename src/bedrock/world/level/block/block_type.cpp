@@ -87,14 +87,15 @@ void BlockType::spawnResources(BlockSource &region, const BlockPos &pos, const B
                  actor_context);
 }
 
-ItemActor *BlockType::popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack)
+ItemActor *BlockType::popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack,
+                                  const Actor *actor_context)
 {
-    if (!region.canDoBlockDrops(nullptr) || item_stack.getCount() == 0) {
+    if (!region.canDoBlockDrops(actor_context) || item_stack.getCount() == 0) {
         return nullptr;
     }
     auto &random = region.getLevel().getThreadRandom();
-    const Vec3 spawn_pos{pos.x + random.nextFloat() * 0.7F + 0.15F, pos.y + random.nextFloat() * 0.7F + 0.15F,
-                         pos.z + random.nextFloat() * 0.7F + 0.15F};
+    const Vec3 spawn_pos{pos.x + (random.nextFloat() * 0.7F + 0.15F), pos.y + (random.nextFloat() * 0.7F + 0.15F),
+                         pos.z + (random.nextFloat() * 0.7F + 0.15F)};
     return region.getLevel().getSpawner().spawnItem(region, item_stack, nullptr, spawn_pos, 10);
 }
 
@@ -118,9 +119,9 @@ const std::string &BlockType::getDescriptionId() const
     return description_id;
 }
 
-const std::string &BlockType::getRawNameId() const
+std::string BlockType::getRawNameId() const
 {
-    return name_info_.raw_name.getString();
+    return std::string(name_info_.raw_name.getStringView());
 }
 
 const std::string &BlockType::getNamespace() const
@@ -133,7 +134,7 @@ const HashedString &BlockType::getName() const
     return name_info_.full_name;
 }
 
-bool BlockType::anyOf(const gsl::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const
+bool BlockType::anyOf(const brstd::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const
 {
     return std::ranges::any_of(block_type_ids,
                                [this](const auto &block_type_id) { return block_type_id.get() == getName(); });
@@ -146,7 +147,7 @@ const Block &BlockType::getDefaultState() const
 
 const BaseGameVersion &BlockType::getRequiredBaseGameVersion() const
 {
-    return min_required_game_version_;
+    return min_required_base_game_version_;
 }
 
 std::int16_t BlockType::getBlockItemId() const
@@ -163,7 +164,7 @@ TintMethod BlockType::getTintMethod() const
     return tint_method_;
 }
 
-void BlockType::forEachBlockPermutation(std::function<bool(Block const &)> callback) const
+void BlockType::forEachBlockPermutation(brstd::function_ref<bool(const Block &)> callback) const
 {
     for (const auto &block_permutation : block_permutations_) {
         if (block_permutation) {

@@ -14,7 +14,10 @@
 
 #pragma once
 
+#include <cstddef>
 #include <functional>
+#include <memory>
+#include <string_view>
 
 // Reference: https://github.com/LiteLDev/LeviLamina/blob/fbb3c97/src/mc/platform/brstd/detail/function.h
 
@@ -97,6 +100,12 @@ private:
         void (*copy_to)(const storage &, storage &);
     };
 
+    template <>
+    struct vtable_base<DerivedType::Function> : vtable_base<DerivedType::Copyable> {
+        void *(*target)(const storage &);
+        std::string_view target_type;
+    };
+
     // ====== virtual table ====== //
     struct vtable : vtable_base<Type> {};
 
@@ -166,8 +175,11 @@ private:
             vt.move_to = &vtable_impl<T, CVRefT, storage ::template is_heap_target<T>>::move_to;
             vt.destroy = &vtable_impl<T, CVRefT, storage ::template is_heap_target<T>>::destroy;
             vt.invoke = &vtable_impl<T, CVRefT, storage ::template is_heap_target<T>>::invoke;
-            if constexpr (Type == DerivedType::Copyable) {
+            if constexpr (Type == DerivedType::Copyable || Type == DerivedType::Function) {
                 vt.copy_to = &vtable_impl<T, CVRefT, storage ::template is_heap_target<T>>::copy_to;
+            }
+            if constexpr (Type == DerivedType::Function) {
+                vt.target = &vtable_impl<T, CVRefT, storage ::template is_heap_target<T>>::target;
             }
             return vt;
         }();
@@ -194,6 +206,9 @@ public:
 
 template <typename Base>
 class function_base<DerivedType::Copyable, Base> : public function_base<DerivedType::MoveOnly, Base> {};
+
+template <typename Base>
+class function_base<DerivedType::Function, Base> : public function_base<DerivedType::Copyable, Base> {};
 
 template <DerivedType, typename Signature, bool OverrideCallOperatorModifiers>
 class function_invoke_base;
@@ -231,6 +246,16 @@ template <typename Return, typename... Xs, bool OverrideCallOperatorModifiers>
 class function_invoke_base<DerivedType::Copyable, Return(Xs...) const, OverrideCallOperatorModifiers>
     : public function_base<DerivedType::Copyable,
                            function_base_impl<DerivedType::Copyable, Return, OverrideCallOperatorModifiers, Xs...>> {};
+
+template <typename Return, typename... Xs, bool OverrideCallOperatorModifiers>
+class function_invoke_base<DerivedType::Function, Return(Xs...), OverrideCallOperatorModifiers>
+    : public function_base<DerivedType::Function, function_base_impl<DerivedType::Function, Return, false, Xs...>> {
+public:
+    Return operator()(Xs... args) const
+    {
+        return function_base_impl<DerivedType::Function, Return, false, Xs...>::call(std::forward<Xs>(args)...);
+    }
+};
 
 template <DerivedType Type, typename Signature, bool OverrideCallOperatorModifiers>
 class function_invoke : protected function_invoke_base<Type, Signature, OverrideCallOperatorModifiers> {

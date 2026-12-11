@@ -23,10 +23,10 @@ class EndstoneRecipe(ConanFile):
         "fPIC": True,
         "boost/*:header_only": True,
         "date/*:header_only": True,
+        "fmt/*:header_only": True,
         "mimalloc/*:shared": True,
         "mimalloc/*:override": True,
         "mimalloc/*:inject": True,
-        "raknet/*:minecraft_version": "r26u3",
         "spdlog/*:use_std_fmt": True,
     }
 
@@ -56,6 +56,7 @@ class EndstoneRecipe(ConanFile):
         self.requires("date/3.0.4")
         self.requires("entt/3.16.0")
         self.requires("expected-lite/0.9.0")
+        self.requires("fmt/11.1.4")
         self.requires("funchook/1.1.3")
         self.requires("glm/1.0.3")
         self.requires("libdeflate/1.25")
@@ -63,7 +64,6 @@ class EndstoneRecipe(ConanFile):
         self.requires("ms-gsl/4.2.2")
         self.requires("nlohmann_json/3.12.0")
         self.requires("pybind11/3.0.1")
-        self.requires("raknet/4.081-mojang")
         self.requires("replxx/0.0.4")
         self.requires("sentry-native/0.14.2")
         self.requires("snappy/1.2.1")

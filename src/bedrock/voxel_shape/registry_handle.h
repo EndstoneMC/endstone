@@ -18,15 +18,14 @@
 
 namespace VoxelShapes {
 class RegistryHandle {
-    using value_type = std::uint16_t;
-
 public:
+    using value_type = std::uint16_t;
     RegistryHandle();
     explicit RegistryHandle(value_type index);
     [[nodiscard]] bool isValid() const;
     explicit operator bool() const;
-    [[nodiscard]] value_type value() const;
-    bool operator==(const RegistryHandle &);
+    [[nodiscard]] value_type getValue() const;
+    bool operator==(const RegistryHandle &) const;
 
 private:
     static constexpr value_type INVALID_VALUE = -1;

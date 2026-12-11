@@ -15,67 +15,99 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 #include <string>
-#include <string_view>
+#include <unordered_map>
+#include <vector>
 
+#include "bedrock/core/string/string_hash.h"
 #include "bedrock/world/actor/actor_damage_source.h"
 #include "bedrock/world/item/item_instance.h"
 
+enum class EnchantmentType : std::uint8_t {
+    Protection = 0,
+    FireProtection = 1,
+    FeatherFalling = 2,
+    BlastProtection = 3,
+    ProjectileProtection = 4,
+    Thorns = 5,
+    Respiration = 6,
+    DepthStrider = 7,
+    AquaAffinity = 8,
+    Sharpness = 9,
+    Smite = 10,
+    BaneOfArthropods = 11,
+    Knockback = 12,
+    FireAspect = 13,
+    Looting = 14,
+    Efficiency = 15,
+    SilkTouch = 16,
+    Unbreaking = 17,
+    Fortune = 18,
+    Power = 19,
+    Punch = 20,
+    Flame = 21,
+    Infinity = 22,
+    LuckOfTheSea = 23,
+    Lure = 24,
+    FrostWalker = 25,
+    Mending = 26,
+    CurseOfBinding = 27,
+    CurseOfVanishing = 28,
+    Impaling = 29,
+    Riptide = 30,
+    Loyalty = 31,
+    Channeling = 32,
+    Multishot = 33,
+    Piercing = 34,
+    QuickCharge = 35,
+    SoulSpeed = 36,
+    SwiftSneak = 37,
+    WindBurst = 38,
+    Density = 39,
+    Breach = 40,
+    Lunge = 41,
+    NumEnchantments,
+    InvalidEnchantment,
+};
+
+namespace Enchantment {
+enum class Frequency : int {
+    Common = 30,
+    Uncommon = 10,
+    Rare = 3,
+    VeryRare = 1,
+};
+
+enum class VillagerTrading : int {
+    NotAvailable = 0,
+    Available = 1,
+};
+
+struct Cost {
+    std::int32_t base;
+    std::int32_t per_level_above;
+};
+
+struct Definition {
+    EnchantmentType type;
+    Frequency frequency;
+    int max_level;
+    Cost min_cost;
+    Cost max_cost;
+    VillagerTrading villager_trading;
+    int primary_slots;
+    int secondary_slots;
+    bool treasure_only;
+    bool discoverable;
+};
+}  // namespace Enchantment
+BEDROCK_STATIC_ASSERT_SIZE(Enchantment::Cost, 8, 8);
+BEDROCK_STATIC_ASSERT_SIZE(Enchantment::Definition, 44, 44);
+
 class Enchant {
 public:
-    enum class Type : std::uint8_t {
-        Protection = 0,
-        FireProtection = 1,
-        FeatherFalling = 2,
-        BlastProtection = 3,
-        ProjectileProtection = 4,
-        Thorns = 5,
-        Respiration = 6,
-        DepthStrider = 7,
-        AquaAffinity = 8,
-        Sharpness = 9,
-        Smite = 10,
-        BaneOfArthropods = 11,
-        Knockback = 12,
-        FireAspect = 13,
-        Looting = 14,
-        Efficiency = 15,
-        SilkTouch = 16,
-        Unbreaking = 17,
-        Fortune = 18,
-        Power = 19,
-        Punch = 20,
-        Flame = 21,
-        Infinity = 22,
-        LuckOfTheSea = 23,
-        Lure = 24,
-        FrostWalker = 25,
-        Mending = 26,
-        CurseOfBinding = 27,
-        CurseOfVanishing = 28,
-        Impaling = 29,
-        Riptide = 30,
-        Loyalty = 31,
-        Channeling = 32,
-        Multishot = 33,
-        Piercing = 34,
-        QuickCharge = 35,
-        SoulSpeed = 36,
-        SwiftSneak = 37,
-        WindBurst = 38,
-        Density = 39,
-        Breach = 40,
-        Lunge = 41,
-        NumEnchantments,
-        InvalidEnchantment,
-    };
-
-    enum class Frequency : int {
-        Common = 30,
-        Uncommon = 10,
-        Rare = 3,
-        VeryRare = 1,
-    };
+    using Frequency = Enchantment::Frequency;
 
     enum Slot : std::uint32_t {  // NOLINTBEGIN
         NONE = 0U,
@@ -128,20 +160,10 @@ public:
         LOYALTY_RIPTIDE = 6,
     };  // NOLINTEND
 
-    enum class VillagerTrading : int {
-        NotAvailable = 0,
-        Available = 1,
-    };
-
-    Enchant(Type, Frequency, std::string_view, std::string_view, VillagerTrading, int, int);
-    Enchant(Type, Frequency, std::string_view, std::string_view, std::string_view, VillagerTrading, int, int);
+    Enchant(HashedString, HashedString, std::string, Enchantment::Definition);
 
     virtual ~Enchant();
-    [[nodiscard]] virtual bool isCompatibleWith(Type) const = 0;
-    [[nodiscard]] virtual int getMinCost(int) const = 0;
-    [[nodiscard]] virtual int getMaxCost(int) const = 0;
-    [[nodiscard]] virtual int getMinLevel() const = 0;
-    [[nodiscard]] virtual int getMaxLevel() const = 0;
+    [[nodiscard]] virtual bool isCompatibleWith(EnchantmentType) const = 0;
     [[nodiscard]] virtual int getDamageProtection(int, const ActorDamageSource &) const = 0;
     [[nodiscard]] virtual float getAfterBreachArmorFraction(int, float) const = 0;
     [[nodiscard]] virtual float getDamageBonus(int, const Actor &, const Actor &) const = 0;
@@ -151,13 +173,9 @@ public:
     virtual void doPostHurt(ItemInstance &, Actor &, Actor &, int) const = 0;
     [[nodiscard]] virtual bool isMeleeDamageEnchant() const = 0;
     [[nodiscard]] virtual bool isProtectionEnchant() const = 0;
-    [[nodiscard]] virtual bool isTreasureOnly() const = 0;
-    [[nodiscard]] virtual bool isDiscoverable() const = 0;
 
-private:
-    [[nodiscard]] virtual bool _isValidEnchantmentTypeForCategory(Type) const = 0;
-
-public:
+    [[nodiscard]] int getMinLevel() const;
+    [[nodiscard]] int getMaxLevel() const;
     Frequency getFrequency() const;
     bool canEnchant(const ItemInstance &, bool) const;
     bool canEnchant(int slot, bool allow_non_vanilla) const;
@@ -169,28 +187,33 @@ public:
     std::string getDescriptionId() const;
     const HashedString &getStringId() const;
     const HashedString &getScriptStringId() const;
-    Type getEnchantType() const;
+    EnchantmentType getEnchantType() const;
     bool isAvailableInVillagerTrading() const;
     bool isAvailable() const;
     void setDisabled();
     bool isDisabled() const;
 
-    static const Enchant *getEnchant(const Type &type);
+    static const Enchant *getEnchant(const EnchantmentType &type);
     static const Enchant *getEnchantFromName(const HashedString &name);
     static const std::vector<std::unique_ptr<Enchant>> &getEnchants();  // Endstone
 
 protected:
-    const Type enchant_type_;
-    const Frequency frequency_;
-    const bool is_available_in_villager_trading_;
-    const int primary_slots_;
-    const int secondary_slots_;
     const int compatibility_;
 
 private:
     const std::string description_;
     const HashedString string_id_;
     const HashedString script_string_id_;
+    const Enchantment::Definition definition_;
     bool is_disabled_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(Enchant, 168, 144);
+BEDROCK_STATIC_ASSERT_SIZE(Enchant, 208, 184);
+
+class EnchantmentRegistry {
+    friend class Enchant;  // Endstone
+
+private:
+    std::vector<std::unique_ptr<Enchant>> enchants_;
+    std::unordered_map<HashedString, EnchantmentType> enchant_name_to_type_;
+};
+BEDROCK_STATIC_ASSERT_SIZE(EnchantmentRegistry, 88, 64);

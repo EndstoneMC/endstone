@@ -123,7 +123,7 @@ public:
 
     virtual void outOfWorld() = 0;
     virtual void reloadHardcoded(ActorInitializationMethod, VariantParameterList const &) = 0;
-    virtual void reloadHardcodedClient(ActorInitializationMethod, VariantParameterList const &) = 0;
+    virtual void reloadHardcodedClient(ActorInitializationMethod) = 0;
     virtual void initializeComponents(ActorInitializationMethod, VariantParameterList const &) = 0;
     virtual void reloadComponents(ActorInitializationMethod, VariantParameterList const &) = 0;
 
@@ -132,9 +132,9 @@ protected:
     virtual void _doInitialMove() = 0;
 
 public:
-    virtual bool hasComponent(HashedString const &) = 0;
+    [[nodiscard]] virtual bool hasComponent(HashedString const &) const = 0;
     virtual ~Actor() = 0;
-    virtual void resetUserPos(bool) = 0;
+    virtual void resetUserPos(ActorResetRule) = 0;
     virtual ActorType getOwnerEntityType() = 0;
     virtual void remove() = 0;
     [[nodiscard]] virtual Vec3 getFiringPos() const = 0;
@@ -148,12 +148,12 @@ public:
     virtual bool canDisableShield() = 0;
     ENDSTONE_HOOK virtual void teleportTo(Vec3 const &pos, bool should_stop_riding, int cause, int source_entity_type,
                                           bool keep_velocity) = 0;
-    virtual Vec3 lerpMotion(Vec3 const &) = 0;
+    virtual void lerpMotion(Vec3 const &) = 0;
     virtual std::unique_ptr<Packet> tryCreateAddActorPacket() = 0;
     virtual void normalTick() = 0;
     virtual void baseTick() = 0;
     virtual void passengerTick() = 0;
-    virtual bool startRiding(Actor &) = 0;
+    virtual bool startRiding(Actor &, bool) = 0;
     virtual void addPassenger(Actor &) = 0;
     [[nodiscard]] virtual std::string getExitTip(std::string const &, InputMode, NewInteractionModel) const = 0;
     [[nodiscard]] virtual std::string getEntityLocNameString() const = 0;
@@ -163,10 +163,10 @@ public:
     [[nodiscard]] virtual float getShadowRadius() const = 0;
     [[nodiscard]] virtual Vec3 getHeadLookVector(float) const = 0;
     [[nodiscard]] virtual bool canInteractWithOtherEntitiesInGame() const = 0;
-    virtual float getBrightness(float, IConstBlockSource const &) = 0;
+    [[nodiscard]] virtual float getBrightness(float, IConstBlockSource const &) const = 0;
     virtual void playerTouch(Player &) = 0;
     [[nodiscard]] virtual bool isImmobile() const = 0;
-    virtual bool isSilentObserver() = 0;
+    [[nodiscard]] virtual bool isSilentObserver() const = 0;
     [[nodiscard]] virtual bool isSleeping() const = 0;
     virtual void setSleeping(bool) = 0;
     virtual void setSneaking(bool) = 0;
@@ -218,7 +218,7 @@ public:
     virtual void changeDimension(ChangeDimensionPacket const &) = 0;
     [[nodiscard]] virtual ActorUniqueID getControllingPlayer() const = 0;
     virtual float causeFallDamageToActor(float, float, ActorDamageSource) = 0;
-    virtual void onSyncedDataUpdate(int) = 0;
+    virtual void onSynchedDataUpdate(int) = 0;
     virtual bool canAddPassenger(Actor &) const = 0;
     [[nodiscard]] virtual bool canPickupItem(ItemStack const &) const = 0;
     [[nodiscard]] virtual bool canBePulledIntoVehicle() const = 0;
@@ -250,7 +250,7 @@ public:
     virtual void kill() = 0;
     virtual void die(ActorDamageSource const &) = 0;
     [[nodiscard]] virtual bool shouldDropDeathLoot() const = 0;
-    virtual void applySnapshot(EntityContext const &, EntityContext const &) = 0;
+    virtual void applySnapshot(EntityContext const &, MovementDataExtractionUtility::SnapshotAccessor const &) = 0;
     virtual void onPush(Actor &) = 0;
     [[nodiscard]] virtual std::optional<BlockPos> getLastDeathPos() const = 0;
     [[nodiscard]] virtual std::optional<DimensionType> getLastDeathDimension() const = 0;
@@ -258,15 +258,22 @@ public:
     virtual void doEnterWaterSplashEffect() = 0;
     virtual void doExitWaterSplashEffect() = 0;
     virtual void doWaterSplashEffect() = 0;
+    virtual bool checkSpawnRules(bool) = 0;
+    [[nodiscard]] virtual bool checkSpawnObstruction() const = 0;
+    virtual float _getWalkTargetValue(BlockPos const &) = 0;
+    virtual void spawnAnim() = 0;
 
 protected:
     [[nodiscard]] virtual bool _shouldProvideFeedbackOnHandContainerItemSet(HandSlot, ItemStack const &) const = 0;
     [[nodiscard]] virtual bool _shouldProvideFeedbackOnArmorSet(ArmorSlot, ItemStack const &) const = 0;
-    virtual ActorHurtResult _hurt(ActorDamageSource const &, float, bool, bool) = 0;
+    virtual ActorHurtResult _hurt(ActorDamageSource const &, float, HurtParameters const &) = 0;
 
 public:
     virtual void readAdditionalSaveData(CompoundTag const &, DataLoadHelper &) = 0;
     virtual void addAdditionalSaveData(CompoundTag &) const = 0;
+
+protected:
+    virtual AABB _getAdjustedAABBForSpawnCheck(AABB const &, Vec3 const &) const = 0;
 
 public:
     Actor(ILevel &, EntityContext &);
@@ -305,16 +312,16 @@ public:
     [[nodiscard]] const Vec2 &getRotationPrev() const;
     void setRotationWrapped(const Vec2 &);
     [[nodiscard]] ActorRuntimeID getRuntimeID() const;
-    [[nodiscard]] ActorUniqueID getOrCreateUniqueID() const;
+    [[nodiscard]] const ActorUniqueID &getOrCreateUniqueID() const;
     [[nodiscard]] Actor *getVehicle() const;
     [[nodiscard]] bool isRiding() const;
     void stopRiding(bool exit_from_passenger, bool actor_is_being_destroyed, bool switching_vehicles,
                     bool is_being_teleported);
     [[nodiscard]] bool hasPassenger() const;
-    void removeAllPassengers(bool being_destroyed);
+    void removeAllPassengers(bool actor_is_being_destroyed, bool exit_from_passenger);
     [[nodiscard]] bool hasCategory(ActorCategory categories) const;
     [[nodiscard]] bool isJumping() const;
-    [[nodiscard]] std::vector<std::string> getTags() const;
+    [[nodiscard]] const std::vector<std::string> getTags() const;
     bool addTag(const std::string &tag);
     bool removeTag(const std::string &tag);
     [[nodiscard]] int getHealth() const;
@@ -331,7 +338,7 @@ public:
     [[nodiscard]] bool isDead() const;
     EntityContext &getEntity();
     [[nodiscard]] const EntityContext &getEntity() const;
-    [[nodiscard]] WeakRef<EntityContext> getWeakEntity() const;
+    [[nodiscard]] const WeakRef<EntityContext> getWeakEntity() const;
     [[nodiscard]] const ItemStack &getOffhandSlot() const;
     [[nodiscard]] const ItemStack &getArmor(ArmorSlot) const;
     [[nodiscard]] bool isCreative() const;
@@ -364,7 +371,8 @@ public:
     [[nodiscard]] const BlockPos &getInsideBlockPos() const;
     void setInsideBlockPos(const BlockPos &);
 
-    static Actor *tryGetFromEntity(EntityContext const &, bool include_removed = false);
+    static Actor *tryGetFromEntity(EntityContext &, bool include_removed = false);
+    static const Actor *tryGetFromEntity(EntityContext const &, bool include_removed = false);
     static Actor *tryGetFromEntity(StackRefResult<EntityContext>, bool include_removed = false);
 
     void setLastHurtDamage(float damage);  // Endstone
@@ -449,9 +457,10 @@ public:
 protected:
     Color hurt_color_;
     std::unique_ptr<ActorDefinitionDiffList> definition_list_;
-    std::unique_ptr<CompoundTag> loaded_actor_property_bag_;
+    std::unique_ptr<CompoundTag> loaded_actor_property_tag_;
     ActorDefinitionPtr actor_definition_ptr_;
     std::string filtered_name_tag_;
+    std::uint32_t filtered_name_tag_revision_;
     ActorTerrainInterlockData terrain_interlock_data_;
     bool was_hurt_this_tick_;
     bool was_hurt_last_tick_;
@@ -480,6 +489,7 @@ private:
     MolangVariableMap molang_variables_;
     ActorUniqueID fishing_hook_id_;
 
+    // Endstone begins
 public:
     template <typename T = endstone::core::EndstoneActor>
     [[nodiscard]] T &getEndstoneActor() const
@@ -496,4 +506,5 @@ public:
 private:
     endstone::Actor &getEndstoneActor0() const;
     std::shared_ptr<endstone::Actor> getEndstoneActorPtr0() const;
+    // Endstone ends
 };

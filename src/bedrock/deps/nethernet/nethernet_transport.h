@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -52,6 +53,14 @@ struct MappedAddressRange {
 };
 BEDROCK_STATIC_ASSERT_SIZE(MappedAddressRange, 96, 80);
 
+struct SctpOptions {
+    std::optional<std::chrono::milliseconds> rto_min;
+    std::optional<std::chrono::milliseconds> min_rtt_variance;
+    std::optional<std::chrono::milliseconds> delayed_ack_max_timeout;
+    std::optional<std::chrono::milliseconds> max_timer_backoff_duration;
+};
+BEDROCK_STATIC_ASSERT_SIZE(SctpOptions, 64, 64);
+
 struct TransportConfiguration {
     struct Http {
         std::string bind_address;
@@ -65,13 +74,16 @@ struct TransportConfiguration {
     static const std::size_t MAX_KNOWN_MAPPED_ADDRESS_RANGES = 16;
     MappedAddressRange known_mapped_address_ranges[16];
     int known_mapped_address_range_count;
+    std::optional<std::string> default_external_address;
     DefaultSignalingInterface default_signaling_channel;
     int negotiation_timeout_in_seconds;
     std::uint16_t min_udp_port;
     std::uint16_t max_udp_port;
     bool global_udp_port;
+    bool disable_trickle_ice;
+    SctpOptions sctp_options;
 };
-BEDROCK_STATIC_ASSERT_SIZE(TransportConfiguration, 3152, 2504);
+BEDROCK_STATIC_ASSERT_SIZE(TransportConfiguration, 3256, 2600);
 
 class INetherNetTransportInterfaceCallbacks {
 public:
@@ -108,6 +120,7 @@ public:
     virtual void DisableLANSignaling() = 0;
     virtual void EnableTrickleIce() = 0;
     virtual void DisableTrickleIce() = 0;
+    virtual void SetSctpOptions(const SctpOptions &) = 0;
     virtual Subscription RegisterEventHandler(ISignalingEventHandler *) = 0;
     virtual Subscription RegisterEventHandler(ILanEventHandler *) = 0;
 };

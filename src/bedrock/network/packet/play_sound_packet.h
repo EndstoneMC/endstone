@@ -22,12 +22,19 @@
 #include "bedrock/core/math/vec3.h"
 #include "bedrock/network/network_block_position.h"
 #include "bedrock/network/packet.h"
+#include "bedrock/world/actor/actor_runtime_id.h"
+
+struct SoundAttachOptions {
+    ActorRuntimeID attach_to_id;
+};
+BEDROCK_STATIC_ASSERT_SIZE(SoundAttachOptions, 8, 8);
 
 struct PlaySoundPacketPayload {
     PlaySoundPacketPayload();
     PlaySoundPacketPayload(std::string name, const Vec3 &pos, float volume, float pitch, std::int32_t loop_count,
                            std::optional<ServerSoundHandle> server_sound_handle, bool bypass_listener_range_check,
-                           std::optional<float> playback_position_seconds);
+                           std::optional<float> playback_position_seconds,
+                           std::optional<SoundAttachOptions> attach_options);
 
     std::string name;
     NetworkBlockPosition pos;
@@ -37,8 +44,10 @@ struct PlaySoundPacketPayload {
     std::optional<ServerSoundHandle> server_sound_handle;
     bool bypass_listener_range_check;
     std::optional<float> playback_position_seconds;
+    std::optional<float> start_delay_seconds;
+    std::optional<SoundAttachOptions> attach_options;
 };
-BEDROCK_STATIC_ASSERT_SIZE(PlaySoundPacketPayload, 88, 80);
+BEDROCK_STATIC_ASSERT_SIZE(PlaySoundPacketPayload, 112, 104);
 
 class PlaySoundPacket : public Packet {
 public:
@@ -50,4 +59,4 @@ public:
     PlaySoundPacketPayload payload;
     SerializationMode serialization_mode;
 };
-BEDROCK_STATIC_ASSERT_SIZE(PlaySoundPacket, 144, 136);
+BEDROCK_STATIC_ASSERT_SIZE(PlaySoundPacket, 168, 160);

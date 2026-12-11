@@ -26,5 +26,6 @@ enum class PackType : std::int8_t {
     Resources = 6,
     Skins = 7,
     WorldTemplate = 8,
-    Count = 9,
+    MusicTrack = 9,
+    Count = 10,
 };

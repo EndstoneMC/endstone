@@ -46,7 +46,7 @@ void ListTag::write(IDataOutput &output) const
 
 void ListTag::write(IDataOutput &output, int depth) const
 {
-    output.writeByte(std::to_underlying(type_));
+    output.writeByte(std::to_underlying(list_.empty() ? type_ : list_[0]->getId()));
     output.writeInt(static_cast<std::int32_t>(list_.size()));
     for (const auto &data : list_) {
         NbtIo::writeTagPayload(*data, output, depth + 1);
@@ -64,7 +64,7 @@ Bedrock::Result<void> ListTag::load(IDataInput &input, int depth)
     if (!byte_result.ignoreError()) {
         return BEDROCK_RETHROW(byte_result);
     }
-    type_ = static_cast<Type>(byte_result.asExpected().value());
+    type_ = static_cast<Type>(byte_result.unsafeAccess().value());
     if (type_ >= Type::NumTagTypes) {
         return BEDROCK_NEW_ERROR(std::errc::bad_message);
     }
@@ -74,7 +74,7 @@ Bedrock::Result<void> ListTag::load(IDataInput &input, int depth)
         return BEDROCK_RETHROW(int_result);
     }
 
-    const auto size = int_result.asExpected().value();
+    const auto size = int_result.unsafeAccess().value();
     list_.clear();
 
     if (size < 0) {
@@ -152,7 +152,12 @@ Tag::Type ListTag::getType() const
 
 void ListTag::add(std::unique_ptr<Tag> tag)
 {
-    type_ = tag->getId();
+    if (list_.empty()) {
+        type_ = tag->getId();
+    }
+    else if (tag->getId() != type_) {
+        return;
+    }
     list_.push_back(std::move(tag));
 }
 
@@ -236,25 +241,25 @@ std::unique_ptr<ListTag> ListTag::copyList() const
     return copy;
 }
 
-const CompoundTag *ListTag::getCompound(int index) const
+const CompoundTag *ListTag::getCompound(std::size_t index) const
 {
-    if (const auto *tag = get(index); tag && tag->getId() == Type::Compound) {
+    if (const auto *tag = get(static_cast<int>(index)); tag && tag->getId() == Type::Compound) {
         return static_cast<const CompoundTag *>(tag);
     }
     return nullptr;
 }
 
-CompoundTag *ListTag::getCompound(int index)
+CompoundTag *ListTag::getCompound(std::size_t index)
 {
-    if (auto *tag = get(index); tag && tag->getId() == Type::Compound) {
+    if (auto *tag = get(static_cast<int>(index)); tag && tag->getId() == Type::Compound) {
         return static_cast<CompoundTag *>(tag);
     }
     return nullptr;
 }
 
-void ListTag::erase(int index)
+void ListTag::erase(std::size_t index)
 {
-    if (index < 0 || index >= list_.size()) {
+    if (index >= list_.size()) {
         return;
     }
     list_.erase(list_.begin() + index);

@@ -25,4 +25,5 @@ public:
 
 private:
     LevelSeed64 seed_;
+    // ...
 };

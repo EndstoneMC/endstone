@@ -14,6 +14,8 @@
 
 #include "bedrock/world/level/dimension/dimension.h"
 
+#include "bedrock/world/level/level.h"
+
 bool Dimension::isBrightOutside() const
 {
     return isNaturalDimension() && sky_darken_.value < 4;
@@ -21,7 +23,7 @@ bool Dimension::isBrightOutside() const
 
 Level &Dimension::getLevel() const
 {
-    return *level_;
+    return static_cast<Level &>(level_);
 }
 
 ChunkSource &Dimension::getChunkSource() const
@@ -44,7 +46,7 @@ CircuitSystem &Dimension::getCircuitSystem()
     return *circuit_system_;
 }
 
-bool Dimension::isRedstoneTick() const
+bool Dimension::isRedstoneTick()
 {
     return circuit_system_tick_rate_ >= CIRCUIT_TICK_RATE;
 }

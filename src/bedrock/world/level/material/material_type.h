@@ -16,6 +16,7 @@
 
 #include <cstdint>
 
+namespace SharedTypes::v1_26_20 {
 enum class MaterialType : std::uint8_t {
     Air = 0,
     Dirt = 1,
@@ -45,3 +46,10 @@ enum class MaterialType : std::uint8_t {
     Any = 25,
     _Size = 26,
 };
+}  // namespace SharedTypes::v1_26_20
+
+namespace SharedTypes::Comprehensive {
+using MaterialType = v1_26_20::MaterialType;
+}  // namespace SharedTypes::Comprehensive
+
+using MaterialType = SharedTypes::Comprehensive::MaterialType;  // Endstone

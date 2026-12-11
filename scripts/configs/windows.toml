@@ -1,4 +1,4 @@
-version = "1.26.65"
+version = "1.26.70"
 platform = "windows"
 executable = "bedrock_server.exe"
 filename = "bedrock_server"
@@ -7,15 +7,18 @@ filename = "bedrock_server"
 name = "BlockState::StateListNode::mHead"
 relative = false
 extra = 0
-# 1. find bytes "63 6F 6E 64 69 74 69 6F 6E 61 6C 5F 62 69 74 00" = "conditional_bit\0" (unique); its lone
-#    data xref is in a giant unity static-initializer (_GLOBAL__sub_I_unity_*) that constructs the
-#    VanillaStates BlockStates and links each into the StateListNode list
-# 2. right by the ConditionalBit HashedString construction the init does the intrusive prepend:
-#    `v = mHead; if (mHead) mHead->mPrev = &ConditionalBit.mNode; node.mNext = v; mHead = &node` - the
-#    rip-relative load/store of that head pointer is BlockState::StateListNode::mHead
-# 3. confirm vs the old named DB (cross-check: the same global is the list head walked by
-#    BlockState::forEachState and updated by the CustomBlockStateVariant ctor / state atexit destructors)
-pattern = "48 39 0D ? ? ? ? 74 ? 48 8B 0D ? ? ? ? 48 85 C0 74 ? 48 89 01 48 8B 05 ? ? ? ? 48 8B 0D"
+# 1. find bytes "63 6F 6E 64 69 74 69 6F 6E 61 6C 5F 62 69 74 00" = "conditional_bit\0" (unique); its xrefs sit in
+#    the unity static-initializers that construct the VanillaStates BlockStates and link each into the
+#    StateListNode list
+# 2. the list head is the global every state's atexit destructor unlinks from:
+#    `lea rcx,[node]; mov rax,[node]; cmp [rip+X],rcx` - histogram X over .text (161 hits in 1.26.65, 163 in
+#    1.26.70, all one global); the je after it widened to rel32 in 1.26.70, so the old unlink pattern died
+# 3. the pattern is the intrusive prepend in the out-of-line node-linking function (0x1f38500 in 1.26.70):
+#    `mov rcx,[mHead]; test rcx,rcx; je; mov [rcx+8],rax; mov [rax],rcx` (unique in the 1.26.70 exe)
+# 4. confirm by reference population: state atexit unlinks, a few prepends and 3 lea readers, the same as in 1.26.65
+# 5. identity: the 1.26.70 PDB data public `?mHead@StateListNode@BlockState@@2PEAU12@EA` is at RVA 0xdfcc300; the key
+#    is a plain `Class::member` data key, not a mangled name
+pattern = "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 89 41 ? 48 89 08"
 rip_relative = true
 rip_offset = 3
 
@@ -28,6 +31,8 @@ extra = 6
 #    10000 (0x2710; Linux compares 9999 with jbe), right after the cache insert and before the whole-cache wipe; it is
 #    the only such immediate in the function
 # 2. the entry is the third byte of that imm32; raising it from 0x00 raises the cap
+# 3. identity: the key is a patch site, not a symbol; the resolved entry RVA 0x90b9e3a lies +0x197a inside the 1.26.70
+#    PDB function symbol `ChunkBlenderFactory::getOrCreateChunkBlender` (size 0x22a6)
 pattern = "48 81 7E ? 10 27 00 00 0F 82"
 
 [[signatures]]
@@ -39,7 +44,8 @@ extra = 0
 #    Dimension::_createChunkBuildOrderPolicy and ~ChunkBuildOrderPolicy. updateInfluences is slot 6 (+0x30)
 # 2. confirm the body: copies the influence map into a fresh vector of 24-byte entries, then swaps it in under
 #    a SpinLock (`mov ecx, 0xbb8` spins, then _Thrd_yield) and frees the old vector
-# 3. confirm vs the old named DB
+# 3. identity: the 1.26.70 PDB has no public for it (a public in the 1.26.60 PDB); its function symbol
+#    `ChunkBuildOrderPolicy::updateInfluences` is at RVA 0x1e4bb70 with the parameter list of the name
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 68 48 8D 6C 24 60 48 C7 45 00 FE FF FF FF 48 89 CE 0F 57 C0 0F 29 45 E0 48 C7 45 F0 00 00 00 00"
 
@@ -47,10 +53,12 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 68 48 8D 6C 24 60 48 C7 
 name = "DBChunkStorage::_hasChunk::cache_cap"
 relative = false
 extra = 9
-# 1. in DBChunkStorage::_hasChunk, reached from the DBChunkStorage.cpp:321 blending-data lambda, find the chunk-
-#    existence cache's size compare against 30000 (0x7530; Linux compares 29999 with jbe), right after the cache
-#    insert and before the whole-cache wipe; it is the only such immediate in the function
+# 1. in DBChunkStorage::_hasChunk, reached from the lambda at DBChunkStorage.cpp:323:28 that returns the blending-data
+#    pair, find the chunk-existence cache's size compare against 30000 (0x7530; Linux compares 29999 with jbe), right
+#    after the cache insert and before the whole-cache wipe; it is the only such immediate in the function
 # 2. the entry is the third byte of that imm32; raising it from 0x00 raises the cap
+# 3. identity: the key is a patch site, not a symbol; the resolved entry RVA 0x1508590 lies +0x1c0 inside the 1.26.70
+#    PDB function symbol `DBChunkStorage::_hasChunk` (size 0x654)
 pattern = "49 81 BD ? ? ? ? 30 75 00 00 0F 82"
 
 [[signatures]]
@@ -59,11 +67,12 @@ relative = false
 extra = 0
 # 1. find bytes "48 8B 80 20 0A 00 00 FF 15" (load of Level vtable +0xa20, getActiveUsers, then a CFG call); the
 #    candidates are getActiveUsers' callers
-# 2. pick the ~0xcd one that reads the level from this+0xc0, steps a vector of 0x18-byte weak refs, calls
+# 2. pick the ~0xd8 one that reads the level from this+0xc0, steps a vector of 0x18-byte weak refs, calls
 #    StackResultStorageEntity's ctor, Player::tryGetFromEntity(ctx, false) and Actor::getDimensionId, compares the
 #    result with this+0x1a0 and calls the function_ref ([rsi] with [rsi+8]), stopping when it returns false
-# 3. confirm it is slot 10 (+0x50) of every Dimension vtable and has no direct callers
-# 4. confirm vs the old named DB
+# 3. confirm it is slot 11 (+0x58) of every Dimension vtable (five on 1.26.70) and has no direct callers
+# 4. identity: the 1.26.70 PDB public
+#    `?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z` is at RVA 0x1e56d70
 # function prologue
 pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 89 ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15 ? ? ? ? 48 8B 18 4C 8B 60 ? 4C 39 E3 74 ? 4C 8D 74 24 ? EB ? 0F 1F 40 ? 48 83 C3 18 4C 39 E3 74 ? 4C 89 F1 48 89 DA E8 ? ? ? ? 80 7C 24 ? 00 74 ? 4C 89 F1 31 D2"
 
@@ -71,31 +80,37 @@ pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ?
 name = "?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z"
 relative = false
 extra = 0
-# 1. locate Dimension::forEachPlayer (see its entry); sendPacketForEntity is slot 4 (+0x20) of the same vtables
-# 2. confirm the ~0xd2 body: clears the vector at this+0x3f0, passes a function_ref to this vtable +0x50
+# 1. locate Dimension::forEachPlayer (see its entry); sendPacketForEntity is slot 5 (+0x28) of the same vtables
+# 2. confirm the ~0xdd body: clears the vector at this+0x3f0, passes a function_ref to this vtable +0x58
 #    (forEachPlayer), then calls the level's (this+0xc0) vtable +0xa40 (getPacketSender) and that vtable +0x38
 #    (sendToClients) with the vector
-# 3. the lambda it passes skips the excluded player and players without a UserEntityIdentifierComponent, then
-#    asks this vtable +0x118 (isActorRelevantForPlayer) before appending the player's network id
-# 4. confirm vs the old named DB
+# 3. the lambda it passes skips the excluded player and players without a UserEntityIdentifierComponent, then asks
+#    this vtable +0x120 (isActorRelevantForPlayer) before appending the player's network id
+# 4. identity: the 1.26.70 PDB public `?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z` is
+#    at RVA 0x1e5b340
 # function prologue
 pattern = "56 57 53 48 83 EC 60 4C 89 C6 48 89 CB 48 8B 05 ? ? ? ? 48 31 E0"
 
 [[signatures]]
-name = "Enchant::mEnchants"
+name = "EnchantmentRegistry::instanceMutable::me"
 relative = false
 extra = 0
 # 1. find bytes "65 6E 63 68 61 6E 74 6D 65 6E 74 2E 70 72 6F 74 65 63 74 2E 61 6C 6C 00"
-#    = "enchantment.protect.all\0" (unique); its lone data xref is inside Enchant::initEnchants (the huge
-#    ~0x36ce function that registers every Enchant)
-# 2. initEnchants references the Enchant::mEnchants global (a std::vector<std::unique_ptr<Enchant>>) near
-#    its top - it resets the vector then push_backs each enchant; that rip-relative vector load is
-#    mEnchants (cross-check: the same global is read by the tiny Enchant::isCompatibleWith and freed by
-#    the mEnchants atexit destructor)
-# 3. confirm the global vs the old named DB (std::vector<std::unique_ptr<Enchant>>)
-pattern = "48 8B 1D ? ? ? ? 48 8B 3D ? ? ? ? 48 39 FB 75 ? EB"
+#    = "enchantment.protect.all\0" (unique); its lone data xref is inside Enchant::initEnchants
+# 2. since 1.26.70 the enchant list is member 0 (a std::vector<std::unique_ptr<Enchant>>) of an 88-byte
+#    function-local static: both initEnchants callers run its thread-safe guard, then pass `lea rcx,[static]` as
+#    `this`, so initEnchants no longer touches a global vector itself
+# 3. the pattern is the bounds-checked index in the out-of-line getEnchant accessor (called with `lea rcx,[type]`
+#    from EnchantCommand::execute, "commands.enchant.notFound"): `movzx eax,byte [rcx]; mov rdx,[end];
+#    mov rcx,[begin]; sub rdx,rcx` - resolve the begin load (unique in the 1.26.70 exe)
+# 4. the static is built during server start-up, before any Endstone read
+# 5. identity: the key is the real 1.26.70 name of the function-local static `EnchantmentRegistry::instanceMutable::me`;
+#    at the resolved RVA 0xdfd3668 the PDB public is
+#    `?me@?1??instanceMutable@EnchantmentRegistry@@SAAEAV2@XZ@4V2@A.llvm.12266183394836274856` (88 bytes), whose
+#    member 0 is the enchant vector
+pattern = "0F B6 01 48 8B 15 ? ? ? ? 48 8B 0D ? ? ? ? 48 29 CA"
 rip_relative = true
-rip_offset = 3
+rip_offset = 13
 
 [[signatures]]
 name = "?getI18n@@YAAEAVI18n@@XZ"
@@ -115,11 +130,12 @@ extra = 0
 #    rcx, 'air.name'` right after it) - that pair is the SSO literal "item.air.name" being built for
 #    getI18n().get("item.air.name", ...); the `call getI18n` sits 0x2e bytes above it (a 1-byte nop (90) follows the
 #    call in 1.26.60), and the pattern below spans call -> literal, resolving through the E8 rel32
-# 3. confirm the decoded target: a ~0x7b fn that thread-safe-initializes a static and returns its fixed address
+# 3. confirm the decoded target: a ~0x7c fn that thread-safe-initializes a static and returns its fixed address
 #    (Init_thread_header/footer + atexit), whose lone non-CRT callee is I18nImpl::I18nImpl (~0x42a)
 # 4. confirm THAT ctor holds "pack.description" and "pack.name" directly, and reaches the locale table ("da_DK de_DE
 #    el_GR es_ES ...") deeper in its closure - the sibling accessors reach none of these
-# 5. confirm vs the old named DB (returns I18n&, i.e. the static I18nImpl)
+# 5. identity: the 1.26.70 PDB public `?getI18n@@YAAEAVI18n@@XZ` is at RVA 0x879f10; three publics share that address
+#    by ICF, one of them the function symbol `AppPlatformImpl::GlobalDependencies::getI18n`
 pattern = "E8 ? ? ? ? 90 0F 57 C0 0F 29 45 ? 48 C7 85 ? ? ? ? 00 00 00 00 48 C7 85 ? ? ? ? 0D 00 00 00 48 C7 85 ? ? ? ? 0F 00 00 00 48 B9 69 74 65 6D 2E 61 69 72"
 rip_relative = true
 rip_offset = 1
@@ -131,6 +147,7 @@ extra = 0
 # 1. locate Player::teleportTo by its label "3 Player teleportTo" (see that entry)
 # 2. follow its base teleportTo call -> a 5-byte jmp thunk (Mob::teleportTo) -> Actor::teleportTo
 # 3. fallback: the call site below in Agent::teleportTo
+# 4. identity: the 1.26.70 PDB public `?teleportTo@Actor@@UEAAXAEBVVec3@@_NHH1@Z` is at RVA 0x176d280
 pattern = "41 57 41 56 41 54 56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 94 24 ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 84 24 ? ? ? ? 0F 29 BC 24 ? ? ? ? 0F 29 74 24 ? 48 89 D7 48 89 CE 45 84 C0"
 
 [[signatures]]
@@ -138,12 +155,18 @@ name = "?createSpawnedActor@ActorFactory@@QEAA?AV?$OwnerPtr@VEntityContext@@@@AE
 relative = false
 extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 61 67 65 6E 74 2E 63 72 65 61 74 65 61 67 65 6E 74 2E 66 61 69 6C 65 64 00"
-#    = "commands.agent.createagent.failed\0" (unique); its xrefs are in the two agent createAgent functions
-#    (both call createSpawnedActor)
-# 2. follow either createAgent's call to this function - it spawns the agent actor and returns an
-#    OwnerPtr<EntityContext>
-# 3. confirm the callee vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 4C 89 CF 4C 89 C3 48 89 D6 49 89 CE 4C 8B"
+#    = "commands.agent.createagent.failed\0" (unique); its three xrefs sit in one agent createAgent function
+# 2. createAgent's 11th direct call is this function (76 callers in 1.26.65 and 1.26.70) - it spawns the agent
+#    actor and returns an OwnerPtr<EntityContext> through rdx, with the Vec3/Vec2 pointers on the stack
+# 3. the pattern is its call site in a 4-caller spawner (0x17d2810 in 1.26.70): `xor r9d,r9d; call; nop;
+#    cmp byte [rbp+X],1; jne; mov rcx,rbx; mov dl,1` (unique in the 1.26.70 exe)
+# 4. identity: the 1.26.70 PDB public
+#    `?createSpawnedActor@ActorFactory@@QEAA?AV?$OwnerPtr@VEntityContext@@@@AEBUActorDefinitionIdentifier@@PEAVActor@@AEBVVec3@@AEBVVec2@@@Z`
+#    is at RVA 0x2948ea0
+# call site (unique)
+pattern = "E8 ? ? ? ? 90 80 BD ? ? ? ? ? 0F 85 ? ? ? ? 48 89 D9 B2"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?getActivePlayerCount@Level@@UEBAHXZ"
@@ -154,8 +177,8 @@ extra = 0
 #    _Do_call (impl vtable +0x10) until it returns false, and destroys the std::function at the end
 # 2. getActivePlayerCount is the ~0x45 caller that loads the GameplayUserManager from this+0x458, passes a
 #    std::function whose _Do_call is `inc qword [rcx+8]; mov al, 1` with r8b = 1, and returns the low dword of the count
-# 3. confirm it is Level vtable slot +0x6e0, right before getActiveUsersCount
-# 4. confirm vs the old named DB
+# 3. confirm it is the Level vtable slot right before getActiveUsersCount (+0x6e0 in 1.26.65, +0x6e8 in 1.26.70)
+# 4. identity: the 1.26.70 PDB public `?getActivePlayerCount@Level@@UEBAHXZ` is at RVA 0xdb7d40
 # function prologue
 pattern = "48 83 EC 68 48 8B 89 ? ? ? ? 48 C7 44 24 20 00 00 00 00 48 8D 05 ? ? ? ? 48 89 44 24 28 48 8D 44 24 20"
 
@@ -168,11 +191,13 @@ extra = 0
 # 3. confirm the prologue tests mReadOnly (cmp byte [rcx+0x82], 0) and then try-locks the block-entity mutex
 # 4. confirm the std::function argument (r9) is invoked through its impl vtable +0x10 right after the
 #    Level::isClientSide check (Level vtable +0x9e8) - that is the spawner callback
+# 5. identity: the 1.26.70 PDB public
+#    `?tickImpl@LevelChunk@@AEAAXAEAVBlockSource@@AEBUTick@@V?$function@$$A6AXXZ@std@@@Z` is at RVA 0x1258840
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD 10 02 00 00"
 
 [[signatures]]
-name = "LevelChunk::tickImpl::seed"
+name = "LevelChunkConstants::RANDVALUE"
 relative = false
 extra = 0
 # 1. find the LCG step constant 5F F3 6E 3C (add eax, imm32) inside LevelChunk::tickImpl; the function steps
@@ -180,21 +205,32 @@ extra = 0
 #    (the weather column's xchg writes a per-chunk field instead)
 # 2. take the random-tick site: add eax,0x3C6EF35F; xchg [rip+X],eax; then the reload of the same global
 # 3. confirm the xchg and the mov right after it address the same global; resolve that rip-relative load
+# 4. identity: the key is the real 1.26.70 name `LevelChunkConstants::RANDVALUE`, the PDB data symbol (size 4) at the
+#    resolved RVA 0xdf2ca60
 pattern = "05 5F F3 6E 3C 87 05 ? ? ? ? 8B 05 ? ? ? ? C1 F8 02"
 rip_relative = true
 rip_offset = 13
 
 [[signatures]]
-name = "?_log@LogDetails@BedrockLog@@AEAAXW4LogAreaID@@IPEBDHHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+name = "?_log@LogDetails@BedrockLog@@AEAAXW4LogAreaID@@IV?$basic_string_view@DU?$char_traits@D@std@@@std@@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@5@@Z"
 relative = false
 extra = 0
-# 1. find "Starting Server" (the message logged by start@DedicatedServer); its xref is the `lea` at that log call, and
-#    the `call` after the arg-setup targets Bedrock::Diagnostics::log
-# 2. walk the forwarder chain log_va / log_fmt down to _log: the sink that takes the already formatted std::string;
-#    _log is also found by the timestamp-divisor constants 0x346dc5d63886594b / 0x20c49ba5e353f7cf / 0xd6bf94d5e57a42bd
-#    plus the string '{}:{:03}'
-# 3. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4D 89 CE 44 89 C7 41 89 D5 48 89 CE"
+# 1. find bytes "7B 7D 3A 7B 3A 30 33 7D 00" = "{}:{:03}\0" (the timestamp format; one copy, one code xref at 0x9422d5
+#    on 1.26.70 by a whole-.text rip-ref scan); the .pdata function holding that xref is the target
+# 2. confirm its callers: two direct calls (0x939db2, 0x939e70), both in the free BedrockLog::log_fmt 0x939b40
+#    (224 callers), each after its inlined per-LogDetails filter (`cmp byte [r15+0x50], 1`, `test [r15+0x1cc], ebx`,
+#    `bt` on [r15+0x1d0]) and its formatting call
+# 3. on 1.26.70 the function parameter became a std::string_view: log_fmt copies it to the stack and passes its
+#    address in r9; area stays in edx, priority in r8d, and the 7th argument still points to the formatted
+#    std::string, whose trailing '\n' the body checks first
+# 4. the pattern is unique on 1.26.70 by a whole-.text scan and lands on the .pdata BeginAddress
+# 5. confirm vs 1.26.65's _log 0x2abcb0: the same lone "{}:{:03}" xref, and the same sole callee holding
+#    "!!! ERROR: Unable to format log output message !!!" (BedrockLogOut, 579 bytes, one caller), called with the
+#    priority in ecx
+# 6. identity: the 1.26.70 PDB has no public for it; its function symbol `BedrockLog::LogDetails::_log` is at RVA
+#    0x942070 with the parameter list of the name
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 4D ? 44 89 C7 41 89 D6"
 
 [[signatures]]
 name = "?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z"
@@ -207,18 +243,10 @@ extra = 0
 # 3. confirm the body: rcx is never read; it walks the vector in rdx in a nested loop (the outer one looks up
 #    UserEntityIdentifierComponent, hash 0x0B845379), calls the functor's slot +0x10 per pair and slot +0x20 at
 #    the end
+# 4. identity: the 1.26.70 PDB public
+#    `?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z`
+#    is at RVA 0x2faada0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 4C 89 45 ? 48 8B 3A"
-
-[[signatures]]
-name = "?_shouldSendPositionPacket@PlayerLocationSender@@AEBA_NAEBVVec3@@AEBUDimensionType@@_NAEBV?$optional@VVec3@@@std@@AEBUPlayerLocationData@1@@Z"
-relative = false
-extra = 0
-# 1. the check-pairs functor _subTick passes to _forEachClientPlayerPair has a large _Do_call (impl vtable slot
-#    +0x10); the callee it calls twice with six arguments is _shouldSendPositionPacket
-# 2. confirm the body: it tests byte [arg6+0xC] == 1, compares the distance with the float at this+0x78, uses
-#    432.0 and 2304.0, and calls atan2f and fmodf
-# 3. confirm vs the old named DB
-pattern = "48 83 EC 78 44 0F 29 54 24 ? 44 0F 29 4C 24 ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 48 8B 84 24 ? ? ? ?"
 
 [[signatures]]
 name = "?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z"
@@ -227,6 +255,8 @@ extra = 0
 # 1. NonOwnerPointer assert strings are gone in 1.26.60; take Level::_subTick ("Level - subtick"), its call after the
 #    second _forEachClientPlayerPair to a ~115 B wrapper that tail-calls this
 # 2. confirm: four calls alternating two helpers
+# 3. identity: the 1.26.70 PDB public `?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z` is at RVA
+#    0x2fac600
 # function prologue
 pattern = "56 57 48 81 EC ? ? ? ? 48 89 D6 48 89 CF 48 8B 01"
 
@@ -236,10 +266,12 @@ relative = false
 extra = 0
 # 1. search the ASCII bytes of "No block descriptor to resolve during deferred resolution" + a 00
 #    terminator (unique in the binary)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 89 D0"
+# 2. its lone data xref is a `lea` inside this function, which also holds the unique
+#    "Unknown block during Deferred BlockDescriptor resolution: %s\n"
+# 3. walk up to the .pdata start; the bool arg stays in dl (no longer copied to eax first in 1.26.70)
+# 4. identity: the 1.26.70 PDB public `?resolve@ResolveHelper@BlockDescriptor@@QEAAX_N@Z` is at RVA 0x3263b50
+# function prologue (every call site is a two-call chain)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 48 89 CE 48 8B 01 8B 88 ? ? ? ? 44 8D 41"
 
 [[signatures]]
 name = "?tryGetStateFromLegacyData@BlockType@@QEBAPEBVBlock@@G@Z"
@@ -247,11 +279,15 @@ relative = false
 extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 69 76 65 2E 69 74 65 6D 2E 6E 6F 74 46 6F 75 6E 64 00"
 #    = "commands.give.item.notFound\0" (unique - both its xrefs are in the caller CommandItem::createInstance)
-# 2. follow createInstance's call to this function - the legacy block-state resolver (takes a u16 legacy
-#    data value, returns a const Block*)
-# 3. confirm the callee vs the old named DB (size/args/return-shape)
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 89 D7 48 89 CE 44 0F B7 E2"
+# 2. createInstance's 8th direct call is this function - the legacy block-state resolver (takes a u16 legacy
+#    data value in dx, returns a const Block*; 61 callers in 1.26.65 and 1.26.70)
+# 3. the pattern is that call site: `mov edx,r9d; call; nop; test rax,rax; je; mov r9d,[rbp+X];
+#    mov qword [rsp+0x20],0` (unique in the 1.26.70 exe)
+# 4. identity: the 1.26.70 PDB public `?tryGetStateFromLegacyData@BlockType@@QEBAPEBVBlock@@G@Z` is at RVA 0x1fa9240
+# call site in CommandItem::createInstance (unique)
+pattern = "E8 ? ? ? ? 90 48 85 C0 74 ? 44 8B 8D ? ? ? ? 48 C7 44 24"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?spawnResources@BlockType@@QEBAXAEAVBlockSource@@AEBVBlockPos@@AEBVBlock@@AEAVIRandom@@AEBUResourceDropsContext@@PEBVActor@@@Z"
@@ -264,36 +300,45 @@ extra = 0
 #    popResource loop, then builds the Vec3 arg by converting the integer BlockPos at the call site
 #    (cvtepi32_ps on pos->x, separate load of pos->z) - other callers pass an actor's float position -
 #    and follows spawnOrbs with a guarded indirect call (the ResourceDropsContext visitor)
-# 3. confirm the shape vs the old named DB
+# 3. identity: the 1.26.70 PDB public
+#    `?spawnResources@BlockType@@QEBAXAEAVBlockSource@@AEBVBlockPos@@AEBVBlock@@AEAVIRandom@@AEBUResourceDropsContext@@PEBVActor@@@Z`
+#    is at RVA 0x1fab180
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 4C 89 CF 4C 89 C6 48 89 D3 49 89 CE 4C 8B BD ? ? ? ?"
 
 [[signatures]]
 name = "?_finishCooking@CampfireBlockActor@@AEAAXAEAVBlockSource@@H@Z"
 relative = false
 extra = 0
-# 1. the CAMPFIRE_TAG / SOUL_CAMPFIRE_TAG HashedString globals are zero-init, built at runtime by a
-#    unity initializer that calls HashedString::HashedString(&global, "campfire") and (..., "soul_campfire")
-#    back to back (alongside "furnace"/"blast_furnace"/"smoker"). find the literal "soul_campfire" (more
-#    distinctive than "campfire"); its lone code xref is that initializer, whose store right after the
-#    ctor call gives the SOUL_CAMPFIRE_TAG global address (the next ctor up gives CAMPFIRE_TAG)
-# 2. data-xref either tag global: only 3 functions reference both. _finishCooking is the largest - it
-#    picks CAMPFIRE_TAG vs SOUL_CAMPFIRE_TAG by block type, calls Recipes::getFurnaceRecipeResult on the
-#    cooking-slot item, then spawns the result ItemStack via a guarded indirect call (the sibling
-#    getCampfireTag is a tiny one-of-two selector; _addFurnaceRecipeResults registers recipes)
-# 3. confirm the shape vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 45 89 C6 48 89 D7"
+# 1. CampfireBlockActor::tick is the only caller: it calls _finishCooking four times, once per cooking slot
+#    (r8d = 0..3), the last one followed by a virtual call with edx = 0x32; tick is 0xaa0 in 1.26.65 and 0xcb5
+#    in 1.26.70
+# 2. _finishCooking (0x266 in both) compares the block type with one 27-xref block-id global, picks one of two
+#    tag globals, calls Recipes::getFurnaceRecipeResult on the cooking-slot item and spawns the result
+# 3. the pattern is the 4th call site in tick: `mov r8d,3; call; mov rax,[r14]; mov rax,[rax+8]; mov rcx,r14;
+#    mov edx,0x32; call [rip]; test eax,eax; je` (unique in the 1.26.70 exe; the old prologue also hit a webrtc fn)
+# 4. the "campfire"/"soul_campfire" literals now feed per-tag registry calls in a unity initializer, not HashedString
+#    globals, so that route is dead
+# 5. identity: the 1.26.70 PDB has no public for it; its function symbol `CampfireBlockActor::_finishCooking` is at
+#    RVA 0x3662170 with the parameter list of the name
+# call site in CampfireBlockActor::tick (unique)
+pattern = "E8 ? ? ? ? 49 8B 06 48 8B 40 ? 4C 89 F1 BA ? ? ? ? FF 15 ? ? ? ? 85 C0 74"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?update@CircuitSceneGraph@@QEAAXPEAVBlockSource@@@Z"
 relative = false
 extra = 0
-# 1. find the RTTI type descriptor ".?AVPoweredBlockComponent@@" and follow its complete object locator to the
-#    PoweredBlockComponent vtable
-# 2. exactly two functions lea that vtable: CircuitSystem::create<PoweredBlockComponent> (~0x2aa) and
-#    CircuitSceneGraph::update, the huge one (~0x685d) that inlines the whole remove/add/relationship pass
+# 1. find bytes "4C 65 76 65 6C 20 2D 20 74 69 63 6B 20 72 65 64 73 74 6F 6E 65 00" = "Level - tick redstone\0" (one
+#    copy, one xref by a whole-.text rip-ref scan); it sits in Level::_subTick
+# 2. _subTick leas a std::function _Func_impl vftable whose _Do_call (slot +0x10) is a 0x3a-byte function: it calls
+#    its argument's vtable +0x68, then calls this function on [arg+0x200]+8 and clears byte +0x1b8 of [arg+0x200];
+#    that call is the target's only direct caller (update is ~0x5906 bytes on 1.26.70)
 # 3. confirm update by its head walking mPendingRemoves at this+0x180/0x188, and by its relationship pass
 #    looking up mPowerAssociationMap at this+0x80 and calling removeSource through vtable slot +0x60
-# 4. confirm vs the old named DB (member, takes BlockSource*, returns void)
+# 4. the ".?AVPoweredBlockComponent@@" type descriptor older recipes started from is absent from the 1.26.65 and
+#    1.26.70 exes
+# 5. identity: the 1.26.70 PDB public `?update@CircuitSceneGraph@@QEAAXPEAVBlockSource@@@Z` is at RVA 0x469f8e0
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 66 44 0F 7F 9D 70 02 00 00"
 
@@ -304,9 +349,15 @@ extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 65 6E 65 72 69 63 2E 64 69 73 61 62 6C 65 64 2E 65 64 69 74 6F 72 4C 6F 63 6B 65 64 00"
 #    = "commands.generic.disabled.editorLocked\0" (unique; the plain "commands.generic.disabled" key it
 #    also uses is shared, so pick the .editorLocked one)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4D 89 C4 48 89 D7 48 89 CB 4C 8B 71 10"
+# 2. its lone data xref is a `lea` inside this function ("commands.generic.blocked_edu" is unique to it too)
+# 3. the pattern is its call site in MinecraftCommands::executeCommand ("commands.generic.invalidOrigin"):
+#    `call; nop; mov eax,[rbp+X]; test eax,eax; lea rcx,[rip]; lea rdx,[rip]` (unique in the 1.26.70 exe)
+# 4. identity: the 1.26.70 PDB public `?run@Command@@QEBAXAEBVCommandOrigin@@AEAVCommandOutput@@@Z` is at RVA
+#    0x18539d0
+# call site in MinecraftCommands::executeCommand (unique)
+pattern = "E8 ? ? ? ? 90 8B 85 ? ? ? ? 85 C0 48 8D 0D ? ? ? ? 48 8D 15"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?load@CommandOriginLoader@@SA?AV?$unique_ptr@VCommandOrigin@@U?$default_delete@VCommandOrigin@@@std@@@std@@AEBVCompoundTag@@AEAVServerLevel@@@Z"
@@ -315,6 +366,8 @@ extra = 0
 # 1. find bytes "54 61 72 67 65 74 4F 74 68 65 72 00" = "TargetOther\0" (unique NBT key)
 # 2. its lone data xref is a `lea` inside this function
 # 3. walk up to the prologue
+# 4. identity: the 1.26.70 PDB has no public for it; its function symbol `CommandOriginLoader::load` is at RVA
+#    0x1863280 with the parameter list of the name
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 55 ? 44 0F 29 4D ? 44 0F 29 45 ? 0F 29 7D ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 4C 89 C7"
 
@@ -327,7 +380,9 @@ extra = 0
 #    enum-typed args - e.g. setup@HelpCommand calls registerAlias AND addEnumValues
 # 3. in such a setup, addEnumValues is the call taking an enum name + a vector<string> of values (returns
 #    an int symbol id)
-# 4. confirm the callee vs the old named DB
+# 4. identity: the 1.26.70 PDB public
+#    `?addEnumValues@CommandRegistry@@QEAAHAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z`
+#    is at RVA 0xaab040
 pattern = "55 41 57 41 56 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 48 89 D6 48 89 CF 0F 57 C0 0F 29 45 ? 48 C7 45 ? ? ? ? ? 49 8B 18"
 
 [[signatures]]
@@ -338,6 +393,9 @@ extra = 0
 #    = "Register Command <{}> Alias <{}>\0" (unique)
 # 2. its lone data xref is a `lea` inside this function
 # 3. walk up to the prologue
+# 4. identity: the 1.26.70 PDB public
+#    `?registerAlias@CommandRegistry@@QEAAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z` is at
+#    RVA 0xab0070
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 60 FE FF FF FF 49 89 CC 48 8B 42 10"
 
@@ -349,6 +407,9 @@ extra = 0
 #    (the trailing 00 is essential - without it this is a prefix of registerAlias's superset string; unique)
 # 2. its lone data xref is a `lea` inside this function
 # 3. walk up to the prologue
+# 4. identity: the 1.26.70 PDB public
+#    `?registerCommand@CommandRegistry@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBDW4CommandPermissionLevel@@UCommandFlag@@3@Z`
+#    is at RVA 0xaad050
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 45 D8 48 89 D7"
 
 [[signatures]]
@@ -362,6 +423,8 @@ extra = 0
 #    / 0x8100000 bits), then calls CommandRegistry::setupOverloadRules and bumps signature->ruleCounter
 # 2. it is reached from the CommandRegistry::registerOverload<...> template instances (the capture-all
 #    call site below); setupOverloadRules and addPostfix are its near-unique callees
+# 3. identity: the 1.26.70 PDB public
+#    `?registerOverloadInternal@CommandRegistry@@AEAAXAEAUSignature@1@AEAUOverload@1@@Z` is at RVA 0xab12a0
 # function prologue (grown to unique)
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 B8 ? ? ? ? E8 ? ? ? ? 48 29 C4 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 95 ? ? ? ? 48 8B 81"
 
@@ -376,7 +439,8 @@ extra = 0
 #    xref), walk up to the vtable start, and xref it to the ctors that store it into `this`
 # 3. the payload ctor (...@VAvailableCommandsPacketPayload@@@Z) has exactly ONE caller - this function
 #    (the bare default ctor instead feeds make_packet -> MinecraftPackets::createPacket)
-# 4. confirm vs the old named DB
+# 4. identity: the 1.26.70 PDB public
+#    `?serializeAvailableCommands@CommandRegistry@@QEBA?AVAvailableCommandsPacket@@XZ` is at RVA 0xac1ed0
 pattern = "E8 ? ? ? ? 49 8B 06 48 8B 40 ? 4C 89 F1 48 89 F2 49 89 D8 45 31 C9"
 rip_relative = true
 rip_offset = 1
@@ -388,6 +452,9 @@ extra = 0
 # 1. find bytes "49 4E 56 41 4C 49 44 5F 43 48 41 49 4E 45 44 5F 53 55 42 43 4F 4D 4D 41 4E 44 00"
 #    = "INVALID_CHAINED_SUBCOMMAND\0" (unique)
 # 2. its lone data xref is a `lea` inside this function
+# 3. identity: the 1.26.70 PDB public
+#    `?symbolToString@CommandRegistry@@AEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VSymbol@1@@Z`
+#    is at RVA 0xa8ce10
 # function prologue (grown to unique)
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 49 89 D7 48 89 CF"
 
@@ -401,8 +468,13 @@ extra = 0
 #    std::string name: checks isInstanceOf@ActorClassTree, reads the RedactableString name tag via two
 #    Actor vtable slots, else builds the display name (buildActorDisplayName) and localizes it - note
 #    getI18n is INLINED here (the I18nImpl singleton lazy-init: guard + I18nImpl ctor + atexit), the tell
-# 3. confirm vs the old named DB (CommandUtils::getActorName, 11 callers incl. SpreadPlayers/Teleport execute)
-pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D3 48 89 CE 48 89 D1 BA ? ? ? ? E8"
+# 3. in 1.26.70 it is SpreadPlayersCommand::execute's 16th direct call (41 callers in 1.26.65 and 1.26.70); the
+#    isInstanceOf(0x40) head became a type-id call followed by `cmp al,0x40`
+# 4. identity: the 1.26.70 PDB public
+#    `?getActorName@CommandUtils@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBVActor@@@Z` is
+#    at RVA 0xa76f20
+# function prologue (the short call sites are generic SSO checks)
+pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D3 48 89 CE 48 89 D1 E8"
 
 [[signatures]]
 name = "?run@ConsoleInputReader@@SAPEAXPEAX@Z"
@@ -417,10 +489,12 @@ extra = 0
 #    stores above it; do NOT cut the prologue, which 741 other thread proxies share byte for byte
 # 4. confirm the body: it reads the reader out of `[rcx]`, calls GetStdHandle(-10) then GetConsoleMode,
 #    and getlines into std::wcin
-# 5. BDS has no name for it in the PDB either: it is the std::thread::_Invoke instantiation for the lambda
-#    ConsoleInputReader's constructor hands to _beginthreadex, and its decorated name embeds the source line
-#    (ConsoleInputReader.cpp:30:46), so cut it as a pattern rather than looking it up; the name is
-#    Endstone's own and only has to match the detour exported by endstone_runtime.dll
+# 5. the name is Endstone's own key and only has to match the detour exported by endstone_runtime.dll; the real target
+#    has no public, and the 1.26.70 PDB function symbol at RVA 0x842180 (size 0xbff) is the std::thread::_Invoke
+#    instantiation for the lambda at ConsoleInputReader.cpp:127:46 that ConsoleInputReader's constructor hands to
+#    _beginthreadex, so cut it as a pattern, not by name
+# 6. identity: key-documented as step 5 says; the PDB function symbol `std::thread::_Invoke<std::tuple<lambda at
+#    ConsoleInputReader.cpp:127:46>,0>` starts at RVA 0x842180
 pattern = "48 8D 85 ? ? ? ? 48 89 44 24 ? C7 44 24 ? ? ? ? ? 4C 8D 05 ? ? ? ? 31 C9 31 D2 49 89 ? FF 15"
 rip_relative = true
 rip_offset = 23
@@ -432,6 +506,9 @@ extra = 0
 # 1. find bytes "53 74 61 72 74 69 6E 67 20 53 65 72 76 65 72 00" = "Starting Server\0" (unique; prefer this
 #    over the "DedicatedServer::start" label, which prefixes the anonymous-operator() string)
 # 2. its lone data xref is a `lea` inside this function
+# 3. identity: the 1.26.70 PDB public
+#    `?start@DedicatedServer@@QEAA?AW4ServerExitCode@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBVActivationArguments@Bedrock@@@Z`
+#    is at RVA 0x7b7f90
 # function prologue (grown to unique)
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 B8 ? ? ? ? E8 ? ? ? ? 48 29 C4 48 8D AC 24 ? ? ? ? 66 0F 7F BD ? ? 00 00"
 
@@ -441,39 +518,44 @@ relative = false
 extra = 0
 # 1. anchor Level's vtable via Level::tick (see that entry) - tick is a Level virtual, so its address is
 #    a slot in Level's vtable; from tick's data xref walk up to the vtable start
-# 2. Level declares two adjacent explode virtuals - Level::explode(BlockSource,Actor*,Vec3,float,...) and
-#    the tiny Level::explode(Explosion&); locate their slots by cross-checking the index against the old
-#    named DB
+# 2. Level declares two adjacent explode virtuals, slots 121 and 122 (+0x3c8, +0x3d0) of the Level vtable on 1.26.70:
+#    Level::explode(BlockSource,Actor*,Vec3,float,...) and the tiny Level::explode(Explosion&)
 # 3. step into the tiny Level::explode(Explosion&) (~0x39 bytes): it bails out on mIsClientSide, calls
 #    Level::getIRandom, then tail-calls Explosion::explode(explosion, random) - that call is the target
 #    (the full-param overload also calls it, right before freeing the Explosion's vectors - the byte
 #    pattern below matches that second call site)
-# 4. confirm the callee vs the old named DB (member of Explosion, takes IRandom&, returns bool)
+# 4. identity: the 1.26.70 PDB has no public for it (a public in the 1.26.60 PDB); its function symbol
+#    `Explosion::explode` is at RVA 0xd77f80 with the parameter list of the name
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 BD ? ? ? ? 44 0F 29 B5 ? ? ? ? 44 0F 29 AD ? ? ? ? 44 0F 29 A5 ? ? ? ? 44 0F 29 9D ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF F3 0F 10 41 0C"
 
 [[signatures]]
 name = "?getItemBurnDuration@FurnaceBlockActor@@SAMAEBVItem@@M@Z"
 relative = false
 extra = 0
-# 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 66 75 65 6C 00" = "minecraft:fuel\0" (unique); its xrefs are the
-#    functions that fetch the item's FuelItemComponent, each calling the same static helper when the item has none
-# 2. among those callers take the small bool one that checks the ItemStackBase, then Item::isComponentBased, then
-#    getComponent("minecraft:fuel"), computes fmaxf(1.0, 200 * duration / 10), and otherwise calls the helper with 200.0
-#    the call target is getItemBurnDuration: a ~0x3df function that compares the block type name hash against
-#    dozens of VanillaBlockTypeIds globals and returns 0.5 / 1.5 / 80 / 20 / 0.25 multiples of the burn interval
-# 3. confirm the target vs the old named DB (static, takes const Item& + float, returns float)
-pattern = "56 48 83 EC 50 0F 29 7C 24 40 0F 29 74 24 30 48 8B B1 78 01 00 00 F3 0F 10 B1 B0 01 00 00 48 85 F6 0F 84 ? ? ? ? 48 8B 86 E0 00 00 00 0F 57 C0 48 3B 05 ? ? ? ? 0F 84 ? ? ? ?"
+# 1. scan .text for `movss xmm1,[rip+X]; call T` (F3 0F 10 0D ? ? ? ? E8) where X holds 200.0f; the only T is
+#    this function (two such callers; "minecraft:fuel" has only 2 xrefs in 1.26.70, so the old string hop died)
+# 2. confirm the body: it compares the block type id at [item+0x188]->+0xe8 (1.26.65: +0x178 / +0xe0) against 60
+#    VanillaBlockTypeIds globals (`cmp rax,[rip+X]; je`) and returns 0.5 / 1.5 / 80 / 20 / 0.25 multiples of xmm1
+# 3. since 1.26.70 it is a frameless leaf with no .pdata entry; the start is the target of all 3 E8 callers and
+#    follows CC padding
+# 4. identity: the 1.26.70 PDB public `?getItemBurnDuration@FurnaceBlockActor@@SAMAEBVItem@@M@Z` is at RVA 0x6908b10
+# function prologue (unique; call sites are not a third shorter)
+pattern = "48 8B 91 ? ? ? ? F3 0F 10 91 ? ? ? ? 48 85 D2"
 
 [[signatures]]
 # name is arbitrary, this is actually hooking a lambda function
 name = "?executeWorldInteraction@InventoryTransaction@@SA?AW4InventoryTransactionError@@PEAXAEAVPlayer@@AEBVInventoryAction@@@Z"
 relative = false
 extra = 0
-# 1. find the lambda vtable run of InventoryTransaction::getExecuteFunction (Linux: RTTI
-#    '..getExecuteFunctionERK15InventorySource..$_5'; Windows: 6-slot vtables [dtor, dtor, operator(), ...] in a run
-#    with sizes ~65,44,418,40,274,212,171)
-# 2. the target is operator() (slot 2 Windows / slot 6 Linux) of the 6th lambda ($_5), the one switching on action+0xc
-#    and testing two item slots
+# 1. find the lambda vtable run of InventoryTransaction::getExecuteFunction: Windows 6-slot vtables [dtor, dtor,
+#    operator(), ...] in a run, one per two-argument lambda in source order (InventoryTransaction.cpp lines 420, 431,
+#    438, 465, 472, 498 and 516; _Do_call sizes 65, 44, 570, 40, 324, 212 and 171)
+# 2. the target is operator() (slot 2) of the 6th lambda, the one at InventoryTransaction.cpp:498:11, which switches
+#    on action+0xc and tests two item slots (Linux `$_5`)
+# 3. identity: key-documented as the comment above the name says; the 1.26.70 PDB function symbol at RVA 0x2b07ea0
+#    (size 0xd4) is `std::_Func_impl_no_alloc<lambda at
+#    InventoryTransaction.cpp:498:11,InventoryTransactionError,Player &,const InventoryAction &>::_Do_call`, so the
+#    key matches no symbol
 pattern = "56 57 53 48 83 EC ? 4C 89 C6 41 8B 40 ?"
 
 [[signatures]]
@@ -485,10 +567,12 @@ extra = 0
 #    hasCustomHoverName, setCustomName, resetHoverName)
 # 2. Item::hasCustomHoverName is the tiny (~0x91) virtual among them: it calls CompoundTag::getCompound
 #    with TAG_DISPLAY ("display") then CompoundTag::contains with TAG_DISPLAY_NAME ("Name"), returning bool
-# 3. hasCustomHoverName's address is a slot in Item's vtable (its remaining data xrefs are the per-item
-#    vtables); in that vtable readUserData sits two slots below hasCustomHoverName, past
-#    Item::buildEffectDescriptionName - cross-check the slot index against the old named DB
-# 4. confirm vs the old named DB (Item virtual; the lone code caller of the base is ShieldItem::readUserData)
+# 3. hasCustomHoverName's address is a slot in Item's vtable (its remaining data xrefs are the per-item vtables); in
+#    that vtable readUserData sits two slots below hasCustomHoverName, past Item::buildEffectDescriptionName (slot 97,
+#    +0x308 on 1.26.70; Linux slot 98)
+# 4. the lone code caller of the base is ShieldItem::readUserData
+# 5. identity: the 1.26.70 PDB public
+#    `?readUserData@Item@@UEBAXAEAVItemStackBase@@AEAVIDataInput@@AEAVReadOnlyBinaryStream@@@Z` is at RVA 0x1ff1950
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 4D 89 CE 4C 89 C7 48 89 D6"
 
 [[signatures]]
@@ -500,7 +584,7 @@ extra = 0
 # 2. landmark: MerchantRecipe::load reads the "buyA"/"buyB" child tags and calls this on each to build the trade
 #    ItemInstances - so the `call` right after a buyA/buyB tag lookup is the target; 1.26.60 has one call per tag (2
 #    sites, same target) and fromTag's small ctor callee is inlined (body ~0x1cb)
-# 3. confirm the callee vs the old named DB (static, takes a CompoundTag, returns an ItemInstance)
+# 3. identity: the 1.26.70 PDB public `?fromTag@ItemInstance@@SA?AV1@AEBVCompoundTag@@@Z` is at RVA 0x200dce0
 # function prologue
 pattern = "55 41 57 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D6 49 89 CF 4C 8D 35 ? ? ? ?"
 
@@ -513,9 +597,11 @@ extra = 0
 #    access ItemRegistry - attempt to lock weak_ptr returned null!")
 # 3. ItemRegistryRef::lookupByName calls the AEAH0 two-int wrapper ItemRegistry::lookupByName (small): that
 #    wrapper calls the TARGET, then reads the item id (Item::getId / +0xAA)
-# 4. the TARGET is that delegated call - ItemRegistry::lookupByName (AEAH, single int&): the large
-#    name->item hash lookup (~0x4b0, many callers)
-# 5. confirm vs the old named DB
+# 4. the TARGET is that delegated call - ItemRegistry::lookupByName (AEAH, single int&): the large name->item hash
+#    lookup (~0x51b, 123 direct callers)
+# 5. identity: the 1.26.70 PDB public
+#    `?lookupByName@ItemRegistry@@AEBA?AV?$WeakPtr@VItem@@@@AEAHV?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z`
+#    is at RVA 0x1bb3e60
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 D6 49 83 79"
 
@@ -528,10 +614,14 @@ extra = 0
 #    mCanPlaceOn then mCanDestroy block-name vectors - followed by ItemStackBase::_updateCompareHashes
 # 2. step into either lambda: it reads an int count, then loops { IDataInput::readString(&block);
 #    _loadBlocksForCanPlaceOnCanDestroy(vec, &block); free block; } - the target is the call right after
-#    readString
-# 3. confirm the callee vs the old named DB (static, takes a vector<const BlockType*>& and a string&,
-#    returns _N)
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 D3 48 89 CE 0F 57 C0 0F 29 45 ? 48 C7 45 ? ? ? ? ? 48 C7 45"
+#    readString (the lambda's 3rd direct call; 8 callers in 1.26.65 and 1.26.70)
+# 3. 1.26.70 inlined an FNV-1a hash into it (0x4c1 -> 0x966 bytes; 0xcbf29ce484222325 / 0x100000001b3 immediates)
+# 4. confirm the callee references "minecraft:"
+# 5. identity: the 1.26.70 PDB public
+#    `?_loadBlocksForCanPlaceOnCanDestroy@ItemStackBase@@CA_NAEAV?$vector@PEBVBlockType@@V?$allocator@PEBVBlockType@@@std@@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z`
+#    is at RVA 0x2019fa0
+# function prologue (unique; every call site is 42 bytes or more)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 D3 48 89 4D ? 0F 57 C0"
 
 [[signatures]]
 name = "?_setItem@ItemStackBase@@AEAA_NH_N@Z"
@@ -542,7 +632,8 @@ extra = 0
 # 2. a few instructions above that lea, _loadItem calls _setItem with the bool arg set: the sequence is
 #    `mov r8b, 1; call _setItem; xor eax, eax; ...; mov word [rsi+N], ax` then the WasPickedUp lea - that
 #    call is the target
-# 3. confirm the callee vs the old named DB (member, takes an int slot + bool, returns _N)
+# 3. identity: the 1.26.70 PDB has no public for it; its function symbol `ItemStackBase::_setItem` is at RVA 0x2013ef0
+#    with the parameter list of the name
 pattern = "55 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 44 89 C3 89 D7"
 
 [[signatures]]
@@ -560,7 +651,8 @@ extra = 0
 #    spawnResources then setBlock to Air), which is called only by the 5-byte thunk tryDecay<4>, which is
 #    called only by the 8-byte thunk LeavesBlock::randomTick (`mov rcx, rdx; jmp tryDecay<4>`) - registered
 #    as LeavesBlock's BlockRandomTickEvent handler in the LeavesBlock ctor
-# 3. confirm vs the old named DB
+# 3. identity: the 1.26.70 PDB public `?randomTick@LeavesBlock@@QEBAXAEAVBlockRandomTickEvent@BlockEvents@@@Z` is at
+#    RVA 0x46d78e0
 pattern = "48 89 D1 E9 ? ? ? ? CC CC CC CC CC CC CC CC 56 57 53 48 83 EC ? 4C 89 C6"
 
 [[signatures]]
@@ -577,9 +669,9 @@ extra = 0
 #    main body is Level::tick(mLevel) followed by the network handlers' onTick - that Level::tick call is
 #    the target (the pattern below is that call site: call Level::tick, then load mServerNetworkHandler)
 # 4. Level::tick is itself the Level-vtable anchor other entries lean on (Explosion::explode, updateWeather)
-# 5. confirm vs the old named DB (distinctive body: brackets the virtual _subTick between
-#    LevelEventCoordinator::sendLevelTickStart/End, then writes getOptimizationVersion()->tickID into the
-#    entt CurrentTickComponent)
+# 5. confirm the body: it brackets the virtual _subTick between LevelEventCoordinator::sendLevelTickStart/End, then
+#    writes getOptimizationVersion()->tickID into the entt CurrentTickComponent
+# 6. identity: the 1.26.70 PDB public `?tick@Level@@UEAAXXZ` is at RVA 0xdaf1f0
 pattern = "55 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 30 FE FF FF FF 48 89 CF 8B 05"
 
 [[signatures]]
@@ -593,13 +685,13 @@ extra = 0
 # 2. find emitFizzParticle fast by its LevelEvent-1004 broadcast `mov r8w, 0x3EC; call [rip]`
 #    (bytes "66 41 B8 EC 03 FF 15"); of its hits the real one is a ~0x243 fn with 3 callers
 # 3. emitFizzParticle's three callers = LiquidBlock::_tick (big), _trySpreadTo, LiquidBlockBase::_solidify;
-#    _trySpreadTo is the middle one - the one called ONLY by _tick that ALSO drops Block::spawnResources
-#    (via ResourceDropsContext) and checks liquidSpreadCausesSpawn. NOTE: it grew ~0x262 -> ~0x525 in
-#    1.26.32 because LiquidBlock::_spread is now INLINED into it (so _spread is no longer a separate
-#    callee/edge); confirm by content: getMinHeight/hasBlock guard, getLiquidBlock material vs mMaterial,
-#    type-6 bail, _isLiquidBlocking, lava->emitFizzParticle, spread-tail setBlock
-# 4. confirm vs the old named DB: protected (IEBA), args (BlockSource&, const BlockPos&, int, const
-#    BlockPos&, uchar), void return
+#    _trySpreadTo is the middle one - the one called ONLY by _tick that ALSO drops Block::spawnResources (via
+#    ResourceDropsContext) and checks liquidSpreadCausesSpawn. NOTE: it grew ~0x262 -> ~0x525 in 1.26.32 (~0x54d on
+#    1.26.70) because LiquidBlock::_spread is now INLINED into it (so _spread is no longer a separate callee/edge);
+#    confirm by content: getMinHeight/hasBlock guard, getLiquidBlock material vs mMaterial, type-6 bail,
+#    _isLiquidBlocking, lava->emitFizzParticle, spread-tail setBlock
+# 4. identity: the 1.26.70 PDB has no public for it; its function symbol `LiquidBlock::_trySpreadTo` is at RVA
+#    0x9a7c3c0 with the parameter list of the name
 pattern = "41 57 41 56 41 54 56 57 55 53 48 83 EC 70 44 89 CD"
 
 [[signatures]]
@@ -610,17 +702,23 @@ extra = 0
 #    LevelEvent-1004 (Fizz) broadcast `mov r8w, 0x3EC; call [rip]` (bytes "66 41 B8 EC 03 FF 15"),
 #    of whose hits the real one is the ~0x243 fn that follows with an 8x smoke-particle loop at
 #    velocity ((rand - rand) * 0.8 + 2.6) * 1000 (0.8f=0x3F4CCCCD, 2.6f=0x40266666)
-# 2. emitFizzParticle has exactly three callers: LiquidBlock::_tick, LiquidBlock::_trySpreadTo (the
-#    entry above) and _solidify. _solidify is the small one (~0x2ff): it neither ticks nor spreads,
-#    it just reads BlockSource::getLiquidBlock on the changed neighbour and branches on the material
+# 2. emitFizzParticle has exactly three callers: LiquidBlock::_tick, LiquidBlock::_trySpreadTo (the entry above) and
+#    _solidify. _solidify is the small one (~0x515 on 1.26.70): it neither ticks nor spreads, it just reads
+#    BlockSource::getLiquidBlock on the changed neighbour and branches on the material
 # 3. confirm by content: a mMaterial type-6 (Lava) bail, a type-5 (Water) neighbour test, a
 #    VanillaStates::LiquidDepth state read, and BlockTypeRegistry::getDefaultBlockState called with
 #    VanillaBlockTypeIds::Obsidian / ::Cobblestone / ::Basalt (the basalt arm additionally compares the
 #    neighbour against ::BlueIce and the block below against ::SoulSoil) -> setBlock(pos, block, 3) ->
 #    emitFizzParticle unless isInstaticking
-# 4. confirm vs the old named DB (private (AEBA), args (BlockSource&, const BlockPos&, const BlockPos&),
-#    void return); the prologue below is unique in the 1.26.44 exe
-pattern = "41 57 41 56 56 57 53 48 81 EC 80 00 00 00 4C 89 CB 4C 89 C6"
+# 4. 1.26.70 added one more water arm (an extra `cmp byte [r14+0x28],5` and two more getDefaultBlockState calls)
+# 5. both _solidify calls sit in one 0x59a caller; the pattern is the first: `mov r8,rdi; mov r9,rsi; call;
+#    lea rsi,[rsp+X]; xor r12d,r12d; lea rdi,[rsp+X]` (unique in the 1.26.70 exe)
+# 6. identity: the 1.26.70 PDB has no public for it; its function symbol `LiquidBlockBase::_solidify` is at RVA
+#    0x9a7eb10 with the parameter list of the name
+# call site (unique)
+pattern = "E8 ? ? ? ? 48 8D 74 24 ? 45 31 E4 48 8D 7C 24"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z"
@@ -632,7 +730,8 @@ extra = 0
 #    node+0x18/+0x20, and returns the chunk only if byte [chunk+0xf0] >= 0xB (ChunkState::Loaded)
 # 3. its caller is LevelChunkSaveManagerProxy::getRandomChunk (~0x7b), reached from
 #    LevelChunkSaveManager::_findRandomChunkToSave, which loops up to 20 picks (`cmp r15d, 0x13`)
-# 4. confirm vs the old named DB
+# 4. identity: the 1.26.70 PDB public
+#    `?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z` is at RVA 0x37ba890
 pattern = "56 57 48 83 EC 28 48 89 D6 48 8B 91 80 00 00 00 48 85 D2 74 ? 48 89 CF 49 8B 00 48 8B 40 08 4C 89 C1 FF 15 ? ? ? ? 48 63 D0 48 8B 4F 78 48 8B 09 85 D2 78 ? 74 ?"
 
 [[signatures]]
@@ -649,6 +748,9 @@ extra = 0
 #    publishDeferredMapData, whose only caller is Level::_subTick; it emplaces into mMapData (this+0x70),
 #    tests mPreviewIncomplete (byte +0x19) before MapItem::renderBiomePreviewMap, and returns the
 #    inserted map, or null
+# 4. identity: the 1.26.70 PDB public
+#    `?_publishMapData@MapDataManager@@IEAAPEAVMapItemSavedData@@AEBUActorUniqueID@@V?$unique_ptr@VMapItemSavedData@@U?$default_delete@VMapItemSavedData@@@std@@@std@@@Z`
+#    is at RVA 0xe349a0
 # call site in MapDataManager::getMapSavedData (unique)
 pattern = "E8 ? ? ? ? 48 89 D9 48 89 FA 49 89 F0 E8 ? ? ? ? 48 8B 4C 24"
 rip_relative = true
@@ -659,12 +761,17 @@ name = "?compileCommand@MinecraftCommands@@QEAAPEAVCommand@@AEBVHashedString@@AE
 relative = false
 extra = 0
 # 1. locate run@Command first - it is string-locatable (see its entry, "commands.generic.disabled.editorLocked")
-# 2. find run@Command's xref call site inside MinecraftCommands::runCommand - a tiny function that compiles
-#    then runs: compileCommand(...) -> null-check -> CommandOutput ctor -> Command::run(cmd, ...)
-# 3. compileCommand is the FIRST call there; its returned Command* is the value that is null-checked and
-#    then passed to the run call
-# 4. confirm the callee vs the old named DB
-pattern = "E8 ? ? ? ? 48 85 C0 74 ? C7 45 ? 00 00 00 00 0F 57 C0 0F 11 45"
+# 2. since 1.26.70 Command::run's callers include a 0xf4 helper that builds the CommandOutput, calls run and
+#    tears down; that helper's caller MinecraftCommands::runCommand (0x7e) compiles then runs:
+#    compileCommand(...) -> null-check -> helper(cmd, origin)
+# 3. compileCommand is the FIRST call there: `call; test rax,rax; je; mov rdx,rax; mov r8,rsi; call helper`
+#    (unique in the 1.26.70 exe)
+# 4. cross-check: "Command response could not compile commands" sits in its other caller, which makes it the 2nd
+#    direct call
+# 5. identity: the 1.26.70 PDB public
+#    `?compileCommand@MinecraftCommands@@QEAAPEAVCommand@@AEBVHashedString@@AEAVCommandOrigin@@W4CurrentCmdVersion@@V?$function@$$A6AXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@std@@@Z`
+#    is at RVA 0xae0260
+pattern = "E8 ? ? ? ? 48 85 C0 74 ? 48 89 C2 49 89 F0 E8"
 rip_relative = true
 rip_offset = 1
 
@@ -675,9 +782,14 @@ extra = 0
 # 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 65 6E 65 72 69 63 2E 69 6E 76 61 6C 69 64 4F 72 69 67 69 6E 00"
 #    = "commands.generic.invalidOrigin\0" (unique)
 # 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 45 89 CF 4C 89 C3"
+# 3. the pattern is its call site in a 0x552 virtual (no direct callers) that unpacks the returned MCRESULT:
+#    `xor r9d,r9d; call; mov eax,[rbp+X]; mov edx,eax; mov ecx,eax; shr ecx,8` (unique in the 1.26.70 exe)
+# 4. identity: the 1.26.70 PDB public `?executeCommand@MinecraftCommands@@QEBA?AUMCRESULT@@AEAVCommandContext@@_N@Z`
+#    is at RVA 0xacfc30
+# call site (unique)
+pattern = "E8 ? ? ? ? 8B 85 ? ? ? ? 89 C2 89 C1 C1 E9"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?createPacket@MinecraftPackets@@SA?AV?$shared_ptr@VPacket@@@std@@W4MinecraftPacketIds@@@Z"
@@ -689,7 +801,8 @@ extra = 0
 # 2. xref the vtable to the bare default ctor ??0AvailableCommandsPacket@@QEAA@XZ
 # 3. the default ctor has ONE caller: make_packet<AvailableCommandsPacket>; make_packet has ONE caller:
 #    this function (the big MinecraftPacketIds -> packet factory)
-# 4. confirm vs the old named DB
+# 4. identity: the 1.26.70 PDB public
+#    `?createPacket@MinecraftPackets@@SA?AV?$shared_ptr@VPacket@@@std@@W4MinecraftPacketIds@@@Z` is at RVA 0x12c31f0
 pattern = "56 48 83 EC ? 48 89 CE 81 FA ? ? ? ? 77 ? 89 D0 48 8D 0D ? ? ? ? 48 63 04 81 48 01 C8 FF E0 0F 57 C0 0F 11 06 48 89 F0 48 83 C4 ? 5E C3 48 89 F1 E8 ? ? ? ? EB ? 48 89 F1 E8"
 
 [[signatures]]
@@ -699,10 +812,14 @@ extra = -16
 # 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0"; its xref is in
 #    MinecraftWorkerPool::createSingletons, which moves the first createWorkerPool result into this global
 #    (a Bedrock::NonOwnerPointer<WorkerPool>; the raw WorkerPool* sits at +0x10)
-# 2. take the read of that pointer in ChunkSource::checkAndLaunchChunkGenerationTasks, where the async pool's
-#    worker count (end - begin of the workers vector at +0x20/+0x28) sets the 2n / 6n task caps
+# 2. take the read of that pointer in ChunkSource::checkAndLaunchChunkGenerationTasks (12 callers, each passing
+#    dl = 0/1), where the async pool's worker count (end - begin of the workers vector at +0x20/+0x28) sets the
+#    2n / 6n task caps (`add ecx,ecx`, then `lea eax,[rcx+rcx*2]`); another reader has the same load and shr, so
+#    keep the `add ecx,ecx` (unique in the 1.26.70 exe)
 # 3. resolve the rip-relative load and subtract 16 to reach the NonOwnerPointer itself
-pattern = "48 8B 05 ? ? ? ? 4C 8B 60 28 4C 2B 60 20 49 C1 EC 03 45 01 E4 48 8B 46 40"
+# 4. identity: the 1.26.70 PDB data public `?ASYNC@MinecraftWorkerPool@@2V?$NonOwnerPointer@VWorkerPool@@@Bedrock@@A`
+#    (size 0x18) is at RVA 0xdf99b80, the resolved entry after the -16; the key is a plain `Class::member` data key
+pattern = "48 8B 05 ? ? ? ? 48 8B 48 ? 48 2B 48 ? 48 C1 E9 ? 01 C9 48 89 8D"
 rip_relative = true
 rip_offset = 3
 
@@ -712,11 +829,16 @@ relative = false
 extra = 0
 # 1. knockback is a Mob virtual (UEAA). Player derives from Mob, so Player's vtable carries Mob's slots -
 #    anchor it via teleportTo@Player ("3 Player teleportTo"), whose address is a slot in that vtable
-# 2. in the OLD named DB, read knockback's slot relative to teleportTo's (in 1.26.20 it is +0x3A0 above
-#    teleportTo's slot)
-# 3. read the same slot in the new vtable -> Mob::knockback (ServerPlayer::knockback is a 5-byte thunk to it)
-# function prologue (grown to unique)
-pattern = "55 41 57 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ?"
+# 2. in the 1.26.70 PDB Mob::knockback is slot 141 (+0x468) of the Mob vftable and of every Mob-derived vftable (Linux
+#    slot 142)
+# 3. read that slot in the Player vftable -> ServerPlayer::knockback, a 5-byte thunk to Mob::knockback
+# 4. the slot is not stable: Actor gained virtuals in 1.26.70, moving it from slot 136 to 141 in all 69 Mob-derived
+#    vftables (Linux 137 -> 142); count the vftables holding the candidate, it must be the same population
+# 5. confirm the body is 0x6b8 bytes in 1.26.65 and 1.26.70
+# 6. identity: the 1.26.70 PDB public `?knockback@Mob@@UEAAXPEAVActor@@MMMAEBUKnockbackParameters@@@Z` is at RVA
+#    0x28a9cd0
+# function prologue (grown to unique; the call site spans CC padding)
+pattern = "55 41 57 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD"
 
 [[signatures]]
 name = "?onNewIncomingConnection@NetworkSystem@@EEAA_NAEBVNetworkIdentifier@@$$QEAV?$shared_ptr@VNetworkPeer@@@std@@V?$optional@VWebKey@@@4@@Z"
@@ -726,9 +848,16 @@ extra = 0
 #    TaskGroup\0" (unique); its lone xref is in BatchedNetworkPeer's ctor, whose only caller is NetworkConnection's ctor
 # 2. NetworkConnection's ctor has two callers, onNewIncomingConnection and onNewOutgoingConnection; both sit in
 #    NetworkSystem's primary vtable right after the destructor, and incoming is the earlier slot
-# 3. confirm vs the old named DB: it walks mConnections comparing NetworkIdentifier before building the connection
+# 3. confirm the body: it walks mConnections comparing NetworkIdentifier before building the connection
 # 4. 1.26.60 gave the function a trailing 4th argument (r9)
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 70 ? ? ? ? 4C 89 4D 60"
+# 5. since 1.26.70 it carries its own name: find "6F 6E 4E 65 77 49 6E 63 6F 6D 69 6E 67 43 6F 6E 6E 65 63 74 69 6F 6E
+#    20 66 6F 72 20 7B 7D 00" = "onNewIncomingConnection for {}\0" (unique, one xref) and the marker
+#    "virtual NetworkSystem::onNewIncomingConnection"; it is slot 1 after the 0x2d dtor in both NetworkSystem vftables
+# 6. identity: the 1.26.70 PDB public
+#    `?onNewIncomingConnection@NetworkSystem@@EEAA_NAEBVNetworkIdentifier@@$$QEAV?$shared_ptr@VNetworkPeer@@@std@@V?$optional@VWebKey@@@4@@Z`
+#    is at RVA 0x12cee00
+# function prologue (virtual)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 4C 89 4D ? 4C 89 C7 48 89 55 ? 48 89 CE 4C 8B B9 ? ? ? ? 4C 8B A1"
 
 [[signatures]]
 name = "?tick@PistonBlockActor@@UEAAXAEAVBlockSource@@@Z"
@@ -737,19 +866,19 @@ extra = 0
 # 1. find the unique NBT key "LastProgress" (a PistonBlockActor serialization key); its lone data xref is
 #    a `lea` inside PistonBlockActor::load (the piston block-actor deserializer - reads Progress /
 #    LastProgress / State / NewState / Sticky / AttachedBlocks)
-# 2. load is a virtual: its address is a slot in the PistonBlockActor vtable (its other data xrefs are
-#    that vtable + the RTTI locator). DO NOT use a fixed slot offset - it drifted hard (load+0x40 in
+# 2. load is a virtual: its address is a slot in the PistonBlockActor vtable (its only .rdata reference;
+#    there is no RTTI locator). DO NOT use a fixed slot offset - it drifted hard (load+0x40 in
 #    1.26.20 -> load+0x108 in 1.26.32, base virtuals inserted between). Instead read the WHOLE primary
 #    vtable: base-class slots repeat one shared stub address, while PistonBlockActor's own overrides
 #    point into the piston code cluster (same neighbourhood as load). tick is the lone HUGE override
-#    (~0x141e, 0 direct callers = pure virtual); func_profile the override addrs and pick it by size
+#    (~0x140f on 1.26.70, 0 direct callers); func_profile the override addrs and pick it by size
 # 3. confirm tick by its body: piston state machine over PistonState 0/1/2/3, stepping this->mProgress
 #    (float member @ +0xB4) by +/-0.5 toward 1.0f (0x3F800000) / 0.0; the giveaway arm is
 #    `mState != Expanding(1) else { next = Expanded(2); if (mProgress < 1.0f) advance }`; builds a
 #    moving-block AABB from getFacingDir offsets and calls _moveCollidedEntities / _spawnBlocks
-# 4. confirm vs the old named DB (PistonBlockActor virtual, takes BlockSource&, returns void)
-# 5. skip the string route - the piston block ids are runtime-init HashedStrings (referenced only by block
+# 4. skip the string route - the piston block ids are runtime-init HashedStrings (referenced only by block
 #    registration as stack temps), so string -> global -> tick never connects; the vtable scan is the way
+# 5. identity: the 1.26.70 PDB public `?tick@PistonBlockActor@@UEAAXAEAVBlockSource@@@Z` is at RVA 0x6954990
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 66 0F 7F B5 B0 01 00 00"
 
@@ -766,9 +895,12 @@ extra = 0
 # 3. that payload ctor has exactly ONE caller - Player::completeUsingItem - which builds the packet from
 #    the in-use item's id and sends it via mPacketSender->sendToClient (it also fires
 #    ItemEventCoordinator::sendEvent and ends by calling Player::stopUsingItem)
-# 4. confirm vs the old named DB (Player member, no args, returns void)
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 48 89 CE 48 8D 91 ? ? ? ?"
+# 4. in 1.26.65 and 1.26.70 the payload ctor is inlined: completeUsingItem itself stores the packet vftable (the
+#    only non-packet-glue code xref of it) and has a single caller; 1.26.70 opens with a function-local-static
+#    TLS guard check
+# 5. identity: the 1.26.70 PDB public `?completeUsingItem@Player@@QEAAXXZ` is at RVA 0x171f730
+# function prologue (the sole call site sits behind a jmp and a call chain)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 CE 8B 05 ? ? ? ? 8B 0D ? ? ? ? 65 48 8B 14 25"
 
 [[signatures]]
 name = "?drop@Player@@UEAA_NAEBVItemStack@@_N@Z"
@@ -777,10 +909,10 @@ extra = 0
 # 1. drop is a Player virtual (UEAA). Anchor Player's vtable via a string-located Player virtual - e.g.
 #    teleportTo@Player ("3 Player teleportTo") or startSleepInBed; that function's address is a slot in
 #    Player's vtable (its data xref), which gives you the vtable
-# 2. in the OLD named DB, read drop's slot index relative to that anchor (in 1.26.20 drop's slot is +0x2F8
-#    / ~95 entries above teleportTo's, in both the Player and derived ServerPlayer vtables)
-# 3. read the same slot in the new DB's Player vtable -> drop@Player; virtual order barely drifts per version
-# 4. confirm vs the old named DB (the neighbouring slots should line up)
+# 2. drop is slot 115 (+0x398) of the 1.26.70 Player vtable and of the derived ServerPlayer vtable, 94 slots above
+#    teleportTo (slot 21); Linux slot 116
+# 3. read that slot in the Player vtable -> Player::drop
+# 4. identity: the 1.26.70 PDB public `?drop@Player@@UEAA_NAEBVItemStack@@_N@Z` is at RVA 0x1732370
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 89 CE 48 8B 89 ? ? ? ? 48 85 C9"
 
 [[signatures]]
@@ -790,16 +922,21 @@ extra = 0
 # 1. find bytes "31 20 73 74 61 72 74 53 6C 65 65 70 49 6E 42 65 64 00" = "1 startSleepInBed\0" (unique)
 # 2. its lone data xref (a validateBlockPos label arg) is a `lea` inside this function
 # 3. walk up to the prologue
+# 4. identity: the 1.26.70 PDB public `?startSleepInBed@Player@@UEAA?AW4BedSleepingResult@@AEBVBlockPos@@_NM@Z` is at
+#    RVA 0x1719650
 # function prologue
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 9D ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 45 ?"
 
 [[signatures]]
-name = "?executeFull@InventoryTransaction@@QEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z"
+name = "?handle@ComplexInventoryTransaction@@UEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z"
 relative = false
 extra = 0
 # 1. find the lambda vtable run of InventoryTransaction::getExecuteFunction (see executeWorldInteraction below)
-# 2. the vtable run has two data xrefs: a 14-byte stub and one giant function (~0x1375). The giant one is executeFull:
-#    rcx is the transaction, rdx the Player&, r8b is_sender_authority, and it walks the action map at this+0x50
+# 2. the vtable run has two data xrefs: a 14-byte stub and one 0x1375-byte function,
+#    ComplexInventoryTransaction::handle, into which InventoryTransaction::executeFull is inlined; rcx is the
+#    transaction, rdx the Player&, r8b is_sender_authority, and it walks the action map at this+0x50
+# 3. identity: the key is the real 1.26.70 name, the PDB public
+#    `?handle@ComplexInventoryTransaction@@UEBA?AW4InventoryTransactionError@@AEAVPlayer@@_N@Z` at RVA 0x2b00a20
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? 00 00 48 8D AC 24 80 00 00 00 0F 29 B5 ? ? 00 00 48 C7 85 ? ? 00 00 FE FF FF FF 44 89 C3 49 89 CD 48 89 55 ? 48 8B 8A ? ? 00 00"
 
 [[signatures]]
@@ -815,7 +952,8 @@ extra = 0
 #    `mov rax, [rax+148h]` / `call cs:__guard_dispatch_icall_fptr` / `test al, al` / `jz` - the early
 #    return for a player who is not sleeping), then loads the 3FE666663F19999Ah bounding-box immediate at
 #    +0E7h and reaches BedBlock::setOccupied / BedBlock::findWakeupPosition / BedBlockActor::stopSleepingOn
-# 5. cross-check the neighbourhood: startSleepInBed sits 1550h below it in the same TU
+# 5. cross-check the neighbourhood: startSleepInBed sits 14D0h below it in the same TU
+# 6. identity: the 1.26.70 PDB public `?stopSleepInBed@Player@@UEAAX_N0@Z` is at RVA 0x171ab20
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 45 ? FE FF FF FF 44 89 C7 89 D3 48 89 CE 48 8B 01 48 8B 80 ? ? ? ? FF 15"
 
@@ -831,7 +969,7 @@ extra = 0
 # 3. that ctor has exactly ONE caller - Player::take - which calls Actor::getRuntimeID on both the picker
 #    and the picked-up actor, builds the packet and sends it via the picked-up actor's block-source/level
 #    visitor (it also reads VanillaItemNames::Arrow and fires ActorEventCoordinator::sendEvent)
-# 4. confirm vs the old named DB (Player member, args (Actor&, int, int), returns bool)
+# 4. identity: the 1.26.70 PDB public `?take@Player@@QEAA_NAEAVActor@@HH@Z` is at RVA 0x172a6f0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 44 89 CB 48 89 D6 48 89 CF 48 8B 89 ? ? ? ?"
 
 [[signatures]]
@@ -841,29 +979,8 @@ extra = 0
 # 1. find bytes "33 20 50 6C 61 79 65 72 20 74 65 6C 65 70 6F 72 74 54 6F 00" = "3 Player teleportTo\0" (unique)
 # 2. its lone data xref (a validateVec3Position label arg) is a `lea` inside this function
 # 3. walk up to the prologue
+# 4. identity: the 1.26.70 PDB public `?teleportTo@Player@@UEAAXAEBVVec3@@_NHH1@Z` is at RVA 0x1717ef0
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD ? ? 00 00"
-
-[[signatures]]
-name = "?Send_Windows_Linux_360NoVDP@RNS2_Windows_Linux_360@RakNet@@KAHHPEAURNS2_SendParameters@2@PEBDI@Z"
-relative = false
-extra = 0
-# 1. search the ASCII bytes of "sendto failed with code %s (%i) for char %i and length %i for %s.\n"
-#    + a 00 terminator (unique)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? FE FF FF FF 48 89 D6 48 89 CB 48 8B 89 ? ? ? ? 48 85 C9 74"
-
-[[signatures]]
-name = "?peerStartup@RakPeerHelper@@QEAA?AW4StartupResult@RakNet@@PEAVRakPeerInterface@3@AEBUConnectionDefinition@@W4PeerPurpose@1@@Z"
-relative = false
-extra = 0
-# 1. find bytes "52 61 6B 50 65 65 72 48 65 6C 70 65 72 3A 3A 70 65 65 72 53 74 61 72 74 75 70 00"
-#    = "RakPeerHelper::peerStartup\0" (the function's own name as a log string; unique)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-pattern = "E8 ? ? ? ? 83 F8 ? 0F 92 C3"
-rip_relative = true
-rip_offset = 1
 
 [[signatures]]
 name = "?createSources@RepositoryFactory@@UEBA?AV?$shared_ptr@VRepositorySources@@@std@@AEBVIResourcePackRepository@@@Z"
@@ -871,16 +988,21 @@ relative = false
 extra = 0
 # 1. reach the ResourcePackRepository ctor via the unique string "Resource Repository Async Group" (the async TaskGroup
 #    name); its lone data xref is a `lea` inside that ctor
-# 2. in the ctor, when the supplied IRepositoryFactory arg is null, it `operator new(8)` a default RepositoryFactory,
-#    stores &RepositoryFactory::vftable into it (-> mFactory), then immediately makes a virtual call through that
-#    vtable's SLOT 1 to build the shared_ptr<RepositorySources> that becomes mSources - that callee is createSources
-# 3. take RepositoryFactory's 3-slot vtable (the lea right after operator new in the ctor): slot 0 = the deleting dtor
-#    (may show ICF-folded with an unrelated empty dtor), slot 1 = createSources, slot 2 = createIO@RepositoryFactory;
-#    slot 1 is the target
+# 2. in the ctor, when the supplied IRepositoryFactory arg is null, it allocates a default RepositoryFactory
+#    (1.26.65: 8 bytes; 1.26.70: 0x10 bytes through the allocator object, `mov edx,0x10; call [rax+8]`, with a
+#    byte member zeroed at +8), stores &RepositoryFactory::vftable into it (-> mFactory at +0x50), then
+#    immediately makes a virtual call through that vtable's SLOT 1 (`mov rax,[rax+8]`) to build the
+#    shared_ptr<RepositorySources> that becomes mSources - that callee is createSources
+# 3. take RepositoryFactory's 3-slot vtable (the lea right after the allocation in the ctor): slot 0 = the deleting
+#    dtor (0x23 bytes, may show ICF-folded with an unrelated empty dtor), slot 1 = createSources, slot 2 =
+#    createIO@RepositoryFactory (0x50 bytes); slot 1 is the target
 # 4. confirm by its body: lock_shared ServiceLocator<AppPlatform>, RepositorySourceOptions::create(repository,
-#    platform), then make_shared<RepositorySources>(options); confirm vs the old named DB
-# function prologue
-pattern = "55 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 C7 48 89 D6 48 8D 1D ? ? ? ? 48 89 D9 E8 ? ? ? ?"
+#    platform), then make_shared<RepositorySources>(options)
+# 5. identity: the 1.26.70 PDB public
+#    `?createSources@RepositoryFactory@@UEBA?AV?$shared_ptr@VRepositorySources@@@std@@AEBVIResourcePackRepository@@@Z`
+#    is at RVA 0x1480250
+# function prologue (virtual; grown past the ServiceLocator lock boilerplate to unique)
+pattern = "55 41 56 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 C3 48 89 D6 48 89 CF 4C 8D 35 ? ? ? ? 4C 89 F1 E8 ? ? ? ? F0 48 FF 05 ? ? ? ? 4C 89 F1 E8 ? ? ? ? 48 8B 05 ? ? ? ? 48 85 C0 74 ? 80 38"
 
 [[signatures]]
 name = "?_sendMessage@SayCommand@@CAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$optional@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@3@0AEBUCommandOriginIdentity@@AEAVLevel@@@Z"
@@ -890,7 +1012,8 @@ extra = 0
 #    (referenced here AND in SayCommand::execute)
 # 2. tell them apart (name-independent): the two are a caller/callee pair (execute calls this one), so the
 #    target is the *callee*, and the smaller of the two
-# 3. confirm by diffing both vs the old named DB
+# 3. identity: the 1.26.70 PDB has no public for it; its function symbol `SayCommand::_sendMessage` is at RVA
+#    0x39b23d0 with the parameter list of the name
 pattern = "48 89 74 24 20 48 8D 55 ? 48 89 F9 4D 89 E8 4C 8B 4D ? E8"
 rip_relative = true
 rip_offset = 20
@@ -903,7 +1026,9 @@ extra = 0
 #    = "Failed to resolve block \"\0" (unique); its xref is in ScriptBlockPermutation::resolve
 # 2. resolve builds the descriptor then tries to resolve it - createBlockDescriptor is the call taking the
 #    script block-name string + optional<map> states and returning a BlockDescriptor (above the error path)
-# 3. confirm the callee vs the old named DB
+# 3. identity: the 1.26.70 PDB public
+#    `?createBlockDescriptor@ScriptBlockUtils@ScriptModuleMinecraft@@YA?AVBlockDescriptor@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$optional@V?$unordered_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$variant@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$variant@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@2@@std@@@2@@std@@@5@@Z`
+#    is at RVA 0x63b85d0
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 48 89 55 ? 48 89 4D ? 4C 89 45"
 
@@ -916,6 +1041,8 @@ extra = 0
 # 2. walk up to the prologue. The arg-shuffle after the frame setup is codegen-volatile: 1.26.20 was
 #    4C89C3/4889D6/4889CF, 1.26.30 is 4C89C7/4989D4/4889CB - re-derive per version, else the pattern
 #    false-matches an unrelated function that kept the old shuffle (the 1.26.20 pattern hit sub @0x1F5ADE0)
+# 3. identity: the 1.26.70 PDB has no public for it; its function symbol `ServerNetworkHandler::_validateLoginPacket`
+#    is at RVA 0x11ed940 with the parameter list of the name
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 CE 4C 89 C7 49 89 D6 48 89 CB 48 8B 01"
 
@@ -929,7 +1056,9 @@ extra = 0
 #    itself
 # 2. disconnectClientWithMessage is the next handler this-call BELOW that log call (~0x56 down): it loads the handler
 #    this-ptr from a stack slot, sets rdx = the NetworkIdentifier and r9d = a DisconnectFailReason imm
-# 3. confirm vs the old named DB; the "(via command)" variant calls the neighbour 0xb74860 instead
+# 3. identity: the 1.26.70 PDB public
+#    `?disconnectClientWithMessage@ServerNetworkHandler@@QEAAXAEBVNetworkIdentifier@@W4SubClientId@@W4DisconnectFailReason@Connection@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$optional@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@7@@Z`
+#    is at RVA 0x11d8010
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 44 89 8D ? ? ? ? 45"
 
@@ -937,13 +1066,16 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? 
 name = "?initializeServer@ServerInstance@@QEAA?AUServerInitResult@ServerInitialization@@$$QEAUServerInstanceInitArguments@@@Z"
 relative = false
 extra = 0
-# 1. find bytes "53 65 72 76 65 72 49 6E 73 74 61 6E 63 65 20 54 68 72 65 61 64 00" = "ServerInstance Thread\0"
-#    (unique; prefer this message over the "ServerInstance::initializeServer" label, which byte-matches 5
-#    strings/lambda names and is only unique with its trailing 00)
-# 2. its lone data xref is a `lea` inside this function
-# 3. walk up to the prologue
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 B8 ? ? ? ? E8 ? ? ? ? 48 29 C4 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 C3 48 89 95 ? ? ? ?"
+# 1. find bytes "45 78 70 65 72 69 6D 65 6E 74 28 73 29 20 61 63 74 69 76 65 3A 20 7B 7D 00" = "Experiment(s)
+#    active: {}\0" (unique); "ServerInstance Thread\0" left this function in 1.26.70
+# 2. its lone data xref is a `lea` inside this function, which also holds the "ServerInstance::initializeServer - ..."
+#    check labels
+# 3. walk up to the .pdata start; this, the ServerInitResult sret (rdx) and the args (r8) are unchanged
+# 4. identity: the 1.26.70 PDB public
+#    `?initializeServer@ServerInstance@@QEAA?AUServerInitResult@ServerInitialization@@$$QEAUServerInstanceInitArguments@@@Z`
+#    is at RVA 0xd30370
+# function prologue (unique; the call site is longer)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 B8 ? ? ? ? E8 ? ? ? ? 48 29 C4 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4D 89 C5 48 89 95 ? ? ? ? 48 89 CF 49 8B 80"
 
 [[signatures]]
 name = "?tryGetKey@MinecraftServiceKeyManager@@QEBA?AV?$optional@VWebKey@@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z"
@@ -953,7 +1085,9 @@ extra = 0
 #    it is also called from nowhere else
 # 2. tryGetKey takes mDataMutex (this+0x170) shared, hashes the kid, looks it up in the mTrustedKeys hash map and copies
 #    the hit out as an optional<WebKey>
-# 3. confirm vs the old named DB
+# 3. identity: the 1.26.70 PDB public
+#    `?tryGetKey@MinecraftServiceKeyManager@@QEBA?AV?$optional@VWebKey@@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z`
+#    is at RVA 0x1c87b50
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 38 48 8D 6C 24 30 48 C7 45 00 FE FF FF FF 4C 89 C3 48 89 D6 48 89 CF 4C 8D A9 70 01 00 00"
 
@@ -963,8 +1097,15 @@ relative = false
 extra = 0
 # 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 70 6C 61 79 65 72 2E 30 00" = "minecraft:player.0\0" (unique)
 # 2. its data xrefs (both of them) are `lea`s inside this function
-# 3. walk up to the prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 40 ? ? ? ? 4C 89 C7 48 89 D6 49 89 CE"
+# 3. the pattern is its only call site: `lea r9,[rbp+X]; mov rdx,rbx; call; nop; test al,al; je;
+#    movzx r15d,byte [rbx+X]; mov rcx,rbx` (unique in the 1.26.70 exe)
+# 4. identity: the 1.26.70 PDB public
+#    `?tryToLoadPlayer@ServerNetworkHandler@@QEAA_NAEAVServerPlayer@@AEBVConnectionRequest@@AEBUPlayerAuthenticationInfo@@@Z`
+#    is at RVA 0x1202ed0
+# call site (unique)
+pattern = "E8 ? ? ? ? 90 84 C0 74 ? 44 0F B6 BB ? ? ? ? 48 89 D9"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?updateServerAnnouncement@ServerNetworkHandler@@QEAAXXZ"
@@ -977,9 +1118,16 @@ extra = 0
 # 3. alt route if that direct call is gone (it was removed in 1.26.32): locate serializeAvailableCommands
 #    (string-locatable); in its caller sendLoginMessageLocal, updateServerAnnouncement is the very FIRST
 #    call (just above _sendLevelData/_sendAdditionalLevelData)
-# 4. confirm vs the old named DB
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 80 B9 ? ? ? ? 01 0F 85 ? ? ? ? 48"
+# 4. in 1.26.65 and 1.26.70 it is the first big function after _onPlayerLeft's stub run (0x96, 0x42, six 0x3a);
+#    its head tests byte [this+0x398] == 1 and qword [this+0x3b8] != 0, then counts players (component hash
+#    0x85b93800); 1.26.70 outlined the MOTD formatting into a sole-caller helper
+# 5. the pattern is its call site in a 0x16a caller: `call; cmp byte [rip+X],0; jne; mov rcx,r14; call` (unique in the
+#    1.26.70 exe)
+# 6. identity: the 1.26.70 PDB public `?updateServerAnnouncement@ServerNetworkHandler@@QEAAXXZ` is at RVA 0x11e8a40
+# call site (unique)
+pattern = "E8 ? ? ? ? 80 3D ? ? ? ? ? 75 ? 4C 89 F1 E8"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z"
@@ -988,27 +1136,30 @@ extra = 0
 # 1. changeDimension is a ServerPlayer virtual (UEAA). Anchor the ServerPlayer vtable via an inherited
 #    string-located virtual - teleportTo@Player ("3 Player teleportTo") appears in it (ServerPlayer does
 #    not override teleportTo, so that slot points at Player::teleportTo); this gives you the vtable
-# 2. in the OLD named DB, read changeDimension's slot relative to teleportTo's (in 1.26.20 it is +0x220
-#    / ~68 entries above teleportTo's slot, i.e. between teleportTo and drop)
-# 3. read the same slot in the new DB's ServerPlayer vtable -> changeDimension@ServerPlayer
-# 4. confirm vs the old named DB (neighbouring slots should line up)
+# 2. changeDimension is slot 88 (+0x2c0) of the 1.26.70 ServerPlayer vtable (Linux slot 88), the slot after
+#    Actor::changeDimension at 87
+# 3. read that slot in the ServerPlayer vtable -> ServerPlayer::changeDimension
+# 4. identity: the 1.26.70 PDB has no public for it; its function symbol `ServerPlayer::changeDimension` is at RVA
+#    0x18420f0 with the parameter list of the name
 pattern = "55 56 57 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 89 D7 48 89 CE 48 8D 55 ? E8 ? ? ? ? 48 8B 86 ? ? ? ? 8B 48 ? 89 4D ? 48 8B 00 48 89 45 ? 8B 55 ? C7 45"
 
 [[signatures]]
 name = "??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z"
 relative = false
 extra = 0
-# 1. find bytes "73 63 6F 72 65 62 6F 61 72 64 00" = standalone "scoreboard\0" (unique) - the LevelStorage
-#    DB key _readFromLevelStorage loads. In 1.26.32 _readFromLevelStorage + deserialize@ServerScoreboard are
-#    inlined into the ctor, so this key now lives inside the ctor itself
-# 2. its data xrefs are the read path (this ctor), the write path (serialize/_writeToLevelStorage), and a
-#    /scoreboard command fn. The ctor is the one whose TOP calls the base Scoreboard::Scoreboard ctor, then
-#    `lea rax, <ServerScoreboard vtable>; mov [this], rax` (the vtable store), stores the LevelStorage* arg
-#    (+0x308) and wires the GameplayUserManager NonOwnerPointer (the r9/4th arg), before the inlined NBT
-#    read ("DisplayObjectives" / "LastUniqueID" / "dummy" default criteria)
-# 3. confirm vs the old named DB (ctor args: CommandSoftEnumRegistry, LevelStorage*, not_null<NonOwnerPointer<GameplayUserManager>>); caller_count 1 = ServerLevel::_initializeScoreboard. Size ballooned 0x3d4 -> 0x3032 from the inlining
-# function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 4D 40 4C 89 C6"
+# 1. find bytes "4C 61 73 74 55 6E 69 71 75 65 49 44 00" = "LastUniqueID\0" (unique, one xref in 1.26.65 and
+#    1.26.70); the standalone "scoreboard\0" key no longer has an xref in the ctor
+# 2. its xref is inside the ctor, which inlines the NBT read ("Entries" / "Objectives" / "DisplayObjectives" /
+#    "dummy" default criteria); its TOP calls the base Scoreboard::Scoreboard ctor, then
+#    `lea rax, <ServerScoreboard vtable>; mov [this], rax` (the vtable store) and allocates 0x50, after spilling
+#    r9 (the GameplayUserManager NonOwnerPointer) and keeping r8 (LevelStorage*) in rsi
+# 3. 1.26.70 outlined the per-objective/per-score NBT readers again (0x2b16 -> 0x108b bytes)
+# 4. its sole caller is ServerLevel::_initializeScoreboard (one direct call)
+# 5. identity: the 1.26.70 PDB public
+#    `??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z`
+#    is at RVA 0x8ce170
+# function prologue (unique; the sole call site is over 32 bytes)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
 
 [[signatures]]
 name = "?_updateChunkPublisherView@ServerPlayer@@MEAAXAEBVVec3@@M@Z"
@@ -1018,9 +1169,11 @@ extra = 0
 #    (dtor, make_packet, cereal/entt glue), this is the one that also calls ChunkViewSource::move
 # 2. confirm the body: look direction from the SIN table, then vtable +0x20 and +0x30 on the chunk build order policy at
 #    [[ChunkViewSource+0x28]+0x3b0], then the 16-block move check before ChunkViewSource::move
-# 3. in 1.26.60 the vtable slot (ServerPlayer, last) is a 444 B front half calling an outlined body that refs the packet
-#    vtable; take the slot, not the outlined body; preReplicationTick calls it through ServerPlayer vtable +0x7b0;
-#    confirm vs the old named DB
+# 3. in 1.26.60 the vtable slot (ServerPlayer, last) is a 444 B front half calling an outlined body that refs the
+#    packet vtable; take the slot, not the outlined body; it is slot 247 (+0x7b8) of the ServerPlayer vtable, right
+#    after _getSpawnChunkLimit at +0x7b0, and preReplicationTick calls it through ServerPlayer vtable +0x7b8
+# 4. identity: the 1.26.70 PDB has no public for it; its function symbol `ServerPlayer::_updateChunkPublisherView` is
+#    at RVA 0x1839970 with the parameter list of the name
 # function prologue
 pattern = "56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 0F 28 F2"
 
@@ -1034,7 +1187,11 @@ extra = 0
 # 3. confirm the body: it walks the texture vector at this+0x70 in 0x38-byte steps comparing cvtsi2ss bounds with
 #    the viewer distance, calls setTexturePath, then the virtual at +0x50 (calculateIsVisible) and
 #    `or byte ptr [rsi+0x88], 2`
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 49 89 D4 48 89 CE"
+# 4. slot 8 in 1.26.65 and 1.26.70; the 1.26.65 prologue matched three functions in 1.26.70, so it now runs to the
+#    first member loads (0x444 bytes in both)
+# 5. identity: the 1.26.70 PDB public `?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z` is at RVA 0x9e2720
+# function prologue (grown to unique)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 49 89 D4 48 89 CE 4C 8B 69 ? 48 8B 41"
 
 [[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"
@@ -1046,7 +1203,8 @@ extra = 0
 # 2. confirm: its only caller is ServerPlayer::normalTick, which passes r9b = (gamerule 17 == 1) and calls
 #    ServerLocatorBar::update next; the body compares that flag with byte [rcx+0x10] and calls the Level virtuals
 #    at +0x9F8 (getPlayerList) and +0x1F0 (fetchEntity)
-# 3. confirm vs the old named DB
+# 3. identity: the 1.26.70 PDB public `?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z` is
+#    at RVA 0x4682d70
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 49 89 D7 49 89 CC"
 
 [[signatures]]
@@ -1055,11 +1213,11 @@ relative = false
 extra = 0
 # 1. Level::updateWeather is a Level virtual; anchor the Level vtable via Level::tick (a resolved Level
 #    virtual) - Level::tick's address is a slot in the Level vtable
-# 2. in the OLD named DB Level::updateWeather's slot is +0x778 above Level::tick's; read the same slot in
-#    the new Level vtable -> Level::updateWeather, a 12-byte thunk (mov rcx,[rcx+<WeatherManager off>]; jmp)
+# 2. Level::updateWeather is slot 360 (+0xb40) of the 1.26.70 Level vtable (Linux slot 361), 0x780 above Level::tick
+#    at +0x3c0: a 12-byte thunk (mov rcx,[rcx+<WeatherManager off>]; jmp)
 # 3. its tail-jmp (E9) target is WeatherManager::updateWeather; walk to its prologue
-# 4. confirm vs the old named DB (neighbouring slots line up). The thunk's member offset (0x718 in 1.26.32)
-#    is a fragile fallback anchor - prefer the vtable slot, which cross-checks against the neighbours
+# 4. the thunk's member offset (0x718 in 1.26.32) is a fragile fallback anchor - prefer the vtable slot
+# 5. identity: the 1.26.70 PDB public `?updateWeather@WeatherManager@@QEAAXMHMH@Z` is at RVA 0x17c0c50
 # function prologue
 pattern = "55 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95"
 
@@ -1072,20 +1230,34 @@ extra = 0
 #    candidate pair, and its lone code xref sits ~0x286 (win) / ~0x175 (linux) into the function
 # 2. walk up to the function start - on linux take the .eh_frame FDE covering the xref, on windows the .pdata
 #    RUNTIME_FUNCTION; the prologue loads `this`, the Connection* arg and the IceSwitchReason int
-# 3. confirm vs the old named DB
-pattern = "48 8B C4 48 89 58 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC C0 09 00 00"
+# 3. webrtc was rebuilt for 1.26.70 (new vcpkg path, no /GS cookie), so its prologue changed wholesale; the
+#    pattern is the call site in the "Selected connection destroyed." function: `xor edx,edx; mov r8d,9; call;
+#    nop; mov rcx,[rsi+X]; mov rax,[rcx]; mov edx,9; call [rax+X]` (unique in the 1.26.70 exe)
+# 4. identity: the 1.26.70 PDB public
+#    `?SwitchSelectedConnectionInternal@P2PTransportChannel@webrtc@@AEAAXPEAVConnection@2@W4IceSwitchReason@2@@Z` is
+#    at RVA 0x4416e0
+# call site (unique)
+pattern = "E8 ? ? ? ? 90 48 8B 8E ? ? ? ? 48 8B 01 BA ? ? ? ? FF 50"
+rip_relative = true
+rip_offset = 1
 
 [[signatures]]
 name = "?ReceiveFromSignalingChannel@SimpleNetworkInterfaceImpl@NetherNet@@AEAAXUNetworkID@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4SignalingChannelId@2@@Z"
 relative = false
 extra = 0
-# 1. find bytes "72 65 63 65 69 76 65 64 20 73 69 67 6E 61 6C 20 66 72 6F 6D 20 5B 25 73 5D 3A 20 25 2E 2A 73"
-#    = "received signal from [%s]: %.*s" (unique); it is the first log line of the function and its lone
-#    code xref sits ~0x14c (win) / ~0x76 (linux) in
+# 1. find bytes "72 65 63 65 69 76 65 64 20 73 69 67 6E 61 6C 20 66 72 6F 6D 20 5B 7B 7D 5D 3A 20 7B 7D 00"
+#    = "received signal from [{}]: {}\0" (unique; 1.26.65 had the printf form "received signal from [%s]: %.*s");
+#    it is the first log line of the function and its lone code xref sits ~0x7c (win) / ~0x76 (linux) in
 # 2. walk up to the function start - .pdata RUNTIME_FUNCTION (win) / .eh_frame FDE (linux); the body
-#    parses the signal into a variant<ConnectRequest, ConnectResponse, ConnectError, CandidateAdd>
-# 3. confirm vs the old named DB
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 45 89 CF 4C 89 C6"
+#    parses the signal into a variant<ConnectRequest, ConnectResponse, ConnectError, CandidateAdd> (the
+#    signal-type parse is an outlined callee since 1.26.70)
+# 3. cross-check: its two callers are 0x83 / 0x7c lambdas passing r9d = 0 / 1, and it reads the string_view
+#    through r8 (16-byte movups); the 1.26.65 prologue hit a webrtc ICE-candidate parser in 1.26.70
+# 4. identity: the 1.26.70 PDB has no public for it; its function symbol
+#    `NetherNet::SimpleNetworkInterfaceImpl::ReceiveFromSignalingChannel` is at RVA 0x167d800 with the parameter list
+#    of the name
+# function prologue (both call sites are security-cookie epilogues)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 44 89 CE 4D 89 C6 48 89 D3 48 89 CF 4C 8D BD ? ? ? ? 48 89 D1"
 
 [[signatures]]
 name = "?SendLanBroadcastResponse@LanThreadManager@NetherNet@@UEAAXAEBVSocketAddress@webrtc@@UNetworkID@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
@@ -1096,9 +1268,9 @@ extra = 0
 #    getLanDiscovery() and the ILanDiscovery virtual at [vtable+0x30]
 # 2. that slot 6 of the LanThreadManager ILanDiscovery vtable is SendLanBroadcastResponse (win) / a thunk that adjusts
 #    `this` and jumps to it (linux, secondary vtable of `N9NetherNet16LanThreadManagerE`)
-# 3. 1.26.60 moved the NetworkID.cpp assert strings out of this function; confirm by vtable slot 6 and by the
-#    neighbouring slots matching the old ones by size
-# 4. confirm vs the old named DB
+# 3. 1.26.60 moved the NetworkID.cpp assert strings out of this function; confirm by vtable slot 6
+# 4. identity: the 1.26.70 PDB has no public for it; its function symbol
+#    `NetherNet::LanThreadManager::SendLanBroadcastResponse` is at RVA 0x1670860 with the parameter list of the name
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4D 89 C7 48 89 D6"
 
 [[signatures]]
@@ -1106,16 +1278,20 @@ pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? 
 name = "?createTransportInterface@TransportFactoryImpl@NetherNet@@QEAAPEAVINetherNetTransportInterface@2@AEBUNetworkID@2@AEBUTransportConfiguration@2@PEAVINetherNetTransportInterfaceCallbacks@2@@Z"
 relative = false
 extra = 0
-# 1. find bytes "4E 65 74 68 65 72 4E 65 74 54 72 61 6E 73 70 6F 72 74 46 61 63 74 6F 72 79 2E 63 70 70"
-#    = "NetherNetTransportFactory.cpp" (unique); its xrefs sit inside
-#    NetherNetTransportFactory::createTransport, which fills a TransportConfiguration on the stack
-#    (signaling channel variant, udp min/max, the hard-coded false at +0xc48) and hands it to the factory
+# 1. find bytes "66 C7 85 ? ? ? ? 7F 1D 48 C7 85 ? ? ? ? D0 07 00 00" = `mov word [rbp+d], 0x1d7f; mov qword
+#    [rbp+d+4], 0x7d0`, the default UDP port pair; one site on 1.26.70 and on 1.26.65 by a whole-.text scan, in
+#    NetherNetTransportFactory::createTransport, which fills a TransportConfiguration on the stack from rbp+0xc70
+#    (1.26.70) and hands it to the factory; the "NetherNetTransportFactory.cpp" literal is absent from both builds
 # 2. createTransport has exactly one call that returns the INetherNetTransportInterface* it wraps in the
-#    unique_ptr it returns - that call target is CreateNetherNetTransportInterface (0x13d bytes)
+#    unique_ptr it returns - that call target is CreateNetherNetTransportInterface (0x130 bytes on 1.26.65 and
+#    1.26.70)
 # 3. CreateNetherNetTransportInterface only forwards: it runs the getGlobalFactory magic static, locks
-#    GLOBAL_FACTORY.mMutex, and makes a single virtual call through mFactory at vtable+0x28 (slot 5),
+#    GLOBAL_FACTORY.mMutex, and makes a single virtual call through mFactory at vtable+0x20 (slot 4),
 #    passing localID/configuration/pCallbacks straight through - that target is createTransportInterface
 # 4. confirm: four args with `this`, a mutex around a map find on the NetworkID that bumps mRef and
-#    returns impl+0x48 on a hit, and on a miss allocates 0x2b8 and runs the SimpleNetworkInterfaceImpl
-#    ctor with the configuration
+#    returns impl+0x48 on a hit, and on a miss allocates 0x348 and runs the SimpleNetworkInterfaceImpl
+#    ctor with the configuration; the pattern is unique on 1.26.70 by a whole-.text scan at the .pdata start
+# 5. identity: key-documented as the comment above the name says; the 1.26.70 PDB function symbol at RVA 0x6ef13f0
+#    (size 0x2e4) is `NetherNet::`anonymous namespace'::TransportFactoryImpl::createTransportInterface`, whose mangled
+#    form carries a `?A0x<hash>` scope that the key lacks
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 4C 89 CB 4D 89 C7 48 89 D6"

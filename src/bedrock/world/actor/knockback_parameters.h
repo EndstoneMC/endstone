@@ -18,10 +18,14 @@
 
 #include "bedrock/core/math/vec2.h"
 
+namespace SharedTypes {
 enum class ExtraKnockbackApproach : std::uint8_t {
     ReapplyDefault = 0,
     MultiplyReduced = 1,
 };
+}  // namespace SharedTypes
+
+using ExtraKnockbackApproach = SharedTypes::ExtraKnockbackApproach;  // Endstone
 
 struct KnockbackParameters {
     Vec2 power;

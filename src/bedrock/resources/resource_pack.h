@@ -29,7 +29,7 @@
 
 class ResourcePack {
 public:
-    [[nodiscard]] PackManifest &getManifest() const;
+    [[nodiscard]] const PackManifest &getManifest() const;
 
 private:
     struct Impl {

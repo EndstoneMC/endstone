@@ -27,7 +27,7 @@ public:
 
 private:
     static const std::size_t MAX_CHILDREN = 8;
-    std::thread::id assigned_id_;
+    std::thread::id thread_id_;
     AssignedThread *children_[MAX_CHILDREN];
     std::atomic<std::size_t> child_count_;
 };

@@ -17,24 +17,24 @@
 #include "bedrock/entity/gamerefs_entity/entity_context.h"
 #include "bedrock/entity/gamerefs_entity/entity_registry.h"
 
-StrictEntityContext::StrictEntityContext() : entity_id_(entt::null), registry_id_(0) {}
+StrictEntityContext::StrictEntityContext() : entity_(entt::null), registry_id_(0) {}
 
 StrictEntityContext::StrictEntityContext(const EntityRegistry &registry, EntityId entity)
-    : entity_id_(entity), registry_id_(registry.id_)
+    : entity_(entity), registry_id_(registry.id_)
 {
 }
 
 StrictEntityContext::StrictEntityContext(const EntityContext &entity)
-    : entity_id_(entity.entity_), registry_id_(entity.registry_.id_)
+    : entity_(entity.entity_), registry_id_(entity.registry_.id_)
 {
 }
 
 StrictEntityContext::StrictEntityContext(const StrictEntityContext &) = default;
 
 StrictEntityContext::StrictEntityContext(StrictEntityContext &&other)
-    : entity_id_(other.entity_id_), registry_id_(other.registry_id_)
+    : entity_(other.entity_), registry_id_(other.registry_id_)
 {
-    other.entity_id_ = entt::null;
+    other.entity_ = entt::null;
     other.registry_id_ = 0;
 }
 
@@ -45,8 +45,8 @@ StrictEntityContext &StrictEntityContext::operator=(const StrictEntityContext &)
 StrictEntityContext &StrictEntityContext::operator=(StrictEntityContext &&other)
 {
     if (this != &other) {
-        entity_id_ = other.entity_id_;
-        other.entity_id_ = entt::null;
+        entity_ = other.entity_;
+        other.entity_ = entt::null;
         registry_id_ = other.registry_id_;
         other.registry_id_ = 0;
     }
@@ -55,7 +55,7 @@ StrictEntityContext &StrictEntityContext::operator=(StrictEntityContext &&other)
 
 bool StrictEntityContext::operator==(const StrictEntityContext &other) const
 {
-    return entt::to_integral(entity_id_) == entt::to_integral(other.entity_id_) && registry_id_ == other.registry_id_;
+    return entt::to_integral(entity_) == entt::to_integral(other.entity_) && registry_id_ == other.registry_id_;
 }
 
 bool StrictEntityContext::operator!=(const StrictEntityContext &other) const

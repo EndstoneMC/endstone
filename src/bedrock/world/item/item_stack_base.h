@@ -32,7 +32,7 @@ class CompoundTag;
 class ItemStackBase {
 protected:
     ItemStackBase();
-    explicit ItemStackBase(const BlockType &block, int count = 1);
+    explicit ItemStackBase(const Block &block, int count, const CompoundTag *user_data);
     explicit ItemStackBase(std::string_view name, int count = 1, int aux_value = 0,
                            CompoundTag const *user_data = nullptr);
     explicit ItemStackBase(Item const &item, int count = 1, int aux_value = 0, CompoundTag const *user_data = nullptr);
@@ -41,9 +41,9 @@ protected:
 
 public:
     virtual ~ItemStackBase();
-    virtual void reinit(Item const &, int, int);
-    virtual void reinit(BlockType const &, int);
-    virtual void reinit(std::string_view name, int count, int aux_value);
+    virtual void reinit(Item const &, int, int) = 0;
+    virtual void reinit(Block const &, int) = 0;
+    virtual void reinit(std::string_view name, int count, int aux_value) = 0;
     [[nodiscard]] ItemDescriptor getDescriptor() const;
     virtual void setNull(std::optional<std::string>);
     [[nodiscard]] virtual explicit operator bool() const;
@@ -115,7 +115,7 @@ protected:
     std::uint8_t count_{0};                            // +34
 
 private:
-    bool valid_deprecated_{true};  // +35
+    bool valid_deprecated_see_comment_{true};
     bool _setItem(int id, bool do_remap);
 
 protected:

@@ -17,6 +17,8 @@
 #include "bedrock/core/math/vec3.h"
 #include "bedrock/nbt/compound_tag.h"
 #include "bedrock/util/rotation_command_utils.h"
+#include "bedrock/world/level/dimension/vanilla_dimensions.h"
+#include "bedrock/world/level/dimension_change_source.h"
 
 class ChangeDimensionRequest {
 public:
@@ -27,17 +29,19 @@ public:
     };
     ChangeDimensionRequest() = default;
     ChangeDimensionRequest(DimensionType from_id, DimensionType to_id, Vec3 from_location, Vec3 to_location,
-                           bool use_portal, bool respawn)
-        : from_dimension(from_id), to_dimension(to_id), from_position(from_location), to_position(to_location),
-          use_portal(use_portal), respawn(respawn)
+                           bool calculate_portal_position, bool respawn, DimensionChangeSource change_source)
+        : from_dimension_id(from_id), to_dimension_id(to_id), from_location(from_location), to_location(to_location),
+          calculate_portal_position(calculate_portal_position), respawn(respawn), change_source(change_source)
     {
     }
+
     State state = State::PrepareRegion;
-    DimensionType from_dimension;
-    DimensionType to_dimension;
-    Vec3 from_position;
-    Vec3 to_position;
-    bool use_portal;
-    bool respawn;
+    DimensionType from_dimension_id = VanillaDimensions::Undefined;
+    DimensionType to_dimension_id = VanillaDimensions::Undefined;
+    Vec3 from_location{0.0F, 0.0F, 0.0F};
+    Vec3 to_location{0.0F, 0.0F, 0.0F};
+    bool calculate_portal_position = false;
+    bool respawn = false;
+    DimensionChangeSource change_source = DimensionChangeSource::Unknown;
     std::unique_ptr<CompoundTag> agent_tag = nullptr;
 };

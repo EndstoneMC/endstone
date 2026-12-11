@@ -36,7 +36,7 @@ void NetworkSystem::closeConnection(const NetworkIdentifier &id, const Connectio
     getRemoteConnector()->closeNetworkConnection(id);
 }
 
-NetworkPeer *NetworkSystem::getPeerForUser(const NetworkIdentifier &id) const
+NetworkPeer *NetworkSystem::getPeerForUser(const NetworkIdentifier &id)
 {
     const auto *connection = _getConnectionFromId(id);
     if (!connection || connection->shouldCloseConnection()) {
@@ -74,19 +74,4 @@ void NetworkSystem::setCloseConnection(const NetworkIdentifier &id,
         connection->should_close_connection_reason_ = close_connection_reason;
         connection->closed_time = std::chrono::steady_clock::now();
     }
-}
-
-void NetworkSystem::_sendInternal(const NetworkIdentifier &id, const Packet &packet, const std::string &data)
-{
-    const auto *connection = _getConnectionFromId(id);
-    if (!connection || connection->shouldCloseConnection()) {
-        return;
-    }
-    if (!connection->peer) {
-        return;
-    }
-    if (packet_observer_) {
-        packet_observer_->packetSentTo(id, packet, data.size());
-    }
-    connection->peer->sendPacket(data, packet.getReliability(), packet.getCompressible());
 }

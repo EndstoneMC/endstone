@@ -21,7 +21,8 @@ class Mob;
 class HealthAttributeDelegate : public AttributeInstanceDelegate {
 public:
     HealthAttributeDelegate(const AttributeInstance &, Mob *);
-    std::optional<float> change(float old_value, float new_value, const AttributeBuff &buff) override;
+    std::optional<float> change(float old_value, float new_value, const AttributeBuff &buff,
+                                const AttributeModificationContext &context) override;
 
 private:
     std::int32_t tick_counter_;

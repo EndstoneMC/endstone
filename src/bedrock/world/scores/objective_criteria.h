@@ -27,12 +27,12 @@ public:
 
     [[nodiscard]] const std::string &getName() const { return name_; }
 
-    [[nodiscard]] bool isReadOnly() const { return is_read_only_; }
+    [[nodiscard]] bool isReadOnly() const { return read_only_; }
 
     [[nodiscard]] ObjectiveRenderType getRenderType() const { return render_type_; }
 
 private:
     const std::string name_;
-    const bool is_read_only_;
+    const bool read_only_;
     const ObjectiveRenderType render_type_;
 };

@@ -234,7 +234,7 @@ int Player::getPlayerLevel() const
 {
     const auto *instance = getAttribute("minecraft:player.level");
     if (!instance) {
-        throw std::runtime_error("Attribute not found by name: minecraft:player.level");
+        return 0;
     }
     return static_cast<int>(instance->getCurrentValue());
 }
@@ -243,12 +243,12 @@ float Player::getLevelProgress() const
 {
     const auto *instance = getAttribute("minecraft:player.experience");
     if (!instance) {
-        throw std::runtime_error("Attribute not found by name: minecraft:player.experience");
+        return 0.0f;
     }
     return instance->getCurrentValue();
 }
 
-int Player::getXpNeededForLevelRange(int start, int end)
+std::uint32_t Player::getXpNeededForLevelRange(int start, int end) const
 {
     auto xp = 0;
     auto current = start;

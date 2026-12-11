@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -41,9 +42,9 @@ public:
     virtual void setCustomName(const Bedrock::Safety::RedactableString &) = 0;
     [[nodiscard]] virtual bool isCustomNameSaved() const = 0;
     [[nodiscard]] virtual Bedrock::Safety::RedactableString getDisplayName() const = 0;
-    [[nodiscard]] virtual bool hasFilteredNameTag() const = 0;
+    [[nodiscard]] virtual bool hasFilteredNameTag(std::uint32_t) const = 0;
     [[nodiscard]] virtual std::string getFilteredNameTag() const = 0;
-    virtual void setFilteredNameTag(const std::string &) = 0;
+    virtual void setFilteredNameTag(const std::string &, std::uint32_t) = 0;
     [[nodiscard]] virtual std::vector<std::string> getUgcStrings(const CompoundTag &) const = 0;
     [[nodiscard]] virtual std::vector<std::string> getFilteredUgcStrings(const CompoundTag &) const = 0;
     virtual void setUgcStrings(CompoundTag &, const std::vector<std::string> &) const = 0;
@@ -139,9 +140,9 @@ public:
     void setCustomName(const Bedrock::Safety::RedactableString &) override;
     [[nodiscard]] bool isCustomNameSaved() const override;
     [[nodiscard]] Bedrock::Safety::RedactableString getDisplayName() const override;
-    [[nodiscard]] bool hasFilteredNameTag() const override;
+    [[nodiscard]] bool hasFilteredNameTag(std::uint32_t) const override;
     [[nodiscard]] std::string getFilteredNameTag() const override;
-    void setFilteredNameTag(const std::string &) override;
+    void setFilteredNameTag(const std::string &, std::uint32_t) override;
     [[nodiscard]] std::vector<std::string> getUgcStrings(const CompoundTag &) const override;
     [[nodiscard]] std::vector<std::string> getFilteredUgcStrings(const CompoundTag &) const override;
     void setUgcStrings(CompoundTag &, const std::vector<std::string> &) const override;
@@ -170,4 +171,5 @@ protected:
     ActorTerrainInterlockData terrain_interlock_data_;  // +120
     Bedrock::Safety::RedactableString custom_name_;     // +144
     std::string filtered_custom_name_;                  // +216
+    std::uint32_t filtered_custom_name_revision_;
 };

@@ -45,6 +45,7 @@
 #include "bedrock/network/nethernet_connector.h"
 #include "bedrock/network/packet/remove_objective_packet.h"
 #include "bedrock/network/server_network_handler.h"
+#include "bedrock/network/server_network_handler_dependencies.h"
 #include "bedrock/platform/threading/assigned_thread.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/server/server_map_data_manager.h"
@@ -294,24 +295,6 @@ void EndstoneServer::init(ServerInstance &server_instance)
     }
 }
 
-// #blameMojang - MCPE-240610: BDS skips the server advertisement when the level's LANBroadcast flag is off,
-// leaving RakNet's offline ping response empty. Clients refuse to start the handshake without a valid pong.
-void EndstoneServer::fixServerAnnouncement()
-{
-    const auto handler = getServer().getMinecraft()->getServerNetworkHandler();
-    if (!handler || isUsingNetherNet() || !handler->server_name_.empty()) {
-        return;
-    }
-
-    auto server_name = getServer().server_name_;
-    if (server_name.empty()) {
-        server_name = "Endstone Server";
-    }
-
-    handler->server_name_ = server_name;
-    handler->updateServerAnnouncement();
-}
-
 void EndstoneServer::setLevel(::Level &level)
 {
     if (level_) {
@@ -328,12 +311,15 @@ void EndstoneServer::setLevel(::Level &level)
     (void)dispatchCommand(getCommandSender(), "reloadpacketlimitconfig");
 
     // prevent BDS from sending these messages by default - we allow plugin to override these messages
-    auto &text_settings =
-        const_cast<ServerTextSettingsBitset &>(server_instance_->getServerTextSettings()->getEnabledServerTextEvents());
-    text_settings_ = text_settings;
-    text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
-    text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
-    level._getPlayerDeathManager()->sender_.reset();  // player death
+    if (const auto &text_settings_owner =
+            server_instance_->getMinecraft()->getServerNetworkHandler()->impl_->dependencies.text_settings;
+        text_settings_owner) {
+        auto &text_settings = const_cast<ServerTextSettingsBitset &>(text_settings_owner->getEnabledServerTextEvents());
+        text_settings_ = text_settings;
+        text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
+        text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
+    }
+    level._getPlayerDeathManager()->packet_sender_.reset();  // player death
 
     // #blameMojang - MapItemSavedData tracks players for map updates but never cleans up on disconnect.
     // Each stale tracker pins a 256x256 chunk area in memory. Players come and go, memory only goes up.
@@ -381,7 +367,6 @@ void EndstoneServer::setLevel(::Level &level)
                               },
                               Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
 
-    fixServerAnnouncement();
     enablePlugins(PluginLoadOrder::PostWorld);
     ServerLoadEvent event{ServerLoadEvent::LoadType::Startup};
     getPluginManager().callEvent(event);
@@ -499,7 +484,7 @@ void EndstoneServer::loadResourcePacks()
     for (auto &pack_instance : pack_instances) {
         const auto &manifest = pack_instance.getManifest();
         const bool encrypted = content_keys_.contains(manifest.getIdentity());
-        getLogger().info("Loading resource pack {} v{}{}", manifest.getName(),
+        getLogger().info("Loading resource pack {} v{}{}", manifest.getNameRaw(),
                          manifest.getIdentity().version.asString(),
                          encrypted ? ColorFormat::Green + " [encrypted]" : "");
         level_stack.stack.push_back(std::move(pack_instance));
@@ -695,20 +680,12 @@ Player *EndstoneServer::getPlayer(std::string name) const
 
 int EndstoneServer::getPort() const
 {
-    if (isUsingNetherNet()) {
-        return getSignalingPort();
-    }
-    const auto port = getRemoteConnector().getIPv4Port();
-    return port == 0xffff ? 0 : port;
+    return getSignalingPort();
 }
 
 int EndstoneServer::getPortV6() const
 {
-    if (isUsingNetherNet()) {
-        return getSignalingPort();
-    }
-    const auto port = getRemoteConnector().getIPv6Port();
-    return port == 0xffff ? 0 : port;
+    return getSignalingPort();
 }
 
 bool EndstoneServer::getOnlineMode() const
@@ -1091,11 +1068,6 @@ ServerInstance &EndstoneServer::getServer() const
 RemoteConnector &EndstoneServer::getRemoteConnector() const
 {
     return *getServer().getMinecraft()->getServerNetworkHandler()->network_.getRemoteConnector();
-}
-
-RakNetConnector &EndstoneServer::getRakNetConnector() const
-{
-    return static_cast<RakNetConnector &>(getRemoteConnector());
 }
 
 bool EndstoneServer::isUsingNetherNet() const

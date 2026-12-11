@@ -22,5 +22,6 @@ enum class InputMode : unsigned int {
     Touch = 2,
     GamePad = 3,
     MotionController_Deprecated = 4,
-    Count = 5,
+    GamePadAndMouse = 5,
+    Count = 6,
 };

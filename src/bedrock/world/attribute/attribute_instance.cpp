@@ -33,7 +33,7 @@ float AttributeInstance::getMinValue() const
 
 float AttributeInstance::getDefaultValue(int operand) const
 {
-    if (operand <= 2) {
+    if (static_cast<unsigned>(operand) <= 2) {
         return default_values_[operand];
     }
     return 0.0;
@@ -41,7 +41,7 @@ float AttributeInstance::getDefaultValue(int operand) const
 
 void AttributeInstance::setDefaultValue(float default_value, int operand, AttributeModificationContext context)
 {
-    if (operand <= 2 && default_values_[operand] != default_value) {
+    if (static_cast<unsigned>(operand) <= 2 && default_values_[operand] != default_value) {
         default_values_[operand] = default_value;
         current_values_[operand] = default_value;
         _setDirty(context);
@@ -64,6 +64,9 @@ float AttributeInstance::getCurrentValue() const
 void AttributeInstance::setMaxValue(float max, AttributeModificationContext context)
 {
     current_max_value_ = max;
+    default_max_value_ = max;
+    current_value_ =
+        max < current_value_ ? max : (current_value_ > current_min_value_ ? current_value_ : current_min_value_);
     _setDirty(context);
 }
 

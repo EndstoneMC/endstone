@@ -14,6 +14,11 @@
 
 #include "bedrock/network/network_identifier.h"
 
+#ifndef _WIN32
+#include <arpa/inet.h>
+#endif
+
+#include <cstring>
 #include <string>
 
 std::string NetworkIdentifier::getAddress() const
@@ -59,7 +64,7 @@ bool NetworkIdentifier::equalsTypeData(const NetworkIdentifier &other) const
 {
     switch (type) {
     case Type::RakNet:
-        return guid == other.guid;
+        return guid.g == other.guid.g;
     case Type::Address:
         return sock.addr4.sin_port == other.sock.addr4.sin_port &&
                sock.addr4.sin_addr.s_addr == other.sock.addr4.sin_addr.s_addr;

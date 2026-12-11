@@ -26,13 +26,13 @@ struct ClientboundMapItemDataPacketPayload {
         Creation = 8,
     };
 
-    ActorUniqueID map_id;                                     // +0
-    Type type;                                                // +8
-    uint8_t dimension;                                        // +12
-    bool locked;                                              // +13
-    BlockPos map_origin;                                      // +16
-    std::vector<ActorUniqueID> map_ids;                       // +32, only filled on the creation path
-    int8_t scale;                                             // +56
+    ActorUniqueID map_id;
+    Type type;
+    uint8_t dimension;
+    bool locked;
+    BlockPos map_origin;
+    std::vector<ActorUniqueID> creation_map_ids;
+    int8_t scale;
     std::vector<MapItemTrackedActor::UniqueId> unique_ids;    // +64
     std::vector<std::shared_ptr<MapDecoration>> decorations;  // +88
     int width;                                                // +112
@@ -40,23 +40,25 @@ struct ClientboundMapItemDataPacketPayload {
     int start_x;                                              // +120
     int start_y;                                              // +124
     std::vector<unsigned int> map_pixels;                     // +128
+
+    ActorUniqueID getMapId() const { return map_id; }
+    DimensionType getDimensionId() const { return DimensionType(dimension); }
 };
 BEDROCK_STATIC_ASSERT_SIZE(ClientboundMapItemDataPacketPayload, 152, 152);
 
 class ClientboundMapItemDataPacket : public Packet {
 public:
+    // Endstone
     using Type = ClientboundMapItemDataPacketPayload::Type;
 
     ClientboundMapItemDataPacket();
-    ActorUniqueID getMapId() const { return payload.map_id; }
-    DimensionType getDimensionId() const { return DimensionType(payload.dimension); }
 
-    // protected: ENDSTONE: protected -> public
     ClientboundMapItemDataPacketPayload payload;                          // +48
     SerializationMode serialization_mode{SerializationMode::CerealOnly};  // +200
 };
 BEDROCK_STATIC_ASSERT_SIZE(ClientboundMapItemDataPacket, 208, 208);
 
+// Endstone
 inline ClientboundMapItemDataPacket::Type operator|(ClientboundMapItemDataPacket::Type a,
                                                     ClientboundMapItemDataPacket::Type b)
 {

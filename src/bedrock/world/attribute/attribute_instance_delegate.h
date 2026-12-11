@@ -14,8 +14,13 @@
 
 #pragma once
 
+#include <optional>
+
 #include "bedrock/forward.h"
+#include "bedrock/world/attribute/attribute_buff.h"
+#include "bedrock/world/attribute/attribute_instance.h"
 #include "bedrock/world/attribute/attribute_instance_handle.h"
+#include "bedrock/world/attribute/mutable_attribute_with_context.h"
 
 class AttributeInstanceDelegate {
 public:
@@ -23,8 +28,8 @@ public:
     virtual ~AttributeInstanceDelegate() = default;
     virtual void tick(AttributeInstance &, AttributeModificationContext &) = 0;
     virtual void notify(AttributeMessageType, AttributeModificationContext &) = 0;
-    virtual bool willChange(float, float, const AttributeBuff &) = 0;
-    virtual std::optional<float> change(float, float, const AttributeBuff &) = 0;
+    virtual bool willChange(float, float, const AttributeBuff &, const AttributeModificationContext &) = 0;
+    virtual std::optional<float> change(float, float, const AttributeBuff &, const AttributeModificationContext &) = 0;
     [[nodiscard]] virtual float getBuffValueWithModifiers(const AttributeBuff &) const = 0;
 
 protected:
@@ -34,4 +39,4 @@ protected:
 private:
     AttributeInstanceHandle attribute_handle_;
 };
-static_assert(sizeof(AttributeInstanceDelegate) == 16);
+BEDROCK_STATIC_ASSERT_SIZE(AttributeInstanceDelegate, 16, 16);

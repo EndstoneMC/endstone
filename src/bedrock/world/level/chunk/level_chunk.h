@@ -14,25 +14,29 @@
 
 #pragma once
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
+#include <unordered_set>
 #include <vector>
 
 #include "bedrock/bedrock.h"
-#include "bedrock/core/utility/buffer_span.h"
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/platform/threading/mutex_details.h"
 #include "bedrock/platform/threading/spin_lock.h"
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/chunk/chunk_state.h"
+#include "bedrock/world/level/chunk/level_chunk_block_actor_storage.h"
 #include "bedrock/world/level/chunk/neighbor_changed_queue.h"
 #include "bedrock/world/level/chunk/sub_chunk.h"
 #include "bedrock/world/level/chunk_pos.h"
+#include "bedrock/world/level/notifications/level_chunk_environment_attribute_notifications.h"
 #include "bedrock/world/level/tick.h"
 
 class BlockSource;
-class Level;
+class ILevel;
 class Dimension;
 class ChunkSource;
 class BlockNamedTickEventManager;
@@ -51,23 +55,23 @@ enum class Entity : uint32_t;
 
 class LevelChunk {
 public:
-    LevelChunk(Dimension &, const ChunkPos &, bool, SubChunkInitMode, bool);
+    LevelChunk(Dimension &, const ChunkPos &, bool, SubChunkInitMode, bool, LevelChunkBlockActorStorage::TrackingMode);
 
-    [[nodiscard]] const std::atomic<ChunkState> &getState() const;
-    [[nodiscard]] Tick getLastTick() const;
+    [[nodiscard]] ChunkState getState() const;
+    [[nodiscard]] const Tick &getLastTick() const;
     [[nodiscard]] const BlockPos &getMin() const;
     [[nodiscard]] const BlockPos &getMax() const;
     [[nodiscard]] const ChunkPos &getPosition() const;
     [[nodiscard]] ChunkSource *getGenerator() const;
     [[nodiscard]] Dimension &getDimension() const;
-    [[nodiscard]] Level &getLevel() const;
-    [[nodiscard]] buffer_span<SubChunk> getAllSubChunks() const;
+    [[nodiscard]] ILevel &getLevel() const;
+    [[nodiscard]] brstd::span<const SubChunk> getAllSubChunks() const;
 
 private:
     ENDSTONE_HOOK void tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback);
 
     Bedrock::Threading::Mutex block_entity_access_lock_;
-    Level &level_;
+    ILevel &level_;
     Dimension &dimension_;
     BlockPos min_;
     BlockPos max_;
@@ -81,7 +85,7 @@ private:
     bool had_serialized_entities_;
     std::string serialized_entities_buffer_;
     std::string failed_serialized_entities_buffer_;
-    std::vector<void *> unresolved_actor_links_;
+    std::vector<ActorLink> unresolved_actor_links_;
     std::atomic<ChunkState> load_state_;
     std::atomic<bool> is_current_load_state_indeterminate_;
     ChunkTerrainDataState terrain_data_state_;
@@ -93,6 +97,8 @@ private:
     std::unique_ptr<BlockTickingQueue> tick_queue_;
     std::unique_ptr<BlockTickingQueue> random_tick_queue_;
     std::unique_ptr<BlockNamedTickEventManager> block_named_tick_event_manager_;
+    EnvironmentAttributeBlockNotifications::LevelChunkEnvironmentAttributeNotifications
+        environment_attribute_notifications_;
     NeighborChangedQueue neighbor_changed_queue_;
     std::vector<SubChunk> sub_chunks_;
     // ...

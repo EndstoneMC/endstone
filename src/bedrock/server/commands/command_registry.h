@@ -297,7 +297,7 @@ public:
         std::string name;
         Bedrock::typeid_t<CommandRegistry> type;
         ParseFunction parse;
-        std::vector<std::pair<std::uint32_t, std::uint32_t>> values;
+        std::vector<std::pair<std::uint64_t, std::uint64_t>> values;
     };
     struct ChainedSubcommand;
     struct SoftEnum {
@@ -306,7 +306,8 @@ public:
     };
     struct ConstrainedValue {
         Symbol value;
-        Symbol enum_symbol;
+        // Endstone: enum -> enum_
+        Symbol enum_;
         std::vector<unsigned char> constraints;
     };
     struct ParamSymbols {
@@ -446,8 +447,8 @@ public:
           is_optional(is_optional)
     {
     }
-    CommandParameterData(Bedrock::typeid_t<CommandRegistry>, const ParamParseRule *, const char *, int, bool,
-                         CustomStorageGetFn, CustomStorageIsSetFn);
+    CommandParameterData(Bedrock::typeid_t<CommandRegistry>, const ParamParseRule *, const char *,
+                         CommandParameterDataType, const char *, int, bool, CustomStorageGetFn, CustomStorageIsSetFn);
 
     Bedrock::typeid_t<CommandRegistry> type_index;                 // +0
     const ParamParseRule *parse_rule;                              // +8
