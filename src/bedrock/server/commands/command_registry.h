@@ -447,8 +447,8 @@ public:
           is_optional(is_optional)
     {
     }
-    CommandParameterData(Bedrock::typeid_t<CommandRegistry>, const ParamParseRule *, const char *, int, bool,
-                         CustomStorageGetFn, CustomStorageIsSetFn);
+    CommandParameterData(Bedrock::typeid_t<CommandRegistry>, const ParamParseRule *, const char *,
+                         CommandParameterDataType, const char *, int, bool, CustomStorageGetFn, CustomStorageIsSetFn);
 
     Bedrock::typeid_t<CommandRegistry> type_index;                 // +0
     const ParamParseRule *parse_rule;                              // +8

@@ -29,7 +29,7 @@ public:
 
     [[nodiscard]] const std::string &getCommand() const { return command_; }
 
-    [[nodiscard]] CommandOrigin &getOrigin() const { return *origin_; }
+    [[nodiscard]] const CommandOrigin &getCommandOrigin() const { return *origin_; }
 
 private:
     std::string command_;                    // +0
