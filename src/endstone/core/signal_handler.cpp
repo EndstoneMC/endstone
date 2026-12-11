@@ -30,8 +30,7 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
     switch (event) {
     case CTRL_C_EVENT:
     case CTRL_CLOSE_EVENT:
-    case CTRL_SHUTDOWN_EVENT:
-    case SIGTERM: {
+    case CTRL_SHUTDOWN_EVENT: {
         EndstoneServer::halt();
         return TRUE;
     }
@@ -39,26 +38,12 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
         return FALSE;
     }
 }
-
-void console_signal_handler(int signal)
-{
-    switch (signal) {
-    case SIGINT:
-    case SIGTERM: {
-        EndstoneServer::halt();
-        break;
-    }
-    default:
-        break;
-    }
-}
 #endif
-#ifdef __linux__
-void console_signal_handler(int signum, siginfo_t *info, void *ctx)
+
+void console_signal_handler(int)
 {
     EndstoneServer::halt();
 }
-#endif
 }  // namespace
 
 SignalHandler::SignalHandler()
@@ -71,9 +56,9 @@ SignalHandler::SignalHandler()
 #ifdef __linux__
     struct sigaction action;
     memset(&action, 0, sizeof action);
-    action.sa_flags = static_cast<int>(SA_SIGINFO | SA_NODEFER | SA_RESETHAND);
+    action.sa_flags = static_cast<int>(SA_NODEFER | SA_RESETHAND);
     sigfillset(&action.sa_mask);
-    action.sa_sigaction = console_signal_handler;
+    action.sa_handler = console_signal_handler;
     sigaction(SIGINT, &action, &prev_sigint_);
     sigaction(SIGTERM, &action, &prev_sigterm_);
 #endif
