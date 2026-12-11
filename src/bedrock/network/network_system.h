@@ -34,7 +34,7 @@ public:
     [[nodiscard]] Bedrock::NotNullNonOwnerPtr<const RemoteConnector> getRemoteConnector() const;
     void send(const NetworkIdentifier &network_id, const Packet &packet, SubClientId sender_sub_id);
     void sendToMultiple(const std::vector<NetworkIdentifierWithSubId> &recipients, const Packet &packet);
-    [[nodiscard]] NetworkPeer *getPeerForUser(const NetworkIdentifier &id) const;
+    NetworkPeer *getPeerForUser(const NetworkIdentifier &id);
     void setCloseConnection(const NetworkIdentifier &id, Connection::DisconnectFailReason close_connection_reason);
     void closeConnection(const NetworkIdentifier &id, const Connection::DisconnectFailReason reason,
                          const std::string &message_from_server);

@@ -21,7 +21,7 @@ MinecraftCommands &Minecraft::getCommands()
     return *commands_;
 }
 
-Bedrock::NonOwnerPointer<ServerNetworkHandler> Minecraft::getServerNetworkHandler() const
+Bedrock::NonOwnerPointer<ServerNetworkHandler> Minecraft::getServerNetworkHandler()
 {
     if (game_session_) {
         return game_session_->getServerNetworkHandler();
@@ -39,7 +39,7 @@ void Minecraft::requestResourceReload()
     game_callbacks_.onRequestResourceReload();
 }
 
-ResourcePackManager &Minecraft::getResourceLoader() const
+ResourcePackManager &Minecraft::getResourceLoader()
 {
     return *resource_loader_;
 }

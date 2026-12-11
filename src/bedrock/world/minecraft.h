@@ -38,10 +38,10 @@ public:
     Minecraft(MinecraftArguments &&args);
     ~Minecraft() override = default;
     MinecraftCommands &getCommands();
-    [[nodiscard]] Bedrock::NonOwnerPointer<ServerNetworkHandler> getServerNetworkHandler() const;
+    Bedrock::NonOwnerPointer<ServerNetworkHandler> getServerNetworkHandler();
     void requestServerShutdown();
     void requestResourceReload();
-    [[nodiscard]] ResourcePackManager &getResourceLoader() const;
+    ResourcePackManager &getResourceLoader();
     [[nodiscard]] Level *getLevel() const;
 
 private:

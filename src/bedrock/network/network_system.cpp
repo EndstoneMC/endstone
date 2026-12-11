@@ -36,7 +36,7 @@ void NetworkSystem::closeConnection(const NetworkIdentifier &id, const Connectio
     getRemoteConnector()->closeNetworkConnection(id);
 }
 
-NetworkPeer *NetworkSystem::getPeerForUser(const NetworkIdentifier &id) const
+NetworkPeer *NetworkSystem::getPeerForUser(const NetworkIdentifier &id)
 {
     const auto *connection = _getConnectionFromId(id);
     if (!connection || connection->shouldCloseConnection()) {
