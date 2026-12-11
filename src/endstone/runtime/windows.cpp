@@ -12,10 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "endstone/runtime/hook.h"
-
-#ifdef _WIN32
-
 #include <Windows.h>
 
 // DbgHelp.h must be included after Windows.h
@@ -29,6 +25,7 @@
 #include <unordered_map>
 
 #include "endstone/core/platform.h"
+#include "endstone/runtime/hook.h"
 
 enum SymTagEnum {
     SymTagPublicSymbol = 10,
@@ -165,5 +162,3 @@ std::string get_executable_pathname()
     return file_name;
 }
 }  // namespace endstone::runtime
-
-#endif

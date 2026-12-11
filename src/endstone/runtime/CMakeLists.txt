@@ -58,20 +58,20 @@ add_library(endstone_runtime SHARED
         main.cpp
         hook.cpp
         vtable_hook.cpp
-        linux.cpp
-        windows.cpp
 )
 add_library(endstone::runtime ALIAS endstone_runtime)
 set_target_properties(endstone_runtime PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 set_target_properties(endstone_runtime PROPERTIES COMPILE_WARNING_AS_ERROR ON)
 target_link_libraries(endstone_runtime PRIVATE endstone::core fmt::fmt-header-only funchook::funchook pybind11::embed tomlplusplus::tomlplusplus)
 if (MSVC)
+    target_sources(endstone_runtime PRIVATE windows.cpp)
     target_link_libraries(endstone_runtime PRIVATE dbghelp.lib ws2_32.lib)
     target_link_options(endstone_runtime PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
     target_compile_options(endstone_runtime PRIVATE /O2 /DNDEBUG /Zi /Gy)
 endif ()
 if (UNIX)
     find_package(libelf REQUIRED)
+    target_sources(endstone_runtime PRIVATE linux.cpp)
     target_link_libraries(endstone_runtime PRIVATE libelf::libelf)
     target_link_options(endstone_runtime PRIVATE -g -Wl,--no-undefined,--exclude-libs,ALL)
     target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -g -fvisibility=hidden -fms-extensions -fno-delete-null-pointer-checks)
