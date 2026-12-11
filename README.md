@@ -96,7 +96,7 @@ endstone
 
 ```shell
 docker pull endstone/endstone
-docker run --rm -it -v ${PWD}/data:/data -p 19132:19132/udp -p 19133:19133/udp endstone/endstone
+docker run --rm -it -v ${PWD}/data:/data -p 19132:19132/tcp -p 19132:19132/udp -p 19133:19133/udp endstone/endstone
 ```
 
 The world, plugins and configuration are stored in `./data`. Set the `PUID`/`PGID` environment

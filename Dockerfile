@@ -88,8 +88,8 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 WORKDIR /data
 VOLUME ["/data"]
 
-# Expose the Bedrock server ports (IPv4 and IPv6).
-EXPOSE 19132/udp 19133/udp
+# Expose the Bedrock server ports.
+EXPOSE 19132/tcp 19132/udp 19133/udp
 
 # Report liveness by pinging the NetherNet signaling port over HTTP.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=5 \

@@ -29,13 +29,13 @@ paths:
 - Install `gosu`, `tzdata` and `libcurl4` with `--no-install-recommends`; BDS loads `libcurl.so.4`.
 - Create user and group `endstone` with uid and gid 1000 and give it `/data`. Keep `/data` as the working directory and the only `VOLUME`.
 - Install `entrypoint.sh` and `healthcheck.py` from `docker/` into `/usr/local/bin`, outside `/data`, so a bind mount cannot hide them.
-- Expose `19132/udp` and `19133/udp`, run the default command as `endstone --server-folder /data --yes`, and default `PUID` and `PGID` to 1000 and `TZ` to `UTC`.
+- Expose `19132/tcp`, `19132/udp` and `19133/udp`, run the default command as `endstone --server-folder /data --yes`, and default `PUID` and `PGID` to 1000 and `TZ` to `UTC`.
 - `entrypoint.sh` remaps `endstone` to `PUID` and `PGID` with `usermod -o` and `groupmod -o`, chowns only the files in `/data` not already owned by `endstone`, then runs `exec gosu endstone "$@"`. Started as non-root, it runs `exec "$@"` unchanged.
 - `healthcheck.py` is stdlib-only; `SERVER_PORT` overrides port 19132. It sends the NetherNet signaling ping, `GET /v1/join` over plain HTTP, to `127.0.0.1` and exits 0 only on a 200. Declare `HEALTHCHECK` with `--start-period=120s --interval=30s --timeout=5s --retries=5`, and keep the script's connection timeout, 4.0 s, below 5 s.
 
 ## Compose
 
-- `docker-compose.yml` builds the root `Dockerfile` as `endstone/endstone:latest`, maps both UDP ports, mounts `./data:/data` and passes `PUID`, `PGID` and `TZ`. Keep `stdin_open` and `tty`, so the console works under `docker attach`, and `stop_grace_period: 15s`, so BDS saves the world before it is killed.
+- `docker-compose.yml` builds the root `Dockerfile` as `endstone/endstone:latest`, maps every port the image exposes, mounts `./data:/data` and passes `PUID`, `PGID` and `TZ`. Keep `stdin_open` and `tty`, so the console works under `docker attach`, and `stop_grace_period: 15s`, so BDS saves the world before it is killed.
 
 ## Publishing
 
@@ -46,4 +46,4 @@ paths:
 ## Checking an image change
 
 - Ask the user whether to build and smoke-test the image now or defer it. Build the source image with `docker build -t endstone:local .` from the repository root; it passes only when the in-build `pytest tests` passes. Build the release image by copying a cp313 manylinux wheel into `artifacts/`, running `docker build -f .github/docker/Dockerfile -t endstone:local-release .`, then deleting `artifacts/`.
-- An image works when a container on a named volume (`docker run -d --name endstone-smoke -p 20262:19132/udp -v endstone-smoke:/data endstone:local`) logs `Server started.`, `docker inspect --format '{{.State.Health.Status}}'` reads `healthy`, `docker exec ... id` and `ls -ln /data` show uid and gid 1000, and `docker stop` exits 0 within the grace period. Check a Compose change the same way through `docker compose up -d` and `docker compose down`, then remove the container and volume.
+- An image works when a container on a named volume (`docker run -d --name endstone-smoke -p 20262:19132/tcp -p 20262:19132/udp -v endstone-smoke:/data endstone:local`) logs `Server started.`, `docker inspect --format '{{.State.Health.Status}}'` reads `healthy`, `docker exec ... id` and `ls -ln /data` show uid and gid 1000, and `docker stop` exits 0 within the grace period. Check a Compose change the same way through `docker compose up -d` and `docker compose down`, then remove the container and volume.
