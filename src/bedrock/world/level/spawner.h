@@ -45,7 +45,7 @@ public:
     virtual void tick(BlockSource &, LevelChunkVolumeData const &, const ChunkPos) = 0;
     virtual void tickMobCount() = 0;
     virtual void incrementSpawnableTickedMob() = 0;
-    [[nodiscard]] virtual int getSpawnableTickedMobCountPrevious() const = 0;
+    [[nodiscard]] virtual std::uint32_t getSpawnableTickedMobCountPrevious() const = 0;
     virtual std::unordered_set<::ActorUniqueID> spawnMobGroup(BlockSource &, std::string const &, Vec3 const &, bool,
                                                               bool, std::function<void(Actor &)> &&) = 0;
     virtual br::spawn::SpawnPlacements &getSpawnPlacements() = 0;

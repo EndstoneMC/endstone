@@ -29,6 +29,7 @@
 #include "bedrock/world/item/equipment_slot.h"
 #include "bedrock/world/item/item_descriptor.h"
 #include "bedrock/world/item/item_helper.h"
+#include "bedrock/world/item/item_use_result.h"
 #include "bedrock/world/item/rarity.h"
 #include "bedrock/world/item/registry/item_registry.h"
 #include "bedrock/world/item/vanilla_item_tag.h"
@@ -138,7 +139,7 @@ public:
     virtual ActorDefinitionIdentifier getActorIdentifier(ItemStack const &) const = 0;
     virtual int buildIdAux(std::int16_t, CompoundTag const *) const = 0;
     virtual bool canUseOnSimTick() const = 0;
-    virtual ItemStack &use(ItemStack &, Player &, HandSlot) const = 0;
+    virtual ItemUseStatus use(ItemStack &, Player &, HandSlot) const = 0;
     virtual bool canUseAsAttack() const = 0;
     virtual ItemStack &useAsAttack(ItemStack &itemStack, Player &, Vec3 const &, HandSlot) const = 0;
     virtual Actor *createProjectileActor(BlockSource &, ItemStack const &, Vec3 const &, Vec3 const &) const = 0;

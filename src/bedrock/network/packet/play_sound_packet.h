@@ -33,7 +33,8 @@ struct PlaySoundPacketPayload {
     PlaySoundPacketPayload();
     PlaySoundPacketPayload(std::string name, const Vec3 &pos, float volume, float pitch, std::int32_t loop_count,
                            std::optional<ServerSoundHandle> server_sound_handle, bool bypass_listener_range_check,
-                           std::optional<float> playback_position_seconds);
+                           std::optional<float> playback_position_seconds,
+                           std::optional<SoundAttachOptions> attach_options);
 
     std::string name;
     NetworkBlockPosition pos;
