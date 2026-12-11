@@ -25,16 +25,8 @@ namespace fs = std::filesystem;
 
 #ifdef _WIN32
 #include <Windows.h>
-#define LOAD_LIBRARY(file)             LoadLibraryA(file)
-#define GET_FUNCTION(module, function) GetProcAddress(module, function)
-#define GET_ERROR()                    GetLastError()
-#define CLOSE_LIBRARY(module)          FreeLibrary(module)
-#elif __linux__
+#else
 #include <dlfcn.h>
-#define LOAD_LIBRARY(file)             dlopen(file, RTLD_NOW)
-#define GET_FUNCTION(module, function) dlsym(module, function)
-#define GET_ERROR()                    dlerror()
-#define CLOSE_LIBRARY(module)          dlclose(module)
 #endif
 
 namespace endstone::core {
@@ -85,16 +77,31 @@ Plugin *CppPluginLoader::loadPlugin(std::string file)
 
     // Load from the copy to allow safe reloading and hot-swapping
     // https://github.com/EndstoneMC/endstone/issues/228
-    auto *module = LOAD_LIBRARY(temp_path.string().c_str());
+#ifdef _WIN32
+    auto *module = LoadLibraryA(temp_path.string().c_str());
     if (!module) {
-        logger.error("Failed to load c++ plugin from {}: LoadLibrary failed with code {}.", path.string(), GET_ERROR());
+        logger.error("Failed to load c++ plugin from {}: LoadLibrary failed with code {}.", path.string(),
+                     GetLastError());
         return nullptr;
     }
-
+    void *init_plugin = reinterpret_cast<void *>(GetProcAddress(module, "init_endstone_plugin"));
+    auto close = [module] {
+        FreeLibrary(module);
+    };
+#else
+    auto *module = dlopen(temp_path.string().c_str(), RTLD_NOW);
+    if (!module) {
+        logger.error("Failed to load c++ plugin from {}: LoadLibrary failed with code {}.", path.string(), dlerror());
+        return nullptr;
+    }
+    void *init_plugin = dlsym(module, "init_endstone_plugin");
+    auto close = [module] {
+        dlclose(module);
+    };
+#endif
     using InitPlugin = Plugin *(*)();
-    auto init_plugin = GET_FUNCTION(module, "init_endstone_plugin");
     if (!init_plugin) {
-        CLOSE_LIBRARY(module);
+        close();
         // endstone_add_plugin prefixes everything it builds, so a file that kept the prefix and has
         // no entry point is a plugin that forgot ENDSTONE_PLUGIN. One without it is somebody else's
         // library sitting in the folder, and whoever dropped the prefix knew what they were doing.
@@ -107,7 +114,7 @@ Plugin *CppPluginLoader::loadPlugin(std::string file)
 
     auto *plugin = reinterpret_cast<InitPlugin>(init_plugin)();
     if (!plugin) {
-        CLOSE_LIBRARY(module);
+        close();
         logger.error("Failed to load c++ plugin from {}: Invalid plugin instance.", path.string());
         return nullptr;
     }
@@ -119,15 +126,15 @@ Plugin *CppPluginLoader::loadPlugin(std::string file)
                      plugin->getDescription().getName(), plugin->getDescription().getAPIVersion(),
                      supported_api_version);
         delete plugin;
-        CLOSE_LIBRARY(module);
+        close();
         return nullptr;
     }
 
     return plugins_
         .emplace_back(plugin,
-                      [module](const Plugin *plugin) {
+                      [close](const Plugin *plugin) {
                           delete plugin;
-                          CLOSE_LIBRARY(module);
+                          close();
                       })
         .get();
 }
@@ -136,14 +143,9 @@ std::vector<std::string> CppPluginLoader::getPluginFileFilters() const
 {
 #ifdef _WIN32
     return {"\\.dll$"};
-#elif __linux__
+#else
     return {"\\.so$"};
 #endif
 }
 
 }  // namespace endstone::core
-
-#undef LOAD_LIBRARY
-#undef GET_FUNCTION
-#undef GET_ERROR
-#undef CLOSE_LIBRARY
