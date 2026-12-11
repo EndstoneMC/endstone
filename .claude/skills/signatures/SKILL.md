@@ -64,7 +64,7 @@ Read `rules/symbols.md` first: the symbol config format, the meaning of each fie
 - On a hotfix, a body that matches the previous build's at 90% or more replaces decompiling (`capstone` `references/compare-builds.md`). Confirm a data global by its reference population ([data.md](references/data.md), Confirm).
 - Each of these alone is triage: size, size ratio, string overlap, vtable slot index, address neighbourhood, the RVA at the old build, RVA-delta bands, callee-name overlap, Hex-Rays prototype, auto-name and signature uniqueness.
 - Same-named overloads have different bodies (`sendPacket(string&, Reliability, Compressibility)` against `sendPacket(string&, Packet&, ...)`): match the body to what the hook expects.
-- The same RVA can hold a different function in another build (the named database's `0x8e8a00` was `changeToValueType`, the new one's `RepositorySources::initializePackSource`): identify the new body by behaviour against the old named function.
+- The same RVA can hold a different function in another build: identify the new body by behaviour against the old named function.
 - Check a unique prologue signature even when it resolved: it can move silently to a lookalike when the target's codegen changes. Check that the recipe's anchor-string xref falls inside the resolved `.pdata` or FDE extent.
 - Report a hooked symbol as resolving once it lands on the intended function, not a twin, its mangled name matches the declaration, and its signature is unique.
 - The checks that identify each kind of target, and the order for a whole table resolved by signature alone, are under Confirm in [function.md](references/function.md), [data.md](references/data.md) and, for families and twins, [inlined-and-folded.md](references/inlined-and-folded.md).
