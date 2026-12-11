@@ -18,7 +18,7 @@ Each reference lists its techniques by section: With capstone (raw, unnamed bina
 - `0xC0000005` right after a bump is a wrong offset; in a BDS frame ticks after a disconnect, unload or reload, it is a freed object.
 - `0x40000015` (`STATUS_FATAL_APP_EXIT`) is an uncaught throw, with frame #0 at the throw site.
 - `0xC0000409` (`3221226505`) with subcode `0xA` is `FAST_FAIL_GUARD_ICALL_CHECK_FAILURE`: Control Flow Guard found an indirect call aimed outside every function start, because a virtual call read a slot past the end of a vtable or a slot of a wrong vptr. It bypasses SEH, so `crash_reports/` stays empty. A slot that moved onto another virtual passes the check and runs that virtual instead.
-- Work a bump from the crash: fix, then ask the user to rebuild and run again now or to defer it. Each run moves the crash one step further in, and the next trace names the next class. A minidump's faulting write address can name the class: a vtable RVA plus a lock offset meant a `BlockType` pointer was read where a control block was expected.
+- Work a bump from the crash: fix, then ask the user to rebuild and run again now or to defer it. Each run moves the crash one step further in, and the next trace names the next class. A minidump's faulting write address can name the class: a vtable RVA plus a member offset means an object of that vtable's class was read where another type was expected.
 - A missing key used by `BEDROCK_CALL`, `BEDROCK_VAR` or `ENDSTONE_HOOK_CALL_ORIGINAL` fails at compile time. Startup trusts that the running `bedrock_server` is the build the tables were cut for.
 
 ## Symptom table
@@ -29,7 +29,7 @@ Each reference lists its techniques by section: With capstone (raw, unnamed bina
 | Fault the moment a player joins; a method runs its neighbour | both | net-zero vtable change in a base | [vtable/find-and-diff.md](references/vtable/find-and-diff.md) |
 | One field garbage everywhere, no crash (a `Color` getter) | both | getter called through another slot | [vtable/find-and-diff.md](references/vtable/find-and-diff.md) |
 | `typeid`, `dynamic_cast` or `std::function::target` aborts | both | game classes lack RTTI | [vtable/find-and-diff.md](references/vtable/find-and-diff.md) |
-| SIGSEGV in `BlockActor::save` from a block-actor API | Linux | interface override missing from the model | [vtable/declare.md](references/vtable/declare.md) |
+| SIGSEGV inside an unrelated BDS virtual from an API call | Linux | interface override missing from the model | [vtable/declare.md](references/vtable/declare.md) |
 | Original of an inherited virtual writes the wrong member | both | `this` adjustment for a secondary base | [vtable/declare.md](references/vtable/declare.md) |
 | Startup stops with `Unable to find target function for detour` | both | symbol entry missing, or `virtual` dropped from the detour | `rules/hooks.md`, Declaring and binding a hook |
 | Hook installed, detour silent | both | slot moved, or BDS calls the body directly | [vtable/declare.md](references/vtable/declare.md) |
@@ -86,7 +86,7 @@ A wrong class, slot, reference against pointer or extra virtual compiles, links 
 Check each declaration on five counts, and record which source settled each:
 
 1. Right class: BDS has `Actor::isSwimming() const` and `Player::isCrawling()`; declaring both on `Mob` compiles and links.
-2. Right call path: `Actor::isSwimming` decompiles to `SynchedActorDataAccess::getActorFlag(ctx, 57)`, not `Actor::getStatusFlag`. Both return the same bool today; only one is what BDS does.
+2. Right call path: the callee the decompile shows, not another path that returns the same value; only one is what BDS does.
 3. Right signature: reference against pointer, `const`, `class` against `struct`, enum underlying type, member order, virtual count and order ([parameters/changes.md](references/parameters/changes.md), [vtable/declare.md](references/vtable/declare.md)).
 4. Right build: the headers and each database are pinned to a build, and `version` in `scripts/configs/<platform>.toml` names the target. A struct right in an older build and wrong in the target is the classic failure. State which build you verified in.
 5. The existing reconstructions the change leans on: confirm each member or virtual already in the tree that the feature uses, since a change built on a misreconstruction inherits its bug ([vtable/declare.md](references/vtable/declare.md), A class's virtuals declared so both ABIs match, With the headers 3).
