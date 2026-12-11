@@ -74,7 +74,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZN13ItemStackBase34_loadBlocksForCanPlaceOnCanDestroyERNSt3__16vectorIPK9BlockTypeNS0_9allocatorIS4_EEEERKNS0_12basic_stringIcNS0_11char_traitsIcEENS5_IcEEEE", 206656736},
     {"_ZN13ItemStackBase8_setItemEib", 206628096},
     // LeavesBlock
-    {"_ZN11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE", 210164448},
+    {"_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE", 209879984},
     // Level
     {"_ZN5Level4tickEv", 213286608},
     {"_ZNK5Level20getActivePlayerCountEv", 213316672},

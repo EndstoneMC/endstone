@@ -706,19 +706,22 @@ extra = 0
 pattern = "41 57 41 56 53 48 89 D3 8B 42 ? 85 C0"
 
 [[signatures]]
-name = "_ZN11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE"
+name = "_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE"
 relative = false
 extra = 0
 # 1. anchor the radius-4 leaf-decay neighbour scan by the flood-fill bound 1331 (0x533) - it appears ~10x as
 #    `if (idx >= 1331) break` bounds checks indexing an 11x11x11 grid; the lone function with a cluster of them
 #    is the decay scan
-# 2. on Linux the registered handler, the const `_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE`
-#    at 0xc8283b0, is an 8-byte thunk (`mov rdi, rsi; jmp`) into DecayingBlocksUtil::_tryDecay<4>, which runs that
-#    decay scan and, when a leaf decays, calls BlockType::spawnResources then sets the block to Air
-# 3. identity: key-documented; the key is a static name BDS does not export, and the pattern lands on the thunk's jump
-#    target, the .symtab symbol `_ZN18DecayingBlocksUtil9_tryDecayILi4EEEbRN11BlockEvents20BlockRandomTickEventE` at
-#    0xc86dae0 (st_size 0x919)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 FC 48 BB"
+# 2. on Linux the registered handler, the const `_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE`,
+#    is an 8-byte thunk (`mov rdi, rsi; jmp`) into DecayingBlocksUtil::_tryDecay<4>, which runs that decay scan and,
+#    when a leaf decays, calls BlockType::spawnResources then sets the block to Air; the LeavesBlock constructor
+#    registers the thunk with a `lea rsi, [thunk]` that is too generic to anchor on
+# 3. the thunk is followed by 8 bytes of CC padding, then `_ZNK11LeavesBlock8onRemoveER11BlockSourceRK8BlockPos`
+#    (st_size 0x93), so the pattern spans thunk, padding and that function's opening
+# 4. identity: the 1.26.70 .symtab symbol `_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE` is at
+#    0xc8283b0 (st_size 0x8)
+# function prologue (grown to unique through the thunk's padding into LeavesBlock::onRemove)
+pattern = "48 89 F7 E9 ? ? ? ? CC CC CC CC CC CC CC CC 41 56 53 50 48 89 D3 49 89 F6 48 89 F7"
 
 [[signatures]]
 name = "_ZN5Level4tickEv"
