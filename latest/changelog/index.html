@@ -5855,6 +5855,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h2 id="unreleased"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.16...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Added support for BDS version 1.26.70.</li>
 <li>Added a <code>[proxies.endgate]</code> section to <code>endstone.toml</code> that accepts players only through the endgate proxy and gives them their real address.</li>
 <li>Added <code>CommandMap::registerCommand&lt;T&gt;(args...)</code> to construct and register a command in one call.</li>
 <li>Added the console-only <code>/restart</code> command, which kicks every player, stops the server and starts it again when it was launched with the <code>endstone</code> command.</li>
@@ -5871,6 +5872,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li>The devtools window and <code>/devtools</code> command, superseded by <a href="https://github.com/EndstoneMC/bedrock-data">bedrock-data</a>.</li>
 <li>The <code>network.stun-servers</code> setting in <code>endstone.toml</code>. NetherNet servers now advertise the address players connect to.</li>
+<li>The <code>network.ipv6</code> setting in <code>endstone.toml</code>.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5888,10 +5890,11 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>EffectType.HERO_OF_THE_VILLAGE</code> naming no effect; it is now <code>minecraft:village_hero</code>.</li>
 <li>Fixed <code>Enchantment.FORTUNE</code> missing from Python.</li>
 <li>Fixed a plugin command that throws an exception giving its sender no error, as Paper does.</li>
-<li>Fixed the server crashing when a plugin kept the sender of a command run through <code>/execute</code> or a command block and used it after the command had finished.</li>
+<li>Fixed an unregistered command or alias staying in the command list sent to players.</li>
 <li>Fixed <code>Server.dispatch_command()</code> rejecting the sender a command received from <code>/execute</code> or a command block.</li>
 <li>Fixed <code>Server.dispatch_command()</code> collapsing the spaces inside a quoted argument of a vanilla command.</li>
 <li>Fixed <code>ActorDeathEvent</code> sometimes not being called when a mob died.</li>
+<li>Fixed setting <code>Mob.max_health</code> below a mob's health leaving the health above the new maximum.</li>
 <li>Fixed <code>PlayerBedLeaveEvent</code> only being called when a player pressed the leave button, never when morning came or the bed broke, and reporting the respawn point as its <code>bed</code>.</li>
 <li>Fixed <code>PlayerChatEvent.message</code> and <code>PlayerChatEvent.player</code> being ignored unless the format was changed as well.</li>
 <li>Fixed <code>PlayerPortalEvent.to_location</code> being ignored.</li>
@@ -5910,12 +5913,14 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>BlockFormEvent</code> never being called when lava turns into obsidian, cobblestone or basalt.</li>
 <li>Fixed <code>ItemType</code> and <code>BlockType</code> not matching their id string in a dict or set, and <code>BlockType</code> equality.</li>
 <li>Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/579" title="GitHub Issue: squidfunk/mkdocs-material #579">#579</a>).</li>
+<li>Fixed a server crash when an item carries an unknown enchantment id.</li>
 </ul>
 <h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by <code>[packet-limiter]</code> and <code>settings.connection-throttle</code> in <code>endstone.toml</code>.</li>
 <li>Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.</li>
 <li>Connections from IP-banned addresses are now refused before they log in.</li>
+<li>Drop malformed RakNet split-packet fragments to prevent a pre-authentication server crash (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/460" title="GitHub Issue: squidfunk/mkdocs-material #460">#460</a>, <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/461" title="GitHub Issue: squidfunk/mkdocs-material #461">#461</a>).</li>
 </ul>
 <h2 id="01116-2026-11-16"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16">0.11.16</a> - 2026-11-16<a class="headerlink" href="#01116-2026-11-16" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
