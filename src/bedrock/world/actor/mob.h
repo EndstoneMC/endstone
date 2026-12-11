@@ -44,7 +44,7 @@ struct BuiltInMobComponents {
 
 class Mob : public Actor {
 public:
-    Mob(Level &, EntityContext &);
+    Mob(ILevel &, EntityContext &);
 
     ~Mob() override = 0;
     ENDSTONE_HOOK virtual void knockback(Actor *, float damage, float xd, float zd,
@@ -61,9 +61,9 @@ public:
     [[nodiscard]] virtual float getItemUseStartupProgress() const = 0;
     [[nodiscard]] virtual float getItemUseIntervalProgress() const = 0;
     virtual float getMaxHeadXRot() = 0;
-    virtual bool isAlliedTo(Mob *) const = 0;
-    virtual bool doHurtTarget(Actor *, ActorDamageCause const &) = 0;
-    virtual int getArmorValue() = 0;
+    virtual bool isAlliedTo(Mob *) = 0;
+    virtual ActorHurtResult doHurtTarget(Actor *, ActorDamageCause const &) = 0;
+    [[nodiscard]] virtual int getArmorValue() const = 0;
     virtual void hurtArmorSlots(ActorDamageSource const &, int,
                                 std::bitset<static_cast<std::size_t>(ArmorSlot::_count)>) = 0;
     virtual void setDamagedArmor(ArmorSlot, ItemStack const &) = 0;
@@ -80,7 +80,7 @@ public:
     virtual void onBorn(Actor &, Actor &) = 0;
     virtual bool setItemSlot(EquipmentSlot, ItemStack const &) = 0;
     virtual void setTransitioningSitting(bool) = 0;
-    virtual bool canExistWhenDisallowMob() = 0;
+    [[nodiscard]] virtual bool canExistWhenDisallowMob() const = 0;
 
 protected:
     virtual std::unique_ptr<BodyControl> initBodyControl() = 0;

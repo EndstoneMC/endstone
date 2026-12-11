@@ -240,7 +240,7 @@ ActorRuntimeID Actor::getRuntimeID() const
     return tryGetComponent<RuntimeIDComponent>()->runtime_id;
 }
 
-ActorUniqueID Actor::getOrCreateUniqueID() const
+const ActorUniqueID &Actor::getOrCreateUniqueID() const
 {
     auto component = getPersistentComponent<ActorUniqueIDComponent const>();
     if (component->actor_unique_id.raw_id != -1) {
@@ -286,7 +286,12 @@ float Actor::getLastHurtDamage() const
     return last_hurt_;
 }
 
-Actor *Actor::tryGetFromEntity(EntityContext const &entity, bool include_removed)
+Actor *Actor::tryGetFromEntity(EntityContext &entity, bool include_removed)
+{
+    return const_cast<Actor *>(tryGetFromEntity(std::as_const(entity), include_removed));
+}
+
+const Actor *Actor::tryGetFromEntity(EntityContext const &entity, bool include_removed)
 {
     auto *component = entity.tryGetComponent<ActorOwnerComponent>();
     if (!component) {
@@ -353,7 +358,7 @@ bool Actor::isJumping() const
     return MobJump::isJumping(entity_context_);
 }
 
-std::vector<std::string> Actor::getTags() const
+const std::vector<std::string> Actor::getTags() const
 {
     auto *component = tryGetComponent<TagsComponent<IDType<LevelTagSetIDType>>>();
     if (!component) {
@@ -483,7 +488,7 @@ const EntityContext &Actor::getEntity() const
     return entity_context_;
 }
 
-WeakRef<EntityContext> Actor::getWeakEntity() const
+const WeakRef<EntityContext> Actor::getWeakEntity() const
 {
     return entity_context_.getWeakRef();
 }

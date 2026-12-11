@@ -349,8 +349,8 @@ void EndstonePlayer::setExpLevel(int level)
 int EndstonePlayer::getTotalExp() const
 {
     auto progress = getExpProgress();
-    auto base = ::Player::getXpNeededForLevelRange(0, getExpLevel());
-    auto xp_for_next_level = static_cast<float>(::Player::getXpNeededForLevelRange(getExpLevel(), getExpLevel() + 1));
+    auto base = static_cast<int>(getHandle().getXpNeededForLevelRange(0, getExpLevel()));
+    auto xp_for_next_level = static_cast<float>(getHandle().getXpNeededForLevelRange(getExpLevel(), getExpLevel() + 1));
     return base + static_cast<int>(std::round(progress * xp_for_next_level));
 }
 

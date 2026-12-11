@@ -27,6 +27,7 @@
 #include "bedrock/network/packet_sender.h"
 #include "bedrock/platform/build_platform.h"
 #include "bedrock/server/commands/command_permission_level.h"
+#include "bedrock/social/local_user_id.h"
 #include "bedrock/textobject/text_object.h"
 #include "bedrock/world/actor/mob.h"
 #include "bedrock/world/actor/player/layered_abilities.h"
@@ -61,9 +62,9 @@ enum class BedSleepingResult : int {  // NOLINTBEGIN
 
 class Player : public Mob {
 public:
-    Player(Level &, PacketSender &, GameType, bool, const NetworkIdentifier &, SubClientId, mce::UUID,
-           const std::string &, const std::string &, PlayerAuthenticationType, const PlayerAuthenticationInfo &,
-           EntityContext &, const std::string &, const std::string &);
+    Player(ILevel &, PacketSender &, GameType, bool, const NetworkIdentifier &, SubClientId, mce::UUID,
+           const std::string &, PlayerAuthenticationType, const PlayerAuthenticationInfo &, EntityContext &,
+           const std::string &, const std::string &);
 
     ~Player() override = 0;
     ENDSTONE_HOOK void teleportTo(const Vec3 &, bool, int, int, bool) override;
@@ -87,7 +88,7 @@ public:
     virtual void moveSpawnView(Vec3 const &, DimensionType) = 0;
     virtual void checkMovementStats(Vec3 const &) = 0;
     [[nodiscard]] virtual StructureFeatureType getCurrentStructureFeature() const = 0;
-    virtual bool isAutoJumpEnabled() = 0;
+    [[nodiscard]] virtual bool isAutoJumpEnabled() const = 0;
     virtual void respawn() = 0;
     virtual void resetRot() = 0;
     virtual bool isInTrialMode() = 0;
@@ -118,7 +119,7 @@ public:
     virtual void initHUDContainerManager() = 0;
     virtual void emitCriticalHitParticles(Actor const &, int) = 0;
     [[nodiscard]] virtual IMinecraftEventing *getEventing() const = 0;
-    virtual std::string getUserId() = 0;
+    [[nodiscard]] virtual Social::LocalUserId getUserId() const = 0;
     virtual void addExperience(int) = 0;
     virtual void addLevels(int) = 0;
     virtual void setContainerData(IContainerManager &, int, int) = 0;
@@ -189,7 +190,7 @@ public:
     [[nodiscard]] int getPlayerLevel() const;
     [[nodiscard]] float getLevelProgress() const;
 
-    static int getXpNeededForLevelRange(int start, int end);
+    [[nodiscard]] std::uint32_t getXpNeededForLevelRange(int start, int end) const;
 
     // Endstone begins
     BedSleepingResult getBedResult(BlockPos const &bed_pos);  // moved from startSleepInBed into separate method

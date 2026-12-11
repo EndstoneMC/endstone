@@ -248,7 +248,7 @@ float Player::getLevelProgress() const
     return instance->getCurrentValue();
 }
 
-int Player::getXpNeededForLevelRange(int start, int end)
+std::uint32_t Player::getXpNeededForLevelRange(int start, int end) const
 {
     auto xp = 0;
     auto current = start;
