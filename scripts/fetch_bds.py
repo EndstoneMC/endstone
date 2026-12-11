@@ -28,6 +28,7 @@ on the last stdout line (consume that to launch idat).
 
 import hashlib
 import os
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -95,22 +96,30 @@ def resolve_mojang_url(version: str, platform: str) -> str:
     return download_url
 
 
-def download_server(version: str, platform: str) -> Path:
-    """Download (or reuse a cached, hash-verified copy of) the BDS zip."""
+def resolve_download(version: str, platform: str) -> tuple[str, str | None]:
     url = f"{BASE_RAW_URL}/release/{version}/metadata.json"
     resp = requests.get(url, headers=HEADERS)
     if resp.status_code == 404:
         download_url = resolve_mojang_url(version, platform)
-        expected = None
         echo(f"bedrock-server-data has no metadata for {version}; falling back to {download_url} (unverified)")
-    else:
-        resp.raise_for_status()
-        info = resp.json().get("binary", {}).get(platform)
-        if not info or "url" not in info or "sha256" not in info:
-            raise KeyError(f"No {platform} binary info for version {version}")
-        download_url = info["url"]
-        expected = info["sha256"].lower()
+        return download_url, None
 
+    resp.raise_for_status()
+    info = resp.json().get("binary", {}).get(platform)
+    if not info or "url" not in info or "sha256" not in info:
+        raise KeyError(f"No {platform} binary info for version {version}")
+    return info["url"], info["sha256"].lower()
+
+
+def build_version(download_url: str) -> str:
+    match = re.fullmatch(r"bedrock-server-(\d+\.\d+\.\d+\.\d+)\.zip", os.path.basename(download_url))
+    if not match:
+        raise KeyError(f"No four-part build version in {download_url}")
+    return match.group(1)
+
+
+def download_server(download_url: str, expected: str | None, platform: str) -> Path:
+    """Download (or reuse a cached, hash-verified copy of) the BDS zip."""
     dest = CACHE_DIR / platform / os.path.basename(download_url)
 
     if dest.exists() and (expected is None or compute_sha256(dest).lower() == expected):
@@ -147,21 +156,28 @@ def version_from_config(platform: str) -> str:
     "--dest",
     type=click.Path(file_okay=False, path_type=Path),
     default=None,
-    help="Output dir. Defaults to bedrock-symbols/<arch>/<version>/.",
+    help="Output dir. Defaults to bedrock-symbols/<arch>/<build>/, the zip's four-part version.",
 )
 def main(platform: str, version: str | None, dest: Path | None) -> None:
     version = version or version_from_config(platform)
     spec = PLATFORMS[platform]
-    dest = dest or (SYMBOLS_ROOT / spec["arch"] / version)
-    dest.mkdir(parents=True, exist_ok=True)
+    if dest is None:
+        extracted = sorted((SYMBOLS_ROOT / spec["arch"]).glob(f"{version}.*/{spec['binary']}"))
+        if len(extracted) == 1:
+            dest = extracted[0].parent
 
-    binary = dest / spec["binary"]
-    if binary.exists():
+    if dest is not None and (dest / spec["binary"]).exists():
+        binary = dest / spec["binary"]
         echo(f"Binary already extracted: {binary}")
         click.echo(rel(binary))
         return
 
-    zip_path = download_server(version, platform)
+    download_url, expected = resolve_download(version, platform)
+    dest = dest or (SYMBOLS_ROOT / spec["arch"] / build_version(download_url))
+    dest.mkdir(parents=True, exist_ok=True)
+    binary = dest / spec["binary"]
+
+    zip_path = download_server(download_url, expected, platform)
     echo(f"Extracting {spec['binary']} -> {dest}")
     with ZipFile(zip_path) as zf:
         with zf.open(spec["binary"]) as src, open(binary, "wb") as out:
