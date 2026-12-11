@@ -25,6 +25,11 @@ HashedString::HashedString(char const *str)
 {
 }
 
+HashedString::HashedString(brstd::cstring_view str)
+    : str_hash_(computeHash(str.c_str())), str_(std::in_place_index<1>, str), last_match_(nullptr)
+{
+}
+
 HashedString::HashedString(const HashedString &other)
     : str_hash_(other.str_hash_), str_(other.str_), last_match_(nullptr)
 {
@@ -63,6 +68,11 @@ HashType64 HashedString::getHash() const
 std::string_view HashedString::getStringView() const
 {
     return std::visit([](const auto &str) { return std::string_view{str}; }, str_);
+}
+
+brstd::cstring_view HashedString::getCStringView() const
+{
+    return std::visit([](const auto &str) { return brstd::cstring_view{str}; }, str_);
 }
 
 const char *HashedString::c_str() const
