@@ -1,0 +1,58 @@
+---
+paths:
+  - "src/endstone/python/**"
+  - "endstone/**"
+---
+
+# Python bindings and package
+
+## Python code
+
+- Keep files LF. On Windows a CRLF file makes ruff report every line, and `git status` then lists files whose `git diff --stat` shows no change.
+- Install the wheel as a regular install, as `CLAUDE.md` does: an editable install leaves an in-tree `endstone/_python.pyd` that goes stale and shadows site-packages.
+
+## Naming
+
+- Name Python members `snake_case` and constants `UPPER_CASE`. Expose a no-argument getter/setter pair as a property, keeping the `is_` prefix for booleans; keep `get_`/`set_` methods only where the call takes arguments or acts. Properties and methods mirror the C++ getter's name.
+- Give every `.def` explicit `snake_case` `py::arg("name")` names, with a trailing underscore for a Python keyword.
+
+## Binding classes
+
+- Give every new public class and property a binding in `src/endstone/python/*.cpp` that mirrors the C++ getter. Check the bound function is the right one: a method bound to its neighbour compiles.
+- Bind a class with `py::class_<T, Bases...>(m, "Name", "doc")`; a type C++ shares by handle (`Task`, `Service`) uses a `std::shared_ptr<T>` holder.
+- Objects BDS owns reach Python by reference. A handle passed to a Python callback as `std::ref` is a borrow, valid only for the callback; back-port a `develop` fix or test that keeps the handle after the callback only together with its `NotNull` signature.
+- Pass a core object to Python as its bound public type, as `src/endstone/core/plugin/python_plugin_loader.cpp` passes `Server &`: deduction from the core type picks the unbound type.
+- Register a C++ base class before its subclasses, and every bound type before any signature that names it. A missing base makes `isinstance` disagree with the C++ hierarchy, a base registered after its derived class breaks `import endstone`, and a type named before registration makes stubgen fail on the raw C++ name. For mutually referencing classes, declare both `py::class_` handles before any `.def`.
+- Add every new polymorphic subclass, such as a new `ItemMeta`, to its `polymorphic_type_hook` in `poly.h`.
+- Bind every event with `bind_event<T, Base>(m, "Name", "doc")` in `event.cpp`, which adds `is_cancelled` and `cancel` when the event derives `ICancellable`.
+- Add a new submodule in `endstone_python.cpp` with `def_submodule` and a one-line description.
+- Bind a constant as `.def_property_readonly_static("NAME", [](const py::object &) { return X::Y; }, "doc")`.
+- Bind an enum with `py::native_enum<T>(scope, "Name", "enum.Enum")`, ending with `.export_values().finalize()`, as `event.cpp` does:
+  ```cpp
+  py::native_enum<PlayerInteractEvent::Action>(player_interact_event, "Action", "enum.Enum")
+      .value("LEFT_CLICK_BLOCK", PlayerInteractEvent::Action::LeftClickBlock)
+      .value("RIGHT_CLICK_BLOCK", PlayerInteractEvent::Action::RightClickBlock)
+      .export_values()
+      .finalize();
+  ```
+- A registry type that compares equal to its id string hashes that string, because `__hash__` must agree with `__eq__`. Base both on the fully qualified `namespace:key` form, and parse a compared string as an `Identifier`.
+- A custom `type_caster` throws the intended exception for an argument of the right type with a wrong value, and returns `false` only for a type mismatch, so overload resolution goes on.
+- Bind a numeric default longer than 10 characters as `py::arg_v(name, value, "...")`, or the stub shows `...`.
+
+## Trampolines and the GIL
+
+- Derive every trampoline from `py::trampoline_self_life_support`.
+- Name no trampoline override after a name bound as a property: `get_override` finds the property and recurses.
+- Before binding a property on the native `Plugin`, check that no Python-side plugin metadata attribute (`commands`, `permissions`, ... in `endstone/plugin/__init__.py`) uses the name: a subclass's class attribute shadows the native property.
+- In any trampoline or C++-originated call into Python that can run off the interpreter thread, take the GIL with `py::gil_scoped_acquire`.
+- On disconnect, clear any `std::function` that holds a Python callable capturing its wrapper; the reference cycle is otherwise never collected.
+
+## Stubs
+
+- `ENDSTONE_GENERATE_STUBS` (ON by default) hangs the `endstone_stubs` target off `_python`, so every build that relinks the extension rewrites the `endstone/**/__init__.pyi` stubs and the `lazy_loader.attach` re-export lists in the package `__init__.py` files, and a generation failure fails the build.
+- `scripts/stubgen.py` is the CMake driver (`--extension`, `--engine`, `--pattern-file`, `--source-dir`, `--work-dir`, supplied by CMake). After a binding change, `git diff` shows only the addition.
+- Commit the regenerated stubs with the change: `ci.yml` fails on a stale `.pyi` through `git diff --exit-code -- endstone/`, so a `SharedConstants` bump ships its rebuilt `endstone/__init__.pyi`. A stub showing an old docstring was generated against a stale `_python`.
+- Pass `-DENDSTONE_GENERATE_STUBS=OFF` in every build tree but one per checkout: generation writes into the source tree, so two configured trees race. CI's coverage job passes it too.
+- Put stub content with no pybind11 counterpart in `src/endstone/python/stubgen.pat`: the generic `Registry`, `Server.get_registry`, the `_T` typevar. Patterns are `re.search`, so anchor each one; when a rename stops a pattern matching, the build fails and names it.
+- Annotations in `STAGED_SOURCES` are fully qualified. Type a setter that accepts `None`, and a nullable return, as `X | None`; a registry's `get()` returns `X | None`.
+- Port changes to the engine `src/endstone/python/stubgen.py` line for line from nanobind's `stubgen.py`, deviating only where griffe differs from live-object introspection. Verify a stubgen change by regenerating against the installed `_python` with `PYTHONSAFEPATH=1` and diffing against the tracked `.pyi`.
