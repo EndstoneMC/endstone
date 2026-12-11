@@ -18,6 +18,7 @@
 #include <string>
 #include <unordered_set>
 
+#include "endstone/object.h"
 #include "endstone/permissions/permission_attachment_info.h"
 #include "endstone/permissions/permission_level.h"
 #include "endstone/util/result.h"
@@ -32,7 +33,7 @@ class PermissionAttachment;
 /**
  * @brief Represents an object that may become a server operator and can be assigned permissions.
  */
-class Permissible {
+class Permissible : public Object {
 public:
     virtual ~Permissible() = default;
 

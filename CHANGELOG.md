@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `CommandMap::registerCommand<T>(args...)` to construct and register a command in one call.
 - Added the console-only `/restart` command, which kicks every player, stops the server and starts it again when it was launched with the `endstone` command.
 - Added `EffectType.FREEZING`, `PotionType.FREEZING` and `PotionType.LONG_FREEZING`.
+- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, and a reference to an `Object` converts to either implicitly.
 
 ### Changed
 

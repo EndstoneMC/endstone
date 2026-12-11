@@ -26,13 +26,14 @@
 namespace py = pybind11;
 
 namespace endstone::python {
-void init_actor(py::module_ &, py::class_<Actor, CommandSender> &actor, py::class_<Mob, Actor> &mob);
+void init_actor(py::module_ &, py::class_<Actor, CommandSender, py::smart_holder> &actor,
+                py::class_<Mob, Actor, py::smart_holder> &mob);
 void init_attribute(py::module_ &);
 void init_ban(py::module_ &);
 void init_block(py::module_ &, py::class_<Block> &block);
 void init_boss(py::module_ &);
 void init_color_format(py::module_ &);
-void init_command(py::module &, py::class_<CommandSender, Permissible> &command_sender);
+void init_command(py::module &, py::class_<CommandSender, Permissible, py::smart_holder> &command_sender);
 void init_damage(py::module_ &);
 void init_effect(py::module_ &);
 void init_enchantments(py::module_ &);
@@ -46,9 +47,10 @@ void init_level(py::module_ &, py::class_<Level> &level, py::class_<Dimension> &
 void init_logger(py::module_ &);
 void init_map(py::module_ &);
 void init_nbt(py::module_ &);
-void init_permissions(py::module_ &, py::class_<Permissible> &permissible, py::class_<Permission> &permission);
-void init_player(py::module_ &, py::class_<OfflinePlayer> &offline_player,
-                 py::class_<Player, Mob, OfflinePlayer> &player);
+void init_permissions(py::module_ &, py::class_<Permissible, py::smart_holder> &permissible,
+                      py::class_<Permission, py::smart_holder> &permission);
+void init_player(py::module_ &, py::class_<OfflinePlayer, py::smart_holder> &offline_player,
+                 py::class_<Player, Mob, OfflinePlayer, py::smart_holder> &player);
 void init_plugin(py::module_ &);
 void init_potion(py::module_ &);
 void init_registry(py::module_ &);
@@ -129,23 +131,24 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
     // Forward declaration, see:
     // https://pybind11.readthedocs.io/en/stable/advanced/misc.html#avoiding-c-types-in-docstrings
     auto event = py::class_<Event>(m_event, "Event", "Represents an event.");
-    auto permissible = py::class_<Permissible>(
+    auto permissible = py::class_<Permissible, py::smart_holder>(
         m_permissions, "Permissible",
         "Represents an object that may become a server operator and can be assigned permissions.");
-    auto permission = py::class_<Permission>(m_permissions, "Permission",
-                                             "Represents a unique permission that may be attached to a Permissible");
+    auto permission = py::class_<Permission, py::smart_holder>(
+        m_permissions, "Permission", "Represents a unique permission that may be attached to a Permissible");
     auto server = py::class_<Server>(m, "Server", "Represents a server implementation.");
     auto block = py::class_<Block>(m_block, "Block", "Represents a block.");
-    auto command_sender =
-        py::class_<CommandSender, Permissible>(m_command, "CommandSender", "Represents a command sender.");
-    auto actor = py::class_<Actor, CommandSender>(m_actor, "Actor", "Represents a base actor in the level.");
-    auto mob = py::class_<Mob, Actor>(m_actor, "Mob",
-                                      "Represents a mobile entity (i.e. living entity), such as a monster or player.");
-    auto offline_player = py::class_<OfflinePlayer>(
+    auto command_sender = py::class_<CommandSender, Permissible, py::smart_holder>(m_command, "CommandSender",
+                                                                                   "Represents a command sender.");
+    auto actor =
+        py::class_<Actor, CommandSender, py::smart_holder>(m_actor, "Actor", "Represents a base actor in the level.");
+    auto mob = py::class_<Mob, Actor, py::smart_holder>(
+        m_actor, "Mob", "Represents a mobile entity (i.e. living entity), such as a monster or player.");
+    auto offline_player = py::class_<OfflinePlayer, py::smart_holder>(
         m, "OfflinePlayer",
         "Represents a reference to a player identity and the data belonging to a player that is stored on the disk and "
         "can, thus, be retrieved without the player needing to be online.");
-    auto player = py::class_<Player, Mob, OfflinePlayer>(m, "Player", "Represents a player.");
+    auto player = py::class_<Player, Mob, OfflinePlayer, py::smart_holder>(m, "Player", "Represents a player.");
     auto item_stack = py::class_<ItemStack>(m_inventory, "ItemStack", "Represents a stack of items.");
     auto level = py::class_<Level>(m_level, "Level");
     auto dimension = py::class_<Dimension>(m_level, "Dimension", "Represents a dimension within a Level.");
@@ -380,8 +383,8 @@ void init_server(py::class_<Server> &server)
              py::arg("dimension"), py::return_value_policy::reference);
 }
 
-void init_player(py::module_ &m, py::class_<OfflinePlayer> &offline_player,
-                 py::class_<Player, Mob, OfflinePlayer> &player)
+void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &offline_player,
+                 py::class_<Player, Mob, OfflinePlayer, py::smart_holder> &player)
 {
     py::class_<Skin>(m, "Skin", "Represents a player skin.")
         .def(py::init<std::string, Image, std::optional<std::string>, std::optional<Image>>(), py::arg("id"),

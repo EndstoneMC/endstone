@@ -1,0 +1,170 @@
+// Copyright (c) 2024, The Endstone Project. (https://endstone.dev) All Rights Reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include <memory>
+#include <stdexcept>
+#include <type_traits>
+
+#include <gtest/gtest.h>
+
+#include "endstone/util/pointers.h"
+
+using endstone::NotNull;
+using endstone::Nullable;
+using endstone::Object;
+
+namespace {
+struct Tagged {
+    virtual ~Tagged() = default;
+    int tag = 7;
+};
+
+struct Shape : Object {};
+
+struct Circle : Tagged, Shape {};
+
+struct Square : Shape {};
+}  // namespace
+
+TEST(NotNullTest, ReferenceToOwnedObjectSharesOwnership)
+{
+    auto circle = std::make_shared<Circle>();
+    Circle &ref = *circle;
+    const NotNull<Shape> shape = ref;
+    EXPECT_EQ(shape.get().get(), static_cast<Shape *>(circle.get()));
+    EXPECT_EQ(circle.use_count(), 2);
+    const NotNull<Circle> same(ref);
+    EXPECT_EQ(same.get(), circle);
+    EXPECT_EQ(same->tag, 7);
+    EXPECT_EQ(circle.use_count(), 3);
+}
+
+TEST(NotNullTest, ReferenceToObjectOwnedWithCustomDeleter)
+{
+    bool deleted = false;
+    {
+        std::shared_ptr<Shape> owner(new Square, [&deleted](const Shape *p) {
+            deleted = true;
+            delete p;
+        });
+        const NotNull<Square> square(static_cast<Square &>(*owner));
+        EXPECT_EQ(square.get().get(), owner.get());
+        EXPECT_EQ(owner.use_count(), 2);
+    }
+    EXPECT_TRUE(deleted);
+}
+
+TEST(NotNullTest, ConstReferenceGivesConstHandle)
+{
+    auto square = std::make_shared<Square>();
+    const Square &ref = *square;
+    const NotNull<const Shape> shape = ref;
+    EXPECT_EQ(shape.get().get(), square.get());
+    EXPECT_EQ(square.use_count(), 2);
+    static_assert(!std::is_constructible_v<NotNull<Shape>, const Square &>);
+}
+
+TEST(NotNullTest, ReferenceToUnownedObjectThrowsBadWeakPtr)
+{
+    Square square;
+    EXPECT_THROW(NotNull<Shape>{square}, std::bad_weak_ptr);
+    auto *raw = new Circle;
+    EXPECT_THROW(NotNull<Circle>{*raw}, std::bad_weak_ptr);
+    delete raw;
+}
+
+TEST(NotNullTest, ReferenceConversionRequiresObjectOfConvertibleType)
+{
+    static_assert(std::is_convertible_v<Square &, NotNull<Shape>>);
+    static_assert(!std::is_constructible_v<NotNull<Square>, Shape &>);
+    static_assert(!std::is_constructible_v<NotNull<Circle>, Square &>);
+    static_assert(!std::is_constructible_v<NotNull<Tagged>, Tagged &>);
+    static_assert(!std::is_constructible_v<NotNull<Shape>, Square &&>);
+}
+
+TEST(NotNullTest, SharedPtrConstructionRejectsNull)
+{
+    EXPECT_ANY_THROW(NotNull<Shape>{std::shared_ptr<Shape>{}});
+}
+
+TEST(NullableTest, ReferenceToOwnedObjectSharesOwnership)
+{
+    auto circle = std::make_shared<Circle>();
+    const Nullable<Shape> shape(*circle);
+    EXPECT_EQ(shape.get().get(), static_cast<Shape *>(circle.get()));
+    EXPECT_EQ(circle.use_count(), 2);
+}
+
+TEST(NullableTest, ReferenceToUnownedObjectThrowsBadWeakPtr)
+{
+    Square square;
+    EXPECT_THROW(Nullable<Shape>{square}, std::bad_weak_ptr);
+    static_assert(std::is_convertible_v<Square &, Nullable<Shape>>);
+    static_assert(!std::is_constructible_v<Nullable<Shape>, const Square &>);
+}
+
+TEST(NullableTest, ConstReferenceGivesConstHandle)
+{
+    auto square = std::make_shared<Square>();
+    const Square &ref = *square;
+    const Nullable<const Shape> shape(ref);
+    EXPECT_EQ(shape.get().get(), square.get());
+    EXPECT_EQ(square.use_count(), 2);
+}
+
+TEST(PointersTest, ReferencePassedWhereHandleIsExpected)
+{
+    const auto take_not_null = [](const NotNull<Shape> &shape) {
+        return shape.get().use_count();
+    };
+    const auto take_nullable = [](const Nullable<Shape> &shape) {
+        return shape.get().use_count();
+    };
+
+    auto circle = std::make_shared<Circle>();
+    EXPECT_EQ(take_not_null(*circle), 2);
+    EXPECT_EQ(take_nullable(*circle), 2);
+
+    Square square;
+    EXPECT_THROW(take_not_null(square), std::bad_weak_ptr);
+    EXPECT_THROW(take_nullable(square), std::bad_weak_ptr);
+}
+
+TEST(PointersTest, ConstReferencePassedWhereConstHandleIsExpected)
+{
+    const auto take_not_null = [](const NotNull<const Shape> &shape) {
+        return shape.get();
+    };
+    const auto take_nullable = [](const Nullable<const Shape> &shape) {
+        return shape.get();
+    };
+
+    auto square = std::make_shared<Square>();
+    const Square &ref = *square;
+    EXPECT_EQ(take_not_null(ref).get(), square.get());
+    EXPECT_EQ(take_nullable(ref).get(), square.get());
+    static_assert(!std::is_convertible_v<const Square &, NotNull<Shape>>);
+    static_assert(!std::is_convertible_v<const Square &, Nullable<Shape>>);
+}
+
+TEST(PointersTest, SharedPtrAndReferenceOverloadsStayUnambiguous)
+{
+    struct Receiver {
+        static int pick(const NotNull<Shape> &) { return 0; }
+        static int pick(int) { return 1; }
+    };
+    std::shared_ptr<Shape> square = std::make_shared<Square>();
+    EXPECT_EQ(Receiver::pick(square), 0);
+    EXPECT_EQ(Receiver::pick(*square), 0);
+}

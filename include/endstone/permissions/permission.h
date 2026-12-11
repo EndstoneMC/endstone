@@ -21,6 +21,7 @@
 #include <unordered_set>
 #include <utility>
 
+#include "endstone/object.h"
 #include "endstone/permissions/permissible.h"
 #include "endstone/permissions/permission_default.h"
 #include "endstone/plugin/plugin_manager.h"
@@ -30,7 +31,7 @@ namespace endstone {
 /**
  * @brief Represents a unique permission that may be attached to a Permissible.
  */
-class Permission {
+class Permission : public Object {
 public:
     static constexpr auto DefaultPermission = PermissionDefault::Operator;
 

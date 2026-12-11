@@ -31,7 +31,8 @@ Permission createPermission(std::string name, const std::optional<std::string> &
 }
 }  // namespace
 
-void init_permissions(py::module_ &m, py::class_<Permissible> &permissible, py::class_<Permission> &permission)
+void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> &permissible,
+                      py::class_<Permission, py::smart_holder> &permission)
 {
     permission  //
         .def(py::init(&createPermission), py::arg("name"), py::arg("description") = py::none(),
@@ -53,8 +54,8 @@ void init_permissions(py::module_ &m, py::class_<Permissible> &permissible, py::
         .def("add_parent", py::overload_cast<Permission &, bool>(&Permission::addParent, py::const_), py::arg("perm"),
              py::arg("value"), "Adds this permission to the specified parent permission.");
 
-    py::class_<PermissionAttachment>(m, "PermissionAttachment",
-                                     "Holds information about a permission attachment on a Permissible object")
+    py::class_<PermissionAttachment, py::smart_holder>(
+        m, "PermissionAttachment", "Holds information about a permission attachment on a Permissible object")
         .def(py::init<Plugin &, Permissible &>(), py::arg("plugin"), py::arg("permissible"))
         .def_property_readonly("plugin", &PermissionAttachment::getPlugin, py::return_value_policy::reference,
                                "Gets the plugin responsible for this attachment.")
