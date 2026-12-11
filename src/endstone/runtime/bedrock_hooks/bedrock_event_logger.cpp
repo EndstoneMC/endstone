@@ -18,9 +18,7 @@
 #include <string_view>
 #include <utility>
 
-#ifdef __linux__
 #include <fmt/format.h>
-#endif
 #include <magic_enum/magic_enum.hpp>
 
 #include "bedrock/diagnostics/log_level.h"

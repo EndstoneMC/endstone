@@ -115,9 +115,6 @@ class PythonPluginLoader(PluginLoader):
                         shutil.rmtree(os.path.join(site_dir, directory))
 
     def load_plugin(self, file: str) -> Plugin | None:
-        env = os.environ.copy()
-        env.pop("LD_PRELOAD", "")
-
         dist_name = pkginfo.Wheel(file).name
         subprocess.run(
             [
@@ -132,7 +129,6 @@ class PythonPluginLoader(PluginLoader):
                 "--no-warn-script-location",
                 "--disable-pip-version-check",
             ],
-            env=env,
             stdin=subprocess.DEVNULL,
         )
         importlib.invalidate_caches()

@@ -15,16 +15,11 @@
 #include "endstone/core/crash_handler.h"
 
 #include <algorithm>
+#include <cctype>
 #include <ranges>
 #include <unordered_set>
 
 #ifdef _WIN32
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
 #include <Windows.h>
 #endif
 
@@ -57,39 +52,34 @@ namespace {
 
 const cpptrace::formatter &get_formatter()
 {
-    static auto formatter =
-        cpptrace::formatter{}  //
-            .transform([](cpptrace::stacktrace_frame frame) {
-                if (frame.filename.empty()) {
-                    frame.filename = frame.get_object_info().object_path;
-                }
-                return frame;
-            })
-            .filter([](const cpptrace::stacktrace_frame &frame) {
-                auto filename = cpptrace::basename(frame.filename);
-                if (filename.starts_with("sentry_") || filename.starts_with("crashpad_")) {
-                    return false;
-                }
-#ifdef _WIN32
-                std::ranges::transform(filename, filename.begin(), ::tolower);
-                static const std::unordered_set<std::string_view> ignored_modules = {
-                    "crash_handler.cpp", "ntdll.dll", "kernel32.dll", "kernelbase.dll", "ucrtbase.dll"};
-#elif __linux__
-                if (filename.starts_with("libc.so") || filename.starts_with("libc++.so")) {
-                    return false;
-                }
-                static const std::unordered_set<std::string_view> ignored_modules = {"crash_handler.cpp",
-                                                                                     "pthread_create.c", "clone3.S"};
-#endif
-                if (ignored_modules.contains(filename)) {
-                    return false;
-                }
-                return true;
-            })
-            .filtered_frame_placeholders(false)
-            .addresses(cpptrace::formatter::address_mode::object)
-            .paths(cpptrace::formatter::path_mode::basename)
-            .snippets(true);
+    static auto formatter = cpptrace::formatter{}  //
+                                .transform([](cpptrace::stacktrace_frame frame) {
+                                    if (frame.filename.empty()) {
+                                        frame.filename = frame.get_object_info().object_path;
+                                    }
+                                    return frame;
+                                })
+                                .filter([](const cpptrace::stacktrace_frame &frame) {
+                                    auto filename = cpptrace::basename(frame.filename);
+                                    if (filename.starts_with("sentry_") || filename.starts_with("crashpad_")) {
+                                        return false;
+                                    }
+                                    std::ranges::transform(filename, filename.begin(), ::tolower);
+                                    if (filename.starts_with("libc.so") || filename.starts_with("libc++.so")) {
+                                        return false;
+                                    }
+                                    static const std::unordered_set<std::string_view> ignored_modules = {
+                                        "crash_handler.cpp", "ntdll.dll",        "kernel32.dll", "kernelbase.dll",
+                                        "ucrtbase.dll",      "pthread_create.c", "clone3.s"};
+                                    if (ignored_modules.contains(filename)) {
+                                        return false;
+                                    }
+                                    return true;
+                                })
+                                .filtered_frame_placeholders(false)
+                                .addresses(cpptrace::formatter::address_mode::object)
+                                .paths(cpptrace::formatter::path_mode::basename)
+                                .snippets(true);
     return formatter;
 }
 
@@ -100,31 +90,27 @@ struct exception_slot {
     const char *description;
 };
 
-#define EXCEPTION_DEF(code, desc) {code, #code, desc}
-
 const exception_slot EXCEPTION_DEFINITIONS[] = {
-    EXCEPTION_DEF(EXCEPTION_ACCESS_VIOLATION, "AccessViolation"),
-    EXCEPTION_DEF(EXCEPTION_ARRAY_BOUNDS_EXCEEDED, "ArrayBoundsExceeded"),
-    EXCEPTION_DEF(EXCEPTION_BREAKPOINT, "BreakPoint"),
-    EXCEPTION_DEF(EXCEPTION_DATATYPE_MISALIGNMENT, "DatatypeMisalignment"),
-    EXCEPTION_DEF(EXCEPTION_FLT_DENORMAL_OPERAND, "FloatDenormalOperand"),
-    EXCEPTION_DEF(EXCEPTION_FLT_DIVIDE_BY_ZERO, "FloatDivideByZero"),
-    EXCEPTION_DEF(EXCEPTION_FLT_INEXACT_RESULT, "FloatInexactResult"),
-    EXCEPTION_DEF(EXCEPTION_FLT_INVALID_OPERATION, "FloatInvalidOperation"),
-    EXCEPTION_DEF(EXCEPTION_FLT_OVERFLOW, "FloatOverflow"),
-    EXCEPTION_DEF(EXCEPTION_FLT_STACK_CHECK, "FloatStackCheck"),
-    EXCEPTION_DEF(EXCEPTION_FLT_UNDERFLOW, "FloatUnderflow"),
-    EXCEPTION_DEF(EXCEPTION_ILLEGAL_INSTRUCTION, "IllegalInstruction"),
-    EXCEPTION_DEF(EXCEPTION_IN_PAGE_ERROR, "InPageError"),
-    EXCEPTION_DEF(EXCEPTION_INT_DIVIDE_BY_ZERO, "IntegerDivideByZero"),
-    EXCEPTION_DEF(EXCEPTION_INT_OVERFLOW, "IntegerOverflow"),
-    EXCEPTION_DEF(EXCEPTION_INVALID_DISPOSITION, "InvalidDisposition"),
-    EXCEPTION_DEF(EXCEPTION_NONCONTINUABLE_EXCEPTION, "NonContinuableException"),
-    EXCEPTION_DEF(EXCEPTION_PRIV_INSTRUCTION, "PrivilgedInstruction"),
-    EXCEPTION_DEF(EXCEPTION_SINGLE_STEP, "SingleStep"),
-    EXCEPTION_DEF(EXCEPTION_STACK_OVERFLOW, "StackOverflow")};
-
-#undef EXCEPTION_DEF
+    {EXCEPTION_ACCESS_VIOLATION, "EXCEPTION_ACCESS_VIOLATION", "AccessViolation"},
+    {EXCEPTION_ARRAY_BOUNDS_EXCEEDED, "EXCEPTION_ARRAY_BOUNDS_EXCEEDED", "ArrayBoundsExceeded"},
+    {EXCEPTION_BREAKPOINT, "EXCEPTION_BREAKPOINT", "BreakPoint"},
+    {EXCEPTION_DATATYPE_MISALIGNMENT, "EXCEPTION_DATATYPE_MISALIGNMENT", "DatatypeMisalignment"},
+    {EXCEPTION_FLT_DENORMAL_OPERAND, "EXCEPTION_FLT_DENORMAL_OPERAND", "FloatDenormalOperand"},
+    {EXCEPTION_FLT_DIVIDE_BY_ZERO, "EXCEPTION_FLT_DIVIDE_BY_ZERO", "FloatDivideByZero"},
+    {EXCEPTION_FLT_INEXACT_RESULT, "EXCEPTION_FLT_INEXACT_RESULT", "FloatInexactResult"},
+    {EXCEPTION_FLT_INVALID_OPERATION, "EXCEPTION_FLT_INVALID_OPERATION", "FloatInvalidOperation"},
+    {EXCEPTION_FLT_OVERFLOW, "EXCEPTION_FLT_OVERFLOW", "FloatOverflow"},
+    {EXCEPTION_FLT_STACK_CHECK, "EXCEPTION_FLT_STACK_CHECK", "FloatStackCheck"},
+    {EXCEPTION_FLT_UNDERFLOW, "EXCEPTION_FLT_UNDERFLOW", "FloatUnderflow"},
+    {EXCEPTION_ILLEGAL_INSTRUCTION, "EXCEPTION_ILLEGAL_INSTRUCTION", "IllegalInstruction"},
+    {EXCEPTION_IN_PAGE_ERROR, "EXCEPTION_IN_PAGE_ERROR", "InPageError"},
+    {EXCEPTION_INT_DIVIDE_BY_ZERO, "EXCEPTION_INT_DIVIDE_BY_ZERO", "IntegerDivideByZero"},
+    {EXCEPTION_INT_OVERFLOW, "EXCEPTION_INT_OVERFLOW", "IntegerOverflow"},
+    {EXCEPTION_INVALID_DISPOSITION, "EXCEPTION_INVALID_DISPOSITION", "InvalidDisposition"},
+    {EXCEPTION_NONCONTINUABLE_EXCEPTION, "EXCEPTION_NONCONTINUABLE_EXCEPTION", "NonContinuableException"},
+    {EXCEPTION_PRIV_INSTRUCTION, "EXCEPTION_PRIV_INSTRUCTION", "PrivilgedInstruction"},
+    {EXCEPTION_SINGLE_STEP, "EXCEPTION_SINGLE_STEP", "SingleStep"},
+    {EXCEPTION_STACK_OVERFLOW, "EXCEPTION_STACK_OVERFLOW", "StackOverflow"}};
 #endif
 
 #ifdef __linux__
@@ -134,16 +120,12 @@ struct signal_slot {
     const char *description;
 };
 
-#define SIGNAL_DEF(sig, desc) {sig, #sig, desc}
-
-const signal_slot SIGNAL_DEFINITIONS[] = {SIGNAL_DEF(SIGILL, "IllegalInstruction"),
-                                          SIGNAL_DEF(SIGTRAP, "Trap"),
-                                          SIGNAL_DEF(SIGABRT, "Abort"),
-                                          SIGNAL_DEF(SIGBUS, "BusError"),
-                                          SIGNAL_DEF(SIGFPE, "FloatingPointException"),
-                                          SIGNAL_DEF(SIGSEGV, "Segfault")};
-
-#undef SIGNAL_DEF
+const signal_slot SIGNAL_DEFINITIONS[] = {{SIGILL, "SIGILL", "IllegalInstruction"},
+                                          {SIGTRAP, "SIGTRAP", "Trap"},
+                                          {SIGABRT, "SIGABRT", "Abort"},
+                                          {SIGBUS, "SIGBUS", "BusError"},
+                                          {SIGFPE, "SIGFPE", "FloatingPointException"},
+                                          {SIGSEGV, "SIGSEGV", "Segfault"}};
 #endif
 
 void print_crash_message(std::ostream &stream, const sentry_ucontext_t *ctx)

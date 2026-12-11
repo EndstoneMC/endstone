@@ -336,7 +336,7 @@ private:
 }  // namespace endstone
 
 #ifndef ENDSTONE_EXPORT
-#if defined(WIN32) || defined(_WIN32)
+#ifdef _WIN32
 #define ENDSTONE_EXPORT __declspec(dllexport)
 #else
 #define ENDSTONE_EXPORT __attribute__((visibility("default")))

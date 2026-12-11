@@ -3,7 +3,6 @@ import fnmatch
 import hashlib
 import logging
 import os
-import platform
 import re
 import shutil
 import subprocess
@@ -92,8 +91,6 @@ class Bootstrap:
         return Version(__minecraft_version__)
 
     def _validate(self) -> None:
-        if platform.system().lower() != self.target_system:
-            raise NotImplementedError(f"{platform.system()} is not supported by this bootstrap.")
         if not self.executable_path.exists():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), str(self.executable_path))
         if not self._endstone_runtime_path.exists():
