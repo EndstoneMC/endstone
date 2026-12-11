@@ -90,12 +90,12 @@ void BlockType::spawnResources(BlockSource &region, const BlockPos &pos, const B
 ItemActor *BlockType::popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack,
                                   const Actor *actor_context)
 {
-    if (!region.canDoBlockDrops(nullptr) || item_stack.getCount() == 0) {
+    if (!region.canDoBlockDrops(actor_context) || item_stack.getCount() == 0) {
         return nullptr;
     }
     auto &random = region.getLevel().getThreadRandom();
-    const Vec3 spawn_pos{pos.x + random.nextFloat() * 0.7F + 0.15F, pos.y + random.nextFloat() * 0.7F + 0.15F,
-                         pos.z + random.nextFloat() * 0.7F + 0.15F};
+    const Vec3 spawn_pos{pos.x + (random.nextFloat() * 0.7F + 0.15F), pos.y + (random.nextFloat() * 0.7F + 0.15F),
+                         pos.z + (random.nextFloat() * 0.7F + 0.15F)};
     return region.getLevel().getSpawner().spawnItem(region, item_stack, nullptr, spawn_pos, 10);
 }
 
