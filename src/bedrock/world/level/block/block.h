@@ -91,7 +91,7 @@ public:
     [[nodiscard]] const std::vector<HashedString> &getBlockTagsOnly() const;
     [[nodiscard]] const BlockComponentDirectData &getDirectData() const;
 
-    // Endstone begin
+    // Endstone begins
     template <typename T>
     T getState(const HashedString &name) const
     {
@@ -118,7 +118,7 @@ public:
     {
         return gsl::make_strict_not_null(trySetState(name, val));
     }
-    // Endstone end
+    // Endstone ends
 
 private:
     friend class ItemStackBase;

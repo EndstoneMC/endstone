@@ -41,7 +41,7 @@ public:
     void setDefaultValueOnly(float new_default_value, AttributeModificationContext context);
     [[nodiscard]] float getCurrentValue() const;
     void setMaxValue(float max, AttributeModificationContext context);
-    void setMinValue(float min, AttributeModificationContext context);  // Endstone
+    void setMinValue(float min, AttributeModificationContext context);
     void setCurrentValue(float value, AttributeModificationContext context);
     std::optional<float> addBuff(const AttributeBuff &, AttributeModificationContext);
 

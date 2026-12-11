@@ -489,6 +489,7 @@ private:
     MolangVariableMap molang_variables_;
     ActorUniqueID fishing_hook_id_;
 
+    // Endstone begins
 public:
     template <typename T = endstone::core::EndstoneActor>
     [[nodiscard]] T &getEndstoneActor() const
@@ -505,4 +506,5 @@ public:
 private:
     endstone::Actor &getEndstoneActor0() const;
     std::shared_ptr<endstone::Actor> getEndstoneActorPtr0() const;
+    // Endstone ends
 };

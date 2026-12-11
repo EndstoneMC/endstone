@@ -51,6 +51,7 @@ class ItemRegistry : public std::enable_shared_from_this<ItemRegistry> {
 public:
     static const std::int16_t START_ITEM_ID = 256;
 
+    // Endstone: private -> public
     [[nodiscard]] WeakPtr<Item> getItem(std::int16_t id);
     [[nodiscard]] WeakPtr<Item> getItem(const HashedString &name);
     Bedrock::NonOwnerPointer<CreativeItemRegistry> getCreativeItemRegistry();

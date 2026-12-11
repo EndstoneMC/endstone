@@ -52,7 +52,6 @@ public:
 
     ClientboundMapItemDataPacket();
 
-    // protected: ENDSTONE: protected -> public
     ClientboundMapItemDataPacketPayload payload;                          // +48
     SerializationMode serialization_mode{SerializationMode::CerealOnly};  // +200
 };

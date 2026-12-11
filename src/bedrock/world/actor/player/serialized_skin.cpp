@@ -33,11 +33,9 @@ public:
 
     [[nodiscard]] bool getIsPersona() const { return is_persona_; }
 
-    // Endstone begin
     [[nodiscard]] const std::string &getId() const { return id_; }
 
     [[nodiscard]] const std::string &getCapeId() const { return cape_id_; }
-    // Endstone end
 
 private:
     std::string id_;
