@@ -14,7 +14,9 @@
 
 #pragma once
 
-class LevelListener {
+#include "bedrock/world/level/block_source_listener.h"
+
+class LevelListener : public BlockSourceListener {
 public:
-    virtual ~LevelListener() = default;
+    ~LevelListener() override = default;
 };
