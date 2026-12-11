@@ -12,7 +12,7 @@
 Download a Bedrock Dedicated Server (BDS) release and extract its server binary
 into the bedrock-symbols tree so `idat.exe` can build an IDA database from it.
 
-This is the download/extract half of the build-ida-db skill. It reuses the same
+This is the download/extract half of the `ida` skill. It reuses the same
 source and SHA256-keyed cache as scripts/dump_symbols.py:
 
     https://raw.githubusercontent.com/EndstoneMC/bedrock-server-data/v2
@@ -22,8 +22,8 @@ The version defaults to the `version` key of scripts/configs/<platform>.toml, so
 in normal use you just pass `--platform`. It prints the extracted binary's path
 on the last stdout line (consume that to launch idat).
 
-    uv run --script fetch_bds.py --platform windows
-    uv run --script fetch_bds.py --platform linux --version 1.26.30
+    uv run --script scripts/fetch_bds.py --platform windows
+    uv run --script scripts/fetch_bds.py --platform linux --version 1.26.30
 """
 
 import hashlib
@@ -48,7 +48,7 @@ HEADERS = {
 }
 
 # repo root = .../endstone ; bedrock-symbols sits beside it (.../Endstone/bedrock-symbols)
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 SYMBOLS_ROOT = REPO_ROOT.parent / "bedrock-symbols"
 
 # Per-platform: IDA-db arch folder + the binary's name inside the zip.
