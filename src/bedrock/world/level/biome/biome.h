@@ -46,8 +46,6 @@ public:
 
     [[nodiscard]] std::string_view getFullName() const;
 
-    [[nodiscard]] const std::string getNameWithoutNamespace() const;
-
     [[nodiscard]] BiomeIdType getId() const { return id_; }
 
     float temperature;

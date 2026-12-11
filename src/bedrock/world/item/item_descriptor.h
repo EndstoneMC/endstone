@@ -91,5 +91,3 @@ public:
 private:
     mutable std::unique_ptr<BaseDescriptor> impl_;
 };
-
-struct ItemTagDescriptor;
