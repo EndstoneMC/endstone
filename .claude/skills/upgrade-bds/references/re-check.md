@@ -7,13 +7,13 @@ Each item below compiles and dumps clean when wrong.
 These run on the raw binaries, so a hotfix that step 3.4 cleared runs only this section.
 
 - Gameplay-handler vtable hooks: check that each `vhook::create<N>` slot holds its target on both platforms, bound as `rules/hooks.md` "Declaring and binding a hook" says (`abi` `references/event-variant.md` "A hooked gameplay-handler slot").
-- Byte patches: check that the bytes at `ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap` and `DBChunkStorage::_hasChunk::cache_cap` read `0x00`. When a site moved, `hook::install()` (`src/endstone/runtime/hook.cpp`) throws `Unexpected instruction at <name>.` at startup.
-- Async worker-pool threshold in `server_instance.cpp`: check that `WorkerPool::min_backlog_duration_seconds_` sits at `+0xfc` on Windows and `+0xcc` on Linux, that both pool constructors store `0.05F` (`0x3D4CCCCD`), and that `MinecraftWorkerPool::ASYNC` resolves. When one fails, the server logs `Unexpected async worker pool, leaving its wake threshold unchanged.` once at startup and keeps vanilla's threshold, so chunk generation runs on 2 to 3 of 7 workers.
+- Byte patches: check that each `BytePatch` site reads the expected byte `hook::install()` checks. When a site moved, `hook::install()` (`src/endstone/runtime/hook.cpp`) throws `Unexpected instruction at <name>.` at startup.
+- Async worker-pool threshold in `server_instance.cpp`: check that `WorkerPool::min_backlog_duration_seconds_` sits at the offset Endstone reads on each platform, that both pool constructors store the value Endstone expects, and that `MinecraftWorkerPool::ASYNC` resolves. When one fails, the server logs `Unexpected async worker pool, leaving its wake threshold unchanged.` once at startup and keeps vanilla's threshold, so chunk generation runs on fewer workers.
 - Enums: check every enum Endstone compares against for a new enumerator at value zero, and set `CurrentCmdVersion::Latest` to the new build's value (`abi` `references/enum.md` "Enumerator values and order").
 - Event variants: sweep every variant on Linux (`abi` `references/event-variant.md` "A gameplay event variant").
 - Truncated classes: re-derive, on both platforms, the offset of every member Endstone reads in each class truncated with `// ...`; this check is the one that catches a moved member there (`abi` `references/layout/size-asserts.md` "Whether a size change needs an edit").
 - Types Endstone builds and hands to BDS: re-derive each one's size on both platforms (`abi` `references/layout/size-asserts.md` "Whether a size change needs an edit", With capstone 3).
-- Endstone classes that BDS calls through their vtable, such as `EndstoneBatchedNetworkPeer`: check each against the new build's vtable of its BDS base, like a `src/bedrock` class (`abi` `references/vtable/declare.md` "A class's virtuals declared so both ABIs match").
+- Endstone classes that BDS calls through their vtable: check each against the new build's vtable of its BDS base, like a `src/bedrock` class (`abi` `references/vtable/declare.md` "A class's virtuals declared so both ABIs match").
 - Run-time class tests: grep Endstone for the calls `abi` `references/vtable/find-and-diff.md` "A BDS object's class at run time without RTTI" names, and replace each use on a BDS object with a vptr check.
 
 ## In IDA
