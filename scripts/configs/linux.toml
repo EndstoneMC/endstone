@@ -252,19 +252,31 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F5 48 89 FD 38 4F ?"
 
 [[signatures]]
-name = "getI18n::result"
+name = "_Z7getI18nv"
 relative = false
 extra = 0
-# 1. locate SayCommand::_sendMessage (see its entry) - it calls getI18n().get("chat.type.announcement", ...)
-# 2. the I18n singleton is reached as a pair of rip-relative refs to the SAME address: `lea rsi, [result]`
-#    (the this pointer) followed by `mov rax, [result]` (its vptr), then a call through [rax+0x88]
-# 3. confirm by reference population - the address is a .bss global read by ~150 functions
-# 4. identity: the key is a plain data key; the 1.26.70 .symtab local `_ZZ7getI18nvE6result.llvm.4011187325883096242`
-#    (st_size 0x368) is at 0xfe9c438
-# rip-relative load in SayCommand::_sendMessage
-pattern = "0F 29 84 24 ? ? ? ? 48 8D 35 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 7C 24 ? 48 89 E2 48 8D 4C 24"
+# WARNING: getI18n is one of a whole FAMILY of byte-identical thread-safe-static singleton accessors - clang emits the
+# same `if (!guard && __cxa_guard_acquire(&guard)) { ctor(&obj); __cxa_atexit(...); __cxa_guard_release(&guard); }
+# return &obj` shape for each, differing only in rip displacements a pattern must wildcard, so a prologue pattern
+# matches the whole family and the lowest hit is right by luck alone. This entry is anchored on a CALL SITE, and any
+# candidate MUST be confirmed by its call-closure marker strings, never by pattern shape, size or alignment
+# 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 69 76 65 2E 73 75 63 63 65 73 73 00" = "commands.give.success\0"
+#    (unique); its lone data xref is inside GiveCommand::execute
+# 2. inside it find bytes "48 B9 69 74 65 6D 2E 61 69 72" = `movabs rcx, 'item.air'` (unique binary-wide, as is the
+#    `movabs rcx, 'air.name'` "48 B9 61 69 72 2E 6E 61 6D 65" right after it) - that pair is the SSO literal
+#    "item.air.name" (size byte 1A = 13 << 1) being built for getI18n().get("item.air.name", ...); the `call getI18n`
+#    sits 9 bytes above it, and the pattern below spans call -> literal, resolving through the E8 rel32
+# 3. confirm the decoded target: a 0x77-byte fn that guards, constructs and returns the static `result` (guard test,
+#    __cxa_guard_acquire/release/abort, __cxa_atexit), whose lone non-CRT callee is I18nImpl::I18nImpl (0x30d bytes)
+# 4. confirm THAT ctor holds "pack.description" (`movups xmm0, [rip+disp]` of "70 61 63 6B 2E 64 65 73 63 72 69 70 74
+#    69 6F 6E 00" = "pack.description\0") and "pack.name" (`movabs 'pack.nam'` then 'e') directly - the sibling
+#    accessors reach neither
+# 5. identity: the 1.26.70 .symtab symbol `_Z7getI18nv` is at 0x873e180 (st_size 0x77); it returns the function-local
+#    static `_ZZ7getI18nvE6result.llvm.4011187325883096242` (st_size 0x368) at 0xfe9c438
+# call site in GiveCommand::execute (unique)
+pattern = "E8 ? ? ? ? C6 04 24 1A 48 B9 69 74 65 6D 2E 61 69 72 48 89 4C 24 01"
 rip_relative = true
-rip_offset = 11
+rip_offset = 1
 
 [[signatures]]
 name = "_ZN5Actor10teleportToERK4Vec3biib"

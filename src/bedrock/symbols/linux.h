@@ -18,7 +18,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"EnchantmentRegistry::instanceMutable::me", 267987824},
     {"LevelChunkConstants::RANDVALUE", 266253344},
     {"MinecraftWorkerPool::ASYNC", 268367536},
-    {"getI18n::result", 266978360},
+    {"_Z7getI18nv", 141812096},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 191940448},
     // ActorFactory
