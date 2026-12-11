@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include "bedrock/world/level/block_pos.h"
+
 class IMapDataManagerOptions {
 public:
     virtual ~IMapDataManagerOptions();

@@ -20,6 +20,7 @@
 #include <variant>
 
 #include "bedrock/core/string/string_hash.h"
+#include "bedrock/core/utility/enable_non_owner_references.h"
 #include "bedrock/core/utility/pub_sub/publisher.h"
 #include "bedrock/resources/base_game_version.h"
 #include "bedrock/util/new_type.h"

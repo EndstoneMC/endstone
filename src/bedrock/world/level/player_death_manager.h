@@ -14,9 +14,12 @@
 
 #pragma once
 
+#include "bedrock/bedrock.h"
+#include "bedrock/core/utility/non_owner_pointer.h"
 #include "bedrock/core/utility/pub_sub/publisher.h"
 #include "bedrock/core/utility/pub_sub/thread_model.h"
 #include "bedrock/forward.h"
+#include "bedrock/world/actor/actor_unique_id.h"
 
 class IPlayerDeathManagerProxy {
 public:
