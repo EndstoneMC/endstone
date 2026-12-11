@@ -34,7 +34,7 @@ paths:
 - Keep the full `#include` when the header inherits from the type, holds it by value, calls its members, takes `sizeof` or instantiates a template that needs it complete.
 - Hold an incomplete type in `std::unique_ptr` or `std::shared_ptr` when the owner's destructor is declared in the header and defined in the `.cpp`, since `unique_ptr` needs the complete type where its deleter runs.
 - Forward-declare in the type's real namespace, nested inside the file's existing outer namespace block; a wrong namespace silently declares a different type. `class PluginLoader;` sits inside the `namespace endstone {` block that also holds `namespace core { class EndstonePluginManager ... }`.
-- On Windows the `endstone` target defines `NOMINMAX` and `WIN32_LEAN_AND_MEAN` for every target that links it, `bedrock` included (`include/CMakeLists.txt`), because `<winsock2.h>` and `<windows.h>` define `min` and `max` macros that clobber `std::min` and `std::max`. Include either under `#ifdef _WIN32` with no local `#ifndef` guards for the two macros.
+- Define `NOMINMAX` and `WIN32_LEAN_AND_MEAN` once, on the `endstone` target every other target links, since the `min` and `max` macros of `<winsock2.h>` and `<windows.h>` clobber `std::min` and `std::max`. Include either header under `#ifdef _WIN32` with no local guards for the two macros.
 
 ## Making a header cheaper to compile
 

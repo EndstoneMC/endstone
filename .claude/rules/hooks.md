@@ -28,7 +28,7 @@ paths:
 
 ## Declaring and binding a hook
 
-- Declare every function hook in its `src/bedrock` header with `ENDSTONE_HOOK`, under `#ifdef _WIN32` / `#elif __linux__` when the symbol exists on one platform only, as `src/bedrock/core/debug/bedrock_event_logger.h` does.
+- Declare every function hook in its `src/bedrock` header with `ENDSTONE_HOOK`, under `#ifdef _WIN32` / `#elif __linux__` when the symbol exists on one platform only.
 - Define the detour in `src/endstone/runtime/bedrock_hooks/<header name>.cpp`: a feature hooking two classes gets two files. Add each new `.cpp` to the source list in `src/endstone/runtime/CMakeLists.txt`.
 - `ENDSTONE_HOOK` exports the detour, and at startup the runtime binds each export to the entry with the same mangled name in `src/bedrock/symbols/<platform>.h`. List the exports with `llvm-readobj --coff-exports endstone_runtime.dll` or `llvm-nm -D --defined-only libendstone_runtime.so`.
 - Land each symbol config entry on the same branch as its `ENDSTONE_HOOK`, in the same change or before it, and keep `virtual` on a hooked virtual, which MSVC encodes in the name (`U` public virtual, `Q` public non-virtual: `UEAA` against `QEAA`). A missing entry or a dropped `virtual` makes `hook::install()` throw `Unable to find target function for detour: <name>.` and stops startup.
@@ -60,7 +60,7 @@ paths:
 
 ## Platform splits
 
-- Hook the same function on both platforms. When one platform inlines or reshapes it, or BDS formats differently per platform, hook another function there under `#ifdef _WIN32` / `#elif __linux__`, as `bedrock_hooks/bedrock_event_logger.cpp` does, and say why in the commit message.
+- Hook the same function on both platforms. When one platform inlines or reshapes it, or BDS formats differently per platform, hook another function there under `#ifdef _WIN32` / `#elif __linux__`, and say why in the commit message.
 - On Linux, resolve the executable base from `/proc/self/exe`: named anonymous mappings such as `[anon:mimalloc]` parse as modules in `/proc/self/maps`.
 
 ## Packet hooks
