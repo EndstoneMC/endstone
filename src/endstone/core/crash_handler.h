@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <string>
+
 #include <cpptrace/cpptrace.hpp>
 
 namespace endstone::core {
@@ -24,6 +26,9 @@ class CrashHandler {
 public:
     CrashHandler();
     ~CrashHandler();
+
+private:
+    std::string platform_;
 };
 
 }  // namespace endstone::core

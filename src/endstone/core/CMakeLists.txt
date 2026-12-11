@@ -28,8 +28,6 @@ add_library(endstone_core
         metrics.cpp
         nbt.cpp
         os.cpp
-        platform_linux.cpp
-        platform_windows.cpp
         player.cpp
         registry.cpp
         server.cpp

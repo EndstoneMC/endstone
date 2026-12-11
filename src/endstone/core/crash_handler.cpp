@@ -40,7 +40,7 @@
 #include <date/date.h>
 #include <spdlog/spdlog.h>
 
-#include "endstone/core/platform.h"
+#include "endstone/core/os.h"
 #include "endstone/detail.h"
 #include "endstone/runtime/runtime.h"
 
@@ -128,10 +128,10 @@ const signal_slot SIGNAL_DEFINITIONS[] = {{SIGILL, "SIGILL", "IllegalInstruction
                                           {SIGSEGV, "SIGSEGV", "Segfault"}};
 #endif
 
-void print_crash_message(std::ostream &stream, const sentry_ucontext_t *ctx)
+void print_crash_message(std::ostream &stream, const sentry_ucontext_t *ctx, const std::string &platform)
 {
     stream << "=== ENDSTONE CRASHED! ===" << '\n'
-           << std::left << std::setw(18) << "Platform:" << get_platform() << '\n'
+           << std::left << std::setw(18) << "Platform:" << platform << '\n'
            << std::left << std::setw(18) << "Endstone version:" << ENDSTONE_VERSION << '\n'
            << std::left << std::setw(18) << "Api version:" << ENDSTONE_API_VERSION << '\n';
 #ifdef _WIN32
@@ -163,10 +163,11 @@ std::string get_filename_formatted_date_time()
     return oss.str();
 }
 
-sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event, void * /*closure*/)
+sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event, void *closure)
 {
+    const auto &platform = *static_cast<const std::string *>(closure);
     const auto stacktrace = cpptrace::generate_trace();
-    print_crash_message(std::cerr, ctx);
+    print_crash_message(std::cerr, ctx, platform);
     print_stacktrace(std::cerr, stacktrace);
 
     try {
@@ -174,7 +175,7 @@ sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event
         fs::create_directories(path);
         path = path / std::format("crash-{}-server.txt", get_filename_formatted_date_time());
         std::ofstream out(path, std::ios::out | std::ios::trunc);
-        print_crash_message(out, ctx);
+        print_crash_message(out, ctx, platform);
         print_stacktrace(out, stacktrace);
         std::cout << std::format("\033[31mThis crash report has been saved to: {}\033[0m\n", absolute(path).string());
     }
@@ -187,6 +188,8 @@ sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event
 
 CrashHandler::CrashHandler()
 {
+    platform_ = std::format("{} {} ({})", os::name(), os::version(), os::arch());
+
     constexpr auto dsn =
         "https://69c28eeaef4651abcf0bbeace6a1175c@o4508553519431680.ingest.de.sentry.io/4508569040519248";
     constexpr std::string_view release = "endstone@" ENDSTONE_VERSION;
@@ -206,7 +209,7 @@ CrashHandler::CrashHandler()
 
     sentry_options_set_database_path(options, ".sentry-native");
     sentry_options_set_release(options, std::string(release).c_str());
-    sentry_options_set_on_crash(options, on_crash, nullptr);
+    sentry_options_set_on_crash(options, on_crash, &platform_);
     sentry_options_set_environment(options, is_dev ? "development" : "production");
     sentry_options_set_enable_logs(options, 0);
     sentry_options_set_enable_metrics(options, 0);
