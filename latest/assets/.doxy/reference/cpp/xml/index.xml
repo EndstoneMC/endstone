@@ -1447,6 +1447,7 @@
     <member refid="classendstone_1_1NotNull_1ada9b05034b2b591132a1e87d4d9ff2a3" kind="variable"><name>ptr_</name></member>
     <member refid="classendstone_1_1NotNull_1a402089231c348f213539e7f7dc87845a" kind="function"><name>NotNull</name></member>
     <member refid="classendstone_1_1NotNull_1a56afe76a737e3b587497adfae3f4ec9c" kind="function"><name>NotNull</name></member>
+    <member refid="classendstone_1_1NotNull_1ad8863a52a6ebe3c96c9fe0820937d4e5" kind="function"><name>NotNull</name></member>
     <member refid="classendstone_1_1NotNull_1a61bbfe33e76c9258f86fecb07f224a6d" kind="function"><name>NotNull</name></member>
     <member refid="classendstone_1_1NotNull_1aa7fb65135484ebb79da3d599da6f500f" kind="function"><name>operator=</name></member>
     <member refid="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" kind="function"><name>get</name></member>
@@ -1469,6 +1470,7 @@
     <member refid="classendstone_1_1Nullable_1a95d356e50120ae553389540e258b7914" kind="function"><name>Nullable</name></member>
     <member refid="classendstone_1_1Nullable_1a1b48f38d468889789f2152ee0d5245b0" kind="function"><name>Nullable</name></member>
     <member refid="classendstone_1_1Nullable_1a8eb27147b53813746191b965b614b46f" kind="function"><name>Nullable</name></member>
+    <member refid="classendstone_1_1Nullable_1af8cb8e05cbf5a04083b86af935163584" kind="function"><name>Nullable</name></member>
     <member refid="classendstone_1_1Nullable_1a328e3b82139d5757b5ec8aa0330c28d5" kind="function"><name>get</name></member>
     <member refid="classendstone_1_1Nullable_1a7906d265f380f7a31adcef433165b028" kind="function"><name>operator-&gt;</name></member>
     <member refid="classendstone_1_1Nullable_1a992e605330beee0c1ae9f0a30c8b4dd2" kind="function"><name>operator*</name></member>
@@ -1477,6 +1479,11 @@
     <member refid="classendstone_1_1Nullable_1a43d84a519ac2652879a5e6e7ad35210d" kind="function"><name>operator!=</name></member>
     <member refid="classendstone_1_1Nullable_1a259337d8c5e717cdda7397808ed2afd4" kind="function"><name>operator==</name></member>
     <member refid="classendstone_1_1Nullable_1a291404abed60f7a3680dd5599a413c9e" kind="function"><name>operator!=</name></member>
+  </compound>
+  <compound refid="classendstone_1_1Object" kind="class"><name>endstone::Object</name>
+    <member refid="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" kind="friend"><name>NotNull</name></member>
+    <member refid="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" kind="friend"><name>Nullable</name></member>
+    <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" kind="function"><name>~Object</name></member>
   </compound>
   <compound refid="classendstone_1_1Objective" kind="class"><name>endstone::Objective</name>
     <member refid="classendstone_1_1Objective_1aa8fe81958a62274b81fe7d9d8ff515fd" kind="function"><name>~Objective</name></member>
@@ -2993,6 +3000,8 @@
   <compound refid="type_8h" kind="file"><name>type.h</name>
   </compound>
   <compound refid="value_8h" kind="file"><name>value.h</name>
+  </compound>
+  <compound refid="object_8h" kind="file"><name>object.h</name>
   </compound>
   <compound refid="offline__player_8h" kind="file"><name>offline_player.h</name>
   </compound>

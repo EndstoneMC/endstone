@@ -21,6 +21,7 @@
 * `#include <vector>`
 * `#include "endstone/command/command_executor.h"`
 * `#include "endstone/logger.h"`
+* `#include "endstone/object.h"`
 * `#include "endstone/permissions/permission.h"`
 * `#include "endstone/plugin/plugin_description.h"`
 * `#include "endstone/server.h"`

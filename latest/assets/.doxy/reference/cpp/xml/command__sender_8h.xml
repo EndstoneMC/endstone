@@ -54,6 +54,12 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
+      <node id="12">
+        <label>endstone/object.h</label>
+        <link refid="object_8h_source"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
       <node id="9">
         <label>endstone/permissions/permissible.h</label>
         <link refid="permissible_8h_source"/>
@@ -69,8 +75,10 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
       </node>
-      <node id="12">
+      <node id="13">
         <label>endstone/permissions/permission_attachment_info.h</label>
         <link refid="permission__attachment__info_8h_source"/>
         <childnode refid="3" relation="include">
@@ -78,18 +86,18 @@
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>endstone/permissions/permission_level.h</label>
         <link refid="permission__level_8h_source"/>
       </node>
-      <node id="14">
+      <node id="15">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -98,7 +106,7 @@
       <node id="10">
         <label>memory</label>
       </node>
-      <node id="15">
+      <node id="16">
         <label>nonstd/expected.hpp</label>
       </node>
       <node id="3">

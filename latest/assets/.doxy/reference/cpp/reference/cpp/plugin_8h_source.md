@@ -36,6 +36,7 @@
 
 #include "endstone/command/command_executor.h"
 #include "endstone/logger.h"
+#include "endstone/object.h"
 #include "endstone/permissions/permission.h"
 #include "endstone/plugin/plugin_description.h"
 #include "endstone/server.h"
@@ -47,7 +48,7 @@ namespace core {
 class EndstonePluginManager;
 }
 
-class Plugin : public CommandExecutor {
+class Plugin : public CommandExecutor, public Object {
 public:
     Plugin() = default;
     Plugin(const Plugin &) = delete;

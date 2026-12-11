@@ -14,6 +14,27 @@ _Holds information about a permission attachment on a_ [_**Permissible**_](class
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -63,6 +84,41 @@ _Holds information about a permission attachment on a_ [_**Permissible**_](class
 |  void | [**setRemovalCallback**](#function-setremovalcallback) (PermissionRemovedExecutor ex) <br> |
 |  void | [**unsetPermission**](#function-unsetpermission-12) (std::string name) <br> |
 |  void | [**unsetPermission**](#function-unsetpermission-22) ([**Permission**](classendstone_1_1Permission.md) & perm) <br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

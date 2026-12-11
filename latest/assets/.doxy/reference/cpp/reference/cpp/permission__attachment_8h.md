@@ -15,6 +15,7 @@
 * `#include <string>`
 * `#include <unordered_map>`
 * `#include <utility>`
+* `#include "endstone/object.h"`
 * `#include "endstone/permissions/permissible.h"`
 * `#include "endstone/permissions/permission.h"`
 

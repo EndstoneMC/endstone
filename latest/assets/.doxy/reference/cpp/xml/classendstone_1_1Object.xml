@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1Object" kind="class" language="C++" prot="public">
+    <compoundname>endstone::Object</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::enable_shared_from_this&lt; Object &gt;</basecompoundref>
+    <derivedcompoundref refid="classendstone_1_1Permissible" prot="public" virt="non-virtual">endstone::Permissible</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1Permission" prot="public" virt="non-virtual">endstone::Permission</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1PermissionAttachment" prot="public" virt="non-virtual">endstone::PermissionAttachment</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1Plugin" prot="public" virt="non-virtual">endstone::Plugin</derivedcompoundref>
+    <includes refid="object_8h" local="no">endstone/object.h</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class NotNull</definition>
+        <argsstring></argsstring>
+        <name>NotNull</name>
+        <qualifiedname>endstone::Object::NotNull</qualifiedname>
+        <param>
+          <type>NotNull</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="37" column="18" bodyfile="include/endstone/object.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class Nullable</definition>
+        <argsstring></argsstring>
+        <name>Nullable</name>
+        <qualifiedname>endstone::Object::Nullable</qualifiedname>
+        <param>
+          <type>Nullable</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="39" column="18" bodyfile="include/endstone/object.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual endstone::Object::~Object</definition>
+        <argsstring>()=default</argsstring>
+        <name>~Object</name>
+        <qualifiedname>endstone::Object::~Object</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="31" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Base class of types whose instances are shared through std::shared_ptr. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="5">
+        <label>endstone::Actor</label>
+        <link refid="classendstone_1_1Actor"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>endstone::BlockCommandSender</label>
+        <link refid="classendstone_1_1BlockCommandSender"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::CommandSender</label>
+        <link refid="classendstone_1_1CommandSender"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>endstone::CommandSenderWrapper</label>
+        <link refid="classendstone_1_1CommandSenderWrapper"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>endstone::ConsoleCommandSender</label>
+        <link refid="classendstone_1_1ConsoleCommandSender"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>endstone::Item</label>
+        <link refid="classendstone_1_1Item"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>endstone::Mob</label>
+        <link refid="classendstone_1_1Mob"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Permissible</label>
+        <link refid="classendstone_1_1Permissible"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>endstone::Permission</label>
+        <link refid="classendstone_1_1Permission"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>endstone::PermissionAttachment</label>
+        <link refid="classendstone_1_1PermissionAttachment"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>endstone::Player</label>
+        <link refid="classendstone_1_1Player"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>endstone::Plugin</label>
+        <link refid="classendstone_1_1Plugin"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/object.h" line="29" column="1" bodyfile="include/endstone/object.h" bodystart="29" bodyend="40"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>NotNull</name></member>
+      <member refid="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>Nullable</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Object</scope><name>~Object</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

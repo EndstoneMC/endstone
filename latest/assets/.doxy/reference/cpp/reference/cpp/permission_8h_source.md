@@ -31,13 +31,14 @@
 #include <unordered_set>
 #include <utility>
 
+#include "endstone/object.h"
 #include "endstone/permissions/permissible.h"
 #include "endstone/permissions/permission_default.h"
 #include "endstone/plugin/plugin_manager.h"
 
 namespace endstone {
 
-class Permission {
+class Permission : public Object {
 public:
     static constexpr auto DefaultPermission = PermissionDefault::Operator;
 

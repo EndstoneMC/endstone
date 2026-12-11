@@ -14,7 +14,27 @@ _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
 
 
 
-Inherits the following classes: [endstone::CommandExecutor](classendstone_1_1CommandExecutor.md)
+Inherits the following classes: [endstone::CommandExecutor](classendstone_1_1CommandExecutor.md),  [endstone::Object](classendstone_1_1Object.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -102,6 +122,37 @@ See [endstone::CommandExecutor](classendstone_1_1CommandExecutor.md)
 | virtual  | [**~CommandExecutor**](classendstone_1_1CommandExecutor.md#function-commandexecutor) () = default<br> |
 
 
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -151,6 +202,10 @@ See [endstone::CommandExecutor](classendstone_1_1CommandExecutor.md)
 | Type | Name |
 | ---: | :--- |
 |  void | [**setEnabled**](#function-setenabled) (bool enabled) <br> |
+
+
+
+
 
 
 

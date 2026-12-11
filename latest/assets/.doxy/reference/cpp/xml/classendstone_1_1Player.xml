@@ -1652,20 +1652,31 @@
         </childnode>
       </node>
       <node id="6">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
         <label>endstone::OfflinePlayer</label>
         <link refid="classendstone_1_1OfflinePlayer"/>
       </node>
       <node id="5">
         <label>endstone::Permissible</label>
         <link refid="classendstone_1_1Permissible"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="1">
         <label>endstone::Player</label>
         <link refid="classendstone_1_1Player"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="8" relation="public-inheritance">
         </childnode>
+      </node>
+      <node id="7">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </inheritancegraph>
     <collaborationgraph>
@@ -1688,20 +1699,31 @@
         </childnode>
       </node>
       <node id="6">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
         <label>endstone::OfflinePlayer</label>
         <link refid="classendstone_1_1OfflinePlayer"/>
       </node>
       <node id="5">
         <label>endstone::Permissible</label>
         <link refid="classendstone_1_1Permissible"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="1">
         <label>endstone::Player</label>
         <link refid="classendstone_1_1Player"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="8" relation="public-inheritance">
         </childnode>
+      </node>
+      <node id="7">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
     <location file="include/endstone/player.h" line="41" column="1" bodyfile="include/endstone/player.h" bodystart="41" bodyend="483"/>
@@ -1819,6 +1841,7 @@
       <member refid="classendstone_1_1Actor_1a4be9f8132bce43f6aa06660cb2439e66" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>teleport</name></member>
       <member refid="classendstone_1_1Player_1a1eb6fe0de5da814e8d7467817e935603" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>transfer</name></member>
       <member refid="classendstone_1_1Player_1ae89a62a763f1109d05e7718ae7ff9750" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>updateCommands</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Player</scope><name>~Object</name></member>
       <member refid="classendstone_1_1OfflinePlayer_1a9d4539d56917bc166121f2bb2919b288" prot="public" virt="virtual"><scope>endstone::Player</scope><name>~OfflinePlayer</name></member>
       <member refid="classendstone_1_1Permissible_1afd630275e217c42932d29208712fe438" prot="public" virt="virtual"><scope>endstone::Player</scope><name>~Permissible</name></member>
     </listofallmembers>

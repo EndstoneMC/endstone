@@ -58,10 +58,11 @@
 
 | Type | Name |
 | ---: | :--- |
-|   | [**NotNull**](#function-notnull-14) () = delete<br> |
-|   | [**NotNull**](#function-notnull-24) (std::shared\_ptr&lt; T &gt; ptr) <br> |
-|   | [**NotNull**](#function-notnull-34) (const NotNull & other) = default<br> |
-|   | [**NotNull**](#function-notnull-44) (std::nullptr\_t) = delete<br> |
+|   | [**NotNull**](#function-notnull-15) () = delete<br> |
+|   | [**NotNull**](#function-notnull-25) (std::shared\_ptr&lt; T &gt; ptr) <br> |
+|   | [**NotNull**](#function-notnull-35) (U & obj) <br> |
+|   | [**NotNull**](#function-notnull-45) (const NotNull & other) = default<br> |
+|   | [**NotNull**](#function-notnull-55) (std::nullptr\_t) = delete<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
 |  T & | [**operator\***](#function-operator) () noexcept const<br> |
 |  NotNull & | [**operator++**](#function-operator_1) () = delete<br> |
@@ -123,7 +124,7 @@ using endstone::NotNull< T >::pointer_type =  std::shared_ptr<T>;
 
 
 
-### function NotNull [1/4]
+### function NotNull [1/5]
 
 ```C++
 endstone::NotNull::NotNull () = delete
@@ -136,7 +137,7 @@ endstone::NotNull::NotNull () = delete
 
 
 
-### function NotNull [2/4]
+### function NotNull [2/5]
 
 ```C++
 inline endstone::NotNull::NotNull (
@@ -151,7 +152,44 @@ inline endstone::NotNull::NotNull (
 
 
 
-### function NotNull [3/4]
+### function NotNull [3/5]
+
+```C++
+template<class U>
+inline endstone::NotNull::NotNull (
+    U & obj
+) 
+```
+
+
+
+Shares ownership of an [**Object**](classendstone_1_1Object.md) already owned by a std::shared\_ptr.
+
+
+
+
+**Parameters:**
+
+
+* `obj` The object to share 
+
+
+
+**Exception:**
+
+
+* `std::bad_weak_ptr` if no std::shared\_ptr owns obj 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function NotNull [4/5]
 
 ```C++
 endstone::NotNull::NotNull (
@@ -166,7 +204,7 @@ endstone::NotNull::NotNull (
 
 
 
-### function NotNull [4/4]
+### function NotNull [5/5]
 
 ```C++
 endstone::NotNull::NotNull (

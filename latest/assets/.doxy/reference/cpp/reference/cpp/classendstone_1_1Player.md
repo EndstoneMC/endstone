@@ -149,6 +149,26 @@ Inherits the following classes: [endstone::Mob](classendstone_1_1Mob.md),  [ends
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Public Functions
 
 | Type | Name |
@@ -301,6 +321,15 @@ See [endstone::Permissible](classendstone_1_1Permissible.md)
 | virtual  | [**~Permissible**](classendstone_1_1Permissible.md#function-permissible) () = default<br> |
 
 
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
 ## Public Functions inherited from endstone::OfflinePlayer
 
 See [endstone::OfflinePlayer](classendstone_1_1OfflinePlayer.md)
@@ -324,11 +353,37 @@ See [endstone::OfflinePlayer](classendstone_1_1OfflinePlayer.md)
 
 
 
+
+
 ## Protected Types
 
 | Type | Name |
 | ---: | :--- |
 | typedef std::variant&lt; [**MessageForm**](classendstone_1_1MessageForm.md), [**ActionForm**](classendstone_1_1ActionForm.md), [**ModalForm**](classendstone_1_1ModalForm.md) &gt; | [**FormVariant**](#typedef-formvariant)  <br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

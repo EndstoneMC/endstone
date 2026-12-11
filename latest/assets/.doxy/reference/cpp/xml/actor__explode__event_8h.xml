@@ -85,7 +85,7 @@
         <link refid="actor__event_8h_source"/>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -101,19 +101,19 @@
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="36">
+      <node id="37">
         <label>endstone/event/cancellable.h</label>
         <link refid="cancellable_8h_source"/>
       </node>
-      <node id="34">
+      <node id="35">
         <label>endstone/event/event.h</label>
         <link refid="event_8h_source"/>
-        <childnode refid="35" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -156,6 +156,12 @@
         <childnode refid="29" relation="include">
         </childnode>
       </node>
+      <node id="32">
+        <label>endstone/object.h</label>
+        <link refid="object_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
       <node id="30">
         <label>endstone/permissions/permissible.h</label>
         <link refid="permissible_8h_source"/>
@@ -169,10 +175,12 @@
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="33">
         <label>endstone/permissions/permission_attachment_info.h</label>
         <link refid="permission__attachment__info_8h_source"/>
         <childnode refid="7" relation="include">
@@ -180,7 +188,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="33">
+      <node id="34">
         <label>endstone/permissions/permission_level.h</label>
         <link refid="permission__level_8h_source"/>
       </node>
@@ -249,7 +257,7 @@
       <node id="19">
         <label>numbers</label>
       </node>
-      <node id="35">
+      <node id="36">
         <label>stdexcept</label>
       </node>
       <node id="7">

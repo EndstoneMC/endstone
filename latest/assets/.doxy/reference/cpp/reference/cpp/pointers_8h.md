@@ -10,10 +10,13 @@
 
 
 
+* `#include <concepts>`
 * `#include <cstddef>`
 * `#include <memory>`
+* `#include <type_traits>`
 * `#include <utility>`
 * `#include "endstone/check.h"`
+* `#include "endstone/object.h"`
 
 
 

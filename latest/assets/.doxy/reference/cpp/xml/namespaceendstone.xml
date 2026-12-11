@@ -139,6 +139,9 @@
     <innerclass refid="classendstone_1_1MapView" prot="public">endstone::MapView</innerclass>
     <innerclass refid="classendstone_1_1CompoundTag" prot="public">endstone::CompoundTag</innerclass>
     <innerclass refid="classendstone_1_1ListTag" prot="public">endstone::ListTag</innerclass>
+    <innerclass refid="classendstone_1_1NotNull" prot="public">endstone::NotNull</innerclass>
+    <innerclass refid="classendstone_1_1Nullable" prot="public">endstone::Nullable</innerclass>
+    <innerclass refid="classendstone_1_1Object" prot="public">endstone::Object</innerclass>
     <innerclass refid="classendstone_1_1OfflinePlayer" prot="public">endstone::OfflinePlayer</innerclass>
     <innerclass refid="classendstone_1_1Permissible" prot="public">endstone::Permissible</innerclass>
     <innerclass refid="classendstone_1_1Permission" prot="public">endstone::Permission</innerclass>
@@ -165,8 +168,6 @@
     <innerclass refid="classendstone_1_1Color" prot="public">endstone::Color</innerclass>
     <innerclass refid="classendstone_1_1Colors" prot="public">endstone::Colors</innerclass>
     <innerclass refid="classendstone_1_1Image" prot="public">endstone::Image</innerclass>
-    <innerclass refid="classendstone_1_1NotNull" prot="public">endstone::NotNull</innerclass>
-    <innerclass refid="classendstone_1_1Nullable" prot="public">endstone::Nullable</innerclass>
     <innerclass refid="classendstone_1_1SocketAddress" prot="public">endstone::SocketAddress</innerclass>
     <innerclass refid="classendstone_1_1UUID" prot="public">endstone::UUID</innerclass>
     <innerclass refid="classendstone_1_1Vector" prot="public">endstone::Vector</innerclass>
@@ -1098,7 +1099,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment.h" line="28" column="1" bodyfile="include/endstone/permissions/permission_attachment.h" bodystart="28" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission_attachment.h" line="29" column="1" bodyfile="include/endstone/permissions/permission_attachment.h" bodystart="29" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1a5e73095ff3e3db1c81c623cfe8e7f987" prot="public" static="no">
         <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1PotionType" kindref="compound">PotionType</ref> &gt;</type>

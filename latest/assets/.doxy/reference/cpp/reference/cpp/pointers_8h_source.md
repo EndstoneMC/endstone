@@ -24,11 +24,14 @@
 
 #pragma once
 
+#include <concepts>
 #include <cstddef>
 #include <memory>
+#include <type_traits>
 #include <utility>
 
 #include "endstone/check.h"
+#include "endstone/object.h"
 
 namespace endstone {
 template <class T>
@@ -40,6 +43,16 @@ public:
     {
         Preconditions::checkArgument(ptr_ != nullptr, "pointer must not be null.");
     }
+
+    template <class U>
+        requires std::derived_from<U, T> && std::derived_from<U, Object> && std::is_convertible_v<U *, T *>
+    NotNull(U &obj)
+        : ptr_(
+              std::static_pointer_cast<U>(std::shared_ptr<std::conditional_t<std::is_const_v<U>, const Object, Object>>(
+                  static_cast<std::conditional_t<std::is_const_v<U>, const Object, Object> &>(obj).weak_from_this())))
+    {
+    }
+
     NotNull(const NotNull &other) = default;
     NotNull &operator=(const NotNull &other) = default;
     const pointer_type &get() const noexcept { return ptr_; }
@@ -68,6 +81,16 @@ public:
     constexpr Nullable(std::nullptr_t) noexcept {}
     Nullable(std::shared_ptr<T> ptr) : ptr_(std::move(ptr)) {}
     Nullable(const NotNull<T> &other) : ptr_(other.get()) {}
+
+    template <class U>
+        requires std::derived_from<U, T> && std::derived_from<U, Object> && std::is_convertible_v<U *, T *>
+    Nullable(U &obj)
+        : ptr_(
+              std::static_pointer_cast<U>(std::shared_ptr<std::conditional_t<std::is_const_v<U>, const Object, Object>>(
+                  static_cast<std::conditional_t<std::is_const_v<U>, const Object, Object> &>(obj).weak_from_this())))
+    {
+    }
+
     const std::shared_ptr<T> &get() const noexcept { return ptr_; }
     T *operator->() const noexcept { return ptr_.get(); }
     T &operator*() const noexcept { return *get(); }

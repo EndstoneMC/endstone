@@ -1349,6 +1349,7 @@
 * **~MapCanvas** ([**endstone::MapCanvas**](classendstone_1_1MapCanvas.md))
 * **~MapRenderer** ([**endstone::MapRenderer**](classendstone_1_1MapRenderer.md))
 * **~MapView** ([**endstone::MapView**](classendstone_1_1MapView.md))
+* **~Object** ([**endstone::Object**](classendstone_1_1Object.md))
 * **~Objective** ([**endstone::Objective**](classendstone_1_1Objective.md))
 * **~OfflinePlayer** ([**endstone::OfflinePlayer**](classendstone_1_1OfflinePlayer.md))
 * **~Permissible** ([**endstone::Permissible**](classendstone_1_1Permissible.md))

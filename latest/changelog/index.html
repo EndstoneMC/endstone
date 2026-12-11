@@ -5859,6 +5859,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>CommandMap::registerCommand&lt;T&gt;(args...)</code> to construct and register a command in one call.</li>
 <li>Added the console-only <code>/restart</code> command, which kicks every player, stops the server and starts it again when it was launched with the <code>endstone</code> command.</li>
 <li>Added <code>EffectType.FREEZING</code>, <code>PotionType.FREEZING</code> and <code>PotionType.LONG_FREEZING</code>.</li>
+<li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, and a reference to an <code>Object</code> converts to either implicitly.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>

@@ -14,6 +14,13 @@ _Represents a unique permission that may be attached to a_ [_**Permissible**_](c
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
+
+
+
+
+
+
 
 
 
@@ -53,6 +60,20 @@ _Represents a unique permission that may be attached to a_ [_**Permissible**_](c
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Public Functions
 
 | Type | Name |
@@ -69,6 +90,41 @@ _Represents a unique permission that may be attached to a_ [_**Permissible**_](c
 |  void | [**recalculatePermissibles**](#function-recalculatepermissibles) () <br> |
 |  void | [**setDefault**](#function-setdefault) ([**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) value) <br> |
 |  void | [**setDescription**](#function-setdescription) (std::string value) <br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

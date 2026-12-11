@@ -30,6 +30,7 @@
 #include <unordered_map>
 #include <utility>
 
+#include "endstone/object.h"
 #include "endstone/permissions/permissible.h"
 #include "endstone/permissions/permission.h"
 
@@ -37,7 +38,7 @@ namespace endstone {
 
 using PermissionRemovedExecutor = std::function<void(const PermissionAttachment &)>;
 
-class PermissionAttachment {
+class PermissionAttachment : public Object {
 public:
     PermissionAttachment(Plugin &plugin, Permissible &permissible) : permissible_(permissible), plugin_(plugin) {}
 
