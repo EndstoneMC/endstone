@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `EffectType.HERO_OF_THE_VILLAGE` naming no effect; it is now `minecraft:village_hero`.
 - Fixed `Enchantment.FORTUNE` missing from Python.
 - Fixed a plugin command that throws an exception giving its sender no error, as Paper does.
+- Fixed an unregistered command or alias staying in the command list sent to players.
 - Fixed `Server.dispatch_command()` rejecting the sender a command received from `/execute` or a command block.
 - Fixed `Server.dispatch_command()` collapsing the spaces inside a quoted argument of a vanilla command.
 - Fixed `ActorDeathEvent` sometimes not being called when a mob died.
