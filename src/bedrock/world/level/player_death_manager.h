@@ -18,11 +18,12 @@
 #include "bedrock/core/utility/pub_sub/thread_model.h"
 #include "bedrock/forward.h"
 
-class IPlayerDeathManagerProxy : public Bedrock::EnableNonOwnerReferences {
+class IPlayerDeathManagerProxy {
 public:
-    ~IPlayerDeathManagerProxy() override = 0;
+    virtual ~IPlayerDeathManagerProxy() = 0;
     [[nodiscard]] virtual Actor *fetchActor(ActorUniqueID) const = 0;
     [[nodiscard]] virtual bool shouldShowDeathMessages() const = 0;
+    virtual void onWorldOwnerHasDied() = 0;
 };
 
 class IPlayerDeathManagerConnector {

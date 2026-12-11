@@ -30,7 +30,7 @@ public:
     };
 
     virtual ~BlockPalette() = 0;
-    [[nodiscard]] virtual PaletteType getPaletteType() const = 0;
+    virtual PaletteType getPaletteType() = 0;
     virtual void appendBlock(const Block &) = 0;
     [[nodiscard]] virtual const Block &getBlock(const BlockRuntimeId &) const = 0;
 

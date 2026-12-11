@@ -28,6 +28,7 @@
 #include "bedrock/platform/threading/spin_lock.h"
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/chunk/chunk_state.h"
+#include "bedrock/world/level/chunk/level_chunk_block_actor_storage.h"
 #include "bedrock/world/level/chunk/neighbor_changed_queue.h"
 #include "bedrock/world/level/chunk/sub_chunk.h"
 #include "bedrock/world/level/chunk_pos.h"
@@ -35,7 +36,7 @@
 #include "bedrock/world/level/tick.h"
 
 class BlockSource;
-class Level;
+class ILevel;
 class Dimension;
 class ChunkSource;
 class BlockNamedTickEventManager;
@@ -54,23 +55,23 @@ enum class Entity : uint32_t;
 
 class LevelChunk {
 public:
-    LevelChunk(Dimension &, const ChunkPos &, bool, SubChunkInitMode, bool);
+    LevelChunk(Dimension &, const ChunkPos &, bool, SubChunkInitMode, bool, LevelChunkBlockActorStorage::TrackingMode);
 
-    [[nodiscard]] const std::atomic<ChunkState> &getState() const;
-    [[nodiscard]] Tick getLastTick() const;
+    [[nodiscard]] ChunkState getState() const;
+    [[nodiscard]] const Tick &getLastTick() const;
     [[nodiscard]] const BlockPos &getMin() const;
     [[nodiscard]] const BlockPos &getMax() const;
     [[nodiscard]] const ChunkPos &getPosition() const;
     [[nodiscard]] ChunkSource *getGenerator() const;
     [[nodiscard]] Dimension &getDimension() const;
-    [[nodiscard]] Level &getLevel() const;
+    [[nodiscard]] ILevel &getLevel() const;
     [[nodiscard]] brstd::span<const SubChunk> getAllSubChunks() const;
 
 private:
     ENDSTONE_HOOK void tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback);
 
     Bedrock::Threading::Mutex block_entity_access_lock_;
-    Level &level_;
+    ILevel &level_;
     Dimension &dimension_;
     BlockPos min_;
     BlockPos max_;

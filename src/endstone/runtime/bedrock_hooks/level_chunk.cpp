@@ -33,7 +33,7 @@
 namespace {
 constexpr std::uint32_t MaxWarmedSamples = 256;
 
-const Block *getAir(const Level &level)
+const Block *getAir(const ILevel &level)
 {
     static const Block *air = [&level] {
         const Block *result = nullptr;
