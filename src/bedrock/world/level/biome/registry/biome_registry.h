@@ -21,6 +21,7 @@
 
 #include <gsl/gsl>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/enable_non_owner_references.h"
 #include "bedrock/core/utility/pub_sub/subscription.h"
@@ -60,3 +61,4 @@ public:
     Bedrock::PubSub::Subscription on_level_storage_manager_start_leave_game_subscription;
     std::vector<SeasonTextureRowSettings> season_texture_row_settings;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BiomeRegistry, 1064, 1016);

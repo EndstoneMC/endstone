@@ -19,6 +19,8 @@
 #include <source_location>
 #include <string_view>
 
+#include "bedrock/bedrock.h"
+
 namespace brstd {
 struct source_location {
     static source_location current(std::source_location location = std::source_location::current())
@@ -53,3 +55,5 @@ private:
     const std::uint32_t function_name_size_;
 };
 }  // namespace brstd
+
+BEDROCK_STATIC_ASSERT_SIZE(brstd::source_location, 32, 32);

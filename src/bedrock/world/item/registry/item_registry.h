@@ -19,6 +19,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/non_owner_pointer.h"
 #include "bedrock/core/utility/pub_sub/publisher.h"
@@ -102,3 +103,4 @@ private:
     std::shared_ptr<std::mutex> compatibility_check_mutex_;
     std::unique_ptr<CreativeItemRegistry> creative_item_registry_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(ItemRegistry, 1072, 768);
