@@ -37,8 +37,7 @@ void init_scheduler(py::module &m)
              "Removes all tasks associated with a particular plugin from the scheduler.")
         .def("is_running", &Scheduler::isRunning, py::arg("id"), "Check if the task currently running.")
         .def("is_queued", &Scheduler::isQueued, py::arg("id"), "Check if the task queued to be run later.")
-        .def("get_pending_tasks", &Scheduler::getPendingTasks, "Returns a vector of all pending tasks.",
-             py::return_value_policy::reference_internal);
+        .def("get_pending_tasks", &Scheduler::getPendingTasks, "Returns a vector of all pending tasks.");
 }
 
 }  // namespace endstone::python

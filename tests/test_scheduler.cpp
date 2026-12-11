@@ -347,3 +347,26 @@ TEST_F(SchedulerTest, GetPendingTasks)
     EXPECT_NE(std::find(task_ids.begin(), task_ids.end(), task2->getTaskId()), task_ids.end());
     EXPECT_NE(std::find(task_ids.begin(), task_ids.end(), task3->getTaskId()), task_ids.end());
 }
+
+TEST_F(SchedulerTest, PendingTaskOutlivesItsRun)
+{
+    bool executed = false;
+    {
+        auto task = scheduler_->runTask(plugin_, [&]() { executed = true; });
+        ASSERT_TRUE(task != nullptr);
+    }
+    auto pending = scheduler_->getPendingTasks();
+    ASSERT_EQ(pending.size(), 1);
+    auto kept = pending.front();
+    pending.clear();
+    const auto id = kept->getTaskId();
+
+    scheduler_->mainThreadHeartbeat(++tick_count_);
+    scheduler_->mainThreadHeartbeat(++tick_count_);
+
+    EXPECT_TRUE(executed);
+    EXPECT_FALSE(scheduler_->isQueued(id));
+    EXPECT_EQ(kept.get().use_count(), 1);
+    EXPECT_EQ(kept->getTaskId(), id);
+    EXPECT_TRUE(kept->isSync());
+}

@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server stops at startup when `endstone.toml` cannot be parsed.
 - The crash report now names the operating system version and architecture.
 - The server no longer stops when its standard input ends.
+- **BREAKING**: C++ `Scheduler::getPendingTasks()` returns `NotNull<Task>` handles instead of raw pointers.
 
 ### Removed
 
@@ -81,6 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
 - Fixed `ItemStack` raising `RuntimeError` instead of `ValueError` for an unknown item type.
 - Fixed `PlayerInventory.item_in_off_hand` returning an air `ItemStack` instead of `None` for an empty off hand.
+- Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
 
 ### Security
 
