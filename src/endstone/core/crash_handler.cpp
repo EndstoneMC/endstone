@@ -40,6 +40,7 @@
 #include <date/date.h>
 #include <spdlog/spdlog.h>
 
+#include "bedrock/shared_constants.h"
 #include "endstone/core/os.h"
 #include "endstone/detail.h"
 #include "endstone/runtime/runtime.h"
@@ -214,6 +215,14 @@ CrashHandler::CrashHandler()
     sentry_options_set_enable_logs(options, 0);
     sentry_options_set_enable_metrics(options, 0);
     sentry_init(options);
+
+    sentry_set_tag("api_version", ENDSTONE_API_VERSION);
+    sentry_set_tag("minecraft_version",
+                   std::format("{}.{}", SharedConstants::MinorVersion, SharedConstants::PatchVersion).c_str());
+    const auto host = sentry_value_new_object();
+    sentry_value_set_by_key(host, "arch", sentry_value_new_string(os::arch().c_str()));
+    sentry_value_set_by_key(host, "processor_count", sentry_value_new_int32(os::active_processor_count()));
+    sentry_set_context("host", host);
 }
 
 CrashHandler::~CrashHandler()
