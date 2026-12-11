@@ -50,7 +50,7 @@ if (NOT CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     return()
 endif ()
 
-if (CODE_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "(GNU|Clang)")
+if (CODE_COVERAGE AND UNIX)
     add_compile_options(-g --coverage)
     add_link_options(--coverage)
 endif ()

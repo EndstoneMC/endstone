@@ -74,7 +74,7 @@ if (UNIX)
     target_sources(endstone_runtime PRIVATE linux.cpp)
     target_link_libraries(endstone_runtime PRIVATE libelf::libelf)
     target_link_options(endstone_runtime PRIVATE -g -Wl,--no-undefined,--exclude-libs,ALL)
-    target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -g -fvisibility=hidden -fms-extensions -fno-delete-null-pointer-checks)
+    target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -g -fvisibility=hidden -fms-extensions)
     if (ENDSTONE_SEPARATE_DEBUG_INFO)
         add_custom_command(
                 TARGET endstone_runtime

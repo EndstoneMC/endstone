@@ -138,17 +138,15 @@ target_link_libraries(endstone_core PUBLIC
         tomlplusplus::tomlplusplus
         zstr::zstr)
 target_link_libraries(endstone_core PUBLIC asio::asio)
+target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
 target_compile_definitions(endstone_core PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES)
 if (MSVC)
-    target_link_options(endstone_core PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
     target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Zi /Gy)
 endif ()
 if (WIN32)
     target_compile_definitions(endstone_core PRIVATE _WIN32_WINNT=0x0A00)
 endif ()
 if (UNIX)
-    target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
-    target_link_options(endstone_core PRIVATE -g)
     target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG -g)
 endif ()
 

@@ -102,5 +102,3 @@ repair-wheel-command = [
 [tool.cibuildwheel.linux]
 manylinux-x86_64-image = "ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20"
 environment = { CC = "/usr/bin/clang", CXX = "/usr/bin/clang++" }
-# The runner's ninja is outside the container, and the conan profile needs one on PATH.
-before-build = "pip install ninja uv"
