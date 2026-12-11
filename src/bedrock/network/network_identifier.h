@@ -44,6 +44,7 @@ struct RakNetGUID {
 
 class NetworkIdentifier {
 public:
+    // Endstone: private -> public
     enum class Type {
         RakNet = 0,
         Address = 1,

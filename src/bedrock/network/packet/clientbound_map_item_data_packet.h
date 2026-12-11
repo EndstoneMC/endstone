@@ -48,6 +48,7 @@ BEDROCK_STATIC_ASSERT_SIZE(ClientboundMapItemDataPacketPayload, 152, 152);
 
 class ClientboundMapItemDataPacket : public Packet {
 public:
+    // Endstone
     using Type = ClientboundMapItemDataPacketPayload::Type;
 
     ClientboundMapItemDataPacket();
@@ -57,6 +58,7 @@ public:
 };
 BEDROCK_STATIC_ASSERT_SIZE(ClientboundMapItemDataPacket, 208, 208);
 
+// Endstone
 inline ClientboundMapItemDataPacket::Type operator|(ClientboundMapItemDataPacket::Type a,
                                                     ClientboundMapItemDataPacket::Type b)
 {

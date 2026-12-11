@@ -16,7 +16,7 @@
 
 #include <cstdint>
 
-enum class Rarity : std::int32_t {
+enum class Rarity {
     Common = 0,
     Uncommon = 1,
     Rare = 2,

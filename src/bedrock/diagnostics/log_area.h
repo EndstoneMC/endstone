@@ -17,7 +17,7 @@
 #include <bitset>
 
 namespace BedrockLog {
-enum LogCategory : unsigned int {
+enum LogCategory {
     LogArea = 0,
     LogWorldGen = 1,
     LogLoot = 2,
@@ -28,7 +28,7 @@ enum LogCategory : unsigned int {
     NumLogCategories = 7,
 };
 
-enum LogRule : unsigned int {
+enum LogRule {
     DefaultRules = 0,
     ClientAndServer = 1,
 };

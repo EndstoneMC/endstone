@@ -24,7 +24,7 @@
 #include "bedrock/world/level/block/block_type.h"
 
 class BlockPalette {
-    enum class PaletteType : int {
+    enum class PaletteType {
         Sequential = 0,
         Hashed = 1,
     };
@@ -41,7 +41,7 @@ protected:
 public:
     [[nodiscard]] std::size_t getNumBlockNetworkIds() const { return block_from_network_id_.size(); }
 
-private:
+protected:
     Bedrock::Threading::Mutex legacy_block_states_conversion_warning_mutex_;    // +8
     std::set<std::pair<int, int>> legacy_block_states_conversion_warning_set_;  // +88
     std::vector<const Block *> block_from_network_id_;                          // +104
