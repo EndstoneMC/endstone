@@ -27,6 +27,7 @@ add_library(endstone_core
         message.cpp
         metrics.cpp
         nbt.cpp
+        os.cpp
         platform_linux.cpp
         platform_windows.cpp
         player.cpp
@@ -145,6 +146,7 @@ if (MSVC)
 endif ()
 if (WIN32)
     target_compile_definitions(endstone_core PRIVATE _WIN32_WINNT=0x0A00)
+    target_link_libraries(endstone_core PRIVATE version)
 endif ()
 if (UNIX)
     target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG -g)

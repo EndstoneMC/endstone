@@ -25,6 +25,7 @@ add_executable(endstone_test
         test_http_signaling_server.cpp
         test_intervalled_counter.cpp
         test_logger_factory.cpp
+        test_os.cpp
         test_player_ban_list.cpp
         test_plugin_manager.cpp
         test_scheduler.cpp
