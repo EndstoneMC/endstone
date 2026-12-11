@@ -42,7 +42,7 @@ paths:
 - Copy every built wheel into `wheelhouse/`, and bump `SETUPTOOLS_SCM_PRETEND_VERSION` between diagnostic builds, since pip skips a version already installed.
 - To build a wheel of a project other than Endstone, run `uv build --no-config` from a directory outside this checkout, so Endstone's `[tool.uv]` `config-settings` (`build-dir = "./build"`) stay out of it.
 - Linux wheels build in `ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20`, set as `manylinux-x86_64-image` in `[tool.cibuildwheel.linux]`; its glibc 2.31 floor tags them `manylinux_2_31`.
-- Run `cibuildwheel` from a copy of the source: mount the repository's `.conan2` through `CIBW_CONTAINER_ENGINE`'s `create_args`, as `build.yml` does with `--volume ${{ github.workspace }}/.conan2:/project/.conan2`, and drop `.conanrc` from the copy.
+- Run `cibuildwheel` from a copy of the source: mount the repository's `.conan2` at `/project/.conan2` through `CIBW_CONTAINER_ENGINE`'s `create_args`, and drop `.conanrc` from the copy.
 - cibuildwheel tests each wheel with `pytest {package}/tests --ignore={package}/tests/plugin` and repairs it with `uv run --script scripts/repair_wheel.py -o endstone -p endstone -w {dest_dir} {wheel}`.
 
 ## CI workflows
@@ -51,7 +51,7 @@ paths:
 - `build.yml` builds the wheels, the matrix `cp311` to `cp315` on `ubuntu-latest` as `manylinux_x86_64` and `windows-2022` as `win_amd64`; then `bundle` and `docker`, which both need `wheels`; and on a tag in `EndstoneMC/endstone`, `release`, which needs `wheels` and `bundle`, publishes to PyPI and creates the GitHub release from the version's CHANGELOG section (`rules/changelog.md`).
 - `build.yml` runs on pushes to `main`, `develop` and `v*`, on `v*` tags and on dispatch. Outside tags and dispatch, `wheels` runs only when the `changes` job's `code` filter matches: `src/**`, `include/**`, `endstone/**`, `tests/**`, `recipes/**`, `scripts/**`, `CMakeLists.txt`, `conanfile.py`, `pyproject.toml`, `.conan2/**`, `.conanrc`, `.github/bundle/**`, `.github/docker/**`, `docker/**`, `.github/workflows/build.yml`, `.github/actions/**`.
 - `docker.yml` builds the nightly image, `docs.yml` publishes the documentation on pushes to `develop` and on `v*` tags that touch its paths, and `stale.yml` marks issues and pull requests stale after 60 days and closes them 15 days later.
-- No workflow runs `scripts/dump_symbols.py`, downloads BDS or starts a server. CI builds with the committed symbol tables and runs `ctest`, so a missing key that code reads through `src/bedrock/symbols/<platform>.h` fails CI at compile time, while a detour whose key is missing and a wrong address pass CI and show only on a live server.
+- CI builds with the committed symbol tables and runs `ctest`, so a missing key that code reads through `src/bedrock/symbols/<platform>.h` fails CI at compile time, while a detour whose key is missing and a wrong address pass CI and show only on a live server.
 - Keep both Codecov statuses, project and patch, informational (`codecov.yml`). Dependabot (`.github/dependabot.yml`) bumps pip dependencies and actions weekly against `develop`.
 - Tag releases from the local checkout: a tag created inside a workflow with `GITHUB_TOKEN` triggers no workflows.
 

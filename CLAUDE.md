@@ -52,11 +52,12 @@ uvx ruff check <files> && uvx ruff format --check <files>
 ## Terms
 
 - BDS: Bedrock Dedicated Server, Mojang's server: `bedrock_server.exe` on Windows, `bedrock_server` on Linux.
-- Build: one BDS release as Mojang ships it, stable or preview, named by its four-part number, such as `1.26.65.1`; `ida` "Where things live" gives its folders. One platform's file is the Windows binary or the Linux binary.
-- Version: the three-part `version` in `scripts/configs/<platform>.toml`, such as `1.26.70`, which names the release a branch targets.
+- Build: one BDS release as Mojang ships it, stable or preview, named by its four-part number; `ida` "Where things live" gives its folders. One platform's file is the Windows binary or the Linux binary.
+- Version: the three-part `version` in `scripts/configs/<platform>.toml`, which names the release a branch targets.
 - Day 0: the day Mojang ships a stable build's binaries.
-- Hotfix: a new patch version of the update line Endstone already supports, such as 1.26.65 after 1.26.60.
-- New line: the first version of the next update line, such as 1.26.70 after 1.26.65.
+- Update line: the versions that share `1.<NN>.<N>x`, with one protocol-docs branch `r<NN>_u<N>` and one bedrock-headers branch `android/r<NN>_u<N>`.
+- Hotfix: a later version in the update line Endstone already supports.
+- New line: the first version of the next update line.
 - Binaries, symbols, headers: what arrives for a build, in this order. The binaries come on day 0; the symbols and headers come for a new line only, and a hotfix gets none. The symbols are the official symbol files in EndstoneMC/bedrock-symbols: the Windows PDB, the Linux `.debug` and the Android `libminecraftpe.so`. The headers are the bedrock-headers branch generated from the Android `.so`, under NDA.
 - Named database: an IDA database built with the symbols loaded, so functions carry their names.
 - Symbol config: `scripts/configs/<platform>.toml`, one symbol entry, a `[[signatures]]` table, per BDS symbol Endstone uses, with the signature or recipe that locates it. Symbol table: `src/bedrock/symbols/<platform>.h`, the names and decimal offsets `scripts/dump_symbols.py` resolves from the config.

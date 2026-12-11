@@ -15,7 +15,7 @@ paths:
 
 | Top-level key | Value | Read by |
 | --- | --- | --- |
-| `version` | the three-part version the patterns were cut against (`"1.26.70"`) | `scripts/dump_symbols.py` (the dumper), to download that version's zip, and the symbol table's first line |
+| `version` | the three-part version the patterns were cut against (`"X.Y.Z"`) | `scripts/dump_symbols.py` (the dumper), to download that version's zip, and the symbol table's first line |
 | `platform` | `"windows"` or `"linux"` | the dumper, to pick the binary |
 | `executable` | `"bedrock_server.exe"` or `"bedrock_server"` | `--pdb`, to find the exe beside the PDB |
 | `filename` | `"bedrock_server"` | unused |
@@ -26,7 +26,7 @@ paths:
   1. `pattern`, space-separated hex with `?` for one wildcard byte, becomes a regex over the `.text` section; the first match is taken.
   2. `offsets` follows a pointer chain, reading a little-endian u32 at `addr + o` per step.
   3. `rip_relative` reads the signed disp32 at `match + rip_offset` and resolves `addr + rip_offset + disp + 4`.
-  4. `extra` is added: positive to land inside an instruction (`cache_cap`, `extra = 6`), negative to step back (`MinecraftWorkerPool::ASYNC`, `extra = -16`).
+  4. `extra` is added: positive to land inside an instruction, negative to step back.
   5. `relative = false`, set on every entry, adds the `.text` virtual address, giving an RVA (on the PIE ELF, the address from load base 0).
 - `rip_offset` is the distance from the pattern start to the disp32. Recompute it whenever the pattern changes. When a pattern becomes a prologue, delete `rip_relative` and `rip_offset`.
 
@@ -49,10 +49,10 @@ paths:
 - Both configs describe the same targets: MSVC `?...` names in `windows.toml`, Itanium `_Z...` names in `linux.toml`, and one plain `Class::member` key on both for a data global or byte-patch site, read with `BEDROCK_VAR`. Key a platform differently only after that platform's symbol table shows the target is missing; then key the caller it was inlined into.
 - `name` equals the `__FUNCDNAME__` of Endstone's declaration: write the declaration first (`rules/bedrock.md`), then set `name` to its mangling. A change of `const`, of `class` against `struct` on a forward declaration, of access, of static against member, or of a parameter type changes the key while the offset stays; fix the declaration and both names together.
 - Use the target's real mangled name, confirmed from the PDB, the `.symtab` or the compiled declaration: `--pdb` matches the undecorated name and picks among overloads by the mangled one, and grep finds it.
-- For a target with no name of its own (a lambda body, a compiler thunk, an anonymous-namespace function), use an arbitrary unique key and name the real target in the recipe: `?executeWorldInteraction@InventoryTransaction@@...` hooks the `$_5` lambda of `InventoryTransaction::getExecuteFunction`.
+- For a target with no name of its own (a lambda body, a compiler thunk, an anonymous-namespace function), use an arbitrary unique key and name the real target in the recipe.
 - A key spliced from another function's `__FUNCDNAME__` needs its back-references renumbered: MSVC counts them from the start of each name, so a copy constructor's `const T &` is `AEBV0@` where its factory's is `AEBV1@`.
 - After re-cutting entries, check each hooked entry's exact mangled string against the PDB publics: `--pdb` matches by undecorated name, so a wrong key can still resolve.
-- Read a mangling back from the compiled declaration with `llvm-nm`: compile it with `clang-cl /c` for MSVC or `clang++ --target=x86_64-unknown-linux-gnu` for Itanium. On Linux, compile an MSVC mangling with `clang++ --target=x86_64-pc-windows-msvc -nostdinc` over stub std templates and read it with `llvm-nm-22`.
+- Read a mangling back from the compiled declaration with `llvm-nm`: compile it with `clang-cl /c` for MSVC or `clang++ --target=x86_64-unknown-linux-gnu` for Itanium. On Linux, compile an MSVC mangling with `clang++ --target=x86_64-pc-windows-msvc -nostdinc` over stub std templates and read it with `llvm-nm` (`llvm-nm-<N>` on apt.llvm.org installs).
 - Linux keys use libc++'s `NSt3__1`: replace `__ndk1` with `__1` in names read off the Android `.so`.
 
 ## Writing the recipe

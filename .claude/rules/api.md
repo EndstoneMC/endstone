@@ -38,19 +38,19 @@ paths:
 ## Ids and registries
 
 - Use `Identifier<T>` (`include/endstone/identifier.h`, a namespaced string defaulting to `minecraft:`) for ids, through the typed aliases `ItemTypeId`, `BlockTypeId`, `EnchantmentId`, `EffectId`, `PotionId` and `AttributeId`. Keep `NamespacedKey`, raw `std::string` ids and fixed enums out of open sets.
-- Declare a registry type as `class X : public Registry<X>::Type` with `ENDSTONE_REGISTRY_TYPE(X)`, as `block/block_type.h` does. `Registry<T>::Type` gives equality by id, implicit conversion to the id, and a static `get(id)` that returns `const T *`, nullptr when unknown.
+- Declare a registry type as `class X : public Registry<X>::Type` with `ENDSTONE_REGISTRY_TYPE(X)`. `Registry<T>::Type` gives equality by id, implicit conversion to the id, and a static `get(id)` that returns `const T *`, nullptr when unknown.
 - `getTranslationKey()` returns the lang key clients resolve, and throws when Bedrock has none. Pick the BDS overload that builds the client key: `Potion::getDescriptionId()` returns a raw token where the `PotionType` overload builds the key, and `BlockType`'s key comes from `buildDescriptionId()`.
 
 ## Ownership and types across modules
 
 - Give a new public value type owning `std::string` members: a `std::string_view` into a caller's buffer dangles once the pybind11 caster's temporary is gone. `Identifier<T>` holds views into string literals and static storage only.
 - Compare types across module boundaries by mangled name, never by `std::type_index` or `type_info` address. `endstone_runtime`, `_python` and every plugin hide their symbols, so on Linux each has its own typeinfo and libc++ compares typeinfo by address; MSVC compares names and hides the bug on Windows.
-- Key cross-plugin lookups by a string, as `ServiceManager::load<T>(name)` does with `static_pointer_cast`; `dynamic_cast` and `std::any` fail across plugin modules. C++-to-Python service lookups are unsupported.
+- Key cross-plugin lookups by a string and cast with `static_pointer_cast`; `dynamic_cast` and `std::any` fail across plugin modules. C++-to-Python service lookups are unsupported.
 
 ## Validation and results
 
 - Validate arguments with `Preconditions::checkArgument` (`include/endstone/check.h`; `std::invalid_argument`, `ValueError` in Python) wherever Paper throws `IllegalArgumentException`, and state with `Preconditions::checkState` (`std::runtime_error`).
-- Validate against BDS's own limits, with Paper's exception type: a book's title and pages are measured in bytes, and a limit with no BDS source is invented. BDS validates a custom-content name with cereal's `NamespaceConstraint` regex plus `Util::validateIdentifier`, not a character class.
+- Validate against BDS's own limits, with Paper's exception type: a book's title and pages are measured in bytes, and a limit with no BDS source is invented. Validate a custom-content name with the checks BDS runs on it, not a character class.
 - Return new API values directly, as `T`, `T *` or `std::optional<T>`.
 - Report "not found" as a null pointer or invalid handle where the return type allows, and let the caller decide what absence means. Check a lookup's result before wrapping or dereferencing it.
 

@@ -33,13 +33,13 @@ paths:
 - `ENDSTONE_HOOK` exports the detour, and at startup the runtime binds each export to the entry with the same mangled name in `src/bedrock/symbols/<platform>.h`. List the exports with `llvm-readobj --coff-exports endstone_runtime.dll` or `llvm-nm -D --defined-only libendstone_runtime.so`.
 - Land each symbol config entry on the same branch as its `ENDSTONE_HOOK`, in the same change or before it, and keep `virtual` on a hooked virtual, which MSVC encodes in the name (`U` public virtual, `Q` public non-virtual: `UEAA` against `QEAA`). A missing entry or a dropped `virtual` makes `hook::install()` throw `Unable to find target function for detour: <name>.` and stops startup.
 - When you hook a function `src/bedrock` defines with `BEDROCK_CALL`, delete that body: the detour becomes the only definition.
-- Hook a virtual by symbol through a standalone class that declares the member alone. A holder derived from the BDS type emits a vtable, typeinfo and deleting destructor that pull in every base virtual as undefined, and the runtime links with `-Wl,--no-undefined`. Check the object with `llvm-readelf --syms`: it defines exactly the key from `symbols/<platform>.h` as `GLOBAL DEFAULT`, with no undefined base symbol. Declare a vtable-hooked member in the same standalone shape, as `ScriptPlayerGameplayHandler` in `src/bedrock/scripting/event_handlers/` does.
-- When the hooked virtual sits in a reconstructed class, declare that class's destructor, undefined, ahead of it, as `NetworkSystem` does in `src/bedrock/network/network_system.h` (`abi` `references/vtable/declare.md` "Vtable emission and abstract classes").
+- Hook a virtual by symbol through a standalone class that declares the member alone. A holder derived from the BDS type emits a vtable, typeinfo and deleting destructor that pull in every base virtual as undefined, and the runtime links with `-Wl,--no-undefined`. Check the object with `llvm-readelf --syms`: it defines exactly the key from `symbols/<platform>.h` as `GLOBAL DEFAULT`, with no undefined base symbol. Declare a vtable-hooked member in the same standalone shape.
+- When the hooked virtual sits in a reconstructed class, declare that class's destructor, undefined, ahead of it (`abi` `references/vtable/declare.md` "Vtable emission and abstract classes").
 - Hook a gameplay-handler virtual in three places:
   1. Declare it `ENDSTONE_VHOOK` in the `Script*Handler` header.
   2. Install it with `vhook::create<Ordinal>(&handler, &Class::method)` in `hookEventHandler` (`bedrock_hooks/server_instance.cpp`), with its own `#ifdef _WIN32` / `#else` ordinal. `vhook` patches `vtable[N]` by raw index: a virtual inserted at index N or below moves the hooked function, and one inserted after N leaves it in place.
   3. Call the original with `ENDSTONE_VHOOK_CALL_ORIGINAL`.
-- Check a coordinator's handler before installing its vhooks, as `onServerThreadStarted` does for `scripting_event_handler`: a server with `enable-script=false` never builds it. Ask the user to reproduce such a crash with that setting now or defer it.
+- Skip a coordinator's vhooks when its handler is null: a server with `enable-script=false` never builds the scripting handler. Ask the user to reproduce such a crash with that setting now or defer it.
 
 ## Inside a detour
 
@@ -55,8 +55,8 @@ paths:
 ## Calling the original
 
 - Call the original, also to re-enter BDS from a hook without firing the event again, with `ENDSTONE_HOOK_CALL_ORIGINAL(&Class::method, this, args...)`, which looks up the detour's `__FUNCDNAME__`; on Linux `-fms-extensions` provides it with Itanium mangling.
-- Inside a lambda `__FUNCDNAME__` names the lambda: capture `constexpr auto symbol = __FUNCDNAME__;` outside it and call `ENDSTONE_HOOK_CALL_ORIGINAL_NAME(fp, symbol, ...)`, as `Level::tick` does in `bedrock_hooks/level.cpp`.
-- To run a virtual a class inherits from a secondary base, call it as an ordinary virtual call from an already hooked non-virtual member. When you hook that virtual itself, call the original per platform: through the declaring base's member pointer on Windows and the derived class's on Linux, since MSVC passes `this` as the base subobject and Itanium as the complete object, as `bedrock_hooks/piston_block_actor.cpp` does for `PistonBlockActor::tick`.
+- Inside a lambda `__FUNCDNAME__` names the lambda: capture `constexpr auto symbol = __FUNCDNAME__;` outside it and call `ENDSTONE_HOOK_CALL_ORIGINAL_NAME(fp, symbol, ...)`.
+- To run a virtual a class inherits from a secondary base, call it as an ordinary virtual call from an already hooked non-virtual member. When you hook that virtual itself, call the original per platform: through the declaring base's member pointer on Windows and the derived class's on Linux, since MSVC passes `this` as the base subobject and Itanium as the complete object.
 
 ## Platform splits
 

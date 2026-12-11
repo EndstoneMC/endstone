@@ -9,11 +9,11 @@ paths:
 
 - Resolve the BDS object on every access from an identity: an id, a position plus dimension, or a `WeakEntityRef` or entity handle. A wrapper caches no `BlockSource`, `Container`, `BlockActor`, `MapItemSavedData` or `LevelChunk` pointer or reference: BDS frees and recreates them on its own schedule, while a plugin, Python ones especially, can hold a wrapper forever.
 - When the identity no longer resolves, `getHandle()` throws `std::runtime_error("Trying to access a <thing> that is no longer valid.")`. Re-check the type when re-resolving, so a sign replaced by a chest raises instead of reinterpreting the bytes.
-- A long-lived wrapper holds an id, as `EndstoneMapView` holds an `ActorUniqueID` instead of a `MapItemSavedData &`, and a deferred task captures ids. Capture once, at construction, any value that must survive teardown, such as a player's address.
-- For a handle that must outlive its owner, hold a `weak_ptr` and hand out a non-owning `shared_ptr`. A BDS-owned `CommandOutput` is held as a non-owning `shared_ptr` in the adapter and a `weak_ptr` in senders.
+- A long-lived wrapper holds an id, and a deferred task captures ids. Capture once, at construction, any value that must survive teardown, such as a player's address.
+- For a handle that must outlive its owner, hold a `weak_ptr` and hand out a non-owning `shared_ptr`.
 - A core fan-out over plugin-held objects (`broadcast`, `dirtyPermissibles`, any new loop) tolerates a dead `EndstonePlayer`: sends do nothing, `isOp()` returns the last known status, and identity getters (`getName`, `getUniqueId`) throw.
 - Pass a BDS sentinel value through under an API constant instead of translating it.
-- Put a converter between a BDS type and its wrapper on the wrapper as `static fromMinecraft(...)` and `toMinecraft(...)`, as `EndstoneItemStack`, `EndstoneSkin` and `EndstoneGameMode` do.
+- Put a converter between a BDS type and its wrapper on the wrapper as `static fromMinecraft(...)` and `toMinecraft(...)`.
 - When BDS returns `void`, derive the Bukkit-style boolean by comparing the state before and after the call.
 - `ChunkSource::LoadMode::None` means "do not load".
 - BDS keeps players in a vector separate from `ActorManager::mEntities`: scan players separately when collecting actors.
@@ -22,7 +22,7 @@ paths:
 ## Registries
 
 - Create registries once, in `initRegistries` from `setLevel`, keep them for the server's lifetime and hand entries out by reference; `reloadData()` leaves them alone.
-- Add a registry wrapper as an `EndstoneRegistry<X, ::BdsType>` specialisation in `registry.cpp` whose `create()` fills the cache, as `BlockType`'s does, or that resolves entries on demand through `identifiers()` and `getMinecraft()`, as `ItemType`'s does. Register it in `server.cpp` as `registries_["X"] = EndstoneRegistry<X, ::BdsType>::create();`, keyed by the name `ENDSTONE_REGISTRY_TYPE(X)` gives. The wrapper holds a `const ::BdsType &` and reports `getId()` and `getTranslationKey()` from it.
+- Add a registry wrapper as an `EndstoneRegistry<X, ::BdsType>` specialisation in `registry.cpp` whose `create()` fills the cache, or that resolves entries on demand through `identifiers()` and `getMinecraft()`. Register it in `server.cpp` as `registries_["X"] = EndstoneRegistry<X, ::BdsType>::create();`, keyed by the name `ENDSTONE_REGISTRY_TYPE(X)` gives. The wrapper holds a `const ::BdsType &` and reports `getId()` and `getTranslationKey()` from it.
 
 ## Plugins
 

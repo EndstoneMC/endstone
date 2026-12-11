@@ -9,7 +9,7 @@ paths:
 ## Formatting and naming
 
 - Formatting, naming and include order come from `.clang-format` and `.clang-tidy` at the repository root.
-- Format only the lines you change, with clang-format 20 as `CLAUDE.md` runs it: CI installs LLVM 20 (`.github/actions/setup-clang` defaults `llvm-version` to `'20'`), and a newer major reflows shipped code.
+- Format only the lines you change, with the clang-format `CLAUDE.md` pins: a newer major reflows shipped code.
 - Start every new file you author, in `src/bedrock` too, with the 13-line Apache-2.0 header copied from a sibling file, ending with the "limitations under the License." line. Diff it against the sibling: a header cut short after the license URL is the common defect. Vendored third-party files keep their own header.
 
 ## Writing new code
@@ -23,7 +23,7 @@ paths:
 - Fix the root cause, then grep the file and its siblings for the same mistake. A try/catch around a use-after-free, a null guard over a wrong offset or a delay that dodges an ordering problem leaves the bug in place. Report an adjacent problem and land it separately.
 - In an `#if`, branch on the outer condition first and nest the inner `#if` in each branch.
 - Bind a temporary to a local before a range-for over one of its members (`for (x : *f().member_)`); before C++23 the temporary dies before the body runs.
-- In `endstone::` code, qualify a BDS type as `::X` wherever `endstone::X` also exists (`::Actor`, `::Player`, `::BlockType`), as `EndstoneRegistry<BlockType, ::BlockType>` in `server.cpp` does. Unqualified, the name resolves to `endstone::X`, which can compile and fail only at link.
+- In `endstone::` code, qualify a BDS type as `::X` wherever `endstone::X` also exists (`::Actor`, `::Player`, `::BlockType`). Unqualified, the name resolves to `endstone::X`, which can compile and fail only at link.
 - Convert an enum to its underlying value with `std::to_underlying` in the C++23 targets and with `static_cast` in `include/endstone`, which stays C++20 (`rules/build.md`).
 
 ## Adding or removing an include
@@ -33,7 +33,7 @@ paths:
 - Forward-declare a type a header uses only as a pointer or reference member, a parameter or return type, a `typedef` or `using` alias, a `friend` or an STL element type, and put the real `#include` in the `.cpp`. Keep a by-value member by value.
 - Keep the full `#include` when the header inherits from the type, holds it by value, calls its members, takes `sizeof` or instantiates a template that needs it complete.
 - Hold an incomplete type in `std::unique_ptr` or `std::shared_ptr` when the owner's destructor is declared in the header and defined in the `.cpp`, since `unique_ptr` needs the complete type where its deleter runs.
-- Forward-declare in the type's real namespace, nested inside the file's existing outer namespace block; a wrong namespace silently declares a different type. `class PluginLoader;` sits inside the `namespace endstone {` block that also holds `namespace core { class EndstonePluginManager ... }`.
+- Forward-declare in the type's real namespace, nested inside the file's existing outer namespace block; a wrong namespace silently declares a different type.
 - Define `NOMINMAX` and `WIN32_LEAN_AND_MEAN` once, on the `endstone` target every other target links, since the `min` and `max` macros of `<winsock2.h>` and `<windows.h>` clobber `std::min` and `std::max`. Include either header under `#ifdef _WIN32` with no local guards for the two macros.
 
 ## Making a header cheaper to compile
