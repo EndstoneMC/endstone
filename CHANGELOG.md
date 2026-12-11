@@ -70,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a server crash when an item carries an unknown enchantment id.
 - Fixed plugins failing to configure on Windows when built with Visual Studio's compiler or generator, or a CMake older than 3.29.
 - Fixed plugins not finding programs such as git or ffmpeg on the server's PATH, and `sys.prefix` not naming the server's virtual environment.
+- Fixed a second Ctrl+C or SIGTERM killing a Linux server while it is stopping.
 
 ### Security
 

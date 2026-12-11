@@ -56,7 +56,6 @@ SignalHandler::SignalHandler()
 #ifdef __linux__
     struct sigaction action;
     memset(&action, 0, sizeof action);
-    action.sa_flags = static_cast<int>(SA_NODEFER | SA_RESETHAND);
     sigfillset(&action.sa_mask);
     action.sa_handler = console_signal_handler;
     sigaction(SIGINT, &action, &prev_sigint_);
@@ -67,7 +66,7 @@ SignalHandler::SignalHandler()
 SignalHandler::~SignalHandler()
 {
 #ifdef _WIN32
-    SetConsoleCtrlHandler(nullptr, FALSE);
+    SetConsoleCtrlHandler(console_ctrl_handler, FALSE);
     signal(SIGINT, SIG_DFL);
     signal(SIGTERM, SIG_DFL);
 #endif
