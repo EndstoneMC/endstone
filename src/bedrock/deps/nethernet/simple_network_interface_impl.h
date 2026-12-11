@@ -15,7 +15,7 @@
 #pragma once
 
 #include <atomic>
-#include <cstddef>
+#include <chrono>
 #include <cstdint>
 #include <memory>
 #include <mutex>
@@ -24,11 +24,14 @@
 #include <string_view>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/deps/nethernet/context.h"
 #include "bedrock/deps/nethernet/events.h"
 #include "bedrock/deps/nethernet/nethernet_transport.h"
 #include "bedrock/deps/nethernet/network_id.h"
+#include "bedrock/deps/webrtc/peer_connection_interface.h"
 #include "bedrock/deps/webrtc/scoped_refptr.h"
+#include "bedrock/deps/webrtc/scoped_task_safety_detached.h"
 #include "bedrock/platform/result.h"
 
 namespace endstone::core {
@@ -68,20 +71,20 @@ private:
     webrtc::scoped_refptr<webrtc::PeerConnectionFactory> peer_connection_factory_;
     std::mutex api_level_mutex_;
     std::mutex rtc_config_mutex_;
-#ifdef _WIN32
-    std::byte rtc_config_[416];
-#elif __linux__
-    std::byte rtc_config_[408];
-#endif
+    webrtc::PeerConnectionInterface::RTCConfiguration rtc_config_;
     std::atomic_bool disable_lan_signaling_;
     std::atomic_bool disable_trickle_ice_;
     const SctpOptions sctp_options_;
     std::shared_ptr<ISignalingInterface> signaling_interface_;
-    // ...
+    Bedrock::PubSub::Subscription signaling_subscription_;
+    Bedrock::PubSub::Subscription lan_subscription_;
+    webrtc::ScopedTaskSafetyDetached safe_capture_;
+    std::chrono::seconds negotiation_timeout_;
 
     friend class TransportFactoryImpl;
     friend class endstone::core::EndstoneServer;
     friend class ::ServerInstanceLifecycleListener;
 };
+BEDROCK_STATIC_ASSERT_SIZE(SimpleNetworkInterfaceImpl, 840, 752);
 
 }  // namespace NetherNet
