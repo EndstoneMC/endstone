@@ -36,7 +36,8 @@ enum class EventType : uint8_t {
     InternalActor = 15,
     NamedTick = 16,
     NeighborChanged = 17,
-    _Count = 18,
+    EnvironmentAttributeChanged = 18,
+    _Count = 19,
 };
 
 class BlockEventBase {
