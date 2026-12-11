@@ -16,11 +16,12 @@
 
 #include <cstdint>
 
-enum LiquidType : std::uint8_t {
+namespace SharedTypes::v1_26_0 {
+enum class LiquidType : std::uint8_t {
     WATER = 0,
 };
 
-enum LiquidReaction : std::uint8_t {
+enum class LiquidReaction : std::uint8_t {
     BROKEN = 0,
     POPPED = 1,
     BLOCKING = 2,
@@ -38,3 +39,10 @@ struct DetectionRule {
     LiquidType liquid_type;
     bool clip_against_collider;
 };
+}  // namespace SharedTypes::v1_26_0
+
+namespace SharedTypes::Comprehensive {
+using DetectionRule = v1_26_0::DetectionRule;
+}  // namespace SharedTypes::Comprehensive
+
+using DetectionRule = SharedTypes::Comprehensive::DetectionRule;  // Endstone

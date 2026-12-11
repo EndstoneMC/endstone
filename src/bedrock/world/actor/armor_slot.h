@@ -14,6 +14,7 @@
 
 #pragma once
 
+namespace SharedTypes::Legacy {
 enum class ArmorSlot : int {
     Head = 0,
     Torso = 1,
@@ -23,3 +24,6 @@ enum class ArmorSlot : int {
     _humanoidCount = 4,
     _count = 5,
 };
+}  // namespace SharedTypes::Legacy
+
+using ArmorSlot = SharedTypes::Legacy::ArmorSlot;

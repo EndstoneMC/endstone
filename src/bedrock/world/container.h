@@ -61,6 +61,7 @@ struct ContainerOwner {
 };
 static_assert(sizeof(ContainerOwner) == 24);
 
+namespace SharedTypes::Legacy {
 enum class ContainerType : std::int8_t {
     NONE = -9,
     INVENTORY = -1,
@@ -105,6 +106,9 @@ enum class ContainerType : std::int8_t {
     DISC_PRESS = 38,
     VIRTUAL_CONTAINER = 39,
 };
+}  // namespace SharedTypes::Legacy
+
+using ContainerType = SharedTypes::Legacy::ContainerType;
 
 class Container {
 public:

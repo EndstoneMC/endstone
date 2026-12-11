@@ -25,7 +25,8 @@ struct BlockLiquidDetectionComponent {
     static bool canContainLiquid(const Block &block);
     static bool isLiquidBlocking(const Block &block)
     {
-        return block.getDirectData().getWaterDetectionRule().on_liquid_touches == BLOCKING;
+        return block.getDirectData().getWaterDetectionRule().on_liquid_touches ==
+               SharedTypes::v1_26_0::LiquidReaction::BLOCKING;
     }
     static bool canBeDestroyedByLiquidSpread(const Block &block);
     static bool liquidSpreadCausesSpawn(const Block &block);

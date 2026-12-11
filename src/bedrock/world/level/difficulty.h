@@ -14,6 +14,7 @@
 
 #pragma once
 
+namespace SharedTypes::Legacy {
 enum class Difficulty : int {
     Peaceful = 0,
     Easy = 1,
@@ -22,3 +23,6 @@ enum class Difficulty : int {
     Count = 4,
     Unknown = 5,
 };
+}  // namespace SharedTypes::Legacy
+
+using Difficulty = SharedTypes::Legacy::Difficulty;
