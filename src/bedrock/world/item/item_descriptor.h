@@ -66,8 +66,7 @@ public:
         ComplexAlias = 5,
     };
 
-    class BaseDescriptor {
-    public:
+    struct BaseDescriptor {
         [[nodiscard]] virtual std::unique_ptr<BaseDescriptor> clone() const = 0;
         [[nodiscard]] virtual bool sameItems(BaseDescriptor const &, bool) const;
         [[nodiscard]] virtual bool sameItem(ItemEntry const &, bool) const = 0;

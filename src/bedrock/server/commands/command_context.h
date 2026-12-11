@@ -22,8 +22,8 @@
 
 class CommandContext {
 public:
-    CommandContext(std::string command, std::unique_ptr<CommandOrigin> origin, int version)
-        : command_(std::move(command)), origin_(std::move(origin)), version_(version)
+    CommandContext(const std::string &command, std::unique_ptr<CommandOrigin> origin, int version)
+        : command_(command), origin_(std::move(origin)), version_(version)
     {
     }
 

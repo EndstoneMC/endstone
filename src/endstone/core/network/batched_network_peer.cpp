@@ -84,7 +84,7 @@ MapItemTrackedActor::UniqueId decorationKey(std::size_t slot)
 void patchPacket(const ClientboundMapItemDataPacket &packet, endstone::core::EndstonePlayer &player)
 {
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto *map = static_cast<endstone::core::EndstoneMapView *>(server.getMap(packet.getMapId().raw_id));
+    auto *map = static_cast<endstone::core::EndstoneMapView *>(server.getMap(packet.payload.getMapId().raw_id));
     if (!map || map->isVanilla()) {
         return;  // Nothing renders on top, so BDS already filled in the pixels and the decorations
     }

@@ -40,6 +40,9 @@ struct ClientboundMapItemDataPacketPayload {
     int start_x;                                              // +120
     int start_y;                                              // +124
     std::vector<unsigned int> map_pixels;                     // +128
+
+    ActorUniqueID getMapId() const { return map_id; }
+    DimensionType getDimensionId() const { return DimensionType(dimension); }
 };
 BEDROCK_STATIC_ASSERT_SIZE(ClientboundMapItemDataPacketPayload, 152, 152);
 
@@ -48,8 +51,6 @@ public:
     using Type = ClientboundMapItemDataPacketPayload::Type;
 
     ClientboundMapItemDataPacket();
-    ActorUniqueID getMapId() const { return payload.map_id; }
-    DimensionType getDimensionId() const { return DimensionType(payload.dimension); }
 
     // protected: ENDSTONE: protected -> public
     ClientboundMapItemDataPacketPayload payload;                          // +48

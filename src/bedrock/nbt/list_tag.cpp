@@ -64,7 +64,7 @@ Bedrock::Result<void> ListTag::load(IDataInput &input, int depth)
     if (!byte_result.ignoreError()) {
         return BEDROCK_RETHROW(byte_result);
     }
-    type_ = static_cast<Type>(byte_result.asExpected().value());
+    type_ = static_cast<Type>(byte_result.unsafeAccess().value());
     if (type_ >= Type::NumTagTypes) {
         return BEDROCK_NEW_ERROR(std::errc::bad_message);
     }
@@ -74,7 +74,7 @@ Bedrock::Result<void> ListTag::load(IDataInput &input, int depth)
         return BEDROCK_RETHROW(int_result);
     }
 
-    const auto size = int_result.asExpected().value();
+    const auto size = int_result.unsafeAccess().value();
     list_.clear();
 
     if (size < 0) {

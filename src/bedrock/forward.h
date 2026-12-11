@@ -195,6 +195,7 @@ class LevelStorageWriteBatch;
 class LinkedAssetValidator {};
 class LocalConnector;
 class LootTables;
+class Matrix;
 struct MessToken;
 class MinecraftGameTest {};
 class MinecraftServiceKeyManager;

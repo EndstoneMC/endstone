@@ -44,7 +44,7 @@ struct RakNetGUID {
 
 class NetworkIdentifier {
 public:
-    enum class Type : std::uint32_t {
+    enum class Type {
         RakNet = 0,
         Address = 1,
         Address6 = 2,

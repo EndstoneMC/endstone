@@ -34,10 +34,10 @@ struct BlockComponentDirectData {
     using FaceShapeHandles =
         Bedrock::DenseEnumMap<SharedTypes::Facing, VoxelShapes::RegistryHandle, SharedTypes::Facing::MAX>;
     class BlockTransformationComponent const *block_transformation_component;
-    class BlockCollisionBoxComponent const *block_collision_box_component;
-    class BlockSelectionBoxComponent const *block_selection_box_component;
-    class BlockRedstoneComponent const *block_redstone_component;
-    class BlockGeometryComponent const *block_geometry_component;
+    struct BlockCollisionBoxComponent const *block_collision_box_component;
+    struct BlockSelectionBoxComponent const *block_selection_box_component;
+    struct BlockRedstoneComponent const *block_redstone_component;
+    struct BlockGeometryComponent const *block_geometry_component;
     // class BlockBakedMaterialDataComponent const *block_baked_material_data_component;
     // class BlockItemVisualComponent const *block_item_visual_component;
     bool is_full_block;
@@ -58,7 +58,7 @@ struct BlockComponentDirectData {
     VoxelShapes::RegistryHandle occlusion_shape_handle;
     FaceShapeHandles occlusion_shape_handles_by_face;
     LayerBitMask finalized;
-    class BlockDestructibleByMiningComponent const *destructible_by_mining_component;
+    struct BlockDestructibleByMiningComponent const *destructible_by_mining_component;
     const class BlockEnvironmentAttributeNotificationComponent *environment_attribute_notification_component;
 };
 BEDROCK_STATIC_ASSERT_SIZE(BlockComponentDirectData, 104, 104);

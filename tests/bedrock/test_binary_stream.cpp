@@ -117,7 +117,7 @@ TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarIntTooLongProducesError)
     ReadOnlyBinaryStream stream(buffer, false);
     auto result = stream.getUnsignedVarInt();
     EXPECT_FALSE(result.ignoreError());
-    EXPECT_EQ(result.asExpected().error().error, std::make_error_code(std::errc::illegal_byte_sequence));
+    EXPECT_EQ(result.unsafeAccess().error().error, std::make_error_code(std::errc::illegal_byte_sequence));
     EXPECT_EQ(stream.getReadPointer(), 5U);
     EXPECT_FALSE(stream.hasOverflowed());
 }
@@ -148,7 +148,7 @@ TEST(ReadOnlyBinaryStreamTest, GetUnsignedVarInt64TooLongProducesError)
     ReadOnlyBinaryStream stream(buffer, false);
     auto result = stream.getUnsignedVarInt64();
     EXPECT_FALSE(result.ignoreError());
-    EXPECT_EQ(result.asExpected().error().error, std::make_error_code(std::errc::illegal_byte_sequence));
+    EXPECT_EQ(result.unsafeAccess().error().error, std::make_error_code(std::errc::illegal_byte_sequence));
     EXPECT_EQ(stream.getReadPointer(), 10U);
     EXPECT_FALSE(stream.hasOverflowed());
 }

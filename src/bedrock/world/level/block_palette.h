@@ -23,12 +23,12 @@
 #include "bedrock/world/level/block/block_type.h"
 
 class BlockPalette {
-public:
     enum class PaletteType : int {
         Sequential = 0,
         Hashed = 1,
     };
 
+public:
     virtual ~BlockPalette() = 0;
     virtual PaletteType getPaletteType() = 0;
     virtual void appendBlock(const Block &) = 0;
@@ -43,6 +43,6 @@ public:
 private:
     Bedrock::Threading::Mutex legacy_block_states_conversion_warning_mutex_;    // +8
     std::set<std::pair<int, int>> legacy_block_states_conversion_warning_set_;  // +88
-    std::vector<Block *> block_from_network_id_;                                // +104
+    std::vector<const Block *> block_from_network_id_;                          // +104
     Level *level_;                                                              // +128
 };

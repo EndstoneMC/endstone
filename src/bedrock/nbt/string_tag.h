@@ -30,7 +30,7 @@ public:
     {
         auto result = input.readStringResult();
         if (result.discardError()) {
-            data = result.asExpected().value();
+            data = result.unsafeAccess().value();
             return {};
         }
         return BEDROCK_RETHROW(result);

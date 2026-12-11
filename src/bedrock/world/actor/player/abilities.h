@@ -75,7 +75,7 @@ public:
     [[nodiscard]] float getFloat() const;
     void setBool(bool value);
     void setFloat(float value);
-    [[nodiscard]] bool hasOptions(Options options) const;
+    [[nodiscard]] bool hasOption(Options options) const;
     [[nodiscard]] bool isSet() const;
 
 private:

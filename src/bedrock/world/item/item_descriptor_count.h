@@ -26,7 +26,7 @@ public:
     {
     }
 
-    [[nodiscard]] std::uint16_t getStackSize() const { return stack_size_; }
+    [[nodiscard]] short getStackSize() const { return stack_size_; }
 
     void setStackSize(short stack_size) { stack_size_ = stack_size; }
 

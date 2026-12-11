@@ -181,7 +181,7 @@ const BlockType &Block::getBlockType() const
     return *block_type_;
 }
 
-const std::vector<HashedString> &Block::getTags() const
+const std::vector<HashedString> &Block::getBlockTagsOnly() const
 {
     if (!tags_.empty()) {
         return tags_;

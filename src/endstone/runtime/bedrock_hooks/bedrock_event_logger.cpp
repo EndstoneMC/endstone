@@ -40,7 +40,7 @@ void BedrockLog::LogDetails::log_fmt(LogAreaID area, unsigned int priority, std:
     }
     const auto message_text = fmt::vformat(format, args);
 #endif
-    if ((area == LogAreaID::Database || area == LogAreaID::System) &&
+    if ((area == LOG_AREA_DATABASE || area == LOG_AREA_SYSTEM) &&
         priority <= static_cast<unsigned int>(Bedrock::LogLevel::Type::Info)) {
         // Suppress logs from DBStorage and from ContentLog with unknown area (mapped to System)
         return;
@@ -67,7 +67,7 @@ void BedrockLog::LogDetails::log_fmt(LogAreaID area, unsigned int priority, std:
     }
 
     std::string_view message(message_text);
-    if (area == LogAreaID::Scripting) {
+    if (area == LOG_AREA_SCRIPTING) {
         // script output comes with a trailing "\n\r"
         message = message.substr(0, message.find_last_not_of("\r\n") + 1);
     }

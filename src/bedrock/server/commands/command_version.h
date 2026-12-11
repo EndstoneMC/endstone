@@ -29,9 +29,11 @@ enum class CurrentCmdVersion : std::int32_t {
     Latest = 57,
 };
 
-struct CommandVersion {
+class CommandVersion {
+public:
+    inline static const int CurrentVersion = std::to_underlying(CurrentCmdVersion::Latest);
+
+    // Endstone: private -> public
     int from;
     int to;
-
-    inline static const int CurrentVersion = std::to_underlying(CurrentCmdVersion::Latest);
 };

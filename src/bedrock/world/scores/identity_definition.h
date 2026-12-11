@@ -30,7 +30,7 @@ public:
 
     [[nodiscard]] const ScoreboardId &getScoreboardId() const { return scoreboard_id_; }
 
-    [[nodiscard]] bool isHiddenFakePlayer() const { return is_hidden_fake_player_; }
+    [[nodiscard]] bool isHiddenFakePlayerType() const { return is_hidden_fake_player_; }
 
     [[nodiscard]] const PlayerScoreboardId &getPlayerId() const { return player_id_; }
 
