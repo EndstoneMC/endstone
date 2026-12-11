@@ -43,7 +43,7 @@ In the Tool column, "capstone" finishes on the raw binaries; "capstone, then IDA
 - A function starts at a `BeginAddress`: check every resolved entry against one first.
 - A `.pdata` entry whose unwind-info flags (`byte0 >> 3` of the unwind info) carry `UNW_FLAG_CHAININFO` (`0x4`) is a cold or outlined chunk: its trailing `RUNTIME_FUNCTION` names the primary, and the chunk begins where the record before it ends (`next.Begin == cur.End`). Follow the chain to the owner before any string or size check; a plain lookup returns the chunk as its own function.
 - Tiny tail-call thunks (an argument shuffle plus `jmp`) and leaf getters have no `.pdata` record. For an entry with none, check that the previous known-good build also lacked one, then follow the `jmp` and compare the target.
-- Linux: `.eh_frame_hdr` is the `.pdata` equivalent. Its binary-search table is a sorted `(initial_location i4, fde_ptr i4)` array encoded `datarel|sdata4`, relative to the header's address; one `struct.iter_unpack` yields about 500k function starts in seconds.
+- Linux: `.eh_frame_hdr` is the `.pdata` equivalent. Its binary-search table is a sorted `(initial_location i4, fde_ptr i4)` array encoded `datarel|sdata4`, relative to the header's address; one `struct.iter_unpack` yields every function start in seconds.
 - Read a Linux function's exact extent from its FDE: `pc_begin` pc-relative at fde+8, `pc_range` at fde+12. Assert that `pc_begin` equals the table value to validate the decode.
 
 ## Strings and references
@@ -57,7 +57,7 @@ In the Tool column, "capstone" finishes on the raw binaries; "capstone, then IDA
 - On Windows, reach a vtable's start from a slot hit in `.rdata` by walking back while the preceding qword points into an executable section.
 - Match both reference forms. `lea` is `48/4C 8D <modrm> disp32`. A literal short enough for a `std::string` SSO buffer is loaded with `movups xmm0,[rip+disp32]` (`0F 10 05 ...`, no REX) and stored with `movups [reg],xmm0` (`0F 11 ...`); longer literals arrive in 16-byte `movups` chunks. The scanner regex is `[REX] <opcode> [\x05\x0d\x15\x1d\x25\x2d\x35\x3d] (disp32)`, the eight rip-relative ModRM bytes.
 - The disp32 starts after the ModRM byte and any SIB byte. Take a displacement's width from ModRM, 4 for rip-relative or mod 2, 1 for mod 1: Capstone 5 reports `disp_size` 2 for a 66-prefixed instruction.
-- Short localisation keys and enum or command names are built in the SSO buffer as `mov rcx,<8 ASCII bytes>` or `movabs` immediates, and the immediate bytes are the search key: `48 B9 'item.air'` in `GiveCommand::execute`'s `getI18n().get("item.air.name", ...)`. Search an aggregate literal, such as a 16-byte `CommandParameterData` constant, as `movabs` immediates (`48 B8 imm64`).
+- Short localisation keys and enum or command names are built in the SSO buffer as `mov rcx,<8 ASCII bytes>` or `movabs` immediates, and the immediate bytes are the search key: `48 B9` plus the key's first 8 ASCII bytes for `mov rcx`. Search an aggregate literal, such as a 16-byte `CommandParameterData` constant, as `movabs` immediates (`48 B8 imm64`).
 - Validate a scanner on the previous binary until it reproduces `scripts/dump_symbols.py` exactly, and confirm a "no reference" result with IDA xrefs once the database exists; trust the scanner's negative result after both. A scanner that matches `lea` alone, or folds the ModRM byte into the disp32, reports referenced strings (`%multiplayer.player.left`, `Resource Repository Async Group`, `Failed to resolve block "`) as unreferenced.
 
 ## The call index
