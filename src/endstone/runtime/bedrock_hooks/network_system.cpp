@@ -22,18 +22,9 @@
 #include <unordered_map>
 #include <utility>
 
-#ifdef _WIN32
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <winsock2.h>
-#include <ws2tcpip.h>
-#else
-#include <arpa/inet.h>
-#endif
+#include <asio/error_code.hpp>
+#include <asio/ip/address.hpp>
+#include <asio/ip/address_v6.hpp>
 
 #include "bedrock/network/batched_network_peer.h"
 #include "bedrock/network/compressed_network_peer.h"
@@ -62,15 +53,15 @@ bool NetworkSystem::onNewIncomingConnection(const NetworkIdentifier &id, std::sh
     const auto address = endstone::core::EndstoneSocketAddress::fromNetworkIdentifier(id);
     const auto &host = address.getHostname();
     const auto is_loopback = [&host] {
-        in_addr v4{};
-        if (inet_pton(AF_INET, host.c_str(), &v4) == 1) {
-            return (ntohl(v4.s_addr) >> 24) == 127;
+        asio::error_code ec;
+        const auto ip = asio::ip::make_address(host, ec);
+        if (ec) {
+            return false;
         }
-        in6_addr v6{};
-        if (inet_pton(AF_INET6, host.c_str(), &v6) == 1) {
-            return IN6_IS_ADDR_LOOPBACK(&v6) || (IN6_IS_ADDR_V4MAPPED(&v6) && v6.s6_addr[12] == 127);
+        if (ip.is_v6() && ip.to_v6().is_v4_mapped()) {
+            return asio::ip::make_address_v4(asio::ip::v4_mapped, ip.to_v6()).is_loopback();
         }
-        return false;
+        return ip.is_loopback();
     };
 
     // BDS appends the new connection, while a lookup by id can find a closing one with the same id
