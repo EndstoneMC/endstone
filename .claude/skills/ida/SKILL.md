@@ -9,7 +9,7 @@ Read [references/build-database.md](references/build-database.md) to build a dat
 
 ## Where things live
 
-- Binaries, symbol files and databases sit in the bedrock-symbols checkout, a sibling of the repository, in build folders `<arch>/<a.b.c.d>/` (`win32_server_x64/1.26.65.1/`). `<arch>` is `win32_server_x64` or `linux_server_x64` for BDS, `gamecore_x64_desktop` for the Windows client and `android_arm64_v8a_google` for the Android client.
+- Binaries, symbol files and databases sit in the bedrock-symbols checkout, a sibling of the repository, in build folders `<arch>/X.Y.Z.W/`. `<arch>` is `win32_server_x64` or `linux_server_x64` for BDS, `gamecore_x64_desktop` for the Windows client and `android_arm64_v8a_google` for the Android client.
 - A build folder holds the binary, its symbol file once the symbols arrive, the `.i64` and `idat.log`. A named database is built with the PDB or `.debug` beside the binary, a nameless one without; when a build has both, the nameless one sits in `nameless/`.
 - Resolve the sibling checkouts (bedrock-symbols, bedrock-headers, bedrock-dumper, bedrock-protocol, dwarf2cpp, protocol-docs, spyglass) from the repository root, and take the target build's `version` from `scripts/configs/windows.toml`.
 - Open the previous build's named database from its build folder, whose name gives the build.
@@ -32,7 +32,7 @@ Day 0 and hotfix are as `CLAUDE.md` Terms define them. A hotfix gets no symbols.
 | Android `libminecraftpe.so` | `.symtab`, and DWARF methods carry linkage names | full, from the client build | `DW_AT_vtable_elem_location` on every virtual | yes |
 | bedrock-headers | source-level declarations, unmangled, no addresses | member order and types; no sizes or offsets | virtual declaration order, no slot numbers | no |
 
-- Without its PDB the Windows binary has no names: it exports 6 symbols. The shipped Linux binary has no `.symtab`, and its `.dynsym` holds undefined imports alone. About 97% of functions are local after LTO, so the `.debug` `.symtab` is the one Linux name source.
+- Without its PDB the Windows binary has no names: it exports only a handful of symbols. The shipped Linux binary has no `.symtab`, and its `.dynsym` holds undefined imports alone. Most functions are local after LTO, so the `.debug` `.symtab` is the one Linux name source.
 - The Linux `.debug` carries the shipped binary's build ID and describes its code: every allocated section is NOBITS, leaving `.comment`, the `.debug_*` sections, `.symtab`, `.strtab` and `.shstrtab`. It is DWARF 5; the Android `.so` is DWARF 4.
 - The `.debug` and the PDB map a Minecraft function to its source file and line; the Android DWARF has the same line numbers for the same source revision.
 - The `.debug`'s Minecraft compile units (CUs) hold subprograms, inlined subroutines and call sites: it gives names, and Linux layouts come from the Android DWARF or the headers (`abi` `references/layout/size-and-offsets.md`).
@@ -41,14 +41,14 @@ Day 0 and hotfix are as `CLAUDE.md` Terms define them. A hotfix gets no symbols.
 ## Fetching a build
 
 - Before building a database, download both platforms in the foreground: `uv run --script scripts/fetch_bds.py --platform windows`, then `--platform linux`. The last stdout line is the binary's path, relative to the working directory in POSIX style, or absolute when it sits on another drive.
-- `--version X.Y.Z` defaults to `version` in `scripts/configs/<platform>.toml`: before a bump, set `version` in the symbol config or pass `--version`. `--dest DIR` defaults to the build folder `<arch>/<a.b.c.d>/` in the bedrock-symbols checkout.
+- `--version X.Y.Z` defaults to `version` in `scripts/configs/<platform>.toml`: before a bump, set `version` in the symbol config or pass `--version`. `--dest DIR` defaults to the build folder `<arch>/X.Y.Z.W/` in the bedrock-symbols checkout.
 - The script extracts `bedrock_server.exe` or `bedrock_server` alone. Before any network call it returns an extracted binary, with no check of its build or hash, from `--dest`, or without `--dest` from the build folder `<arch>/<version>.*/` when exactly one holds it, so a build fetched once works offline: delete the binary to extract again.
 - The script resolves the build through EndstoneMC/bedrock-server-data, `https://raw.githubusercontent.com/EndstoneMC/bedrock-server-data/v2/release/<version>/metadata.json`, fields `binary.<platform>.url` and `binary.<platform>.sha256`; `versions.json` there lists every build.
-- The script caches the zip at `~/.bedrock_server/<platform>/<basename of the URL>`, named by the four-part build (`bedrock-server-1.26.70.3.zip`), and reuses it when its SHA-256 matches the metadata.
+- The script caches the zip at `~/.bedrock_server/<platform>/<basename of the URL>`, named by the four-part build (`bedrock-server-X.Y.Z.W.zip`), and reuses it when its SHA-256 matches the metadata.
 - On day 0 bedrock-server-data has no metadata yet: on the 404 the script falls back to Mojang's links API (`https://net-secondary.web.minecraft-services.net/api/v1.0/download/links`, types `serverBedrockWindows` and `serverBedrockLinux`) and accepts a link whose basename starts with `bedrock-server-<version>.`. The fallback checks no SHA-256 and reuses a cached zip as is.
 - The links API serves Mojang's current build alone. Once a newer build replaces it, the fallback fails with `Mojang's current <platform> release is not version <v>`: wait for the metadata, or download on day 0 so the zip stays cached.
 - After an interrupted download, delete `~/.bedrock_server/<platform>/<zip>`: the script writes straight to the cache path, and the next run fails with `BadZipFile` or extracts a truncated binary.
-- The script reads release metadata. To fetch a preview build, download it by hand from `https://raw.githubusercontent.com/EndstoneMC/bedrock-server-data/v2/preview/<X.Y.Z-preview.N>/metadata.json`, check the zip against `binary.<platform>.sha256`, and extract the binary to its build folder (`1.27.0-preview.22` is build `1.27.0.22`).
+- The script reads release metadata. To fetch a preview build, download it by hand from `https://raw.githubusercontent.com/EndstoneMC/bedrock-server-data/v2/preview/<X.Y.Z-preview.N>/metadata.json`, check the zip against `binary.<platform>.sha256`, and extract the binary to its build folder (`X.Y.Z-preview.N` is build `X.Y.Z.N`).
 
 ## Building a database
 
@@ -57,7 +57,7 @@ Follow [references/build-database.md](references/build-database.md): find `idat`
 ## Opening a database
 
 - The idalib tools are the ida-pro plugin's `mcp__plugin_ida-pro_idalib__*`; `list_instances` and `select_instance` are `mcp__plugin_ida-pro_gui__*`.
-- Open the `.i64` once its `idat` has exited, one session per database named by platform and build: `idalib_open(<...>.i64, session_id:"windows-1.26.70", run_auto_analysis:false)`, and `"linux-1.26.70"` for the Linux one.
+- Open the `.i64` once its `idat` has exited, one session per database named by platform and build: `idalib_open(<...>.i64, session_id:"windows-X.Y.Z.W", run_auto_analysis:false)`, and `"linux-X.Y.Z.W"` for the Linux one.
 - Before each session run `idalib_list` and read `idb_path` to know which database is the target and which the previous build's named database. Reuse an open session through `idalib_switch` or the `database:` parameter.
 - An idalib session runs one call at a time: issue idalib calls in sequence, and read and decide in parallel. Open one multi-GB database per worker at a time; several at once exhaust swap.
 - Keep the previous build's named database open beside the target, as two idalib sessions or two GUI instances switched with `list_instances` and `select_instance`. While the target is still in auto-analysis, work in the named database.
