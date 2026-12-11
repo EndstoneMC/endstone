@@ -23,8 +23,8 @@ Read the rule file for the bug's class from the table below; `rules/git.md` and 
 
 - Layout, vtable and enum drift is the largest class by count. A reconstruction compiles even when it differs from BDS: a wrong offset reads a neighbouring field, a missing virtual dispatches to the wrong function, and a shifted enumerator silences a feature.
 - Tells of drift: a missing virtual sends a command such as `/status` into its neighbour. The enum tells are in `abi` `references/enum.md` "Enumerator values and order".
-- An event that moved or stopped after a bump can mean BDS inlined the hooked function: `PlayerMoveEvent` fires from the `PlayerAuthInputPacket` handler because BDS inlines the movement-correction system.
-- An event that fires on one path only needs the function every path funnels through: `Player::stopSleepInBed` covers morning, a broken bed and the leave button for `PlayerBedLeaveEvent`. The placement rules are in `rules/hooks.md`.
+- An event that moved or stopped after a bump can mean BDS inlined the hooked function.
+- An event that fires on one path only needs the function every path funnels through: find it as `rules/hooks.md` "Choosing where to hook" says.
 
 ## Steps
 
