@@ -241,25 +241,25 @@ std::unique_ptr<ListTag> ListTag::copyList() const
     return copy;
 }
 
-const CompoundTag *ListTag::getCompound(int index) const
+const CompoundTag *ListTag::getCompound(std::size_t index) const
 {
-    if (const auto *tag = get(index); tag && tag->getId() == Type::Compound) {
+    if (const auto *tag = get(static_cast<int>(index)); tag && tag->getId() == Type::Compound) {
         return static_cast<const CompoundTag *>(tag);
     }
     return nullptr;
 }
 
-CompoundTag *ListTag::getCompound(int index)
+CompoundTag *ListTag::getCompound(std::size_t index)
 {
-    if (auto *tag = get(index); tag && tag->getId() == Type::Compound) {
+    if (auto *tag = get(static_cast<int>(index)); tag && tag->getId() == Type::Compound) {
         return static_cast<CompoundTag *>(tag);
     }
     return nullptr;
 }
 
-void ListTag::erase(int index)
+void ListTag::erase(std::size_t index)
 {
-    if (index < 0 || index >= list_.size()) {
+    if (index >= list_.size()) {
         return;
     }
     list_.erase(list_.begin() + index);

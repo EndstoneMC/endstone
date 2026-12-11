@@ -484,7 +484,7 @@ void EndstoneServer::loadResourcePacks()
     for (auto &pack_instance : pack_instances) {
         const auto &manifest = pack_instance.getManifest();
         const bool encrypted = content_keys_.contains(manifest.getIdentity());
-        getLogger().info("Loading resource pack {} v{}{}", manifest.getName(),
+        getLogger().info("Loading resource pack {} v{}{}", manifest.getNameRaw(),
                          manifest.getIdentity().version.asString(),
                          encrypted ? ColorFormat::Green + " [encrypted]" : "");
         level_stack.stack.push_back(std::move(pack_instance));

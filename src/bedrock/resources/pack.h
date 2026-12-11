@@ -42,7 +42,6 @@ public:
     using UpgradeLegacyDependencies = std::vector<PackIdVersion>;
     ~Pack();
     [[nodiscard]] PackManifest const &getManifest() const;
-    PackManifest &getManifest();
 
 private:
     std::unique_ptr<PackManifest> manifest_;

@@ -17,6 +17,7 @@
 #include <functional>
 
 #include "bedrock/core/utility/enable_non_owner_references.h"
+#include "bedrock/platform/brstd/function_ref.h"
 #include "bedrock/world/item/registry/creative_group_info.h"
 #include "bedrock/world/item/registry/creative_item_entry.h"
 
@@ -25,7 +26,7 @@ public:
     CreativeGroupInfoPtr getCreativeGroup(std::uint32_t);
     [[nodiscard]] const std::vector<CreativeItemEntry> &getCreativeItemEntries() const;
     [[nodiscard]] const std::vector<CreativeGroupInfo> &getCreativeGroups() const;
-    void forEachCreativeItemInstance(std::function<bool(const ItemInstance &)>) const;
+    void forEachCreativeItemInstance(brstd::function_ref<bool(const ItemInstance &)>) const;
 
 private:
     std::vector<CreativeItemEntry> creative_items_;

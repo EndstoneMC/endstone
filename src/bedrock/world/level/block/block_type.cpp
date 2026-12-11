@@ -87,7 +87,8 @@ void BlockType::spawnResources(BlockSource &region, const BlockPos &pos, const B
                  actor_context);
 }
 
-ItemActor *BlockType::popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack)
+ItemActor *BlockType::popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack,
+                                  const Actor *actor_context)
 {
     if (!region.canDoBlockDrops(nullptr) || item_stack.getCount() == 0) {
         return nullptr;
@@ -163,7 +164,7 @@ TintMethod BlockType::getTintMethod() const
     return tint_method_;
 }
 
-void BlockType::forEachBlockPermutation(std::function<bool(Block const &)> callback) const
+void BlockType::forEachBlockPermutation(brstd::function_ref<bool(const Block &)> callback) const
 {
     for (const auto &block_permutation : block_permutations_) {
         if (block_permutation) {

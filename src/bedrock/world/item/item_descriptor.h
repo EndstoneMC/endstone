@@ -29,7 +29,7 @@ class Item;
 class ItemDescriptor {
 public:
     static constexpr int ANY_AUX_VALUE = 0x7FFF;
-    static constexpr HashType64 EMPTY_INGREDIENT_HASH = 0xB7F87A68;
+    static constexpr HashType EMPTY_INGREDIENT_HASH = 0xB7F87A68;
     explicit ItemDescriptor() = default;
     explicit ItemDescriptor(const Block &);
     explicit ItemDescriptor(const BlockType &);

@@ -59,7 +59,7 @@ public:
 
     [[nodiscard]] ResourceLocation const &getLocation() const;
     [[nodiscard]] PackIdVersion const &getIdentity() const;
-    [[nodiscard]] std::string getName() const;
+    [[nodiscard]] const std::string &getNameRaw() const;
     [[nodiscard]] PackType getPackType() const;
 
 private:

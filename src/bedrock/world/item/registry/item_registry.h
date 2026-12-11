@@ -51,9 +51,10 @@ class ItemRegistry : public std::enable_shared_from_this<ItemRegistry> {
 public:
     static const std::int16_t START_ITEM_ID = 256;
 
-    [[nodiscard]] WeakPtr<Item> getItem(std::int16_t id) const;
-    [[nodiscard]] WeakPtr<Item> getItem(const HashedString &name) const;
-    Bedrock::NonOwnerPointer<CreativeItemRegistry> getCreativeItemRegistry() const;
+    [[nodiscard]] WeakPtr<Item> getItem(std::int16_t id);
+    [[nodiscard]] WeakPtr<Item> getItem(const HashedString &name);
+    Bedrock::NonOwnerPointer<CreativeItemRegistry> getCreativeItemRegistry();
+    [[nodiscard]] Bedrock::NonOwnerPointer<const CreativeItemRegistry> getCreativeItemRegistry() const;
 
 private:
     WeakPtr<Item> lookupByName(int &, std::string_view) const;
@@ -90,8 +91,7 @@ private:
     bool server_initializing_creative_items_;
     ItemRegistrationState item_registration_state_;
     std::function<void(ItemRegistryRef)> extra_item_init_callback_;
-    std::unique_ptr<Bedrock::PubSub::PublisherPtr<void(), Bedrock::PubSub::ThreadModel::MultiThreaded>>
-        finished_init_server_publisher_;
+    Bedrock::PubSub::PublisherPtr<void(), Bedrock::PubSub::ThreadModel::MultiThreaded> finished_init_server_publisher_;
     std::shared_ptr<std::atomic<int>> can_update_tags_;
     ItemRegistryMap dead_item_registry_;
     bool add_to_pre_registry_;                                                               // +936

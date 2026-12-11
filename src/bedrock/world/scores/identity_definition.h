@@ -40,7 +40,7 @@ public:
 
     [[nodiscard]] Type getIdentityType() const { return identity_type_; }
 
-    static IdentityDefinition Invalid;
+    static const IdentityDefinition Invalid;
 
 private:
     ScoreboardId scoreboard_id_;
@@ -51,4 +51,4 @@ private:
     Type identity_type_;  // +72
 };
 
-inline IdentityDefinition IdentityDefinition::Invalid;
+inline const IdentityDefinition IdentityDefinition::Invalid{};

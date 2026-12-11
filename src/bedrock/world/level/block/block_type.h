@@ -29,6 +29,7 @@
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/optional_ref.h"
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/function_ref.h"
 #include "bedrock/platform/brstd/span.h"
 #include "bedrock/resources/base_game_version.h"
 #include "bedrock/util/int_range.h"
@@ -129,7 +130,7 @@ public:
     static constexpr int TILE_NUM_SHIFT = 12;
     static constexpr int NUM_LEGACY_BLOCK_TYPES = 512;
 
-    BlockType(const std::string &, int, const Material &);
+    BlockType(std::string_view, int, const Material &);
 
     virtual ~BlockType() = default;
     [[nodiscard]] virtual Block const *getNextBlockPermutation(Block const &) const = 0;
@@ -344,7 +345,8 @@ public:
                         const ResourceDropsContext &resource_drops_context, const Actor *actor_context) const;
     ResourceDrops getResourceDrops(const Block &block, IRandom &random,
                                    const ResourceDropsContext &resource_drops_context) const;
-    static ItemActor *popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack);
+    static ItemActor *popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack,
+                                  const Actor *actor_context);
     [[nodiscard]] float getTranslucency() const;
     [[nodiscard]] const std::vector<HashedString> &getTags() const;
     [[nodiscard]] const Material &getMaterial() const;
@@ -358,7 +360,7 @@ public:
     [[nodiscard]] const BaseGameVersion &getRequiredBaseGameVersion() const;
     [[nodiscard]] std::int16_t getBlockItemId() const;
     [[nodiscard]] TintMethod getTintMethod() const;
-    void forEachBlockPermutation(std::function<bool(Block const &)> callback) const;
+    void forEachBlockPermutation(brstd::function_ref<bool(const Block &)> callback) const;
 
 private:
     std::optional<int> _tryLookupAlteredStateCollection(size_t, DataID) const;
