@@ -76,6 +76,11 @@ std::uint16_t HttpServer::port() const
     return port_;
 }
 
+asio::ip::tcp::endpoint HttpServer::localEndpoint() const
+{
+    return listen_socket_->local_endpoint();
+}
+
 std::error_code HttpServer::_tryCreateListeningSocket()
 {
     std::error_code ec;

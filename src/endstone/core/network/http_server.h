@@ -62,6 +62,7 @@ public:
     [[nodiscard]] std::error_code start();
     void stop();
     [[nodiscard]] std::uint16_t port() const;
+    [[nodiscard]] asio::ip::tcp::endpoint localEndpoint() const;
 
 protected:
     /** @see NetherNet::HttpServer::onRequest */
