@@ -1,4 +1,5 @@
 import contextlib
+import json
 import types
 
 import pytest
@@ -105,6 +106,16 @@ class Environment:
     def set_block_type(self, block_type, pos):
         x, y, z = self.world_block_location(pos)
         command = f"setblock {x} {y} {z} {block_type}"
+        if not run_command(command):
+            raise RuntimeError(f"command failed: {command}")
+
+    def set_block_permutation(self, block_data, pos):
+        x, y, z = self.world_block_location(pos)
+        states = ",".join(
+            f'"{name}"={json.dumps(value, ensure_ascii=False)}' for name, value in block_data.block_states.items()
+        )
+        brackets = f" [{states}]" if states else ""
+        command = f"setblock {x} {y} {z} {block_data.type}{brackets}"
         if not run_command(command):
             raise RuntimeError(f"command failed: {command}")
 
