@@ -4,6 +4,7 @@ import types
 
 import pytest
 
+from endstone.command import CommandSenderWrapper
 from endstone.event import EventPriority
 
 from .bot import Bot
@@ -38,6 +39,15 @@ def is_area_loaded():
     return run_command(f"testforblock {x} {y} {z} {FLOOR_BLOCK}")
 
 
+def _command_messages(command):
+    server = plugin.server
+    messages = []
+    sender = CommandSenderWrapper(server.command_sender, on_message=messages.append)
+    if not server.dispatch_command(sender, command):
+        raise RuntimeError(f"command failed: {command}")
+    return messages
+
+
 @types.coroutine
 def _next_tick():
     yield
@@ -47,6 +57,7 @@ class Environment:
     def __init__(self):
         x, y, z = AREA_CORNER
         last = AREA_SIZE - 1
+        run_command(f"fill {x} {y - 2} {z} {x + last} {y - 1} {z + last} minecraft:dirt")
         run_command(f"fill {x} {y} {z} {x + last} {y} {z + last} {FLOOR_BLOCK}")
         run_command(f"fill {x} {y + 1} {z} {x + last} {y + last} {z + last} air")
 
@@ -125,6 +136,53 @@ class Environment:
             expected = "present" if is_present else "absent"
             raise AssertionError(f"expected {block_type} {expected} at {pos} (world {x} {y} {z})")
 
+    def assert_weather(self, weather):
+        key = "commands.weather.query"
+        reported = [
+            param.removeprefix("%").removeprefix(f"{key}.")
+            for message in _command_messages("weather query")
+            if getattr(message, "text", message).removeprefix("%") == key
+            for param in getattr(message, "params", [])
+        ]
+        if reported != [weather]:
+            raise AssertionError(f"expected weather {weather}, weather query reported {reported}")
+
+    def spawn(self, entity_type, pos):
+        x, y, z = self.world_block_location(pos)
+        known = {actor.runtime_id for actor in plugin.server.level.actors}
+        command = f"summon {entity_type} {x + 0.5} {y} {z + 0.5}"
+        if not run_command(command):
+            raise RuntimeError(f"command failed: {command}")
+        full_type = entity_type if ":" in entity_type else f"minecraft:{entity_type}"
+        for actor in plugin.server.level.actors:
+            if actor.runtime_id not in known and actor.type == full_type and actor.is_valid:
+                return actor
+        return None
+
+    def assert_entity_present(self, entity_type, pos, search_distance=0, is_present=True):
+        x, y, z = self.world_block_location(pos)
+        size = 2 * search_distance
+        origin = f"x={x - search_distance},y={y - search_distance},z={z - search_distance}"
+        selector = f"@e[type={entity_type},{origin},dx={size},dy={size},dz={size}]"
+        if run_command(f"testfor {selector}") != is_present:
+            expected = "present" if is_present else "absent"
+            raise AssertionError(f"expected {entity_type} {expected} at {pos} (world {x} {y} {z})")
+
+    async def kill_all_entities(self):
+        x, y, z = AREA_CORNER
+        last = AREA_SIZE - 1
+        volume = f"x={x},y={y},z={z},dx={last},dy={last},dz={last}"
+        command = "gamerule domobloot false"
+        if not run_command(command):
+            raise RuntimeError(f"command failed: {command}")
+        try:
+            run_command(f"kill @e[type=!player,{volume}]")
+            await self.until(lambda: not run_command(f"testfor @e[type=!player,{volume}]"))
+            run_command(f"kill @e[type=item,{volume}]")
+            run_command(f"kill @e[type=xp_orb,{volume}]")
+        finally:
+            run_command("gamerule domobloot true")
+
     def assert_objective_present(self, name, is_present=True):
         probe = "suite_objective_probe"
         exists = run_command(f"scoreboard players add {probe} {name} 0")
@@ -133,6 +191,28 @@ class Environment:
         if exists != is_present:
             expected = "present" if is_present else "absent"
             raise AssertionError(f"expected objective {name} {expected}")
+
+    def assert_player_has_item(self, name, item_type, location=None, slot=None, quantity=None, is_present=True):
+        filters = {"item": item_type, "location": location, "slot": slot, "quantity": quantity}
+        filter_text = ",".join(f"{key}={value}" for key, value in filters.items() if value is not None)
+        if run_command(f'testfor @a[name="{name}",hasitem={{{filter_text}}}]') != is_present:
+            expected = "to have" if is_present else "not to have"
+            raise AssertionError(f"expected {name} {expected} an item matching {filter_text}")
+
+    def assert_game_mode(self, name, game_mode):
+        if not run_command(f'testfor @a[name="{name}",m={game_mode.name.lower()}]'):
+            raise AssertionError(f"expected {name} in game mode {game_mode.name}")
+
+    def assert_tag_present(self, name, tag, is_present=True):
+        if run_command(f'testfor @a[name="{name}",tag={tag}]') != is_present:
+            expected = "present" if is_present else "absent"
+            raise AssertionError(f"expected tag {tag} {expected} on {name}")
+
+    def assert_in_dimension(self, name, dimension):
+        volume = "x=-1000000,y=-1000,z=-1000000,dx=2000000,dy=3000,dz=2000000"
+        command = f'execute in {dimension.name.lower()} run testfor @a[name="{name}",{volume}]'
+        if not run_command(command):
+            raise AssertionError(f"expected {name} in dimension {dimension.name}")
 
 
 def _dispatch(name, event):
