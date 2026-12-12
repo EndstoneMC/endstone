@@ -59,6 +59,7 @@ SignalHandler::SignalHandler()
 #ifdef __linux__
     struct sigaction action{};
     sigfillset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
     action.sa_handler = console_signal_handler;
     sigaction(SIGINT, &action, nullptr);
     sigaction(SIGTERM, &action, nullptr);
