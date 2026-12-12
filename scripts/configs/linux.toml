@@ -593,6 +593,18 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZN15DedicatedServer4stopEv"
+relative = false
+extra = 0
+# 1. find bytes "53 65 72 76 65 72 20 73 74 6F 70 20 72 65 71 75 65 73 74 65 64 2E 00" = "Server stop requested.\0" (unique); its
+#    lone data xref is a `lea` in this function, 0x16 bytes long as the length immediate beside it says
+# 2. walk up to the FDE start; the function logs the line and exchanges mWantsToQuit to true
+# 3. the pattern is the prologue up to that length immediate, unique on 1.26.70 and 1.26.70.3
+# 4. identity: the 1.26.70 .symtab symbol `_ZN15DedicatedServer4stopEv` is at 0x40654b0
+# function prologue (grown to unique)
+pattern = "41 56 53 48 81 EC 88 00 00 00 48 89 FB 48 C7 44 24 60 00 00 00 00 48 8D 44 24 70 48 89 44 24 68 48 8D 05 ? ? ? ? 48 89 44 24 50 48 C7 44 24 58 16 00 00 00"
+
+[[signatures]]
 name = "_ZN9Explosion7explodeER7IRandom"
 relative = false
 extra = 0

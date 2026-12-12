@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 69426632},
     {"DBChunkStorage::_hasChunk::cache_cap", 222811386},
@@ -54,6 +54,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     // ConsoleInputReader
     {"_ZN18ConsoleInputReader3runEPv", 67942704},
     // DedicatedServer
+    {"_ZN15DedicatedServer4stopEv", 67523760},
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 67525040},
     // Dimension
     {"_ZN9Dimension19sendPacketForEntityERK5ActorRK6PacketPK6Player", 214241248},

@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 151756346},
     {"DBChunkStorage::_hasChunk::cache_cap", 22054288},
@@ -54,6 +54,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"?run@ConsoleInputReader@@SAPEAXPEAX@Z", 8659328},
     // DedicatedServer
     {"?start@DedicatedServer@@QEAA?AW4ServerExitCode@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBVActivationArguments@Bedrock@@@Z", 8093584},
+    {"?stop@DedicatedServer@@QEAA_NXZ", 8092064},
     // Dimension
     {"?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z", 31812976},
     {"?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z", 31830848},
