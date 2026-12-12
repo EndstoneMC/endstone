@@ -34,8 +34,7 @@ std::atomic<bool> closing{false};
 BOOL WINAPI console_ctrl_handler(DWORD event)
 {
     switch (event) {
-    case CTRL_C_EVENT:
-    case CTRL_SHUTDOWN_EVENT: {
+    case CTRL_C_EVENT: {
         EndstoneServer::halt();
         return TRUE;
     }
@@ -51,10 +50,12 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
 }
 #endif
 
+#ifdef __linux__
 void console_signal_handler(int)
 {
     EndstoneServer::halt();
 }
+#endif
 }  // namespace
 
 SignalHandler::SignalHandler()
@@ -62,12 +63,9 @@ SignalHandler::SignalHandler()
 #ifdef _WIN32
     closing = false;
     SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
-    signal(SIGINT, console_signal_handler);
-    signal(SIGTERM, console_signal_handler);
 #endif
 #ifdef __linux__
-    struct sigaction action;
-    memset(&action, 0, sizeof action);
+    struct sigaction action{};
     sigfillset(&action.sa_mask);
     action.sa_handler = console_signal_handler;
     sigaction(SIGINT, &action, &prev_sigint_);
@@ -85,8 +83,6 @@ SignalHandler::~SignalHandler()
     if (!closing) {
         SetConsoleCtrlHandler(console_ctrl_handler, FALSE);
     }
-    signal(SIGINT, SIG_DFL);
-    signal(SIGTERM, SIG_DFL);
 #endif
 #ifdef __linux__
     sigaction(SIGINT, &prev_sigint_, nullptr);
