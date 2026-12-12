@@ -145,6 +145,32 @@ class TestPlugin(Plugin):
     prefix = "TestPlugin"
     api_version = "0.11"
 
+    commands = {
+        "blockcommand": {
+            "description": "Takes a block and optional block states",
+            "usages": ["/blockcommand <block: block> [blockStates: block_states]"],
+            "permissions": ["endstone_test.command.blockcommand"],
+        },
+        "messagecommand": {
+            "description": "Takes a mode, an optional action and an optional message",
+            "usages": [
+                "/messagecommand (a|b)<mode: SuiteMessageMode> (x|y)[action: SuiteMessageAction] [msg: message]"
+            ],
+            "permissions": ["endstone_test.command.messagecommand"],
+        },
+    }
+
+    permissions = {
+        "endstone_test.command.blockcommand": {
+            "description": "Allow users to use the /blockcommand command.",
+            "default": "op",
+        },
+        "endstone_test.command.messagecommand": {
+            "description": "Allow users to use the /messagecommand command.",
+            "default": "op",
+        },
+    }
+
     def on_enable(self) -> None:
         global pytest_started
         if pytest_started:
