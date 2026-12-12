@@ -59,6 +59,7 @@ paths:
 
 - Signaling is one-shot HTTP, only `GET /v1/join` and `POST /v1/join/{networkId}`. The answer carries the full SDP, and later signals are dropped.
 - A ping is either LAN discovery, hooked at `NetherNet::LanThreadManager::SendLanBroadcastResponse` for its payload, or a `GET /v1/join` to `EndstoneHttpSignalingServer`, which answers with the server info `ServerListPingEvent` fills.
+- Answer `GET /v1/join` with the server info whatever `enable-lan-visibility` is.
 - Keep real STUN servers out of `RTCConfiguration::servers`: the server-side no-trickle `createAnswer` clears `servers`, not `static_stun_servers`. Mojang's libwebrtc fork is namespaced `webrtc::` and adds a cross-session shared socket and `StaticStunServer`, so upstream libwebrtc says nothing about its ICE behaviour.
 - Every answer carries the server identity assertion (`a=identity`, an ES384 JWT with `cpk`), and an offer without `a=identity` is rejected. The verifier checks only the token and the fingerprints JWS signed by `cpk`. Self-signed login needs `online-mode=false`.
 - A NetherNet client's identity `cpk` equals the key in its login token; a mismatch gets Disconnect NotAuthenticated after Login, with no server log.
