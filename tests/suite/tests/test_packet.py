@@ -75,17 +75,22 @@ async def test_send_event_carries_the_move_packet_the_bot_decodes(env, server, b
 
 async def test_cancelled_send_keeps_the_packet_from_the_bot(env, server, bot):
     move_player = _packet_class(bot, "MovePlayerPacket")
+    correction = _packet_class(bot, "CorrectPlayerMovePredictionPacket")
     target = env.world_block_location(TARGET)
     start = bot.position
     dropped = []
 
     def drop(event):
-        if event.packet_id == move_player.ID and event.player is not None and event.player.name == bot.name:
+        if (
+            event.packet_id in (move_player.ID, correction.ID)
+            and event.player is not None
+            and event.player.name == bot.name
+        ):
             event.cancel()
             dropped.append(event.packet_id)
 
     with listen(PacketSendEvent, drop):
         _teleport(server, bot, target)
-        await env.until(lambda: dropped)
+        await env.until(lambda: move_player.ID in dropped)
         await env.idle(20)
         assert _near(bot.position, start)
