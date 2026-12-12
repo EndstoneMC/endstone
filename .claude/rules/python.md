@@ -51,8 +51,8 @@ paths:
 
 - `ENDSTONE_GENERATE_STUBS` (ON by default) hangs the `endstone_stubs` target off `_python`, so every build that relinks the extension rewrites the `endstone/**/__init__.pyi` stubs and the `lazy_loader.attach` re-export lists in the package `__init__.py` files, and a generation failure fails the build.
 - `scripts/stubgen.py` is the CMake driver (`--extension`, `--engine`, `--pattern-file`, `--source-dir`, `--work-dir`, supplied by CMake). After a binding change, `git diff` shows only the addition.
-- Commit the regenerated stubs with the change: `ci.yml` fails on a stale `.pyi` through `git diff --exit-code -- endstone/`, so a `SharedConstants` bump ships its rebuilt `endstone/__init__.pyi`. A stub showing an old docstring was generated against a stale `_python`.
+- Commit the regenerated stubs with the change: `ci.yml` fails on a stale `.pyi` through `git diff --exit-code -- endstone/`. A stub showing an old docstring was generated against a stale `_python`.
 - Pass `-DENDSTONE_GENERATE_STUBS=OFF` in every build tree but one per checkout: generation writes into the source tree, so two configured trees race.
-- Put stub content with no pybind11 counterpart in `src/endstone/python/stubgen.pat`: the generic `Registry`, `Server.get_registry`, the `_T` typevar. Patterns are `re.search`, so anchor each one; when a rename stops a pattern matching, the build fails and names it.
+- Put stub content with no pybind11 counterpart in `src/endstone/python/stubgen.pat`. Patterns are `re.search`, so anchor each one; when a rename stops a pattern matching, the build fails and names it.
 - Annotations in `STAGED_SOURCES` are fully qualified. Type a setter that accepts `None`, and a nullable return, as `X | None`; a registry's `get()` returns `X | None`.
 - Port changes to the engine `src/endstone/python/stubgen.py` line for line from nanobind's `stubgen.py`, deviating only where griffe differs from live-object introspection. Verify a stubgen change by regenerating against the installed `_python` with `PYTHONSAFEPATH=1` and diffing against the tracked `.pyi`.

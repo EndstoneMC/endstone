@@ -19,7 +19,7 @@ paths:
 - Change a peer layer by splicing an Endstone class into BDS's object chain on `onNewIncomingConnection`.
 - Replace a named layer (Compressed, Batched, Encrypted) by deriving from the BDS class with an identical layout and splicing it in; `connection.peer` takes the new Batched peer, which drops the PacketTrace layer. After the splice, repoint BDS's `compressed_peer` and `batched_peer` weak_ptrs and the BDS Batched peer's inner `peer_`.
 - BDS's own code for a spliced layer never runs, so a BDS behaviour change in `sendPacket`, `_receivePacket` or flush reaches Endstone only when mirrored by hand in its reimplementation. The per-bump checks of the spliced peers are in `upgrade-bds` `references/re-check.md`.
-- Change the codec in the Compressed peer layer, rather than in a hook on `Core::Compression::Zlib::compress` or `decompress`.
+- Change the codec in the Compressed peer layer.
 - Attach per-connection state to `connections_.back()` after the original `onNewIncomingConnection` returns true: a lookup by `NetworkIdentifier` can find a closing connection with the same id.
 - Close a connection with `NetworkSystem::setCloseConnection`; `closeConnection` runs `onConnectionClosed` a second time over freed objects.
 
@@ -64,5 +64,5 @@ paths:
 - A NetherNet client's identity `cpk` equals the key in its login token; a mismatch gets Disconnect NotAuthenticated after Login, with no server log.
 - The server identity key is `keys/server_identity_key.pem` (P-384); it signs NetherNet assertions and the login ServerToClientHandshake JWT. When it is absent, BDS generates an in-memory key per start, and only `/serveridentity save` persists it.
 - iOS clients open TCP and send a TLS ClientHello, so a TLS terminator goes in front of the signaling port; media still goes direct over UDP.
-- When the signaling port is in use, `createTransportInterface` (`nethernet_transport.cpp`) logs BDS's port-in-use sentence and "Exiting program", then calls `std::exit(1)` as BDS does; any other start failure is logged, and the server runs without signaling.
-- The signaling acceptor (`src/endstone/core/network/http_server.cpp`) sets `reuse_address` on every platform but Windows, so a stopped server's lingering sockets leave a restart free; only a live listener blocks it.
+- When the signaling port is in use, `createTransportInterface` (`nethernet_transport.cpp`) logs BDS's port-in-use sentence and "Exiting program", then calls `std::exit(1)`; any other start failure is logged, and the server runs without signaling.
+- Set `reuse_address` on the signaling acceptor (`src/endstone/core/network/http_server.cpp`) on every platform but Windows: without it, a restart fails while the stopped server's sockets linger.

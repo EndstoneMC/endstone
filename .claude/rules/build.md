@@ -25,7 +25,7 @@ paths:
 ## CMake
 
 - Plugins and `test_plugin` build at the top-level C++20 default (`set(CMAKE_CXX_STANDARD 20)`; `endstone::endstone` requires `cxx_std_20`). Set `CXX_STANDARD 23` per target on `bedrock`, `endstone_core`, `endstone_runtime`, `endstone_test`, `_python` and `_detours`.
-- Keep expected-lite on its own implementation: `endstone` defines `nsel_CONFIG_SELECT_EXPECTED=nsel_EXPECTED_NONSTD`, so plugins see `nonstd::expected` on every standard.
+- Keep expected-lite on its own implementation: `endstone` defines `nsel_CONFIG_SELECT_EXPECTED=nsel_EXPECTED_NONSTD`.
 - Pass the build type, or pin it in a preset, rather than writing an `if(NOT CMAKE_BUILD_TYPE)` guard.
 - The numeric version and `ENDSTONE_API_VERSION` (major.minor) come from `project(endstone VERSION ...)` in `include/CMakeLists.txt`, which equals the release version. `conanfile.py` passes the full version as the cache variable `ENDSTONE_VERSION_FULL`, which falls back to `PROJECT_VERSION`. The wheel version comes from the git tag through setuptools-scm (`[tool.conan-py-build.version] provider = "setuptools_scm"`), so `pyproject.toml` has no `version =` field to edit.
 
@@ -58,4 +58,4 @@ paths:
 ## Conan cache in CI
 
 - The cache key is `${{ runner.os }}-conan-<build-type>-<hash of conanfile.py and .conan2/profiles/*>` (`.github/actions/conan-cache/restore` and `save`). Only `build.yml`'s `wheels` job saves it, Release binaries per OS (the Linux ones built inside `manylinux_2_31`), on a push or dispatch that is not a tag, after a cache miss; every other job restores only.
-- When a host-built dependency leaks into a wheel build, such as a glibc symbol mismatch like `_dl_find_object` from a host-built cpptrace, delete the affected cache entries: list them with `gh cache list --json id,key` and remove each with `gh cache delete <id>`.
+- When a wheel build fails on a glibc symbol version that a host-built dependency pulled in, delete the affected cache entries: list them with `gh cache list --json id,key` and remove each with `gh cache delete <id>`.

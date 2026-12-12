@@ -15,7 +15,7 @@ BDS's declaration is what the headers, the PDB and the target binary give for th
 
 ## Porting a declaration
 
-- Match BDS's declaration exactly: `class` or `struct`; return and parameter types, reference against pointer (`SubChunkStorage::getElement` returns `const Block &`); `const`; member type and order; virtual count and order; vocabulary types (`brstd::function_ref<void(const T &)>` for a callback); template form, with default template arguments copied verbatim (`brstd::bitset`'s word type defaults to `unsigned int`) and every explicit argument kept; enum underlying type.
+- Match BDS's declaration exactly: `class` or `struct`; return and parameter types, reference against pointer; `const`; member type and order; virtual count and order; vocabulary types (`brstd::function_ref<void(const T &)>` for a callback); template form, with default template arguments copied verbatim and every explicit argument kept; enum underlying type.
 - When one platform seems to have dropped a `this` or a parameter by dead-argument elimination, first check whether the member's own symbol is a const thunk that tail-jumps to a helper (`mov rdi, rsi; jmp <helper>`): then the member keeps its `this`, so declare it unchanged and hook the thunk. Otherwise declare that platform's version `static` under `#ifdef`. When both platforms dropped `this`, declare both `static` and mark it `// Endstone: non-static const -> static`.
 - When porting from the headers or a Linux declaration, write `unsigned long` as `std::uint64_t`, inside template arguments too.
 - Model a reference member as `T &` with a user-declared, undefined constructor. Declare the constructor of a class with a `const bool` member too, which `-Wuninitialized` requires.
@@ -54,7 +54,7 @@ BDS's declaration is what the headers, the PDB and the target binary give for th
 - Before reimplementing a body to avoid a new symbol, list its callees and inlined member reads on forward-declared, symbol-less types: each needs a layout or a symbol of its own.
 - A reimplemented body that only hands a packet to a sender builds it with `MinecraftPackets::createPacket` and fills its payload. Call a BDS body that builds a packet on the stack for another use through its symbol.
 - When BDS inlines an overload, so it has no symbol, and Endstone defines it inline, give it the inline-overload marker.
-- Change a shared template's representation (`WeakPtr`) on evidence about the template; a change seen through one member belongs to that member.
+- Change a shared template's representation on evidence about the template; a change seen through one member belongs to that member.
 
 ## When a name is unknown
 
@@ -70,7 +70,7 @@ When BDS's declaration does not name it, give it a placeholder of exact size, po
 | an event variant alternative | `UnknownPlayerEventN`, N its variant index |
 | a guessed parameter | `a1`, `a2`, unmarked |
 
-- Give an inferred shape a placeholder from the table: "returns a nested optional" proves the slot and the return kind, not the identity. Mark every other name you invent with the `TODO(fixme)` marker. When BDS's declaration gives the real type, replace the placeholder and delete its `TODO(fixme)`, even when the placeholder has the same ABI (`void *[4]` for two smart pointers).
+- Give an inferred shape a placeholder from the table: "returns a nested optional" proves the slot and the return kind, not the identity. Mark every other name you invent with the `TODO(fixme)` marker. When BDS's declaration gives the real type, replace the placeholder and delete its `TODO(fixme)`, even when the placeholder has the same ABI.
 
 ## Endstone's own code
 

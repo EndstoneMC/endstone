@@ -33,7 +33,7 @@ paths:
 - Keep `include/endstone/` header-only, with forward declarations, few includes and minimal inline bodies. Bodies cannot move to a `.cpp` there, so push heavy machinery behind the core layer.
 - Keep the includes in `include/endstone/endstone.hpp` alphabetical: insert new entries in place and leave existing ones where they are.
 - Append a new virtual at the end of a polymorphic public class, on `develop` only (`rules/git.md`). A virtual inserted mid-class shifts every later slot and breaks every plugin already built, and so does a new pure virtual on an existing class.
-- Use `std::format` in the public API; the LLVM minimum in `CLAUDE.md` is the first whose libc++ completes it.
+- Use `std::format` in the public API.
 
 ## Ids and registries
 

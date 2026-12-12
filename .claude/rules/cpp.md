@@ -28,7 +28,7 @@ paths:
 
 ## Logging
 
-- Log through `EndstoneServer::getInstance().getLogger()`. Call `LoggerFactory::getLogger("")` only in the `EndstoneServer` constructor and in code that can run before the server is created or after it is reset, where `getInstance()` has no instance.
+- Log through `EndstoneServer::getInstance().getLogger()`. Call `LoggerFactory::getLogger("")` only in the `EndstoneServer` constructor and in code that can run before the server is created or after it is reset.
 - Keep code the GTest binary links free of `EndstoneServer`: it logs nothing itself, and its runtime caller logs what it reports.
 
 ## Adding or removing an include
