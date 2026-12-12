@@ -37,6 +37,10 @@ class Client:
         self._queue = []
         self._receiver = None
 
+    @property
+    def server_auth_block_breaking(self):
+        return self.start_game.movement_settings.server_auth_block_breaking
+
     async def connect(self):
         await self._connection.connect(self._login.create_signer())
         self._receiver = asyncio.create_task(self._receive())

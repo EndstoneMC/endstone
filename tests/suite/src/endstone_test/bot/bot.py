@@ -10,10 +10,12 @@ CLOSE_TIMEOUT_SECONDS = 5
 
 
 class Bot:
-    def __init__(self, host, port, name, protocol, minecraft_version):
+    def __init__(self, host, port, name, protocol, minecraft_version, world_block_location):
         self.name = name
+        self._world_block_location = world_block_location
         self._client = Client(host, port, name, protocol, minecraft_version)
         self._tick = 0
+        self._block_actions = []
         self._loop = asyncio.new_event_loop()
         self._thread = threading.Thread(target=self._loop.run_forever, name=f"bot-{name}", daemon=True)
         self._thread.start()
@@ -42,6 +44,34 @@ class Bot:
             if not self._thread.is_alive():
                 self._loop.close()
 
+    def break_block(self, pos, direction=1):
+        self._raise_error()
+        if not self._client.server_auth_block_breaking:
+            raise RuntimeError("the server does not use server-authoritative block breaking")
+        x, y, z = self._world_block_location(pos)
+        self._loop.call_soon_threadsafe(self._break_block, x, y, z, direction)
+
+    def _break_block(self, x, y, z, face):
+        block_pos = bp.BlockPos(x=x, y=y, z=z)
+        self._client.queue(
+            self._client.packets["PlayerActionPacket"](
+                runtime_id=self._client.runtime_id,
+                action=bp.PlayerActionType.CREATIVE_DESTROY_BLOCK,
+                pos=block_pos,
+                face=face,
+            )
+        )
+        for tick_actions in (
+            (bp.PlayerActionType.START_DESTROY_BLOCK,),
+            (bp.PlayerActionType.CONTINUE_DESTROY_BLOCK, bp.PlayerActionType.PREDICT_DESTROY_BLOCK),
+        ):
+            self._block_actions.append(
+                [
+                    bp.PlayerBlockActionData(player_action_type=action, pos=block_pos, facing=face)
+                    for action in tick_actions
+                ]
+            )
+
     def _raise_error(self):
         error = self._client.error
         if error is None and self._ticking.done() and not self._ticking.cancelled():
@@ -67,9 +97,12 @@ class Bot:
     def _send_input(self):
         input_packet = self._client.packets["PlayerAuthInputPacket"]
         input_data = []
+        actions = self._block_actions.pop(0) if self._block_actions else None
         if self._client.teleported:
             input_data.append(input_packet.InputData.HANDLED_TELEPORT)
             self._client.teleported = False
+        if actions:
+            input_data.append(input_packet.InputData.PERFORM_BLOCK_ACTIONS)
         rot = self._client.rot
         self._client.queue(
             input_packet(
@@ -82,6 +115,7 @@ class Bot:
                 play_mode=bp.ClientPlayMode.NORMAL,
                 new_interaction_model=bp.NewInteractionModel.CLASSIC,
                 client_tick=self._tick,
+                player_block_actions=actions,
             )
         )
         self._tick += 1

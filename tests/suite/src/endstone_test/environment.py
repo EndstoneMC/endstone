@@ -81,6 +81,7 @@ class Environment:
             BOT_NAME,
             server.protocol_version,
             server.minecraft_version,
+            self.world_block_location,
         )
         try:
             await self.until(lambda: bot.spawned)
