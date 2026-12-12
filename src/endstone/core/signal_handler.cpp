@@ -21,7 +21,6 @@
 #ifdef _WIN32
 #include <Windows.h>
 
-#include <atomic>
 #include <chrono>
 #include <thread>
 #endif
@@ -29,8 +28,6 @@
 namespace endstone::core {
 namespace {
 #ifdef _WIN32
-std::atomic<bool> closing{false};
-
 BOOL WINAPI console_ctrl_handler(DWORD event)
 {
     switch (event) {
@@ -39,7 +36,6 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
         return TRUE;
     }
     case CTRL_CLOSE_EVENT: {
-        closing = true;
         EndstoneServer::halt();
         std::this_thread::sleep_for(std::chrono::milliseconds(5000));
         return TRUE;
@@ -61,33 +57,19 @@ void console_signal_handler(int)
 SignalHandler::SignalHandler()
 {
 #ifdef _WIN32
-    closing = false;
     SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
 #endif
 #ifdef __linux__
     struct sigaction action{};
     sigfillset(&action.sa_mask);
     action.sa_handler = console_signal_handler;
-    sigaction(SIGINT, &action, &prev_sigint_);
-    sigaction(SIGTERM, &action, &prev_sigterm_);
-    sigaction(SIGHUP, nullptr, &prev_sighup_);
-    if (prev_sighup_.sa_handler != SIG_IGN) {
+    sigaction(SIGINT, &action, nullptr);
+    sigaction(SIGTERM, &action, nullptr);
+    struct sigaction previous_sighup{};
+    sigaction(SIGHUP, nullptr, &previous_sighup);
+    if (previous_sighup.sa_handler != SIG_IGN) {
         sigaction(SIGHUP, &action, nullptr);
     }
-#endif
-}
-
-SignalHandler::~SignalHandler()
-{
-#ifdef _WIN32
-    if (!closing) {
-        SetConsoleCtrlHandler(console_ctrl_handler, FALSE);
-    }
-#endif
-#ifdef __linux__
-    sigaction(SIGINT, &prev_sigint_, nullptr);
-    sigaction(SIGTERM, &prev_sigterm_, nullptr);
-    sigaction(SIGHUP, &prev_sighup_, nullptr);
 #endif
 }
 
