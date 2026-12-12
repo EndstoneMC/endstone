@@ -11,7 +11,7 @@ paths:
 - Model new API on Paper and Bukkit: class, method and event names, shape, semantics and exception type. Deviate only where BDS forces it.
 - Read Paper's source (`paper-api/src/main/java/...`) for every API or event you add or claim parity for. Paper's `paper-api` carries Bukkit's and Spigot's API, and Paper wins where Spigot differs.
 - When Paper's behaviour and Endstone's differ, match Paper. When that changes shipped API, mark it `**BREAKING**` (`rules/changelog.md`) and name the shipped API to the user.
-- Judge parity only on API new or changed since the last release, `git diff v<last release>..HEAD -- include/endstone`. Older shipped differences are settled design, except for bugs.
+- Judge parity only on API new or changed since the last release, `git diff v<last release>..HEAD -- include/endstone`. Leave an older shipped difference as it is unless it is a bug.
 - Where Bukkit has no equivalent, mirror BDS.
 - Omit Bukkit API Bedrock cannot back, such as a game rule change event, and Java-only things (`Material` lookups, `ChunkSnapshot`, `MetadataValue`).
 - Port the upstream base class with the subclass, together with the hierarchy, `Cancellable`, the base accessors, the same subclass coverage and the `Reason`/`Cause` enum: a matching name is not a matching port.
@@ -20,7 +20,7 @@ paths:
 
 ## Naming a class or event
 
-- Apply the accepted mappings: `Entity` to `Actor`, `LivingEntity` to `Mob`, `World` to `Dimension` or `Level`, `Material` to ids and types, `PotionEffect` to `Effect`. `Actor` for `Entity` is the one systematic divergence. It covers class and event names (`EntityToggleGlideEvent` becomes `ActorToggleGlideEvent`), the header folder (`org.bukkit.event.entity.*` becomes `include/endstone/event/actor/*`), base classes (`EntityEvent` becomes `ActorEvent`), accessors (`getEntity()` becomes `getActor()`) and the Python module. Compare against Bukkit with that substitution applied.
+- Map names as follows: `Entity` to `Actor`, `LivingEntity` to `Mob`, `World` to `Dimension` or `Level`, `Material` to ids and types, `PotionEffect` to `Effect`. `Actor` for `Entity` is the one systematic divergence. It covers class and event names (`EntityToggleGlideEvent` becomes `ActorToggleGlideEvent`), the header folder (`org.bukkit.event.entity.*` becomes `include/endstone/event/actor/*`), base classes (`EntityEvent` becomes `ActorEvent`), accessors (`getEntity()` becomes `getActor()`) and the Python module. Compare against Bukkit with that substitution applied.
 - A ported name uses `Actor` where Bukkit says `Entity`. An entity event derives `ActorEvent`, exposes `getActor()` and lives in `event/actor/`, outside the player package.
 - Before inventing a name, look for the Bukkit equivalent under another name or package: Paper's `EntityToggleGlideEvent` and `EntityToggleSwimEvent` are entity events, and crafting is `org.bukkit.event.inventory.CraftItemEvent`, not a player event.
 - Mirror the Bukkit package as the include subfolder: `org.bukkit.block.BlockFace` is `block/block_face.h`, `org.bukkit.boss.BossBar` is `boss/boss_bar.h`. The Python module follows the same grouping one level below `endstone`.
