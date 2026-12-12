@@ -52,25 +52,30 @@ class Bot:
         self._loop.call_soon_threadsafe(self._break_block, x, y, z, direction)
 
     def _break_block(self, x, y, z, face):
-        block_pos = bp.BlockPos(x=x, y=y, z=z)
+        pos = bp.BlockPos(x=x, y=y, z=z)
+        self._press_block(pos, face)
+        self._release_block(pos)
+
+    def _press_block(self, pos, face):
         self._client.queue(
             self._client.packets["PlayerActionPacket"](
                 runtime_id=self._client.runtime_id,
                 action=bp.PlayerActionType.CREATIVE_DESTROY_BLOCK,
-                pos=block_pos,
+                pos=pos,
                 face=face,
             )
         )
-        for tick_actions in (
-            (bp.PlayerActionType.START_DESTROY_BLOCK,),
-            (bp.PlayerActionType.CONTINUE_DESTROY_BLOCK, bp.PlayerActionType.PREDICT_DESTROY_BLOCK),
-        ):
-            self._block_actions.append(
-                [
-                    bp.PlayerBlockActionData(player_action_type=action, pos=block_pos, facing=face)
-                    for action in tick_actions
-                ]
-            )
+        self._queue_block_actions(
+            pos, face, bp.PlayerActionType.START_DESTROY_BLOCK, bp.PlayerActionType.PREDICT_DESTROY_BLOCK
+        )
+
+    def _release_block(self, pos):
+        self._queue_block_actions(pos, 0, bp.PlayerActionType.ABORT_DESTROY_BLOCK)
+
+    def _queue_block_actions(self, pos, face, *actions):
+        self._block_actions.append(
+            [bp.PlayerBlockActionData(player_action_type=action, pos=pos, facing=face) for action in actions]
+        )
 
     def _raise_error(self):
         error = self._client.error
