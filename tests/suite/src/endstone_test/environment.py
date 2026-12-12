@@ -5,9 +5,13 @@ import pytest
 
 from endstone.event import EventPriority
 
+from .bot import Bot
+
 AREA_SIZE = 16
 AREA_CORNER = (0, -61, 0)
 FLOOR_BLOCK = "minecraft:grass_block"
+BOT_NAME = "Bot"
+BOT_POS = (0, 1, 0)
 
 plugin = None
 _listeners = []
@@ -68,6 +72,31 @@ class Environment:
                     raise last_error from None
                 pytest.fail(f"until timed out after {waited} ticks", pytrace=False)
             waited += 1
+
+    async def join_bot(self):
+        server = plugin.server
+        bot = Bot(
+            "127.0.0.1",
+            server.port,
+            BOT_NAME,
+            server.protocol_version,
+            server.minecraft_version,
+        )
+        try:
+            await self.until(lambda: bot.spawned)
+            x, y, z = self.world_block_location(BOT_POS)
+            command = f"teleport {bot.name} {x} {y} {z}"
+            if not run_command(command):
+                raise RuntimeError(f"command failed: {command}")
+            await self.until(lambda: abs(bot.position[0] - x) < 1 and abs(bot.position[2] - z) < 1)
+        except BaseException:
+            bot.disconnect()
+            raise
+        return bot
+
+    async def leave_bot(self, bot):
+        bot.disconnect()
+        await self.until(lambda: all(player.name != bot.name for player in plugin.server.online_players))
 
     def world_block_location(self, pos):
         return tuple(corner + offset for corner, offset in zip(AREA_CORNER, pos))

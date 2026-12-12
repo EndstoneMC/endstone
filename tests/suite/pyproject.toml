@@ -6,8 +6,12 @@ build-backend = "hatchling.build"
 name = "endstone-test"
 version = "0.1.0"
 description = "Live integration suite for Endstone"
-requires-python = ">=3.10"
-dependencies = ["pytest"]
+requires-python = ">=3.12"
+dependencies = [
+    "pytest",
+    "bedrock-protocol>=0.5.2",
+    "nethernet-python @ git+https://github.com/EndstoneMC/nethernet-python",
+]
 
 [project.entry-points."endstone"]
 test = "endstone_test:TestPlugin"
