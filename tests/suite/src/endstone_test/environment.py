@@ -114,6 +114,15 @@ class Environment:
             expected = "present" if is_present else "absent"
             raise AssertionError(f"expected {block_type} {expected} at {pos} (world {x} {y} {z})")
 
+    def assert_objective_present(self, name, is_present=True):
+        probe = "suite_objective_probe"
+        exists = run_command(f"scoreboard players add {probe} {name} 0")
+        if exists:
+            run_command(f"scoreboard players reset {probe} {name}")
+        if exists != is_present:
+            expected = "present" if is_present else "absent"
+            raise AssertionError(f"expected objective {name} {expected}")
+
 
 def _dispatch(name, event):
     global _listener_error
