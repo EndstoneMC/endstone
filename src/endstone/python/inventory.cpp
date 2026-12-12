@@ -99,7 +99,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
     item_stack
         .def(py::init([](ItemTypeId type, const int amount, const int data) {
                  if (const auto *item = ItemType::get(type); !item) {
-                     throw std::runtime_error(std::format("Unknown item type: {}", type));
+                     throw std::invalid_argument(std::format("Unknown item type: {}", type));
                  }
                  if (amount < 1 || amount > 0xff) {
                      throw std::invalid_argument(
