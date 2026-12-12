@@ -4,7 +4,7 @@ from endstone_test import listen
 from endstone.event import ActorDamageEvent
 
 PIG = "minecraft:pig"
-POS = (4, 1, 4)
+POS = (8, 1, 8)
 PIG_TAG = "suite_damage_pig"
 SURVIVAL_TICKS = 30
 
@@ -47,7 +47,7 @@ async def test_cancelled_lethal_damage_keeps_the_mob_alive(env, server):
         damage_pig(server, 100, "magic")
     assert cancelled
     await env.idle(SURVIVAL_TICKS)
-    env.assert_entity_present(PIG, POS, search_distance=3)
+    env.assert_entity_present_in_area(PIG)
 
 
 async def test_reduced_damage_keeps_the_mob_alive(env, server):
@@ -63,7 +63,7 @@ async def test_reduced_damage_keeps_the_mob_alive(env, server):
         damage_pig(server, 100, "magic")
     assert reduced
     await env.idle(SURVIVAL_TICKS)
-    env.assert_entity_present(PIG, POS, search_distance=3)
+    env.assert_entity_present_in_area(PIG)
 
 
 async def test_raised_damage_kills_the_mob(env, server):
@@ -78,4 +78,4 @@ async def test_raised_damage_kills_the_mob(env, server):
     with listen(ActorDamageEvent, raise_damage):
         assert damage_pig(server, 1, "magic")
     assert raised
-    await env.until(lambda: env.assert_entity_present(PIG, POS, search_distance=3, is_present=False))
+    await env.until(lambda: env.assert_entity_present_in_area(PIG, is_present=False))

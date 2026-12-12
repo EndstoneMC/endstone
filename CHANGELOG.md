@@ -73,6 +73,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a second Ctrl+C or SIGTERM killing a Linux server while it is stopping.
 - Fixed closing the console window or the terminal stopping the server without saving.
 - Fixed players being unable to join a server run in Docker from `docker-compose.yml` or the docs, which published port 19132 over UDP only.
+- Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
+- Fixed `ItemStack` raising `RuntimeError` instead of `ValueError` for an unknown item type.
+- Fixed `PlayerInventory.item_in_off_hand` returning an air `ItemStack` instead of `None` for an empty off hand.
 
 ### Security
 

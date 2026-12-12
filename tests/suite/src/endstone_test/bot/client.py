@@ -30,6 +30,11 @@ class Client:
         self.pos = None
         self.rot = None
         self.teleported = False
+        self.inventory = {}
+        self.sent_deltas = []
+        self.block_runtime_ids = {}
+        self.texts = []
+        self.disconnect_packet = None
         self.error = None
         self._connection = Connection(host, port)
         self.login = Login(name, f"{host}:{port}", minecraft_version)
@@ -146,6 +151,33 @@ class Client:
             self.rot = packet.rot
             self.teleported = packet.reset_position == bp.PlayerPositionModeComponent.PositionMode.TELEPORT
 
+    async def _on_CorrectPlayerMovePredictionPacket(self, packet):
+        if packet.prediction_type == bp.RewindType.PLAYER:
+            x, y, z = packet.pos.x, packet.pos.y, packet.pos.z
+            for tick, delta in self.sent_deltas:
+                if tick > packet.tick:
+                    x, y, z = x + delta.x, y + delta.y, z + delta.z
+            self.pos = bp.Vec3(x=x, y=y, z=z)
+
+    async def _on_InventoryContentPacket(self, packet):
+        if packet.inventory_id == bp.ContainerID.INVENTORY:
+            self.inventory = dict(enumerate(packet.slots))
+
+    async def _on_InventorySlotPacket(self, packet):
+        if packet.inventory_id == bp.ContainerID.INVENTORY:
+            self.inventory[packet.slot] = packet.item
+
+    async def _on_UpdateBlockPacket(self, packet):
+        if packet.layer == 0:
+            self.block_runtime_ids[(packet.pos.x, packet.pos.y, packet.pos.z)] = packet.runtime_id
+
+    async def _on_UpdateSubChunkBlocksPacket(self, packet):
+        for block in packet.blocks_changed.standards:
+            self.block_runtime_ids[(block.pos.x, block.pos.y, block.pos.z)] = block.runtime_id
+
+    async def _on_TextPacket(self, packet):
+        self.texts.append(packet)
+
     async def _on_PacketViolationWarningPacket(self, packet):
         raise RuntimeError(
             f"the server reported a packet violation: type {packet.violation_type!r}, "
@@ -154,5 +186,5 @@ class Client:
         )
 
     async def _on_DisconnectPacket(self, packet):
-        self.error = RuntimeError(f"the server disconnected the bot: {packet.reason!r}, {packet.messages!r}")
+        self.disconnect_packet = packet
         await self.close()

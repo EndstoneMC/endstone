@@ -168,6 +168,14 @@ class Environment:
             expected = "present" if is_present else "absent"
             raise AssertionError(f"expected {entity_type} {expected} at {pos} (world {x} {y} {z})")
 
+    def assert_entity_present_in_area(self, entity_type, is_present=True):
+        x, y, z = AREA_CORNER
+        last = AREA_SIZE - 1
+        selector = f"@e[type={entity_type},x={x},y={y},z={z},dx={last},dy={last},dz={last}]"
+        if run_command(f"testfor {selector}") != is_present:
+            expected = "present" if is_present else "absent"
+            raise AssertionError(f"expected {entity_type} {expected} in the test area")
+
     async def kill_all_entities(self):
         x, y, z = AREA_CORNER
         last = AREA_SIZE - 1
