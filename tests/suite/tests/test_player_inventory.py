@@ -96,3 +96,11 @@ async def test_vanilla_main_hand_item_shows_in_item_in_main_hand(server, bot):
         _run(server, f"replaceitem entity {bot.name} slot.weapon.mainhand 0 diamond_sword 1")
         item = inventory.item_in_main_hand
         assert (item.type, item.amount) == ("minecraft:diamond_sword", 1)
+
+
+async def test_vanilla_off_hand_item_shows_in_item_in_off_hand(server, bot):
+    with _empty_inventory(server, bot) as inventory:
+        assert inventory.item_in_off_hand is None
+        _run(server, f"replaceitem entity {bot.name} slot.weapon.offhand 0 shield 1")
+        item = inventory.item_in_off_hand
+        assert (item.type, item.amount) == ("minecraft:shield", 1)
