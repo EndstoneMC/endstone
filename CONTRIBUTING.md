@@ -114,19 +114,9 @@ pytest
 
 ### Runtime Tests
 
-Runtime tests verify the API works correctly within a live Bedrock Dedicated Server. These tests are essential for validating functionality that depends on the server environment.
+Runtime tests check the API inside a live Bedrock Dedicated Server. They live in `tests/suite`, a plugin that runs pytest in the server once it starts: each test runs on the server thread, and a test client joins over the network to check what a player sees.
 
-**Install the test plugin:**
-
-```bash
-pip install -e tests/plugin
-```
-
-**Run runtime tests:**
-
-1. Start a Bedrock Dedicated Server with Endstone
-2. The `endstone_test` plugin will load automatically
-3. Run `/test` in-game or from the console to execute the test suite
+Maintainers run the full suite on Windows and Linux before each release. When your change needs a live server to prove, add or update its tests in `tests/suite` and say in the PR which ones you ran. The `test` skill, `.claude/skills/test/SKILL.md`, gives the steps to prepare a server and run the suite.
 
 Before submitting a PR, please ensure:
 
@@ -244,7 +234,7 @@ endstone/
 ├── endstone/                  # Python package (CLI, plugin loader, metrics)
 ├── tests/                     # Test files
 │   ├── bedrock/              # C++ tests for bedrock layer
-│   ├── plugin/               # Runtime test plugin (pip install -e tests/plugin)
+│   ├── suite/                # Runtime tests: a plugin that runs pytest inside BDS
 │   ├── *.cpp                 # C++ unit tests
 │   └── *.py                  # Python unit tests
 └── conanfile.py              # Dependency management
