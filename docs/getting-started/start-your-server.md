@@ -16,13 +16,13 @@ Alternatively, if you're running Endstone from within Docker, use:
 === ":fontawesome-brands-linux: Linux / :fontawesome-brands-windows: PowerShell"
 
     ```
-    docker run --rm -it -v ${PWD}/data:/data -p 19132:19132/tcp -p 19132:19132/udp -p 19133:19133/udp endstone/endstone
+    docker run --rm -it -v ${PWD}/data:/data -p 19132:19132/tcp -p 19132:19132/udp endstone/endstone
     ```
 
 === ":fontawesome-brands-windows: Command Prompt"
 
     ```
-    docker run --rm -it -v "%cd%\data":/data -p 19132:19132/tcp -p 19132:19132/udp -p 19133:19133/udp endstone/endstone
+    docker run --rm -it -v "%cd%\data":/data -p 19132:19132/tcp -p 19132:19132/udp endstone/endstone
     ```
 
 === ":fontawesome-brands-linux: Linux / :fontawesome-brands-apple: macOS / :fontawesome-solid-microchip: with emulation"
@@ -32,7 +32,6 @@ Alternatively, if you're running Endstone from within Docker, use:
     --platform linux/amd64 \
     -p 19132:19132/tcp \
     -p 19132:19132/udp \
-    -p 19133:19133/udp \
     -it \
     -v ${PWD}/data:/data \
     --name endstone-server \
@@ -58,7 +57,6 @@ services:
     ports:
       - "19132:19132/tcp"
       - "19132:19132/udp"
-      - "19133:19133/udp"
     volumes:
       - ./data:/data
 ```

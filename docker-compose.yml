@@ -18,7 +18,6 @@ services:
     ports:
       - "19132:19132/tcp"
       - "19132:19132/udp"
-      - "19133:19133/udp"
 
     environment:
       PUID: ${PUID:-1000}

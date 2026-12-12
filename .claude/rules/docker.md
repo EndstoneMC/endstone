@@ -29,7 +29,7 @@ paths:
 - Install `gosu`, `tzdata` and `libcurl4` with `--no-install-recommends`; BDS loads `libcurl.so.4`.
 - Create user and group `endstone` with uid and gid 1000 and give it `/data`. Keep `/data` as the working directory and the only `VOLUME`.
 - Install `entrypoint.sh` and `healthcheck.py` from `docker/` into `/usr/local/bin`, outside `/data`, so a bind mount cannot hide them.
-- Expose `19132/tcp`, `19132/udp` and `19133/udp`, run the default command as `endstone --server-folder /data --yes`, and default `PUID` and `PGID` to 1000 and `TZ` to `UTC`.
+- Expose `19132/tcp` and `19132/udp`, run the default command as `endstone --server-folder /data --yes`, and default `PUID` and `PGID` to 1000 and `TZ` to `UTC`.
 - `entrypoint.sh` remaps `endstone` to `PUID` and `PGID` with `usermod -o` and `groupmod -o`, chowns only the files in `/data` not already owned by `endstone`, then runs `exec gosu endstone "$@"`. Started as non-root, it runs `exec "$@"` unchanged.
 - `healthcheck.py` is stdlib-only; `SERVER_PORT` overrides port 19132. It sends the NetherNet signaling ping, `GET /v1/join` over plain HTTP, to `127.0.0.1` and exits 0 only on a 200. Declare `HEALTHCHECK` with `--start-period=120s --interval=30s --timeout=5s --retries=5`, and keep the script's connection timeout, 4.0 s, below 5 s.
 
