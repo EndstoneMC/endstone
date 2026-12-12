@@ -27,6 +27,18 @@ class Bot:
         return self._client.spawned.is_set()
 
     @property
+    def login(self):
+        return self._client.login
+
+    @property
+    def runtime_id(self):
+        return self._client.runtime_id
+
+    @property
+    def codec(self):
+        return self._client.codec
+
+    @property
     def position(self):
         self._raise_error()
         pos = self._client.pos

@@ -48,6 +48,7 @@ class Login:
         self.server_address = server_address
         self.game_version = game_version
         self.player_uuid = str(uuid.uuid4())
+        self.device_id = str(uuid.uuid4())
         self.private_key = ec.generate_private_key(ec.SECP384R1())
         der = self.private_key.public_key().public_bytes(
             serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo
@@ -102,7 +103,7 @@ class Login:
             "PlatformOnlineId": "",
             "PlatformOfflineId": "",
             "PlatformType": PLATFORM_TYPE,
-            "DeviceId": str(uuid.uuid4()),
+            "DeviceId": self.device_id,
             "CompatibleWithClientSideChunkGen": False,
             "MemoryTier": 0,
             "MaxViewDistance": 0,

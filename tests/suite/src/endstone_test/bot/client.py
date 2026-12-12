@@ -32,7 +32,7 @@ class Client:
         self.teleported = False
         self.error = None
         self._connection = Connection(host, port)
-        self._login = Login(name, f"{host}:{port}", minecraft_version)
+        self.login = Login(name, f"{host}:{port}", minecraft_version)
         self._framer = Framer()
         self._queue = []
         self._receiver = None
@@ -42,7 +42,7 @@ class Client:
         return self.start_game.movement_settings.server_auth_block_breaking
 
     async def connect(self):
-        await self._connection.connect(self._login.create_signer())
+        await self._connection.connect(self.login.create_signer())
         self._receiver = asyncio.create_task(self._receive())
         await self.write(self.packets["RequestNetworkSettingsPacket"](client_network_version=self.protocol))
 
@@ -92,7 +92,7 @@ class Client:
         await self.write(
             self.packets["LoginPacket"](
                 client_network_version=self.protocol,
-                connection_request=self._login.create_connection_request(),
+                connection_request=self.login.create_connection_request(),
             )
         )
 

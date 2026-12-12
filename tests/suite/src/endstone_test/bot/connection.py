@@ -1,4 +1,8 @@
+import asyncio
+
 import nethernet
+
+TRANSPORT_CLOSE_TIMEOUT_SECONDS = 1
 
 
 class Connection:
@@ -22,4 +26,7 @@ class Connection:
         if self._manager is None:
             return
         manager, self._manager = self._manager, None
-        await manager.__aexit__(None, None, None)
+        try:
+            await asyncio.wait_for(manager.__aexit__(None, None, None), TRANSPORT_CLOSE_TIMEOUT_SECONDS)
+        except TimeoutError:
+            return
