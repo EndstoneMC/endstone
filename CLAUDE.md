@@ -21,7 +21,7 @@ uvx ruff check <files> && uvx ruff format --check <files>
 ```
 
 - Run clang-format and ruff on the touched files before every commit. Before a commit that touches code or build files, ask the user whether to run the `test` skill now or defer it.
-- The `test` skill drives the live-server check through the test plugin; `tests/plugin/README.md` lists its suites and `/test` subcommands.
+- The `test` skill drives the live-server check through the suite.
 - In a worktree, run a Python script with `uv run --no-project` or `uv run --script`; a bare `uv run` builds the whole project.
 
 ## Gotchas
@@ -45,7 +45,7 @@ uvx ruff check <files> && uvx ruff format --check <files>
 - `src/bedrock/`: BDS types reconstructed to its ABI, in Endstone's own naming; `symbols/` holds the generated symbol tables.
 - `src/endstone/runtime/bedrock_hooks/`: detours into BDS through funchook.
 - `src/endstone/python/`: the pybind11 bindings. `endstone/`: the Python package with the CLI, plugin loader and metrics.
-- `tests/`: the GTest suite (`tests/*.cpp`, target `endstone_test`) and the pytest suite (`tests/*.py`); `tests/plugin/`: the test plugin.
+- `tests/`: the GTest suite (`tests/*.cpp`, target `endstone_test`) and the pytest suite (`tests/*.py`); `tests/suite/`: the live integration suite.
 - `scripts/`: the symbol configs `configs/{windows,linux}.toml`, `dump_symbols.py`, `fetch_bds.py`, `stubgen.py` and `repair_wheel.py`. `recipes/`: custom Conan recipes. `Dockerfile`, `.github/docker/Dockerfile`, `docker/` and `docker-compose.yml`: the images.
 - C++ plugins are `endstone_*` shared libraries built with `endstone_add_plugin()` (`include/CMakeLists.txt`); Python plugins subclass `endstone.plugin.Plugin` and load through `endstone.plugin.plugin_loader`.
 
@@ -64,7 +64,7 @@ uvx ruff check <files> && uvx ruff format --check <files>
 - Signature: the byte pattern in a symbol entry that finds a function or data global in a build without names.
 - Declaration: a class, function or member in `src/bedrock` written to match BDS's ABI.
 - Paper parity: Endstone's API matches Paper's names, behaviour and events for the same feature unless Bedrock evidence says otherwise.
-- Test plugin: `tests/plugin`, the `endstone-test` plugin that runs pytest inside a live server.
+- Test suite: `tests/suite`, a plugin that runs pytest inside a live server.
 - The user: the person driving the session.
 
 ## Where things live

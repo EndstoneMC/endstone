@@ -33,7 +33,7 @@ Work from the source of truth to the exposure, adding only the layers the featur
 11. Add the core wrapper in `src/endstone/core/`. A registry type also gets its `EndstoneRegistry` specialisation in `registry.cpp` and its `registries_["X"]` line in `EndstoneServer::initRegistries` (`server.cpp`).
 12. Add a runtime hook in `src/endstone/runtime/bedrock_hooks/` only when behaviour or an event needs one, with its symbol entry through `signatures`.
 13. Add the Python binding and its docstrings in `src/endstone/python/`.
-14. Add tests to the test plugin under `tests/plugin/src/endstone_test/tests/`: a test per new method in `on_enable/` or `on_player_join/`, and each event path through its listener (`rules/testing.md` says where each test goes).
+14. Add tests to `tests/suite`: a test per new method and each event path (`rules/testing.md` "The live suite").
 
 ## Prove and land it
 

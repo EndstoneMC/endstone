@@ -1,6 +1,6 @@
 ---
 name: test
-description: Proves an Endstone change - clang-format and ruff on the touched files, then, when the user chooses, the build, the GTest suite, the installed wheel's pytest run and the stub check, a live BDS that starts and stops with no crash, and a client join on Windows and Linux with the test plugin. Use when asked to test, verify, check or validate a change, before a commit that touches code or build files, after a refactor that keeps behaviour, or at the live-server stages of a BDS bump.
+description: Proves an Endstone change - clang-format and ruff on the touched files, then, when the user chooses, the build, the GTest suite, the installed wheel's pytest run and the stub check, a live BDS that starts and stops with no crash, and the live `tests/suite` run on Windows and Linux with a client join. Use when asked to test, verify, check or validate a change, before a commit that touches code or build files, after a refactor that keeps behaviour, or at the live-server stages of a BDS bump.
 ---
 
 # Test
@@ -21,29 +21,36 @@ Read `rules/build.md` and `rules/testing.md` first, and `rules/python.md` when t
 7. When the `src/bedrock` layout changed, build both platforms, and report the other platform's size asserts unverified until its CI job passes (`abi` `references/layout/size-asserts.md` "Setting or re-deriving an assert", Confirm 1).
 8. On a failure, fix it and restart from step 4.
 
-## Live server: starts and stops with no crash
+## Prepare and run the suite
 
-Run this section when `src/bedrock`, the hooks or the symbol tables changed, or the change has a run-time path. A `static_assert` proves a layout; only a live run proves that a reconstructed read path returns the right value.
+Run it when `src/bedrock`, the hooks or the symbol tables changed, or the change has a run-time path: a `static_assert` proves a layout, and only a live run proves that a reconstructed read path returns the right value. The suite never touches the repository's `bedrock_server/`. `<platform>` is `windows` or `linux`; Linux runs the same steps in a `python` container.
 
-9. Install the wheel and the test plugin into the repository venv: `uv pip install -U .`, then `uv pip install -e tests/plugin`. Endstone loads every plugin installed in that venv through its entry point. To overlay a locally built binary onto the venv instead, unlink the venv's file first, or install with `uv pip install --no-cache --link-mode=copy`: on Windows uv hard-links from its cache, so an overlay writes through into the cache.
-10. Back up `bedrock_server/{worlds,plugins,logs,crash_reports,endstone.toml}` into a scratch directory outside any repository.
-11. When bedrock-server-data lacks the build's metadata, as on day 0, install BDS by hand, since the CLI downloads only from there. Run `uv run --script scripts/fetch_bds.py --platform <windows|linux>`, which falls back to Mojang's links API and caches the zip (`ida` "Fetching a build"). Unzip that zip into the server folder, replacing the binary, `behavior_packs/`, `definitions/` and `resource_packs/`, and write the wheel's `__minecraft_version__` from `endstone/__init__.pyi` into its `version.txt`, so the CLI skips the download.
-12. Set `server-port` in `bedrock_server/server.properties` to a free port: any free port on a local machine, and on the test host a port in the QA range 20132-21131 other than 20132. `rules/network.md` "Transport" says which traffic that port carries. Another BDS may hold 19132; stop only a server you started. When the port is taken, the server logs `Port [<port>] may be in use by another process` and exits.
-13. Start one server at a time from the repository root: `PYTHONSAFEPATH=1 endstone -s bedrock_server -y`. When `version.txt` is missing or older than the wheel's `__minecraft_version__`, the CLI downloads that build from bedrock-server-data, checks its SHA-256 and writes `version.txt`; when `version.txt` is newer, it raises. A Windows firewall prompt means BDS ran from a new path. Keep whole-drive `find` and other heavy scans for after the server stops: they starve the `MC_SERVER` thread and the client, and cause timeouts.
-14. Read the server log: the `tests/on_enable` pytest summary passes. Search the log for `Could not pass event`, `Could not execute task`, `Unhandled exception`, a traceback and a crash banner; each one is a failure. If the test plugin fails to import, check the edited test files for stray NUL bytes. When a background job overwrites the log, check its mtime before trusting a grep: an old run's log passes early.
-15. Stop the server with `stop`. If it crashes, follow `abi` "Read the crash first" and its symptom table.
+9. Keep the venv and the BDS zip under `build/suite/<platform>/`, and make the venv once: `uv venv build/suite/<platform>/venv`. Keep the path short: BDS ships paths of about 150 characters.
+10. Get the zip with `uv run --script scripts/fetch_bds.py --platform <platform>`, which caches it (`ida` "Fetching a build"), or with the CLI download.
+11. Delete the previous `build/suite/<platform>/server/` and unzip a fresh one. The previous run's folder stays until then, for reading after a failure.
+12. Copy `tests/suite/server.properties` into `server/` and set `server-port` to a free port: any free port locally, and on the test host a port in the QA range 20132-21131 other than 20132. `rules/network.md` "Transport" says which traffic that port carries. A taken port makes the server log `Port [<port>] may be in use by another process` and exit.
+13. Install the wheel, then `tests/suite` in editable mode, into the venv: `uv pip install --python build/suite/<platform>/venv -U .` and `uv pip install --python build/suite/<platform>/venv -e tests/suite`. To overlay a locally built binary, add `--no-cache --link-mode=copy` to the first: on Windows uv hard-links from its cache, so an overlay writes through into the cache.
+    - On Linux, take the manylinux wheel from `build.yml`'s `wheels` job for HEAD, dispatch it with `gh workflow run build.yml --ref <branch>`, or build it as `rules/build.md` "The wheel" says.
+    - To test a published release, install `endstone==<X.Y.Z>` in place of the wheel.
+14. Start BDS with `PYTEST_ADDOPTS="--junitxml=<server folder>/results.xml" PYTHONSAFEPATH=1 build/suite/<platform>/venv/<Scripts|bin>/endstone -s build/suite/<platform>/server -y` from the repository root, under a wall-clock timeout of 600 seconds. The runner starts pytest on the first server tick, and always stops the server when pytest ends. When the timeout runs out, kill the BDS process tree you started and nothing else: another BDS may hold 19132. Keep whole-drive `find` and other heavy scans for after the run, since they starve the server thread.
+    - On Linux, run it in a `python` container with the repository mounted and the port published with `-p <port>:<port>/tcp -p <port>:<port>/udp`.
+    - To override the bundled allocator, preload a file whose name contains `malloc`; otherwise `endstone/cli/linux.py` appends the bundled `libmimalloc.so` to `LD_PRELOAD`.
+15. Read `results.xml`. The run passes when the file exists, has at least one test, and has zero failures and zero errors; a missing file fails the run. The verdict is final, with no rerun and no override. Report each `Could not pass event`, `Could not execute task`, `Unhandled exception`, traceback and crash banner in `server/logs/`.
+16. On a hang or a crash, the last test name in the log identifies the test. Take a file in `server/crash_reports/` to `abi` "Read the crash first" and its symptom table.
 
-## Join and test
+## Before a release: the full suite
 
-16. Start the server again as in step 13.
-17. Ask the user to join with a client of the targeted version: only a person with a client can join or run `/test`. `tests/on_player_join` runs on each join. A boot alone exercises little of the ABI; take a crash on join to `abi`'s symptom table.
-18. Have the user trigger the events and run the `/test` probes the change touches (`rules/testing.md` "The test plugin").
-19. Stop the server as in step 15.
-20. For Linux, repeat steps 10 to 19 in a `python` container with the repository and a server folder mounted, and `server-port` published over both TCP and UDP (`docker run -p <port>:<port>/tcp -p <port>:<port>/udp`). Make the folder from the Linux zip as step 11 says, and set `-s` to it.
-    - Install the test plugin and the manylinux wheel there. Take the wheel from `build.yml`'s `wheels` job for HEAD: it runs on a tag, a dispatch, and a push to `main`, `develop` or `v*` that changes code paths, so otherwise dispatch it with `gh workflow run build.yml --ref <branch>`, or build it as `rules/build.md` "The wheel" says.
-    - To test a published Endstone release, `pip install endstone==<X.Y.Z>` in the container gives a clean venv with no other plugins.
-    - To override the bundled allocator, preload a file whose name contains `malloc` (`libmimalloc-<variant>.so`); otherwise `endstone/cli/linux.py` appends the bundled `libmimalloc.so` to `LD_PRELOAD`.
-21. Restore the backup into `bedrock_server`, and delete anything the run created outside the scratch directory.
+17. Run "Prepare and run the suite" on Windows and on Linux with no test selection. The release waits until both runs pass.
+
+## After a change: the feature's tests
+
+18. Run "Prepare and run the suite" with `-k <feature>` added to `PYTEST_ADDOPTS` to select the tests in `tests/suite/tests/test_<feature>.py`. Run it on the platforms the change touches, and report it as proving only the selected tests.
+
+## A person checks with a real client
+
+19. Start the repository's own `bedrock_server`, which never has the suite installed: `PYTHONSAFEPATH=1 endstone -s bedrock_server -y`.
+20. A person joins with a client of the targeted version. Take a crash on join to `abi`'s symptom table.
+21. They trigger what the change touches, then stop the server with `stop`.
 22. When a change needs more real clients than the user has locally, start a QA server from the developer's `ghcr.io/endstonemc/remote-dev` container on the test host on port 20132, reached as `qa.endstone.dev` through `test.endstone.dev:19132`, and stop it when done.
 
 ## Report

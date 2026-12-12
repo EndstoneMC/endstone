@@ -65,7 +65,7 @@ Work in the "In IDA" section of each reference below.
 
 ## 5. Build, start and stop the server (day 0 to 1)
 
-1. Ask the user to run `test` "Build and offline checks" and "Live server: starts and stops with no crash" now or defer it.
+1. Ask the user to run `test` "Build and offline checks" and "Before a release: the full suite" now or defer it.
 2. When `hook::install()` throws at startup, fix the hook as `rules/hooks.md` "Declaring and binding a hook" says.
 3. On a crash, find the cause with `abi` "Read the crash first", then return to stage 3 or 4.
 4. If the startup log shows a line that starts `Unexpected`, fix the item in [references/re-check.md](references/re-check.md) that names it.

@@ -4,7 +4,7 @@
 
 - Write `type(scope): imperative summary` in lower case, with the final period left off. A fix subject says what works now: `fix(<scope>): <what works now>`.
 - Use the types `fix`, `feat`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style` and `revert`. Omit the scope for a repo-wide change.
-- Use scope `changelog` for `docs(changelog):` edits, `plugin` for `test(plugin):` changes to `tests/plugin`, `build(deps)` for dependency bumps, and `chore(bedrock)` or `chore(python)` for stub and BDS-target regeneration.
+- Use scope `changelog` for `docs(changelog):` edits, `plugin` for `test(plugin):` changes to `tests/suite`, `build(deps)` for dependency bumps, and `chore(bedrock)` or `chore(python)` for stub and BDS-target regeneration.
 - Subject a BDS bump `feat: add support for BDS X.Y.Z`, a new Conan recipe `build: add <name> conan recipe` (`add-dependency` gives its staging and body), and a release commit `Release X.Y.Z`, the one subject without a type.
 - End the subject of a Paper-parity change with `as in Paper` or `as Paper does`, and of a `src/bedrock` fix that mirrors vanilla with `as in BDS`.
 - Put `!` after the scope for a breaking change, as in `refactor(inventory)!:`.
@@ -17,6 +17,7 @@
 - Give every non-trivial fix a plain-prose body that tells a human reader what was wrong and what changed, and only that.
 - End every fix body with a `Paper:` paragraph that names the Paper class and method read, then says "matches" or "differs because <Bedrock evidence>"; a build or performance change writes `Paper: not applicable`.
 - In the body of a fix that changes BDS behaviour or reimplements a BDS body, cite the build, the platform and the function as `CLAUDE.md` "Gotchas" allows, and say in prose which instruction or call settles it.
+- Give a commit that adds or changes a bot behaviour in `tests/suite` a body with the client citations `rules/testing.md` "The live suite" asks for.
 - Add no `Co-Authored-By` line for Claude; once pushed, it stays in history.
 
 ## Committing and pushing

@@ -40,7 +40,7 @@ Bodies with no single address and name: functions inlined into their callers eve
 
 - Confirm a family member by the call-closure marker strings of its recipe: siblings score about 0.96 on string-set and structural similarity, since similarity measures the class of function. Cross-check that the anchor resolves to the known-good address in the previous two builds.
 - Twins: recompute the rel32 target, decompile, and check the caller count.
-- A hook moved on one platform: decompile the caller on both platforms. The test plugin scenarios that fire the hook are a test run: ask the user to run them through `test` now or defer them, and report the hook unproven until they pass.
+- A hook moved on one platform: decompile the caller on both platforms. The `tests/suite` tests that fire the hook are a test run: ask the user to run them through `test` now or defer them, and report the hook unproven until they pass.
 - Prove a reimplementation of an inlined or LTO-cloned function by emulating the BDS copy against the compiled reconstruction (Unicorn, 20,000 random inputs).
 - A hash or comparator Endstone reimplements for BDS-owned containers matches BDS's inlined copy instruction for instruction: a wrong mask compiles, passes tests and misses lookups into BDS maps (`std::hash<ActorUniqueID>`).
 - Confirm a folded target from its caller's context.
