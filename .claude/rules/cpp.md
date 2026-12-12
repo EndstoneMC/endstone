@@ -26,6 +26,11 @@ paths:
 - In `endstone::` code, qualify a BDS type as `::X` wherever `endstone::X` also exists (`::Actor`, `::Player`, `::BlockType`). Unqualified, the name resolves to `endstone::X`, which can compile and fail only at link.
 - Convert an enum to its underlying value with `std::to_underlying` in the C++23 targets and with `static_cast` in `include/endstone`, which stays C++20 (`rules/build.md`).
 
+## Logging
+
+- Log through `EndstoneServer::getInstance().getLogger()`. Call `LoggerFactory::getLogger("")` only in the `EndstoneServer` constructor and in code that can run before the server is created or after it is reset, where `getInstance()` has no instance.
+- Keep code the GTest binary links free of `EndstoneServer`: it logs nothing itself, and its runtime caller logs what it reports.
+
 ## Adding or removing an include
 
 - Include what you use: clang-cl pulls in standard headers only where you include them, so a missing include builds on one platform and fails on the other.
