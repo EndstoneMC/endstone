@@ -20,9 +20,6 @@
 
 #ifdef _WIN32
 #include <Windows.h>
-
-#include <chrono>
-#include <thread>
 #endif
 
 namespace endstone::core {
@@ -37,7 +34,7 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
     }
     case CTRL_CLOSE_EVENT: {
         EndstoneServer::halt();
-        std::this_thread::sleep_for(std::chrono::milliseconds(5000));
+        Sleep(INFINITE);
         return TRUE;
     }
     default:
