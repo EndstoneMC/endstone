@@ -43,7 +43,7 @@ paths:
 - To build a wheel of a project other than Endstone, run `uv build --no-config` from a directory outside this checkout, so Endstone's `[tool.uv]` `config-settings` (`build-dir = "./build"`) stay out of it.
 - Linux wheels build in `ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20`, set as `manylinux-x86_64-image` in `[tool.cibuildwheel.linux]`; its glibc 2.31 floor tags them `manylinux_2_31`.
 - Run `cibuildwheel` from a copy of the source: mount the repository's `.conan2` at `/project/.conan2` through `CIBW_CONTAINER_ENGINE`'s `create_args`, and drop `.conanrc` from the copy.
-- cibuildwheel tests each wheel with `pytest {package}/tests --ignore={package}/tests/plugin` and repairs it with `uv run --script scripts/repair_wheel.py -o endstone -p endstone -w {dest_dir} {wheel}`.
+- cibuildwheel tests each wheel with `pytest {package}/tests --ignore={package}/tests/suite` and repairs it with `uv run --script scripts/repair_wheel.py -o endstone -p endstone -w {dest_dir} {wheel}`.
 
 ## CI workflows
 

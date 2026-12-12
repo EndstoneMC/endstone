@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-test"
+version = "0.1.0"
+description = "Live integration suite for Endstone"
+requires-python = ">=3.10"
+dependencies = ["pytest"]
+
+[project.entry-points."endstone"]
+test = "endstone_test:TestPlugin"
+
+[tool.pytest.ini_options]
+addopts = ["-v", "-s"]
+markers = ["max_ticks(n): the test's tick limit, default 200"]
