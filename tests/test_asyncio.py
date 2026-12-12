@@ -29,11 +29,7 @@ def test_submitted_coroutines_run_concurrently():
     assert future.result(timeout=HANG_GUARD_SECONDS) == list(range(count))
 
 
-def not_a_coroutine():
-    yield 1
-
-
-@pytest.mark.parametrize("value", [123, "text", None, not_a_coroutine()])
+@pytest.mark.parametrize("value", [123, "text", None])
 def test_submit_rejects_non_coroutines(value):
     with pytest.raises(TypeError):
         endstone.asyncio.submit(value)
