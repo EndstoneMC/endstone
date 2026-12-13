@@ -69,6 +69,9 @@ ServerExitCode DedicatedServer::start(const std::string &session_id, const Bedro
 
 bool DedicatedServer::stop()
 {
+    if (wants_to_quit_) {
+        return false;
+    }
     auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&DedicatedServer::stop, this);
     endstone::core::EndstoneConsole::getInstance().interrupt();
     return result;
