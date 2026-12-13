@@ -35,6 +35,7 @@ public:
     DedicatedServer();
     ~DedicatedServer() override;
     ENDSTONE_HOOK ServerExitCode start(const std::string &session_id, const Bedrock::ActivationArguments &args);
+    ENDSTONE_HOOK bool stop();
     [[nodiscard]] Bedrock::NotNullNonOwnerPtr<FileArchiver> getFileArchiver() const override;
 
 private:

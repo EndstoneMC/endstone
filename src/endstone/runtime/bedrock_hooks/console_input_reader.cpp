@@ -32,18 +32,14 @@ void *ConsoleInputReader::run(void *arg)
     auto *self = static_cast<ThreadProxyArgs *>(arg)->reader;
     while (self->read_console_) {
         auto line = EndstoneConsole::getInstance().readLine("> ");
-        if (line.has_value()) {
-            if (!line->empty()) {
-                self->console_input_.try_enqueue(line.value());
-                if (line.value() == "stop") {
-                    break;
-                }
-            }
-        }
-        else {
-            // Ctrl + C, EOF
-            self->console_input_.try_enqueue("stop");
+        if (!line.has_value()) {
             break;
+        }
+        if (!line->empty()) {
+            self->console_input_.try_enqueue(line.value());
+            if (line.value() == "stop") {
+                break;
+            }
         }
     }
     return nullptr;

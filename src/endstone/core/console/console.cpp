@@ -15,11 +15,13 @@
 #include "endstone/core/console/console.h"
 
 #include <iostream>
+#include <string_view>
 
 #ifdef _WIN32
 #include <Windows.h>
 #else
 #include <poll.h>
+#include <signal.h>
 #include <strings.h>
 #include <unistd.h>
 
@@ -51,6 +53,24 @@ EndstoneConsole::EndstoneConsole()
         rx_ = replxx::Replxx{};
         // commit on LF too, so LF-terminated piped consoles (e.g. Pterodactyl) submit commands
         rx_->bind_key_internal(replxx::Replxx::KEY::control('J'), "commit_line");
+        auto send_interrupt = [] {
+#ifdef _WIN32
+            GenerateConsoleCtrlEvent(CTRL_C_EVENT, 0);
+#else
+            kill(getpid(), SIGINT);
+#endif
+        };
+        rx_->bind_key(replxx::Replxx::KEY::control('C'), [send_interrupt](char32_t) {
+            send_interrupt();
+            return replxx::Replxx::ACTION_RESULT::CONTINUE;
+        });
+        rx_->bind_key(replxx::Replxx::KEY::control('D'), [this, send_interrupt](char32_t code) {
+            if (std::string_view(rx_->get_state().text()).empty()) {
+                send_interrupt();
+                return replxx::Replxx::ACTION_RESULT::CONTINUE;
+            }
+            return rx_->invoke(replxx::Replxx::ACTION::SEND_EOF, code);
+        });
         rx_->history_load(".console_history");
     }
 #ifndef _WIN32

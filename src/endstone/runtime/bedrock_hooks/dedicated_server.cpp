@@ -25,8 +25,7 @@
 
 namespace py = pybind11;
 
-ServerExitCode DedicatedServer::start(const std::string &session_id,
-                                       const Bedrock::ActivationArguments &args)
+ServerExitCode DedicatedServer::start(const std::string &session_id, const Bedrock::ActivationArguments &args)
 {
     // Initialise an isolated Python environment to avoid installing signal handlers
     // https://docs.python.org/3/c-api/init_config.html#init-isolated-conf
@@ -65,5 +64,15 @@ ServerExitCode DedicatedServer::start(const std::string &session_id,
     // Clean up
     entt::locator<endstone::core::EndstoneServer>::reset();
     entt::locator<DedicatedServer>::reset();
+    return result;
+}
+
+bool DedicatedServer::stop()
+{
+    if (wants_to_quit_) {
+        return false;
+    }
+    auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&DedicatedServer::stop, this);
+    endstone::core::EndstoneConsole::getInstance().interrupt();
     return result;
 }
