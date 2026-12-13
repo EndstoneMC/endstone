@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.17] - 2026-12-13
+
 ### Added
 
 - Added support for BDS version 1.26.70.
@@ -70,7 +72,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed plugins failing to configure on Windows when built with Visual Studio's compiler or generator, or a CMake older than 3.29.
 - Fixed plugins not finding programs such as git or ffmpeg on the server's PATH, and `sys.prefix` not naming the server's virtual environment.
 - Fixed a Ctrl+C or SIGTERM during a stop killing the server before it finished saving.
-- Fixed closing the console window or the terminal stopping the server without saving.
 - Fixed players being unable to join a server run in Docker from `docker-compose.yml` or the docs, which published port 19132 over UDP only.
 - Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
 - Fixed `ItemStack` raising `RuntimeError` instead of `ValueError` for an unknown item type.
@@ -1411,7 +1412,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic plugin loader for C++ and Python plugins.
 - Basic command system that allows plugins to register custom commands.
 
-[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...HEAD
+[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.17...HEAD
+[0.11.17]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...v0.11.17
 [0.11.16]: https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16
 [0.11.15]: https://github.com/EndstoneMC/endstone/compare/v0.11.14...v0.11.15
 [0.11.14]: https://github.com/EndstoneMC/endstone/compare/v0.11.13...v0.11.14
