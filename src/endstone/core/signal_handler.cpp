@@ -43,18 +43,17 @@ BOOL WINAPI console_ctrl_handler(DWORD event)
 }
 #endif
 
-#ifdef __linux__
 void console_signal_handler(int)
 {
     EndstoneServer::halt();
 }
-#endif
 }  // namespace
 
 SignalHandler::SignalHandler()
 {
 #ifdef _WIN32
     SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
+    signal(SIGINT, console_signal_handler);
 #endif
 #ifdef __linux__
     struct sigaction action{};
