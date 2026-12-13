@@ -37,6 +37,7 @@ std::shared_ptr<LevelChunk> MainChunkSource::getRandomChunk(Random &random)
     if (map.empty()) {
         return nullptr;
     }
+    // Draw as vanilla does so the level's random sequence stays the same.
     random.nextInt(static_cast<int>(map.size()));
     auto &cursor = cursors[this];
     auto buckets_scanned = 0;
