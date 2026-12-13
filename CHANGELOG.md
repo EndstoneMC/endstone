@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed memory growing with every distinct command a player, the console or a plugin runs (#581).
+
 ## [0.11.17] - 2026-12-13
 
 ### Added
