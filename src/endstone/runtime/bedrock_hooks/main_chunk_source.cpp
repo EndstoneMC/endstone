@@ -16,6 +16,7 @@
 
 #include <cstddef>
 #include <iterator>
+#include <tuple>
 #include <unordered_map>
 
 #include "bedrock/util/random.h"
@@ -38,7 +39,7 @@ std::shared_ptr<LevelChunk> MainChunkSource::getRandomChunk(Random &random)
         return nullptr;
     }
     // Draw as vanilla does so the level's random sequence stays the same.
-    random.nextInt(static_cast<int>(map.size()));
+    std::ignore = random.nextInt(static_cast<int>(map.size()));
     auto &cursor = cursors[this];
     auto buckets_scanned = 0;
     while (cursor.bucket >= map.bucket_count() || cursor.offset >= map.bucket_size(cursor.bucket)) {
