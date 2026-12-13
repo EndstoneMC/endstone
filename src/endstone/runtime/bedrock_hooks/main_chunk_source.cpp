@@ -14,32 +14,41 @@
 
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 
+#include <cstddef>
 #include <iterator>
 #include <unordered_map>
 
 #include "bedrock/util/random.h"
 
 namespace {
-std::unordered_map<const MainChunkSource *, ChunkPos> cursors;
+struct BucketCursor {
+    std::size_t bucket = 0;
+    std::size_t offset = 0;
+};
+std::unordered_map<const MainChunkSource *, BucketCursor> cursors;
 }  // namespace
 
 std::shared_ptr<LevelChunk> MainChunkSource::getRandomChunk(Random &random)
 {
     // #blameMojang - autosave picks up to 20 random chunks per tick, and each pick walks the chunk map's
     // node list to the drawn index, tens of thousands of nodes with spread players.
-    // Fix: visit the chunks in turn from the last one picked.
+    // Fix: visit the chunks in turn, bucket by bucket.
     const auto &map = *getChunkMap();
     if (map.empty()) {
         return nullptr;
     }
     random.nextInt(static_cast<int>(map.size()));
     auto &cursor = cursors[this];
-    auto it = map.find(cursor);
-    it = it == map.end() ? map.begin() : std::next(it);
-    if (it == map.end()) {
-        it = map.begin();
+    auto buckets_scanned = 0;
+    while (cursor.bucket >= map.bucket_count() || cursor.offset >= map.bucket_size(cursor.bucket)) {
+        if (++buckets_scanned > 20) {
+            return nullptr;
+        }
+        cursor.bucket = (cursor.bucket + 1) % map.bucket_count();
+        cursor.offset = 0;
     }
-    cursor = it->first;
+    const auto it = std::next(map.begin(cursor.bucket), cursor.offset);
+    ++cursor.offset;
     auto chunk = it->second.lock();
     if (!chunk || chunk->getState() < ChunkState::Loaded) {
         return nullptr;
