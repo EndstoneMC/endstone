@@ -27,8 +27,7 @@ add_library(endstone_core
         message.cpp
         metrics.cpp
         nbt.cpp
-        platform_linux.cpp
-        platform_windows.cpp
+        os.cpp
         player.cpp
         registry.cpp
         server.cpp
@@ -61,6 +60,7 @@ add_library(endstone_core
         command/defaults/pardon_ip_command.cpp
         command/defaults/plugins_command.cpp
         command/defaults/reload_command.cpp
+        command/defaults/restart_command.cpp
         command/defaults/seed_command.cpp
         command/defaults/status_command.cpp
         command/defaults/version_command.cpp
@@ -85,14 +85,17 @@ add_library(endstone_core
         network/batched_network_peer.cpp
         network/compressed_network_peer.cpp
         network/data_packet.cpp
+        network/http_server.cpp
+        network/http_signaling_server.cpp
+        network/intervalled_counter.cpp
         network/nethernet_address_cache.cpp
-        network/stun_client.cpp
         permissions/default_permissions.cpp
         permissions/permissible_base.cpp
         plugin/cpp_plugin_loader.cpp
         plugin/plugin_manager.cpp
         plugin/python_plugin_loader.cpp
         plugin/service_manager.cpp
+        proxy/endgate.cpp
         scheduler/async_task.cpp
         scheduler/scheduler.cpp
         scheduler/task.cpp
@@ -112,6 +115,7 @@ add_library(endstone_core
         util/uuid.cpp
 )
 add_library(endstone::core ALIAS endstone_core)
+set_target_properties(endstone_core PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 target_include_directories(endstone_core PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../)
 target_link_libraries(endstone_core PUBLIC
         bedrock::bedrock
@@ -132,24 +136,17 @@ target_link_libraries(endstone_core PUBLIC
         spdlog::spdlog
         tomlplusplus::tomlplusplus
         zstr::zstr)
-target_link_libraries(endstone_core PRIVATE asio::asio)
+target_link_libraries(endstone_core PUBLIC asio::asio)
+target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
 target_compile_definitions(endstone_core PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES)
-if (ENDSTONE_ENABLE_DEVTOOLS)
-    add_subdirectory(devtools)
-    target_link_libraries(endstone_core PRIVATE endstone::devtools)
-    target_compile_definitions(endstone_core PUBLIC ENDSTONE_WITH_DEVTOOLS)
-endif ()
 if (MSVC)
-    target_link_options(endstone_core PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
     target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Zi /Gy)
 endif ()
 if (WIN32)
     target_compile_definitions(endstone_core PRIVATE _WIN32_WINNT=0x0A00)
+    target_link_libraries(endstone_core PRIVATE version)
 endif ()
 if (UNIX)
-    target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
-    target_compile_definitions(endstone_core PUBLIC ENDSTONE_DISABLE_DEVTOOLS)
-    target_link_options(endstone_core PRIVATE -g)
     target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG -g)
 endif ()
 

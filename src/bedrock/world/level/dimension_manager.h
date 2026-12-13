@@ -36,7 +36,7 @@ public:
     WeakRef<Dimension> getOrCreateDimension(DimensionType dimension_type);
     WeakRef<Dimension> getDimension(DimensionType dimension_type) const;
     bool hasDimensions() const;
-    int getNumDimensions() const;
+    [[nodiscard]] std::size_t getNumDimensions() const;
     void forEachDimension(std::function<bool(Dimension &)> callback);
     void forEachDimension(std::function<bool(const Dimension &)> callback) const;
 };

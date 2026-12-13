@@ -49,7 +49,7 @@ void Ability::setFloat(float value)
     value_.float_val = value;
 }
 
-bool Ability::hasOptions(Options options) const
+bool Ability::hasOption(Options options) const
 {
     return !!(options & options_);
 }
@@ -102,7 +102,7 @@ void Abilities::forEachAbility(std::function<void(Ability const &, AbilitiesInde
     for (auto i = 0; i < abilities_.size(); i++) {
         const auto &ability = abilities_[i];
         if (options != Ability::Options::None) {
-            if (!ability.hasOptions(options)) {
+            if (!ability.hasOption(options)) {
                 continue;
             }
         }

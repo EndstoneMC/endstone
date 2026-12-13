@@ -29,13 +29,13 @@ struct ScoreboardId {
     bool operator==(const ScoreboardId &other) const;
     [[nodiscard]] std::size_t getHash() const;
 
-    static const ScoreboardId INVALID;
+    static ScoreboardId INVALID;
 
     std::int64_t raw_id{-1};
     IdentityDefinition *identity_def{nullptr};
 };
 
-inline const ScoreboardId ScoreboardId::INVALID;
+inline ScoreboardId ScoreboardId::INVALID;
 
 namespace std {
 template <>

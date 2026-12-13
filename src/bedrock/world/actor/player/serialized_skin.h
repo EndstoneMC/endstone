@@ -76,11 +76,8 @@ public:
     [[nodiscard]] const mce::Image &getImageData() const;
     [[nodiscard]] const mce::Image &getCapeImageData() const;
     [[nodiscard]] bool getIsPersona() const;
-
-    // Endstone begin
     [[nodiscard]] const std::string &getId() const;
     [[nodiscard]] const std::string &getCapeId() const;
-    // Endstone end
 
 private:
     std::shared_ptr<Bedrock::Application::ThreadOwner<SerializedSkinImpl>> skin_impl_;

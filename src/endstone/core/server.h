@@ -14,9 +14,12 @@
 
 #pragma once
 
+#include <atomic>
 #include <chrono>
+#include <functional>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -35,9 +38,9 @@
 #include "endstone/core/scheduler/scheduler.h"
 #include "endstone/core/scoreboard/scoreboard.h"
 #include "endstone/core/signal_handler.h"
+#include "endstone/game_mode.h"
 #include "endstone/server.h"
 
-class RakNetConnector;
 class RemoteConnector;
 class ServerInstance;
 
@@ -47,6 +50,22 @@ class EndstoneIpBanList;
 class EndstoneMetrics;
 class EndstonePlayer;
 class EndstonePlayerBanList;
+
+struct PacketLimit {
+    double interval;
+    double max_packet_rate;
+    bool kick;
+
+    [[nodiscard]] bool isEnabled() const { return interval > 0.0 && max_packet_rate > 0.0; }
+};
+
+struct PacketLimiter {
+    std::string kick_message;
+    PacketLimit all_packets;
+    double decompressed_bytes_per_second;
+    std::unordered_map<int, PacketLimit> overrides;
+};
+
 class EndstoneServer : public Server {
 public:
     explicit EndstoneServer();
@@ -98,6 +117,7 @@ public:
     void broadcastMessage(const Message &message) const override;
 
     [[nodiscard]] bool isPrimaryThread() const override;
+    bool deferToServerThread(std::function<void()> task) const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
     [[nodiscard]] Scoreboard *getScoreboard() const override;
@@ -129,20 +149,43 @@ public:
     void startTick();
     void tick(std::uint64_t current_tick, const std::function<void()> &tick_function);
     void endTick();
+    [[nodiscard]] static bool isRunning();
+    static void halt();
     void init(ServerInstance &server_instance);
     void setLevel(::Level &level);
     void initRegistries();
     void setResourcePackRepository(IResourcePackRepository &repo);
     [[nodiscard]] const std::string *getContentKey(const PackIdVersion &pack_id) const;
     [[nodiscard]] bool getAllowClientPacks() const;
-    [[nodiscard]] const std::vector<std::string> &getStunServers() const;
     [[nodiscard]] bool logCommands() const;
     [[nodiscard]] bool isServerTextEnabled(ServerTextEvent event) const;
+    /**
+     * @see io.papermc.paper.configuration.GlobalConfiguration.Proxies.Velocity#enabled
+     */
+    [[nodiscard]] bool isEndgateEnabled() const;
+
+    /**
+     * Returns endgate's forwarding key as its base64 SPKI, the key id endgate signs with, or nothing until it loads.
+     *
+     * @see io.papermc.paper.configuration.GlobalConfiguration.Proxies.Velocity#secret
+     */
+    [[nodiscard]] const std::string &getEndgateForwardingKey() const;
+
+    [[nodiscard]] const PacketLimiter &getPacketLimiter() const;
+    [[nodiscard]] int getConnectionThrottle() const;
+
+    struct ServerListPing {
+        std::string motd;
+        std::string level_name;
+        GameMode game_mode;
+        int num_players;
+        int max_players;
+    };
+    [[nodiscard]] std::optional<ServerListPing> getServerListPing() const;
 
     [[nodiscard]] ServerInstance &getServer() const;
     [[nodiscard]] RemoteConnector &getRemoteConnector() const;
-    // Only valid on the RakNet transport.
-    [[nodiscard]] RakNetConnector &getRakNetConnector() const;
+    [[nodiscard]] bool isUsingNetherNet() const;
 
     [[nodiscard]] static EndstoneServer &getInstance();
     static void setMainThread(std::thread::id thread_id);
@@ -151,9 +194,8 @@ private:
     friend class EndstonePlayer;
     void enablePlugin(Plugin &plugin);
     void loadResourcePacks();
-    void fixServerAnnouncement();
-    [[nodiscard]] bool isUsingNetherNet() const;
     [[nodiscard]] std::uint16_t getSignalingPort() const;
+    void stopServer();
 
     ServerInstance *server_instance_{nullptr};
     Logger &logger_;
@@ -181,10 +223,30 @@ private:
     std::size_t tick_index_ = 0;
     std::chrono::steady_clock::time_point tick_start_;
     bool tick_pending_ = false;
+    mutable std::mutex server_list_ping_lock_;
+    std::optional<ServerListPing> server_list_ping_;
+    static std::atomic<bool> running_;
+    bool has_stopped_ = false;
     // TODO(config): move the following the a separate class/struct
     bool allow_client_packs_ = false;
-    std::vector<std::string> stun_servers_;
     bool log_commands_ = true;
+    bool config_invalid_ = false;
+    bool endgate_enabled_ = false;
+    int connection_throttle_ = 4000;
+    PacketLimiter packet_limiter_{"Kicked for exceeding packet rate limit",
+                                  {7.0, 500.0, true},
+                                  5242880.0,
+                                  {{1, {3600.0, 0.0005, true}},
+                                   {4, {3600.0, 0.0005, true}},
+                                   {5, {10.0, 0.2, true}},
+                                   {8, {10.0, 1.0, true}},
+                                   {77, {1.0, 20.0, false}},
+                                   {84, {100.0, 100.0, true}},
+                                   {115, {4.0, 5.0, false}},
+                                   {129, {3600.0, 0.0005, true}},
+                                   {193, {3600.0, 0.0005, true}}}};
+    std::string endgate_forwarding_key_file_ = "keys/forwarding_key.pem";
+    std::string endgate_forwarding_key_;
     ServerTextSettings text_settings_;
     ::Bedrock::PubSub::Subscription on_gameplay_user_removed_;
     ::Bedrock::PubSub::Subscription on_chunk_load_;

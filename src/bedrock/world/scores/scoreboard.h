@@ -107,13 +107,13 @@ public:
 protected:
     CommandSoftEnumRegistry registry_;
     std::unordered_map<std::string, DisplayObjective> display_objectives_;
-    IdentityDictionary identity_dictionary_;
+    IdentityDictionary identity_dict_;
     std::unordered_map<ScoreboardId, ScoreboardIdentityRef> identity_refs_;
 
 private:
     bool should_update_ui_;
     std::unordered_map<std::string, std::unique_ptr<Objective>> objectives_;
-    std::unordered_map<std::size_t, Bedrock::NonOwnerPointer<Objective>> objectives_lookup_;
+    std::unordered_map<std::size_t, Bedrock::NonOwnerPointer<Objective>> objectives_hash_lookup_;
     std::unordered_map<std::string, std::unique_ptr<ObjectiveCriteria>> criteria_;
     ScoreboardEventCoordinator scoreboard_event_coordinator_;
     PlayerScoreboardEventListener player_listener_;

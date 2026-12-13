@@ -29,12 +29,11 @@
 #include "bedrock/world/item/equipment_slot.h"
 #include "bedrock/world/item/item_descriptor.h"
 #include "bedrock/world/item/item_helper.h"
+#include "bedrock/world/item/item_use_result.h"
 #include "bedrock/world/item/rarity.h"
 #include "bedrock/world/item/registry/item_registry.h"
 #include "bedrock/world/item/vanilla_item_tag.h"
 #include "bedrock/world/level/block/block_type.h"
-
-using BlockShape = std::int64_t;
 
 class ILevel;
 class ItemStackBase;
@@ -90,7 +89,6 @@ public:
     virtual std::unique_ptr<CompoundTag> buildNetworkTag() const = 0;
     virtual void initializeFromNetwork(CompoundTag const &) = 0;
     virtual std::vector<std::string> validateFromNetwork(CompoundTag const &) = 0;
-    virtual BlockShape getBlockShape() const = 0;
     virtual bool canBeDepleted() const = 0;
     virtual bool canDestroySpecial(Block const &) const = 0;
     virtual int getLevelDataForAuxValue(int) const = 0;
@@ -141,7 +139,7 @@ public:
     virtual ActorDefinitionIdentifier getActorIdentifier(ItemStack const &) const = 0;
     virtual int buildIdAux(std::int16_t, CompoundTag const *) const = 0;
     virtual bool canUseOnSimTick() const = 0;
-    virtual ItemStack &use(ItemStack &, Player &, HandSlot) const = 0;
+    virtual ItemUseStatus use(ItemStack &, Player &, HandSlot) const = 0;
     virtual bool canUseAsAttack() const = 0;
     virtual ItemStack &useAsAttack(ItemStack &itemStack, Player &, Vec3 const &, HandSlot) const = 0;
     virtual Actor *createProjectileActor(BlockSource &, ItemStack const &, Vec3 const &, Vec3 const &) const = 0;
@@ -188,7 +186,7 @@ public:
     virtual bool canBeCharged() const = 0;
     virtual void playSoundIncrementally(ItemStack const &, Mob &) const = 0;
     virtual float getFurnaceXPmultiplier(ItemStackBase const &) const = 0;
-    virtual void getItemTransform(ItemTransformType, float) const = 0;
+    virtual Matrix getItemTransform(ItemTransformType, float) const = 0;
     virtual bool calculatePlacePos(ItemStackBase const &, Actor const &, FacingID &, BlockPos &) const = 0;
 
 private:
@@ -211,7 +209,7 @@ public:
     bool operator==(const Item &other) const;
     bool operator!=(const Item &other) const;
     [[nodiscard]] std::int16_t getId() const;
-    [[nodiscard]] const std::string &getFullItemName() const;
+    [[nodiscard]] std::string getFullItemName() const;
     [[nodiscard]] const HashedString &getFullNameHash() const;
     [[nodiscard]] std::string getSerializedName() const;
     [[nodiscard]] const BaseGameVersion &getRequiredBaseGameVersion() const;
@@ -235,12 +233,11 @@ protected:
     std::string texture_atlas_file_;
     int frame_count_;
     bool animates_in_toolbar_;
-    bool is_mirrored_art_;
     std::uint8_t use_anim_;
     std::string hover_text_color_format_;
     int icon_frame_;
     int atlas_frame_;
-    int atlas_total_frame_;
+    int atlas_total_frames_;
     std::string icon_name_;
     std::string atlas_name_;
 
@@ -258,26 +255,27 @@ protected:
     bool is_stacked_by_data_ : 1;
     bool requires_world_builder_ : 1;
     bool explodable_ : 1;
-    bool fire_resistat_ : 1;
+    bool fire_resistant_ : 1;
     bool should_despawn_ : 1;
-    bool ignores_permission_ : 1;
+    bool ignores_permissions_ : 1;
     int max_use_duration_;
     BaseGameVersion min_required_base_game_version_;
     const BlockType *block_type_;
     SharedTypes::CreativeItemCategory creative_category_;
     Item *crafting_remaining_item_;
-    std::string creative_group_;  // +400
+    std::string creative_group_;
     float furnace_burn_interval_modifier_;
     float furnace_xp_multiplier_;
-    ItemCommandVisibility is_hidden_in_command_;
+    ItemCommandVisibility is_hidden_in_commands_;
     Rarity base_rarity_;
     Interactions::Mining::MineBlockItemEffectType mine_block_type_;
     std::unique_ptr<class FoodItemComponentLegacy> food_component_legacy_;
-    std::unique_ptr<class SeedItemComponentLegacy> seed_component_legacy_;
+    std::unique_ptr<class SeedItemComponentLegacy> seed_component_;
     std::unique_ptr<class CameraItemComponentLegacy> camera_component_legacy_;
     std::vector<std::function<void()>> on_reset_bai_callbacks_;
     std::vector<ItemTag> tags_;
 
 private:
     OffhandAllowed allow_offhand_ : 2;
+    bool mob_equipment_prefers_offhand_ : 1;
 };

@@ -29,6 +29,7 @@ class EndstoneServer;
 class EndstoneCommandMap : public CommandMap {
 public:
     explicit EndstoneCommandMap(EndstoneServer &server);
+    using CommandMap::registerCommand;
     bool registerCommand(std::shared_ptr<Command> command) override;
     bool dispatch(CommandSender &sender, std::string command_line) const override;
     void clearCommands() override;

@@ -27,7 +27,7 @@ class EndstoneCompressedNetworkPeer;  // Endstone
 
 struct CompressionHeader {
     static constexpr std::size_t SIZE = 1;
-    static constexpr std::uint8_t NOT_COMPRESSED = 0xff;
+    static constexpr std::uint8_t NOT_COMPRESSED = 0xff;  // Endstone
 
     [[nodiscard]] std::uint8_t getRaw() const
     {

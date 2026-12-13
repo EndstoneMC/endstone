@@ -17,7 +17,7 @@
 struct BoatMovementComponent {
     bool is_in_air;
     int out_of_control_ticks;
-    float y_rot_degree;
+    float y_rot_d;
     float inv_friction;
     float air_friction_when_leashed;
 };

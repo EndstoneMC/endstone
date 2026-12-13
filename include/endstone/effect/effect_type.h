@@ -172,7 +172,7 @@ public:
      * Reduces the cost of villager trades.<br>
      * \o/.
      */
-    static constexpr auto HeroOfTheVillage = EffectId::minecraft("hero_of_the_village");
+    static constexpr auto HeroOfTheVillage = EffectId::minecraft("village_hero");
 
     /**
      * Causes the player's vision to dim occasionally.
@@ -213,5 +213,10 @@ public:
      * Prevents the rider's oxygen bar from depleting while riding a nautilus or zombie nautilus.
      */
     static constexpr auto BreathOfTheNautilus = EffectId::minecraft("breath_of_the_nautilus");
+
+    /**
+     * Gradually freezes the entity and lowers its jump height.
+     */
+    static constexpr auto Freezing = EffectId::minecraft("freezing");
 };
 }  // namespace endstone

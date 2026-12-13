@@ -14,6 +14,8 @@
 
 #include "endstone/core/command/minecraft_command_adapter.h"
 
+#include <exception>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -29,12 +31,31 @@ void MinecraftCommandAdapter::execute(const CommandOrigin &origin, CommandOutput
     const auto command_name = getCommandName();
     const auto command = command_map.getCommand(command_name);
     if (!command) {
-        throw std::runtime_error("Command not found");
+        output.error("Command not found", {});
+        return;
     }
 
-    auto sender = origin.getEndstoneSender(output);
-    if (command->execute(*sender, args_)) {
-        output.success();
+    const std::shared_ptr<CommandOutput> output_ref(&output, [](CommandOutput *) {});
+    std::shared_ptr<CommandSender> sender;
+    try {
+        sender = origin.getEndstoneSender(output_ref);
+    }
+    catch (const std::exception &e) {
+        output.error(e.what(), {});
+        return;
+    }
+    try {
+        if (command->execute(*sender, args_)) {
+            output.success();
+        }
+    }
+    catch (const std::exception &e) {
+        auto command_line = command_name;
+        for (const auto &arg : args_) {
+            command_line += " " + arg;
+        }
+        server.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
+        output.error("An internal error occurred while attempting to perform this command", {});
     }
 }
 

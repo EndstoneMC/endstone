@@ -26,5 +26,5 @@ enum class TintMethod : std::uint8_t {
     Water = 6,
     Stem = 7,
     RedStoneWire = 8,
-    Size = 9,
+    _Size = 9,
 };

@@ -33,11 +33,6 @@ private:
 };
 
 namespace details {
-template <typename...>
-struct EntityNatvisHelper {
-    EntityId entity;
-};
-
 template <typename T>
 struct EntityViewer {};
 

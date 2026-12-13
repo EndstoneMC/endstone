@@ -16,10 +16,10 @@
 
 #include <cstdint>
 
-enum class Rarity : std::int32_t {
+enum class Rarity {
     Common = 0,
     Uncommon = 1,
     Rare = 2,
     Epic = 3,
-    Count = 4,
+    _count = 4,
 };

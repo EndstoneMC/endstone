@@ -187,7 +187,11 @@ void EndstonePlayerInventory::setItemInMainHand(std::optional<ItemStack> item)
 
 std::optional<ItemStack> EndstonePlayerInventory::getItemInOffHand() const
 {
-    return EndstoneItemStack::fromMinecraft(holder_.getOffhandSlot());
+    const auto &item = holder_.getOffhandSlot();
+    if (item.isNull()) {
+        return std::nullopt;
+    }
+    return EndstoneItemStack::fromMinecraft(item);
 }
 
 void EndstonePlayerInventory::setItemInOffHand(std::optional<ItemStack> item)

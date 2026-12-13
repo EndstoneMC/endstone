@@ -32,7 +32,15 @@ enum class FlameOdds : uint16_t {
     NEVER = 0,
 };
 
+namespace SharedTypes::v1_26_20 {
 enum class LavaFlammable : bool {
-    ALWAYS = 1,
-    NEVER = 0,
+    Never = 0,
+    Always = 1,
 };
+}  // namespace SharedTypes::v1_26_20
+
+namespace SharedTypes::Comprehensive {
+using LavaFlammable = v1_26_20::LavaFlammable;
+}  // namespace SharedTypes::Comprehensive
+
+using LavaFlammable = SharedTypes::Comprehensive::LavaFlammable;  // Endstone

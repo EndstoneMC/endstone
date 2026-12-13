@@ -60,7 +60,7 @@ void init_scoreboard(py::module_ &m)
         .def_property_readonly("is_score_set", &Score::isScoreSet,
                                "Shows if this score has been set at any point in time.")
         .def_property_readonly("objective", &Score::getObjective, "Gets the Objective being tracked by this Score.",
-                               py::return_value_policy::reference)
+                               py::return_value_policy::reference_internal)
         .def_property_readonly("scoreboard", &Score::getScoreboard, "Gets the scoreboard for the associated objective.",
                                py::return_value_policy::reference);
 

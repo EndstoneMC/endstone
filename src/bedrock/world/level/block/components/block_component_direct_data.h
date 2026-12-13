@@ -16,6 +16,7 @@
 
 #include <cstdint>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/container/dense_enum_map.h"
 #include "bedrock/shared_types/legacy/facing.h"
 #include "bedrock/voxel_shape/registry_handle.h"
@@ -33,16 +34,17 @@ struct BlockComponentDirectData {
     using FaceShapeHandles =
         Bedrock::DenseEnumMap<SharedTypes::Facing, VoxelShapes::RegistryHandle, SharedTypes::Facing::MAX>;
     class BlockTransformationComponent const *block_transformation_component;
-    class BlockCollisionBoxComponent const *block_collision_box_component;
-    class BlockSelectionBoxComponent const *block_selection_box_component;
-    class BlockRedstoneComponent const *block_redstone_component;
-    class BlockGeometryComponent const *block_geometry_component;
+    struct BlockCollisionBoxComponent const *block_collision_box_component;
+    struct BlockSelectionBoxComponent const *block_selection_box_component;
+    struct BlockRedstoneComponent const *block_redstone_component;
+    struct BlockGeometryComponent const *block_geometry_component;
     // class BlockBakedMaterialDataComponent const *block_baked_material_data_component;
     // class BlockItemVisualComponent const *block_item_visual_component;
-    bool is_full_block_geometry;
+    bool is_full_block;
     bool use_new_tessellation;
     bool needs_legacy_top_rotation;
     bool is_opaque_full_block;
+    bool can_climb;
     Brightness light_emission;
     Brightness light;
     LavaFlammable lava_flammable;
@@ -52,8 +54,11 @@ struct BlockComponentDirectData {
     float friction;
     float destroy_speed;
     DetectionRule water_detection_rule;
+    bool can_hold_position_while_sneaking;
     VoxelShapes::RegistryHandle occlusion_shape_handle;
     FaceShapeHandles occlusion_shape_handles_by_face;
     LayerBitMask finalized;
-    class BlockDestructibleByMiningComponent const *destructible_by_mining_component;
+    struct BlockDestructibleByMiningComponent const *destructible_by_mining_component;
+    const class BlockEnvironmentAttributeNotificationComponent *environment_attribute_notification_component;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BlockComponentDirectData, 104, 104);

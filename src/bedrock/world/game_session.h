@@ -27,7 +27,7 @@ public:
     GameSession(ServerNetworkSystem &, std::unique_ptr<ServerNetworkHandler>, LoopbackPacketSender &,
                 std::pair<std::unique_ptr<Level>, OwnerPtr<EntityContext>>, SubClientId);
 
-    [[nodiscard]] Bedrock::NonOwnerPointer<ServerNetworkHandler> getServerNetworkHandler() const;
+    Bedrock::NonOwnerPointer<ServerNetworkHandler> getServerNetworkHandler();
     [[nodiscard]] Level *getLevel() const;
 
 private:

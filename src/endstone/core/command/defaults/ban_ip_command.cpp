@@ -14,17 +14,12 @@
 
 #include "endstone/core/command/defaults/ban_ip_command.h"
 
-// suppress the min/max macros and Win32 surface that <SocketIncludes.h> drags in via <windows.h>
 #ifdef _WIN32
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
 #endif
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#endif
-
-#include <SocketIncludes.h>
 
 #include <string>
 #include <vector>

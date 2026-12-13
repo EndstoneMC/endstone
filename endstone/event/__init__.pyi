@@ -1486,6 +1486,11 @@ class PlayerTeleportEvent(PlayerMoveEvent):
 class PlayerPortalEvent(PlayerTeleportEvent):
     """
     Called when a player is about to teleport because it is in contact with a portal.
+
+    For a nether portal, `to_location` is initially just the starting point for the search for a portal to teleport
+    to. It will initially just be `from_location` scaled for dimension scaling.
+
+    For an end portal, `to_location` will initially be the exact destination.
     """
     @property
     def cancelled(self) -> bool:
@@ -1916,14 +1921,16 @@ class ServerListPingEvent(ServerEvent, Cancellable):
     @game_mode.setter
     def game_mode(self, arg1: GameMode) -> None: ...
 
-class ServerLoadEvent(Event):
+class ServerLoadEvent(ServerEvent):
     """
     Called when either the server startup or reload has completed.
     """
     class LoadType(enum.Enum):
         STARTUP = 0
+        RELOAD = 1
 
     STARTUP = LoadType.STARTUP
+    RELOAD = LoadType.RELOAD
     @property
     def type(self) -> LoadType: ...
 

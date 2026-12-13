@@ -14,14 +14,11 @@
 
 #pragma once
 
-#include "endstone/server.h"
-
 namespace endstone::core {
 
 class SignalHandler {
 public:
     SignalHandler();
-    ~SignalHandler();
 };
 
 }  // namespace endstone::core

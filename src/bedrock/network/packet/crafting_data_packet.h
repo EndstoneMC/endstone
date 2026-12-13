@@ -97,8 +97,8 @@ struct ContainerMixDataEntry {
 };
 
 struct MaterialReducerEntryOutput {
-    int to_item_id;
-    int to_item_count;
+    int item_id;
+    int item_count;
 };
 
 struct MaterialReducerDataEntry {
@@ -114,11 +114,11 @@ struct CraftingDataPacketPayload {
     std::vector<ShapelessRecipePayload> shapeless_chemistry_recipes;         // +96
     std::vector<ShapedRecipePayload> shaped_chemistry_recipes;               // +120
     std::vector<SmithingTransformRecipePayload> smithing_transform_recipes;  // +144
-    std::vector<SmithingTrimRecipePayload> smithing_trim_recipes;            // +168
-    std::vector<PotionMixDataEntry> potion_mixes;                            // +192
-    std::vector<ContainerMixDataEntry> container_mixes;                      // +216
-    std::vector<MaterialReducerDataEntry> material_reducers;                 // +240, not filled by fromRecipes
-    bool clear_recipes;                                                      // +264
+    std::vector<SmithingTrimRecipePayload> smithing_trim_recipes;
+    std::vector<PotionMixDataEntry> potion_mix_entries;
+    std::vector<ContainerMixDataEntry> container_mix_entries;
+    std::vector<MaterialReducerDataEntry> material_reducer_entries;
+    bool clear_recipes;
 
     static CraftingDataPacketPayload fromRecipes(Recipes const &, bool);
 };

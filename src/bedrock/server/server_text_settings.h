@@ -16,6 +16,7 @@
 
 #include <bitset>
 #include <cstdint>
+#include <utility>
 
 #include "bedrock/core/utility/enable_non_owner_references.h"
 
@@ -26,8 +27,7 @@ enum class ServerTextEvent : std::uint8_t {
     _Count = 3,
 };
 
-using ServerTextSettingsBitset =
-    std::bitset<static_cast<std::underlying_type_t<ServerTextEvent>>(ServerTextEvent::_Count)>;
+using ServerTextSettingsBitset = std::bitset<std::to_underlying(ServerTextEvent::_Count)>;
 
 class ServerTextSettings : public Bedrock::EnableNonOwnerReferences {
 public:

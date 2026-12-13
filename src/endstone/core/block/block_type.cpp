@@ -22,7 +22,7 @@ EndstoneBlockType::EndstoneBlockType(const ::BlockType &block_type) : block_type
 
 BlockTypeId EndstoneBlockType::getId() const
 {
-    return block_type_.getName().getString();
+    return block_type_.getName().getStringView();
 }
 
 std::string EndstoneBlockType::getTranslationKey() const

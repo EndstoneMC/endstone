@@ -36,6 +36,6 @@ private:
     ContainerType container_type_;
     int ticks_since_last_cleanup_;
     Bedrock::PubSub::PublisherPtr<void(ContainerType), Bedrock::PubSub::ThreadModel::SingleThreaded>
-        container_type_subscriber_;
+        container_type_subscribers_;
 };
 static_assert(sizeof(BaseContainerMenu) == 88);

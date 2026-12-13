@@ -14,6 +14,10 @@
 
 #include "bedrock/world/actor/actor.h"
 
+#include <cmath>
+#include <limits>
+#include <utility>
+
 #include "bedrock/entity/components/actor_definition_identifier_component.h"
 #include "bedrock/entity/components/actor_equipment_component.h"
 #include "bedrock/entity/components/actor_game_type_component.h"
@@ -45,6 +49,22 @@
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "bedrock/world/level/level.h"
 
+namespace {
+int clampAttributeToInt(float value)
+{
+    if (value <= 0.0f) {
+        return 0;
+    }
+    if (value >= 2147483648.0f) {
+        return std::numeric_limits<int>::max();
+    }
+    if (std::isnan(value)) {
+        return std::numeric_limits<int>::min() + 1;
+    }
+    return static_cast<int>(std::ceil(value));
+}
+}  // namespace
+
 bool Actor::getStatusFlag(ActorFlags flag) const
 {
     return SynchedActorDataAccess::getActorFlag(entity_context_, flag);
@@ -62,7 +82,7 @@ bool Actor::isType(ActorType type) const
 
 bool Actor::hasType(ActorType types) const
 {
-    if (static_cast<std::underlying_type_t<ActorType>>(types & ActorType::TypeMask)) {
+    if (std::to_underlying(types & ActorType::TypeMask)) {
         return types == getEntityTypeId();
     }
     return (types & getEntityTypeId()) == types;
@@ -191,18 +211,18 @@ void Actor::setPosDelta(const Vec3 &pos_delta)
 
 Vec2 const &Actor::getRotation() const
 {
-    return built_in_components_.actor_rotation_component->rotation_degree;
+    return built_in_components_.actor_rotation_component->rot;
 }
 
 const Vec2 &Actor::getRotationPrev() const
 {
-    return built_in_components_.actor_rotation_component->rotation_degree_previous;
+    return built_in_components_.actor_rotation_component->rot_prev;
 }
 
 void Actor::setRotationWrapped(const Vec2 &rot)
 {
-    RotationUtility::setRot(rot, built_in_components_.actor_rotation_component->rotation_degree,
-                            built_in_components_.actor_rotation_component->rotation_degree_previous);
+    RotationUtility::setRot(rot, built_in_components_.actor_rotation_component->rot,
+                            built_in_components_.actor_rotation_component->rot_prev);
 }
 
 AABB const &Actor::getAABB() const
@@ -220,14 +240,14 @@ ActorRuntimeID Actor::getRuntimeID() const
     return tryGetComponent<RuntimeIDComponent>()->runtime_id;
 }
 
-ActorUniqueID Actor::getOrCreateUniqueID() const
+const ActorUniqueID &Actor::getOrCreateUniqueID() const
 {
     auto component = getPersistentComponent<ActorUniqueIDComponent const>();
-    if (component->unique_id.raw_id != -1) {
-        return component->unique_id;
+    if (component->actor_unique_id.raw_id != -1) {
+        return component->actor_unique_id;
     }
     auto unique_id = level_->getNewUniqueID();
-    return entity_context_.getOrAddComponent<ActorUniqueIDComponent>(unique_id).unique_id;
+    return entity_context_.getOrAddComponent<ActorUniqueIDComponent>(unique_id).actor_unique_id;
 }
 
 Actor *Actor::getVehicle() const
@@ -266,7 +286,12 @@ float Actor::getLastHurtDamage() const
     return last_hurt_;
 }
 
-Actor *Actor::tryGetFromEntity(EntityContext const &entity, bool include_removed)
+Actor *Actor::tryGetFromEntity(EntityContext &entity, bool include_removed)
+{
+    return const_cast<Actor *>(tryGetFromEntity(std::as_const(entity), include_removed));
+}
+
+const Actor *Actor::tryGetFromEntity(EntityContext const &entity, bool include_removed)
 {
     auto *component = entity.tryGetComponent<ActorOwnerComponent>();
     if (!component) {
@@ -297,18 +322,20 @@ void Actor::_setDimensionTransitionComponent(DimensionType from_id, DimensionTyp
 {
     auto axis = PortalAxis::Unknown;
     if ((from_id == VanillaDimensions::Nether || to_id == VanillaDimensions::Nether) &&
-        from_id != VanillaDimensions::TheEnd) {
+        to_id != VanillaDimensions::TheEnd) {
         const auto component = getPersistentComponent<PortalCooldownDurationComponent>();
         component->current_portal_cooldown_ticks = portal_cooldown;
         if (component->portal_block_pos != BlockPos::MAX) {
             const auto &portal = getDimensionBlockSource().getBlock(component->portal_block_pos);
             axis = portal.getState<PortalAxis>(VanillaStateIds::PortalAxis);
+            component->portal_block_pos = BlockPos::MAX;
         }
     }
     auto &component = entity_context_.getOrAddComponent<DimensionTransitionComponent>();
     component.portal_entrance_position = getPosition();
+    component.portal_entrance_dimension = from_id;
     component.portal_entrance_axis = axis;
-    component.existing_target_position.reset();
+    component.exisiting_target_position.reset();
 }
 
 // void Actor::_setHeightOffset(float offset)
@@ -331,7 +358,7 @@ bool Actor::isJumping() const
     return MobJump::isJumping(entity_context_);
 }
 
-std::vector<std::string> Actor::getTags() const
+const std::vector<std::string> Actor::getTags() const
 {
     auto *component = tryGetComponent<TagsComponent<IDType<LevelTagSetIDType>>>();
     if (!component) {
@@ -373,9 +400,12 @@ bool Actor::removeTag(const std::string &tag)
 int Actor::getHealth() const
 {
     if (const auto *component = entity_context_.tryGetComponent<AttributesComponent>(); component) {
-        const auto &instance = component->attributes.getInstance("minecraft:health");
-        const auto current_value = instance->getCurrentValue();
-        return static_cast<int>(std::ceilf(current_value));
+        const auto *instance = component->attributes.getInstance("minecraft:health");
+        if (!instance) {
+            // Endstone: throws on a missing minecraft:health, an invariant worth surfacing
+            throw std::runtime_error("Attribute not found by name: minecraft:health");
+        }
+        return clampAttributeToInt(instance->getCurrentValue());
     }
     return 0;
 }
@@ -383,9 +413,12 @@ int Actor::getHealth() const
 int Actor::getMaxHealth() const
 {
     if (const auto *component = entity_context_.tryGetComponent<AttributesComponent>(); component) {
-        const auto &instance = component->attributes.getInstance("minecraft:health");
-        const auto current_value = instance->getMaxValue();
-        return static_cast<int>(std::ceilf(current_value));
+        const auto *instance = component->attributes.getInstance("minecraft:health");
+        if (!instance) {
+            // Endstone: throws on a missing minecraft:health, an invariant worth surfacing
+            throw std::runtime_error("Attribute not found by name: minecraft:health");
+        }
+        return clampAttributeToInt(instance->getMaxValue());
     }
     return 0;
 }
@@ -403,6 +436,7 @@ const std::string &Actor::getNameTag() const
 void Actor::setNameTag(const std::string &name)
 {
     entity_data.set(static_cast<SynchedActorData::ID>(ActorDataIDs::NAME), name);
+    filtered_name_tag_.clear();
     name_tag_hash = HashedString(name).getHash();
 }
 
@@ -454,7 +488,7 @@ const EntityContext &Actor::getEntity() const
     return entity_context_;
 }
 
-WeakRef<EntityContext> Actor::getWeakEntity() const
+const WeakRef<EntityContext> Actor::getWeakEntity() const
 {
     return entity_context_.getWeakRef();
 }
@@ -468,7 +502,7 @@ const ItemStack &Actor::getOffhandSlot() const
 const ItemStack &Actor::getArmor(ArmorSlot slot) const
 {
     auto component = getPersistentComponent<ActorEquipmentComponent>();
-    return component->armor->getItem(static_cast<int>(slot));
+    return component->armor->getItem(std::to_underlying(slot));
 }
 
 bool Actor::isCreative() const

@@ -20,6 +20,11 @@ namespace endstone {
 
 /**
  * @brief Called when a player is about to teleport because it is in contact with a portal.
+ *
+ * For a nether portal, PlayerMoveEvent::getTo() is initially just the starting point for the search for a portal to
+ * teleport to. It will initially just be PlayerMoveEvent::getFrom() scaled for dimension scaling.
+ *
+ * For an end portal, PlayerMoveEvent::getTo() will initially be the exact destination.
  */
 class PlayerPortalEvent : public PlayerTeleportEvent {
 public:

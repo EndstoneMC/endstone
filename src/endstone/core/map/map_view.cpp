@@ -1,6 +1,7 @@
 
 #include <ranges>
 #include <unordered_map>
+#include <utility>
 // Copyright (c) 2024, The Endstone Project. (https://endstone.dev) All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,6 +16,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "bedrock/world/item/map_constants.h"
 #include "endstone/core/map/map_canvas.h"
 #include "endstone/core/map/map_renderer.h"
 #include "endstone/core/map/map_view.h"
@@ -87,7 +89,7 @@ Dimension *EndstoneMapView::getDimension() const
 
 void EndstoneMapView::setDimension(const Dimension &dimension)
 {
-    getHandle().setDimensionId({static_cast<int>(dimension.getType())});
+    getHandle().setDimensionId({std::to_underlying(dimension.getType())});
 }
 
 std::vector<std::shared_ptr<MapRenderer>> EndstoneMapView::getRenderers() const
@@ -100,7 +102,7 @@ void EndstoneMapView::addRenderer(std::shared_ptr<MapRenderer> renderer)
     auto it = std::ranges::find_if(renderers_, [&](const auto &r) { return renderer == r; });
     if (it == renderers_.end()) {
         renderers_.emplace_back(renderer);
-        canvases_[renderer] = std::unordered_map<std::uint64_t, std::unique_ptr<EndstoneMapCanvas>>();
+        canvases_[renderer] = std::unordered_map<std::uint64_t, std::shared_ptr<EndstoneMapCanvas>>();
         renderer->initialize(*this);
     }
 }
@@ -110,6 +112,13 @@ bool EndstoneMapView::removeRenderer(const std::shared_ptr<MapRenderer> &rendere
     auto it = std::ranges::find_if(renderers_, [&](const auto &r) { return renderer == r; });
     if (it != renderers_.end()) {
         renderers_.erase(it);
+        for (const auto &[id, canvas] : canvases_.at(renderer)) {
+            for (auto x = 0; x < MapConstants::MAP_SIZE; ++x) {
+                for (auto y = 0; y < MapConstants::MAP_SIZE; ++y) {
+                    canvas->setPixel(x, y, 0);
+                }
+            }
+        }
         canvases_.erase(renderer);
         return true;
     }
@@ -156,11 +165,18 @@ const RenderData &EndstoneMapView::render(EndstonePlayer &player)
     std::ranges::fill(render.buffer, 0);
     render.cursors.clear();
 
-    for (const auto &renderer : renderers_) {
-        auto &canvas = *canvases_.at(renderer)
-                            .emplace(renderer->isContextual() ? player.getId() : ActorUniqueID::INVALID_ID.raw_id,
-                                     std::make_unique<EndstoneMapCanvas>(*this))
-                            .first->second;
+    const auto renderers = renderers_;
+    for (const auto &renderer : renderers) {
+        const auto it = canvases_.find(renderer);
+        if (it == canvases_.end()) {
+            continue;
+        }
+        const auto canvas_ptr =
+            it->second
+                .emplace(renderer->isContextual() ? player.getId() : ActorUniqueID::INVALID_ID.raw_id,
+                         std::make_shared<EndstoneMapCanvas>(*this))
+                .first->second;
+        auto &canvas = *canvas_ptr;
 
         canvas.setBase(render.buffer);
         try {

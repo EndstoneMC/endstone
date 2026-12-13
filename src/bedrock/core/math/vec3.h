@@ -30,9 +30,9 @@ public:
 
     constexpr Vec3 operator-(const Vec3 &other) const { return {x - other.x, y - other.y, z - other.z}; }
 
-    constexpr Vec3 operator*(const Vec3 &other) const { return {x * other.x, y * other.y, z * other.z}; }
+    constexpr float operator*(const Vec3 &other) const { return x * other.x + y * other.y + z * other.z; }
 
-    constexpr Vec3 operator/(const Vec3 &other) const { return {x / other.x, y / other.y, z / other.z}; }
+    constexpr Vec3 operator/(float k) const { return {x / k, y / k, z / k}; }
 
     constexpr Vec3 &operator+=(const Vec3 &other)
     {

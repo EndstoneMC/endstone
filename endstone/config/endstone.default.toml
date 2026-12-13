@@ -7,13 +7,48 @@ log = true
 # Allow clients to use their own packs when texturepack-required is true.
 # Has no effect if texturepack-required is false.
 allow-client-packs = false
+# Milliseconds a client must wait before connecting again from the same address.
+# Loopback addresses are exempt, and a value of 0 or less disables it.
+# While it is enabled, one address may have at most 3 connections still logging in.
+# It is also disabled while endgate is enabled, as every player shares endgate's address.
+# Set it to 0 behind any other proxy.
+connection-throttle = 4000
 
-[network]
-# Whether to also listen on IPv6, using the server-portv6 from server.properties.
-# Disabled by default: the server exits when it cannot bind that port, and many
-# hosts and containers have no IPv6 at all.
-ipv6 = false
+[proxies.endgate]
+# Only accept players who join through endgate.
+enabled = false
+# The file holding endgate's forwarding key, copied from keys/forwarding_key.pem in endgate's folder.
+forwarding-key-file = "keys/forwarding_key.pem"
 
-# STUN servers used to discover this server's public address.
-# Only used when transport is nethernet.
-stun-servers = ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"]
+[packet-limiter]
+# The message shown to a client that is kicked for sending too many packets.
+kick-message = "Kicked for exceeding packet rate limit"
+# Kicks a client whose packets per second, averaged over interval seconds, reach max-packet-rate.
+# Every packet counts here, including those with an override below. A value of 0 or less disables it.
+all-packets = { interval = 7.0, max-packet-rate = 500.0 }
+# Kicks a client whose bytes per second after decompression, averaged over all-packets' interval, reach this value.
+# Protects against compression bombs. A value of 0 or less, or an all-packets interval of 0, disables it.
+decompressed-bytes-per-second = 5242880
+
+# Limits for single packets by packet id, as in PacketReceiveEvent. Their action is KICK to kick the client
+# or DROP to discard the excess packets.
+# Turn an override off by setting its interval or max-packet-rate to 0, as deleting it brings it back.
+[packet-limiter.overrides]
+# Login: a second Login within an hour kicks the client.
+1 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# ClientToServerHandshake: a second one within an hour kicks the client.
+4 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# Disconnect: a second one within 10 seconds kicks the client.
+5 = { interval = 10.0, max-packet-rate = 0.2, action = "KICK" }
+# ResourcePackClientResponse: 10 within 10 seconds kick the client.
+8 = { interval = 10.0, max-packet-rate = 1.0, action = "KICK" }
+# ClientCacheStatus: a second one within an hour kicks the client.
+129 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# RequestNetworkSettings: a second one within an hour kicks the client.
+193 = { interval = 3600.0, max-packet-rate = 0.0005, action = "KICK" }
+# CommandRequest.
+77 = { interval = 1.0, max-packet-rate = 20.0, action = "DROP" }
+# NetworkStackLatency.
+115 = { interval = 4.0, max-packet-rate = 5.0, action = "DROP" }
+# ResourcePackChunkRequest: allows a large pack to download.
+84 = { interval = 100.0, max-packet-rate = 100.0, action = "KICK" }

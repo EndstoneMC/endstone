@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <utility>
+
 enum class ActorType : int {
     Undefined = 1,
     TypeMask = 0x000000ff,
@@ -182,6 +184,5 @@ enum class ActorType : int {
 
 constexpr ActorType operator&(const ActorType lhs, const ActorType rhs)
 {
-    return static_cast<ActorType>(static_cast<std::underlying_type_t<ActorType>>(lhs) &
-                                  static_cast<std::underlying_type_t<ActorType>>(rhs));
+    return static_cast<ActorType>(std::to_underlying(lhs) & std::to_underlying(rhs));
 }

@@ -158,6 +158,7 @@ enum class ActorDataIDs : uint8_t {
     RESERVED_139 = 139,
     NAMEPLATE_RENDER_DISTANCE_MAX = 140,
     INTERACTION_RESULT = 141,
-    Count = 142,
+    LAST_COMMAND_OUTPUT_IS_RAW_MESSAGE = 142,
+    Count = 143,
 };
 // NOLINTEND(*-identifier-naming)

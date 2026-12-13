@@ -15,32 +15,38 @@
 #include "endstone/core/server.h"
 
 #include <algorithm>
+#include <atomic>
+#include <cctype>
+#include <charconv>
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <format>
 #include <fstream>
 #include <iostream>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <ranges>
 #include <regex>
 #include <sstream>
+#include <system_error>
 #include <thread>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 #include <boost/algorithm/string.hpp>
 #include <entt/locator/locator.hpp>
 #include <pybind11/pybind11.h>
 #include <toml++/toml.h>
 
-#include "bedrock/deps/nethernet/http_signaling_server.h"
 #include "bedrock/deps/nethernet/simple_network_interface_impl.h"
 #include "bedrock/network/nethernet_connector.h"
 #include "bedrock/network/packet/remove_objective_packet.h"
 #include "bedrock/network/server_network_handler.h"
+#include "bedrock/network/server_network_handler_dependencies.h"
 #include "bedrock/platform/threading/assigned_thread.h"
-#include "bedrock/server/dedicated_server.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/server/server_map_data_manager.h"
 #include "bedrock/shared_constants.h"
@@ -51,12 +57,14 @@
 #include "endstone/command/plugin_command.h"
 #include "endstone/core/ban/ip_ban_list.h"
 #include "endstone/core/ban/player_ban_list.h"
+#include "endstone/core/base64.h"
 #include "endstone/core/block/block_data.h"
 #include "endstone/core/block/block_type.h"
 #include "endstone/core/boss/boss_bar.h"
 #include "endstone/core/command/command_map.h"
 #include "endstone/core/command/console_command_sender.h"
 #include "endstone/core/enchantments/enchantment.h"
+#include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_factory.h"
 #include "endstone/core/inventory/item_type.h"
 #include "endstone/core/level/chunk.h"
@@ -66,7 +74,7 @@
 #include "endstone/core/map/map_view.h"
 #include "endstone/core/message.h"
 #include "endstone/core/metrics.h"
-#include "endstone/core/network/stun_client.h"
+#include "endstone/core/network/http_signaling_server.h"
 #include "endstone/core/permissions/default_permissions.h"
 #include "endstone/core/player.h"
 #include "endstone/core/plugin/cpp_plugin_loader.h"
@@ -80,7 +88,6 @@
 #include "endstone/event/server/map_initialize_event.h"
 #include "endstone/event/server/server_load_event.h"
 #include "endstone/plugin/plugin.h"
-#include "endstone/runtime/runtime.h"
 #include "endstone/util/format.h"
 
 namespace fs = std::filesystem;
@@ -137,6 +144,8 @@ std::string readContentKey(const ResourceLocation &location, Logger &logger)
 }
 }  // namespace
 
+std::atomic<bool> EndstoneServer::running_{true};
+
 EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
 {
     EndstoneServer::getLogger().info("{}This server is running {} version: {} (Minecraft: {})",
@@ -166,7 +175,7 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
                 &existing->asPluginCommand()->getPlugin() == &plugin) {
                 continue;
             }
-            command_map_->registerCommand(std::make_shared<PluginCommand>(command, plugin));
+            command_map_->registerCommand<PluginCommand>(command, plugin);
         }
     });
     start_time_ = std::chrono::system_clock::now();
@@ -175,25 +184,68 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
         toml::table tbl = toml::parse_file("endstone.toml");
         log_commands_ = tbl.at_path("commands.log").value_or(true);
         allow_client_packs_ = tbl.at_path("settings.allow-client-packs").value_or(false);
-        if (const auto *servers = tbl.at_path("network.stun-servers").as_array()) {
-            for (const auto &node : *servers) {
-                auto uri = node.value_or(std::string{});
-                if (uri.empty()) {
-                    continue;
+        endgate_enabled_ = tbl.at_path("proxies.endgate.enabled").value_or(false);
+        connection_throttle_ = tbl.at_path("settings.connection-throttle").value_or(connection_throttle_);
+        endgate_forwarding_key_file_ =
+            tbl.at_path("proxies.endgate.forwarding-key-file").value_or(endgate_forwarding_key_file_);
+
+        const auto parse_limit = [this](const toml::node &node, const std::string &name) -> std::optional<PacketLimit> {
+            const auto *limit = node.as_table();
+            const auto interval = limit ? (*limit)["interval"].value<double>() : std::nullopt;
+            const auto rate = limit ? (*limit)["max-packet-rate"].value<double>() : std::nullopt;
+            auto action = limit ? (*limit)["action"].value_or(std::string{"KICK"}) : std::string{};
+            std::ranges::transform(action, action.begin(), [](unsigned char c) { return std::toupper(c); });
+            if (!interval || !rate || !std::isfinite(*interval) || !std::isfinite(*rate) || *interval > 1.0e9 ||
+                (action != "KICK" && action != "DROP")) {
+                getLogger().error("Ignoring packet-limiter {}: it needs a finite interval of at most 1e9 seconds, a "
+                                  "finite max-packet-rate and an action of KICK or DROP.",
+                                  name);
+                return std::nullopt;
+            }
+            return PacketLimit{*interval, *rate, action == "KICK"};
+        };
+
+        if (const auto *limiter = tbl["packet-limiter"].as_table()) {
+            packet_limiter_.kick_message = (*limiter)["kick-message"].value_or(packet_limiter_.kick_message);
+            if (const auto *all = (*limiter)["all-packets"].as_table()) {
+                if (const auto limit = parse_limit(*all, "all-packets")) {
+                    packet_limiter_.all_packets = {limit->interval, limit->max_packet_rate, true};
                 }
-                if (!isValidStunServer(uri)) {
-                    EndstoneServer::getLogger().error("Ignoring STUN server '{}': expected [stun:]host[:port].", uri);
-                    continue;
+            }
+            if (const auto *bytes = (*limiter)["decompressed-bytes-per-second"].node()) {
+                if (const auto value = bytes->value<double>(); value && std::isfinite(*value)) {
+                    packet_limiter_.decompressed_bytes_per_second = *value;
                 }
-                stun_servers_.push_back(std::move(uri));
+                else {
+                    getLogger().error(
+                        "Ignoring packet-limiter decompressed-bytes-per-second: it needs a finite number.");
+                }
+            }
+            if (const auto *overrides = (*limiter)["overrides"].as_table()) {
+                packet_limiter_.overrides.clear();
+                for (const auto &[key, value] : *overrides) {
+                    int packet_id = 0;
+                    const auto name = std::string{key.str()};
+                    const auto *end = name.data() + name.size();
+                    if (const auto [ptr, ec] = std::from_chars(name.data(), end, packet_id);
+                        ec != std::errc{} || ptr != end) {
+                        getLogger().error("Ignoring packet-limiter override {}: it is not a packet id.", name);
+                    }
+                    else if (const auto limit = parse_limit(value, name)) {
+                        packet_limiter_.overrides[packet_id] = *limit;
+                    }
+                }
             }
         }
     }
     catch (const toml::parse_error &err) {
         EndstoneServer::getLogger().error("Failed to parse config file: {}", err.what());
+        config_invalid_ = std::filesystem::exists("endstone.toml");
     }
 
-    loadPlugins();
+    if (!config_invalid_) {
+        loadPlugins();
+    }
 }
 
 EndstoneServer::~EndstoneServer() = default;
@@ -206,25 +258,41 @@ void EndstoneServer::init(ServerInstance &server_instance)
     server_instance_ = &server_instance;
     command_sender_ = std::make_shared<EndstoneConsoleCommandSender>();
     command_sender_->recalculatePermissions();
-    enablePlugins(PluginLoadOrder::Startup);
-}
-
-// #blameMojang - MCPE-240610: BDS skips the server advertisement when the level's LANBroadcast flag is off,
-// leaving RakNet's offline ping response empty. Clients refuse to start the handshake without a valid pong.
-void EndstoneServer::fixServerAnnouncement()
-{
-    const auto handler = getServer().getMinecraft()->getServerNetworkHandler();
-    if (!handler || isUsingNetherNet() || !handler->server_name_.empty()) {
+    if (config_invalid_) {
+        EndstoneServer::getLogger().error("endstone.toml could not be parsed. Fix it and start the server again. "
+                                          "Stopping the server.");
+        shutdown();
         return;
     }
-
-    auto server_name = getServer().server_name_;
-    if (server_name.empty()) {
-        server_name = "Endstone Server";
+    enablePlugins(PluginLoadOrder::Startup);
+    if (endgate_enabled_) {
+        std::ifstream file(endgate_forwarding_key_file_);
+        std::string key;
+        for (std::string line; std::getline(file, line);) {
+            boost::algorithm::trim(line);
+            if (!line.starts_with("-----")) {
+                key += line;
+            }
+        }
+        constexpr std::string_view p384_spki_prefix(
+            "\x30\x76\x30\x10\x06\x07\x2A\x86\x48\xCE\x3D\x02\x01\x06\x05\x2B\x81\x04\x00\x22\x03\x62\x00\x04", 24);
+        const auto der = base64_decode<std::string>(key);
+        if (!file.is_open()) {
+            EndstoneServer::getLogger().error("endgate is enabled, but no forwarding key was found at {0}. Copy "
+                                              "keys/forwarding_key.pem from endgate to {0}. Stopping the server.",
+                                              endgate_forwarding_key_file_);
+            shutdown();
+        }
+        else if (!der || der->size() != 120 || !der->starts_with(p384_spki_prefix)) {
+            EndstoneServer::getLogger().error("endgate is enabled, but {0} is not a P-384 public key. Copy "
+                                              "keys/forwarding_key.pem from endgate to {0} again. Stopping the server.",
+                                              endgate_forwarding_key_file_);
+            shutdown();
+        }
+        else {
+            endgate_forwarding_key_ = key;
+        }
     }
-
-    handler->server_name_ = server_name;
-    handler->updateServerAnnouncement();
 }
 
 void EndstoneServer::setLevel(::Level &level)
@@ -243,12 +311,15 @@ void EndstoneServer::setLevel(::Level &level)
     (void)dispatchCommand(getCommandSender(), "reloadpacketlimitconfig");
 
     // prevent BDS from sending these messages by default - we allow plugin to override these messages
-    auto &text_settings =
-        const_cast<ServerTextSettingsBitset &>(server_instance_->getServerTextSettings()->getEnabledServerTextEvents());
-    text_settings_ = text_settings;
-    text_settings.reset(static_cast<std::underlying_type_t<ServerTextEvent>>(ServerTextEvent::PlayerConnection));
-    text_settings.reset(static_cast<std::underlying_type_t<ServerTextEvent>>(ServerTextEvent::PlayerChangedSkin));
-    level._getPlayerDeathManager()->sender_.reset();  // player death
+    if (const auto &text_settings_owner =
+            server_instance_->getMinecraft()->getServerNetworkHandler()->impl_->dependencies.text_settings;
+        text_settings_owner) {
+        auto &text_settings = const_cast<ServerTextSettingsBitset &>(text_settings_owner->getEnabledServerTextEvents());
+        text_settings_ = text_settings;
+        text_settings.reset(std::to_underlying(ServerTextEvent::PlayerConnection));
+        text_settings.reset(std::to_underlying(ServerTextEvent::PlayerChangedSkin));
+    }
+    level._getPlayerDeathManager()->packet_sender_.reset();  // player death
 
     // #blameMojang - MapItemSavedData tracks players for map updates but never cleans up on disconnect.
     // Each stale tracker pins a 256x256 chunk area in memory. Players come and go, memory only goes up.
@@ -296,15 +367,9 @@ void EndstoneServer::setLevel(::Level &level)
                               },
                               Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
 
-    fixServerAnnouncement();
     enablePlugins(PluginLoadOrder::PostWorld);
     ServerLoadEvent event{ServerLoadEvent::LoadType::Startup};
     getPluginManager().callEvent(event);
-
-    // start accepting input
-    runtime::stdin_restore();
-    auto *server = entt::locator<DedicatedServer *>::value();
-    server->console_input_reader_->startEndstone();
 }
 
 void EndstoneServer::initRegistries()
@@ -338,11 +403,6 @@ bool EndstoneServer::getAllowClientPacks() const
     return allow_client_packs_;
 }
 
-const std::vector<std::string> &EndstoneServer::getStunServers() const
-{
-    return stun_servers_;
-}
-
 bool EndstoneServer::logCommands() const
 {
     return log_commands_;
@@ -350,8 +410,33 @@ bool EndstoneServer::logCommands() const
 
 bool EndstoneServer::isServerTextEnabled(ServerTextEvent event) const
 {
-    return text_settings_.getEnabledServerTextEvents().test(
-        static_cast<std::underlying_type_t<ServerTextEvent>>(event));
+    return text_settings_.getEnabledServerTextEvents().test(std::to_underlying(event));
+}
+
+bool EndstoneServer::isEndgateEnabled() const
+{
+    return endgate_enabled_;
+}
+
+const std::string &EndstoneServer::getEndgateForwardingKey() const
+{
+    return endgate_forwarding_key_;
+}
+
+const PacketLimiter &EndstoneServer::getPacketLimiter() const
+{
+    return packet_limiter_;
+}
+
+int EndstoneServer::getConnectionThrottle() const
+{
+    return endgate_enabled_ ? 0 : connection_throttle_;
+}
+
+std::optional<EndstoneServer::ServerListPing> EndstoneServer::getServerListPing() const
+{
+    std::scoped_lock lock(server_list_ping_lock_);
+    return server_list_ping_;
 }
 
 void EndstoneServer::loadResourcePacks()
@@ -399,7 +484,7 @@ void EndstoneServer::loadResourcePacks()
     for (auto &pack_instance : pack_instances) {
         const auto &manifest = pack_instance.getManifest();
         const bool encrypted = content_keys_.contains(manifest.getIdentity());
-        getLogger().info("Loading resource pack {} v{}{}", manifest.getName(),
+        getLogger().info("Loading resource pack {} v{}{}", manifest.getNameRaw(),
                          manifest.getIdentity().version.asString(),
                          encrypted ? ColorFormat::Green + " [encrypted]" : "");
         level_stack.stack.push_back(std::move(pack_instance));
@@ -551,6 +636,9 @@ EndstoneLevel *EndstoneServer::getEndstoneLevel() const
 std::vector<Player *> EndstoneServer::getOnlinePlayers() const
 {
     std::vector<Player *> result;
+    if (!level_) {
+        return result;
+    }
     level_->getHandle().forEachPlayer([&](const ::Player &player) {
         result.emplace_back(&player.getEndstoneActor<EndstonePlayer>());
         return true;
@@ -571,6 +659,9 @@ void EndstoneServer::setMaxPlayers(int max_players)
 
 Player *EndstoneServer::getPlayer(UUID id) const
 {
+    if (!level_) {
+        return nullptr;
+    }
     if (auto *player = level_->getHandle().getPlayer(EndstoneUUID::toMinecraft(id))) {
         return &player->getEndstoneActor<EndstonePlayer>();
     }
@@ -589,20 +680,12 @@ Player *EndstoneServer::getPlayer(std::string name) const
 
 int EndstoneServer::getPort() const
 {
-    if (isUsingNetherNet()) {
-        return getSignalingPort();
-    }
-    const auto port = getRemoteConnector().getIPv4Port();
-    return port == 0xffff ? 0 : port;
+    return getSignalingPort();
 }
 
 int EndstoneServer::getPortV6() const
 {
-    if (isUsingNetherNet()) {
-        return getSignalingPort();
-    }
-    const auto port = getRemoteConnector().getIPv6Port();
-    return port == 0xffff ? 0 : port;
+    return getSignalingPort();
 }
 
 bool EndstoneServer::getOnlineMode() const
@@ -612,9 +695,7 @@ bool EndstoneServer::getOnlineMode() const
 
 void EndstoneServer::shutdown()
 {
-    static_cast<EndstoneScheduler &>(getScheduler()).runTask([this]() {
-        server_instance_->getMinecraft()->requestServerShutdown();
-    });
+    halt();
 }
 
 void EndstoneServer::reload()
@@ -655,6 +736,9 @@ void EndstoneServer::reload()
 
 void EndstoneServer::reloadData()
 {
+    if (!level_) {
+        throw std::runtime_error("Level has not been loaded yet.");
+    }
     server_instance_->onRequestResourceReload();
     level_->getHandle().loadFunctionManager();
 }
@@ -705,6 +789,15 @@ bool EndstoneServer::isPrimaryThread() const
     return std::this_thread::get_id() == server_thread;
 }
 
+bool EndstoneServer::deferToServerThread(std::function<void()> task) const
+{
+    if (isPrimaryThread()) {
+        return false;
+    }
+    getEndstoneScheduler().runTask(std::move(task));
+    return true;
+}
+
 ItemFactory &EndstoneServer::getItemFactory() const
 {
     return EndstoneItemFactory::instance();
@@ -717,6 +810,9 @@ Scoreboard *EndstoneServer::getScoreboard() const
 
 std::shared_ptr<Scoreboard> EndstoneServer::createScoreboard()
 {
+    if (!level_) {
+        throw std::runtime_error("Level has not been loaded yet.");
+    }
     auto registry = CommandSoftEnumRegistry();
     auto board = std::make_unique<ServerScoreboard>(registry, nullptr, level_->getHandle().getGameplayUserManager());
     board->setPacketSender(level_->getHandle().getPacketSender());
@@ -826,6 +922,9 @@ IRegistry *EndstoneServer::_getRegistry(const std::string &type) const
 
 MapView *EndstoneServer::getMap(std::int64_t id) const
 {
+    if (!level_) {
+        return nullptr;
+    }
     const auto *saved_data = level_->getHandle().getMapSavedData(ActorUniqueID(id));
     if (!saved_data) {
         return nullptr;
@@ -904,11 +1003,21 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
     // A frame can run several ticks, so the previous one ends where this one starts
     endTick();
 
+    if (!isRunning()) {
+        stopServer();
+    }
     scheduler_->mainThreadHeartbeat(current_tick);
     tick_function();
     for (const auto &p : getOnlinePlayers()) {
         auto *player = static_cast<EndstonePlayer *>(p);
         player->checkOpStatus();
+    }
+    if (current_tick % SharedConstants::TicksPerSecond == 0) {
+        ServerListPing ping{getServer().server_name_, level_->getName(),
+                            EndstoneGameMode::fromMinecraft(level_->getHandle().getDefaultGameType()),
+                            static_cast<int>(getOnlinePlayers().size()), getMaxPlayers()};
+        std::scoped_lock lock(server_list_ping_lock_);
+        server_list_ping_ = std::move(ping);
     }
     tick_pending_ = true;
 }
@@ -929,6 +1038,25 @@ void EndstoneServer::endTick()
     tick_index_ = (tick_index_ + 1) % SharedConstants::TicksPerSecond;
 }
 
+bool EndstoneServer::isRunning()
+{
+    return running_;
+}
+
+void EndstoneServer::halt()
+{
+    running_ = false;
+}
+
+void EndstoneServer::stopServer()
+{
+    if (has_stopped_) {
+        return;
+    }
+    has_stopped_ = true;
+    server_instance_->getMinecraft()->requestServerShutdown();
+}
+
 ServerInstance &EndstoneServer::getServer() const
 {
     return *server_instance_;
@@ -937,11 +1065,6 @@ ServerInstance &EndstoneServer::getServer() const
 RemoteConnector &EndstoneServer::getRemoteConnector() const
 {
     return *getServer().getMinecraft()->getServerNetworkHandler()->network_.getRemoteConnector();
-}
-
-RakNetConnector &EndstoneServer::getRakNetConnector() const
-{
-    return static_cast<RakNetConnector &>(getRemoteConnector());
 }
 
 bool EndstoneServer::isUsingNetherNet() const
@@ -957,8 +1080,7 @@ std::uint16_t EndstoneServer::getSignalingPort() const
     if (!signaling) {
         return 0;
     }
-    const NetherNet::HttpServer &server = static_cast<const NetherNet::HttpSignalingServer &>(*signaling);
-    return server.port_;
+    return static_cast<const EndstoneHttpSignalingServer &>(*signaling).port();
 }
 
 EndstoneServer &EndstoneServer::getInstance()

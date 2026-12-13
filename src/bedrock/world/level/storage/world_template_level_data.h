@@ -14,6 +14,11 @@
 
 #pragma once
 
+#include "bedrock/core/resource/content_identity.h"
+#include "bedrock/core/resource/pack_id_version.h"
+#include "bedrock/nbt/compound_tag.h"
+#include "bedrock/resources/base_game_version.h"
+
 class WorldTemplateLevelData {
 public:
     WorldTemplateLevelData();

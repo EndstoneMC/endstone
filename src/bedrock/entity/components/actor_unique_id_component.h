@@ -17,5 +17,5 @@
 #include "bedrock/world/actor/actor.h"
 
 struct ActorUniqueIDComponent {
-    ActorUniqueID unique_id;
+    ActorUniqueID actor_unique_id;
 };

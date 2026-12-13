@@ -18,6 +18,7 @@
 #include "bedrock/world/actor/actor_sound_identifier.h"
 #include "bedrock/world/events/gameevents/game_event.h"
 #include "bedrock/world/level/block/block.h"
+#include "bedrock/world/level/block/block_change_context.h"
 #include "bedrock/world/level/block/states/vanilla_block_states.h"
 #include "bedrock/world/level/block_source.h"
 #include "bedrock/world/level/level.h"
@@ -25,7 +26,7 @@
 
 bool CampfireBlock::tryLightFire(BlockSource &region, const BlockPos &pos, Actor *source_actor)
 {
-    if (region.getBlock(pos).getMaterial().isType(MaterialType::Water)) {
+    if (region.getLiquidBlock(pos).getMaterial().isType(MaterialType::Water)) {
         return false;
     }
 
@@ -35,8 +36,9 @@ bool CampfireBlock::tryLightFire(BlockSource &region, const BlockPos &pos, Actor
     }
 
     auto after = block.setState<bool>(VanillaStateIds::Extinguished, false);
-    region.getLevel().broadcastSoundEvent(region, LevelSoundEvent::Ignite, pos, -1, ActorSoundIdentifier(), false, pos);
-    region.setBlock(pos, *after, UPDATE_ALL, nullptr, nullptr);
+    region.getLevel().broadcastSoundEvent(region, LevelSoundEvent::Ignite, pos, -1, ActorSoundIdentifier(), false,
+                                          std::nullopt);
+    region.setBlock(pos, *after, UPDATE_ALL, nullptr, BlockChangeContext{});
     region.postGameEvent(source_actor, GameEventRegistry::blockChange, pos, nullptr);
     return true;
 }

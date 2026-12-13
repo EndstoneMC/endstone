@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <utility>
+
 struct DepenetrationComponent {
     enum class Bit : int {
         IsAlwaysOneWayCollision = 0,
@@ -23,7 +25,7 @@ struct DepenetrationComponent {
         PushTowardsClosestSpace = 4,
         Count = 5,
     };
-    using Bitset = std::bitset<static_cast<std::underlying_type_t<Bit>>(Bit::Count)>;
+    using Bitset = std::bitset<std::to_underlying(Bit::Count)>;
     Bitset bits;
     Vec3 min_depenetration;
     std::vector<AABB> one_way_physics_blocks;

@@ -91,7 +91,7 @@ struct PlayerAuthInputPacketPayload {
         SneakReleasedRaw = 62,
         SneakPressedRaw = 63,
         SneakCurrentRaw = 64,
-        InternalUpdate = 65,
+        SwapOffhand = 65,
         INPUT_NUM = 66,
     };
 
@@ -107,7 +107,7 @@ struct PlayerAuthInputPacketPayload {
     Vec2 raw_move_vector;                                                          // +80
     std::bitset<INPUT_NUM> input_data;                                             // +88
     InputMode input_mode;                                                          // +104
-    ClientPlayMode player_mode;                                                    // +108
+    ClientPlayMode play_mode;
     NewInteractionModel new_interaction_model;                                     // +112
     PlayerInputTick client_tick;                                                   // +120
     std::unique_ptr<PackedItemUseLegacyInventoryTransaction> item_use_transaction; // +128

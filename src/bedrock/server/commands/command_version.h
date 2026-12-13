@@ -15,6 +15,7 @@
 #pragma once
 
 #include <cstdint>
+#include <utility>
 
 enum class CurrentCmdVersion : std::int32_t {
     ClonePartialBedBlockFix = 50,
@@ -23,12 +24,16 @@ enum class CurrentCmdVersion : std::int32_t {
     RedstoneCircuitStateChangeFix = 53,
     TimeCommandPreventNegativeTime = 54,
     TimeCommandClocksRelease = 55,
-    Latest = 55,
+    GameTestRunSetMultiTag = 56,
+    SameActorBlockReplacementRetainsItemsFix = 57,
+    Latest = 57,
 };
 
-struct CommandVersion {
+class CommandVersion {
+public:
+    inline static const int CurrentVersion = std::to_underlying(CurrentCmdVersion::Latest);
+
+    // Endstone: private -> public
     int from;
     int to;
-
-    inline static const int CurrentVersion = static_cast<int>(CurrentCmdVersion::Latest);
 };

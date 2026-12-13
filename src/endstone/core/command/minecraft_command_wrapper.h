@@ -25,6 +25,7 @@ public:
     explicit MinecraftCommandWrapper(MinecraftCommands &minecraft_commands,
                                      const CommandRegistry::Signature &minecraft_command);
     [[nodiscard]] bool execute(CommandSender &sender, const std::vector<std::string> &args) const override;
+    [[nodiscard]] bool dispatch(CommandSender &sender, const std::string &command_line) const;
 
     static std::unique_ptr<CommandOrigin> getCommandOrigin(CommandSender &sender);
 

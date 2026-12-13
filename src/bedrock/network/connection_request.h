@@ -26,7 +26,7 @@ public:
     [[nodiscard]] std::string getEduJoinerToHostNonce() const;
     // edu::Role getADRole() const;
     [[nodiscard]] bool isEduMode() const;
-    [[nodiscard]] bool isEditorMode() const;
+    [[nodiscard]] bool clientIsEditorCapable() const;
     [[nodiscard]] std::string getGameVersionString() const;
     [[nodiscard]] std::string getDeviceModel() const;
     [[nodiscard]] InputMode getDefaultInputMode() const;

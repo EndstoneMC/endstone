@@ -15,15 +15,12 @@
 #pragma once
 
 #ifdef _WIN32
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <netinet/in.h>
+#include <sys/socket.h>
 #endif
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#endif
-
-#include <RakNetTypes.h>
 
 #include <cstdint>
 #include <string>
@@ -32,9 +29,17 @@
 #include "bedrock/common_types.h"
 #include "bedrock/deps/nethernet/network_id.h"
 
+namespace RakNet {
+struct RakNetGUID {
+    std::uint64_t g;
+    std::uint16_t system_index;
+};
+}  // namespace RakNet
+
 class NetworkIdentifier {
 public:
-    enum class Type : std::uint32_t {
+    // Endstone: private -> public
+    enum class Type {
         RakNet = 0,
         Address = 1,
         Address6 = 2,

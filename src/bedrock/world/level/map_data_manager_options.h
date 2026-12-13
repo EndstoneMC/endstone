@@ -14,11 +14,13 @@
 
 #pragma once
 
+#include "bedrock/world/level/block_pos.h"
+
 class IMapDataManagerOptions {
 public:
     virtual ~IMapDataManagerOptions();
-    virtual bool isPremiumWorldTemplate() = 0;
-    virtual bool isLegacyLevel() = 0;
-    virtual bool hasMapsCenteredToOrigin() = 0;
-    virtual const BlockPos &getWorldCenter() = 0;
+    [[nodiscard]] virtual bool isPremiumWorldTemplate() const = 0;
+    [[nodiscard]] virtual bool isLegacyLevel() const = 0;
+    [[nodiscard]] virtual bool hasMapsCenteredToOrigin() const = 0;
+    [[nodiscard]] virtual const BlockPos &getWorldCenter() const = 0;
 };

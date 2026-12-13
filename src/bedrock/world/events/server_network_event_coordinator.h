@@ -20,5 +20,5 @@
 
 class ServerNetworkEventCoordinator : public EventCoordinator<ServerNetworkEventListener> {
 public:
-    std::unique_ptr<ServerNetworkEventHandler> server_network_event_handler;  // Endstone: private -> public
+    std::unique_ptr<ServerNetworkEventHandler> server_network_event_handler;  // Endstone: protected -> public
 };

@@ -17,9 +17,11 @@
 #include <memory>
 #include <string>
 #include <unordered_set>
+#include <vector>
 
 #include "bedrock/core/math/vec3.h"
 #include "bedrock/entity/gamerefs_entity/gamerefs_entity.h"
+#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/gameplayhandlers/coordinator_result.h"
 #include "bedrock/world/actor/actor_definition_identifier.h"
 #include "bedrock/world/events/block_source_handle.h"
@@ -29,18 +31,34 @@
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/dimension/dimension.h"
 
-struct ActorInsideBlockEvent {};
-struct ActorStandOnBlockEvent {};
+struct ActorInsideBlockEvent {
+    const WeakRef<EntityContext> actor;
+    const BlockType *const block;
+    const BlockPos pos;
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+};
+struct ActorStandOnBlockEvent {
+    const WeakRef<EntityContext> actor;
+    const BlockType *const block;
+    const BlockPos pos;
+};
 struct BlockPatternEvent {
     const ActorDefinitionIdentifier entity_type;
     const Vec3 pos;
     const WeakRef<EntityContext> entity;
     const std::shared_ptr<BlockSourceHandle> block_source_handle;
 };
-struct BlockRandomTickEvent {};
+struct BlockRandomTickEvent {
+    const BlockPos block_pos;
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+};
 struct BlockPatternPreEvent : BlockPatternEvent {};
 struct BlockPatternPostEvent : BlockPatternEvent {};
-struct ChestBlockTryPairEvent {};
+struct ChestBlockTryPairEvent {
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const Vec3 block_pos;
+    const Vec3 other_block_pos;
+};
 struct CraftUISetResultNameEvent {
     enum class BlockType : int {
         Anvil = 0,
@@ -54,12 +72,45 @@ struct PistonActionEvent {
     PistonState action_type;
     bool should_check_attached_blocks;
 };
-struct LeverActionEvent {};
-struct ButtonPushEvent {};
-struct PressurePlatePushEvent {};
-struct PressurePlatePopEvent {};
-struct TargetBlockHitEvent {};
-struct TripWireTripEvent {};
+struct LeverActionEvent {
+    std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const BlockPos lever_block_pos;
+    bool is_powered;
+    WeakEntityRef player_ref;
+};
+struct ButtonPushEvent {
+    std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const BlockPos button_block_pos;
+    WeakEntityRef source;
+};
+struct PressurePlatePushEvent {
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const BlockPos pressure_plate_block_pos;
+    const int previous_redstone_power;
+    const int redstone_power;
+    const WeakEntityRef source;
+};
+struct PressurePlatePopEvent {
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const BlockPos pressure_plate_block_pos;
+    const int previous_redstone_power;
+    const int redstone_power;
+};
+struct TargetBlockHitEvent {
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const BlockPos target_block_pos;
+    const Vec3 hit_vector;
+    const WeakEntityRef source;
+    const int previous_redstone_power;
+    const int redstone_power;
+};
+struct TripWireTripEvent {
+    TripWireTripEvent(std::shared_ptr<BlockSourceHandle>, BlockPos, bool, std::vector<WeakEntityRef>);  // Endstone
+    const std::shared_ptr<BlockSourceHandle> block_source_handle;
+    const BlockPos trip_wire_block_pos;
+    const bool is_powered;
+    const std::vector<WeakEntityRef> sources;
+};
 struct ExplosionStartedEvent {
     std::unordered_set<BlockPos> blocks;  // +0
     Dimension &dimension;                 // +40

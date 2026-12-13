@@ -24,3 +24,6 @@ sentry-native/*:tools.build:compiler_executables={"c": "cl", "cpp": "cl"}
 {% else %}
 tools.build:compiler_executables={"c": "clang", "cpp": "clang++"}
 {% endif %}
+
+[tool_requires]
+ninja/[*]

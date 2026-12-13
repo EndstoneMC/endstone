@@ -23,16 +23,14 @@ hooks into the BDS binary to expose a high-level Bukkit-like API for plugin deve
 
 **Windows:**
 
-- Clang 18+ (clang-cl) with the MSVC toolchain (Visual Studio 2022)
-- CMake
-- Ninja
+- clang-cl and lld-link (LLVM 18+, the "C++ Clang tools for Windows" Visual Studio component) with the MSVC toolchain, run from a Visual Studio developer prompt
+- CMake 3.29+
 - Conan 2.0+
 
 **Linux:**
 
 - Clang 18+ with libc++
-- CMake
-- Ninja
+- CMake 3.29+
 - Conan 2.0+
 
 ## Development Setup
@@ -105,7 +103,7 @@ pip install -U . -C build-dir=./build
 ### C++ Tests (GTest)
 
 ```bash
-ctest --preset conan-relwithdebinfo
+ctest --test-dir build/RelWithDebInfo --output-on-failure
 ```
 
 ### Python Tests
@@ -116,19 +114,9 @@ pytest
 
 ### Runtime Tests
 
-Runtime tests verify the API works correctly within a live Bedrock Dedicated Server. These tests are essential for validating functionality that depends on the server environment.
+Runtime tests check the API inside a live Bedrock Dedicated Server. They live in `tests/suite`, a plugin that runs pytest in the server once it starts: each test runs on the server thread, and a test client joins over the network to check what a player sees.
 
-**Install the test plugin:**
-
-```bash
-pip install -e tests/plugin
-```
-
-**Run runtime tests:**
-
-1. Start a Bedrock Dedicated Server with Endstone
-2. The `endstone_test` plugin will load automatically
-3. Run `/test` in-game or from the console to execute the test suite
+Maintainers run the full suite on Windows and Linux before each release. When your change needs a live server to prove, add or update its tests in `tests/suite` and say in the PR which ones you ran. The `test` skill, `.claude/skills/test/SKILL.md`, gives the steps to prepare a server and run the suite.
 
 Before submitting a PR, please ensure:
 
@@ -146,7 +134,7 @@ relinks, so they can never go stale, and any failure fails the build.
 Nothing to run by hand. After changing a binding, build as usual and commit whatever appears in `git status`:
 
 ```bash
-cmake --build --preset conan-release
+cmake --build --preset conan-relwithdebinfo
 git status                 # the regenerated .pyi / __init__.py
 ```
 
@@ -246,7 +234,7 @@ endstone/
 ├── endstone/                  # Python package (CLI, plugin loader, metrics)
 ├── tests/                     # Test files
 │   ├── bedrock/              # C++ tests for bedrock layer
-│   ├── plugin/               # Runtime test plugin (pip install -e tests/plugin)
+│   ├── suite/                # Runtime tests: a plugin that runs pytest inside BDS
 │   ├── *.cpp                 # C++ unit tests
 │   └── *.py                  # Python unit tests
 └── conanfile.py              # Dependency management

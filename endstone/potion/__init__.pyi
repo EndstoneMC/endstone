@@ -58,3 +58,5 @@ class PotionType:
     WEAVING = "minecraft:potion_type:weaving"
     OOZING = "minecraft:potion_type:oozing"
     INFESTED = "minecraft:potion_type:infested"
+    FREEZING = "minecraft:potion_type:freezing"
+    LONG_FREEZING = "minecraft:potion_type:long_freezing"

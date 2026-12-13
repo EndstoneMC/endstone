@@ -15,8 +15,10 @@
 #pragma once
 
 #include <memory>
+#include <thread>
 
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/shared_types/height.h"
 #include "bedrock/world/actor/actor_types.h"
 #include "bedrock/world/events/gameevents/game_event.h"
@@ -37,8 +39,8 @@ class ILevel;
 class Level;
 class Material;
 
-using ActorSpan = gsl::span<gsl::not_null<Actor *>>;
-using ConstActorSpan = gsl::span<gsl::not_null<const Actor *>>;
+using ActorSpan = brstd::span<gsl::not_null<Actor *>>;
+using ConstActorSpan = brstd::span<gsl::not_null<const Actor *>>;
 using GetBlockFunction = std::function<const Block &(const BlockPos &)>;
 
 class IConstBlockSource {
@@ -66,6 +68,8 @@ public:
     virtual void fetchAABBs(std::vector<AABB> &, AABB const &, bool) const = 0;
     virtual void fetchCollisionShapes(std::vector<AABB> &, AABB const &, bool,
                                       optional_ref<GetCollisionShapeInterface const>, std::vector<AABB> *) const = 0;
+    virtual bool hasCollisionShapes(AABB const &, bool, optional_ref<GetCollisionShapeInterface const>,
+                                    std::vector<AABB> *) const = 0;
     virtual void fetchCollisionShapesAndBlocks(std::vector<BlockSourceVisitor::CollisionShape> &, AABB const &, bool,
                                                optional_ref<GetCollisionShapeInterface const>,
                                                std::vector<AABB> *) const = 0;
@@ -142,4 +146,11 @@ public:
 
     [[nodiscard]] bool isEmptyBlock(const BlockPos &pos) const;
     [[nodiscard]] const Biome &getBiome(const BlockPos &) const;
+    [[nodiscard]] bool getPublicSource() const { return public_source_; }
+
+private:
+    const std::thread::id owner_thread_id_;
+    const bool allow_unpopulated_chunks_;
+    const bool public_source_;
+    // ...
 };

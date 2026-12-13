@@ -17,7 +17,7 @@
 #include <memory>
 #include <vector>
 
-#include "bedrock/core/utility/buffer_span.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/world/actor/actor_unique_id.h"
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/dimension/dimension_type.h"
@@ -80,13 +80,13 @@ public:
     void setAllPixelsDirty();
     bool setPixel(uint32_t, uint32_t, uint32_t);
     [[nodiscard]] bool isChunkAllEmpty(ChunkBounds) const;
-    void setMapSection(buffer_span<unsigned int>, ChunkBounds);
+    void setMapSection(brstd::span<const unsigned int>, ChunkBounds);
     [[nodiscard]] ActorUniqueID getMapId() const;
     std::shared_ptr<MapItemTrackedActor> getTrackedMapEntity(Actor &);
     std::shared_ptr<MapItemTrackedActor> getTrackedMapEntity(const BlockPos &, BlockSource &);
     void replaceDecorations(std::vector<std::shared_ptr<MapDecoration>>,
                             const std::vector<MapItemTrackedActor::UniqueId> &);
-    void replacePixels(buffer_span<unsigned int>, uint32_t, uint32_t, uint32_t, uint32_t);
+    void replacePixels(brstd::span<const unsigned int>, uint32_t, uint32_t, uint32_t, uint32_t);
     void addDecoration(const MapItemTrackedActor::UniqueId &, const std::shared_ptr<MapDecoration> &);
     static bool pointInMapBounds(float, float);
     [[nodiscard]] ActorUniqueID getParentMapId() const;
@@ -97,7 +97,7 @@ public:
     void _setPreviewIncomplete(bool);
     void setPixelDataClean();
     [[nodiscard]] bool isPixelDataDirty() const;
-    [[nodiscard]] buffer_span<unsigned int> getPixels() const;
+    [[nodiscard]] brstd::span<const unsigned int> getPixels() const;
     std::vector<ClientTerrainPixel> &getClientPixels();
     void copyMapData(const MapItemSavedData &);
     static AABB getMapWorldBounds(const BlockPos &, int, int);

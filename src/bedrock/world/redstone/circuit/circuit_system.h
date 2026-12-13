@@ -32,9 +32,5 @@ public:
 private:
     bool lock_graph_;
     CircuitSceneGraph scene_graph_;
-    // struct LevelChunkTracking {
-    //     BlockPos chunk_pos;
-    // };
-    // std::vector<LevelChunkTracking> added_level_chunk_;
-    // bool has_been_evaluated_;
+    // ...
 };

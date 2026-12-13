@@ -14,10 +14,17 @@
 
 #pragma once
 
+#include <cstdint>
+#include <memory>
 #include <optional>
+#include <string>
 
-#include "bedrock/forward.h"
 #include "bedrock/certificates/web_key.h"
+#include "bedrock/deps/json/value.h"
+#include "bedrock/forward.h"
+#include "bedrock/network/disconnection_request_info.h"
+#include "bedrock/network/network_identifier.h"
+#include "bedrock/network/network_peer.h"
 #include "bedrock/network/network_system_toggles.h"
 
 class Connector {

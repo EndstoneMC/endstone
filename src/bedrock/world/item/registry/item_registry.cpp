@@ -21,7 +21,7 @@ WeakPtr<Item> ItemRegistry::lookupByName(int &out_aux_value, std::string_view in
     return BEDROCK_CALL(&ItemRegistry::lookupByName, this, out_aux_value, in_string);
 }
 
-WeakPtr<Item> ItemRegistry::getItem(std::int16_t id) const
+WeakPtr<Item> ItemRegistry::getItem(std::int16_t id)
 {
     const auto it = id_to_item_map_.find(id);
     if (it == id_to_item_map_.end()) {
@@ -30,7 +30,7 @@ WeakPtr<Item> ItemRegistry::getItem(std::int16_t id) const
     return it->second;
 }
 
-WeakPtr<Item> ItemRegistry::getItem(const HashedString &id) const
+WeakPtr<Item> ItemRegistry::getItem(const HashedString &id)
 {
     const auto it = name_to_item_map_.find(id);
     if (it == name_to_item_map_.end()) {
@@ -39,7 +39,7 @@ WeakPtr<Item> ItemRegistry::getItem(const HashedString &id) const
     return it->second;
 }
 
-Bedrock::NonOwnerPointer<CreativeItemRegistry> ItemRegistry::getCreativeItemRegistry() const
+Bedrock::NonOwnerPointer<CreativeItemRegistry> ItemRegistry::getCreativeItemRegistry()
 {
     return *creative_item_registry_;
 }

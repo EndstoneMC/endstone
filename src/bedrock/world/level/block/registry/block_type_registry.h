@@ -28,4 +28,5 @@ public:
 
 private:
     std::map<HashedString, std::unique_ptr<BlockType>> block_lookup_map_;
+    // ...
 };

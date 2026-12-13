@@ -18,6 +18,7 @@
 #include <string>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/deps/webrtc/adapter_type.h"
 #include "bedrock/deps/webrtc/socket_address.h"
 
 namespace endstone::core {
@@ -31,20 +32,6 @@ enum class IceCandidateType : int {
     kSrflx = 1,
     kPrflx = 2,
     kRelay = 3,
-};
-
-enum AdapterType : unsigned int {
-    ADAPTER_TYPE_UNKNOWN = 0,
-    ADAPTER_TYPE_ETHERNET = 1,
-    ADAPTER_TYPE_WIFI = 2,
-    ADAPTER_TYPE_CELLULAR = 4,
-    ADAPTER_TYPE_VPN = 8,
-    ADAPTER_TYPE_LOOPBACK = 16,
-    ADAPTER_TYPE_ANY = 32,
-    ADAPTER_TYPE_CELLULAR_2G = 64,
-    ADAPTER_TYPE_CELLULAR_3G = 128,
-    ADAPTER_TYPE_CELLULAR_4G = 256,
-    ADAPTER_TYPE_CELLULAR_5G = 512,
 };
 
 class Candidate {

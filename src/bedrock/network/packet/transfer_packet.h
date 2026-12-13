@@ -28,6 +28,17 @@ struct TransferPacketInfo {
     static constexpr auto COMPRESSIBILITY = Compressibility::Compressible;
 };
 
+struct TransferPlayerUIOptions {
+    std::optional<std::string> title_text;
+    std::optional<std::string> body_text;
+    std::optional<bool> title_visible;
+    std::optional<bool> body_visible;
+    std::optional<std::string> cancel_button_text;
+    std::optional<bool> cancel_button_visible;
+    std::optional<float> cancel_button_delay_seconds;
+};
+BEDROCK_STATIC_ASSERT_SIZE(TransferPlayerUIOptions, 144, 120);
+
 struct TransferPacketPayload {
     TransferPacketPayload();
     TransferPacketPayload(const std::string &, int);
@@ -38,11 +49,12 @@ struct TransferPacketPayload {
     uint16_t destination_port;                                                                     // +32
     bool reload_world;                                                                             // +34
     std::optional<ServerConfiguration::GatheringsConfigurationJoinInfo> gatherings_configuration;  // +40
+    std::optional<TransferPlayerUIOptions> server_transfer_settings;
 };
-BEDROCK_STATIC_ASSERT_SIZE(TransferPacketPayload, 296, 248);
+BEDROCK_STATIC_ASSERT_SIZE(TransferPacketPayload, 448, 376);
 
 class TransferPacket : public SerializedPayloadPacket<TransferPacketInfo, TransferPacketPayload> {
 public:
     static constexpr bool SHARE_WITH_HANDLER = false;
 };
-BEDROCK_STATIC_ASSERT_SIZE(TransferPacket, 352, 304);
+BEDROCK_STATIC_ASSERT_SIZE(TransferPacket, 504, 432);

@@ -51,6 +51,7 @@ public:
             getPlugin().getLogger().error("Unhandled exception executing command '{}' in plugin {}", getName(),
                                           owner_.getDescription().getFullName());
             getPlugin().getLogger().error(e.what());
+            sender.sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
     }

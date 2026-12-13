@@ -45,6 +45,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def_static("get", &ItemType::get, py::arg("name"), "Attempts to get the ItemType with the given name.",
                     py::return_value_policy::reference)
         .def("__str__", &ItemType::getId)
+        .def("__hash__", [](const ItemType &self) { return py::hash(py::str(std::string(self.getId()))); })
         .def(py::self == py::self)
         .def(py::self != py::self)
         .def(py::self == std::string_view())
@@ -98,7 +99,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
     item_stack
         .def(py::init([](ItemTypeId type, const int amount, const int data) {
                  if (const auto *item = ItemType::get(type); !item) {
-                     throw std::runtime_error(std::format("Unknown item type: {}", type));
+                     throw std::invalid_argument(std::format("Unknown item type: {}", type));
                  }
                  if (amount < 1 || amount > 0xff) {
                      throw std::invalid_argument(
@@ -215,10 +216,27 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
              "Clears out a particular slot in the index.")
         .def("clear", py::overload_cast<>(&Inventory::clear), "Clears out the whole Inventory.")
         .def("__len__", &Inventory::getSize, "Returns the size of the inventory")
-        .def("__getitem__", &Inventory::getItem, py::arg("index"),
-             "Returns the ItemStack found in the slot at the given index")
-        .def("__setitem__", &Inventory::setItem, py::arg("index"), py::arg("item"),
-             "Stores the ItemStack at the given index of the inventory.")
+        .def(
+            "__getitem__",
+            [](const Inventory &self, int index) {
+                if (index < 0 || index >= self.getSize()) {
+                    throw py::index_error("inventory index out of range");
+                }
+                return self.getItem(index);
+            },
+            py::arg("index"), "Returns the ItemStack found in the slot at the given index")
+        .def(
+            "__setitem__",
+            [](Inventory &self, int index, std::optional<ItemStack> item) {
+                if (index < 0 || index >= self.getSize()) {
+                    throw py::index_error("inventory index out of range");
+                }
+                self.setItem(index, std::move(item));
+            },
+            py::arg("index"), py::arg("item"), "Stores the ItemStack at the given index of the inventory.")
+        .def(
+            "__iter__", [](const Inventory &self) { return py::iter(py::cast(self.getContents())); },
+            "Iterates over every slot of the inventory. Empty slots are `None`.")
         .def("__contains__", py::overload_cast<const ItemStack &>(&Inventory::contains, py::const_),
              "Checks if the inventory contains any ItemStacks with the given ItemStack.", py::arg("item"))
         .def("__contains__", py::overload_cast<const std::string &>(&Inventory::contains, py::const_),

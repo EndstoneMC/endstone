@@ -16,6 +16,8 @@
 
 #include <gsl/gsl>
 
+#include "bedrock/platform/brstd/span.h"
+
 namespace mce {
 class Blob {
     using value_type = uint8_t;
@@ -63,8 +65,8 @@ public:
     const value_type *data() const { return blob_.get(); }
     value_type *get();
     const value_type *get() const;
-    gsl::span<unsigned char> getSpan();
-    gsl::span<const unsigned char> getSpan() const;
+    brstd::span<unsigned char> getSpan();
+    brstd::span<const unsigned char> getSpan() const;
     pointer_type release();
     void fillBlob(const uint8_t);
 

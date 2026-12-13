@@ -28,10 +28,10 @@ using endstone::core::EndstoneServer;
 MCRESULT MinecraftCommands::executeCommand(CommandContext &ctx, bool suppress_output) const
 {
     const auto &server = EndstoneServer::getInstance();
-    switch (ctx.getOrigin().getOriginType()) {
+    switch (ctx.getCommandOrigin().getOriginType()) {
     case CommandOriginType::Player: {
         auto command_line = ctx.getCommand();
-        auto &player = ctx.getOrigin().getEntity()->getEndstoneActor<endstone::core::EndstonePlayer>();
+        auto &player = ctx.getCommandOrigin().getEntity()->getEndstoneActor<endstone::core::EndstonePlayer>();
 
         endstone::PlayerCommandEvent e(player, command_line);
         server.getPluginManager().callEvent(e);

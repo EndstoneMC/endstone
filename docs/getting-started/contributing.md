@@ -58,19 +58,19 @@ Run the following command to install the project's dependencies:
 Now, activate the build virtual environment created by conan (only required for the manual `cmake --preset` path below; the `pip install` path does not need it):
 
 === ":fontawesome-brands-windows: Command Prompt"
-```cmd
-.\build\Release\generators\conanbuild.bat
-```
+    ```cmd
+    .\build\RelWithDebInfo\generators\conanbuild.bat
+    ```
 
-=== ":fontawesome-brands-windows: Powershell"
-```cmd
-.\build\Release\generators\conanbuild.ps1
-```
+=== ":fontawesome-brands-windows: PowerShell"
+    ```powershell
+    .\build\RelWithDebInfo\generators\conanbuild.ps1
+    ```
 
 === ":fontawesome-brands-linux: Linux"
 
     ```shell
-    source ./build/Release/generators/conanbuild.sh
+    source ./build/RelWithDebInfo/generators/conanbuild.sh
     ```
 
 Run `cmake` and check the version:
@@ -83,8 +83,8 @@ cmake version 3.31.2
 ### Build with CMake
 
 ```shell
-cmake --preset conan-release
-cmake --build --preset conan-release
+cmake --preset conan-relwithdebinfo
+cmake --build --preset conan-relwithdebinfo
 ```
 
 ### Install
@@ -117,7 +117,7 @@ After that, you can either:
 - [Start a live server to preview the documentation as you write](https://squidfunk.github.io/mkdocs-material/creating-your-site/#previewing-as-you-write), or
 
 ```shell
-mkdocs serve
+mkdocs serve --livereload
 ```
 
 - [Build the documentation](https://squidfunk.github.io/mkdocs-material/creating-your-site/#building-your-site)

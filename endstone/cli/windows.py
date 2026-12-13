@@ -150,6 +150,8 @@ class WindowsBootstrap(Bootstrap):
     @property
     def _endstone_runtime_env(self) -> dict[str, str]:
         env = super()._endstone_runtime_env
+        path = env.get("PATH")
+        env["PATH"] = os.pathsep.join([*sys.path, path] if path else sys.path)
         symbol_path = env.get("_NT_SYMBOL_PATH", "")
         symbol_path_list = symbol_path.split(os.pathsep)
         symbol_path_list = [

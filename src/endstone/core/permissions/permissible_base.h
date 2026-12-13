@@ -15,6 +15,7 @@
 #pragma once
 
 #include <memory>
+#include <shared_mutex>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -55,9 +56,13 @@ private:
     void calculateChildPermissions(const std::unordered_map<std::string, bool> &children, bool invert,
                                    PermissionAttachment *attachment);
     [[nodiscard]] static bool hasPermission(PermissionDefault default_value, PermissionLevel level);
+    [[nodiscard]] PermissionLevel getCurrentPermissionLevel() const;
+    void unsubscribeAndClearPermissions();
     Permissible *opable_;
     Permissible &parent_;
     std::vector<std::unique_ptr<PermissionAttachment>> attachments_;
     std::unordered_map<std::string, std::unique_ptr<PermissionAttachmentInfo>> permissions_;
+    PermissionLevel recalculated_level_ = PermissionLevel::Default;
+    mutable std::shared_mutex permissions_mtx_;
 };
 }  // namespace endstone::core

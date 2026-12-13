@@ -31,6 +31,7 @@
 #include "endstone/player.h"
 #include "permissions/permissible_base.h"
 
+class Packet;
 class Player;
 class ServerNetworkHandler;
 
@@ -126,19 +127,22 @@ public:
     void sendPacket(int packet_id, std::string_view payload) const override;
     void sendMap(MapView &map) override;
 
-    bool handlePacket(Packet &packet);
     void onFormClose(std::uint32_t form_id, PlayerFormCloseReason reason);
     void onFormResponse(std::uint32_t form_id, const nlohmann::json &json);
     void doFirstSpawn();
     void initFromConnectionRequest(std::variant<std::reference_wrapper<const ::ConnectionRequest>,
                                                 std::reference_wrapper<const ::SubClientConnectionRequest>>
                                        request);
+    void setForwardedAddress(std::string hostname);
     void disconnect();
     void updateAbilities() const;
     void checkOpStatus();
 
 private:
     friend class ::ServerNetworkHandler;
+
+    bool deferToServerThread(std::function<void(EndstonePlayer &)> deliver) const;
+    void sendNetworkPacket(std::shared_ptr<::Packet> packet) const;
 
     UUID uuid_;
     std::string xuid_;

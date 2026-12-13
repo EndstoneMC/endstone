@@ -19,6 +19,8 @@
 
 #include <gsl/gsl>
 
+#include "bedrock/platform/brstd/span.h"
+
 class LevelChunk;
 
 template <typename Elem>
@@ -27,5 +29,5 @@ class GridArea;
 template <>
 class GridArea<std::shared_ptr<LevelChunk>> {
 public:
-    using AddCallback = std::function<void(gsl::span<std::shared_ptr<LevelChunk>>)>;
+    using AddCallback = std::function<void(brstd::span<std::shared_ptr<LevelChunk>>)>;
 };

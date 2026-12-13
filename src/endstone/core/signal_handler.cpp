@@ -16,8 +16,6 @@
 
 #include <csignal>
 
-#include <entt/locator/locator.hpp>
-
 #include "endstone/core/server.h"
 
 #ifdef _WIN32
@@ -26,49 +24,29 @@
 
 namespace endstone::core {
 namespace {
-void request_server_shutdown()
-{
-    if (entt::locator<EndstoneServer>::has_value()) {
-        auto &server = EndstoneServer::getInstance();
-        server.shutdown();
-    }
-}
-
 #ifdef _WIN32
 BOOL WINAPI console_ctrl_handler(DWORD event)
 {
     switch (event) {
-    case CTRL_C_EVENT:
-    case CTRL_CLOSE_EVENT:
-    case CTRL_SHUTDOWN_EVENT:
-    case SIGTERM: {
-        request_server_shutdown();
+    case CTRL_C_EVENT: {
+        EndstoneServer::halt();
+        return TRUE;
+    }
+    case CTRL_CLOSE_EVENT: {
+        EndstoneServer::halt();
+        Sleep(INFINITE);
         return TRUE;
     }
     default:
         return FALSE;
     }
 }
+#endif
 
-void console_signal_handler(int signal)
+void console_signal_handler(int)
 {
-    switch (signal) {
-    case SIGINT:
-    case SIGTERM: {
-        request_server_shutdown();
-        break;
-    }
-    default:
-        break;
-    }
+    EndstoneServer::halt();
 }
-#endif
-#ifdef __linux__
-void console_signal_handler(int signum, siginfo_t *info, void *ctx)
-{
-    request_server_shutdown();
-}
-#endif
 }  // namespace
 
 SignalHandler::SignalHandler()
@@ -76,34 +54,19 @@ SignalHandler::SignalHandler()
 #ifdef _WIN32
     SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
     signal(SIGINT, console_signal_handler);
-    signal(SIGTERM, console_signal_handler);
 #endif
 #ifdef __linux__
-    struct sigaction action;
-    memset(&action, 0, sizeof action);
-    action.sa_flags = static_cast<int>(SA_SIGINFO | SA_NODEFER | SA_RESETHAND);
+    struct sigaction action{};
     sigfillset(&action.sa_mask);
-    action.sa_sigaction = console_signal_handler;
+    action.sa_flags = SA_RESTART;
+    action.sa_handler = console_signal_handler;
     sigaction(SIGINT, &action, nullptr);
     sigaction(SIGTERM, &action, nullptr);
-#endif
-}
-
-SignalHandler::~SignalHandler()
-{
-#ifdef _WIN32
-    SetConsoleCtrlHandler(nullptr, FALSE);
-    signal(SIGINT, SIG_DFL);
-    signal(SIGTERM, SIG_DFL);
-#endif
-#ifdef __linux__
-    struct sigaction action;
-    memset(&action, 0, sizeof action);
-    action.sa_handler = SIG_DFL;
-    sigemptyset(&action.sa_mask);
-    action.sa_flags = 0;
-    sigaction(SIGINT, &action, nullptr);
-    sigaction(SIGTERM, &action, nullptr);
+    struct sigaction previous_sighup{};
+    sigaction(SIGHUP, nullptr, &previous_sighup);
+    if (previous_sighup.sa_handler != SIG_IGN) {
+        sigaction(SIGHUP, &action, nullptr);
+    }
 #endif
 }
 

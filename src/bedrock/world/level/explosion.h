@@ -18,6 +18,7 @@
 #include <unordered_set>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/shared_types/legacy/level_event.h"
 #include "bedrock/shared_types/legacy/level_sound_event.h"
 #include "bedrock/world/actor/actor_unique_id.h"
 #include "bedrock/world/level/block_pos.h"
@@ -39,7 +40,7 @@ private:
     bool fire_;
     bool breaking_;
     bool allow_underwater_;
-    bool can_toggle_block_;
+    bool can_toggle_blocks_;
     float damage_scaling_;
     bool ignore_block_explosion_resistance_;
     LevelEvent particle_type_;

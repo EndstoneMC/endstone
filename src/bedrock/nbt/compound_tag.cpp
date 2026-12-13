@@ -32,7 +32,7 @@ void CompoundTag::write(IDataOutput &output, int depth) const
     for (const auto &[key, value] : tags_) {
         NbtIo::writeNamedTag(key, *value.get(), output, depth + 1);
     }
-    output.writeByte(static_cast<std::uint8_t>(Type::End));
+    output.writeByte(std::to_underlying(Type::End));
 }
 
 Bedrock::Result<void> CompoundTag::load(IDataInput &input)

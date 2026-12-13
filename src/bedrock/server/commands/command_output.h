@@ -14,11 +14,15 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/server/commands/command_property_bag.h"
 
 enum class CommandOutputMessageType {
@@ -36,7 +40,7 @@ enum class CommandOutputType {
 
 class CommandOutputMessage {
 public:
-    CommandOutputMessage(CommandOutputMessageType type, std::string message_id, std::vector<std::string> &&params);
+    CommandOutputMessage(CommandOutputMessageType type, std::string_view message_id, std::vector<std::string> &&params);
 
     [[nodiscard]] CommandOutputMessageType getType() const;
     [[nodiscard]] std::string const &getMessageId() const;
@@ -46,7 +50,9 @@ private:
     CommandOutputMessageType type_;    // +0
     std::string message_id_;           // +8
     std::vector<std::string> params_;  // +40
+    std::optional<std::string> raw_message_json_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(CommandOutputMessage, 104, 88);
 
 class CommandOutputParameter {
 public:
@@ -63,20 +69,20 @@ class CommandOutput {
 public:
     explicit CommandOutput(CommandOutputType type);
     void success();
-    void forceOutput(const std::string &message_id, const std::vector<CommandOutputParameter> &params);
-    void error(const std::string &message_id, const std::vector<CommandOutputParameter> &params);
-    [[nodiscard]] int getSuccessCount() const;
+    void forceOutput(std::string_view message_id, const std::vector<CommandOutputParameter> &params);
+    void error(std::string_view message_id, const std::vector<CommandOutputParameter> &params);
+    [[nodiscard]] std::uint32_t getSuccessCount() const;
     [[nodiscard]] CommandOutputType getType() const;
     [[nodiscard]] const std::vector<CommandOutputMessage> &getMessages() const;
 
 private:
-    void addMessage(const std::string &message_id, const std::vector<CommandOutputParameter> &params,
+    void addMessage(std::string_view message_id, const std::vector<CommandOutputParameter> &params,
                     CommandOutputMessageType);
 
-    CommandOutputType type_;                      // +0
-    std::unique_ptr<CommandPropertyBag> data_;    // +8
+    CommandOutputType type_;  // +0
+    std::unique_ptr<CommandPropertyBag> bag_;
     std::vector<CommandOutputMessage> messages_;  // +16
-    int success_count_{0};                        // +40
+    std::uint32_t success_count_{0};              // +40
     bool has_player_text_{false};                 // +44
 };
 

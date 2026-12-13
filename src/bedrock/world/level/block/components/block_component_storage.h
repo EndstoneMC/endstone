@@ -36,9 +36,9 @@ class BlockComponentStorage {
         components_;
     brstd::flat_set<Bedrock::typeid_t<void>, std::less<Bedrock::typeid_t<void>>, std::vector<Bedrock::typeid_t<void>>>
         stateless_components_;
-    bool allow_adding_components_;  // +72
-    bool allow_replacement_components_;
-    bool allow_try_get_components_before_finalization_;
-    std::weak_ptr<BlockComponentEventSubscriber> block_component_event_subscriber_;  // +80
+    bool allow_modifying_components_;
+    bool allow_component_replacement_;
+    bool allow_try_get_component_before_finalization_;
+    std::weak_ptr<BlockComponentEventSubscriber> block_component_event_subscriber_;
 };
 BEDROCK_STATIC_ASSERT_SIZE(BlockComponentStorage, 96, 96);

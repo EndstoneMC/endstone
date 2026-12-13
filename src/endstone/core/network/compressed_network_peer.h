@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -32,6 +33,7 @@ public:
 
     void sendPacket(const std::string &data, Reliability reliability, Compressibility compressible) override;
     [[nodiscard]] NetworkStatus getNetworkStatus() const override;
+    void setMaxDecompressedSize(std::size_t size) { max_decompressed_size_ = size; }
 
 protected:
     DataStatus _receivePacket(std::string &out_data, const PacketRecvTimepointPtr &timepoint_ptr) override;

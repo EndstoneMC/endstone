@@ -22,7 +22,10 @@ add_executable(endstone_test
         test_command_lexer.cpp
         test_command_usage_parser.cpp
         test_cpp_plugin_loader.cpp
+        test_http_signaling_server.cpp
+        test_intervalled_counter.cpp
         test_logger_factory.cpp
+        test_os.cpp
         test_player_ban_list.cpp
         test_plugin_manager.cpp
         test_scheduler.cpp
@@ -33,7 +36,9 @@ add_executable(endstone_test
         test_vector.cpp
 )
 add_dependencies(endstone_test test_plugin)
-target_link_libraries(endstone_test PRIVATE endstone::core GTest::gtest_main GTest::gmock_main)
+set_target_properties(endstone_test PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
+find_package(asio REQUIRED)
+target_link_libraries(endstone_test PRIVATE endstone::core asio::asio GTest::gtest_main GTest::gmock_main)
 # CppPluginLoaderTest cases share the plugins/.local shadow-copy dir, whose
 # cleanup races when ctest runs them in parallel; serialize just those.
 gtest_discover_tests(endstone_test

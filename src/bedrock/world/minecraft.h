@@ -15,6 +15,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <memory>
 #include <string>
 
@@ -37,10 +38,10 @@ public:
     Minecraft(MinecraftArguments &&args);
     ~Minecraft() override = default;
     MinecraftCommands &getCommands();
-    [[nodiscard]] Bedrock::NonOwnerPointer<ServerNetworkHandler> getServerNetworkHandler() const;
+    Bedrock::NonOwnerPointer<ServerNetworkHandler> getServerNetworkHandler();
     void requestServerShutdown();
     void requestResourceReload();
-    [[nodiscard]] ResourcePackManager &getResourceLoader() const;
+    ResourcePackManager &getResourceLoader();
     [[nodiscard]] Level *getLevel() const;
 
 private:
@@ -53,7 +54,8 @@ private:
     std::shared_ptr<GameModuleServer> game_module_server_;
     PermissionsFile *permissions_file_;
     std::shared_ptr<PrivateKeyManager> server_keys_;
-    std::shared_ptr<MinecraftServiceKeyManager> minecraft_service_keys_;
+    std::shared_ptr<MinecraftServiceKeyManager> auth_service_key_manager_;
+    std::shared_ptr<MinecraftServiceKeyManager> entitlements_service_key_manager_;
     std::string save_game_path_;
     // Bedrock::NonOwnerPointer<Core::FilePathManager> file_path_manager_;
     ServerMetrics *server_metrics_;

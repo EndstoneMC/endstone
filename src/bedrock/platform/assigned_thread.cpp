@@ -20,7 +20,7 @@ namespace Bedrock::Threading {
 
 bool AssignedThread::isOnThread() const
 {
-    return std::this_thread::get_id() == assigned_id_;
+    return std::this_thread::get_id() == thread_id_;
 }
 
 }  // namespace Bedrock::Threading

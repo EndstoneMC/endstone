@@ -7,6 +7,19 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+if (UNIX AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    message(FATAL_ERROR
+        "Endstone: Clang is required on Linux, but CMake detected ${CMAKE_CXX_COMPILER_ID}. "
+        "Reconfigure with CC=clang and CXX=clang++."
+    )
+endif ()
+
+# Endstone header-only API
+add_subdirectory(include)
+if (NOT CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    return()
+endif ()
+
 # Compiler Check
 if (WIN32)
     if (NOT (CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC"))
@@ -25,12 +38,6 @@ if (WIN32)
     # modules, so disable scanning to avoid a hard configure error.
     set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 elseif (UNIX)
-    if (NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        message(FATAL_ERROR
-            "Endstone: Clang is required on Linux, but CMake detected ${CMAKE_CXX_COMPILER_ID}. "
-            "Reconfigure with CC=clang and CXX=clang++."
-        )
-    endif ()
     set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 else ()
     message(FATAL_ERROR "Endstone: ${CMAKE_SYSTEM_NAME} (${CMAKE_SYSTEM_PROCESSOR}) is not supported")
@@ -42,13 +49,11 @@ endif ()
 
 # Options
 option(CODE_COVERAGE "Enable code coverage reporting" OFF)
-option(ENDSTONE_ENABLE_DEVTOOLS "Build Endstone with DevTools enabled." OFF)
 option(ENDSTONE_SEPARATE_DEBUG_INFO "Separate debug info into .dbg files on Linux using objcopy" OFF)
 
-# Endstone header-only API
-add_subdirectory(include)
-if (NOT CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
-    return()
+if (CODE_COVERAGE AND UNIX)
+    add_compile_options(-g --coverage)
+    add_link_options(--coverage)
 endif ()
 
 # Implementations
@@ -60,11 +65,6 @@ add_subdirectory(src/endstone/runtime)
 # Test
 if (NOT BUILD_TESTING STREQUAL OFF)
     enable_testing()
-
-    if (CODE_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "(GNU|Clang)")
-        set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g --coverage")
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g --coverage")
-    endif ()
 
     find_package(GTest REQUIRED)
     include(GoogleTest)

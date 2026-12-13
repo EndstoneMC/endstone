@@ -4,7 +4,7 @@
 # dependencies = [
 #     "auditwheel==6.2.0",
 #     "patchelf>=0.14; sys_platform == 'linux'",
-#     "sentry-cli",
+#     "sentry-cli>=3,<4",
 # ]
 # ///
 import argparse

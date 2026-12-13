@@ -61,11 +61,10 @@ private:
     Core::HeapPathBuffer current_world_path_;
     Core::HeapPathBuffer current_premium_world_template_path_;
     ContentKeyMap temp_cache_content_keys_;
-    std::unique_ptr<PackSettingsFactory> pack_settings_factory_;
     PackSourceFactory &pack_source_factory_;
     Bedrock::NonOwnerPointer<PackCommand::IPackCommandPipeline> commands_;
     gsl::not_null<std::unique_ptr<TaskGroup>> task_group_;
     ContentIdentity current_premium_world_template_identity_;
     gsl::not_null<std::unique_ptr<ResourcePackRepositoryRefreshQueue>> refresher_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(ResourcePackRepository, 408, 368);
+BEDROCK_STATIC_ASSERT_SIZE(ResourcePackRepository, 400, 360);

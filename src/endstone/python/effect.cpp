@@ -58,6 +58,7 @@ void init_effect(py::module_ &m)
         .def_property_readonly_static("INFESTED", [](const py::object &) { return EffectType::Infested; })
         .def_property_readonly_static("RAID_OMEN", [](const py::object &) { return EffectType::RaidOmen; })
         .def_property_readonly_static("BREATH_OF_THE_NAUTILUS",
-                                      [](const py::object &) { return EffectType::BreathOfTheNautilus; });
+                                      [](const py::object &) { return EffectType::BreathOfTheNautilus; })
+        .def_property_readonly_static("FREEZING", [](const py::object &) { return EffectType::Freezing; });
 }
 }  // namespace endstone::python

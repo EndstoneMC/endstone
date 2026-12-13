@@ -64,7 +64,7 @@ public:
 
     nonstd::expected<T, ErrorInfo<E>> &&discardError() { return std::move(*this); }
 
-    [[nodiscard]] const nonstd::expected<T, ErrorInfo<E>> &asExpected() const { return *this; }
+    [[nodiscard]] const nonstd::expected<T, ErrorInfo<E>> &unsafeAccess() const { return *this; }
 };
 BEDROCK_STATIC_ASSERT_SIZE(Result<unsigned char>, 72, 72);
 

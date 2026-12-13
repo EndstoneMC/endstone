@@ -15,6 +15,11 @@
 #pragma once
 
 #include <array>
+#include <utility>
+
+#include <gsl/gsl>
+
+#include "bedrock/platform/brstd/span.h"
 
 namespace Bedrock {
 template <typename TWrappedPtr, typename TEnum>
@@ -44,7 +49,7 @@ private:
 
 template <typename TEnum, typename TValue, TEnum SizeEnum>
 class DenseEnumMap {
-    static constexpr size_t MaxSize = static_cast<std::underlying_type_t<TEnum>>(SizeEnum);
+    static constexpr size_t MaxSize = std::to_underlying(SizeEnum);
     using container_type = std::array<TValue, MaxSize>;
     using key_type = TEnum;
     using size_type = std::array<TValue, MaxSize>::size_type;
@@ -63,8 +68,8 @@ public:
     const_reference indexDirect(const size_type) const;
     void fill(const_reference);
     void swap(DenseEnumMap &);
-    gsl::span<int> asSpan();
-    gsl::span<const int> asSpan() const;
+    brstd::span<TValue, MaxSize> asSpan();
+    brstd::span<const TValue, MaxSize> asSpan() const;
     size_type size();
     reference front();
     const_reference front() const;

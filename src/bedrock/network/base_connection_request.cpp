@@ -18,7 +18,21 @@
 
 Json::Value BaseConnectionRequest::getData(const std::string &key) const
 {
-    return raw_token_->getData().get(key, Json::nullValue);
+    static const Json::Value missing_data{std::string{}};
+    if (raw_token_) {
+        return raw_token_->getData().get(key, missing_data);
+    }
+    return missing_data;
+}
+
+PlayerAuthenticationType BaseConnectionRequest::getAuthenticationType() const
+{
+    return authentication_type_;
+}
+
+const RawGameServerToken &BaseConnectionRequest::_getGameServerToken() const
+{
+    return unverified_game_server_token_;
 }
 
 const WebToken &BaseConnectionRequest::_getRawRequest() const

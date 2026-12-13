@@ -14,30 +14,41 @@
 
 #include "bedrock/server/dedicated_server.h"
 
-#include <iostream>
+#include <cstdlib>
 
 #include <entt/locator/locator.hpp>
 #include <pybind11/embed.h>
 
-#include "endstone/core/devtools/devtools.h"
+#include "endstone/core/console/console.h"
 #include "endstone/core/logger_factory.h"
 #include "endstone/runtime/hook.h"
-#include "endstone/runtime/runtime.h"
 
 namespace py = pybind11;
 
-ServerExitCode DedicatedServer::start(const std::string &session_id,
-                                       const Bedrock::ActivationArguments &args)
+ServerExitCode DedicatedServer::start(const std::string &session_id, const Bedrock::ActivationArguments &args)
 {
-    // Save the current stdin, as it will be altered after the initialisation of python interpreter
-    endstone::runtime::stdin_save();
-
     // Initialise an isolated Python environment to avoid installing signal handlers
     // https://docs.python.org/3/c-api/init_config.html#init-isolated-conf
     PyConfig config;
     PyConfig_InitIsolatedConfig(&config);
     config.isolated = 0;
     config.use_environment = 1;
+    PyStatus status = PyStatus_Ok();
+#ifdef _WIN32
+    wchar_t *executable = nullptr;
+    if (_wdupenv_s(&executable, nullptr, L"ENDSTONE_PYTHON_EXECUTABLE") == 0 && executable != nullptr) {
+        status = PyConfig_SetString(&config, &config.executable, executable);
+    }
+    std::free(executable);
+#else
+    if (const char *executable = std::getenv("ENDSTONE_PYTHON_EXECUTABLE"); executable != nullptr) {
+        status = PyConfig_SetBytesString(&config, &config.executable, executable);
+    }
+#endif
+    if (PyStatus_Exception(status) != 0) {
+        endstone::core::LoggerFactory::getLogger("Endstone")
+            .warning("Unable to set the Python executable: {}", status.err_msg);
+    }
     py::initialize_interpreter(&config);
     py::module_::import("threading");  // https://github.com/pybind/pybind11/issues/2197
     py::module_::import("numpy");      // https://github.com/numpy/numpy/issues/24833
@@ -45,21 +56,23 @@ ServerExitCode DedicatedServer::start(const std::string &session_id,
     // Release the GIL
     py::gil_scoped_release release{};
 
-    // Close stdin so that the ConsoleInputReader thread exits as soon as it begins
-    endstone::runtime::stdin_close();
-
-#ifdef ENDSTONE_WITH_DEVTOOLS
-    // DevTools
-    std::thread thread(&endstone::core::devtools::render);
-    thread.detach();
-#endif
-
     // Start the dedicated server (call origin)
     entt::locator<DedicatedServer *>::emplace(this);
     auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&DedicatedServer::start, this, session_id, args);
+    endstone::core::EndstoneConsole::getInstance().interrupt();
 
     // Clean up
     entt::locator<endstone::core::EndstoneServer>::reset();
     entt::locator<DedicatedServer>::reset();
+    return result;
+}
+
+bool DedicatedServer::stop()
+{
+    if (wants_to_quit_) {
+        return false;
+    }
+    auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&DedicatedServer::stop, this);
+    endstone::core::EndstoneConsole::getInstance().interrupt();
     return result;
 }

@@ -3,6 +3,7 @@ project(endstone_runtime LANGUAGES CXX)
 
 set(PYBIND11_FINDPYTHON ON)
 find_package(pybind11 CONFIG REQUIRED)
+find_package(fmt CONFIG REQUIRED)
 find_package(funchook CONFIG REQUIRED)
 find_package(tomlplusplus REQUIRED)
 
@@ -11,6 +12,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/bedrock_event_logger.cpp
         bedrock_hooks/campfire_block_actor.cpp
         bedrock_hooks/circuit_scene_graph.cpp
+        bedrock_hooks/complex_inventory_transaction.cpp
         bedrock_hooks/console_input_reader.cpp
         bedrock_hooks/dedicated_server.cpp
         bedrock_hooks/dimension.cpp
@@ -27,6 +29,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/main_chunk_source.cpp
         bedrock_hooks/map_data_manager.cpp
         bedrock_hooks/minecraft_commands.cpp
+        bedrock_hooks/minecraft_service_key_manager.cpp
         bedrock_hooks/mob.cpp
         bedrock_hooks/nethernet_transport.cpp
         bedrock_hooks/network_system.cpp
@@ -36,7 +39,6 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/player_location_sender.cpp
         bedrock_hooks/player_tick_manager.cpp
         bedrock_hooks/player.cpp
-        bedrock_hooks/rak_peer_helper.cpp
         bedrock_hooks/resource_pack_repository.cpp
         bedrock_hooks/say_command.cpp
         bedrock_hooks/script_actor_gameplay_handler.cpp
@@ -56,22 +58,23 @@ add_library(endstone_runtime SHARED
         main.cpp
         hook.cpp
         vtable_hook.cpp
-        linux.cpp
-        windows.cpp
 )
 add_library(endstone::runtime ALIAS endstone_runtime)
+set_target_properties(endstone_runtime PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 set_target_properties(endstone_runtime PROPERTIES COMPILE_WARNING_AS_ERROR ON)
-target_link_libraries(endstone_runtime PRIVATE endstone::core funchook::funchook pybind11::embed tomlplusplus::tomlplusplus)
+target_link_libraries(endstone_runtime PRIVATE endstone::core fmt::fmt-header-only funchook::funchook pybind11::embed tomlplusplus::tomlplusplus)
 if (MSVC)
+    target_sources(endstone_runtime PRIVATE windows.cpp)
     target_link_libraries(endstone_runtime PRIVATE dbghelp.lib ws2_32.lib)
     target_link_options(endstone_runtime PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
     target_compile_options(endstone_runtime PRIVATE /O2 /DNDEBUG /Zi /Gy)
 endif ()
 if (UNIX)
     find_package(libelf REQUIRED)
+    target_sources(endstone_runtime PRIVATE linux.cpp)
     target_link_libraries(endstone_runtime PRIVATE libelf::libelf)
     target_link_options(endstone_runtime PRIVATE -g -Wl,--no-undefined,--exclude-libs,ALL)
-    target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -g -fvisibility=hidden -fms-extensions -fno-delete-null-pointer-checks)
+    target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -g -fvisibility=hidden -fms-extensions)
     if (ENDSTONE_SEPARATE_DEBUG_INFO)
         add_custom_command(
                 TARGET endstone_runtime

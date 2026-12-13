@@ -47,7 +47,7 @@ struct ClipParameters {
     bool liquid = false;
     bool full_only = false;
     bool stop_on_first_liquid_hit;
-    bool ignore_border_block = false;
+    bool ignore_border_blocks = false;
     ShapeType shape_type = ShapeType::Outline;
     int max_distance = 0;
     const ClipUtils::ShouldCheckBlockFunction should_check_block;

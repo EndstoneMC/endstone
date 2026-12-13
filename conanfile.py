@@ -23,10 +23,10 @@ class EndstoneRecipe(ConanFile):
         "fPIC": True,
         "boost/*:header_only": True,
         "date/*:header_only": True,
+        "fmt/*:header_only": True,
         "mimalloc/*:shared": True,
         "mimalloc/*:override": True,
         "mimalloc/*:inject": True,
-        "raknet/*:minecraft_version": "r26u3",
         "spdlog/*:use_std_fmt": True,
     }
 
@@ -35,10 +35,6 @@ class EndstoneRecipe(ConanFile):
     @property
     def _min_cppstd(self):
         return 20
-
-    @property
-    def _with_devtools(self):
-        return self.settings.os == "Windows"
 
     def config_options(self):
         if self.settings.os == "Windows":
@@ -60,6 +56,7 @@ class EndstoneRecipe(ConanFile):
         self.requires("date/3.0.4")
         self.requires("entt/3.16.0")
         self.requires("expected-lite/0.9.0")
+        self.requires("fmt/11.1.4")
         self.requires("funchook/1.1.3")
         self.requires("glm/1.0.3")
         self.requires("libdeflate/1.25")
@@ -67,7 +64,6 @@ class EndstoneRecipe(ConanFile):
         self.requires("ms-gsl/4.2.2")
         self.requires("nlohmann_json/3.12.0")
         self.requires("pybind11/3.0.1")
-        self.requires("raknet/4.081-mojang")
         self.requires("replxx/0.0.4")
         self.requires("sentry-native/0.14.2")
         self.requires("snappy/1.2.1")
@@ -80,10 +76,6 @@ class EndstoneRecipe(ConanFile):
         elif self.settings.os == "Linux":
             self.requires("libelf/0.8.13")
             self.requires("mimalloc/3.5.1")
-
-        if self._with_devtools:
-            self.requires("glfw/3.4")
-            self.requires("imgui/1.92.8-docking")
 
     def build_requirements(self):
         self.test_requires("gtest/1.17.0")
@@ -109,9 +101,7 @@ class EndstoneRecipe(ConanFile):
 
         tc = CMakeToolchain(self)
         if self.version:
-            tc.variables["ENDSTONE_VERSION_FULL"] = str(self.version)
-        if self._with_devtools:
-            tc.variables["ENDSTONE_ENABLE_DEVTOOLS"] = True
+            tc.cache_variables["ENDSTONE_VERSION_FULL"] = str(self.version)
         sentry_bin = os.path.join(self.dependencies["sentry-native"].package_folder, "bin")
         tc.variables["SENTRY_NATIVE_BIN_DIR"] = sentry_bin.replace("\\", "/")
         if self.settings.os == "Linux":

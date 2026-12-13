@@ -22,5 +22,5 @@
 
 class ScriptingEventCoordinator : public EventCoordinator<ScriptingEventListener> {
 public:
-    std::unique_ptr<ScriptingEventHandler> scripting_event_handler;  // Endstone: private -> public
+    std::unique_ptr<ScriptingEventHandler> scripting_event_handler;  // Endstone: protected -> public
 };

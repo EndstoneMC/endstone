@@ -14,6 +14,7 @@
 
 #include "bedrock/core/utility/binary_stream.h"
 
+#include <bit>
 #include <format>
 
 #include "bedrock/core/utility/serialize_simple_types.h"
@@ -105,24 +106,25 @@ Bedrock::Result<int> ReadOnlyBinaryStream::getSignedInt()
 Bedrock::Result<unsigned int> ReadOnlyBinaryStream::getUnsignedVarInt()
 {
     unsigned int value = 0;
-    for (auto i = 0;; i += 7) {
+    for (auto i = 0; i < 35; i += 7) {
         auto byte_result = getByte();
         if (!byte_result.ignoreError()) {
             return BEDROCK_RETHROW(byte_result);
         }
         const auto byte = byte_result.discardError().value();
-        value |= (byte & 0x7F) << i;
+        value |= static_cast<unsigned int>(byte & 0x7F) << i;
         if ((byte & 0x80U) == 0) {
-            break;
+            return value;
         }
     }
-    return value;
+    return BEDROCK_NEW_ERROR_MESSAGE(std::errc::illegal_byte_sequence,
+                                     "BinaryStream getUnsignedVarInt() illegal byte sequence, read failed");
 }
 
 Bedrock::Result<std::uint64_t> ReadOnlyBinaryStream::getUnsignedVarInt64()
 {
     std::uint64_t value = 0;
-    for (auto i = 0;; i += 7) {
+    for (auto i = 0; i < 70; i += 7) {
         auto byte_result = getByte();
         if (!byte_result.ignoreError()) {
             return BEDROCK_RETHROW(byte_result);
@@ -130,10 +132,21 @@ Bedrock::Result<std::uint64_t> ReadOnlyBinaryStream::getUnsignedVarInt64()
         const auto byte = byte_result.discardError().value();
         value |= static_cast<std::uint64_t>(byte & 0x7F) << i;
         if ((byte & 0x80U) == 0) {
-            break;
+            return value;
         }
     }
-    return value;
+    return BEDROCK_NEW_ERROR_MESSAGE(std::errc::illegal_byte_sequence,
+                                     "BinaryStream getUnsignedVarInt64() illegal byte sequence, read failed");
+}
+
+Bedrock::Result<int> ReadOnlyBinaryStream::getVarInt()
+{
+    auto result = getUnsignedVarInt();
+    if (!result.ignoreError()) {
+        return BEDROCK_RETHROW(result);
+    }
+    const auto value = result.discardError().value();
+    return static_cast<int>(value >> 1) ^ -static_cast<int>(value & 1);
 }
 
 Bedrock::Result<std::int64_t> ReadOnlyBinaryStream::getVarInt64()
@@ -240,11 +253,7 @@ void BinaryStream::writeUnsignedInt(uint32_t value, char const *doc_field_name, 
 }
 void BinaryStream::writeSignedBigEndianInt(int32_t value, char const *doc_field_name, char const *doc_field_notes)
 {
-#if defined(_MSC_VER)
-    auto v = _byteswap_ulong(value);
-#else
-    auto v = __builtin_bswap32(value);
-#endif
+    auto v = std::byteswap(value);
     write(&v, sizeof(v));
 }
 
@@ -392,10 +401,10 @@ void BinaryStream::_writeArray(std::function<void(BinaryStream &)> &&size_writer
     writer(*this);
 }
 
-void BinaryStream::writeRawBytes(buffer_span<unsigned char> bytes, char const *doc_field_name,
+void BinaryStream::writeRawBytes(brstd::span<const unsigned char> bytes, char const *doc_field_name,
                                  char const *doc_field_notes)
 {
-    write(bytes.data(), bytes.byte_size());
+    write(bytes.data(), bytes.size_bytes());
 }
 
 void BinaryStream::writeStream(BinaryStream &stream, char const *doc_field_name, char const *doc_field_notes)

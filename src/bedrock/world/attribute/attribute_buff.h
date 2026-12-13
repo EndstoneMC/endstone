@@ -16,10 +16,12 @@
 
 #include <optional>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/world/actor/actor_damage_cause.h"
 #include "bedrock/world/actor/actor_damage_source.h"
 #include "bedrock/world/actor/hurt_effects_settings.h"
 #include "bedrock/world/attribute/amplifier.h"
+#include "bedrock/world/effect/effect_duration.h"
 
 enum class AttributeBuffType : int {
     Hunger = 0,
@@ -43,7 +45,7 @@ public:
     virtual ~AttributeBuff() = default;
     [[nodiscard]] virtual bool isInstantaneous() const = 0;
     [[nodiscard]] virtual bool isSerializable() const = 0;
-    virtual void setDurationAmplifier(std::shared_ptr<Amplifier>);
+    virtual void setDurationAmplifier(std::shared_ptr<const Amplifier>);
 
     [[nodiscard]] float getAmount() const;
     [[nodiscard]] AttributeBuffType getType() const;
@@ -54,7 +56,7 @@ public:
         return hurt_effects_settings_;
     }
     bool operator==(const AttributeBuff &) const;
-    void setValueAmplifier(std::shared_ptr<Amplifier>);
+    void setValueAmplifier(std::shared_ptr<const Amplifier>);
     void setAmplificationAmount(int, float);
     void setSource(Actor *);
     [[nodiscard]] std::size_t getId() const;
@@ -69,10 +71,10 @@ protected:
 
     float amount_;
     AttributeBuffType type_;
-    std::shared_ptr<ActorDamageSource> source_;
+    std::shared_ptr<const ActorDamageSource> source_;
     std::optional<HurtEffectsSettings> hurt_effects_settings_;
-    std::shared_ptr<Amplifier> value_amplifier_;
-    std::shared_ptr<Amplifier> duration_amplifier_;
+    std::shared_ptr<const Amplifier> value_amplifier_;
+    std::shared_ptr<const Amplifier> duration_amplifier_;
     float scale_;
     int amplification_;
     size_t id_;
@@ -88,3 +90,19 @@ public:
     [[nodiscard]] bool isSerializable() const override;
 };
 static_assert(sizeof(InstantaneousAttributeBuff) == 120);
+
+class TemporalAttributeBuff : public AttributeBuff {
+public:
+    [[nodiscard]] virtual bool shouldBuff() const = 0;
+    [[nodiscard]] virtual bool isComplete() const = 0;
+    [[nodiscard]] bool isInstantaneous() const override = 0;
+    [[nodiscard]] bool isSerializable() const override = 0;
+    void setDurationAmplifier(std::shared_ptr<const Amplifier>) override = 0;
+
+private:
+    EffectDuration duration_;
+    int life_timer_;
+    float base_amount_;
+    bool is_serializable_;
+};
+BEDROCK_STATIC_ASSERT_SIZE(TemporalAttributeBuff, 136, 136);

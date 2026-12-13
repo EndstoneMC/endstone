@@ -1,13 +1,10 @@
 import errno
 import fnmatch
 import hashlib
-import json
 import logging
 import os
-import platform
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -30,9 +27,6 @@ _SERVER_PROPERTY_OVERRIDES = {
     "server-name": "Endstone Server",
     "view-distance": 10,
 }
-
-# NetworkStackLatencyPacket, left unbounded by the shipped packetlimitconfig.json.
-_PING_PACKET_ID = 115
 
 _COMMENTED_OUT_PROPERTY = re.compile(r"([A-Za-z0-9._-]+)=")
 
@@ -97,8 +91,6 @@ class Bootstrap:
         return Version(__minecraft_version__)
 
     def _validate(self) -> None:
-        if platform.system().lower() != self.target_system:
-            raise NotImplementedError(f"{platform.system()} is not supported by this bootstrap.")
         if not self.executable_path.exists():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), str(self.executable_path))
         if not self._endstone_runtime_path.exists():
@@ -230,41 +222,6 @@ class Bootstrap:
 
         return added
 
-
-    def _check_server_port(self) -> None:
-        """
-        Exits when the NetherNet signaling port is taken, which the Bedrock Dedicated Server does not report.
-        """
-        path = self.server_path / "server.properties"
-        if not path.exists():
-            return
-
-        with path.open("r", encoding="utf-8", newline="") as file:
-            props = _properties.load(file)
-
-        if props.get("transport") != "nethernet":
-            return
-
-        port = props.get_int("server-port", 19132)
-        host = props.get("server-ip", "").strip()
-        if host:
-            family = socket.AF_INET6 if ":" in host else socket.AF_INET
-            dualstack = False
-        else:
-            dualstack = socket.has_dualstack_ipv6()
-            family = socket.AF_INET6 if dualstack else socket.AF_INET
-
-        try:
-            socket.create_server((host, port), family=family, dualstack_ipv6=dualstack).close()
-        except OSError as e:
-            if e.errno != errno.EADDRINUSE:
-                return
-            self._logger.error(
-                f"Port [{port}] may be in use by another process. Free up port and re-run program or adjust "
-                "server.properties file to use alternate ports for server"
-            )
-            sys.exit(1)
-
     def _prepare(self) -> None:
         # ensure the plugin folder exists
         self.plugin_path.mkdir(parents=True, exist_ok=True)
@@ -296,46 +253,6 @@ class Bootstrap:
             migrate_config(default_config, config)
             with open(self.config_path, "w", encoding="utf-8") as f:
                 tomlkit.dump(config, f)
-
-        self._update_packet_limit_config()
-
-    def _update_packet_limit_config(self) -> None:
-        path = self.server_path / "packetlimitconfig.json"
-
-        config: dict = {}
-        if path.exists():
-            try:
-                with path.open("r", encoding="utf-8") as f:
-                    config = json.load(f)
-            except (OSError, ValueError):
-                return
-
-        if not isinstance(config, dict):
-            return
-
-        groups = config.setdefault("limitGroups", [])
-        if not isinstance(groups, list):
-            return
-
-        for group in groups:
-            ids = group.get("minecraftPacketIds") if isinstance(group, dict) else None
-            if isinstance(ids, list) and _PING_PACKET_ID in ids:
-                return
-
-        groups.append(
-            {
-                "minecraftPacketIds": [_PING_PACKET_ID],
-                "algorithm": {
-                    "name": "BucketPacketLimitAlgorithm",
-                    "params": {"drainRatePerSec": 5, "maxBucketSize": 20},
-                },
-            }
-        )
-
-        with path.open("w", encoding="utf-8") as f:
-            json.dump(config, f, indent=2)
-
-        self._logger.info(f"Added a rate limit for packet {_PING_PACKET_ID} to packetlimitconfig.json.")
 
     def _install(self) -> None:
         """
@@ -414,7 +331,6 @@ class Bootstrap:
         self._install()
         self._validate()
         self._prepare()
-        self._check_server_port()
         return self._run()
 
     @property
@@ -429,7 +345,6 @@ class Bootstrap:
     @property
     def _endstone_runtime_env(self) -> dict[str, str]:
         env = os.environ.copy()
-        env["PATH"] = os.pathsep.join(sys.path)
         env["PYTHONPATH"] = os.pathsep.join(sys.path)
         env["PYTHONIOENCODING"] = "UTF-8"
         env["ENDSTONE_PYTHON_EXECUTABLE"] = sys.executable

@@ -14,48 +14,74 @@
 
 #include "endstone/core/command/command_origin_wrapper.h"
 
+#include <utility>
+
 #include "endstone/core/message.h"
+#include "endstone/core/server.h"
 
 namespace endstone::core {
 
-CommandOriginWrapper::CommandOriginWrapper(const CommandOrigin &origin, CommandOutput &output)
-    : origin_(origin), output_(output)
+CommandOriginWrapper::CommandOriginWrapper(const CommandOrigin &origin, std::weak_ptr<CommandOutput> output)
+    : origin_(origin.clone()), output_(std::move(output))
 {
 }
 
 void CommandOriginWrapper::sendMessage(const Message &message) const
 {
-    const auto tr = EndstoneMessage::toTranslatable(message);
-    std::vector<CommandOutputParameter> params;
-    for (const auto &param : tr.getParameters()) {
-        params.emplace_back(param);
+    auto send = [weak_output = output_, message] {
+        const auto output = weak_output.lock();
+        if (!output) {
+            return;
+        }
+        const auto tr = EndstoneMessage::toTranslatable(message);
+        std::vector<CommandOutputParameter> params;
+        for (const auto &param : tr.getParameters()) {
+            params.emplace_back(param);
+        }
+        output->forceOutput(tr.getText(), params);
+    };
+    if (!EndstoneServer::getInstance().deferToServerThread(send)) {
+        send();
     }
-    output_.forceOutput(tr.getText(), params);
 }
 
 void CommandOriginWrapper::sendErrorMessage(const Message &message) const
 {
-    const auto tr = EndstoneMessage::toTranslatable(message);
-    std::vector<CommandOutputParameter> params;
-    for (const auto &param : tr.getParameters()) {
-        params.emplace_back(param);
+    auto send = [weak_output = output_, message] {
+        const auto output = weak_output.lock();
+        if (!output) {
+            return;
+        }
+        const auto tr = EndstoneMessage::toTranslatable(message);
+        std::vector<CommandOutputParameter> params;
+        for (const auto &param : tr.getParameters()) {
+            params.emplace_back(param);
+        }
+        output->error(tr.getText(), params);
+    };
+    if (!EndstoneServer::getInstance().deferToServerThread(send)) {
+        send();
     }
-    output_.error(tr.getText(), params);
 }
 
 std::string CommandOriginWrapper::getName() const
 {
-    return origin_.getName();
+    return origin_->getName();
 }
 
 PermissionLevel CommandOriginWrapper::getPermissionLevel() const
 {
-    if (origin_.getPermissionsLevel() >= CommandPermissionLevel::Host) {
+    if (origin_->getPermissionsLevel() >= CommandPermissionLevel::Host) {
         return PermissionLevel::Console;
     }
-    if (origin_.getPermissionsLevel() > CommandPermissionLevel::Any) {
+    if (origin_->getPermissionsLevel() > CommandPermissionLevel::Any) {
         return PermissionLevel::Operator;
     }
     return PermissionLevel::Default;
+}
+
+const CommandOrigin &CommandOriginWrapper::getOrigin() const
+{
+    return *origin_;
 }
 }  // namespace endstone::core

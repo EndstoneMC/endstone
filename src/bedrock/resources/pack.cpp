@@ -18,8 +18,3 @@ PackManifest const &Pack::getManifest() const
 {
     return *manifest_;
 }
-
-PackManifest &Pack::getManifest()
-{
-    return *manifest_;
-}

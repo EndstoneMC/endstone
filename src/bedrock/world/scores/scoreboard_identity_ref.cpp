@@ -57,8 +57,7 @@ bool ScoreboardIdentityRef::removeFromObjective(Scoreboard &scoreboard, Objectiv
         return true;
     }
 
-    scoreboard.clearScoreboardIdentity(id);
-    return true;
+    return scoreboard.clearScoreboardIdentity(id);
 }
 
 ScoreboardOperationResult ScoreboardIdentityRef::modifyScoreInObjective(int &result, Objective &objective, int score,

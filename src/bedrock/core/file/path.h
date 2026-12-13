@@ -20,6 +20,8 @@
 
 #include <gsl/gsl>
 
+#include "bedrock/platform/brstd/cstring_view.h"
+
 namespace Core {
 
 template <typename T>
@@ -32,7 +34,7 @@ public:
     explicit PathBuffer(const char *c_str, std::size_t size) : container_(c_str, size) {}
 
     [[nodiscard]] char const *getUtf8CString() const { return container_.c_str(); }
-    [[nodiscard]] std::string_view getUtf8StringView() const { return container_; }
+    [[nodiscard]] brstd::cstring_view getUtf8StringView() const { return container_; }
     [[nodiscard]] std::string const &getUtf8StdString() const { return container_; }
     [[nodiscard]] std::size_t size() const { return container_.size(); }
     [[nodiscard]] bool empty() const { return container_.empty(); }

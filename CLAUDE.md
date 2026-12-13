@@ -1,146 +1,74 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Endstone is a plugin API for Minecraft Bedrock Dedicated Server (BDS). It hooks the BDS binary and exposes a Paper-style API to C++ and Python plugins.
 
-## Project Overview
+## Commands
 
-Endstone is a plugin API for Minecraft Bedrock Dedicated Servers (BDS), supporting both Python and C++ plugins. It hooks into the BDS binary to expose a high-level Bukkit-like API for plugin development.
-
-## Build Commands
-
-### Prerequisites
-- Windows: clang-cl + lld-link (LLVM 18+, e.g. the "C++ Clang tools for Windows" component of Visual Studio 2022), plus the MSVC toolchain for the Windows SDK and STL headers, and CMake 3.29+
-- Linux: Clang 18+ with libc++
-- CMake, Ninja, Conan 2.0+
-
-> LLVM 18+ is the hard minimum: the public API headers use `std::format`, which is only complete in libc++ from LLVM 18.
-
-### Install dependencies with Conan
-The project ships `.conan2/profiles/default` (a Jinja-templated profile) that auto-detects the host compiler and pins the right settings: clang-cl on Windows, clang/libc++ on Linux, Ninja generator. Do not run `conan profile detect` — it would overwrite this file. Just:
+- Windows: clang-cl and lld-link (LLVM 18+, the "C++ Clang tools for Windows" Visual Studio component) plus the MSVC toolchain for the Windows SDK and STL headers, run from a Visual Studio developer prompt (`VsDevCmd.bat -arch=amd64`).
+- Linux: Clang 18+ with libc++.
+- Both: CMake 3.29+ and Conan 2.0+ on PATH. Install CMake yourself: the shipped profile pulls only Ninja from Conan (`[tool_requires] ninja/[*]`).
 
 ```shell
-pip install conan
-conan install . --build=missing
-```
-
-> Windows: run from a Visual Studio Developer prompt with clang-cl/lld-link on PATH.
-
-### Activate Conan build environment (only for the manual CMake path)
-```shell
-# Windows (cmd)
-.\build\RelWithDebInfo\generators\conanbuild.bat
-
-# Linux
-source ./build/RelWithDebInfo/generators/conanbuild.sh
-```
-
-### Build with CMake
-```shell
+conan install . --build=missing                            # after a clone or a conanfile.py change
+source build/RelWithDebInfo/generators/conanbuild.sh       # Windows: conanbuild.ps1 or conanbuild.bat
 cmake --preset conan-relwithdebinfo
 cmake --build --preset conan-relwithdebinfo
+ctest --test-dir build/RelWithDebInfo --output-on-failure -R <test>
+uv pip install -U .                                        # build and install the wheel
+pytest tests/<file>.py::<test>
+uvx --from clang-format==20.1.8 clang-format --dry-run --Werror <files>
+uvx ruff check <files> && uvx ruff format --check <files>
 ```
 
-> The profile builds dependencies as `Release` but the project itself as `RelWithDebInfo`
-> (`&:build_type=RelWithDebInfo`), so `conan-relwithdebinfo` is the only preset Conan generates.
-> `NDEBUG` is still defined, so the `BEDROCK_STATIC_ASSERT_SIZE` layout checks are active.
+- Run clang-format and ruff on the touched files before every commit. Before a commit that touches code or build files, ask the user whether to run the `test` skill now or defer it.
+- The `test` skill drives the live-server check through the suite.
+- In a worktree, run a Python script with `uv run --no-project` or `uv run --script`; a bare `uv run` builds the whole project.
 
-### Install from source (builds Python wheel)
-The PEP 517 backend (`conan-py-build`) runs Conan internally, so no separate `conan install` step is required:
+## Gotchas
 
-```shell
-pip install -U .
-# or with uv:
-uv pip install -U .
-```
+- Never run `conan profile detect` with this checkout's `.conan2` as the Conan home: it overwrites the shipped `.conan2/profiles/default`, a Jinja-templated profile that detects the host compiler and pins clang-cl on Windows, clang with libc++ on Linux and the Ninja generator.
+- Let `conan install` write to its default output folder, `build/RelWithDebInfo`, which the preset expects; `-of build/conan_out` crosses it with the wheel's tree.
+- The wheel builds in its own tree, `build/conan_out/build/RelWithDebInfo`, configured against the ephemeral uv venv of the PEP 517 build, to which `conan-py-build` pins `Python_EXECUTABLE`. Run `cmake --preset` only over `build/RelWithDebInfo`: a later configure of the wheel's tree fails in pybind11's `find_package(Python)`.
+- When `CMakeUserPresets.json` points into `build/conan_out`, the two trees are crossed: delete it and rerun `conan install .`.
+- Only `build/RelWithDebInfo`, the tree you drive by hand, builds the GTest suite; the wheel configures with `BUILD_TESTING=OFF`.
+- `pytest` imports the installed wheel: reinstall after changing the bindings or `endstone/`, or the tests import a stale `endstone`.
+- With pip, install as `pip install -U . -C build-dir=./build`; without a build dir the backend rebuilds the C++ tree from scratch. uv reads the build dir from `[tool.uv] config-settings` in `pyproject.toml`, so pass `-C build-dir` to pip only: given twice, it reaches `conan-py-build` as a list and fails with `TypeError: argument should be a str or an os.PathLike object ... not 'list'`.
+- `build/package`, the wheel staging tree, is never pruned: a module deleted from `endstone/` stays packaged, and an old `*.dist-info` makes pip reject the build with a version mismatch. After deleting or renaming anything under `endstone/`, run `rm -rf build/package` before reinstalling.
+- Change generated files only through their sources: the `.pyi` stubs and `lazy_loader` lists under `endstone/`, and `src/bedrock/symbols/*.h`. `rules/symbols.md` holds the one hand-edit exception.
+- bedrock-headers content, PDB type records, DWARF dumps, generated dumps, decompiler output and header diffs are under NDA, and not every collaborator may see them. Never copy header bodies, declarations, class definitions, member lists, layouts, type records, dumps, symbol listings, decompiled code or diffs into the repository, a commit, a PR, an issue, a proposal, a doc, a log, a skill or a rule.
+- Cite BDS in commits, PRs and issues by address, RVA and mangled name; names, sizes and general ABI technique may appear there too. A report to the user in the session may quote one decompiled line. `ida` "Evidence and citing a find" gives the citation format.
 
-To keep the C++ build tree persistent across reinstalls (much faster after the first build), pass a build dir via `config_settings`:
+## Code map
 
-```shell
-pip install -U . -C build-dir=./build
-```
+- `include/endstone/`: the header-only public C++ API; plugins link `endstone::endstone`.
+- `src/endstone/core/`: the API implemented over BDS types, in subsystem folders such as `command/`, `inventory/` and `level/`, and top-level files such as `server.cpp` and `player.cpp`.
+- `src/bedrock/`: BDS types reconstructed to its ABI, in Endstone's own naming; `symbols/` holds the generated symbol tables.
+- `src/endstone/runtime/bedrock_hooks/`: detours into BDS through funchook.
+- `src/endstone/python/`: the pybind11 bindings. `endstone/`: the Python package with the CLI, plugin loader and metrics.
+- `tests/`: the GTest suite (`tests/*.cpp`, target `endstone_test`) and the pytest suite (`tests/*.py`); `tests/suite/`: the live integration suite.
+- `scripts/`: the symbol configs `configs/{windows,linux}.toml`, `dump_symbols.py`, `fetch_bds.py`, `stubgen.py` and `repair_wheel.py`. `recipes/`: custom Conan recipes. `Dockerfile`, `.github/docker/Dockerfile`, `docker/` and `docker-compose.yml`: the images.
+- C++ plugins are `endstone_*` shared libraries built with `endstone_add_plugin()` (`include/CMakeLists.txt`); Python plugins subclass `endstone.plugin.Plugin` and load through `endstone.plugin.plugin_loader`.
 
-## Testing
+## Terms
 
-### C++ tests (GTest)
-```shell
-ctest --test-dir build/RelWithDebInfo
-```
+- BDS: Bedrock Dedicated Server, Mojang's server: `bedrock_server.exe` on Windows, `bedrock_server` on Linux.
+- Build: one BDS release as Mojang ships it, stable or preview, named by its four-part number; `ida` "Where things live" gives its folders. One platform's file is the Windows binary or the Linux binary.
+- Version: the three-part `version` in `scripts/configs/<platform>.toml`, which names the release a branch targets.
+- Day 0: the day Mojang ships a stable build's binaries.
+- Update line: the versions that share `1.<NN>.<N>x`, with one protocol-docs branch `r<NN>_u<N>` and one bedrock-headers branch `android/r<NN>_u<N>`.
+- Hotfix: a later version in the update line Endstone already supports.
+- New line: the first version of the next update line.
+- Binaries, symbols, headers: what arrives for a build, in this order. The binaries come on day 0; the symbols and headers come for a new line only, and a hotfix gets none. The symbols are the official symbol files in EndstoneMC/bedrock-symbols: the Windows PDB, the Linux `.debug` and the Android `libminecraftpe.so`. The headers are the bedrock-headers branch generated from the Android `.so`, under NDA.
+- Named database: an IDA database built with the symbols loaded, so functions carry their names.
+- Symbol config: `scripts/configs/<platform>.toml`, one symbol entry, a `[[signatures]]` table, per BDS symbol Endstone uses, with the signature or recipe that locates it. Symbol table: `src/bedrock/symbols/<platform>.h`, the names and decimal offsets `scripts/dump_symbols.py` resolves from the config.
+- Signature: the byte pattern in a symbol entry that finds a function or data global in a build without names.
+- Declaration: a class, function or member in `src/bedrock` written to match BDS's ABI.
+- Paper parity: Endstone's API matches Paper's names, behaviour and events for the same feature unless Bedrock evidence says otherwise.
+- Test suite: `tests/suite`, a plugin that runs pytest inside a live server.
+- The user: the person driving the session.
 
-### Python tests
-```shell
-pytest tests/endstone/python
-```
+## Where things live
 
-## Code Style
-
-### C++ (clang-format + clang-tidy)
-- Based on Microsoft style with Stroustrup braces
-- Naming conventions (from .clang-tidy):
-  - Classes/Structs/Enums: `CamelCase`
-  - Methods: `camelBack`
-  - Private/protected members: `lower_case_` (trailing underscore)
-  - Local variables/parameters: `lower_case`
-  - Macros: `UPPER_CASE`
-
-### Python (ruff)
-- Line length: 120 characters
-- Enabled rules: I (isort), F (pyflakes)
-
-### Comments (all languages)
-- Keep comments terse and human. Default to no comment; when one is warranted, one short line.
-- Config comments (`endstone.default.toml` and friends) say what the setting does, not why it exists or how it works.
-- No multi-line explanations, rationale, design-decision narration, or parenthetical asides.
-- Do not leave "LLM notes" — comments that explain why a change was made, reference the development process, or restate what the code plainly does.
-- Match the comment density and verbosity of the surrounding or original code (e.g. a port stays as terse as its upstream).
-
-## Architecture
-
-### Source Structure
-
-- `include/endstone/` - Public C++ API headers (header-only library for plugin development)
-- `src/bedrock/` - Bedrock server type definitions and reverse-engineered structures
-- `src/endstone/core/` - Core implementation of the Endstone API
-- `src/endstone/runtime/` - Runtime hooks into BDS via funchook (`bedrock_hooks/` subdirectory)
-- `src/endstone/python/` - Python bindings via pybind11
-- `endstone/` - Python package (CLI, plugin loader, metrics)
-
-### Key Components
-
-1. **Runtime Hooks** (`src/endstone/runtime/bedrock_hooks/`): Intercepts BDS functions to inject Endstone behavior. Each hook file corresponds to a BDS subsystem (player, level, network, etc.).
-
-2. **Bedrock Layer** (`src/bedrock/`): Type-compatible structures matching BDS internal types. Required for ABI compatibility when hooking.
-
-3. **Core Layer** (`src/endstone/core/`): Implements the public API by wrapping bedrock types. Contains subsystems: command, event, inventory, level, plugin, scheduler, scoreboard.
-
-4. **Plugin System**: Supports both C++ plugins (loaded as shared libraries with `endstone_` prefix) and Python plugins (loaded via `endstone.plugin.plugin_loader`).
-
-### Plugin Development
-
-C++ plugins link against `endstone::endstone` (header-only) and use the `endstone_add_plugin()` CMake function. Python plugins inherit from `endstone.plugin.Plugin`.
-
-### Dependencies
-
-Core dependencies managed via Conan: fmt, boost, pybind11, spdlog, nlohmann_json, entt, magic_enum, sentry-native. See `conanfile.py` for full list.
-
-## Conan Recipes
-
-Custom third-party recipes live under `recipes/` and are published to the `endstone` Cloudsmith remote.
-
-- **Upload recipes only, never prebuilt binaries.** Let consumers and CI build the binaries from source: `conan upload "<name>/<version>" -r endstone --only-recipe -c`.
-
-## Git Conventions
-
-- Never add a `Co-Authored-By` line for Claude when creating commits.
-- CHANGELOG.md must strictly follow [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/):
-  - Write for humans (server admins and plugin developers), not machines.
-  - Every version gets an entry; latest version comes first.
-  - Group changes by type: Added, Changed, Deprecated, Removed, Fixed, Security.
-  - Versions and sections must be linkable (reference-style links at bottom).
-  - Display the release date of each version.
-  - Include user-visible changes and API changes; omit internal implementation details (no refactoring notes, no internal class/struct changes).
-  - One short sentence per entry: state what changed, not why or how.
-  - Append the issue number when a fix closes an issue, e.g. `(#528)`.
-  - Do not list fixes for bugs introduced by unreleased work, such as a BDS bump in the same release.
-  - Do not list fixes with no visible effect on the release branch, such as a back-port for an API that only exists on develop.
-  - Do not add caveats that read as restrictions, such as "Only 1.26.51 clients can join" or a transport warning Bedrock logs but does not enforce.
-  - Prefix breaking changes with `**BREAKING**:` in the Changed or Removed section.
+- Rules live in `.claude/rules/`; `rules/claude-config.md` says when each loads and how to add to this config.
+- Task skills hold the order of work: `upgrade-bds`, `test`, `release` (user-only), `spark`, `add-api`, `fix-issue`, `review-pr`, `add-dependency`.
+- Knowledge skills hold technique for BDS work: `capstone`, `ida`, `signatures`, `abi`.

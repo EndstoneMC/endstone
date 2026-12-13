@@ -23,3 +23,10 @@ __pycache__/
 *.py[cod]
 conan_provider.cmake
 .env
+
+# Claude Code scratch space (skills/ and styles/ are tracked)
+.claude/notes/
+.claude/worktrees/
+
+# Python virtual environment
+.venv/

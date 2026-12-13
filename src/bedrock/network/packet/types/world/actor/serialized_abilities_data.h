@@ -21,7 +21,7 @@
 #include "bedrock/world/actor/player/layered_abilities.h"
 #include "bedrock/world/actor/player/permissions_handler.h"
 
-class SerializedAbilitiesData {
+struct SerializedAbilitiesData {
     enum class SerializedAbilitiesLayer : std::uint16_t {
         CustomCache = 0,
         Base = 1,
@@ -31,6 +31,7 @@ class SerializedAbilitiesData {
         LoadingScreen = 5
     };
 
+private:
     struct SerializedLayer {
         SerializedAbilitiesLayer serialized_layer{SerializedAbilitiesLayer::Base};  // +0
         std::uint32_t abilities_set;                                                // +4
@@ -50,7 +51,7 @@ private:
     PlayerPermissionLevel player_permissions_;    // +9
     std::vector<SerializedLayer> layers_;         // +16
 
-    inline static const std::array<SerializedAbilitiesLayer, static_cast<int>(AbilitiesLayer::LayerCount)>
+    inline static const std::array<SerializedAbilitiesLayer, static_cast<int>(AbilitiesLayer::Count)>
         // NOLINTNEXTLINE(*-identifier-naming)
         ABILITIES_LAYER_MAP = {SerializedAbilitiesLayer::CustomCache, SerializedAbilitiesLayer::Base,
                                SerializedAbilitiesLayer::Spectator,   SerializedAbilitiesLayer::Commands,

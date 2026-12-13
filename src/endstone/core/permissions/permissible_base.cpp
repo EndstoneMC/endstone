@@ -15,9 +15,12 @@
 #include "endstone/core/permissions/permissible_base.h"
 
 #include <memory>
+#include <mutex>
 #include <ranges>
+#include <shared_mutex>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 #include <entt/locator/locator.hpp>
 
@@ -50,6 +53,7 @@ PermissionLevel PermissibleBase::getPermissionLevel() const
 bool PermissibleBase::isPermissionSet(std::string name) const
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::shared_lock lock(permissions_mtx_);
     return permissions_.contains(name);
 }
 
@@ -61,24 +65,39 @@ bool PermissibleBase::isPermissionSet(const Permission &perm) const
 bool PermissibleBase::hasPermission(std::string name) const
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    if (isPermissionSet(name)) {
-        return permissions_.find(name)->second->getValue();
+    {
+        std::shared_lock lock(permissions_mtx_);
+        if (const auto it = permissions_.find(name); it != permissions_.end()) {
+            return it->second->getValue();
+        }
     }
 
     if (auto *perm = getPluginManager()->getPermission(name); perm != nullptr) {
-        return hasPermission(perm->getDefault(), getPermissionLevel());
+        return hasPermission(perm->getDefault(), getCurrentPermissionLevel());
     }
-    return hasPermission(Permission::DefaultPermission, getPermissionLevel());
+    return hasPermission(Permission::DefaultPermission, getCurrentPermissionLevel());
 }
 
 bool PermissibleBase::hasPermission(const Permission &perm) const
 {
     auto name = perm.getName();
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    if (isPermissionSet(name)) {
-        return permissions_.find(name)->second->getValue();
+    {
+        std::shared_lock lock(permissions_mtx_);
+        if (const auto it = permissions_.find(name); it != permissions_.end()) {
+            return it->second->getValue();
+        }
     }
-    return hasPermission(perm.getDefault(), getPermissionLevel());
+    return hasPermission(perm.getDefault(), getCurrentPermissionLevel());
+}
+
+PermissionLevel PermissibleBase::getCurrentPermissionLevel() const
+{
+    if (entt::locator<EndstoneServer>::has_value() && !EndstoneServer::getInstance().isPrimaryThread()) {
+        std::shared_lock lock(permissions_mtx_);
+        return recalculated_level_;
+    }
+    return getPermissionLevel();
 }
 
 bool PermissibleBase::hasPermission(PermissionDefault default_value, PermissionLevel level)
@@ -122,32 +141,44 @@ PermissionAttachment *PermissibleBase::addAttachment(Plugin &plugin)
         return nullptr;
     }
 
-    const auto &it = attachments_.emplace_back(std::make_unique<PermissionAttachment>(plugin, parent_));
-    auto *result = it.get();
+    PermissionAttachment *result = nullptr;
+    {
+        std::unique_lock lock(permissions_mtx_);
+        result = attachments_.emplace_back(std::make_unique<PermissionAttachment>(plugin, parent_)).get();
+    }
     recalculatePermissions();
     return result;
 }
 
 bool PermissibleBase::removeAttachment(PermissionAttachment &attachment)
 {
-    const auto it =
-        std::ranges::find_if(attachments_, [&attachment](const auto &item) { return item.get() == &attachment; });
-    if (it != attachments_.end()) {
-        if (const auto callback = it->get()->getRemovalCallback()) {
-            callback(attachment);
+    std::unique_ptr<PermissionAttachment> removed;
+    {
+        std::unique_lock lock(permissions_mtx_);
+        const auto it =
+            std::ranges::find_if(attachments_, [&attachment](const auto &item) { return item.get() == &attachment; });
+        if (it == attachments_.end()) {
+            return false;
         }
+        removed = std::move(*it);
         attachments_.erase(it);
-        recalculatePermissions();
-        return true;
     }
-    return false;
+    if (const auto callback = removed->getRemovalCallback()) {
+        callback(attachment);
+    }
+    recalculatePermissions();
+    return true;
 }
 
 void PermissibleBase::recalculatePermissions()
 {
-    clearPermissions();
-    const auto defaults = getPluginManager()->getDefaultPermissions(getPermissionLevel());
-    getPluginManager()->subscribeToDefaultPerms(getPermissionLevel(), parent_);
+    std::unique_lock lock(permissions_mtx_);
+    unsubscribeAndClearPermissions();
+    if (!entt::locator<EndstoneServer>::has_value() || EndstoneServer::getInstance().isPrimaryThread()) {
+        recalculated_level_ = getPermissionLevel();
+    }
+    const auto defaults = getPluginManager()->getDefaultPermissions(recalculated_level_);
+    getPluginManager()->subscribeToDefaultPerms(recalculated_level_, parent_);
 
     for (auto *perm : defaults) {
         auto name = perm->getName();
@@ -185,6 +216,7 @@ void PermissibleBase::calculateChildPermissions(const std::unordered_map<std::st
 std::unordered_set<PermissionAttachmentInfo *> PermissibleBase::getEffectivePermissions() const
 {
     std::unordered_set<PermissionAttachmentInfo *> result;
+    std::shared_lock lock(permissions_mtx_);
     for (const auto &entry : permissions_) {
         result.insert(entry.second.get());
     }
@@ -197,6 +229,12 @@ CommandSender *PermissibleBase::asCommandSender() const
 }
 
 void PermissibleBase::clearPermissions()
+{
+    std::unique_lock lock(permissions_mtx_);
+    unsubscribeAndClearPermissions();
+}
+
+void PermissibleBase::unsubscribeAndClearPermissions()
 {
     // Clear permissions
     for (const auto &[name, perm] : permissions_) {

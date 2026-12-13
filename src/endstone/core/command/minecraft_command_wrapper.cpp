@@ -14,11 +14,15 @@
 
 #include "endstone/core/command/minecraft_command_wrapper.h"
 
+#include <utility>
+
 #include <boost/algorithm/string/join.hpp>
 
 #include "bedrock/locale/i18n.h"
 #include "bedrock/server/commands/command_origin_loader.h"
 #include "bedrock/server/commands/minecraft_commands.h"
+#include "endstone/core/command/block_command_sender.h"
+#include "endstone/core/command/command_origin_wrapper.h"
 #include "endstone/core/permissions/default_permissions.h"
 #include "endstone/core/server.h"
 
@@ -47,6 +51,13 @@ MinecraftCommandWrapper::MinecraftCommandWrapper(MinecraftCommands &minecraft_co
 
 bool MinecraftCommandWrapper::execute(CommandSender &sender, const std::vector<std::string> &args) const
 {
+    std::vector command_parts = {"/" + getName()};
+    command_parts.insert(command_parts.end(), args.begin(), args.end());
+    return dispatch(sender, boost::algorithm::join(command_parts, " "));
+}
+
+bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string &command_line) const
+{
     if (!testPermission(sender)) {
         return true;
     }
@@ -58,11 +69,8 @@ bool MinecraftCommandWrapper::execute(CommandSender &sender, const std::vector<s
     }
 
     // compile command
-    std::vector command_parts = {"/" + getName()};
-    command_parts.insert(command_parts.end(), args.begin(), args.end());
-    const auto full_command = boost::algorithm::join(command_parts, " ");
     auto *command = minecraft_commands_.compileCommand(  //
-        full_command, *command_origin, CurrentCmdVersion::Latest,
+        command_line, *command_origin, CurrentCmdVersion::Latest,
         [&sender](auto const &err) { sender.sendErrorMessage(err); });
 
     if (!command) {
@@ -93,13 +101,20 @@ bool MinecraftCommandWrapper::execute(CommandSender &sender, const std::vector<s
 
 std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(CommandSender &sender)
 {
+    if (const auto *block = dynamic_cast<const EndstoneBlockCommandSender *>(&sender); block) {
+        return block->getOrigin().clone();
+    }
+    if (const auto *origin_wrapper = dynamic_cast<const CommandOriginWrapper *>(&sender); origin_wrapper) {
+        return origin_wrapper->getOrigin().clone();
+    }
+
     const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
     if (const auto *console = sender.asConsole(); console) {
         ::CompoundTag tag;
         {
-            tag.putByte("OriginType", static_cast<std::uint8_t>(CommandOriginType::DedicatedServer));
+            tag.putByte("OriginType", std::to_underlying(CommandOriginType::DedicatedServer));
             tag.putString("RequestId", mce::UUID::EMPTY.asString());
-            tag.putByte("CommandPermissionLevel", static_cast<std::uint8_t>(CommandPermissionLevel::Owner));
+            tag.putByte("CommandPermissionLevel", std::to_underlying(CommandPermissionLevel::Owner));
             tag.putString("DimensionId", "overworld");
         }
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
@@ -108,7 +123,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
     if (const auto *player = sender.asPlayer(); player) {
         ::CompoundTag tag;
         {
-            tag.putByte("OriginType", static_cast<std::uint8_t>(CommandOriginType::Player));
+            tag.putByte("OriginType", std::to_underlying(CommandOriginType::Player));
             tag.putInt64("PlayerId", player->getId());
         }
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
@@ -117,7 +132,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
     if (const auto *actor = sender.asActor(); actor) {
         ::CompoundTag tag;
         {
-            tag.putByte("OriginType", static_cast<std::uint8_t>(CommandOriginType::Entity));
+            tag.putByte("OriginType", std::to_underlying(CommandOriginType::Entity));
             tag.putInt64("EntityId", actor->getId());
         }
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));

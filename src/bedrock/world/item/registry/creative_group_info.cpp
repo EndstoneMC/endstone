@@ -14,9 +14,9 @@
 
 #include "bedrock/world/item/registry/creative_group_info.h"
 
-const std::string &CreativeGroupInfo::getName() const
+std::string CreativeGroupInfo::getName() const
 {
-    return name_.getString();
+    return std::string(name_.getStringView());
 }
 
 const ItemInstance &CreativeGroupInfo::getIcon() const

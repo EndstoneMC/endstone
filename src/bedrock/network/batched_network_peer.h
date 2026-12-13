@@ -38,6 +38,7 @@ private:
 
     BinaryStream outgoing_data_;
     std::size_t compressible_bytes_;
+    std::size_t max_batch_size_;
     std::string incoming_data_buffer_;
     std::optional<ReadOnlyBinaryStream> incoming_data_;
     std::unique_ptr<TaskGroup> task_group_;
@@ -49,4 +50,4 @@ private:
 
     friend class endstone::core::EndstoneBatchedNetworkPeer;  // Endstone
 };
-BEDROCK_STATIC_ASSERT_SIZE(BatchedNetworkPeer, 344, 320);
+BEDROCK_STATIC_ASSERT_SIZE(BatchedNetworkPeer, 352, 328);

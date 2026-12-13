@@ -16,5 +16,5 @@
 
 struct MobBodyRotationComponent {
     float y_body_rot;
-    float y_body_rot_old;
+    float y_body_rot_o;
 };

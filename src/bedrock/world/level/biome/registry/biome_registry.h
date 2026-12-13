@@ -16,22 +16,25 @@
 
 #include <atomic>
 #include <functional>
+#include <string_view>
 #include <unordered_map>
 
 #include <gsl/gsl>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/enable_non_owner_references.h"
 #include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/platform/brstd/flat_set.h"
+#include "bedrock/platform/brstd/function_ref.h"
 #include "bedrock/util/tag_registry.h"
 #include "bedrock/world/level/biome/biome.h"
 #include "bedrock/world/level/biome/registry/well_known_biome_tags.h"
 
 class BiomeRegistry : public Bedrock::EnableNonOwnerReferences {
 public:
-    void forEachBiome(std::function<void(Biome const &)>) const;
-    void forEachNonConstBiome(std::function<void(Biome &)>);
+    void forEachBiome(brstd::function_ref<void(const Biome &)>) const;
+    void forEachNonConstBiome(brstd::function_ref<void(Biome &)>);
     struct SeasonTextureRowSettings {
         float temperature;
         float downfall;
@@ -50,7 +53,7 @@ public:
     bool client_initialized;
     BiomeNameLookupMap biomes_by_name;
     brstd::flat_set<gsl::not_null<Biome *>, BiomeComparator> biomes_by_id;  // +1080
-    std::vector<std::pair<const BiomeIdType, const std::string &>> removed_biomes_id_and_full_name;
+    std::vector<std::pair<BiomeIdType, std::string_view>> removed_biomes_id_and_full_name;
     std::uint32_t next_custom_biome_id;
     std::atomic<bool> closed_for_registration;
     Biome *empty_biome;  // +1256
@@ -58,3 +61,4 @@ public:
     Bedrock::PubSub::Subscription on_level_storage_manager_start_leave_game_subscription;
     std::vector<SeasonTextureRowSettings> season_texture_row_settings;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BiomeRegistry, 1064, 1016);

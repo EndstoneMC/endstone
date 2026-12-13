@@ -76,6 +76,8 @@ void init_potion(py::module_ &m)
         .def_property_readonly_static("WIND_CHARGED", [](const py::object &) { return PotionType::WindCharged; })
         .def_property_readonly_static("WEAVING", [](const py::object &) { return PotionType::Weaving; })
         .def_property_readonly_static("OOZING", [](const py::object &) { return PotionType::Oozing; })
-        .def_property_readonly_static("INFESTED", [](const py::object &) { return PotionType::Infested; });
+        .def_property_readonly_static("INFESTED", [](const py::object &) { return PotionType::Infested; })
+        .def_property_readonly_static("FREEZING", [](const py::object &) { return PotionType::Freezing; })
+        .def_property_readonly_static("LONG_FREEZING", [](const py::object &) { return PotionType::LongFreezing; });
 }
 }  // namespace endstone::python

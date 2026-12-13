@@ -12,21 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "endstone/runtime/hook.h"
-
-#ifdef __linux__
-
 #include <fcntl.h>
 #include <gelf.h>
 #include <libelf.h>
 #include <unistd.h>
 
+#include <filesystem>
 #include <format>
 #include <fstream>
-#include <iostream>
+#include <functional>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <unordered_map>
+
+#include "endstone/runtime/hook.h"
 
 namespace {
 void read_elf(const std::string &module_pathname, uint32_t section_type,
@@ -137,6 +137,11 @@ ModuleInfo get_module_info(const char *module_name)
         throw std::runtime_error("Failed to open /proc/self/maps");
     }
 
+    std::string executable_pathname;
+    if (module_name == nullptr) {
+        executable_pathname = std::filesystem::read_symlink("/proc/self/exe").string();
+    }
+
     for (std::string line; std::getline(file, line);) {
         MmapRegion region;
         int r = sscanf(line.c_str(), "%lx-%lx %4s %lx %10s %ld %s", &region.begin, &region.end, region.perms,
@@ -151,12 +156,13 @@ ModuleInfo get_module_info(const char *module_name)
             pathname = pathname.substr(pos + 1);
         }
 
-        if (module_name == nullptr || pathname == module_name) {
+        if (module_name == nullptr ? region.pathname == executable_pathname : pathname == module_name) {
             return {reinterpret_cast<void *>(region.begin), region.pathname};
         }
     }
 
-    throw std::runtime_error(std::format("Module {} not found in {}", module_name, "/proc/self/maps"));
+    throw std::runtime_error(std::format(
+        "Module {} not found in {}", module_name != nullptr ? module_name : executable_pathname, "/proc/self/maps"));
 }
 }  // namespace
 
@@ -189,42 +195,4 @@ std::string get_executable_pathname()
     auto module_info = get_module_info(nullptr);
     return module_info.pathname;
 }
-
-namespace {
-int stdin_fd = -1;
-int null_fd = -1;
-}  // namespace
-
-void stdin_save()
-{
-    stdin_fd = ::dup(STDIN_FILENO);
-}
-
-void stdin_close()
-{
-    null_fd = ::open("/dev/null", O_RDONLY);
-    ::dup2(null_fd, STDIN_FILENO);
-    std::cin.clear();
-    std::wcin.clear();
-}
-
-void stdin_restore()
-{
-    if (stdin_fd < 0) {
-        return;
-    }
-    ::dup2(stdin_fd, STDIN_FILENO);
-    ::close(stdin_fd);
-    stdin_fd = -1;
-
-    if (null_fd >= 0) {
-        ::close(null_fd);
-        null_fd = -1;
-    }
-    std::cin.clear();
-    std::wcin.clear();
-    std::clearerr(stdin);
-}
 }  // namespace endstone::runtime
-
-#endif

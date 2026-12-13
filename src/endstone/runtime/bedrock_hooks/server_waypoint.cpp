@@ -16,6 +16,7 @@
 
 #include <cmath>
 #include <limits>
+#include <utility>
 
 #include "bedrock/world/actor/player/player.h"
 
@@ -52,13 +53,13 @@ void ServerWaypoint::update(const Player &viewing_player)
         constexpr auto epsilon = std::numeric_limits<float>::epsilon();
         if (!(epsilon >= std::fabs(selected->icon_size.x - icon_size_.x)) ||
             !(epsilon >= std::fabs(selected->icon_size.y - icon_size_.y))) {
-            update_flags_ |= static_cast<std::uint32_t>(UpdateFlags::IconSize);
+            update_flags_ |= std::to_underlying(UpdateFlags::IconSize);
             icon_size_ = selected->icon_size;
         }
     }
 
     if (const auto is_visible = calculateIsVisible(viewing_player); is_visible_ != is_visible) {
-        update_flags_ |= static_cast<std::uint32_t>(UpdateFlags::Visibility);
+        update_flags_ |= std::to_underlying(UpdateFlags::Visibility);
         is_visible_ = is_visible;
     }
 }

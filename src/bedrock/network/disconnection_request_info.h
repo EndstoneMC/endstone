@@ -167,7 +167,16 @@ enum class DisconnectFailReason : int {
     MissingStructureData = 148,
     UnsupportedTransport = 149,
     SubClientLoginNotBound = 150,
-    MAX_DISCONNECT_FAIL_REASON = 151,
+    SessionRuntimeError = 151,
+    SessionInvalidResponse = 152,
+    SessionNetworkError = 153,
+    SessionServiceError = 154,
+    SessionServiceUnavailable = 155,
+    SessionThrottled = 156,
+    SessionRequestRejected = 157,
+    SessionUnknownError = 158,
+    BrokenData = 159,
+    MAX_DISCONNECT_FAIL_REASON = 160,
 };
 
 enum class DisconnectionStage : unsigned int {

@@ -51,8 +51,8 @@ private:
     void _setDirty(AttributeModificationContext context);
 
     const Attribute *attribute_;
-    std::vector<void *> modifier_list_;
-    std::vector<void *> temporal_buffs_;
+    std::vector<AttributeModifier> modifier_list_;
+    std::vector<TemporalAttributeBuff> temporal_buffs_;
     std::vector<AttributeInstanceHandle> listeners_;
     std::shared_ptr<AttributeInstanceDelegate> delegate_;
     union {

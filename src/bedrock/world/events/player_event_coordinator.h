@@ -22,5 +22,5 @@
 
 class PlayerEventCoordinator : public EventCoordinator<PlayerEventListener> {
 public:
-    std::unique_ptr<PlayerGameplayHandler> player_gameplay_handler;  // ENDSTONE: private -> public
+    std::unique_ptr<PlayerGameplayHandler> player_gameplay_handler;  // Endstone: protected -> public
 };

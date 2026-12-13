@@ -22,9 +22,9 @@ public:
 
     constexpr Vec2 operator-(const Vec2 &other) const { return {x - other.x, y - other.y}; }
 
-    constexpr Vec2 operator*(const Vec2 &other) const { return {x * other.x, y * other.y}; }
+    constexpr float operator*(const Vec2 &other) const { return x * other.x + y * other.y; }
 
-    constexpr Vec2 operator/(const Vec2 &other) const { return {x / other.x, y / other.y}; }
+    constexpr Vec2 operator/(float k) const { return {x / k, y / k}; }
 
     constexpr Vec2 &operator+=(const Vec2 &other)
     {

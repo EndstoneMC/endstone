@@ -29,6 +29,8 @@ namespace endstone::core {
 class EndstoneServer;
 }
 
+class ServerInstanceLifecycleListener;
+
 struct NetherNetConnector : RemoteConnector, NetherNet::INetherNetTransportInterfaceCallbacks {
     ~NetherNetConnector() override;
 
@@ -38,6 +40,8 @@ private:
     std::unique_ptr<NetherNet::INetherNetTransportInterface,
                     std::function<void(NetherNet::INetherNetTransportInterface *)>>
         transport_;
+    // ...
 
     friend class endstone::core::EndstoneServer;
+    friend class ::ServerInstanceLifecycleListener;
 };

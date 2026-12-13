@@ -16,15 +16,21 @@
 
 #include <cstdint>
 
+namespace SharedTypes::persona {
+enum class ArmSizeType : std::uint8_t {
+    Slim = 0,
+    Wide = 1,
+    Count = 2,
+    Unknown = 3,
+};
+
+enum class PieceType : unsigned int;
+}  // namespace SharedTypes::persona
+
 namespace persona {
 class ArmSize {
 public:
-    enum class Type : std::uint8_t {
-        Slim = 0,
-        Wide = 1,
-        Count = 2,
-        Unknown = 3,
-    };
+    using Type = SharedTypes::persona::ArmSizeType;
 };
 
 enum class AnimatedTextureType : unsigned int {
@@ -39,5 +45,5 @@ enum class AnimationExpression : unsigned int {
     Blinking = 1,
 };
 
-enum class PieceType : unsigned int;
+using PieceType = SharedTypes::persona::PieceType;
 }  // namespace persona

@@ -172,7 +172,7 @@ private:
     std::unordered_map<std::string, bool> children_;
     PermissionDefault default_value_ = DefaultPermission;
     std::string description_;
-    PluginManager *plugin_manager_;
+    PluginManager *plugin_manager_ = nullptr;
 };
 
 }  // namespace endstone

@@ -16,6 +16,7 @@
 
 #include <map>
 #include <string>
+#include <utility>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/world/item/item.h"
@@ -89,7 +90,11 @@ ItemDescriptor::ItemEntry InternalItemDescriptor::getItem() const
 std::map<std::string, std::string> InternalItemDescriptor::toMap() const
 {
     std::map<std::string, std::string> result;
-    result["name"] = getFullName();
+    auto name = getFullName();
+    if (item_entry_.aux_value != ItemDescriptor::ANY_AUX_VALUE) {
+        name += ":" + std::to_string(item_entry_.aux_value);
+    }
+    result["name"] = name;
     return result;
 }
 
@@ -183,7 +188,7 @@ void ItemDescriptor::serialize(BinaryStream &stream) const
         impl_ = std::move(impl_->resolve());
     }
     auto type = impl_ ? impl_->getType() : InternalType::Invalid;
-    stream.writeByte(static_cast<std::uint8_t>(type), "InternalType", nullptr);
+    stream.writeByte(std::to_underlying(type), "InternalType", nullptr);
     if (impl_) {
         impl_->serialize(stream);
     }

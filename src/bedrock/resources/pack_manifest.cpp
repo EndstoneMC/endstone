@@ -24,7 +24,7 @@ PackIdVersion const &PackManifest::getIdentity() const
     return identity_;
 }
 
-std::string PackManifest::getName() const
+const std::string &PackManifest::getNameRaw() const
 {
     return name_;
 }

@@ -16,8 +16,10 @@
 
 #include <string>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/entity/entity_id.h"
 #include "bedrock/gamerefs/enable_get_weak_ref.h"
+#include "bedrock/platform/brstd/function.h"
 
 template <typename>
 class WeakRef;
@@ -31,16 +33,15 @@ protected:
     template <typename EntityContextT, typename... Components>
     friend class ViewT;
     friend class EntityContext;
+    friend class StrictEntityContext;
     friend class OwnerStorageEntity;
-    using EntityInvokeCallbackFunc = std::function<void(EntityId)>;
+    using EntityInvokeCallbackFunc = brstd::experimental::function<void(EntityId)>;
     void _destroyEntity(EntityContext entity);
 
-#ifdef BEDROCK_PREVIEW_SUPPORT
-    bool is_viewing_;
-#endif
     std::string debug_name_;
     EnTTRegistry registry_;
     std::uint32_t id_;
     EntityInvokeCallbackFunc pre_entity_invoke_;
     EntityInvokeCallbackFunc post_entity_invoke_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(EntityRegistry, 488, 432);

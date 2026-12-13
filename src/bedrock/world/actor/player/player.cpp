@@ -14,6 +14,8 @@
 
 #include "bedrock/world/actor/player/player.h"
 
+#include <stdexcept>
+
 #include "bedrock/entity/components/abilities_component.h"
 #include "bedrock/entity/components/actor_game_type_component.h"
 #include "bedrock/entity/components/player_component.h"
@@ -230,15 +232,23 @@ bool Player::isFlying() const
 
 int Player::getPlayerLevel() const
 {
-    return static_cast<int>(getAttribute("minecraft:player.level")->getCurrentValue());
+    const auto *instance = getAttribute("minecraft:player.level");
+    if (!instance) {
+        return 0;
+    }
+    return static_cast<int>(instance->getCurrentValue());
 }
 
 float Player::getLevelProgress() const
 {
-    return getAttribute("minecraft:player.experience")->getCurrentValue();
+    const auto *instance = getAttribute("minecraft:player.experience");
+    if (!instance) {
+        return 0.0f;
+    }
+    return instance->getCurrentValue();
 }
 
-int Player::getXpNeededForLevelRange(int start, int end)
+std::uint32_t Player::getXpNeededForLevelRange(int start, int end) const
 {
     auto xp = 0;
     auto current = start;

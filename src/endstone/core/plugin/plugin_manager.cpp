@@ -72,6 +72,13 @@ EndstonePluginManager::EndstonePluginManager(Server &server) : server_(server)
 
 EndstonePluginManager::~EndstonePluginManager()
 {
+    {
+        decltype(event_handlers_) handlers;
+        {
+            std::unique_lock lock(event_handlers_mtx_);
+            handlers.swap(event_handlers_);
+        }
+    }
     while (!plugin_loaders_.empty()) {
         plugin_loaders_.pop_back();
     }
@@ -486,8 +493,13 @@ void EndstonePluginManager::disablePlugin(Plugin &plugin)
         plugin.getPluginLoader().disablePlugin(plugin);
         server_.getScheduler().cancelTasks(plugin);
         server_.getServiceManager().unregisterAll(plugin);
-        for (auto &[name, handler] : event_handlers_) {
-            handler.unregister(plugin);
+        std::vector<std::shared_ptr<EventHandler>> removed;
+        {
+            std::shared_lock lock(event_handlers_mtx_);
+            for (auto &[name, handler] : event_handlers_) {
+                auto handlers = handler.unregister(plugin);
+                removed.insert(removed.end(), handlers.begin(), handlers.end());
+            }
         }
     }
 }
@@ -505,7 +517,13 @@ void EndstonePluginManager::clearPlugins()
     plugins_.clear();
     lookup_names_.clear();
     // TODO: recreate dependency graph
-    event_handlers_.clear();
+    {
+        decltype(event_handlers_) handlers;
+        {
+            std::unique_lock lock(event_handlers_mtx_);
+            handlers.swap(event_handlers_);
+        }
+    }
 
     while (!plugin_loaders_.empty()) {
         plugin_loaders_.pop_back();
@@ -529,8 +547,18 @@ void EndstonePluginManager::callEvent(Event &event)
         return;
     }
 
-    auto &handler_list = event_handlers_.emplace(event.getEventName(), event.getEventName()).first->second;
-    for (const auto &handler : handler_list.getHandlers()) {
+    const auto name = event.getEventName();
+    std::vector<std::shared_ptr<EventHandler>> handlers;
+    {
+        std::shared_lock lock(event_handlers_mtx_);
+        const auto it = event_handlers_.find(name);
+        if (it == event_handlers_.end()) {
+            return;
+        }
+        handlers = it->second.getHandlers();
+    }
+
+    for (const auto &handler : handlers) {
         auto &plugin = handler->getPlugin();
         if (!plugin.isEnabled()) {
             continue;
@@ -555,10 +583,13 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
         return;
     }
 
-    auto &handler_list = event_handlers_.emplace(event, event).first->second;
-    const auto *handler = handler_list.registerHandler(
-        std::make_unique<EventHandler>(event, executor, priority, plugin, ignore_cancelled));
-    if (!handler) {
+    const auto handler = std::make_shared<EventHandler>(event, executor, priority, plugin, ignore_cancelled);
+    std::shared_ptr<EventHandler> registered;
+    {
+        std::unique_lock lock(event_handlers_mtx_);
+        registered = event_handlers_.emplace(event, event).first->second.registerHandler(handler);
+    }
+    if (!registered) {
         server_.getLogger().error("Plugin {} failed to register listener for event {}: Handler type mismatch",
                                   plugin.getDescription().getFullName(), event);
         return;
@@ -567,6 +598,7 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
 
 bool EndstonePluginManager::isEventRegistered(const std::string_view event) const
 {
+    std::shared_lock lock(event_handlers_mtx_);
     const auto it = event_handlers_.find(event);
     return it != event_handlers_.end() && !it->second.getHandlers().empty();
 }
@@ -603,7 +635,15 @@ void EndstonePluginManager::removePermission(Permission &perm)
 void EndstonePluginManager::removePermission(std::string name)
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    permissions_.erase(name);
+    const auto it = permissions_.find(name);
+    if (it == permissions_.end()) {
+        return;
+    }
+    auto *perm = it->second.get();
+    default_perms_.at(PermissionLevel::Default).get<1>().erase(perm);
+    default_perms_.at(PermissionLevel::Operator).get<1>().erase(perm);
+    default_perms_.at(PermissionLevel::Console).get<1>().erase(perm);
+    permissions_.erase(it);
 }
 
 std::vector<Permission *> EndstonePluginManager::getDefaultPermissions(PermissionLevel level) const
@@ -668,6 +708,7 @@ void EndstonePluginManager::subscribeToPermission(std::string permission, Permis
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::lock_guard lock(subs_mtx_);
     auto &map = perm_subs_.emplace(name, std::unordered_map<Permissible *, bool>()).first->second;
     map[&permissible] = true;
 }
@@ -676,6 +717,7 @@ void EndstonePluginManager::unsubscribeFromPermission(std::string permission, Pe
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = perm_subs_.find(name); it != perm_subs_.end()) {
         auto &map = it->second;
         map.erase(&permissible);
@@ -689,6 +731,7 @@ std::unordered_set<Permissible *> EndstonePluginManager::getPermissionSubscripti
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = perm_subs_.find(name); it != perm_subs_.end()) {
         std::unordered_set<Permissible *> subs;
         const auto &map = it->second;
@@ -702,12 +745,14 @@ std::unordered_set<Permissible *> EndstonePluginManager::getPermissionSubscripti
 
 void EndstonePluginManager::subscribeToDefaultPerms(PermissionLevel level, Permissible &permissible)
 {
+    std::lock_guard lock(subs_mtx_);
     auto &map = def_subs_.emplace(level, std::unordered_map<Permissible *, bool>()).first->second;
     map[&permissible] = true;
 }
 
 void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level, Permissible &permissible)
 {
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = def_subs_.find(level); it != def_subs_.end()) {
         auto &map = it->second;
         map.erase(&permissible);
@@ -719,6 +764,7 @@ void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level, P
 
 std::unordered_set<Permissible *> EndstonePluginManager::getDefaultPermSubscriptions(PermissionLevel level) const
 {
+    std::lock_guard lock(subs_mtx_);
     if (const auto it = def_subs_.find(level); it != def_subs_.end()) {
         std::unordered_set<Permissible *> subs;
         const auto &map = it->second;

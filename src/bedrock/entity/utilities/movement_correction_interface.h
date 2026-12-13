@@ -15,6 +15,7 @@
 #pragma once
 
 #include <bitset>
+#include <cstdint>
 #include <optional>
 
 #include "bedrock/forward.h"
@@ -33,14 +34,14 @@ enum Name : size_t {
 };
 
 }  // namespace CorrectionType
-using CorrectionTypeBitset = std::bitset<2UL>;
+using CorrectionTypeBitset = std::bitset<CorrectionType::Size>;
 
 class Actor;
 
 struct IMovementCorrection {
     virtual ~IMovementCorrection() = default;
     virtual AdvanceFrameResult getAdvanceFrameResult(const MovementDataExtractionUtility::SnapshotAccessor &) = 0;
-    virtual void advanceLiveFrame(Actor &, std::optional<unsigned long>) = 0;
+    virtual void advanceLiveFrame(Actor &, std::optional<std::uint64_t>) = 0;
     [[nodiscard]] virtual CorrectionTypeBitset getCorrectionTypeBitset() const = 0;
     virtual void advanceFrame(EntityContext &) const = 0;
 };

@@ -2,12 +2,10 @@ import platform
 from pathlib import Path
 from typing import Any, Dict
 
-import psutil
-
 from endstone import Server, __minecraft_version__
 
 from .metrics import AdvancedPie, DrilldownPie, MetricsBase, MetricsConfig, SimplePie, SingleLineChart
-from .metrics._arch import host_arch
+from .metrics._arch import append_host_data
 
 
 class EndstoneMetrics(MetricsBase):
@@ -45,16 +43,7 @@ class EndstoneMetrics(MetricsBase):
         return True
 
     def append_platform_data(self, platform_data: Dict[str, Any]) -> None:
-        os_name = platform.system()
-        if os_name == "Windows":
-            platform_data["osName"] = f"Windows {platform.release()}"
-            platform_data["osVersion"] = platform.version()
-        elif os_name == "Linux":
-            platform_data["osName"] = "Linux"
-            platform_data["osVersion"] = platform.release()
-
-        platform_data["osArch"] = host_arch()
-        platform_data["coreCount"] = psutil.cpu_count(logical=False)
+        append_host_data(platform_data)
 
     def log_info(self, message: str) -> None:
         self._server.logger.info(message)

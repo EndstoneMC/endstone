@@ -7,9 +7,81 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.17] - 2026-12-13
+
+### Added
+
+- Added support for BDS version 1.26.70.
+- Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
+- Added the console-only `/restart` command, which kicks every player, stops the server and starts it again when it was launched with the `endstone` command.
+- Added `EffectType.FREEZING`, `PotionType.FREEZING` and `PotionType.LONG_FREEZING`.
+
+### Changed
+
+- The console prompt now appears right after the version banner instead of once the world has loaded.
+- `Player.kick()` called from another thread now raises an error.
+- The server stops at startup when `endstone.toml` cannot be parsed.
+- The crash report now names the operating system version and architecture.
+- The server no longer stops when its standard input ends.
+
+### Removed
+
+- The devtools window and `/devtools` command, superseded by [bedrock-data](https://github.com/EndstoneMC/bedrock-data).
+- The `network.stun-servers` setting in `endstone.toml`. NetherNet servers now advertise the address players connect to.
+- The `network.ipv6` setting in `endstone.toml`.
+
 ### Fixed
 
-- Fixed the server crashing on startup on Windows when no display is connected.
+- Fixed a NetherNet server on Linux refusing to start with its port in use when restarted right after stopping.
+- Fixed `ServerListPingEvent.address` being empty for a NetherNet server-list ping.
+- Fixed a cancelled `ServerListPingEvent` answering a NetherNet server-list ping with an error instead of not answering.
+- Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
+- Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or `docker stop`, and `docker stop` or a SIGINT sent to the `endstone` command not reaching the server.
+- Fixed `str()` on a `Translatable` giving the object's address instead of its text.
+- Fixed `ServerLoadEvent` not being a `ServerEvent` in Python and `ServerLoadEvent.LoadType.RELOAD` missing even though `/reload` fires it.
+- Fixed the server crashing when a `STARTUP` plugin used `Server.online_players`, `Server.get_player()`, `Server.get_map()`, `Server.create_scoreboard()` or `Server.reload_data()` before the level loaded.
+- Fixed a `MapRenderer` that removed itself from its `MapView` inside `render()` crashing the server.
+- Fixed a Linux server crashing at start when a preloaded allocator such as mimalloc mapped memory ahead of the server executable.
+- Fixed `EffectType.HERO_OF_THE_VILLAGE` naming no effect; it is now `minecraft:village_hero`.
+- Fixed `Enchantment.FORTUNE` missing from Python.
+- Fixed a plugin command that throws an exception giving its sender no error, as Paper does.
+- Fixed an unregistered command or alias staying in the command list sent to players.
+- Fixed `Server.dispatch_command()` rejecting the sender a command received from `/execute` or a command block.
+- Fixed `Server.dispatch_command()` collapsing the spaces inside a quoted argument of a vanilla command.
+- Fixed `ActorDeathEvent` sometimes not being called when a mob died.
+- Fixed setting `Mob.max_health` below a mob's health leaving the health above the new maximum.
+- Fixed `PlayerBedLeaveEvent` only being called when a player pressed the leave button, never when morning came or the bed broke, and reporting the respawn point as its `bed`.
+- Fixed `PlayerChatEvent.message` and `PlayerChatEvent.player` being ignored unless the format was changed as well.
+- Fixed `PlayerPortalEvent.to_location` being ignored.
+- Fixed a cancelled `PlayerJumpEvent` ignoring the `from_location` a listener set.
+- Fixed assigning `ItemStack.type` leaving the item unchanged.
+- Fixed `ItemStack.set_item_meta()` accepting a `MapMeta` that holds map data for an item that is not a filled map.
+- Fixed iterating an `Inventory` never ending, and `inventory[index]` returning `None` past its end instead of raising `IndexError`.
+- Fixed an `Enchantment` used as a key in a dict or set not matching its id string.
+- Fixed `Score.objective` reading freed memory once the `Score` it came from was dropped.
+- Fixed the server crashing when a plugin kept an event's block and used it later.
+- Fixed the server crashing when a server-list ping arrived while a plugin registered or unregistered event listeners.
+- Fixed the server crashing when a plugin messaged players or sent them titles, sounds, forms or packets from another thread.
+- Fixed the default permission lists keeping a permission that `PluginManager.remove_permission()` had already freed.
+- Fixed `Permission.add_parent()` and `Permission.permissibles` reading an uninitialised field on a permission that was never registered with a plugin manager.
+- Fixed `Plugin.default_permission` never reaching the entries in `Plugin.permissions` that set no `default` of their own.
+- Fixed `BlockFormEvent` never being called when lava turns into obsidian, cobblestone or basalt.
+- Fixed `ItemType` and `BlockType` not matching their id string in a dict or set, and `BlockType` equality.
+- Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (#579).
+- Fixed a server crash when an item carries an unknown enchantment id.
+- Fixed plugins failing to configure on Windows when built with Visual Studio's compiler or generator, or a CMake older than 3.29.
+- Fixed plugins not finding programs such as git or ffmpeg on the server's PATH, and `sys.prefix` not naming the server's virtual environment.
+- Fixed a Ctrl+C or SIGTERM during a stop killing the server before it finished saving.
+- Fixed players being unable to join a server run in Docker from `docker-compose.yml` or the docs, which published port 19132 over UDP only.
+- Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
+- Fixed `ItemStack` raising `RuntimeError` instead of `ValueError` for an unknown item type.
+- Fixed `PlayerInventory.item_in_off_hand` returning an air `ItemStack` instead of `None` for an empty off hand.
+
+### Security
+
+- The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by `[packet-limiter]` and `settings.connection-throttle` in `endstone.toml`.
+- Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.
+- Connections from IP-banned addresses are now refused before they log in.
 
 ## [0.11.16] - 2026-11-16
 
@@ -1340,7 +1412,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic plugin loader for C++ and Python plugins.
 - Basic command system that allows plugins to register custom commands.
 
-[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...HEAD
+[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.17...HEAD
+[0.11.17]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...v0.11.17
 [0.11.16]: https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16
 [0.11.15]: https://github.com/EndstoneMC/endstone/compare/v0.11.14...v0.11.15
 [0.11.14]: https://github.com/EndstoneMC/endstone/compare/v0.11.13...v0.11.14

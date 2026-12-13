@@ -79,28 +79,32 @@ std::string toHex(const std::string_view bytes)
 void NetherNet::LanThreadManager::SendLanBroadcastResponse(const webrtc::SocketAddress &destination, NetworkID from,
                                                            std::string data)
 {
+#ifdef _WIN32
+    constexpr auto send_lan_broadcast_response = &ILanDiscovery::SendLanBroadcastResponse;
+#else
+    constexpr auto send_lan_broadcast_response = &LanThreadManager::SendLanBroadcastResponse;
+#endif
     const auto bytes = fromHex(data).value_or("");
     ReadOnlyBinaryStream input(bytes, false);
     NetherNetServerLocator::ServerData server_data;
     if (!server_data.read(input).ignoreError()) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&LanThreadManager::SendLanBroadcastResponse, this, destination, from,
-                                    std::move(data));
+        ENDSTONE_HOOK_CALL_ORIGINAL(send_lan_broadcast_response, this, destination, from, std::move(data));
         return;
     }
 
     auto &server = endstone::core::EndstoneServer::getInstance();
     const auto game_mode = endstone::core::EndstoneGameMode::fromMinecraft(server_data.game_type);
-    endstone::ServerListPingEvent event(endstone::core::EndstoneSocketAddress::fromWebRtcSocketAddress(destination),
-                                        server_data.server_name, server_data.protocol_version, server_data.app_version,
-                                        server_data.num_players, server_data.max_num_players, from.toString(),
-                                        server_data.level_name, game_mode, 0, 0);
+    endstone::ServerListPingEvent event(
+        endstone::core::EndstoneSocketAddress::fromWebRtcSocketAddress(destination), server_data.server_name,
+        server_data.protocol_version, server_data.getAppVersion(), server_data.num_players, server_data.max_num_players,
+        from.toString(), server_data.level_name, game_mode, 0, 0);
     server.getPluginManager().callEvent(event);
     if (event.isCancelled()) {
         return;
     }
 
     server_data.server_name = event.getMotd();
-    server_data.app_version = event.getMinecraftVersionNetwork();
+    server_data.setAppVersion(event.getMinecraftVersionNetwork());
     server_data.level_name = event.getLevelName();
     server_data.num_players = event.getNumPlayers();
     server_data.max_num_players = event.getMaxPlayers();
@@ -114,11 +118,9 @@ void NetherNet::LanThreadManager::SendLanBroadcastResponse(const webrtc::SocketA
     if (response.size() > MAX_APPLICATION_DATA_LENGTH) {
         server.getLogger().warning("LAN discovery response is {} bytes, exceeding the {} byte limit.",
                                    response.size(), MAX_APPLICATION_DATA_LENGTH);
-        ENDSTONE_HOOK_CALL_ORIGINAL(&LanThreadManager::SendLanBroadcastResponse, this, destination, from,
-                                    std::move(data));
+        ENDSTONE_HOOK_CALL_ORIGINAL(send_lan_broadcast_response, this, destination, from, std::move(data));
         return;
     }
 
-    ENDSTONE_HOOK_CALL_ORIGINAL(&LanThreadManager::SendLanBroadcastResponse, this, destination, from,
-                                std::move(response));
+    ENDSTONE_HOOK_CALL_ORIGINAL(send_lan_broadcast_response, this, destination, from, std::move(response));
 }

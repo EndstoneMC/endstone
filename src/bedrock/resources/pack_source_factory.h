@@ -24,13 +24,12 @@ public:
     ~IPackSourceFactory() override = default;
 };
 
-class PackSourceFactory : public IPackSourceFactory {
-public:
-    struct RealmsUnknownPackSources {
-        std::unique_ptr<RealmsUnknownPackSource> realms_unknown_resource_pack_source;
-        std::unique_ptr<RealmsUnknownPackSource> realms_unknown_behavior_pack_source;
-    };
+struct RealmsUnknownPackSources {
+    std::unique_ptr<RealmsUnknownPackSource> realms_unknown_resource_pack_source;
+    std::unique_ptr<RealmsUnknownPackSource> realms_unknown_behavior_pack_source;
+};
 
+class PackSourceFactory : public IPackSourceFactory {
 private:
     template <typename PackSourceT>
     struct SourcesList {
@@ -45,6 +44,6 @@ private:
     SourcesList<std::unique_ptr<WorldTemplatePackSource>> world_template_pack_sources_;
     RealmsUnknownPackSources realms_unknown_pack_sources_;
     std::shared_ptr<IInPackagePacks> in_package_packs_provider_;
-    const std::unique_ptr<IPackIOProvider> io;
+    const std::unique_ptr<IPackIOProvider> io_;
     Bedrock::NotNullNonOwnerPtr<PackCommand::IPackCommandPipeline> commands_;
 };

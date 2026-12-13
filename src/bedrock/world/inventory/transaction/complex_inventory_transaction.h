@@ -34,9 +34,9 @@ public:
         ItemReleaseTransaction = 4,
     };
 
-    virtual ~ComplexInventoryTransaction() = default;
+    virtual ~ComplexInventoryTransaction();
     virtual void postLoadItems(BlockPalette &, bool) {}
-    virtual InventoryTransactionError handle(Player &, bool) const { return {}; }
+    ENDSTONE_HOOK virtual InventoryTransactionError handle(Player &, bool) const;
     virtual void onTransactionError(Player &, InventoryTransactionError) const {}
 
     Type type_;                         // +8

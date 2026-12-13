@@ -14,6 +14,7 @@
 
 #pragma once
 
+namespace SharedTypes::Legacy {
 enum class ActorDamageCause : int {
     None = -1,
     Override = 0,
@@ -54,3 +55,6 @@ enum class ActorDamageCause : int {
     // Dehydration = 35,
     All
 };
+}  // namespace SharedTypes::Legacy
+
+using ActorDamageCause = SharedTypes::Legacy::ActorDamageCause;

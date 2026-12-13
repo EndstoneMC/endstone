@@ -25,7 +25,7 @@ public:
     ItemActor(ActorDefinitionGroup *, const ActorDefinitionIdentifier &, EntityContext &);
     void reloadHardcoded(ActorInitializationMethod, const VariantParameterList &) override = 0;
     ~ItemActor() override;
-    virtual void postNormalTick();
+    void postNormalTick();
     void playerTouch(Player &) override;
     std::unique_ptr<Packet> tryCreateAddActorPacket() override;
     ActorUniqueID getSourceUniqueID() const override;
@@ -35,8 +35,8 @@ public:
     bool isFireImmune() const override;
 
 protected:
-    ActorHurtResult _hurt(const ActorDamageSource &, float, bool, bool) override;
-    virtual void addAdditionalSaveData(CompoundTag &) const;
+    ActorHurtResult _hurt(const ActorDamageSource &, float, const HurtParameters &) override;
+    void addAdditionalSaveData(CompoundTag &) const override;
     void readAdditionalSaveData(const CompoundTag &, DataLoadHelper &) override;
 
 public:
@@ -79,5 +79,5 @@ private:
     int lifetime_;
     bool is_in_item_frame_;
     bool is_from_fishing_;
-    std::optional<ItemRenderAdjustments> render_adjustment_;
+    std::optional<ItemRenderAdjustments> render_adjustments_;
 };

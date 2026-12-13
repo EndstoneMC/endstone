@@ -31,7 +31,7 @@ const std::vector<CreativeGroupInfo> &CreativeItemRegistry::getCreativeGroups() 
     return creative_groups_;
 }
 
-void CreativeItemRegistry::forEachCreativeItemInstance(std::function<bool(const ItemInstance &)> func) const
+void CreativeItemRegistry::forEachCreativeItemInstance(brstd::function_ref<bool(const ItemInstance &)> func) const
 {
     for (const auto &creative_item : creative_items_) {
         if (!func(creative_item.getItemInstance())) {

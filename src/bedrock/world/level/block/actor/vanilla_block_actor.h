@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -41,9 +42,9 @@ public:
     virtual void setCustomName(const Bedrock::Safety::RedactableString &) = 0;
     [[nodiscard]] virtual bool isCustomNameSaved() const = 0;
     [[nodiscard]] virtual Bedrock::Safety::RedactableString getDisplayName() const = 0;
-    [[nodiscard]] virtual bool hasFilteredNameTag() const = 0;
+    [[nodiscard]] virtual bool hasFilteredNameTag(std::uint32_t) const = 0;
     [[nodiscard]] virtual std::string getFilteredNameTag() const = 0;
-    virtual void setFilteredNameTag(const std::string &) = 0;
+    virtual void setFilteredNameTag(const std::string &, std::uint32_t) = 0;
     [[nodiscard]] virtual std::vector<std::string> getUgcStrings(const CompoundTag &) const = 0;
     [[nodiscard]] virtual std::vector<std::string> getFilteredUgcStrings(const CompoundTag &) const = 0;
     virtual void setUgcStrings(CompoundTag &, const std::vector<std::string> &) const = 0;
@@ -108,10 +109,61 @@ protected:
     using Properties = Bedrock::EnumSet<Property, Property::_count>;
 
 public:
+    void loadStatic() override;
+    void load(ILevel &, const CompoundTag &, DataLoadHelper &) override;
+    bool save(CompoundTag &, const SaveContext &) const override;
+    BlockActor &getBlockActor() override;
+    [[nodiscard]] const BlockActor &getBlockActor() const override;
+    [[nodiscard]] const BlockPos &getBlockActorPosition() const override;
+    [[nodiscard]] BlockActorType getBlockActorType() const override;
+    [[nodiscard]] BlockActorRendererId getRendererId() const override;
+    [[nodiscard]] bool isPermanentlyRendered() const override;
+    [[nodiscard]] bool isWithinRenderDistance(const Vec3 &) const override;
+    [[nodiscard]] bool hasAlphaLayer() const override;
+    float getShadowRadius(BlockSource &) const override;
+    [[nodiscard]] bool isInWorld() const override;
+    IVanillaRenderBlockActorComponent *getCrackEntity(BlockSource &, const BlockPos &) override;
+    [[nodiscard]] const AABB &getAABB() const override;
+    void setAABB(const AABB &) override;
+    ActorTerrainInterlockData &getEntityTerrainInterlockData() override;
+    [[nodiscard]] const ActorTerrainInterlockData &getEntityTerrainInterlockDataConst() const override;
+    void tick(BlockSource &) override;
+    [[nodiscard]] int getTickCount() const override;
+    Container *getContainer() override;
+    [[nodiscard]] const Container *getContainer() const override;
+    void eraseLootTable() override;
+    [[nodiscard]] std::string getName() const override;
+    std::string getImmersiveReaderText(BlockSource &) override;
+    [[nodiscard]] bool canRenderCustomName() const override;
+    [[nodiscard]] bool hasCustomName() const override;
+    [[nodiscard]] const Bedrock::Safety::RedactableString &getCustomName() const override;
+    void setCustomName(const Bedrock::Safety::RedactableString &) override;
+    [[nodiscard]] bool isCustomNameSaved() const override;
+    [[nodiscard]] Bedrock::Safety::RedactableString getDisplayName() const override;
+    [[nodiscard]] bool hasFilteredNameTag(std::uint32_t) const override;
+    [[nodiscard]] std::string getFilteredNameTag() const override;
+    void setFilteredNameTag(const std::string &, std::uint32_t) override;
+    [[nodiscard]] std::vector<std::string> getUgcStrings(const CompoundTag &) const override;
+    [[nodiscard]] std::vector<std::string> getFilteredUgcStrings(const CompoundTag &) const override;
+    void setUgcStrings(CompoundTag &, const std::vector<std::string> &) const override;
+    void setFilteredUgcStrings(CompoundTag &, const std::vector<std::string> &) const override;
+    [[nodiscard]] bool validateData(const CompoundTag &) const override;
+    void fixupOnLoad(LevelChunk &) override;
     void setChanged() override { properties_.insert(Property::Changed); }
     [[nodiscard]] bool isChanged() const override { return properties_.contains(Property::Changed); }
+    void onChanged(BlockSource &) override;
 
 protected:
+    void _resetAABB() override;
+    void _setCanRenderCustomName(bool) override;
+    void _setCustomNameSaved(bool) override;
+    [[nodiscard]] const IVanillaRenderBlockActorComponent *_getRenderComponent() const override;
+    IVanillaRenderBlockActorComponent *_getRenderComponent() override;
+    [[nodiscard]] const IVanillaTickBlockActorComponent *_getTickComponent() const override;
+    IVanillaTickBlockActorComponent *_getTickComponent() override;
+    [[nodiscard]] const IVanillaMainBlockActorComponent *_getMainComponent() const override;
+    IVanillaMainBlockActorComponent *_getMainComponent() override;
+
     int tick_count_;                                    // +80
     Properties properties_;                             // +84
     AABB bb_;                                           // +88
@@ -119,4 +171,5 @@ protected:
     ActorTerrainInterlockData terrain_interlock_data_;  // +120
     Bedrock::Safety::RedactableString custom_name_;     // +144
     std::string filtered_custom_name_;                  // +216
+    std::uint32_t filtered_custom_name_revision_;
 };

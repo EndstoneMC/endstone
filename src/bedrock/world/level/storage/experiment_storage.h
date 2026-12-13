@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <vector>
+
 class ExperimentStorage {
 public:
     using ExperimentData = std::vector<bool>;

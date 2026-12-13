@@ -11,7 +11,7 @@
 </p>
 
 [![Build](https://github.com/EndstoneMC/endstone/actions/workflows/build.yml/badge.svg)](https://github.com/EndstoneMC/endstone/actions/workflows/build.yml)
-[![Minecraft](https://img.shields.io/badge/minecraft-v26.65_(Bedrock)-black)](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs)
+[![Minecraft](https://img.shields.io/badge/minecraft-v26.70_(Bedrock)-black)](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs)
 [![PyPI - Version](https://img.shields.io/pypi/v/endstone)](https://pypi.org/project/endstone)
 [![Python](https://img.shields.io/pypi/pyversions/endstone?logo=python&logoColor=white)](https://www.python.org/)
 [![GitHub License](https://img.shields.io/github/license/endstonemc/endstone)](LICENSE)
@@ -62,7 +62,7 @@ class MyPlugin(Plugin):
 ## Features
 
 - **High performance** - Major optimizations to chunk loading, terrain generation, networking, and more, all without
-  changing vanilla gameplay. Over 2x the TPS of vanilla BDS with 100 players online. See the [benchmarks](BENCHMARK.md).
+  changing vanilla gameplay. Over 2x the TPS of vanilla BDS with 100 players online.
 
 - **Cross-platform** - Runs natively on both Windows and Linux without emulation, making deployment flexible and
   straightforward.
@@ -96,8 +96,11 @@ endstone
 
 ```shell
 docker pull endstone/endstone
-docker run --rm -it -p 19132:19132/udp endstone/endstone
+docker run --rm -it -v ${PWD}/data:/data -p 19132:19132/tcp -p 19132:19132/udp endstone/endstone
 ```
+
+The world, plugins and configuration are stored in `./data`. Set the `PUID`/`PGID` environment
+variables to your host user so the files stay writable.
 
 ### Building from source
 

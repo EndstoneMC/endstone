@@ -17,10 +17,11 @@
 #include "bedrock/world/actor/player/player_inventory_slot_data.h"
 #include "bedrock/world/item/item_stack.h"
 
-struct PlayerItemInUse {
+class PlayerItemInUse {
+public:
     static constexpr int ITEM_USE_INTERVAL_DURATION = 4;
     static constexpr int ITEM_USE_INTERVAL_COUNT = 6;
-    static constexpr int MAX_ITEM_USE_DURATION = 25;
+    static constexpr int ITEM_USE_PARTICLES_DURATION_THRESHOLD = 25;
     [[nodiscard]] const ItemStack &getItemInUse() const;
     [[nodiscard]] int getDuration(const EntityContext &entity) const;
     [[nodiscard]] int getUsedDuration(const EntityContext &entity) const;

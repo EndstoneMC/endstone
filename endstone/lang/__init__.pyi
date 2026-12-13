@@ -22,6 +22,9 @@ class Translatable:
         Get the translation parameters.
         """
 
+    def __str__(self) -> str: ...
+    def __repr__(self) -> str: ...
+
 class Language:
     """
     Represents the interface for translating text into different languages.

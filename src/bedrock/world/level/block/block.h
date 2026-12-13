@@ -88,10 +88,10 @@ public:
     [[nodiscard]] const BlockRuntimeId &getRuntimeId() const;
     [[nodiscard]] std::string toDebugString() const;
     [[nodiscard]] const BlockType &getBlockType() const;
-    [[nodiscard]] const std::vector<HashedString> &getTags() const;
+    [[nodiscard]] const std::vector<HashedString> &getBlockTagsOnly() const;
     [[nodiscard]] const BlockComponentDirectData &getDirectData() const;
 
-    // Endstone begin
+    // Endstone begins
     template <typename T>
     T getState(const HashedString &name) const
     {
@@ -118,7 +118,7 @@ public:
     {
         return gsl::make_strict_not_null(trySetState(name, val));
     }
-    // Endstone end
+    // Endstone ends
 
 private:
     friend class ItemStackBase;
@@ -137,4 +137,4 @@ private:
     const DataID data_;
     bool has_runtime_id_;
 };
-BEDROCK_STATIC_ASSERT_SIZE(Block, 296, 304);
+BEDROCK_STATIC_ASSERT_SIZE(Block, 304, 312);

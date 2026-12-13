@@ -29,6 +29,7 @@ class Enchantment:
     EFFICIENCY = "minecraft:efficiency"
     SILK_TOUCH = "minecraft:silk_touch"
     UNBREAKING = "minecraft:unbreaking"
+    FORTUNE = "minecraft:fortune"
     POWER = "minecraft:power"
     PUNCH = "minecraft:punch"
     FLAME = "minecraft:flame"

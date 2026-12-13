@@ -16,6 +16,7 @@
 
 #include <iostream>
 
+#include "bedrock/world/actor/actor_data_ids.h"
 #include "bedrock/world/actor/item/item_actor.h"
 #include "bedrock/world/level/block/bed_block.h"
 #include "endstone/core/actor/item.h"
@@ -151,7 +152,7 @@ BedSleepingResult Player::getBedResult(const BlockPos &bed_pos)
     return BedSleepingResult::OTHER_PROBLEM;
 }
 
-BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool a2, float a3)
+BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool set_respawn, float sleep_offset)
 {
     auto bed_result = getBedResult(bed_block_pos);
     if (bed_result == BedSleepingResult::OK) {
@@ -166,5 +167,28 @@ BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool a2
         }
     }
 
-    return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::startSleepInBed, this, bed_block_pos, a2, a3);
+    return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::startSleepInBed, this, bed_block_pos, set_respawn, sleep_offset);
+}
+
+void Player::stopSleepInBed(bool forceful_wake_up, bool update_level_list)
+{
+    if (isSleeping()) {
+        const auto &server = endstone::core::EndstoneServer::getInstance();
+        auto &player = getEndstoneActor<endstone::core::EndstonePlayer>();
+        const auto bed_position_id = static_cast<SynchedActorData::ID>(ActorDataIDs::BED_POSITION);
+        BlockPos bed_position;
+        if (entity_data.hasData(bed_position_id)) {
+            bed_position = entity_data.getPosition(bed_position_id);
+        }
+        else {
+            const auto location = player.getLocation();
+            bed_position = BlockPos(location.getX(), location.getY(), location.getZ());
+        }
+        const auto block = endstone::core::EndstoneBlock::at(getDimensionBlockSource(), bed_position);
+
+        endstone::PlayerBedLeaveEvent e(player, *block);
+        server.getPluginManager().callEvent(e);
+    }
+
+    ENDSTONE_HOOK_CALL_ORIGINAL(&Player::stopSleepInBed, this, forceful_wake_up, update_level_list);
 }

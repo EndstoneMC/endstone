@@ -14,6 +14,8 @@
 
 #include "bedrock/nbt/nbt_io.h"
 
+#include <utility>
+
 #include "bedrock/nbt/compound_tag.h"
 #include "bedrock/nbt/list_tag.h"
 
@@ -115,7 +117,7 @@ void NbtIo::writeTagPayload(const Tag &tag, IDataOutput &output, int depth)
 void NbtIo::writeNamedTag(const std::string &name, const Tag &tag, IDataOutput &output, int depth)
 {
     auto type = tag.getId();
-    output.writeByte(static_cast<std::uint8_t>(type));
+    output.writeByte(std::to_underlying(type));
     if (type != Tag::Type::End) {
         output.writeString(name);
         writeTagPayload(tag, output, depth);

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include "bedrock/platform/brstd/bitset.h"
 
 namespace Bedrock {
@@ -53,8 +55,7 @@ public:
 
     constexpr std::pair<iterator, bool> insert(value_type value)
     {
-        using U = std::underlying_type_t<TEnum>;
-        auto idx = static_cast<U>(value);
+        auto idx = std::to_underlying(value);
         if (container_.test(idx)) {
             return {iterator(*this, idx), false};
         }
@@ -66,11 +67,7 @@ public:
     bool erase(const value_type);
     iterator erase(const const_iterator);
     const_iterator find(const value_type) const;
-    constexpr bool contains(const value_type value) const
-    {
-        using U = std::underlying_type_t<TEnum>;
-        return container_.test(static_cast<U>(value));
-    }
+    constexpr bool contains(const value_type value) const { return container_.test(std::to_underlying(value)); }
     void merge(const EnumSet &);
     void intersect(const EnumSet &);
     void difference(const EnumSet &);

@@ -14,19 +14,23 @@
 
 #pragma once
 
+#include <cstddef>
 #include <map>
+#include <memory>
 #include <optional>
 #include <unordered_map>
 
 #include <entt/core/enum.hpp>
-#include <gsl/span>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/common_types.h"
 #include "bedrock/core/container/cache.h"
 #include "bedrock/core/math/color.h"
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/optional_ref.h"
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/function_ref.h"
+#include "bedrock/platform/brstd/span.h"
 #include "bedrock/resources/base_game_version.h"
 #include "bedrock/util/int_range.h"
 #include "bedrock/util/random.h"
@@ -112,10 +116,10 @@ enum class BlockProperty : std::uint64_t {
 class BlockType {
 public:
     struct NameInfo {
-        HashedString raw_name;            // +0
-        std::string namespace_name;       // +48
-        HashedString full_name;           // +80
-        std::string pre_flattening_name;  // +128
+        HashedString raw_name;  // +0
+        std::string namespace_name;
+        HashedString full_name;
+        std::string pre_flattening_name;
     };
     static constexpr int UPDATE_NEIGHBORS = 1;
     static constexpr int UPDATE_CLIENTS = 2;
@@ -126,7 +130,7 @@ public:
     static constexpr int TILE_NUM_SHIFT = 12;
     static constexpr int NUM_LEGACY_BLOCK_TYPES = 512;
 
-    BlockType(const std::string &, int, const Material &);
+    BlockType(std::string_view, int, const Material &);
 
     virtual ~BlockType() = default;
     [[nodiscard]] virtual Block const *getNextBlockPermutation(Block const &) const = 0;
@@ -269,7 +273,7 @@ public:
     [[nodiscard]] virtual Flip getFaceFlip(FacingID, Block const &) const = 0;
     virtual void animateTickBedrockLegacy(BlockAnimateTickData const &) const = 0;
     virtual void animateTick(BlockAnimateTickData const &) const = 0;
-    [[nodiscard]] virtual Brightness getLightEmission(Block const &) const = 0;
+    [[nodiscard]] float getLightEmission() const;
     // [[nodiscard]] virtual BlockType &init() = 0;
     [[nodiscard]] virtual Block const *tryLegacyUpgrade(DataID) const = 0;
     [[nodiscard]] virtual bool dealsContactDamage(Actor const &, Block const &, bool) const = 0;
@@ -292,6 +296,7 @@ public:
     [[nodiscard]] virtual const HashedString &getCullingLayer() const = 0;
     [[nodiscard]] virtual float getBounciness(IConstBlockSource const &, BlockPos const &) const = 0;
     [[nodiscard]] virtual Brightness getLight(Block const &) const = 0;
+    [[nodiscard]] virtual Brightness getLightEmission(Block const &) const = 0;
     [[nodiscard]] virtual Brightness getEmissiveBrightness(Block const &) const = 0;
     [[nodiscard]] virtual mce::Color getMapColor(BlockSource &, BlockPos const &, Block const &) const = 0;
     [[nodiscard]] virtual Block const &getInitialDefaultState() = 0;
@@ -340,21 +345,22 @@ public:
                         const ResourceDropsContext &resource_drops_context, const Actor *actor_context) const;
     ResourceDrops getResourceDrops(const Block &block, IRandom &random,
                                    const ResourceDropsContext &resource_drops_context) const;
-    static ItemActor *popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack);
+    static ItemActor *popResource(BlockSource &region, const BlockPos &pos, const ItemStack &item_stack,
+                                  const Actor *actor_context);
     [[nodiscard]] float getTranslucency() const;
     [[nodiscard]] const std::vector<HashedString> &getTags() const;
     [[nodiscard]] const Material &getMaterial() const;
     [[nodiscard]] const std::string &getDescriptionId() const;
-    [[nodiscard]] const std::string &getRawNameId() const;
+    [[nodiscard]] std::string getRawNameId() const;
     [[nodiscard]] const std::string &getNamespace() const;
     [[nodiscard]] const HashedString &getName() const;
     bool anyOf(std::initializer_list<std::reference_wrapper<const HashedString>>) const;
-    bool anyOf(const gsl::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const;
+    bool anyOf(const brstd::span<const std::reference_wrapper<const HashedString>> &block_type_ids) const;
     [[nodiscard]] const Block &getDefaultState() const;
     [[nodiscard]] const BaseGameVersion &getRequiredBaseGameVersion() const;
     [[nodiscard]] std::int16_t getBlockItemId() const;
     [[nodiscard]] TintMethod getTintMethod() const;
-    void forEachBlockPermutation(std::function<bool(Block const &)> callback) const;
+    void forEachBlockPermutation(brstd::function_ref<bool(const Block &)> callback) const;
 
 private:
     std::optional<int> _tryLookupAlteredStateCollection(size_t, DataID) const;
@@ -364,23 +370,22 @@ public:
     std::string description_id;  // +8
 
 private:
-    Material material_;                                    // +40
-    BlockComponentStorage components_;                     // +48
-    NameInfo name_info_;                                   // +144
-    BlockProperty properties_;                             // +304
-    std::string creative_group_;                           // +312
-    float thickness_;                                      // +344
-    float translucency_;                                   // +348
-    SharedTypes::CreativeItemCategory creative_category_;  // +352
-    BlockActorType block_entity_type_;                     // +353
-    BlockRenderLayer render_layer_;                        // +354
+    Material material_;                 // +40
+    BlockComponentStorage components_;  // +48
+    NameInfo name_info_;                // +144
+    BlockProperty properties_;
+    std::string creative_group_;
+    float thickness_;
+    float translucency_;
+    SharedTypes::CreativeItemCategory creative_category_;
+    BlockActorType block_entity_type_;
+    BlockRenderLayer render_layer_;
     bool fancy_ : 1;
     bool render_layer_can_render_as_opaque_ : 1;
     bool can_slide_ : 1;
     bool can_react_to_neighbors_during_instatick_ : 1;
     bool falling_ : 1;
     bool is_hidden_in_commands_ : 1;
-    bool allows_runes_ : 1;
     bool can_be_broken_from_falling_ : 1;
     bool can_be_original_surface_ : 1;
     bool solid_ : 1;
@@ -396,30 +401,29 @@ private:
 
 protected:
     bool return_default_block_on_unidentified_block_state_ : 1;
-    Brightness light_block_;     // +358
-    Brightness light_emission_;  // +359
-    Color map_color_;            // +360
-    float friction_;             // +376
-    TintMethod tint_method_;     // +380
+    Brightness light_block_;
+    Brightness light_emission_;
+    float friction_;
+    TintMethod tint_method_;
 
 private:
-    BlockClientPredictionOverridesSet client_prediction_overrides_;                                       // +381
-    NewBlockID id_;                                                                                       // +382
-    BaseGameVersion min_required_game_version_;                                                           // +384
-    std::vector<HashedString> tags_;                                                                      // +416
-    AABB visual_shape_;                                                                                   // +440
-    std::uint32_t bits_used_;                                                                             // +464
-    std::uint32_t total_bits_used_;                                                                       // +468
-    std::map<std::uint64_t, BlockStateInstance> states_;                                                  // +472
-    std::unordered_map<HashedString, std::uint64_t> state_name_map_;                                      // +488
-    std::vector<std::unique_ptr<Block>> block_permutations_;                                              // +552
-    const Block *default_state_;                                                                          // +576
-    std::vector<std::unique_ptr<BlockTrait::IGetPlacementBlockCallback>> get_placement_block_callbacks_;  // +584
-    Core::Cache<std::uint16_t, const Block *, const Block *> legacy_data_lookup_table_;                   // +608
-    std::unique_ptr<BlockStateGroup> block_state_group_;                                                  // +680
-    std::unique_ptr<IResourceDropsStrategy> resource_drops_strategy_;                                     // +688
-    IntRange experience_drop_;                                                                            // +696
-    NetEaseBlockComponentStorage net_ease_component_storage_;                                             // +704
+    BlockClientPredictionOverridesSet client_prediction_overrides_;
+    NewBlockID id_;
+    BaseGameVersion min_required_base_game_version_;
+    std::vector<HashedString> tags_;
+    AABB visual_shape_;
+    std::uint32_t bits_used_;
+    std::uint32_t total_bits_used_;
+    std::map<std::uint64_t, BlockStateInstance> states_;
+    std::unordered_map<HashedString, std::uint64_t> state_name_map_;
+    std::vector<std::unique_ptr<Block>> block_permutations_;
+    const Block *default_state_;
+    std::vector<std::unique_ptr<BlockTrait::IGetPlacementBlockCallback>> get_placement_block_callbacks_;
+    Core::Cache<std::uint16_t, const Block *, const Block *> legacy_data_lookup_table_;
+    std::unique_ptr<BlockStateGroup> block_state_group_;
+    std::unique_ptr<IResourceDropsStrategy> resource_drops_strategy_;
+    IntRange experience_drop_range_;
+    NetEaseBlockComponentStorage net_ease_component_storage_;
 
 public:
     struct AlteredStateCollection {
@@ -438,4 +442,7 @@ public:
 private:
     std::vector<std::shared_ptr<AlteredStateCollection>> altered_state_collections_;  // +800
     BlockEvents::BlockEventManager event_manager_;                                    // +824
+    std::shared_ptr<BlockComponentEventSubscriber> block_component_event_subscriber_;
+    std::shared_ptr<VoxelShapes::VoxelShapeRegistry> shape_registry_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(BlockType, 888, 936);

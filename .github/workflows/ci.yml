@@ -47,7 +47,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: true
@@ -72,7 +72,7 @@ jobs:
         uses: ./.github/actions/setup-conan
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
 
       - name: Build with CMake
         run: |
@@ -91,7 +91,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: true
@@ -124,9 +124,13 @@ jobs:
       - name: Generate Coverage Report
         run: |
           pip install gcovr
-          gcovr -r . --filter src/endstone_core/ --gcov-executable "llvm-cov gcov" --xml coverage.xml build/Debug
+          gcovr -r . --gcov-executable "llvm-cov gcov" \
+            --filter src/endstone/core/ --filter include/endstone/ \
+            --merge-mode-functions=merge-use-line-min \
+            --gcov-ignore-errors=no_working_dir_found \
+            --print-summary --xml coverage.xml build/Debug
 
       - name: Upload Coverage to Codecov
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

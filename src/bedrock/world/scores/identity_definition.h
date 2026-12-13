@@ -30,7 +30,7 @@ public:
 
     [[nodiscard]] const ScoreboardId &getScoreboardId() const { return scoreboard_id_; }
 
-    [[nodiscard]] bool isHiddenFakePlayer() const { return is_hidden_fake_player_; }
+    [[nodiscard]] bool isHiddenFakePlayerType() const { return is_hidden_fake_player_; }
 
     [[nodiscard]] const PlayerScoreboardId &getPlayerId() const { return player_id_; }
 
@@ -40,7 +40,7 @@ public:
 
     [[nodiscard]] Type getIdentityType() const { return identity_type_; }
 
-    static IdentityDefinition Invalid;
+    static const IdentityDefinition Invalid;
 
 private:
     ScoreboardId scoreboard_id_;
@@ -51,4 +51,4 @@ private:
     Type identity_type_;  // +72
 };
 
-inline IdentityDefinition IdentityDefinition::Invalid;
+inline const IdentityDefinition IdentityDefinition::Invalid{};

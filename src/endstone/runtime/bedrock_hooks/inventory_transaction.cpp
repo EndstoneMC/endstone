@@ -15,12 +15,8 @@
 #include "bedrock/world/inventory/transaction/inventory_transaction.h"
 
 #include "bedrock/world/actor/player/player.h"
-#include "bedrock/world/container.h"
-#include "bedrock/world/item/item_stack.h"
+#include "endstone/core/entity/components/inventory_transaction_restore_component.h"
 #include "endstone/runtime/hook.h"
-
-#include <utility>
-#include <vector>
 
 /*
 {
@@ -41,45 +37,6 @@
 }
 */
 
-namespace {
-thread_local int execute_depth = 0;
-thread_local std::vector<std::pair<int, ItemStack>> pending_restores;
-
-void restore(Player &player, int slot, const ItemStack &drop)
-{
-    auto &container = player.getInventory();
-    const auto &current = container.getItem(slot);
-    if (current.isNull()) {
-        container.setItemWithForceBalance(slot, drop, true);
-    }
-    else if (current.matchesItem(drop) && current.getCount() + drop.getCount() <= current.getMaxStackSize()) {
-        auto restored = current;
-        restored.set(current.getCount() + drop.getCount());
-        container.setItemWithForceBalance(slot, restored, true);
-    }
-    else {
-        auto leftover = drop;
-        container.addItemWithForceBalance(leftover);
-    }
-}
-}  // namespace
-
-InventoryTransactionError InventoryTransaction::executeFull(Player &player, bool is_sender_authority) const
-{
-    ++execute_depth;
-    auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&InventoryTransaction::executeFull, this, player, is_sender_authority);
-    if (--execute_depth == 0) {
-        auto restores = std::move(pending_restores);
-        pending_restores.clear();
-        if (result == InventoryTransactionError::NoError) {
-            for (const auto &[slot, drop] : restores) {
-                restore(player, slot, drop);
-            }
-        }
-    }
-    return result;
-}
-
 InventoryTransactionError InventoryTransaction::executeWorldInteraction(void *, Player &player,
                                                                         const InventoryAction &action)
 {
@@ -88,15 +45,12 @@ InventoryTransactionError InventoryTransaction::executeWorldInteraction(void *, 
     if (action.getSlot() == 0 && !action.getFromItem() && action.getToItem()) {
         const auto &drop = action.getToItem();
         auto randomly = (action.getSource().getFlags() & InventorySource::WorldInteraction_Random) != 0;
-        // #blameMojang: ContainerInventory may run before or after this action, so restore once executeFull is done
+        // #blameMojang: ContainerInventory may run before or after this action, so restore once handle is done
         if (!player.drop(drop, randomly)) {
             const auto slot = player.getSelectedItemSlot();
-            if (execute_depth > 0) {
-                pending_restores.emplace_back(slot, drop);
-            }
-            else {
-                restore(player, slot, drop);
-            }
+            player.getEntity()
+                .getOrAddComponent<endstone::core::InventoryTransactionRestoreComponent>()
+                .pending_restores.emplace_back(slot, drop);
         }
         result = InventoryTransactionError::NoError;
     }
