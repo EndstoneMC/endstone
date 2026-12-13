@@ -18,11 +18,8 @@
 #include <optional>
 #include <vector>
 
-#include "bedrock/entity/components/actor_unique_id_component.h"
-#include "bedrock/entity/components/user_entity_identifier_component.h"
 #include "bedrock/entity/weak_entity_ref.h"
-#include "bedrock/network/packet_sender.h"
-#include "bedrock/server/server_player.h"
+#include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/runtime/hook.h"
 
@@ -54,53 +51,17 @@ std::vector<ActivePlayer> &getActivePlayers(const Level &level)
     return active_players;
 }
 
-Player *resolve(ActivePlayer &active, bool include_removed)
+Player *resolve(ActivePlayer &active)
 {
     if (!active.entity || !active.entity->isValid()) {
         return nullptr;
     }
     if (!active.player) {
-        return Player::tryGetFromEntity(*active.entity, include_removed);
+        return Player::tryGetFromEntity(*active.entity, false);
     }
-    return include_removed || !active.player->isRemoved() ? active.player : nullptr;
+    return active.player->isRemoved() ? nullptr : active.player;
 }
 }  // namespace
-
-void Dimension::sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except)
-{
-    // #blameMojang - every player in the level is asked whether the actor is relevant, three unique id lookups
-    // and a hash each. Fix: read the actor's id once and look it up in each player's nearby actors.
-    const auto *actor_id = actor.tryGetComponent<const ActorUniqueIDComponent>();
-    if (!actor_id || !actor_id->actor_unique_id.isValid()) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::sendPacketForEntity, this, actor, packet, except);
-        return;
-    }
-    const auto id = actor_id->actor_unique_id;
-    std::vector<NetworkIdentifierWithSubId> recipients;
-    auto fallback = false;
-    forEachPlayer([&](Player &player) {
-        if (&player == except) {
-            return true;
-        }
-        const auto *player_id = player.tryGetComponent<ActorUniqueIDComponent>();
-        if (!player_id || !player_id->actor_unique_id.isValid()) {
-            fallback = true;
-            return false;
-        }
-        if (player_id->actor_unique_id != id && !static_cast<ServerPlayer &>(player).getNearbyActors().contains(id)) {
-            return true;
-        }
-        if (const auto *user = player.tryGetComponent<UserEntityIdentifierComponent>()) {
-            recipients.push_back({user->getNetworkId(), user->getSubClientId()});
-        }
-        return true;
-    });
-    if (fallback) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::sendPacketForEntity, this, actor, packet, except);
-        return;
-    }
-    getLevel().getPacketSender()->sendToClients(recipients, packet);
-}
 
 void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) const
 {
@@ -108,15 +69,8 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
     // times per tick. Fix: walk a snapshot of the level's active users, rebuilt when the list changes.
     const auto id = getDimensionId();
     for (auto &active : getActivePlayers(getLevel())) {
-        if (auto *player = resolve(active, false);
-            player != nullptr && player->getDimensionId() == id && !callback(*player)) {
+        if (auto *player = resolve(active); player != nullptr && player->getDimensionId() == id && !callback(*player)) {
             break;
         }
     }
-}
-
-int Level::getActivePlayerCount() const
-{
-    return static_cast<int>(
-        std::ranges::count_if(getActivePlayers(*this), [](auto &active) { return resolve(active, true) != nullptr; }));
 }

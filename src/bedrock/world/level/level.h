@@ -53,7 +53,7 @@ public:
     // ENDSTONE_HOOK void onChunkLoaded(ChunkSource &, LevelChunk &);
     [[nodiscard]] virtual const PlayerSleepManager &getPlayerSleepManager() const = 0;
     virtual PlayerSleepManager &getPlayerSleepManager() = 0;
-    [[nodiscard]] ENDSTONE_HOOK int getActivePlayerCount() const override;
+    [[nodiscard]] int getActivePlayerCount() const override;
     void onSourceCreated(BlockSource &) override;
     void onSourceDestroyed(BlockSource &) override;
 

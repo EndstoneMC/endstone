@@ -77,21 +77,6 @@ extra = 0
 pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 89 ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15 ? ? ? ? 48 8B 18 4C 8B 60 ? 4C 39 E3 74 ? 4C 8D 74 24 ? EB ? 0F 1F 40 ? 48 83 C3 18 4C 39 E3 74 ? 4C 89 F1 48 89 DA E8 ? ? ? ? 80 7C 24 ? 00 74 ? 4C 89 F1 31 D2"
 
 [[signatures]]
-name = "?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z"
-relative = false
-extra = 0
-# 1. locate Dimension::forEachPlayer (see its entry); sendPacketForEntity is slot 5 (+0x28) of the same vtables
-# 2. confirm the ~0xdd body: clears the vector at this+0x3f0, passes a function_ref to this vtable +0x58
-#    (forEachPlayer), then calls the level's (this+0xc0) vtable +0xa40 (getPacketSender) and that vtable +0x38
-#    (sendToClients) with the vector
-# 3. the lambda it passes skips the excluded player and players without a UserEntityIdentifierComponent, then asks
-#    this vtable +0x120 (isActorRelevantForPlayer) before appending the player's network id
-# 4. identity: the 1.26.70 PDB public `?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z` is
-#    at RVA 0x1e5b340
-# function prologue
-pattern = "56 57 53 48 83 EC 60 4C 89 C6 48 89 CB 48 8B 05 ? ? ? ? 48 31 E0"
-
-[[signatures]]
 name = "EnchantmentRegistry::instanceMutable::me"
 relative = false
 extra = 0
@@ -167,20 +152,6 @@ extra = 0
 pattern = "E8 ? ? ? ? 90 80 BD ? ? ? ? ? 0F 85 ? ? ? ? 48 89 D9 B2"
 rip_relative = true
 rip_offset = 1
-
-[[signatures]]
-name = "?getActivePlayerCount@Level@@UEBAHXZ"
-relative = false
-extra = 0
-# 1. find GameplayUserManager::_forEachActivePlayer: the ~0x11a function that walks [this+8, this+0x10) in 0x18-byte
-#    weak refs, calls StackResultStorageEntity's ctor and Player::tryGetFromEntity(ctx, r8b), then the std::function's
-#    _Do_call (impl vtable +0x10) until it returns false, and destroys the std::function at the end
-# 2. getActivePlayerCount is the ~0x45 caller that loads the GameplayUserManager from this+0x458, passes a
-#    std::function whose _Do_call is `inc qword [rcx+8]; mov al, 1` with r8b = 1, and returns the low dword of the count
-# 3. confirm it is the Level vtable slot right before getActiveUsersCount (+0x6e0 in 1.26.65, +0x6e8 in 1.26.70)
-# 4. identity: the 1.26.70 PDB public `?getActivePlayerCount@Level@@UEBAHXZ` is at RVA 0xdb7d40
-# function prologue
-pattern = "48 83 EC 68 48 8B 89 ? ? ? ? 48 C7 44 24 20 00 00 00 00 48 8D 05 ? ? ? ? 48 89 44 24 28 48 8D 44 24 20"
 
 [[signatures]]
 name = "?tickImpl@LevelChunk@@AEAAXAEAVBlockSource@@AEBUTick@@V?$function@$$A6AXXZ@std@@@Z"
