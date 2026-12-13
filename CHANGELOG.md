@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Player.kick()` called from another thread raises an error, as in Paper.
 - The server stops at startup when `endstone.toml` cannot be parsed.
 - The crash report now names the operating system version and architecture.
+- The server no longer stops when its standard input ends, as in Paper and vanilla BDS; Ctrl+D on the interactive console's empty prompt still stops it.
 
 ### Removed
 
@@ -34,8 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ServerListPingEvent.address` being empty for a NetherNet server-list ping.
 - Fixed a cancelled `ServerListPingEvent` answering a NetherNet server-list ping with an error instead of not answering.
 - Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
-- Fixed a Linux server that could hang instead of stopping on Ctrl+C, SIGTERM, `docker stop` or while its console waited for input.
-- Fixed `docker stop` not shutting the server down cleanly.
+- Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or `docker stop`, and `docker stop` not reaching the server through the `endstone` command.
+- Fixed a Ctrl+C, SIGTERM or SIGHUP late in a stop ending the server before it finished.
+- Fixed closing the console window on Windows cutting the world save off after 5 seconds.
 - Fixed `str()` on a `Translatable` giving the object's address instead of its text.
 - Fixed `ServerLoadEvent` not being a `ServerEvent` in Python and `ServerLoadEvent.LoadType.RELOAD` missing even though `/reload` fires it.
 - Fixed the server crashing when a `STARTUP` plugin used `Server.online_players`, `Server.get_player()`, `Server.get_map()`, `Server.create_scoreboard()` or `Server.reload_data()` before the level loaded.
