@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ServerListPingEvent.address` being empty for a NetherNet server-list ping.
 - Fixed a cancelled `ServerListPingEvent` answering a NetherNet server-list ping with an error instead of not answering.
 - Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
-- Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or `docker stop`, and `docker stop` not reaching the server through the `endstone` command.
+- Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or `docker stop`, and `docker stop` or a SIGINT sent to the `endstone` command not reaching the server.
 - Fixed a Ctrl+C, SIGTERM or SIGHUP late in a stop ending the server before it finished.
 - Fixed closing the console window on Windows cutting the world save off after 5 seconds.
 - Fixed `str()` on a `Translatable` giving the object's address instead of its text.
