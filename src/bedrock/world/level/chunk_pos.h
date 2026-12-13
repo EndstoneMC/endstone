@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <functional>
+
 class ChunkPos {
 public:
     union {
@@ -36,4 +38,20 @@ public:
         z = pos.z >> 4;
     }
     ChunkPos(const Vec3 &pos) : ChunkPos(BlockPos(pos)) {}
+
+    bool operator==(const ChunkPos &other) const { return x == other.x && z == other.z; }
 };
+
+namespace std {
+template <>
+struct hash<ChunkPos> {  // NOLINT
+    std::size_t operator()(const ChunkPos &pos) const noexcept
+    {
+        std::hash<int> hasher;
+        std::size_t seed = 0;
+        seed ^= hasher(pos.x) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        seed ^= hasher(pos.z) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        return seed;
+    }
+};
+}  // namespace std
