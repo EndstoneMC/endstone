@@ -62,7 +62,7 @@ _Represents a captured state of a block, which will not update automatically._ [
 | virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block state._  |
 | virtual void | [**setData**](#function-setdata) (const [**BlockData**](classendstone_1_1BlockData.md) & data) = 0<br>_Sets the data for this block state._  |
 | virtual void | [**setType**](#function-settype) (std::string type) = 0<br>_Sets the type of this block state._  |
-| virtual bool | [**update**](#function-update-13) () = 0<br>_Attempts to update the block represented by this state, setting it to yhe new values as defined by this state._  |
+| virtual bool | [**update**](#function-update-13) () = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
 | virtual bool | [**update**](#function-update-23) (bool force) = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
 | virtual bool | [**update**](#function-update-33) (bool force, bool apply\_physics) = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
 | virtual  | [**~BlockState**](#function-blockstate) () = default<br> |
@@ -362,7 +362,7 @@ virtual void endstone::BlockState::setType (
 
 ### function update [1/3]
 
-_Attempts to update the block represented by this state, setting it to yhe new values as defined by this state._ 
+_Attempts to update the block represented by this state, setting it to the new values as defined by this state._ 
 ```C++
 virtual bool endstone::BlockState::update () = 0
 ```

@@ -84,6 +84,7 @@
         <argsstring></argsstring>
         <name>plugin_manager_</name>
         <qualifiedname>endstone::Permission::plugin_manager_</qualifiedname>
+        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>

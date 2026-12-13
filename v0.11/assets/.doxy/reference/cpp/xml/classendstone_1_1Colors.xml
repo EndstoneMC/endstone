@@ -9,7 +9,7 @@
         <argsstring></argsstring>
         <name>WHITE</name>
         <qualifiedname>endstone::Colors::WHITE</qualifiedname>
-        <initializer>= <ref refid="classendstone_1_1Color" kindref="compound">Color</ref>(Color::DEFAULT_ALPHA, 255, 255, 255)</initializer>
+        <initializer>= <ref refid="classendstone_1_1Color" kindref="compound">Color</ref>(255, 255, 255)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -24,7 +24,7 @@
         <argsstring></argsstring>
         <name>BLACK</name>
         <qualifiedname>endstone::Colors::BLACK</qualifiedname>
-        <initializer>= <ref refid="classendstone_1_1Color" kindref="compound">Color</ref>(Color::DEFAULT_ALPHA, 0, 0, 0)</initializer>
+        <initializer>= <ref refid="classendstone_1_1Color" kindref="compound">Color</ref>(0, 0, 0)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>

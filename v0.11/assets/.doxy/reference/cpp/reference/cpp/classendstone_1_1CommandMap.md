@@ -60,7 +60,8 @@ _Represents a command map that manages all commands of the_ [_**Server**_](class
 | virtual std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const = 0<br> |
 |  CommandMap & | [**operator=**](#function-operator) (const CommandMap &) = delete<br> |
 |  CommandMap & | [**operator=**](#function-operator_1) (CommandMap &&) = default<br> |
-| virtual bool | [**registerCommand**](#function-registercommand) (std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; command) = 0<br> |
+| virtual bool | [**registerCommand**](#function-registercommand-12) (std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; command) = 0<br> |
+|  bool | [**registerCommand**](#function-registercommand-22) (Args &&... args) <br> |
 | virtual  | [**~CommandMap**](#function-commandmap) () = default<br> |
 
 
@@ -257,7 +258,7 @@ CommandMap & endstone::CommandMap::operator= (
 
 
 
-### function registerCommand 
+### function registerCommand [1/2]
 
 ```C++
 virtual bool endstone::CommandMap::registerCommand (
@@ -276,6 +277,50 @@ Registers a command.
 
 
 * `command` the command to register 
+
+
+
+**Returns:**
+
+true on success, false if a command with the same name is already registered 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function registerCommand [2/2]
+
+```C++
+template<class T, class... Args>
+inline bool endstone::CommandMap::registerCommand (
+    Args &&... args
+) 
+```
+
+
+
+Constructs a command of the given type and registers it.
+
+
+
+
+**Template parameters:**
+
+
+* `T` the type of command to construct 
+
+
+
+**Parameters:**
+
+
+* `args` the arguments to construct the command with 
 
 
 

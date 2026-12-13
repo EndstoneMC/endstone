@@ -88,7 +88,7 @@ public:
 
     static constexpr auto BadOmen = EffectId::minecraft("bad_omen");
 
-    static constexpr auto HeroOfTheVillage = EffectId::minecraft("hero_of_the_village");
+    static constexpr auto HeroOfTheVillage = EffectId::minecraft("village_hero");
 
     static constexpr auto Darkness = EffectId::minecraft("darkness");
 
@@ -105,6 +105,8 @@ public:
     static constexpr auto RaidOmen = EffectId::minecraft("raid_omen");
 
     static constexpr auto BreathOfTheNautilus = EffectId::minecraft("breath_of_the_nautilus");
+
+    static constexpr auto Freezing = EffectId::minecraft("freezing");
 };
 }  // namespace endstone
 ```

@@ -40,12 +40,14 @@ _All potion types._
 | ---: | :--- |
 |  auto | [**Awkward**](#variable-awkward)   = `PotionId(Minecraft, "awkward")`<br> |
 |  auto | [**FireResistance**](#variable-fireresistance)   = `PotionId(Minecraft, "fire\_resistance")`<br> |
+|  auto | [**Freezing**](#variable-freezing)   = `PotionId(Minecraft, "freezing")`<br> |
 |  auto | [**Harming**](#variable-harming)   = `PotionId(Minecraft, "harming")`<br> |
 |  auto | [**Healing**](#variable-healing)   = `PotionId(Minecraft, "healing")`<br> |
 |  auto | [**Infested**](#variable-infested)   = `PotionId(Minecraft, "infested")`<br> |
 |  auto | [**Invisibility**](#variable-invisibility)   = `PotionId(Minecraft, "invisibility")`<br> |
 |  auto | [**Leaping**](#variable-leaping)   = `PotionId(Minecraft, "leaping")`<br> |
 |  auto | [**LongFireResistance**](#variable-longfireresistance)   = `PotionId(Minecraft, "long\_fire\_resistance")`<br> |
+|  auto | [**LongFreezing**](#variable-longfreezing)   = `PotionId(Minecraft, "long\_freezing")`<br> |
 |  auto | [**LongInvisibility**](#variable-longinvisibility)   = `PotionId(Minecraft, "long\_invisibility")`<br> |
 |  auto | [**LongLeaping**](#variable-longleaping)   = `PotionId(Minecraft, "long\_leaping")`<br> |
 |  auto | [**LongMundane**](#variable-longmundane)   = `PotionId(Minecraft, "long\_mundane")`<br> |
@@ -158,6 +160,19 @@ auto endstone::PotionType::FireResistance;
 
 
 
+### variable Freezing 
+
+```C++
+auto endstone::PotionType::Freezing;
+```
+
+
+
+
+<hr>
+
+
+
 ### variable Harming 
 
 ```C++
@@ -227,6 +242,19 @@ auto endstone::PotionType::Leaping;
 
 ```C++
 auto endstone::PotionType::LongFireResistance;
+```
+
+
+
+
+<hr>
+
+
+
+### variable LongFreezing 
+
+```C++
+auto endstone::PotionType::LongFreezing;
 ```
 
 

@@ -96,7 +96,7 @@ See [endstone::Inventory](classendstone_1_1Inventory.md)
 | Type | Name |
 | ---: | :--- |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**addItem**](classendstone_1_1Inventory.md#function-additem-12) (std::vector&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; items) = 0<br>_Stores the given ItemStacks in the inventory._  |
-|  std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**addItem**](classendstone_1_1Inventory.md#function-additem-22) (Args &&... items) <br>_Stores the given ItemStacks in the inventory._  |
+|  auto | [**addItem**](classendstone_1_1Inventory.md#function-additem-22) (Args &&... items) <br>_Stores the given ItemStacks in the inventory._  |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**all**](classendstone_1_1Inventory.md#function-all-12) (const std::string & type) const = 0<br>_Finds all slots in the inventory containing any ItemStacks with the given_ [_**ItemType**_](classendstone_1_1ItemType.md) _._ |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**all**](classendstone_1_1Inventory.md#function-all-22) (const [**ItemStack**](classendstone_1_1ItemStack.md) & item) const = 0<br>_Finds all slots in the inventory containing any ItemStacks with the given_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
 | virtual void | [**clear**](classendstone_1_1Inventory.md#function-clear-12) (int index) = 0<br>_Clears out a particular slot in the index._  |
@@ -117,7 +117,7 @@ See [endstone::Inventory](classendstone_1_1Inventory.md)
 | virtual void | [**remove**](classendstone_1_1Inventory.md#function-remove-12) (const std::string & type) = 0<br>_Removes all stacks in the inventory matching the given_ [_**ItemType**_](classendstone_1_1ItemType.md) _._ |
 | virtual void | [**remove**](classendstone_1_1Inventory.md#function-remove-22) (const [**ItemStack**](classendstone_1_1ItemStack.md) & item) = 0<br>_Removes all stacks in the inventory matching the given stack._  |
 | virtual std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**removeItem**](classendstone_1_1Inventory.md#function-removeitem-12) (std::vector&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; items) = 0<br>_Removes the given ItemStacks from the inventory._  |
-|  std::unordered\_map&lt; int, [**ItemStack**](classendstone_1_1ItemStack.md) &gt; | [**removeItem**](classendstone_1_1Inventory.md#function-removeitem-22) (Args &&... items) <br>_Removes the given ItemStacks from the inventory._  |
+|  auto | [**removeItem**](classendstone_1_1Inventory.md#function-removeitem-22) (Args &&... items) <br>_Removes the given ItemStacks from the inventory._  |
 | virtual void | [**setContents**](classendstone_1_1Inventory.md#function-setcontents) (std::vector&lt; std::optional&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; &gt; items) = 0<br>_Completely replaces the inventory's contents. Removes all existing contents and replaces it with the ItemStacks given in the array._  |
 | virtual void | [**setItem**](classendstone_1_1Inventory.md#function-setitem) (int index, std::optional&lt; [**ItemStack**](classendstone_1_1ItemStack.md) &gt; item) = 0<br>_Stores the_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _at the given index of the inventory._ |
 | virtual  | [**~Inventory**](classendstone_1_1Inventory.md#function-inventory) () = default<br> |

@@ -46,9 +46,10 @@ _All effect types._
 |  auto | [**Darkness**](#variable-darkness)   = `EffectId::minecraft("darkness")`<br> |
 |  auto | [**FatalPoison**](#variable-fatalpoison)   = `EffectId::minecraft("fatal\_poison")`<br> |
 |  auto | [**FireResistance**](#variable-fireresistance)   = `EffectId::minecraft("fire\_resistance")`<br> |
+|  auto | [**Freezing**](#variable-freezing)   = `EffectId::minecraft("freezing")`<br> |
 |  auto | [**Haste**](#variable-haste)   = `EffectId::minecraft("haste")`<br> |
 |  auto | [**HealthBoost**](#variable-healthboost)   = `EffectId::minecraft("health\_boost")`<br> |
-|  auto | [**HeroOfTheVillage**](#variable-heroofthevillage)   = `EffectId::minecraft("hero\_of\_the\_village")`<br> |
+|  auto | [**HeroOfTheVillage**](#variable-heroofthevillage)   = `EffectId::minecraft("village\_hero")`<br> |
 |  auto | [**Hunger**](#variable-hunger)   = `EffectId::minecraft("hunger")`<br> |
 |  auto | [**Infested**](#variable-infested)   = `EffectId::minecraft("infested")`<br> |
 |  auto | [**InstantDamage**](#variable-instantdamage)   = `EffectId::minecraft("instant\_damage")`<br> |
@@ -251,6 +252,23 @@ auto endstone::EffectType::FireResistance;
 
 
 Stops fire damage. 
+
+
+        
+
+<hr>
+
+
+
+### variable Freezing 
+
+```C++
+auto endstone::EffectType::Freezing;
+```
+
+
+
+Gradually freezes the entity and lowers its jump height. 
 
 
         

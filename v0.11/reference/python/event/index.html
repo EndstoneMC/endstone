@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -448,6 +448,8 @@ For latest updates join the chat on
       
         
       
+        
+      
     
     
     
@@ -592,6 +594,34 @@ For latest updates join the chat on
     
   
     Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
   
 
     
@@ -5725,6 +5755,19 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
+    <a href="#endstone.event.ServerLoadEvent.RELOAD" class="md-nav__link">
+      <span class="md-ellipsis">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;RELOAD
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
     <a href="#endstone.event.ServerLoadEvent.STARTUP" class="md-nav__link">
       <span class="md-ellipsis">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;STARTUP
@@ -5761,6 +5804,19 @@ For latest updates join the chat on
     
     <nav class="md-nav" aria-label=" LoadType">
         <ul class="md-nav__list">
+            
+                
+                    <li class="md-nav__item">
+    <a href="#endstone.event.ServerLoadEvent.LoadType.RELOAD" class="md-nav__link">
+      <span class="md-ellipsis">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;RELOAD
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
             
                 
                     <li class="md-nav__item">
@@ -11506,6 +11562,19 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
+    <a href="#endstone.event.ServerLoadEvent.RELOAD" class="md-nav__link">
+      <span class="md-ellipsis">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;RELOAD
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
     <a href="#endstone.event.ServerLoadEvent.STARTUP" class="md-nav__link">
       <span class="md-ellipsis">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;STARTUP
@@ -11542,6 +11611,19 @@ For latest updates join the chat on
     
     <nav class="md-nav" aria-label=" LoadType">
         <ul class="md-nav__list">
+            
+                
+                    <li class="md-nav__item">
+    <a href="#endstone.event.ServerLoadEvent.LoadType.RELOAD" class="md-nav__link">
+      <span class="md-ellipsis">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;RELOAD
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
             
                 
                     <li class="md-nav__item">
@@ -24215,6 +24297,9 @@ NOTE: This may return None if the packet is sent before the player completes the
 
 
         <p>Called when a player is about to teleport because it is in contact with a portal.</p>
+<p>For a nether portal, <code>to_location</code> is initially just the starting point for the search for a portal to teleport
+to. It will initially just be <code>from_location</code> scaled for dimension scaling.</p>
+<p>For an end portal, <code>to_location</code> will initially be the exact destination.</p>
 
 
 
@@ -26529,7 +26614,7 @@ NOTE: This may return None if the packet is sent before the player completes the
 
     <div class="doc doc-contents ">
             <p class="doc doc-class-bases">
-              Bases: <code><a class="autorefs autorefs-internal" title="            Event (endstone.event.Event)" href="#endstone.event.Event">Event</a></code></p>
+              Bases: <code><a class="autorefs autorefs-internal" title="            ServerEvent (endstone.event.ServerEvent)" href="#endstone.event.ServerEvent">ServerEvent</a></code></p>
 
 
 
@@ -26580,6 +26665,22 @@ NOTE: This may return None if the packet is sent before the player completes the
       </thead>
       <tbody>
           <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            RELOAD
+
+
+  
+      class-attribute
+      instance-attribute
+   (endstone.event.ServerLoadEvent.RELOAD)" href="#endstone.event.ServerLoadEvent.RELOAD">RELOAD</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code><a class="autorefs autorefs-internal" title="            STARTUP
 
 
@@ -26624,6 +26725,35 @@ NOTE: This may return None if the packet is sent before the player completes the
 
 
 
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="endstone.event.ServerLoadEvent.RELOAD" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">RELOAD</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#endstone.event.ServerLoadEvent.RELOAD" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">RELOAD</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            LoadType (endstone.event.ServerLoadEvent.LoadType)" href="#endstone.event.ServerLoadEvent.LoadType">LoadType</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-internal" title="            RELOAD
+
+
+  
+      class-attribute
+      instance-attribute
+   (endstone.event.ServerLoadEvent.LoadType.RELOAD)" href="#endstone.event.ServerLoadEvent.LoadType.RELOAD">RELOAD</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-attribute">
 
@@ -26719,6 +26849,22 @@ NOTE: This may return None if the packet is sent before the player completes the
       </thead>
       <tbody>
           <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            RELOAD
+
+
+  
+      class-attribute
+      instance-attribute
+   (endstone.event.ServerLoadEvent.LoadType.RELOAD)" href="#endstone.event.ServerLoadEvent.LoadType.RELOAD">RELOAD</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code><a class="autorefs autorefs-internal" title="            STARTUP
 
 
@@ -26747,6 +26893,29 @@ NOTE: This may return None if the packet is sent before the player completes the
 
 
 
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="endstone.event.ServerLoadEvent.LoadType.RELOAD" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">RELOAD</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#endstone.event.ServerLoadEvent.LoadType.RELOAD" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">RELOAD</span> <span class="o">=</span> <span class="mi">1</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-attribute">
 
@@ -27531,7 +27700,7 @@ NOTE: This may return None if the packet is sent before the player completes the
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2023 - 2025 EndstoneMC
+      Copyright &copy; 2023 - 2026 EndstoneMC
     </div>
   
   

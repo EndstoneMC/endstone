@@ -459,7 +459,7 @@
         <argsstring></argsstring>
         <name>HeroOfTheVillage</name>
         <qualifiedname>endstone::EffectType::HeroOfTheVillage</qualifiedname>
-        <initializer>= EffectId::minecraft(&quot;hero_of_the_village&quot;)</initializer>
+        <initializer>= EffectId::minecraft(&quot;village_hero&quot;)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -598,13 +598,29 @@
         </inbodydescription>
         <location file="include/endstone/effect/effect_type.h" line="215" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="215" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a9ab2250d7f7d6d009ddd5135cf94e5be" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto endstone::EffectType::Freezing</definition>
+        <argsstring></argsstring>
+        <name>Freezing</name>
+        <qualifiedname>endstone::EffectType::Freezing</qualifiedname>
+        <initializer>= EffectId::minecraft(&quot;freezing&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gradually freezes the entity and lowers its jump height. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/effect/effect_type.h" line="220" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="220" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>All effect types. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/effect/effect_type.h" line="26" column="1" bodyfile="include/endstone/effect/effect_type.h" bodystart="26" bodyend="216"/>
+    <location file="include/endstone/effect/effect_type.h" line="26" column="1" bodyfile="include/endstone/effect/effect_type.h" bodystart="26" bodyend="221"/>
     <listofallmembers>
       <member refid="classendstone_1_1EffectType_1a8acfe94b560a8febb2f485e578f45159" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Absorption</name></member>
       <member refid="classendstone_1_1EffectType_1ad05807d9a795e264c221a562fff43ea2" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>BadOmen</name></member>
@@ -614,6 +630,7 @@
       <member refid="classendstone_1_1EffectType_1a8e1a95df98b75ee68797075094ae2ba7" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Darkness</name></member>
       <member refid="classendstone_1_1EffectType_1aaeee81973d333a71beaf4ced6399594a" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>FatalPoison</name></member>
       <member refid="classendstone_1_1EffectType_1acf8a9eda57ed368aae6d0d2ba2b3081c" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>FireResistance</name></member>
+      <member refid="classendstone_1_1EffectType_1a9ab2250d7f7d6d009ddd5135cf94e5be" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Freezing</name></member>
       <member refid="classendstone_1_1EffectType_1aa2e24d50b86bc4934e057fbb0d53dff9" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Haste</name></member>
       <member refid="classendstone_1_1EffectType_1a842baa92f96d10eefa227f7d5a746da5" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>HealthBoost</name></member>
       <member refid="classendstone_1_1EffectType_1a50ac6f6133315aa41d6ce621b882e7fb" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>HeroOfTheVillage</name></member>

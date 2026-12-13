@@ -13,6 +13,7 @@
 * `#include <algorithm>`
 * `#include <filesystem>`
 * `#include <functional>`
+* `#include <optional>`
 * `#include <set>`
 * `#include <string>`
 * `#include <unordered_map>`

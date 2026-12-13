@@ -726,22 +726,54 @@
         </inbodydescription>
         <location file="include/endstone/potion/potion_type.h" line="74" column="27" bodyfile="include/endstone/potion/potion_type.h" bodystart="74" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1PotionType_1a3b5532430d1b3c93ca21982573d977bd" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto endstone::PotionType::Freezing</definition>
+        <argsstring></argsstring>
+        <name>Freezing</name>
+        <qualifiedname>endstone::PotionType::Freezing</qualifiedname>
+        <initializer>= PotionId(Minecraft, &quot;freezing&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/potion_type.h" line="75" column="27" bodyfile="include/endstone/potion/potion_type.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1PotionType_1a524bd628064b39ee0187a87a67794fdf" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto endstone::PotionType::LongFreezing</definition>
+        <argsstring></argsstring>
+        <name>LongFreezing</name>
+        <qualifiedname>endstone::PotionType::LongFreezing</qualifiedname>
+        <initializer>= PotionId(Minecraft, &quot;long_freezing&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/potion_type.h" line="76" column="27" bodyfile="include/endstone/potion/potion_type.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>All potion types. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/potion/potion_type.h" line="24" column="1" bodyfile="include/endstone/potion/potion_type.h" bodystart="24" bodyend="75"/>
+    <location file="include/endstone/potion/potion_type.h" line="24" column="1" bodyfile="include/endstone/potion/potion_type.h" bodystart="24" bodyend="77"/>
     <listofallmembers>
       <member refid="classendstone_1_1PotionType_1a934a4efc0c60904aa69e6dd875f1cd7e" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Awkward</name></member>
       <member refid="classendstone_1_1PotionType_1aec1eb44f513e34f339af932d64ffee8a" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>FireResistance</name></member>
+      <member refid="classendstone_1_1PotionType_1a3b5532430d1b3c93ca21982573d977bd" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Freezing</name></member>
       <member refid="classendstone_1_1PotionType_1a707bbab37945163a2ac4c6f34bed9372" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Harming</name></member>
       <member refid="classendstone_1_1PotionType_1a66fffb2ec05a62c6efeb828517bfe575" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Healing</name></member>
       <member refid="classendstone_1_1PotionType_1af75f7c3da68f94e50cddb8d1661aac01" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Infested</name></member>
       <member refid="classendstone_1_1PotionType_1acc44b7274cb6f20e2bbe02599b6d7e87" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Invisibility</name></member>
       <member refid="classendstone_1_1PotionType_1aba6f1f93f0ac476af383b587a6c74ed8" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>Leaping</name></member>
       <member refid="classendstone_1_1PotionType_1aa438cb3ca3ee81ddb3b7858ee4877036" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>LongFireResistance</name></member>
+      <member refid="classendstone_1_1PotionType_1a524bd628064b39ee0187a87a67794fdf" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>LongFreezing</name></member>
       <member refid="classendstone_1_1PotionType_1a09a7a37a6ade2e8952a4678232134fa1" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>LongInvisibility</name></member>
       <member refid="classendstone_1_1PotionType_1a36f3881be53c96e429de099807afd0c2" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>LongLeaping</name></member>
       <member refid="classendstone_1_1PotionType_1ae36b681f6c4552b3ee2f7bea5cfe0795" prot="public" virt="non-virtual"><scope>endstone::PotionType</scope><name>LongMundane</name></member>

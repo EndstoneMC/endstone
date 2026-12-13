@@ -227,7 +227,7 @@
         <name>update</name>
         <qualifiedname>endstone::BlockState::update</qualifiedname>
         <briefdescription>
-<para>Attempts to update the block represented by this state, setting it to yhe new values as defined by this state. </para>
+<para>Attempts to update the block represented by this state, setting it to the new values as defined by this state. </para>
         </briefdescription>
         <detaileddescription>
 <para>This has the same effect as calling update(false). That is to say, this will not modify the state of a block if it is no longer the same type as it was when this state was taken. It will return false in this eventuality.</para>

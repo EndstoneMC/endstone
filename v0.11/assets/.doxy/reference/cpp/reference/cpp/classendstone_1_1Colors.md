@@ -37,8 +37,8 @@
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**BLACK**](#variable-black)   = `[**Color**](classendstone_1_1Color.md)(Color::DEFAULT\_ALPHA, 0, 0, 0)`<br> |
-|  auto | [**WHITE**](#variable-white)   = `[**Color**](classendstone_1_1Color.md)(Color::DEFAULT\_ALPHA, 255, 255, 255)`<br> |
+|  auto | [**BLACK**](#variable-black)   = `[**Color**](classendstone_1_1Color.md)(0, 0, 0)`<br> |
+|  auto | [**WHITE**](#variable-white)   = `[**Color**](classendstone_1_1Color.md)(255, 255, 255)`<br> |
 
 
 

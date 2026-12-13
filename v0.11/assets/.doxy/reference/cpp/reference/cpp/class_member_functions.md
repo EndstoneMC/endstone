@@ -126,6 +126,7 @@
 * **DimensionEvent** ([**endstone::DimensionEvent**](classendstone_1_1DimensionEvent.md))
 * **Divider** ([**endstone::Divider**](classendstone_1_1Divider.md))
 * **Dropdown** ([**endstone::Dropdown**](classendstone_1_1Dropdown.md), [**endstone::StepSlider**](classendstone_1_1StepSlider.md))
+* **dropBaked** ([**endstone::HandlerList**](classendstone_1_1HandlerList.md))
 * **distance** ([**endstone::Location**](classendstone_1_1Location.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **distanceSquared** ([**endstone::Location**](classendstone_1_1Location.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **debug** ([**endstone::Logger**](classendstone_1_1Logger.md))

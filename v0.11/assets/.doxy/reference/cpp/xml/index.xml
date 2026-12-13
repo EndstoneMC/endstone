@@ -548,6 +548,7 @@
     <member refid="classendstone_1_1CommandMap_1a71900d4f6d83ea0a21f9b2dbddcae322" kind="function"><name>operator=</name></member>
     <member refid="classendstone_1_1CommandMap_1abc727aa73950b67e85315d0fa0317c9d" kind="function"><name>~CommandMap</name></member>
     <member refid="classendstone_1_1CommandMap_1a5b3beafddf2091946afee009ae1cf5de" kind="function"><name>registerCommand</name></member>
+    <member refid="classendstone_1_1CommandMap_1abc7669756aaee8f97d466d76709077e4" kind="function"><name>registerCommand</name></member>
     <member refid="classendstone_1_1CommandMap_1a4f06f0f67a32638079499c1b8bbc8dbc" kind="function"><name>dispatch</name></member>
     <member refid="classendstone_1_1CommandMap_1a668e38f90aad2458f33563f84d87c95a" kind="function"><name>clearCommands</name></member>
     <member refid="classendstone_1_1CommandMap_1a8b44b32258c2a2d0dabfcc3618f1f383" kind="function"><name>getCommand</name></member>
@@ -729,6 +730,7 @@
     <member refid="classendstone_1_1EffectType_1a99c1d88dc16a4c3e25af259303b6d45f" kind="variable"><name>Infested</name></member>
     <member refid="classendstone_1_1EffectType_1a455ec17fee0ef6334c2231c509df34f0" kind="variable"><name>RaidOmen</name></member>
     <member refid="classendstone_1_1EffectType_1a7cb484582e16e833d637f39266a26b0d" kind="variable"><name>BreathOfTheNautilus</name></member>
+    <member refid="classendstone_1_1EffectType_1a9ab2250d7f7d6d009ddd5135cf94e5be" kind="variable"><name>Freezing</name></member>
   </compound>
   <compound refid="classendstone_1_1Enchantment" kind="class"><name>endstone::Enchantment</name>
     <member refid="classendstone_1_1Enchantment_1ac7918f3e3cab412ff65c436a05b85889" kind="variable"><name>Protection</name></member>
@@ -923,15 +925,16 @@
   </compound>
   <compound refid="classendstone_1_1HandlerList" kind="class"><name>endstone::HandlerList</name>
     <member refid="classendstone_1_1HandlerList_1ab763f006b235b0de384c00307a837f67" kind="variable"><name>mtx_</name></member>
-    <member refid="classendstone_1_1HandlerList_1aeb44cef7cd2c841d804cd2a42f266660" kind="variable"><name>handlers_</name></member>
-    <member refid="classendstone_1_1HandlerList_1a549331fe1bfcd40f3e7b29b514edeb46" kind="variable"><name>baked_handlers_</name></member>
+    <member refid="classendstone_1_1HandlerList_1a0f1c53a7b2684240246bebc199298d3d" kind="variable"><name>handlers_</name></member>
+    <member refid="classendstone_1_1HandlerList_1a7789255c3f7b2361379f48166b007976" kind="variable"><name>baked_handlers_</name></member>
     <member refid="classendstone_1_1HandlerList_1a495f3b97e658b65ee688803e6058f98e" kind="variable"><name>valid_</name></member>
     <member refid="classendstone_1_1HandlerList_1a232dbfba6d8ceeb53735a41578bddefd" kind="variable"><name>event_</name></member>
     <member refid="classendstone_1_1HandlerList_1abc3c311d2c072cde29bff7fe6ae1d2e0" kind="function"><name>HandlerList</name></member>
-    <member refid="classendstone_1_1HandlerList_1a0c020fd39ab3790ae5066d0770e9f5e5" kind="function"><name>registerHandler</name></member>
-    <member refid="classendstone_1_1HandlerList_1ad2417dc763c19d61a627a7e43c09b81a" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1HandlerList_1a5950519aa05fb195d32afad8ea03addc" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1HandlerList_1ad341b769bbf3a604e82392b84212a18d" kind="function"><name>getHandlers</name></member>
+    <member refid="classendstone_1_1HandlerList_1a0a51d58a8efd289df46e975574c78bc8" kind="function"><name>registerHandler</name></member>
+    <member refid="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1HandlerList_1a970b56b807ab61c7828f169dea50482e" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1HandlerList_1a1c6d768abbd9db5b8bd8ebc4d5b17c8b" kind="function"><name>getHandlers</name></member>
+    <member refid="classendstone_1_1HandlerList_1a05c903f25b078eaf6aa9402186c2b9f0" kind="function"><name>dropBaked</name></member>
     <member refid="classendstone_1_1HandlerList_1a60ca2f071683e43f5d601d886cc3a622" kind="function"><name>bake</name></member>
   </compound>
   <compound refid="structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4" kind="struct"><name>std::hash&lt; endstone::Identifier&lt; T &gt; &gt;</name>
@@ -1018,8 +1021,8 @@
     <member refid="classendstone_1_1Inventory_1a6cdce67aedf9110c19d2b126771a5b9b" kind="function"><name>setItem</name></member>
     <member refid="classendstone_1_1Inventory_1a4b1a78b08dfbdd2203ea223900ff05b7" kind="function"><name>addItem</name></member>
     <member refid="classendstone_1_1Inventory_1a291a4db7eea5fad04b4d17e9ca5691fc" kind="function"><name>removeItem</name></member>
-    <member refid="classendstone_1_1Inventory_1a4e7a3913358dbffeca37da0163626040" kind="function"><name>addItem</name></member>
-    <member refid="classendstone_1_1Inventory_1af4c8ba6bdb00df1b84c31474bdc83ab1" kind="function"><name>removeItem</name></member>
+    <member refid="classendstone_1_1Inventory_1a1f227c8814ff5a471c566e830a9e40c5" kind="function"><name>addItem</name></member>
+    <member refid="classendstone_1_1Inventory_1aeedcbd8059f5a27145dca19df020ca14" kind="function"><name>removeItem</name></member>
     <member refid="classendstone_1_1Inventory_1a854a21745cff37e51e07e3f108782e8e" kind="function"><name>getContents</name></member>
     <member refid="classendstone_1_1Inventory_1a8dd3167ae044f0c6cbfc9d3621683dc7" kind="function"><name>setContents</name></member>
     <member refid="classendstone_1_1Inventory_1a621dd957d66ba16baf072ccc5e3ac55a" kind="function"><name>contains</name></member>
@@ -1599,13 +1602,13 @@
   <compound refid="classendstone_1_1detail_1_1PermissionBuilder" kind="class"><name>endstone::detail::PermissionBuilder</name>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a18383984bb3a7867d8d764d51ed3ec2f" kind="variable"><name>name_</name></member>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a63172ebb73a82e9850e42cfc927bef8b" kind="variable"><name>description_</name></member>
-    <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a91cc8149845859848f85f27aa589aaea" kind="variable"><name>default_value_</name></member>
+    <member refid="classendstone_1_1detail_1_1PermissionBuilder_1ad9d1e619fb780be73d87aeee25583ae3" kind="variable"><name>default_value_</name></member>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1aaea36e51d398fef9a6bbe851a2e6af71" kind="variable"><name>children_</name></member>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a2cd08767e0a17368e821687b678653c9" kind="function"><name>PermissionBuilder</name></member>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1af0e532c4aea8b11975de6717f026b0bd" kind="function"><name>description</name></member>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a14a16ef08f7006a3f37ab5ec9c5ac6dd" kind="function"><name>default_</name></member>
     <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a1b9872c5107f2494c43f46e4f7124d12" kind="function"><name>children</name></member>
-    <member refid="classendstone_1_1detail_1_1PermissionBuilder_1afe7346c555708ae3575b1f678b47850d" kind="function"><name>build</name></member>
+    <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a9a503d308ee0f0e7b8ad6c7fd019ce48" kind="function"><name>build</name></member>
   </compound>
   <compound refid="classendstone_1_1Player" kind="class"><name>endstone::Player</name>
     <member refid="classendstone_1_1Player_1a03ceece6b2097f9219b3b5976f232041" kind="typedef"><name>FormVariant</name></member>
@@ -2095,6 +2098,8 @@
     <member refid="classendstone_1_1PotionType_1a0595aaf16ef833f606fd5fb1bb0b7a5d" kind="variable"><name>Weaving</name></member>
     <member refid="classendstone_1_1PotionType_1add3039d4d2969b8c684abac9f9c3d9cd" kind="variable"><name>Oozing</name></member>
     <member refid="classendstone_1_1PotionType_1af75f7c3da68f94e50cddb8d1661aac01" kind="variable"><name>Infested</name></member>
+    <member refid="classendstone_1_1PotionType_1a3b5532430d1b3c93ca21982573d977bd" kind="variable"><name>Freezing</name></member>
+    <member refid="classendstone_1_1PotionType_1a524bd628064b39ee0187a87a67794fdf" kind="variable"><name>LongFreezing</name></member>
   </compound>
   <compound refid="classendstone_1_1Preconditions" kind="class"><name>endstone::Preconditions</name>
     <member refid="classendstone_1_1Preconditions_1a67ef7267ef07164ae88052ed43750426" kind="function"><name>checkArgument</name></member>

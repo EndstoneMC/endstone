@@ -52,7 +52,7 @@
 | Type | Name |
 | ---: | :--- |
 |   | [**PermissionBuilder**](#function-permissionbuilder) (std::string name) <br> |
-|  [**Permission**](classendstone_1_1Permission.md) | [**build**](#function-build) () const<br> |
+|  [**Permission**](classendstone_1_1Permission.md) | [**build**](#function-build) ([**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) fallback=Permission::DefaultPermission) const<br> |
 |  PermissionBuilder & | [**children**](#function-children) (const std::string & name, bool value) <br> |
 |  PermissionBuilder & | [**default\_**](#function-default_) ([**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) default\_value) <br> |
 |  PermissionBuilder & | [**description**](#function-description) (std::string description) <br> |
@@ -107,7 +107,9 @@ inline explicit endstone::detail::PermissionBuilder::PermissionBuilder (
 ### function build 
 
 ```C++
-inline Permission endstone::detail::PermissionBuilder::build () const
+inline Permission endstone::detail::PermissionBuilder::build (
+    PermissionDefault fallback=Permission::DefaultPermission
+) const
 ```
 
 

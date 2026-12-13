@@ -8,7 +8,7 @@
 
 
 
-_Called when a player is about to teleport because it is in contact with a portal._ 
+_Called when a player is about to teleport because it is in contact with a portal._ [More...](#detailed-description)
 
 * `#include <endstone/event/player/player_portal_event.h>`
 
@@ -321,6 +321,16 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 
 
 
+## Detailed Description
+
+
+For a nether portal, [**PlayerMoveEvent::getTo()**](classendstone_1_1PlayerMoveEvent.md#function-getto) is initially just the starting point for the search for a portal to teleport to. It will initially just be [**PlayerMoveEvent::getFrom()**](classendstone_1_1PlayerMoveEvent.md#function-getfrom) scaled for dimension scaling.
+
+
+For an end portal, [**PlayerMoveEvent::getTo()**](classendstone_1_1PlayerMoveEvent.md#function-getto) will initially be the exact destination. 
+
+
+    
 ## Public Functions Documentation
 
 

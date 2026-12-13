@@ -53,10 +53,10 @@ _A list of event handlers. Should be instantiated on a per-event basis._
 | Type | Name |
 | ---: | :--- |
 |   | [**HandlerList**](#function-handlerlist) (std::string event) <br> |
-|  std::vector&lt; [**EventHandler**](classendstone_1_1EventHandler.md) \* &gt; | [**getHandlers**](#function-gethandlers) () const<br> |
-|  [**EventHandler**](classendstone_1_1EventHandler.md) \* | [**registerHandler**](#function-registerhandler) (std::unique\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; handler) <br> |
-|  void | [**unregister**](#function-unregister-12) (const [**EventHandler**](classendstone_1_1EventHandler.md) & handler) <br> |
-|  void | [**unregister**](#function-unregister-22) (const [**Plugin**](classendstone_1_1Plugin.md) & plugin) <br> |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**getHandlers**](#function-gethandlers) () const<br> |
+|  std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; | [**registerHandler**](#function-registerhandler) (const std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; & handler) <br> |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-12) (const [**EventHandler**](classendstone_1_1EventHandler.md) & handler) <br> |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-22) (const [**Plugin**](classendstone_1_1Plugin.md) & plugin) <br> |
 
 
 
@@ -86,6 +86,7 @@ _A list of event handlers. Should be instantiated on a per-event basis._
 | Type | Name |
 | ---: | :--- |
 |  void | [**bake**](#function-bake) () const<br> |
+|  void | [**dropBaked**](#function-dropbaked) (std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; & removed) <br> |
 
 
 
@@ -113,7 +114,7 @@ inline explicit endstone::HandlerList::HandlerList (
 ### function getHandlers 
 
 ```C++
-inline std::vector< EventHandler * > endstone::HandlerList::getHandlers () const
+inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::getHandlers () const
 ```
 
 
@@ -140,8 +141,8 @@ the array of registered handlers
 ### function registerHandler 
 
 ```C++
-inline EventHandler * endstone::HandlerList::registerHandler (
-    std::unique_ptr< EventHandler > handler
+inline std::shared_ptr< EventHandler > endstone::HandlerList::registerHandler (
+    const std::shared_ptr< EventHandler > & handler
 ) 
 ```
 
@@ -161,7 +162,7 @@ Register a new handler
 
 **Returns:**
 
-the pointer to the registered handler 
+the registered handler, or nullptr if it handles a different event 
 
 
 
@@ -176,7 +177,7 @@ the pointer to the registered handler
 ### function unregister [1/2]
 
 ```C++
-inline void endstone::HandlerList::unregister (
+inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
     const EventHandler & handler
 ) 
 ```
@@ -195,6 +196,13 @@ Remove a handler from a specific order slot
 
 
 
+**Returns:**
+
+the handlers this list no longer holds, for the caller to release once it holds no lock 
+
+
+
+
 
         
 
@@ -205,7 +213,7 @@ Remove a handler from a specific order slot
 ### function unregister [2/2]
 
 ```C++
-inline void endstone::HandlerList::unregister (
+inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
     const Plugin & plugin
 ) 
 ```
@@ -224,6 +232,13 @@ Remove a specific plugin's handlers from this handler
 
 
 
+**Returns:**
+
+the handlers this list no longer holds, for the caller to release once it holds no lock 
+
+
+
+
 
         
 
@@ -237,6 +252,21 @@ Remove a specific plugin's handlers from this handler
 
 ```C++
 inline void endstone::HandlerList::bake () const
+```
+
+
+
+
+<hr>
+
+
+
+### function dropBaked 
+
+```C++
+inline void endstone::HandlerList::dropBaked (
+    std::vector< std::shared_ptr< EventHandler > > & removed
+) 
 ```
 
 

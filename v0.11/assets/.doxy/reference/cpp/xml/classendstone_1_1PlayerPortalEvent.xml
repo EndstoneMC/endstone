@@ -20,13 +20,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_portal_event.h" line="26" column="5"/>
+        <location file="include/endstone/event/player/player_portal_event.h" line="31" column="5"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Called when a player is about to teleport because it is in contact with a portal. </para>
     </briefdescription>
     <detaileddescription>
+<para>For a nether portal, <ref refid="classendstone_1_1PlayerMoveEvent_1a4b864f9dd1062d0f2ab64af81b20513e" kindref="member">PlayerMoveEvent::getTo()</ref> is initially just the starting point for the search for a portal to teleport to. It will initially just be <ref refid="classendstone_1_1PlayerMoveEvent_1a107f307825941d5cfb6b128ddfce7afa" kindref="member">PlayerMoveEvent::getFrom()</ref> scaled for dimension scaling.</para>
+<para>For an end portal, <ref refid="classendstone_1_1PlayerMoveEvent_1a4b864f9dd1062d0f2ab64af81b20513e" kindref="member">PlayerMoveEvent::getTo()</ref> will initially be the exact destination. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="4">
@@ -120,7 +122,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/player/player_portal_event.h" line="24" column="1" bodyfile="include/endstone/event/player/player_portal_event.h" bodystart="24" bodyend="29"/>
+    <location file="include/endstone/event/player/player_portal_event.h" line="29" column="1" bodyfile="include/endstone/event/player/player_portal_event.h" bodystart="29" bodyend="34"/>
     <listofallmembers>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PlayerPortalEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1PlayerPortalEvent_1ab052d941b6709d8539b4a1274ef02e4f" prot="public" virt="non-virtual"><scope>endstone::PlayerPortalEvent</scope><name>ENDSTONE_EVENT</name></member>

@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="257" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="257" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="261" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="261" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1detail_1_1PermissionBuilder_1a63172ebb73a82e9850e42cfc927bef8b" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -29,22 +29,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="258" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="258" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="262" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="262" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1detail_1_1PermissionBuilder_1a91cc8149845859848f85f27aa589aaea" prot="private" static="no" mutable="no">
-        <type><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref></type>
-        <definition>PermissionDefault endstone::detail::PermissionBuilder::default_value_</definition>
+      <memberdef kind="variable" id="classendstone_1_1detail_1_1PermissionBuilder_1ad9d1e619fb780be73d87aeee25583ae3" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref> &gt;</type>
+        <definition>std::optional&lt;PermissionDefault&gt; endstone::detail::PermissionBuilder::default_value_</definition>
         <argsstring></argsstring>
         <name>default_value_</name>
         <qualifiedname>endstone::detail::PermissionBuilder::default_value_</qualifiedname>
-        <initializer>= Permission::DefaultPermission</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="259" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="259" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="263" column="19" bodyfile="include/endstone/plugin/plugin.h" bodystart="263" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1detail_1_1PermissionBuilder_1aaea36e51d398fef9a6bbe851a2e6af71" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; std::string, bool &gt;</type>
@@ -59,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="260" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="260" bodyend="260"/>
+        <location file="include/endstone/plugin/plugin.h" line="264" column="24" bodyfile="include/endstone/plugin/plugin.h" bodystart="264" bodyend="264"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -79,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="234" column="14" bodyfile="include/endstone/plugin/plugin.h" bodystart="234" bodyend="234"/>
+        <location file="include/endstone/plugin/plugin.h" line="235" column="14" bodyfile="include/endstone/plugin/plugin.h" bodystart="235" bodyend="235"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1detail_1_1PermissionBuilder_1af0e532c4aea8b11975de6717f026b0bd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>PermissionBuilder &amp;</type>
@@ -97,7 +96,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="236" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="236" bodyend="240"/>
+        <location file="include/endstone/plugin/plugin.h" line="237" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="237" bodyend="241"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1detail_1_1PermissionBuilder_1a14a16ef08f7006a3f37ab5ec9c5ac6dd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>PermissionBuilder &amp;</type>
@@ -115,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="242" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="242" bodyend="246"/>
+        <location file="include/endstone/plugin/plugin.h" line="243" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="243" bodyend="247"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1detail_1_1PermissionBuilder_1a1b9872c5107f2494c43f46e4f7124d12" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>PermissionBuilder &amp;</type>
@@ -137,34 +136,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="248" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="248" bodyend="252"/>
+        <location file="include/endstone/plugin/plugin.h" line="249" column="23" bodyfile="include/endstone/plugin/plugin.h" bodystart="249" bodyend="253"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1detail_1_1PermissionBuilder_1afe7346c555708ae3575b1f678b47850d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1detail_1_1PermissionBuilder_1a9a503d308ee0f0e7b8ad6c7fd019ce48" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref></type>
         <definition>Permission endstone::detail::PermissionBuilder::build</definition>
-        <argsstring>() const</argsstring>
+        <argsstring>(PermissionDefault fallback=Permission::DefaultPermission) const</argsstring>
         <name>build</name>
         <qualifiedname>endstone::detail::PermissionBuilder::build</qualifiedname>
+        <param>
+          <type><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref></type>
+          <declname>fallback</declname>
+          <defval>Permission::DefaultPermission</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="254" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="254" bodyend="254"/>
+        <location file="include/endstone/plugin/plugin.h" line="255" column="17" bodyfile="include/endstone/plugin/plugin.h" bodystart="255" bodyend="258"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/plugin/plugin.h" line="232" column="1" bodyfile="include/endstone/plugin/plugin.h" bodystart="232" bodyend="261"/>
+    <location file="include/endstone/plugin/plugin.h" line="233" column="1" bodyfile="include/endstone/plugin/plugin.h" bodystart="233" bodyend="265"/>
     <listofallmembers>
-      <member refid="classendstone_1_1detail_1_1PermissionBuilder_1afe7346c555708ae3575b1f678b47850d" prot="public" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>build</name></member>
+      <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a9a503d308ee0f0e7b8ad6c7fd019ce48" prot="public" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>build</name></member>
       <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a1b9872c5107f2494c43f46e4f7124d12" prot="public" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>children</name></member>
       <member refid="classendstone_1_1detail_1_1PermissionBuilder_1aaea36e51d398fef9a6bbe851a2e6af71" prot="private" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>children_</name></member>
       <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a14a16ef08f7006a3f37ab5ec9c5ac6dd" prot="public" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>default_</name></member>
-      <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a91cc8149845859848f85f27aa589aaea" prot="private" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>default_value_</name></member>
+      <member refid="classendstone_1_1detail_1_1PermissionBuilder_1ad9d1e619fb780be73d87aeee25583ae3" prot="private" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>default_value_</name></member>
       <member refid="classendstone_1_1detail_1_1PermissionBuilder_1af0e532c4aea8b11975de6717f026b0bd" prot="public" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>description</name></member>
       <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a63172ebb73a82e9850e42cfc927bef8b" prot="private" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>description_</name></member>
       <member refid="classendstone_1_1detail_1_1PermissionBuilder_1a18383984bb3a7867d8d764d51ed3ec2f" prot="private" virt="non-virtual"><scope>endstone::detail::PermissionBuilder</scope><name>name_</name></member>

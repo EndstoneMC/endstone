@@ -24,6 +24,7 @@
         <argsstring></argsstring>
         <name>port_</name>
         <qualifiedname>endstone::SocketAddress::port_</qualifiedname>
+        <initializer>= 0</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
