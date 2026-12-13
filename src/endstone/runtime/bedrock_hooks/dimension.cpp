@@ -15,12 +15,10 @@
 #include "bedrock/world/level/dimension/dimension.h"
 
 #include <algorithm>
-#include <cstddef>
-#include <cstring>
+#include <memory>
 #include <optional>
+#include <unordered_map>
 #include <vector>
-
-#include <gsl/util>
 
 #include "bedrock/entity/components/actor_unique_id_component.h"
 #include "bedrock/entity/components/user_entity_identifier_component.h"
@@ -31,52 +29,46 @@
 #include "endstone/runtime/hook.h"
 
 namespace {
-struct ActiveUser {
+struct ActivePlayer {
+    WeakEntityRef user;
     std::optional<EntityContext> entity;
     Player *player = nullptr;
 };
+using ActivePlayers = std::vector<ActivePlayer>;
+std::unordered_map<const Level *, std::shared_ptr<ActivePlayers>> active_players;
 
-struct ActiveUserSnapshot {
-    const std::vector<WeakEntityRef> *users = nullptr;
-    std::vector<std::byte> bytes;
-    std::vector<ActiveUser> entries;
-    int depth = 0;
-};
-ActiveUserSnapshot snapshot;
-
-std::vector<ActiveUser> *snapshotActiveUsers(const std::vector<WeakEntityRef> &users)
+std::shared_ptr<ActivePlayers> getActivePlayers(const Level &level)
 {
-    const auto *data = reinterpret_cast<const std::byte *>(users.data());
-    const auto size = users.size() * sizeof(WeakEntityRef);
-    if (snapshot.users == &users && snapshot.bytes.size() == size &&
-        (size == 0 || std::memcmp(snapshot.bytes.data(), data, size) == 0)) {
-        return &snapshot.entries;
+    const auto &users = level.getActiveUsers();
+    auto &cached = active_players[&level];
+    if (cached && std::ranges::equal(users, *cached, [](const WeakEntityRef &user, const ActivePlayer &active) {
+            return user.weak_entity == active.user.weak_entity;
+        })) {
+        return cached;
     }
-    if (snapshot.depth > 0) {
-        return nullptr;
-    }
-    snapshot.users = &users;
-    snapshot.bytes.assign(data, data + size);
-    snapshot.entries.clear();
+    auto players = std::make_shared<ActivePlayers>();
+    players->reserve(users.size());
     for (const auto &user : users) {
-        auto &entry = snapshot.entries.emplace_back();
+        auto &active = players->emplace_back();
+        active.user = user;
         if (auto entity = user.weak_entity.unwrap()) {
-            entry.entity.emplace(*entity);
-            entry.player = Player::tryGetFromEntity(*entry.entity, true);
+            active.entity.emplace(*entity);
+            active.player = Player::tryGetFromEntity(*active.entity, true);
         }
     }
-    return &snapshot.entries;
+    cached = std::move(players);
+    return cached;
 }
 
-Player *resolve(ActiveUser &user, bool include_removed)
+Player *resolve(ActivePlayer &active, bool include_removed)
 {
-    if (!user.entity || !user.entity->isValid()) {
+    if (!active.entity || !active.entity->isValid()) {
         return nullptr;
     }
-    if (!user.player) {
-        return Player::tryGetFromEntity(*user.entity, include_removed);
+    if (!active.player) {
+        return Player::tryGetFromEntity(*active.entity, include_removed);
     }
-    return include_removed || !user.player->isRemoved() ? user.player : nullptr;
+    return include_removed || !active.player->isRemoved() ? active.player : nullptr;
 }
 }  // namespace
 
@@ -120,16 +112,10 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
 {
     // #blameMojang - each call locks every active user's weak ref and looks up three components, thousands of
     // times per tick. Fix: walk a snapshot of the level's active users, rebuilt when the list changes.
-    auto *users = snapshotActiveUsers(getLevel().getActiveUsers());
-    if (!users) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::forEachPlayer, this, callback);
-        return;
-    }
+    const auto players = getActivePlayers(getLevel());
     const auto id = getDimensionId();
-    ++snapshot.depth;
-    const auto leave = gsl::finally([] { --snapshot.depth; });
-    for (auto &user : *users) {
-        if (auto *player = resolve(user, false);
+    for (auto &active : *players) {
+        if (auto *player = resolve(active, false);
             player != nullptr && player->getDimensionId() == id && !callback(*player)) {
             break;
         }
@@ -138,9 +124,7 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
 
 int Level::getActivePlayerCount() const
 {
-    auto *users = snapshotActiveUsers(getActiveUsers());
-    if (!users) {
-        return ENDSTONE_HOOK_CALL_ORIGINAL(&Level::getActivePlayerCount, this);
-    }
-    return static_cast<int>(std::ranges::count_if(*users, [](auto &user) { return resolve(user, true) != nullptr; }));
+    const auto players = getActivePlayers(*this);
+    return static_cast<int>(
+        std::ranges::count_if(*players, [](auto &active) { return resolve(active, true) != nullptr; }));
 }
