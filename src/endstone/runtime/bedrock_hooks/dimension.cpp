@@ -15,9 +15,7 @@
 #include "bedrock/world/level/dimension/dimension.h"
 
 #include <algorithm>
-#include <memory>
 #include <optional>
-#include <unordered_map>
 #include <vector>
 
 #include "bedrock/entity/components/actor_unique_id_component.h"
@@ -34,30 +32,26 @@ struct ActivePlayer {
     std::optional<EntityContext> entity;
     Player *player = nullptr;
 };
-using ActivePlayers = std::vector<ActivePlayer>;
-std::unordered_map<const Level *, std::shared_ptr<ActivePlayers>> active_players;
+std::vector<ActivePlayer> active_players;
 
-std::shared_ptr<ActivePlayers> getActivePlayers(const Level &level)
+std::vector<ActivePlayer> &getActivePlayers(const Level &level)
 {
     const auto &users = level.getActiveUsers();
-    auto &cached = active_players[&level];
-    if (cached && std::ranges::equal(users, *cached, [](const WeakEntityRef &user, const ActivePlayer &active) {
+    if (std::ranges::equal(users, active_players, [](const WeakEntityRef &user, const ActivePlayer &active) {
             return user.weak_entity == active.user.weak_entity;
         })) {
-        return cached;
+        return active_players;
     }
-    auto players = std::make_shared<ActivePlayers>();
-    players->reserve(users.size());
+    active_players.clear();
     for (const auto &user : users) {
-        auto &active = players->emplace_back();
+        auto &active = active_players.emplace_back();
         active.user = user;
         if (auto entity = user.weak_entity.unwrap()) {
             active.entity.emplace(*entity);
             active.player = Player::tryGetFromEntity(*active.entity, true);
         }
     }
-    cached = std::move(players);
-    return cached;
+    return active_players;
 }
 
 Player *resolve(ActivePlayer &active, bool include_removed)
@@ -112,9 +106,8 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
 {
     // #blameMojang - each call locks every active user's weak ref and looks up three components, thousands of
     // times per tick. Fix: walk a snapshot of the level's active users, rebuilt when the list changes.
-    const auto players = getActivePlayers(getLevel());
     const auto id = getDimensionId();
-    for (auto &active : *players) {
+    for (auto &active : getActivePlayers(getLevel())) {
         if (auto *player = resolve(active, false);
             player != nullptr && player->getDimensionId() == id && !callback(*player)) {
             break;
@@ -124,7 +117,6 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
 
 int Level::getActivePlayerCount() const
 {
-    const auto players = getActivePlayers(*this);
     return static_cast<int>(
-        std::ranges::count_if(*players, [](auto &active) { return resolve(active, true) != nullptr; }));
+        std::ranges::count_if(getActivePlayers(*this), [](auto &active) { return resolve(active, true) != nullptr; }));
 }
