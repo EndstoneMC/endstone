@@ -14,39 +14,26 @@
 
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 
-#include <ranges>
-#include <unordered_map>
-#include <vector>
+#include <iterator>
 
 #include "bedrock/util/random.h"
-
-namespace {
-struct ChunkSnapshot {
-    std::vector<ChunkPos> positions;
-    int picks_left = 0;
-};
-std::unordered_map<const MainChunkSource *, ChunkSnapshot> snapshots;
-}  // namespace
 
 std::shared_ptr<LevelChunk> MainChunkSource::getRandomChunk(Random &random)
 {
     // #blameMojang - autosave picks up to 20 random chunks per tick, and each pick walks the chunk map's
     // node list to the drawn index, tens of thousands of nodes with spread players.
-    // Fix: index a snapshot of the keys, rebuilt every 400 picks.
+    // Fix: start from the bucket the drawn index falls in.
     const auto &map = *getChunkMap();
     if (map.empty()) {
         return nullptr;
     }
     const auto index = static_cast<std::size_t>(random.nextInt(static_cast<int>(map.size())));
-    auto &snapshot = snapshots[this];
-    if (snapshot.picks_left-- <= 0 || snapshot.positions.empty()) {
-        snapshot.positions.clear();
-        for (const auto &pos : map | std::views::keys) {
-            snapshot.positions.push_back(pos);
-        }
-        snapshot.picks_left = 400;
+    auto bucket = index % map.bucket_count();
+    while (map.bucket_size(bucket) == 0) {
+        bucket = (bucket + 1) % map.bucket_count();
     }
-    auto chunk = getExistingChunk(snapshot.positions[index * snapshot.positions.size() / map.size()]);
+    const auto it = std::next(map.begin(bucket), (index / map.bucket_count()) % map.bucket_size(bucket));
+    auto chunk = it->second.lock();
     if (!chunk || chunk->getState() < ChunkState::Loaded) {
         return nullptr;
     }
