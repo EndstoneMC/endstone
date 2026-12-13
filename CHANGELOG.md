@@ -17,11 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The console prompt now appears right after the version banner instead of once the world has loaded, and Endstone no longer redirects the server's stdin during startup.
-- `Player.kick()` called from another thread raises an error, as in Paper.
+- The console prompt now appears right after the version banner instead of once the world has loaded.
+- `Player.kick()` called from another thread now raises an error.
 - The server stops at startup when `endstone.toml` cannot be parsed.
 - The crash report now names the operating system version and architecture.
-- The server no longer stops when its standard input ends, as in Paper and vanilla BDS; Ctrl+D on the interactive console's empty prompt still stops it.
+- The server no longer stops when its standard input ends.
 
 ### Removed
 
@@ -36,8 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a cancelled `ServerListPingEvent` answering a NetherNet server-list ping with an error instead of not answering.
 - Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
 - Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or `docker stop`, and `docker stop` or a SIGINT sent to the `endstone` command not reaching the server.
-- Fixed a Ctrl+C, SIGTERM or SIGHUP late in a stop ending the server before it finished.
-- Fixed closing the console window on Windows cutting the world save off after 5 seconds.
 - Fixed `str()` on a `Translatable` giving the object's address instead of its text.
 - Fixed `ServerLoadEvent` not being a `ServerEvent` in Python and `ServerLoadEvent.LoadType.RELOAD` missing even though `/reload` fires it.
 - Fixed the server crashing when a `STARTUP` plugin used `Server.online_players`, `Server.get_player()`, `Server.get_map()`, `Server.create_scoreboard()` or `Server.reload_data()` before the level loaded.
@@ -72,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a server crash when an item carries an unknown enchantment id.
 - Fixed plugins failing to configure on Windows when built with Visual Studio's compiler or generator, or a CMake older than 3.29.
 - Fixed plugins not finding programs such as git or ffmpeg on the server's PATH, and `sys.prefix` not naming the server's virtual environment.
-- Fixed a second Ctrl+C or SIGTERM killing a Linux server while it is stopping.
+- Fixed a Ctrl+C or SIGTERM during a stop killing the server before it finished saving.
 - Fixed closing the console window or the terminal stopping the server without saving.
 - Fixed players being unable to join a server run in Docker from `docker-compose.yml` or the docs, which published port 19132 over UDP only.
 - Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
