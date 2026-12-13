@@ -7,20 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.17] - 2026-12-13
+
 ### Added
 
 - Added support for BDS version 1.26.70.
 - Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
-- Added `CommandMap::registerCommand<T>(args...)` to construct and register a command in one call.
 - Added the console-only `/restart` command, which kicks every player, stops the server and starts it again when it was launched with the `endstone` command.
 - Added `EffectType.FREEZING`, `PotionType.FREEZING` and `PotionType.LONG_FREEZING`.
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, and a reference to an `Object` converts to either implicitly.
 
 ### Changed
 
-- The console prompt now appears right after the version banner instead of once the world has loaded, and Endstone no longer redirects the server's stdin during startup.
-- `Player.kick()` called from another thread raises an error, as in Paper.
+- The console prompt now appears right after the version banner instead of once the world has loaded.
+- `Player.kick()` called from another thread now raises an error.
 - The server stops at startup when `endstone.toml` cannot be parsed.
+- The crash report now names the operating system version and architecture.
+- The server no longer stops when its standard input ends.
 
 ### Removed
 
@@ -34,8 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ServerListPingEvent.address` being empty for a NetherNet server-list ping.
 - Fixed a cancelled `ServerListPingEvent` answering a NetherNet server-list ping with an error instead of not answering.
 - Fixed `str()` on a `Vector` ending in a stray comma, and `Colors::BLACK` being a fully transparent red.
-- Fixed a Linux server that could hang instead of stopping on Ctrl+C or SIGTERM.
-- Fixed `docker stop` not shutting the server down cleanly.
+- Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or `docker stop`, and `docker stop` or a SIGINT sent to the `endstone` command not reaching the server.
 - Fixed `str()` on a `Translatable` giving the object's address instead of its text.
 - Fixed `ServerLoadEvent` not being a `ServerEvent` in Python and `ServerLoadEvent.LoadType.RELOAD` missing even though `/reload` fires it.
 - Fixed the server crashing when a `STARTUP` plugin used `Server.online_players`, `Server.get_player()`, `Server.get_map()`, `Server.create_scoreboard()` or `Server.reload_data()` before the level loaded.
@@ -68,13 +70,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ItemType` and `BlockType` not matching their id string in a dict or set, and `BlockType` equality.
 - Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (#579).
 - Fixed a server crash when an item carries an unknown enchantment id.
+- Fixed plugins failing to configure on Windows when built with Visual Studio's compiler or generator, or a CMake older than 3.29.
+- Fixed plugins not finding programs such as git or ffmpeg on the server's PATH, and `sys.prefix` not naming the server's virtual environment.
+- Fixed a Ctrl+C or SIGTERM during a stop killing the server before it finished saving.
+- Fixed players being unable to join a server run in Docker from `docker-compose.yml` or the docs, which published port 19132 over UDP only.
+- Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
+- Fixed `ItemStack` raising `RuntimeError` instead of `ValueError` for an unknown item type.
+- Fixed `PlayerInventory.item_in_off_hand` returning an air `ItemStack` instead of `None` for an empty off hand.
 
 ### Security
 
 - The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by `[packet-limiter]` and `settings.connection-throttle` in `endstone.toml`.
 - Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.
 - Connections from IP-banned addresses are now refused before they log in.
-- Drop malformed RakNet split-packet fragments to prevent a pre-authentication server crash (#460, #461).
 
 ## [0.11.16] - 2026-11-16
 
@@ -1405,7 +1413,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic plugin loader for C++ and Python plugins.
 - Basic command system that allows plugins to register custom commands.
 
-[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...HEAD
+[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.17...HEAD
+[0.11.17]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...v0.11.17
 [0.11.16]: https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16
 [0.11.15]: https://github.com/EndstoneMC/endstone/compare/v0.11.14...v0.11.15
 [0.11.14]: https://github.com/EndstoneMC/endstone/compare/v0.11.13...v0.11.14

@@ -99,23 +99,23 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property(
             "block_list",
             [](const ActorExplodeEvent &self) {
-                std::vector<Block *> blocks;
+                std::vector<std::unique_ptr<Block>> blocks;
                 for (const auto &block : self.getBlockList()) {
                     if (block) {
-                        blocks.emplace_back(block.get());
+                        blocks.emplace_back(block->clone());
                     }
                 }
                 return blocks;
             },
             [](ActorExplodeEvent &self, const std::vector<Block *> &blocks) {
-                self.getBlockList().clear();
+                std::vector<std::unique_ptr<Block>> cloned;
                 for (const auto &block : blocks) {
                     if (block) {
-                        self.getBlockList().emplace_back(block->clone());
+                        cloned.emplace_back(block->clone());
                     }
                 }
+                self.getBlockList() = std::move(cloned);
             },
-            py::return_value_policy::reference_internal,
             "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
     bind_event<ActorKnockbackEvent, ActorEvent<Mob>, ICancellable>(m, "ActorKnockbackEvent",
                                                                    "Called when a living entity receives knockback.")
@@ -146,23 +146,23 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property(
             "block_list",
             [](const BlockExplodeEvent &self) {
-                std::vector<Block *> blocks;
+                std::vector<std::unique_ptr<Block>> blocks;
                 for (const auto &block : self.getBlockList()) {
                     if (block) {
-                        blocks.emplace_back(block.get());
+                        blocks.emplace_back(block->clone());
                     }
                 }
                 return blocks;
             },
             [](BlockExplodeEvent &self, const std::vector<Block *> &blocks) {
-                self.getBlockList().clear();
+                std::vector<std::unique_ptr<Block>> cloned;
                 for (const auto &block : blocks) {
                     if (block) {
-                        self.getBlockList().emplace_back(block->clone());
+                        cloned.emplace_back(block->clone());
                     }
                 }
+                self.getBlockList() = std::move(cloned);
             },
-            py::return_value_policy::reference_internal,
             "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
     bind_event<BlockCookEvent, BlockEvent, ICancellable>(m, "BlockCookEvent",
                                                          "Called when an ItemStack is successfully cooked in a block.")

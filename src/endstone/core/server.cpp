@@ -1013,12 +1013,9 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
         player->checkOpStatus();
     }
     if (current_tick % SharedConstants::TicksPerSecond == 0) {
-        std::optional<ServerListPing> ping;
-        if (const auto &motd = getServer().getMinecraft()->getServerNetworkHandler()->server_name_; !motd.empty()) {
-            ping = ServerListPing{motd, level_->getName(),
-                                  EndstoneGameMode::fromMinecraft(level_->getHandle().getDefaultGameType()),
-                                  static_cast<int>(getOnlinePlayers().size()), getMaxPlayers()};
-        }
+        ServerListPing ping{getServer().server_name_, level_->getName(),
+                            EndstoneGameMode::fromMinecraft(level_->getHandle().getDefaultGameType()),
+                            static_cast<int>(getOnlinePlayers().size()), getMaxPlayers()};
         std::scoped_lock lock(server_list_ping_lock_);
         server_list_ping_ = std::move(ping);
     }

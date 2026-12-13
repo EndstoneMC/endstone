@@ -21,7 +21,7 @@ uvx ruff check <files> && uvx ruff format --check <files>
 ```
 
 - Run clang-format and ruff on the touched files before every commit. Before a commit that touches code or build files, ask the user whether to run the `test` skill now or defer it.
-- The `test` skill drives the live-server check through the test plugin; `tests/plugin/README.md` lists its suites and `/test` subcommands.
+- The `test` skill drives the live-server check through the suite.
 - In a worktree, run a Python script with `uv run --no-project` or `uv run --script`; a bare `uv run` builds the whole project.
 
 ## Gotchas
@@ -45,25 +45,26 @@ uvx ruff check <files> && uvx ruff format --check <files>
 - `src/bedrock/`: BDS types reconstructed to its ABI, in Endstone's own naming; `symbols/` holds the generated symbol tables.
 - `src/endstone/runtime/bedrock_hooks/`: detours into BDS through funchook.
 - `src/endstone/python/`: the pybind11 bindings. `endstone/`: the Python package with the CLI, plugin loader and metrics.
-- `tests/`: the GTest suite (`tests/*.cpp`, target `endstone_test`) and the pytest suite (`tests/*.py`); `tests/plugin/`: the test plugin.
+- `tests/`: the GTest suite (`tests/*.cpp`, target `endstone_test`) and the pytest suite (`tests/*.py`); `tests/suite/`: the live integration suite.
 - `scripts/`: the symbol configs `configs/{windows,linux}.toml`, `dump_symbols.py`, `fetch_bds.py`, `stubgen.py` and `repair_wheel.py`. `recipes/`: custom Conan recipes. `Dockerfile`, `.github/docker/Dockerfile`, `docker/` and `docker-compose.yml`: the images.
 - C++ plugins are `endstone_*` shared libraries built with `endstone_add_plugin()` (`include/CMakeLists.txt`); Python plugins subclass `endstone.plugin.Plugin` and load through `endstone.plugin.plugin_loader`.
 
 ## Terms
 
 - BDS: Bedrock Dedicated Server, Mojang's server: `bedrock_server.exe` on Windows, `bedrock_server` on Linux.
-- Build: one BDS release as Mojang ships it, stable or preview, named by its four-part number, such as `1.26.65.1`; `ida` "Where things live" gives its folders. One platform's file is the Windows binary or the Linux binary.
-- Version: the three-part `version` in `scripts/configs/<platform>.toml`, such as `1.26.70`, which names the release a branch targets.
+- Build: one BDS release as Mojang ships it, stable or preview, named by its four-part number; `ida` "Where things live" gives its folders. One platform's file is the Windows binary or the Linux binary.
+- Version: the three-part `version` in `scripts/configs/<platform>.toml`, which names the release a branch targets.
 - Day 0: the day Mojang ships a stable build's binaries.
-- Hotfix: a new patch version of the update line Endstone already supports, such as 1.26.65 after 1.26.60.
-- New line: the first version of the next update line, such as 1.26.70 after 1.26.65.
+- Update line: the versions that share `1.<NN>.<N>x`, with one protocol-docs branch `r<NN>_u<N>` and one bedrock-headers branch `android/r<NN>_u<N>`.
+- Hotfix: a later version in the update line Endstone already supports.
+- New line: the first version of the next update line.
 - Binaries, symbols, headers: what arrives for a build, in this order. The binaries come on day 0; the symbols and headers come for a new line only, and a hotfix gets none. The symbols are the official symbol files in EndstoneMC/bedrock-symbols: the Windows PDB, the Linux `.debug` and the Android `libminecraftpe.so`. The headers are the bedrock-headers branch generated from the Android `.so`, under NDA.
 - Named database: an IDA database built with the symbols loaded, so functions carry their names.
 - Symbol config: `scripts/configs/<platform>.toml`, one symbol entry, a `[[signatures]]` table, per BDS symbol Endstone uses, with the signature or recipe that locates it. Symbol table: `src/bedrock/symbols/<platform>.h`, the names and decimal offsets `scripts/dump_symbols.py` resolves from the config.
 - Signature: the byte pattern in a symbol entry that finds a function or data global in a build without names.
 - Declaration: a class, function or member in `src/bedrock` written to match BDS's ABI.
 - Paper parity: Endstone's API matches Paper's names, behaviour and events for the same feature unless Bedrock evidence says otherwise.
-- Test plugin: `tests/plugin`, the `endstone-test` plugin that runs pytest inside a live server.
+- Test suite: `tests/suite`, a plugin that runs pytest inside a live server.
 - The user: the person driving the session.
 
 ## Where things live

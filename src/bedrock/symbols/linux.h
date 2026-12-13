@@ -11,14 +11,14 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 69426632},
     {"DBChunkStorage::_hasChunk::cache_cap", 222811386},
     {"EnchantmentRegistry::instanceMutable::me", 267987824},
     {"LevelChunkConstants::RANDVALUE", 266253344},
     {"MinecraftWorkerPool::ASYNC", 268367536},
-    {"getI18n::result", 266978360},
+    {"_Z7getI18nv", 141812096},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 191940448},
     // ActorFactory
@@ -54,6 +54,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     // ConsoleInputReader
     {"_ZN18ConsoleInputReader3runEPv", 67942704},
     // DedicatedServer
+    {"_ZN15DedicatedServer4stopEv", 67523760},
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 67525040},
     // Dimension
     {"_ZN9Dimension19sendPacketForEntityERK5ActorRK6PacketPK6Player", 214241248},
@@ -74,7 +75,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZN13ItemStackBase34_loadBlocksForCanPlaceOnCanDestroyERNSt3__16vectorIPK9BlockTypeNS0_9allocatorIS4_EEEERKNS0_12basic_stringIcNS0_11char_traitsIcEENS5_IcEEEE", 206656736},
     {"_ZN13ItemStackBase8_setItemEib", 206628096},
     // LeavesBlock
-    {"_ZN11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE", 210164448},
+    {"_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE", 209879984},
     // Level
     {"_ZN5Level4tickEv", 213286608},
     {"_ZNK5Level20getActivePlayerCountEv", 213316672},

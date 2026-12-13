@@ -21,15 +21,11 @@
 
 namespace Bedrock::Threading {
 
+using Mutex = std::mutex;
+using RecursiveMutex = std::recursive_mutex;
 #ifdef _WIN32
-using Mutex = std::mutex;
-using RecursiveMutex = std::recursive_mutex;
 using SharedMutex = std::shared_mutex;
-#endif
-
-#ifdef __linux__
-using Mutex = std::mutex;
-using RecursiveMutex = std::recursive_mutex;
+#elif __linux__
 using SharedMutex = std::shared_timed_mutex;
 #endif
 

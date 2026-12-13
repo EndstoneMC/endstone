@@ -29,12 +29,12 @@
 #ifdef _WIN32
 #include <Windows.h>
 #else
-#include <sys/mman.h>
 #include <unistd.h>
+
+#include <sys/mman.h>
 #endif
 
 #include "bedrock/symbol.h"
-#include "endstone/core/platform.h"
 
 namespace endstone::runtime::hook {
 namespace {
@@ -175,9 +175,9 @@ void install()
         unsigned char value;
     };
     static constexpr std::array byte_patches = {
-        // Spread players overflow these caches every few seconds and BDS then wipes them whole, so raise both caps
-        // from 10,000 and 30,000 entries to about a million.
-        BytePatch{"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 0x00, 0x10},
+        // TODO: raise the chunk blender cache cap again once #583 bounds the cache
+        // Spread players overflow this cache every few seconds and BDS then wipes it whole, so raise its cap from
+        // 30,000 entries to about a million.
         BytePatch{"DBChunkStorage::_hasChunk::cache_cap", 0x00, 0x10},
     };
     for (const auto &patch : byte_patches) {

@@ -23,12 +23,12 @@ namespace Bedrock {
 namespace Memory {
 inline void *alignedAllocate(std::size_t size, std::size_t alignment)
 {
-#if defined(_MSC_VER)
-    // On MSVC: void* _aligned_malloc(size_t size, size_t alignment)
+#ifdef _WIN32
+    // On Windows: void* _aligned_malloc(size_t size, size_t alignment)
     // No rounding up required
     return _aligned_malloc(size, alignment);
 #else
-    // On non-MSVC platforms (C++17+): void* std::aligned_alloc(size_t alignment, size_t size)
+    // On Linux (C++17+): void* std::aligned_alloc(size_t alignment, size_t size)
     // Must ensure "size" is a multiple of "alignment"
     std::size_t remainder = size % alignment;
     if (remainder != 0) {
@@ -40,11 +40,11 @@ inline void *alignedAllocate(std::size_t size, std::size_t alignment)
 
 inline void alignedRelease(void *ptr)
 {
-#if defined(_MSC_VER)
-    // On MSVC
+#ifdef _WIN32
+    // On Windows
     _aligned_free(ptr);
 #else
-    // On other platforms
+    // On Linux
     std::free(ptr);
 #endif
 }

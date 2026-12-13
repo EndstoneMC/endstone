@@ -28,37 +28,25 @@ namespace {
 BOOL WINAPI console_ctrl_handler(DWORD event)
 {
     switch (event) {
-    case CTRL_C_EVENT:
-    case CTRL_CLOSE_EVENT:
-    case CTRL_SHUTDOWN_EVENT:
-    case SIGTERM: {
+    case CTRL_C_EVENT: {
         EndstoneServer::halt();
+        return TRUE;
+    }
+    case CTRL_CLOSE_EVENT: {
+        EndstoneServer::halt();
+        Sleep(INFINITE);
         return TRUE;
     }
     default:
         return FALSE;
     }
 }
-
-void console_signal_handler(int signal)
-{
-    switch (signal) {
-    case SIGINT:
-    case SIGTERM: {
-        EndstoneServer::halt();
-        break;
-    }
-    default:
-        break;
-    }
-}
 #endif
-#ifdef __linux__
-void console_signal_handler(int signum, siginfo_t *info, void *ctx)
+
+void console_signal_handler(int)
 {
     EndstoneServer::halt();
 }
-#endif
 }  // namespace
 
 SignalHandler::SignalHandler()
@@ -66,29 +54,19 @@ SignalHandler::SignalHandler()
 #ifdef _WIN32
     SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
     signal(SIGINT, console_signal_handler);
-    signal(SIGTERM, console_signal_handler);
 #endif
 #ifdef __linux__
-    struct sigaction action;
-    memset(&action, 0, sizeof action);
-    action.sa_flags = static_cast<int>(SA_SIGINFO | SA_NODEFER | SA_RESETHAND);
+    struct sigaction action{};
     sigfillset(&action.sa_mask);
-    action.sa_sigaction = console_signal_handler;
-    sigaction(SIGINT, &action, &prev_sigint_);
-    sigaction(SIGTERM, &action, &prev_sigterm_);
-#endif
-}
-
-SignalHandler::~SignalHandler()
-{
-#ifdef _WIN32
-    SetConsoleCtrlHandler(nullptr, FALSE);
-    signal(SIGINT, SIG_DFL);
-    signal(SIGTERM, SIG_DFL);
-#endif
-#ifdef __linux__
-    sigaction(SIGINT, &prev_sigint_, nullptr);
-    sigaction(SIGTERM, &prev_sigterm_, nullptr);
+    action.sa_flags = SA_RESTART;
+    action.sa_handler = console_signal_handler;
+    sigaction(SIGINT, &action, nullptr);
+    sigaction(SIGTERM, &action, nullptr);
+    struct sigaction previous_sighup{};
+    sigaction(SIGHUP, nullptr, &previous_sighup);
+    if (previous_sighup.sa_handler != SIG_IGN) {
+        sigaction(SIGHUP, &action, nullptr);
+    }
 #endif
 }
 

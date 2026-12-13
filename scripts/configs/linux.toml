@@ -252,19 +252,31 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F5 48 89 FD 38 4F ?"
 
 [[signatures]]
-name = "getI18n::result"
+name = "_Z7getI18nv"
 relative = false
 extra = 0
-# 1. locate SayCommand::_sendMessage (see its entry) - it calls getI18n().get("chat.type.announcement", ...)
-# 2. the I18n singleton is reached as a pair of rip-relative refs to the SAME address: `lea rsi, [result]`
-#    (the this pointer) followed by `mov rax, [result]` (its vptr), then a call through [rax+0x88]
-# 3. confirm by reference population - the address is a .bss global read by ~150 functions
-# 4. identity: the key is a plain data key; the 1.26.70 .symtab local `_ZZ7getI18nvE6result.llvm.4011187325883096242`
-#    (st_size 0x368) is at 0xfe9c438
-# rip-relative load in SayCommand::_sendMessage
-pattern = "0F 29 84 24 ? ? ? ? 48 8D 35 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 7C 24 ? 48 89 E2 48 8D 4C 24"
+# WARNING: getI18n is one of a whole FAMILY of byte-identical thread-safe-static singleton accessors - clang emits the
+# same `if (!guard && __cxa_guard_acquire(&guard)) { ctor(&obj); __cxa_atexit(...); __cxa_guard_release(&guard); }
+# return &obj` shape for each, differing only in rip displacements a pattern must wildcard, so a prologue pattern
+# matches the whole family and the lowest hit is right by luck alone. This entry is anchored on a CALL SITE, and any
+# candidate MUST be confirmed by its call-closure marker strings, never by pattern shape, size or alignment
+# 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 67 69 76 65 2E 73 75 63 63 65 73 73 00" = "commands.give.success\0"
+#    (unique); its lone data xref is inside GiveCommand::execute
+# 2. inside it find bytes "48 B9 69 74 65 6D 2E 61 69 72" = `movabs rcx, 'item.air'` (unique binary-wide, as is the
+#    `movabs rcx, 'air.name'` "48 B9 61 69 72 2E 6E 61 6D 65" right after it) - that pair is the SSO literal
+#    "item.air.name" (size byte 1A = 13 << 1) being built for getI18n().get("item.air.name", ...); the `call getI18n`
+#    sits 9 bytes above it, and the pattern below spans call -> literal, resolving through the E8 rel32
+# 3. confirm the decoded target: a 0x77-byte fn that guards, constructs and returns the static `result` (guard test,
+#    __cxa_guard_acquire/release/abort, __cxa_atexit), whose lone non-CRT callee is I18nImpl::I18nImpl (0x30d bytes)
+# 4. confirm THAT ctor holds "pack.description" (`movups xmm0, [rip+disp]` of "70 61 63 6B 2E 64 65 73 63 72 69 70 74
+#    69 6F 6E 00" = "pack.description\0") and "pack.name" (`movabs 'pack.nam'` then 'e') directly - the sibling
+#    accessors reach neither
+# 5. identity: the 1.26.70 .symtab symbol `_Z7getI18nv` is at 0x873e180 (st_size 0x77); it returns the function-local
+#    static `_ZZ7getI18nvE6result.llvm.4011187325883096242` (st_size 0x368) at 0xfe9c438
+# call site in GiveCommand::execute (unique)
+pattern = "E8 ? ? ? ? C6 04 24 1A 48 B9 69 74 65 6D 2E 61 69 72 48 89 4C 24 01"
 rip_relative = true
-rip_offset = 11
+rip_offset = 1
 
 [[signatures]]
 name = "_ZN5Actor10teleportToERK4Vec3biib"
@@ -581,6 +593,18 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZN15DedicatedServer4stopEv"
+relative = false
+extra = 0
+# 1. find bytes "53 65 72 76 65 72 20 73 74 6F 70 20 72 65 71 75 65 73 74 65 64 2E 00" = "Server stop requested.\0" (unique); its
+#    lone data xref is a `lea` in this function, 0x16 bytes long as the length immediate beside it says
+# 2. walk up to the FDE start; the function logs the line and exchanges mWantsToQuit to true
+# 3. the pattern is the prologue up to that length immediate, unique on 1.26.70 and 1.26.70.3
+# 4. identity: the 1.26.70 .symtab symbol `_ZN15DedicatedServer4stopEv` is at 0x40654b0
+# function prologue (grown to unique)
+pattern = "41 56 53 48 81 EC 88 00 00 00 48 89 FB 48 C7 44 24 60 00 00 00 00 48 8D 44 24 70 48 89 44 24 68 48 8D 05 ? ? ? ? 48 89 44 24 50 48 C7 44 24 58 16 00 00 00"
+
+[[signatures]]
 name = "_ZN9Explosion7explodeER7IRandom"
 relative = false
 extra = 0
@@ -706,19 +730,22 @@ extra = 0
 pattern = "41 57 41 56 53 48 89 D3 8B 42 ? 85 C0"
 
 [[signatures]]
-name = "_ZN11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE"
+name = "_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE"
 relative = false
 extra = 0
 # 1. anchor the radius-4 leaf-decay neighbour scan by the flood-fill bound 1331 (0x533) - it appears ~10x as
 #    `if (idx >= 1331) break` bounds checks indexing an 11x11x11 grid; the lone function with a cluster of them
 #    is the decay scan
-# 2. on Linux the registered handler, the const `_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE`
-#    at 0xc8283b0, is an 8-byte thunk (`mov rdi, rsi; jmp`) into DecayingBlocksUtil::_tryDecay<4>, which runs that
-#    decay scan and, when a leaf decays, calls BlockType::spawnResources then sets the block to Air
-# 3. identity: key-documented; the key is a static name BDS does not export, and the pattern lands on the thunk's jump
-#    target, the .symtab symbol `_ZN18DecayingBlocksUtil9_tryDecayILi4EEEbRN11BlockEvents20BlockRandomTickEventE` at
-#    0xc86dae0 (st_size 0x919)
-pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 FC 48 BB"
+# 2. on Linux the registered handler, the const `_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE`,
+#    is an 8-byte thunk (`mov rdi, rsi; jmp`) into DecayingBlocksUtil::_tryDecay<4>, which runs that decay scan and,
+#    when a leaf decays, calls BlockType::spawnResources then sets the block to Air; the LeavesBlock constructor
+#    registers the thunk with a `lea rsi, [thunk]` that is too generic to anchor on
+# 3. the thunk is followed by 8 bytes of CC padding, then `_ZNK11LeavesBlock8onRemoveER11BlockSourceRK8BlockPos`
+#    (st_size 0x93), so the pattern spans thunk, padding and that function's opening
+# 4. identity: the 1.26.70 .symtab symbol `_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE` is at
+#    0xc8283b0 (st_size 0x8)
+# function prologue (grown to unique through the thunk's padding into LeavesBlock::onRemove)
+pattern = "48 89 F7 E9 ? ? ? ? CC CC CC CC CC CC CC CC 41 56 53 50 48 89 D3 49 89 F6 48 89 F7"
 
 [[signatures]]
 name = "_ZN5Level4tickEv"

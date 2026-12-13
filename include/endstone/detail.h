@@ -17,7 +17,7 @@
 #include <cstring>
 #include <stdexcept>
 
-#if defined(_WIN32) || defined(_WIN64)
+#ifdef _WIN32
 #include <cstdint>
 
 // Declared by hand, matching the SDK: including <Windows.h> here would leak its macros into every plugin.
@@ -134,19 +134,17 @@ inline Server &getServer()
     if (server == nullptr) {
 #ifdef _WIN32
         auto handle = GetModuleHandleA("endstone_runtime.dll");
+        auto symbol = handle ? GetProcAddress(handle, "endstone_get_server") : nullptr;
 #else
         auto handle = dlopen("libendstone_runtime.so", RTLD_LAZY);
+        auto symbol = handle ? dlsym(handle, "endstone_get_server") : nullptr;
 #endif
         if (!handle) {
             throw std::runtime_error("Failed to load endstone runtime.");
         }
 
         using GetterFn = Server &(*)();
-#ifdef _WIN32
-        auto fn = reinterpret_cast<GetterFn>(GetProcAddress(handle, "endstone_get_server"));
-#else
-        auto fn = reinterpret_cast<GetterFn>(dlsym(handle, "endstone_get_server"));
-#endif
+        auto fn = reinterpret_cast<GetterFn>(symbol);
         if (!fn) {
             throw std::runtime_error("Failed to find symbol endstone_get_server");
         }

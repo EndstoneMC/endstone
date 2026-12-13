@@ -33,5 +33,5 @@ paths:
 ## Taking a lock
 
 - Hold the scheduler lock and a task's lock one at a time: collect the targets under one lock, release it, then act on them.
-- Guard a list mutated from several threads with a mutex, copy it out under the lock, and call listeners and updates after release, as boss bars do.
+- Guard a list mutated from several threads with a mutex, copy it out under the lock, and call listeners and updates after release.
 - Call plugin code such as listeners, and destroy plugin-held objects, only after a core lock such as the command map's mutex is released. Collect the targets and move doomed objects into locals declared before the `lock_guard`, because a Python-derived object's deleter takes the GIL.

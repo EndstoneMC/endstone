@@ -1,0 +1,63 @@
+import pytest
+
+from endstone.block import BlockType
+from endstone.enchantments import Enchantment
+from endstone.inventory import ItemType
+
+
+@pytest.mark.parametrize(
+    "registry_type, key, expected",
+    [
+        (Enchantment, "minecraft:protection", {"id": "minecraft:protection", "start_level": 1, "max_level": 4}),
+        (Enchantment, "sharpness", {"id": "minecraft:sharpness", "start_level": 1, "max_level": 5}),
+        (ItemType, "minecraft:diamond", {"id": "minecraft:diamond", "max_stack_size": 64, "max_durability": 0}),
+        (ItemType, "diamond_sword", {"id": "minecraft:diamond_sword", "max_stack_size": 1, "max_durability": 1561}),
+    ],
+)
+def test_known_key_resolves_to_the_vanilla_entry(server, registry_type, key, expected):
+    registry = server.get_registry(registry_type)
+    assert key in registry
+    entry = registry.get(key)
+    assert entry is not None
+    assert registry[key] == entry
+    assert registry.get_or_throw(key) == entry
+    for name, value in expected.items():
+        assert getattr(entry, name) == value
+
+
+@pytest.mark.parametrize(
+    "registry_type, key",
+    [
+        (Enchantment, "not_an_enchantment"),
+        (Enchantment, "minecraft:not_an_enchantment"),
+        (ItemType, "not_an_item"),
+        (ItemType, "minecraft:not_an_item"),
+    ],
+)
+def test_unknown_key_is_missing(server, registry_type, key):
+    registry = server.get_registry(registry_type)
+    assert registry.get(key) is None
+    assert key not in registry
+    with pytest.raises(KeyError):
+        registry[key]
+    with pytest.raises(KeyError):
+        registry.get_or_throw(key)
+
+
+@pytest.mark.parametrize(
+    "registry_type, short_name, other",
+    [
+        (ItemType, "diamond", "diamond_sword"),
+        (BlockType, "stone", "dirt"),
+        (Enchantment, "sharpness", "protection"),
+    ],
+)
+def test_registry_type_equals_and_hashes_like_its_id(registry_type, short_name, other):
+    entry = registry_type.get(f"minecraft:{short_name}")
+    assert entry == registry_type.get(f"minecraft:{short_name}")
+    assert entry == f"minecraft:{short_name}"
+    assert entry == short_name
+    assert entry != f"minecraft:{other}"
+    assert entry != registry_type.get(f"minecraft:{other}")
+    assert hash(entry) == hash(f"minecraft:{short_name}")
+    assert {f"minecraft:{short_name}": 1}[entry] == 1

@@ -16,7 +16,7 @@ Read `rules/git.md`, `rules/changelog.md` and `rules/build.md` first.
 - Each hosted backend is a Pterodactyl server whose egg runs `pip install -U` on every start: from `SERVER_WHLFILE` when set, else `ENDSTONE_VERSION` from PyPI, else the latest release.
 - Every backend behind endgate sets `enabled = true` under `[proxies.endgate]` in `endstone.toml`, with `forwarding-key-file` naming a copy of endgate's `keys/forwarding_key.pem`. Ports 20132-22131 are reachable only through endgate.
 - Restart UAT only to deploy a new candidate. Leave endgate, the other environments' servers, and the host's panel, daemon and TLS proxy alone.
-- Point test plugin runs at QA servers only.
+- Point real-client `/test` runs at QA servers only.
 
 ## Steps
 
@@ -25,7 +25,7 @@ A BDS bump release, one that changes the supported version, passes every gate be
 1. Find the target: run `git tag --sort=-version:refname | head -n5` and `git rev-parse --abbrev-ref HEAD`. The branch is `vX.Y`. The target is the previous patch plus one unless the user named another; bump the minor or major only when the user said so.
 2. Check the version surfaces: `project(endstone VERSION ...)` in `include/CMakeLists.txt` equals the target, and the BDS version surfaces in `upgrade-bds` stage 3 step 1 equal the supported version. The wheel takes its version from the tag. If an edit is needed and the target is unconfirmed, stop and ask the user.
 3. When the release changes the supported version, check that bedrock-server-data serves `release/1.<__minecraft_version__>/metadata.json`. The `endstone` CLI and the Docker image download BDS only from there, so end users can install the release only once it exists.
-4. Ask the user to run `test` (QA) on HEAD on Windows and Linux. The release waits here until it has run and passed: a deferred run blocks the UAT deploy and the tag push.
+4. Ask the user to run the full `tests/suite` through `test` (QA) on HEAD on Windows and Linux. The release waits here until it has run and passed: a deferred run blocks the UAT deploy and the tag push.
 5. Pre-flight, stopping on any failure:
    - `git status --porcelain` is empty.
    - `git rev-list --left-right --count @{u}...HEAD` prints `0 0`.
@@ -36,7 +36,7 @@ A BDS bump release, one that changes the supported version, passes every gate be
    - Build the wheel from HEAD for the UAT container's Python as a manylinux x86_64 wheel, with a fresh version for each candidate (`SETUPTOOLS_SCM_PRETEND_VERSION`).
    - Check the UAT and endgate logs for connected players.
    - Upload the wheel into the UAT server's volume, set `SERVER_WHLFILE` to it, and restart only that server.
-7. Wait for UAT sign-off, except for a BDS bump: at least 48 hours over 2 play sessions for a minor release, 24 hours for a patch. On a UAT failure, stop: write it up as a failing test in `tests/plugin` and fix it with `fix-issue`. After sign-off, or after the deploy for a BDS bump, clear `SERVER_WHLFILE`. To roll back, clear it and pin `ENDSTONE_VERSION` to the previous release.
+7. Wait for UAT sign-off, except for a BDS bump: at least 48 hours over 2 play sessions for a minor release, 24 hours for a patch. On a UAT failure, stop: write it up as a failing test in `tests/suite` and fix it with `fix-issue`. After sign-off, or after the deploy for a BDS bump, clear `SERVER_WHLFILE`. To roll back, clear it and pin `ENDSTONE_VERSION` to the previous release.
 8. Curate `[Unreleased]` per `rules/changelog.md` against `git log --format='%h %s' v<prev>..HEAD`, reading `CHANGELOG.md` lines 1-30 for what is already there. Delete any lowercase `[unreleased]:` duplicate of the reference link. Stop and ask the user to approve the body.
 9. Stamp `CHANGELOG.md` with exactly two edits:
    - Below `## [Unreleased]`, insert `## [X.Y.Z] - <UTC date>` (`date -u +%Y-%m-%d`) and move every bullet into it, leaving `## [Unreleased]` in place and empty. Renaming the heading instead loses the next release's section and leaves the `[Unreleased]:` link pointing at a missing anchor.

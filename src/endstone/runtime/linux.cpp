@@ -12,10 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "endstone/runtime/hook.h"
-
-#ifdef __linux__
-
 #include <fcntl.h>
 #include <gelf.h>
 #include <libelf.h>
@@ -29,6 +25,8 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+
+#include "endstone/runtime/hook.h"
 
 namespace {
 void read_elf(const std::string &module_pathname, uint32_t section_type,
@@ -198,5 +196,3 @@ std::string get_executable_pathname()
     return module_info.pathname;
 }
 }  // namespace endstone::runtime
-
-#endif

@@ -61,21 +61,12 @@ constexpr decltype(auto) invoke(const char *function, Func &&func, Args &&...arg
     return std::invoke(func, std::forward<Args>(args)...);
 }
 
-#ifdef _WIN32
-template <std::size_t Offset, typename Class, typename... Args>
-Class *(*get_ctor())(Class *, Args...)
-{
-    auto *addr = static_cast<char *>(get_executable_base()) + Offset;
-    return reinterpret_cast<Class *(*)(Class *, Args...)>(addr);
-}
-#elif __linux__
 template <std::size_t Offset, typename Class, typename... Args>
 void (*get_ctor())(Class *, Args...)
 {
     auto *addr = static_cast<char *>(get_executable_base()) + Offset;
     return reinterpret_cast<void (*)(Class *, Args...)>(addr);
 }
-#endif
 }  // namespace endstone::runtime
 
 #define BEDROCK_CALL(fp, ...)                                                                         \

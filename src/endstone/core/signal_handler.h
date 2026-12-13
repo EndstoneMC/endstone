@@ -14,20 +14,11 @@
 
 #pragma once
 
-#include <csignal>
-
 namespace endstone::core {
 
 class SignalHandler {
 public:
     SignalHandler();
-    ~SignalHandler();
-
-private:
-#ifdef __linux__
-    struct sigaction prev_sigint_{};
-    struct sigaction prev_sigterm_{};
-#endif
 };
 
 }  // namespace endstone::core

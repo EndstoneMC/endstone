@@ -2,11 +2,9 @@ import platform
 from pathlib import Path
 from typing import Any, Callable, Dict
 
-import psutil
-
 from endstone.plugin import Plugin
 
-from ._arch import host_arch
+from ._arch import append_host_data
 from .base import MetricsBase
 from .charts import (
     AdvancedBarChart,
@@ -94,17 +92,7 @@ class Metrics(MetricsBase):
         platform_data["onlineMode"] = server.online_mode
         platform_data["bukkitVersion"] = f"{server.version} (MC: {server.minecraft_version})"
         platform_data["bukkitName"] = server.name
-
-        os_name = platform.system()
-        if os_name == "Windows":
-            platform_data["osName"] = f"Windows {platform.release()}"
-            platform_data["osVersion"] = platform.version()
-        elif os_name == "Linux":
-            platform_data["osName"] = "Linux"
-            platform_data["osVersion"] = platform.release()
-
-        platform_data["osArch"] = host_arch()
-        platform_data["coreCount"] = psutil.cpu_count(logical=False)
+        append_host_data(platform_data)
 
     def append_service_data(self, service_data: Dict[str, Any]):
         """

@@ -42,7 +42,7 @@ Work with `capstone` and the named database, in the "With capstone" section of e
 5. Re-cut every stale entry that has a string, a constant or an already located caller, one entry at a time: `signatures` "2. Locate", "4. Cut" and "6. Write the recipe". Diff each re-cut prologue's argument marshalling: `abi` `references/parameters/changes.md` "A declaration that changed behind its name".
 6. If the Linux binary has RTTI, diff the vtable of every `src/bedrock` class that declares a virtual: `abi` `references/vtable/find-and-diff.md` "What changed in a vtable between two builds".
 7. Sweep `sizeof` of every asserted class and diff the constructor and destructor stores of each class whose size changed: `abi` `references/layout/size-and-offsets.md`.
-8. Map the protocol-docs diff onto the packets and enums Endstone declares: `abi` `references/packet/wire.md` "What changed on the wire" and `references/enum.md` "Enumerator values and order". If the branch README's `Minecraft Version` does not name the new build after bedrock-dumper's daily `Dump` run (18:30 UTC), ask the user to run `gh workflow run dump.yml --repo EndstoneMC/bedrock-dumper -f version=<a.b.c.d> -f channel=stable`, which publishes to public repositories.
+8. Map the protocol-docs diff onto the packets and enums Endstone declares: `abi` `references/packet/wire.md` "What changed on the wire" and `references/enum.md` "Enumerator values and order". If the branch README's `Minecraft Version` does not name the new build after bedrock-dumper's daily `Dump` run (18:30 UTC), ask the user to run `gh workflow run dump.yml --repo EndstoneMC/bedrock-dumper -f version=X.Y.Z.W -f channel=stable`, which publishes to public repositories.
 9. If step 3.3 changed the network protocol version, add it to the bedrock-protocol checkout by its `.claude/rules/protocol/workflow.md` "Adding a protocol version"; EndstoneMC/endweave pins a bedrock-protocol release, so the renumber is a breaking change there. Decide whether to keep accepting the previous protocol. To keep it, rewrite the declared version in `_receivePacket`, before `LoginPacket::_read` discards a connection request whose version differs from the server's: a rewrite at the dispatcher leaves old clients hanging.
 10. Run the checks in [references/re-check.md](references/re-check.md) "With capstone".
 
@@ -65,7 +65,7 @@ Work in the "In IDA" section of each reference below.
 
 ## 5. Build, start and stop the server (day 0 to 1)
 
-1. Ask the user to run `test` "Build and offline checks" and "Live server: starts and stops with no crash" now or defer it.
+1. Ask the user to run `test` "Build and offline checks" and "Before a release: the full suite" now or defer it.
 2. When `hook::install()` throws at startup, fix the hook as `rules/hooks.md` "Declaring and binding a hook" says.
 3. On a crash, find the cause with `abi` "Read the crash first", then return to stage 3 or 4.
 4. If the startup log shows a line that starts `Unexpected`, fix the item in [references/re-check.md](references/re-check.md) that names it.

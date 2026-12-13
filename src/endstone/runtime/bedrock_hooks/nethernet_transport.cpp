@@ -18,6 +18,7 @@
 #include <format>
 #include <memory>
 #include <optional>
+#include <sstream>
 #include <string>
 #include <system_error>
 #include <utility>
@@ -106,5 +107,8 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
         transport->SetSignalingInterface(nullptr);
         return transport;
     }
+    std::ostringstream endpoint;
+    endpoint << signaling_server->localEndpoint();
+    endstone::core::EndstoneServer::getInstance().getLogger().info("Accepting clients on {}", endpoint.str());
     return transport;
 }

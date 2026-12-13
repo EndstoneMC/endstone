@@ -39,7 +39,7 @@ paths:
 - Leave the raw indent in overloaded `.def()` docstrings: pybind11 joins overloads verbatim, so `help()` shows a 4-space indent, while the `.pyi` stub that IDEs and mkdocstrings read renders each overload correctly.
 - Docstring prose is Markdown: single backticks around types, methods, parameters, ids, `True`/`None` and dotted paths, none around plain English, no RST double backticks, no Sphinx roles and no `` [`Foo`][] `` links; signature annotations link by themselves through `signature_crossrefs`. Fenced ` ```py ` blocks are for multi-line `Examples:` only.
 - When the C++ doc has a note or example, add a `Note:` or `Example:` section; when a C++ enum member has a comment, give its `.value(NAME, X, "doc")` a docstring. Leave types to the signature annotations, and leave `__init__`, `__str__`, `__repr__`, `__hash__`, `__eq__` and `_`-prefixed internals undocumented.
-- Write each docstring by reading the C++ and Python sides: choosing which methods get full docstrings takes judgment.
+- Write each docstring by reading the C++ and Python sides.
 
 ## Checks after a docs change
 

@@ -11,11 +11,7 @@
 #include "endstone/core/server.h"
 #include "endstone/event/block/leaves_decay_event.h"
 
-#ifdef _WIN32
 void LeavesBlock::randomTick(BlockEvents::BlockRandomTickEvent &event_data) const
-#elif __linux__
-void LeavesBlock::randomTick(BlockEvents::BlockRandomTickEvent &event_data)
-#endif
 {
     auto &region = event_data.region;
     const auto &pos = event_data.pos;

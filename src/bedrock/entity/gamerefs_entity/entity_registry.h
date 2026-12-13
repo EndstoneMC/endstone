@@ -38,9 +38,6 @@ protected:
     using EntityInvokeCallbackFunc = brstd::experimental::function<void(EntityId)>;
     void _destroyEntity(EntityContext entity);
 
-#ifdef BEDROCK_PREVIEW_SUPPORT
-    bool is_viewing_;
-#endif
     std::string debug_name_;
     EnTTRegistry registry_;
     std::uint32_t id_;

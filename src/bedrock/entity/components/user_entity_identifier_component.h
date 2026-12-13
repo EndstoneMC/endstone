@@ -14,8 +14,6 @@
 
 #pragma once
 
-#include <entt/core/type_info.hpp>
-
 #include "bedrock/certificates/identity/player_authentication_info.h"
 #include "bedrock/common_types.h"
 #include "bedrock/entity/gamerefs_entity/gamerefs_entity.h"
@@ -46,8 +44,3 @@ private:
     PlayerAuthenticationType authentication_type_;
     PlayerAuthenticationInfo trusted_player_info_;
 };
-#if defined __clang__ || defined __GNUC__
-static_assert(entt::type_hash<UserEntityIdentifierComponent>::value() == 0xB845379);
-#elif defined _MSC_VER
-static_assert(entt::type_hash<UserEntityIdentifierComponent>::value() == 0x7CF39851);
-#endif

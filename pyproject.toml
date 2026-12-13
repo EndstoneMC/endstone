@@ -81,7 +81,7 @@ local_scheme = "no-local-version"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--ignore=tests/plugin"]
+addopts = ["--ignore=tests/suite"]
 
 [tool.ruff]
 line-length = 120
@@ -92,7 +92,7 @@ format.line-ending = "lf"
 skip = ["pp*"]
 # uv runs the stub generator; without it the build falls back to the target interpreter.
 before-build = "pip install uv"
-test-command = "pytest {package}/tests --ignore={package}/tests/plugin"
+test-command = "pytest {package}/tests --ignore={package}/tests/suite"
 test-requires = "pytest"
 repair-wheel-command = [
     "pip install uv",
@@ -102,5 +102,3 @@ repair-wheel-command = [
 [tool.cibuildwheel.linux]
 manylinux-x86_64-image = "ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20"
 environment = { CC = "/usr/bin/clang", CXX = "/usr/bin/clang++" }
-# The runner's ninja is outside the container, and the conan profile needs one on PATH.
-before-build = "pip install ninja uv"

@@ -15,7 +15,7 @@
 #include "endstone/core/command/defaults/status_command.h"
 
 #include "endstone/color_format.h"
-#include "endstone/core/platform.h"
+#include "endstone/core/os.h"
 #include "endstone/core/server.h"
 
 namespace endstone::core {
@@ -84,12 +84,12 @@ bool StatusCommand::execute(CommandSender &sender, const std::vector<std::string
                        avg_tps, server.getAverageTickUsage() * 100, ColorFormat::Gold, avg_tps_color,
                        server.getAverageMillisecondsPerTick());
 
-    sender.sendMessage("{}Thread count: {}{}", ColorFormat::Gold, ColorFormat::Red, get_thread_count());
+    sender.sendMessage("{}Thread count: {}{}", ColorFormat::Gold, ColorFormat::Red, os::thread_count());
 
     sender.sendMessage("{}Used memory: {}{:.2f} MB", ColorFormat::Gold, ColorFormat::Red,
-                       get_used_physical_memory() / 1024.0F / 1024.0F);
+                       os::used_physical_memory() / 1024.0F / 1024.0F);
     sender.sendMessage("{}Total memory: {}{:.2f} MB", ColorFormat::Gold, ColorFormat::Red,
-                       get_total_virtual_memory() / 1024.0F / 1024.0F);
+                       os::committed_virtual_memory_size() / 1024.0F / 1024.0F);
 
     auto *level = server.getLevel();
     sender.sendMessage("{}Level \"{}\":", ColorFormat::Gold, level->getName());

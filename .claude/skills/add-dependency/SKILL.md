@@ -5,7 +5,7 @@ description: Adds a Conan recipe for a third-party C or C++ CMake library under 
 
 # Add dependency
 
-Read `rules/build.md` first. Model a new recipe on `recipes/funchook/all/`.
+Read `rules/build.md` first.
 
 ## Steps
 
@@ -21,7 +21,7 @@ Read `rules/build.md` first. Model a new recipe on `recipes/funchook/all/`.
    conan create /work/recipes/<name>/all --version=<v> --build=missing | grep -E "<test-success-marker>|ERROR|Built target"
    ```
 
-   For funchook the marker is `hooked add`. Delete `.linux-home` afterwards.
+   The marker is the line the `test_package` prints on success. Delete `.linux-home` afterwards.
 5. Commit only when the user asked, as `build: add <name> conan recipe` (`rules/git.md`). Stage `recipes/<name>/` and the consuming changes only: `.conan2/remotes.json` if a remote was added, `conanfile.py`, the `CMakeLists.txt` changes, any deleted `third_party/` files, and README badge or CONTRIBUTING edits. `recipes/.gitignore` already excludes `**/test_package/build/` and `**/test_package/CMakeUserPresets.json`; leave pre-existing untracked files alone.
 6. Write the commit body as one short paragraph on what the recipe wraps and which platforms passed, then the quirks: bundled dependencies, patches, a non-default `cpp_info`.
 7. Export from the committed tree with LF line endings: `git -c core.autocrlf=false archive HEAD recipes/<name>/all | tar -x -C <scratch>`, then `conan export <scratch>/recipes/<name>/all --version=<v>`. The export reads `HEAD`, so when the recipe is still uncommitted, ask the user to approve the commit first.
@@ -45,7 +45,7 @@ Read `rules/build.md` first. Model a new recipe on `recipes/funchook/all/`.
 
 - Pin sources by URL and sha256 in `conandata.yml`, preferring the GitHub release archive `https://github.com/<owner>/<repo>/archive/refs/tags/v<version>.tar.gz`. Hash with `curl -sL -o <scratch>/src.tar.gz "<URL>"`, then `sha256sum <scratch>/src.tar.gz`.
 - GitHub archives omit submodules. Add one named source per upstream submodule: take the commit `git ls-tree HEAD <submodule-path>` shows, fetch `https://github.com/<owner>/<repo>/archive/<sha>.tar.gz`, and unpack it with `get(..., destination=os.path.join(self.source_folder, "<submodule>"))`.
-- With several sources, name each `conandata.yml` entry, as funchook's `funchook:` and `distorm:` entries are named.
+- With several sources, name each `conandata.yml` entry.
 
 ## conanfile.py
 
@@ -56,13 +56,13 @@ Read `rules/build.md` first. Model a new recipe on `recipes/funchook/all/`.
 - Use `cmake_layout(self, src_folder="src")`, `CMakeToolchain` and `CMakeDeps`. In `generate()`, set upstream's cache variables to disable tests, force install on and pick the install dirs.
 - `source()` calls `get(self, **self.conan_data["sources"][self.version], ...)`, then `apply_conandata_patches(self)` when there are patches. `build()` is `cmake.configure()` then `cmake.build()`.
 - In `package()`, run `cmake.install()`, copy `LICENSE` to `licenses/`, and remove `lib/cmake`, `lib/pkgconfig` and `share`.
-- In `package_info()`, declare `cpp_info.libs`, the `cmake_file_name` and `cmake_target_name` properties, `system_libs` per upstream's link line, as funchook declares `psapi` on Windows and `dl` on Linux, and `cpp_info.requires`.
+- In `package_info()`, declare `cpp_info.libs`, the `cmake_file_name` and `cmake_target_name` properties, `system_libs` per upstream's link line, and `cpp_info.requires`.
 - Set `cpp_info.requires = ["<dep>::<dep>"]` for each Conan dependency, or consuming the package as static leaves unresolved symbols.
 - When `conan create` reports `Library '<name>-static' not found in package`, upstream's `OUTPUT_NAME` differs from `cpp_info.libs`: read the installed package's `lib/` folder (`.conan2/p/b/<name>*/p/lib`) and fix the recipe.
 
 ## Patches
 
-- Patch an upstream `FetchContent` or `ExternalProject_Add` to try `find_package` first and fall back to the bundled path, as `recipes/funchook/all/patches/1.1.3-external-capstone.patch` does.
+- Patch an upstream `FetchContent` or `ExternalProject_Add` to try `find_package` first and fall back to the bundled path.
 - Check that `find_package(<dep> CONFIG QUIET)` sets `<dep>_FOUND`, because `QUIET` hides the miss. A silent miss shows as a test executable that crashes silently, from an ABI mismatch between two builds of the same library.
 - Keep `patches/` flat, name each patch `<version>-<short>.patch`, and select patches per version in `conandata.yml`.
 - Apply a patch that only one option value needs in `build()`, since `source()` runs once for every configuration of the recipe.
@@ -72,4 +72,4 @@ Read `rules/build.md` first. Model a new recipe on `recipes/funchook/all/`.
 
 - Write a `test_package` with `test_type = "explicit"` that requires `self.tested_reference_str` and runs the built executable through `self.run(exe, env="conanrun")` inside `can_run(self)`. Its `CMakeLists.txt` uses `find_package(<name> CONFIG REQUIRED)` and links `<name>::<name>`.
 - Exercise a real entrypoint end to end, so a clean exit proves the package works beyond linking. When an end-to-end test is impossible, stop and ask the user for a snippet that exercises the main entrypoint.
-- For a hooking library, mark the hook target `NOINLINE` and its locals `volatile`, as funchook's `test_package.c` does: compiler inlining breaks function hooking and pointer comparisons.
+- For a hooking library, mark the hook target `NOINLINE` and its locals `volatile`: compiler inlining breaks function hooking and pointer comparisons.

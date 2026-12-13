@@ -27,7 +27,7 @@ paths:
 - When a fix closes an issue, append `(#NNN)`, as `(#579)`, or `(#460, #461)` for two.
 - Prefix a breaking change, as `rules/git.md` defines it, with `**BREAKING**:` under Changed or Removed.
 - Write Python API references in snake_case property syntax, as `Player.send_message`, and call a block entity a "block actor".
-- Add no caveat that reads as a restriction, such as "Only 1.26.51 clients can join" or a transport warning that Bedrock logs but does not enforce.
+- Add no caveat that reads as a restriction, such as "Only X.Y.Z clients can join" or a transport warning that Bedrock logs but does not enforce.
 
 ## After the tag
 

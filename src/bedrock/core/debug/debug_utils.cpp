@@ -45,18 +45,9 @@ void setThreadName(const std::string &name)
     set_thread_description(GetCurrentThread(), wide.c_str());
 }
 #else
-namespace {
-
-void _setThreadName(const std::string &name)
-{
-    pthread_setname_np(pthread_self(), name.c_str());
-}
-
-}  // namespace
-
 void setThreadName(const std::string &name)
 {
-    _setThreadName(name);
+    pthread_setname_np(pthread_self(), name.c_str());
 }
 #endif
 

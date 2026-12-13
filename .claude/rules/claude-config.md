@@ -41,7 +41,8 @@ paths:
 - Write every file for a human who reads it and acts at once; the same text loads into agents unchanged.
 - Every word carries a fact, a step, a condition or a name. Keep only sentences a reader relies on; cut intensifiers, hedges, framing, summaries and closing remarks.
 - Write positive instructions. Keep a negative only where the wrong action loses something for good or gives a worse result nothing downstream catches, written once with its consequence in one clause; aim for under one negative line in ten.
-- Imperative for instructions, present tense for facts, the condition first, one instruction per bullet, a reason only as one clause. Use the plainest exact word, as "check against the symbols and fix what differs" for "reconcile".
+- Imperative for instructions, present tense for facts, the condition first, one instruction per bullet, and a consequence only as one clause that says what breaks when the action is done wrong. Use the plainest exact word, as "check against the symbols and fix what differs" for "reconcile".
+- A rule gives no rationale for a project decision; the rationale goes in the commit body.
 - History, records and process notes live in git: decision logs, dates, commit hashes, checklists, progress tables, audit IDs and how a change was made. Repository text states the present.
 - An H1 title, H2 sections named for the reader's situation or step, flat bullets or numbered steps with at most one level of nesting, code spans for paths, commands and symbols, tables only for tabular content, no bold inside sentences, no emoji.
 
@@ -49,5 +50,5 @@ paths:
 
 - When work teaches a durable lesson, such as a new bug class, a tell or a tool quirk, add it to the rule or skill that owns the subject. Per-version specifics, such as which overload was chosen or what replaced a removed function, go in the commit message and the CHANGELOG.
 - Each branch's config describes that branch's code; a forward merge carries rule changes.
-- When a rule contradicts the script or code it describes, the code is the authority: fix the rule. `scripts/dump_symbols.py` decides what `--pdb` does, whatever a rule says.
+- When a rule contradicts the script or code it describes, the code is the authority: fix the rule.
 - Before committing a config change, run `/doctor prompt-audit .claude` and `/doctor prompt-audit CLAUDE.md`, which report contradictions and references to missing files or commands.

@@ -11,7 +11,7 @@ paths:
 - Model new API on Paper and Bukkit: class, method and event names, shape, semantics and exception type. Deviate only where BDS forces it.
 - Read Paper's source (`paper-api/src/main/java/...`) for every API or event you add or claim parity for. Paper's `paper-api` carries Bukkit's and Spigot's API, and Paper wins where Spigot differs.
 - When Paper's behaviour and Endstone's differ, match Paper. When that changes shipped API, mark it `**BREAKING**` (`rules/changelog.md`) and name the shipped API to the user.
-- Judge parity only on API new or changed since the last release, `git diff v<last release>..HEAD -- include/endstone`. Older shipped differences are settled design, except for bugs.
+- Judge parity only on API new or changed since the last release, `git diff v<last release>..HEAD -- include/endstone`. Leave an older shipped difference as it is unless it is a bug.
 - Where Bukkit has no equivalent, mirror BDS.
 - Omit Bukkit API Bedrock cannot back, such as a game rule change event, and Java-only things (`Material` lookups, `ChunkSnapshot`, `MetadataValue`).
 - Port the upstream base class with the subclass, together with the hierarchy, `Cancellable`, the base accessors, the same subclass coverage and the `Reason`/`Cause` enum: a matching name is not a matching port.
@@ -20,7 +20,7 @@ paths:
 
 ## Naming a class or event
 
-- Apply the accepted mappings: `Entity` to `Actor`, `LivingEntity` to `Mob`, `World` to `Dimension` or `Level`, `Material` to ids and types, `PotionEffect` to `Effect`. `Actor` for `Entity` is the one systematic divergence. It covers class and event names (`EntityToggleGlideEvent` becomes `ActorToggleGlideEvent`), the header folder (`org.bukkit.event.entity.*` becomes `include/endstone/event/actor/*`), base classes (`EntityEvent` becomes `ActorEvent`), accessors (`getEntity()` becomes `getActor()`) and the Python module. Compare against Bukkit with that substitution applied.
+- Map names as follows: `Entity` to `Actor`, `LivingEntity` to `Mob`, `World` to `Dimension` or `Level`, `Material` to ids and types, `PotionEffect` to `Effect`. `Actor` for `Entity` is the one systematic divergence. It covers class and event names (`EntityToggleGlideEvent` becomes `ActorToggleGlideEvent`), the header folder (`org.bukkit.event.entity.*` becomes `include/endstone/event/actor/*`), base classes (`EntityEvent` becomes `ActorEvent`), accessors (`getEntity()` becomes `getActor()`) and the Python module. Compare against Bukkit with that substitution applied.
 - A ported name uses `Actor` where Bukkit says `Entity`. An entity event derives `ActorEvent`, exposes `getActor()` and lives in `event/actor/`, outside the player package.
 - Before inventing a name, look for the Bukkit equivalent under another name or package: Paper's `EntityToggleGlideEvent` and `EntityToggleSwimEvent` are entity events, and crafting is `org.bukkit.event.inventory.CraftItemEvent`, not a player event.
 - Mirror the Bukkit package as the include subfolder: `org.bukkit.block.BlockFace` is `block/block_face.h`, `org.bukkit.boss.BossBar` is `boss/boss_bar.h`. The Python module follows the same grouping one level below `endstone`.
@@ -33,24 +33,24 @@ paths:
 - Keep `include/endstone/` header-only, with forward declarations, few includes and minimal inline bodies. Bodies cannot move to a `.cpp` there, so push heavy machinery behind the core layer.
 - Keep the includes in `include/endstone/endstone.hpp` alphabetical: insert new entries in place and leave existing ones where they are.
 - Append a new virtual at the end of a polymorphic public class, on `develop` only (`rules/git.md`). A virtual inserted mid-class shifts every later slot and breaks every plugin already built, and so does a new pure virtual on an existing class.
-- Use `std::format` in the public API; the LLVM minimum in `CLAUDE.md` is the first whose libc++ completes it.
+- Use `std::format` in the public API.
 
 ## Ids and registries
 
 - Use `Identifier<T>` (`include/endstone/identifier.h`, a namespaced string defaulting to `minecraft:`) for ids, through the typed aliases `ItemTypeId`, `BlockTypeId`, `EnchantmentId`, `EffectId`, `PotionId` and `AttributeId`. Keep `NamespacedKey`, raw `std::string` ids and fixed enums out of open sets.
-- Declare a registry type as `class X : public Registry<X>::Type` with `ENDSTONE_REGISTRY_TYPE(X)`, as `block/block_type.h` does. `Registry<T>::Type` gives equality by id, implicit conversion to the id, and a static `get(id)` that returns `const T *`, nullptr when unknown.
+- Declare a registry type as `class X : public Registry<X>::Type` with `ENDSTONE_REGISTRY_TYPE(X)`. `Registry<T>::Type` gives equality by id, implicit conversion to the id, and a static `get(id)` that returns `const T *`, nullptr when unknown.
 - `getTranslationKey()` returns the lang key clients resolve, and throws when Bedrock has none. Pick the BDS overload that builds the client key: `Potion::getDescriptionId()` returns a raw token where the `PotionType` overload builds the key, and `BlockType`'s key comes from `buildDescriptionId()`.
 
 ## Ownership and types across modules
 
 - Give a new public value type owning `std::string` members: a `std::string_view` into a caller's buffer dangles once the pybind11 caster's temporary is gone. `Identifier<T>` holds views into string literals and static storage only.
 - Compare types across module boundaries by mangled name, never by `std::type_index` or `type_info` address. `endstone_runtime`, `_python` and every plugin hide their symbols, so on Linux each has its own typeinfo and libc++ compares typeinfo by address; MSVC compares names and hides the bug on Windows.
-- Key cross-plugin lookups by a string, as `ServiceManager::load<T>(name)` does with `static_pointer_cast`; `dynamic_cast` and `std::any` fail across plugin modules. C++-to-Python service lookups are unsupported.
+- Key cross-plugin lookups by a string and cast with `static_pointer_cast`; `dynamic_cast` and `std::any` fail across plugin modules. C++-to-Python service lookups are unsupported.
 
 ## Validation and results
 
 - Validate arguments with `Preconditions::checkArgument` (`include/endstone/check.h`; `std::invalid_argument`, `ValueError` in Python) wherever Paper throws `IllegalArgumentException`, and state with `Preconditions::checkState` (`std::runtime_error`).
-- Validate against BDS's own limits, with Paper's exception type: a book's title and pages are measured in bytes, and a limit with no BDS source is invented. BDS validates a custom-content name with cereal's `NamespaceConstraint` regex plus `Util::validateIdentifier`, not a character class.
+- Validate against BDS's own limits, with Paper's exception type: a book's title and pages are measured in bytes, and a limit with no BDS source is invented. Validate a custom-content name with the checks BDS runs on it, not a character class.
 - Return new API values directly, as `T`, `T *` or `std::optional<T>`.
 - Report "not found" as a null pointer or invalid handle where the return type allows, and let the caller decide what absence means. Check a lookup's result before wrapping or dereferencing it.
 

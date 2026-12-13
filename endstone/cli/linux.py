@@ -66,6 +66,5 @@ class LinuxBootstrap(Bootstrap):
                 pass
 
         signal.signal(signal.SIGTERM, _forward)
-        # let the server process handle Ctrl+C, then relay its exit code
-        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        signal.signal(signal.SIGINT, _forward)
         return self._process.wait()

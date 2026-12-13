@@ -15,16 +15,11 @@
 #include "endstone/core/crash_handler.h"
 
 #include <algorithm>
+#include <cctype>
 #include <ranges>
 #include <unordered_set>
 
 #ifdef _WIN32
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
 #include <Windows.h>
 #endif
 
@@ -45,7 +40,8 @@
 #include <date/date.h>
 #include <spdlog/spdlog.h>
 
-#include "endstone/core/platform.h"
+#include "bedrock/shared_constants.h"
+#include "endstone/core/os.h"
 #include "endstone/detail.h"
 #include "endstone/runtime/runtime.h"
 
@@ -57,39 +53,34 @@ namespace {
 
 const cpptrace::formatter &get_formatter()
 {
-    static auto formatter =
-        cpptrace::formatter{}  //
-            .transform([](cpptrace::stacktrace_frame frame) {
-                if (frame.filename.empty()) {
-                    frame.filename = frame.get_object_info().object_path;
-                }
-                return frame;
-            })
-            .filter([](const cpptrace::stacktrace_frame &frame) {
-                auto filename = cpptrace::basename(frame.filename);
-                if (filename.starts_with("sentry_") || filename.starts_with("crashpad_")) {
-                    return false;
-                }
-#ifdef _WIN32
-                std::ranges::transform(filename, filename.begin(), ::tolower);
-                static const std::unordered_set<std::string_view> ignored_modules = {
-                    "crash_handler.cpp", "ntdll.dll", "kernel32.dll", "kernelbase.dll", "ucrtbase.dll"};
-#elif __linux__
-                if (filename.starts_with("libc.so") || filename.starts_with("libc++.so")) {
-                    return false;
-                }
-                static const std::unordered_set<std::string_view> ignored_modules = {"crash_handler.cpp",
-                                                                                     "pthread_create.c", "clone3.S"};
-#endif
-                if (ignored_modules.contains(filename)) {
-                    return false;
-                }
-                return true;
-            })
-            .filtered_frame_placeholders(false)
-            .addresses(cpptrace::formatter::address_mode::object)
-            .paths(cpptrace::formatter::path_mode::basename)
-            .snippets(true);
+    static auto formatter = cpptrace::formatter{}  //
+                                .transform([](cpptrace::stacktrace_frame frame) {
+                                    if (frame.filename.empty()) {
+                                        frame.filename = frame.get_object_info().object_path;
+                                    }
+                                    return frame;
+                                })
+                                .filter([](const cpptrace::stacktrace_frame &frame) {
+                                    auto filename = cpptrace::basename(frame.filename);
+                                    if (filename.starts_with("sentry_") || filename.starts_with("crashpad_")) {
+                                        return false;
+                                    }
+                                    std::ranges::transform(filename, filename.begin(), ::tolower);
+                                    if (filename.starts_with("libc.so") || filename.starts_with("libc++.so")) {
+                                        return false;
+                                    }
+                                    static const std::unordered_set<std::string_view> ignored_modules = {
+                                        "crash_handler.cpp", "ntdll.dll",        "kernel32.dll", "kernelbase.dll",
+                                        "ucrtbase.dll",      "pthread_create.c", "clone3.s"};
+                                    if (ignored_modules.contains(filename)) {
+                                        return false;
+                                    }
+                                    return true;
+                                })
+                                .filtered_frame_placeholders(false)
+                                .addresses(cpptrace::formatter::address_mode::object)
+                                .paths(cpptrace::formatter::path_mode::basename)
+                                .snippets(true);
     return formatter;
 }
 
@@ -100,31 +91,27 @@ struct exception_slot {
     const char *description;
 };
 
-#define EXCEPTION_DEF(code, desc) {code, #code, desc}
-
 const exception_slot EXCEPTION_DEFINITIONS[] = {
-    EXCEPTION_DEF(EXCEPTION_ACCESS_VIOLATION, "AccessViolation"),
-    EXCEPTION_DEF(EXCEPTION_ARRAY_BOUNDS_EXCEEDED, "ArrayBoundsExceeded"),
-    EXCEPTION_DEF(EXCEPTION_BREAKPOINT, "BreakPoint"),
-    EXCEPTION_DEF(EXCEPTION_DATATYPE_MISALIGNMENT, "DatatypeMisalignment"),
-    EXCEPTION_DEF(EXCEPTION_FLT_DENORMAL_OPERAND, "FloatDenormalOperand"),
-    EXCEPTION_DEF(EXCEPTION_FLT_DIVIDE_BY_ZERO, "FloatDivideByZero"),
-    EXCEPTION_DEF(EXCEPTION_FLT_INEXACT_RESULT, "FloatInexactResult"),
-    EXCEPTION_DEF(EXCEPTION_FLT_INVALID_OPERATION, "FloatInvalidOperation"),
-    EXCEPTION_DEF(EXCEPTION_FLT_OVERFLOW, "FloatOverflow"),
-    EXCEPTION_DEF(EXCEPTION_FLT_STACK_CHECK, "FloatStackCheck"),
-    EXCEPTION_DEF(EXCEPTION_FLT_UNDERFLOW, "FloatUnderflow"),
-    EXCEPTION_DEF(EXCEPTION_ILLEGAL_INSTRUCTION, "IllegalInstruction"),
-    EXCEPTION_DEF(EXCEPTION_IN_PAGE_ERROR, "InPageError"),
-    EXCEPTION_DEF(EXCEPTION_INT_DIVIDE_BY_ZERO, "IntegerDivideByZero"),
-    EXCEPTION_DEF(EXCEPTION_INT_OVERFLOW, "IntegerOverflow"),
-    EXCEPTION_DEF(EXCEPTION_INVALID_DISPOSITION, "InvalidDisposition"),
-    EXCEPTION_DEF(EXCEPTION_NONCONTINUABLE_EXCEPTION, "NonContinuableException"),
-    EXCEPTION_DEF(EXCEPTION_PRIV_INSTRUCTION, "PrivilgedInstruction"),
-    EXCEPTION_DEF(EXCEPTION_SINGLE_STEP, "SingleStep"),
-    EXCEPTION_DEF(EXCEPTION_STACK_OVERFLOW, "StackOverflow")};
-
-#undef EXCEPTION_DEF
+    {EXCEPTION_ACCESS_VIOLATION, "EXCEPTION_ACCESS_VIOLATION", "AccessViolation"},
+    {EXCEPTION_ARRAY_BOUNDS_EXCEEDED, "EXCEPTION_ARRAY_BOUNDS_EXCEEDED", "ArrayBoundsExceeded"},
+    {EXCEPTION_BREAKPOINT, "EXCEPTION_BREAKPOINT", "BreakPoint"},
+    {EXCEPTION_DATATYPE_MISALIGNMENT, "EXCEPTION_DATATYPE_MISALIGNMENT", "DatatypeMisalignment"},
+    {EXCEPTION_FLT_DENORMAL_OPERAND, "EXCEPTION_FLT_DENORMAL_OPERAND", "FloatDenormalOperand"},
+    {EXCEPTION_FLT_DIVIDE_BY_ZERO, "EXCEPTION_FLT_DIVIDE_BY_ZERO", "FloatDivideByZero"},
+    {EXCEPTION_FLT_INEXACT_RESULT, "EXCEPTION_FLT_INEXACT_RESULT", "FloatInexactResult"},
+    {EXCEPTION_FLT_INVALID_OPERATION, "EXCEPTION_FLT_INVALID_OPERATION", "FloatInvalidOperation"},
+    {EXCEPTION_FLT_OVERFLOW, "EXCEPTION_FLT_OVERFLOW", "FloatOverflow"},
+    {EXCEPTION_FLT_STACK_CHECK, "EXCEPTION_FLT_STACK_CHECK", "FloatStackCheck"},
+    {EXCEPTION_FLT_UNDERFLOW, "EXCEPTION_FLT_UNDERFLOW", "FloatUnderflow"},
+    {EXCEPTION_ILLEGAL_INSTRUCTION, "EXCEPTION_ILLEGAL_INSTRUCTION", "IllegalInstruction"},
+    {EXCEPTION_IN_PAGE_ERROR, "EXCEPTION_IN_PAGE_ERROR", "InPageError"},
+    {EXCEPTION_INT_DIVIDE_BY_ZERO, "EXCEPTION_INT_DIVIDE_BY_ZERO", "IntegerDivideByZero"},
+    {EXCEPTION_INT_OVERFLOW, "EXCEPTION_INT_OVERFLOW", "IntegerOverflow"},
+    {EXCEPTION_INVALID_DISPOSITION, "EXCEPTION_INVALID_DISPOSITION", "InvalidDisposition"},
+    {EXCEPTION_NONCONTINUABLE_EXCEPTION, "EXCEPTION_NONCONTINUABLE_EXCEPTION", "NonContinuableException"},
+    {EXCEPTION_PRIV_INSTRUCTION, "EXCEPTION_PRIV_INSTRUCTION", "PrivilgedInstruction"},
+    {EXCEPTION_SINGLE_STEP, "EXCEPTION_SINGLE_STEP", "SingleStep"},
+    {EXCEPTION_STACK_OVERFLOW, "EXCEPTION_STACK_OVERFLOW", "StackOverflow"}};
 #endif
 
 #ifdef __linux__
@@ -134,22 +121,18 @@ struct signal_slot {
     const char *description;
 };
 
-#define SIGNAL_DEF(sig, desc) {sig, #sig, desc}
-
-const signal_slot SIGNAL_DEFINITIONS[] = {SIGNAL_DEF(SIGILL, "IllegalInstruction"),
-                                          SIGNAL_DEF(SIGTRAP, "Trap"),
-                                          SIGNAL_DEF(SIGABRT, "Abort"),
-                                          SIGNAL_DEF(SIGBUS, "BusError"),
-                                          SIGNAL_DEF(SIGFPE, "FloatingPointException"),
-                                          SIGNAL_DEF(SIGSEGV, "Segfault")};
-
-#undef SIGNAL_DEF
+const signal_slot SIGNAL_DEFINITIONS[] = {{SIGILL, "SIGILL", "IllegalInstruction"},
+                                          {SIGTRAP, "SIGTRAP", "Trap"},
+                                          {SIGABRT, "SIGABRT", "Abort"},
+                                          {SIGBUS, "SIGBUS", "BusError"},
+                                          {SIGFPE, "SIGFPE", "FloatingPointException"},
+                                          {SIGSEGV, "SIGSEGV", "Segfault"}};
 #endif
 
-void print_crash_message(std::ostream &stream, const sentry_ucontext_t *ctx)
+void print_crash_message(std::ostream &stream, const sentry_ucontext_t *ctx, const std::string &platform)
 {
     stream << "=== ENDSTONE CRASHED! ===" << '\n'
-           << std::left << std::setw(18) << "Platform:" << get_platform() << '\n'
+           << std::left << std::setw(18) << "Platform:" << platform << '\n'
            << std::left << std::setw(18) << "Endstone version:" << ENDSTONE_VERSION << '\n'
            << std::left << std::setw(18) << "Api version:" << ENDSTONE_API_VERSION << '\n';
 #ifdef _WIN32
@@ -181,10 +164,11 @@ std::string get_filename_formatted_date_time()
     return oss.str();
 }
 
-sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event, void * /*closure*/)
+sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event, void *closure)
 {
+    const auto &platform = *static_cast<const std::string *>(closure);
     const auto stacktrace = cpptrace::generate_trace();
-    print_crash_message(std::cerr, ctx);
+    print_crash_message(std::cerr, ctx, platform);
     print_stacktrace(std::cerr, stacktrace);
 
     try {
@@ -192,7 +176,7 @@ sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event
         fs::create_directories(path);
         path = path / std::format("crash-{}-server.txt", get_filename_formatted_date_time());
         std::ofstream out(path, std::ios::out | std::ios::trunc);
-        print_crash_message(out, ctx);
+        print_crash_message(out, ctx, platform);
         print_stacktrace(out, stacktrace);
         std::cout << std::format("\033[31mThis crash report has been saved to: {}\033[0m\n", absolute(path).string());
     }
@@ -205,6 +189,8 @@ sentry_value_t on_crash(const sentry_ucontext_t *ctx, const sentry_value_t event
 
 CrashHandler::CrashHandler()
 {
+    platform_ = std::format("{} {} ({})", os::name(), os::version(), os::arch());
+
     constexpr auto dsn =
         "https://69c28eeaef4651abcf0bbeace6a1175c@o4508553519431680.ingest.de.sentry.io/4508569040519248";
     constexpr std::string_view release = "endstone@" ENDSTONE_VERSION;
@@ -224,11 +210,19 @@ CrashHandler::CrashHandler()
 
     sentry_options_set_database_path(options, ".sentry-native");
     sentry_options_set_release(options, std::string(release).c_str());
-    sentry_options_set_on_crash(options, on_crash, nullptr);
+    sentry_options_set_on_crash(options, on_crash, &platform_);
     sentry_options_set_environment(options, is_dev ? "development" : "production");
     sentry_options_set_enable_logs(options, 0);
     sentry_options_set_enable_metrics(options, 0);
     sentry_init(options);
+
+    sentry_set_tag("api_version", ENDSTONE_API_VERSION);
+    sentry_set_tag("minecraft_version",
+                   std::format("{}.{}", SharedConstants::MinorVersion, SharedConstants::PatchVersion).c_str());
+    const auto host = sentry_value_new_object();
+    sentry_value_set_by_key(host, "arch", sentry_value_new_string(os::arch().c_str()));
+    sentry_value_set_by_key(host, "processor_count", sentry_value_new_int32(os::active_processor_count()));
+    sentry_set_context("host", host);
 }
 
 CrashHandler::~CrashHandler()

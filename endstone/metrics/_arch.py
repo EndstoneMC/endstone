@@ -1,5 +1,8 @@
 import os
 import platform
+from typing import Any
+
+import psutil
 
 _ELF_MACHINES = {
     0x03: "i386",
@@ -55,3 +58,16 @@ def detect_host_arch() -> str | None:
 def host_arch() -> str:
     """Real host arch, falling back to what the kernel reports."""
     return detect_host_arch() or normalise_arch(platform.machine())
+
+
+def append_host_data(data: dict[str, Any]) -> None:
+    os_name = platform.system()
+    if os_name == "Windows":
+        data["osName"] = f"Windows {platform.release()}"
+        data["osVersion"] = platform.version()
+    elif os_name == "Linux":
+        data["osName"] = "Linux"
+        data["osVersion"] = platform.release()
+
+    data["osArch"] = host_arch()
+    data["coreCount"] = psutil.cpu_count(logical=False)

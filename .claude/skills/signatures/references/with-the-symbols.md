@@ -11,14 +11,14 @@ The symbols arrive in EndstoneMC/bedrock-symbols (`ida`, What each artifact give
 - Compare the `--pdb` RVAs with the signature run's, and fix every entry where they differ.
 - Under `--pdb` a key naming a real function resolves to that function, ignoring `extra` and the signature, so an arbitrary key whose signature targets something else (a lambda) resolves to the named function instead: rename such keys to their real target once the symbols show it.
 - With a PDB older than the Windows binary (`ida` `references/symbol-files.md`, Pairing a symbol file with its binary), make the one hand edit `rules/symbols.md` "Regenerating the symbol tables" allows, since a `--pdb` run on that PDB returns old RVAs and undoes re-cuts. A Windows-only change leaves the Linux entry resolving: cross-check the function there.
-- A Windows fallback hit for an ordinary named function means the PDB no longer has that name: the function was split, renamed or inlined, and the old signature can land on the replacement (`_loadMapData` bound to `_deserializeMapData`). Find what replaced it and bind that ([inlined-and-folded.md](inlined-and-folded.md)).
+- A Windows fallback hit for an ordinary named function means the PDB no longer has that name: the function was split, renamed or inlined, and the old signature can land on the replacement. Find what replaced it and bind that ([inlined-and-folded.md](inlined-and-folded.md)).
 - Names with no PDB public stay on their signature (`ida` `references/symbol-files.md`, Names with no public).
-- Confirm a mangled name and its body together: the mangled name against the PDB, the body against the signature's single `.text` hit, such as the argument registers in use, sret plus two arguments, or a 62-way jump table keyed on a `BlockType` byte.
+- Confirm a mangled name and its body together: the mangled name against the PDB, the body against the signature's single `.text` hit, such as the argument registers in use, sret plus two arguments, or a jump table keyed on an enum byte.
 
 ## Linux
 
 - Name-verify every Linux entry by reading the `.debug` `.symtab` symbol at the resolved address and its `st_size`: the `.symtab` names every defined function at exact addresses for the matching build ID.
-- Locals carry LTO suffixes (`_ZZ7getI18nvE6result.llvm.4011187325883096242`).
+- Locals carry LTO suffixes (`_ZZ7getI18nvE6result.llvm.<hash>`).
 - Linux aliases the Itanium C1 and C2 constructors at one address, so a C2 (base-object) constructor key can resolve to the address of the only C1 symbol.
 
 ## Every entry
