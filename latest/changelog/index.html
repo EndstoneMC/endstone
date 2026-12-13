@@ -2615,6 +2615,25 @@ For latest updates join the chat on
             
                 
             
+        </ul>
+    </nav>
+    
+</li>
+      
+        <li class="md-nav__item">
+    <a href="#01117-2026-12-13" class="md-nav__link">
+      <span class="md-ellipsis">
+        0.11.17 - 2026-12-13
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+    <nav class="md-nav" aria-label="0.11.17 - 2026-12-13">
+        <ul class="md-nav__list">
+            
+                
+            
                 
             
                 
@@ -4239,6 +4258,25 @@ For latest updates join the chat on
             
                 
             
+        </ul>
+    </nav>
+    
+</li>
+      
+        <li class="md-nav__item">
+    <a href="#01117-2026-12-13" class="md-nav__link">
+      <span class="md-ellipsis">
+        0.11.17 - 2026-12-13
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+    <nav class="md-nav" aria-label="0.11.17 - 2026-12-13">
+        <ul class="md-nav__list">
+            
+                
+            
                 
             
                 
@@ -5852,21 +5890,26 @@ For latest updates join the chat on
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<h2 id="unreleased"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.16...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="unreleased"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.17...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, and a reference to an <code>Object</code> converts to either implicitly.</li>
+</ul>
+<h2 id="01117-2026-12-13"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.16...v0.11.17">0.11.17</a> - 2026-12-13<a class="headerlink" href="#01117-2026-12-13" title="Permanent link">&para;</a></h2>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.70.</li>
 <li>Added a <code>[proxies.endgate]</code> section to <code>endstone.toml</code> that accepts players only through the endgate proxy and gives them their real address.</li>
-<li>Added <code>CommandMap::registerCommand&lt;T&gt;(args...)</code> to construct and register a command in one call.</li>
 <li>Added the console-only <code>/restart</code> command, which kicks every player, stops the server and starts it again when it was launched with the <code>endstone</code> command.</li>
 <li>Added <code>EffectType.FREEZING</code>, <code>PotionType.FREEZING</code> and <code>PotionType.LONG_FREEZING</code>.</li>
-<li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, and a reference to an <code>Object</code> converts to either implicitly.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The console prompt now appears right after the version banner instead of once the world has loaded, and Endstone no longer redirects the server's stdin during startup.</li>
-<li><code>Player.kick()</code> called from another thread raises an error, as in Paper.</li>
+<li>The console prompt now appears right after the version banner instead of once the world has loaded.</li>
+<li><code>Player.kick()</code> called from another thread now raises an error.</li>
 <li>The server stops at startup when <code>endstone.toml</code> cannot be parsed.</li>
+<li>The crash report now names the operating system version and architecture.</li>
+<li>The server no longer stops when its standard input ends.</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5880,8 +5923,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>ServerListPingEvent.address</code> being empty for a NetherNet server-list ping.</li>
 <li>Fixed a cancelled <code>ServerListPingEvent</code> answering a NetherNet server-list ping with an error instead of not answering.</li>
 <li>Fixed <code>str()</code> on a <code>Vector</code> ending in a stray comma, and <code>Colors::BLACK</code> being a fully transparent red.</li>
-<li>Fixed a Linux server that could hang instead of stopping on Ctrl+C or SIGTERM.</li>
-<li>Fixed <code>docker stop</code> not shutting the server down cleanly.</li>
+<li>Fixed a Linux server hanging instead of stopping on Ctrl+C, SIGTERM or <code>docker stop</code>, and <code>docker stop</code> or a SIGINT sent to the <code>endstone</code> command not reaching the server.</li>
 <li>Fixed <code>str()</code> on a <code>Translatable</code> giving the object's address instead of its text.</li>
 <li>Fixed <code>ServerLoadEvent</code> not being a <code>ServerEvent</code> in Python and <code>ServerLoadEvent.LoadType.RELOAD</code> missing even though <code>/reload</code> fires it.</li>
 <li>Fixed the server crashing when a <code>STARTUP</code> plugin used <code>Server.online_players</code>, <code>Server.get_player()</code>, <code>Server.get_map()</code>, <code>Server.create_scoreboard()</code> or <code>Server.reload_data()</code> before the level loaded.</li>
@@ -5914,16 +5956,22 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>ItemType</code> and <code>BlockType</code> not matching their id string in a dict or set, and <code>BlockType</code> equality.</li>
 <li>Fixed the server crashing when a message contained invalid UTF-8, such as a mob's name tag in a death message (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/579" title="GitHub Issue: squidfunk/mkdocs-material #579">#579</a>).</li>
 <li>Fixed a server crash when an item carries an unknown enchantment id.</li>
+<li>Fixed plugins failing to configure on Windows when built with Visual Studio's compiler or generator, or a CMake older than 3.29.</li>
+<li>Fixed plugins not finding programs such as git or ffmpeg on the server's PATH, and <code>sys.prefix</code> not naming the server's virtual environment.</li>
+<li>Fixed a Ctrl+C or SIGTERM during a stop killing the server before it finished saving.</li>
+<li>Fixed players being unable to join a server run in Docker from <code>docker-compose.yml</code> or the docs, which published port 19132 over UDP only.</li>
+<li>Fixed <code>ActorExplodeEvent.block_list</code> and <code>BlockExplodeEvent.block_list</code> reading freed memory when a Python plugin assigned a filtered copy of the list.</li>
+<li>Fixed <code>ItemStack</code> raising <code>RuntimeError</code> instead of <code>ValueError</code> for an unknown item type.</li>
+<li>Fixed <code>PlayerInventory.item_in_off_hand</code> returning an air <code>ItemStack</code> instead of <code>None</code> for an empty off hand.</li>
 </ul>
 <h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The server now limits how fast a client may send packets, how large they may be, and how often and how many times at once one address may connect, including over NetherNet, set by <code>[packet-limiter]</code> and <code>settings.connection-throttle</code> in <code>endstone.toml</code>.</li>
 <li>Clients that have not started logging in within 10 seconds, not logged in within 30 seconds, or made no progress for 5 minutes while joining are now disconnected.</li>
 <li>Connections from IP-banned addresses are now refused before they log in.</li>
-<li>Drop malformed RakNet split-packet fragments to prevent a pre-authentication server crash (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/460" title="GitHub Issue: squidfunk/mkdocs-material #460">#460</a>, <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/461" title="GitHub Issue: squidfunk/mkdocs-material #461">#461</a>).</li>
 </ul>
 <h2 id="01116-2026-11-16"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16">0.11.16</a> - 2026-11-16<a class="headerlink" href="#01116-2026-11-16" title="Permanent link">&para;</a></h2>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.65.</li>
 </ul>
@@ -5950,7 +5998,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>Button.icon = None</code> raising instead of clearing the icon.</li>
 </ul>
 <h2 id="01115-2026-10-28"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.14...v0.11.15">0.11.15</a> - 2026-10-28<a class="headerlink" href="#01115-2026-10-28" title="Permanent link">&para;</a></h2>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.60.</li>
 <li><code>ServerListPingEvent</code> is now called for NetherNet signaling pings, so plugins can change what a NetherNet client sees.</li>
@@ -5980,7 +6028,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed plugins loaded at <code>STARTUP</code> being unable to register or dispatch commands.</li>
 </ul>
 <h2 id="01114-2026-10-12"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.13...v0.11.14">0.11.14</a> - 2026-10-12<a class="headerlink" href="#01114-2026-10-12" title="Permanent link">&para;</a></h2>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Python 3.15.</li>
 </ul>
@@ -6014,7 +6062,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed the scheduler's idle threads using CPU.</li>
 </ul>
 <h2 id="01113-2026-10-06"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.12...v0.11.13">0.11.13</a> - 2026-10-06<a class="headerlink" href="#01113-2026-10-06" title="Permanent link">&para;</a></h2>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.52.</li>
 <li>The logger handles ANSI escape codes alongside <code>§</code> colour codes, so a plugin can log text that is already coloured. Colour sequences reach the console as written, and every escape sequence is stripped from the log file, which previously kept them verbatim.</li>
@@ -6040,7 +6088,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed redstone using more memory and getting slower over time when a block next to a torch, repeater or lever is broken and replaced again and again, such as by a piston clock.</li>
 </ul>
 <h2 id="01112-2026-09-20"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.11...v0.11.12">0.11.12</a> - 2026-09-20<a class="headerlink" href="#01112-2026-09-20" title="Permanent link">&para;</a></h2>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>On NetherNet, STUN servers can now be configured under <code>network.stun-servers</code> in <code>endstone.toml</code>, so a server behind NAT can tell clients its public address.</li>
 </ul>
@@ -6061,7 +6109,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed unregistering a scoreboard objective leaving a stale reference to it behind.</li>
 </ul>
 <h2 id="01111-2026-09-16"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.10...v0.11.11">0.11.11</a> - 2026-09-16<a class="headerlink" href="#01111-2026-09-16" title="Permanent link">&para;</a></h2>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.51.</li>
 <li>On NetherNet, <code>server-udp-ports</code> now defaults to <code>server-port</code> when not set.</li>
@@ -6090,7 +6138,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Rate-limited <code>NetworkStackLatencyPacket</code> in <code>packetlimitconfig.json</code>.</li>
 </ul>
 <h2 id="01110-2026-08-28"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.9...v0.11.10">0.11.10</a> - 2026-08-28<a class="headerlink" href="#01110-2026-08-28" title="Permanent link">&para;</a></h2>
-<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
+<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.45.</li>
 </ul>
@@ -6103,7 +6151,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed items vanishing when <code>PlayerDropItemEvent</code> is cancelled for a main-hand drop (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/375" title="GitHub Issue: squidfunk/mkdocs-material #375">#375</a>).</li>
 </ul>
 <h2 id="0119-2026-08-17"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.8...v0.11.9">0.11.9</a> - 2026-08-17<a class="headerlink" href="#0119-2026-08-17" title="Permanent link">&para;</a></h2>
-<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
+<h3 id="added_9">Added<a class="headerlink" href="#added_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.44.</li>
 <li><code>PlayerInteractEvent</code> now fires with the <code>LEFT_CLICK_AIR</code> action (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/316" title="GitHub Issue: squidfunk/mkdocs-material #316">#316</a>).</li>
@@ -6134,7 +6182,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed clients timing out on the connection screen when the world's <code>LANBroadcast</code> flag is off. Servers with <code>enable-lan-visibility=false</code> are advertised again as well (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/423" title="GitHub Issue: squidfunk/mkdocs-material #423">#423</a>, <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/465" title="GitHub Issue: squidfunk/mkdocs-material #465">#465</a>).</li>
 </ul>
 <h2 id="0117-2026-08-05"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.6...v0.11.7">0.11.7</a> - 2026-08-05<a class="headerlink" href="#0117-2026-08-05" title="Permanent link">&para;</a></h2>
-<h3 id="added_9">Added<a class="headerlink" href="#added_9" title="Permanent link">&para;</a></h3>
+<h3 id="added_10">Added<a class="headerlink" href="#added_10" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.40.</li>
 <li>Added equality comparison, hashing and <code>std::format</code> support to <code>endstone::SocketAddress</code> (C++).</li>
@@ -6165,7 +6213,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed the public C++ headers including <code>&lt;Windows.h&gt;</code>.</li>
 </ul>
 <h2 id="0116-2026-07-10"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.5...v0.11.6">0.11.6</a> - 2026-07-10<a class="headerlink" href="#0116-2026-07-10" title="Permanent link">&para;</a></h2>
-<h3 id="added_10">Added<a class="headerlink" href="#added_10" title="Permanent link">&para;</a></h3>
+<h3 id="added_11">Added<a class="headerlink" href="#added_11" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.33.</li>
 </ul>
@@ -6183,7 +6231,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash on server shutdown when plugins were loaded (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/339" title="GitHub Issue: squidfunk/mkdocs-material #339">#339</a>).</li>
 </ul>
 <h2 id="0115-2026-07-05"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.4...v0.11.5">0.11.5</a> - 2026-07-05<a class="headerlink" href="#0115-2026-07-05" title="Permanent link">&para;</a></h2>
-<h3 id="added_11">Added<a class="headerlink" href="#added_11" title="Permanent link">&para;</a></h3>
+<h3 id="added_12">Added<a class="headerlink" href="#added_12" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.32.</li>
 </ul>
@@ -6201,7 +6249,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash on Linux when a campfire finished cooking an item.</li>
 </ul>
 <h2 id="0114-2026-05-25"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.3...v0.11.4">0.11.4</a> - 2026-05-25<a class="headerlink" href="#0114-2026-05-25" title="Permanent link">&para;</a></h2>
-<h3 id="added_12">Added<a class="headerlink" href="#added_12" title="Permanent link">&para;</a></h3>
+<h3 id="added_13">Added<a class="headerlink" href="#added_13" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.20.</li>
 </ul>
@@ -6211,7 +6259,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>Player.send_message</code> silently sending malformed packets when given an empty message. Empty messages are now rejected with an error.</li>
 </ul>
 <h2 id="0113-2026-04-02"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.2...v0.11.3">0.11.3</a> - 2026-04-02<a class="headerlink" href="#0113-2026-04-02" title="Permanent link">&para;</a></h2>
-<h3 id="added_13">Added<a class="headerlink" href="#added_13" title="Permanent link">&para;</a></h3>
+<h3 id="added_14">Added<a class="headerlink" href="#added_14" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.12.</li>
 <li>Added <code>BlockType</code> to the registry API.</li>
@@ -6225,7 +6273,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed several issues in the metrics module.</li>
 </ul>
 <h2 id="0112-2026-03-02"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.1...v0.11.2">0.11.2</a> - 2026-03-02<a class="headerlink" href="#0112-2026-03-02" title="Permanent link">&para;</a></h2>
-<h3 id="added_14">Added<a class="headerlink" href="#added_14" title="Permanent link">&para;</a></h3>
+<h3 id="added_15">Added<a class="headerlink" href="#added_15" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.3.1.</li>
 <li>Added <code>BlockExplodeEvent</code> for non-actor explosions (e.g., bed in the Nether, respawn anchor in the Overworld).</li>
@@ -6238,7 +6286,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed missing exports for <code>BlockFormEvent</code>, <code>BlockFromToEvent</code>, and <code>BlockGrowEvent</code> events.</li>
 </ul>
 <h2 id="0111-2026-02-20"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.0...v0.11.1">0.11.1</a> - 2026-02-20<a class="headerlink" href="#0111-2026-02-20" title="Permanent link">&para;</a></h2>
-<h3 id="added_15">Added<a class="headerlink" href="#added_15" title="Permanent link">&para;</a></h3>
+<h3 id="added_16">Added<a class="headerlink" href="#added_16" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.26.1.1.</li>
 <li>Added <code>ListTag.to_list()</code> and <code>CompoundTag.to_dict()</code> methods (Python) that recursively convert NBT tag trees to
@@ -6262,7 +6310,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   across different platforms.</li>
 </ul>
 <h2 id="0110-2026-02-13"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.18...v0.11.0">0.11.0</a> - 2026-02-13<a class="headerlink" href="#0110-2026-02-13" title="Permanent link">&para;</a></h2>
-<h3 id="added_16">Added<a class="headerlink" href="#added_16" title="Permanent link">&para;</a></h3>
+<h3 id="added_17">Added<a class="headerlink" href="#added_17" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS 1.26.0.</li>
 <li><strong>NBT API</strong>: Plugins can now read, create, and manipulate NBT data directly. All 11 standard tag types are supported (
@@ -6354,17 +6402,17 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resolved several crashes.</li>
 </ul>
 <h2 id="01016-2025-12-11"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.15...v0.10.16">0.10.16</a> - 2025-12-11<a class="headerlink" href="#01016-2025-12-11" title="Permanent link">&para;</a></h2>
-<h3 id="added_17">Added<a class="headerlink" href="#added_17" title="Permanent link">&para;</a></h3>
+<h3 id="added_18">Added<a class="headerlink" href="#added_18" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.130.4.</li>
 </ul>
 <h2 id="01015-2025-11-21"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.14...v0.10.15">0.10.15</a> - 2025-11-21<a class="headerlink" href="#01015-2025-11-21" title="Permanent link">&para;</a></h2>
-<h3 id="added_18">Added<a class="headerlink" href="#added_18" title="Permanent link">&para;</a></h3>
+<h3 id="added_19">Added<a class="headerlink" href="#added_19" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.124.2.</li>
 </ul>
 <h2 id="01014-2025-11-18"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.13...v0.10.14">0.10.14</a> - 2025-11-18<a class="headerlink" href="#01014-2025-11-18" title="Permanent link">&para;</a></h2>
-<h3 id="added_19">Added<a class="headerlink" href="#added_19" title="Permanent link">&para;</a></h3>
+<h3 id="added_20">Added<a class="headerlink" href="#added_20" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Enable packet rate limiting by default to prevent packet flooding.</li>
 <li>Enabled connection frequency limiting to prevent abuse.</li>
@@ -6379,7 +6427,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resolved a crash that could occur with certain worlds.</li>
 </ul>
 <h2 id="01012-2025-11-18"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.11...v0.10.12">0.10.12</a> - 2025-11-18<a class="headerlink" href="#01012-2025-11-18" title="Permanent link">&para;</a></h2>
-<h3 id="added_20">Added<a class="headerlink" href="#added_20" title="Permanent link">&para;</a></h3>
+<h3 id="added_21">Added<a class="headerlink" href="#added_21" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.123.2.</li>
 </ul>
@@ -6392,7 +6440,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>IP bans are now checked before the server processes player login.</li>
 </ul>
 <h2 id="01011-2025-11-06"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.10...v0.10.11">0.10.11</a> - 2025-11-06<a class="headerlink" href="#01011-2025-11-06" title="Permanent link">&para;</a></h2>
-<h3 id="added_21">Added<a class="headerlink" href="#added_21" title="Permanent link">&para;</a></h3>
+<h3 id="added_22">Added<a class="headerlink" href="#added_22" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.121.1.</li>
 </ul>
@@ -6421,12 +6469,12 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash that could occur when the Minecraft service was unavailable.</li>
 </ul>
 <h2 id="0108-2025-10-28"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.7...v0.10.8">0.10.8</a> - 2025-10-28<a class="headerlink" href="#0108-2025-10-28" title="Permanent link">&para;</a></h2>
-<h3 id="added_22">Added<a class="headerlink" href="#added_22" title="Permanent link">&para;</a></h3>
+<h3 id="added_23">Added<a class="headerlink" href="#added_23" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.120.4.</li>
 </ul>
 <h2 id="0107-2025-10-14"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.6...v0.10.7">0.10.7</a> - 2025-10-14<a class="headerlink" href="#0107-2025-10-14" title="Permanent link">&para;</a></h2>
-<h3 id="added_23">Added<a class="headerlink" href="#added_23" title="Permanent link">&para;</a></h3>
+<h3 id="added_24">Added<a class="headerlink" href="#added_24" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.113.1.</li>
 </ul>
@@ -6436,12 +6484,12 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resolve an issue where item stacks containing blocks could not be given to players.</li>
 </ul>
 <h2 id="0106-2025-10-02"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.5...v0.10.6">0.10.6</a> - 2025-10-02<a class="headerlink" href="#0106-2025-10-02" title="Permanent link">&para;</a></h2>
-<h3 id="added_24">Added<a class="headerlink" href="#added_24" title="Permanent link">&para;</a></h3>
+<h3 id="added_25">Added<a class="headerlink" href="#added_25" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.111.1.</li>
 </ul>
 <h2 id="0105-2025-09-26"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.4...v0.10.5">0.10.5</a> - 2025-09-26<a class="headerlink" href="#0105-2025-09-26" title="Permanent link">&para;</a></h2>
-<h3 id="added_25">Added<a class="headerlink" href="#added_25" title="Permanent link">&para;</a></h3>
+<h3 id="added_26">Added<a class="headerlink" href="#added_26" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.102.1.</li>
 <li>Added <code>Level::getSeed</code> to retrieve the seed of the current level.</li>
@@ -6471,12 +6519,12 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resolved a crash when running <code>/reload</code> after updating native plugins.</li>
 </ul>
 <h2 id="0103-2025-08-06"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.2...v0.10.3">0.10.3</a> - 2025-08-06<a class="headerlink" href="#0103-2025-08-06" title="Permanent link">&para;</a></h2>
-<h3 id="added_26">Added<a class="headerlink" href="#added_26" title="Permanent link">&para;</a></h3>
+<h3 id="added_27">Added<a class="headerlink" href="#added_27" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.100.7</li>
 </ul>
 <h2 id="0102-2025-08-05"><a href="https://github.com/EndstoneMC/endstone/compare/v0.10.1...v0.10.2">0.10.2</a> - 2025-08-05<a class="headerlink" href="#0102-2025-08-05" title="Permanent link">&para;</a></h2>
-<h3 id="added_27">Added<a class="headerlink" href="#added_27" title="Permanent link">&para;</a></h3>
+<h3 id="added_28">Added<a class="headerlink" href="#added_28" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for game version 1.21.100</li>
 </ul>
@@ -6492,7 +6540,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   prior <code>ActorDamageEvent</code> had been lowered.</li>
 </ul>
 <h2 id="0100-2025-07-30"><a href="https://github.com/EndstoneMC/endstone/compare/v0.9.4...v0.10.0">0.10.0</a> - 2025-07-30<a class="headerlink" href="#0100-2025-07-30" title="Permanent link">&para;</a></h2>
-<h3 id="added_28">Added<a class="headerlink" href="#added_28" title="Permanent link">&para;</a></h3>
+<h3 id="added_29">Added<a class="headerlink" href="#added_29" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.95.1.</li>
 <li>Added ability to register commands as console-only by setting <code>console</code> in the <code>default</code> field.</li>
@@ -6537,17 +6585,17 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>Server.name</code> property in Python API by <a class="magiclink magiclink-github magiclink-mention" href="https://github.com/cenk" title="GitHub User: cenk">@cenk</a> in <a href="https://github.com/EndstoneMC/endstone/pull/220">#220</a></li>
 </ul>
 <h2 id="094-2025-07-14"><a href="https://github.com/EndstoneMC/endstone/compare/v0.9.3...v0.9.4">0.9.4</a> - 2025-07-14<a class="headerlink" href="#094-2025-07-14" title="Permanent link">&para;</a></h2>
-<h3 id="added_29">Added<a class="headerlink" href="#added_29" title="Permanent link">&para;</a></h3>
+<h3 id="added_30">Added<a class="headerlink" href="#added_30" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.94.2.</li>
 </ul>
 <h2 id="093-2025-07-04"><a href="https://github.com/EndstoneMC/endstone/compare/v0.9.2...v0.9.3">0.9.3</a> - 2025-07-04<a class="headerlink" href="#093-2025-07-04" title="Permanent link">&para;</a></h2>
-<h3 id="added_30">Added<a class="headerlink" href="#added_30" title="Permanent link">&para;</a></h3>
+<h3 id="added_31">Added<a class="headerlink" href="#added_31" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.93.1.</li>
 </ul>
 <h2 id="092-2025-06-30"><a href="https://github.com/EndstoneMC/endstone/compare/v0.9.1...v0.9.2">0.9.2</a> - 2025-06-30<a class="headerlink" href="#092-2025-06-30" title="Permanent link">&para;</a></h2>
-<h3 id="added_31">Added<a class="headerlink" href="#added_31" title="Permanent link">&para;</a></h3>
+<h3 id="added_32">Added<a class="headerlink" href="#added_32" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.92.1.</li>
 <li>Added <code>ChunkLoadEvent</code> and <code>ChunkUnloadEvent</code>, which are called during chunk loading and unloading.</li>
@@ -6564,7 +6612,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash when accessing a registry entry multiple times.</li>
 </ul>
 <h2 id="091-2025-06-19"><a href="https://github.com/EndstoneMC/endstone/compare/v0.9.0...v0.9.1">0.9.1</a> - 2025-06-19<a class="headerlink" href="#091-2025-06-19" title="Permanent link">&para;</a></h2>
-<h3 id="added_32">Added<a class="headerlink" href="#added_32" title="Permanent link">&para;</a></h3>
+<h3 id="added_33">Added<a class="headerlink" href="#added_33" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.91.1.</li>
 </ul>
@@ -6573,7 +6621,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>ItemType::getTranslationKey</code> now returns the correct translation key.</li>
 </ul>
 <h2 id="090-2025-06-17"><a href="https://github.com/EndstoneMC/endstone/compare/v0.8.2...v0.9.0">0.9.0</a> - 2025-06-17<a class="headerlink" href="#090-2025-06-17" title="Permanent link">&para;</a></h2>
-<h3 id="added_33">Added<a class="headerlink" href="#added_33" title="Permanent link">&para;</a></h3>
+<h3 id="added_34">Added<a class="headerlink" href="#added_34" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.90.28 (preview).</li>
 <li>Added <code>PlayerConsumeItemEvent</code>, triggered when a player consumes an item (e.g., food, milk bucket).</li>
@@ -6596,7 +6644,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   Ensure null safety when accessing the player object, as it may be <code>null</code> during pre-login.</li>
 </ul>
 <h2 id="082-2025-06-07"><a href="https://github.com/EndstoneMC/endstone/compare/v0.8.1...v0.8.2">0.8.2</a> - 2025-06-07<a class="headerlink" href="#082-2025-06-07" title="Permanent link">&para;</a></h2>
-<h3 id="added_34">Added<a class="headerlink" href="#added_34" title="Permanent link">&para;</a></h3>
+<h3 id="added_35">Added<a class="headerlink" href="#added_35" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.84.1</li>
 </ul>
@@ -6606,7 +6654,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Ensure only certain server files are overwritten during update (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/185" title="GitHub Issue: squidfunk/mkdocs-material #185">#185</a>)</li>
 </ul>
 <h2 id="081-2025-05-20"><a href="https://github.com/EndstoneMC/endstone/compare/v0.8.0...v0.8.1">0.8.1</a> - 2025-05-20<a class="headerlink" href="#081-2025-05-20" title="Permanent link">&para;</a></h2>
-<h3 id="added_35">Added<a class="headerlink" href="#added_35" title="Permanent link">&para;</a></h3>
+<h3 id="added_36">Added<a class="headerlink" href="#added_36" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.82.1</li>
 </ul>
@@ -6621,7 +6669,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>BlockBreakEvent</code> will no longer fire when a player uses an item that's not supposed to break blocks in Creative mode.</li>
 </ul>
 <h2 id="080-2025-05-11"><a href="https://github.com/EndstoneMC/endstone/compare/v0.7.3...v0.8.0">0.8.0</a> - 2025-05-11<a class="headerlink" href="#080-2025-05-11" title="Permanent link">&para;</a></h2>
-<h3 id="added_36">Added<a class="headerlink" href="#added_36" title="Permanent link">&para;</a></h3>
+<h3 id="added_37">Added<a class="headerlink" href="#added_37" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.80.3</li>
 <li>Introduced a new Registry API for accessing the built-in definitions (e.g., all available enchantments via
@@ -6634,7 +6682,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>C++ plugins can now register event handlers for <code>PlayerDeathEvent</code></li>
 </ul>
 <h2 id="073-2025-05-06"><a href="https://github.com/EndstoneMC/endstone/compare/v0.7.2...v0.7.3">0.7.3</a> - 2025-05-06<a class="headerlink" href="#073-2025-05-06" title="Permanent link">&para;</a></h2>
-<h3 id="added_37">Added<a class="headerlink" href="#added_37" title="Permanent link">&para;</a></h3>
+<h3 id="added_38">Added<a class="headerlink" href="#added_38" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.80.</li>
 <li>Added divider and header for <code>ActionForm</code>.</li>
@@ -6647,7 +6695,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Python interpreter now launches correctly in multiprocessing scenarios.</li>
 </ul>
 <h2 id="072-2025-03-29"><a href="https://github.com/EndstoneMC/endstone/compare/v0.7.1...v0.7.2">0.7.2</a> - 2025-03-29<a class="headerlink" href="#072-2025-03-29" title="Permanent link">&para;</a></h2>
-<h3 id="added_38">Added<a class="headerlink" href="#added_38" title="Permanent link">&para;</a></h3>
+<h3 id="added_39">Added<a class="headerlink" href="#added_39" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.71.01.</li>
 <li>Added <code>getDamage</code> and <code>setDamage</code> to <code>ItemMeta</code> for handling item durability.</li>
@@ -6659,7 +6707,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed an issue where outgoing packet statistics were not written to <code>packet-statistics.txt</code>.</li>
 </ul>
 <h2 id="071-2025-03-27"><a href="https://github.com/EndstoneMC/endstone/compare/v0.7.0...v0.7.1">0.7.1</a> - 2025-03-27<a class="headerlink" href="#071-2025-03-27" title="Permanent link">&para;</a></h2>
-<h3 id="added_39">Added<a class="headerlink" href="#added_39" title="Permanent link">&para;</a></h3>
+<h3 id="added_40">Added<a class="headerlink" href="#added_40" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for BDS version 1.21.70.04.</li>
 <li>Added new <code>setPayload</code> method in <code>PacketSendEvent</code> and <code>PacketReceiveEvent</code> for editing packet contents.</li>
@@ -6676,7 +6724,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resolved a crash caused by sending packets within the <code>PacketSendEvent</code> handler.</li>
 </ul>
 <h2 id="070-2025-03-25"><a href="https://github.com/EndstoneMC/endstone/compare/v0.6.2...v0.7.0">0.7.0</a> - 2025-03-25<a class="headerlink" href="#070-2025-03-25" title="Permanent link">&para;</a></h2>
-<h3 id="added_40">Added<a class="headerlink" href="#added_40" title="Permanent link">&para;</a></h3>
+<h3 id="added_41">Added<a class="headerlink" href="#added_41" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.70.</li>
 <li>Introduced the <code>Service</code> API, enabling plugins to register services that can be utilized by other plugins.</li>
@@ -6700,7 +6748,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash caused by a conflict with the event system of the scripting API.</li>
 </ul>
 <h2 id="062-2025-03-09"><a href="https://github.com/EndstoneMC/endstone/compare/v0.6.1...v0.6.2">0.6.2</a> - 2025-03-09<a class="headerlink" href="#062-2025-03-09" title="Permanent link">&para;</a></h2>
-<h3 id="added_41">Added<a class="headerlink" href="#added_41" title="Permanent link">&para;</a></h3>
+<h3 id="added_42">Added<a class="headerlink" href="#added_42" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.62.</li>
 <li>Added <code>DataPacketReceiveEvent</code> and <code>DataPacketSendEvent</code> to allow viewing/intercepting low-level packet payloads.</li>
@@ -6722,7 +6770,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resolved a crash caused by <code>ProxiedCommandSender</code></li>
 </ul>
 <h2 id="060-2025-02-19"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.7.1...v0.6.0">0.6.0</a> - 2025-02-19<a class="headerlink" href="#060-2025-02-19" title="Permanent link">&para;</a></h2>
-<h3 id="added_42">Added<a class="headerlink" href="#added_42" title="Permanent link">&para;</a></h3>
+<h3 id="added_43">Added<a class="headerlink" href="#added_43" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.60.</li>
 <li>Added more liquid-related data to the DevTools by <a href="https://github.com/smartcmd">@smartcmd</a> in <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/113" title="GitHub Issue: squidfunk/mkdocs-material #113">#113</a>.</li>
@@ -6763,7 +6811,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   by plugins.</li>
 </ul>
 <h2 id="057-2024-12-23"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.6...v0.5.7">0.5.7</a> - 2024-12-23<a class="headerlink" href="#057-2024-12-23" title="Permanent link">&para;</a></h2>
-<h3 id="added_43">Added<a class="headerlink" href="#added_43" title="Permanent link">&para;</a></h3>
+<h3 id="added_44">Added<a class="headerlink" href="#added_44" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added getter and setter for name tags and score tags in the <code>Actor</code> class.</li>
 <li>Added the <code>Actor::getType</code> function to retrieve actor types (e.g., <code>minecraft:pig</code>).</li>
@@ -6789,7 +6837,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Ensured players with matching IP addresses are immediately kicked upon banning.</li>
 </ul>
 <h2 id="056-2024-12-06"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.5...v0.5.6">0.5.6</a> - 2024-12-06<a class="headerlink" href="#056-2024-12-06" title="Permanent link">&para;</a></h2>
-<h3 id="added_44">Added<a class="headerlink" href="#added_44" title="Permanent link">&para;</a></h3>
+<h3 id="added_45">Added<a class="headerlink" href="#added_45" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.50 (The Garden Awakens).</li>
 <li>Added <code>Inventory::getItem</code> and <code>Inventory::setItem</code> methods to manipulate a player's inventory.</li>
@@ -6809,7 +6857,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed an issue where <code>block_palette.nbt</code> was dumped twice in the DevTools.</li>
 </ul>
 <h2 id="055-2024-10-26"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.4.1...v0.5.5">0.5.5</a> - 2024-10-26<a class="headerlink" href="#055-2024-10-26" title="Permanent link">&para;</a></h2>
-<h3 id="added_45">Added<a class="headerlink" href="#added_45" title="Permanent link">&para;</a></h3>
+<h3 id="added_46">Added<a class="headerlink" href="#added_46" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.40 (Bundles of Bravery).</li>
 <li>Python plugins now receive the correct command sender type (e.g., <code>Player</code>) instead of the base type.</li>
@@ -6843,7 +6891,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash that could occur when the player uses emotes.</li>
 </ul>
 <h2 id="054-2024-09-19"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.3...v0.5.4">0.5.4</a> - 2024-09-19<a class="headerlink" href="#054-2024-09-19" title="Permanent link">&para;</a></h2>
-<h3 id="added_46">Added<a class="headerlink" href="#added_46" title="Permanent link">&para;</a></h3>
+<h3 id="added_47">Added<a class="headerlink" href="#added_47" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.30.</li>
 <li>Added support for Python 3.13.</li>
@@ -6865,7 +6913,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed a crash when spawning a simulated player.</li>
 </ul>
 <h2 id="053-2024-09-12"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.2...v0.5.3">0.5.3</a> - 2024-09-12<a class="headerlink" href="#053-2024-09-12" title="Permanent link">&para;</a></h2>
-<h3 id="added_47">Added<a class="headerlink" href="#added_47" title="Permanent link">&para;</a></h3>
+<h3 id="added_48">Added<a class="headerlink" href="#added_48" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added support for Minecraft v1.21.23.</li>
 <li>Introduced the <code>BlockData</code> class, which encapsulates both the block type and a specific state from all possible block
@@ -6895,7 +6943,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>PlayerInteractEvent::hasItem</code> now correctly returns <code>false</code> if the player has no item in hand when interacting.</li>
 </ul>
 <h2 id="052-2024-08-30"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.1...v0.5.2">0.5.2</a> - 2024-08-30<a class="headerlink" href="#052-2024-08-30" title="Permanent link">&para;</a></h2>
-<h3 id="added_48">Added<a class="headerlink" href="#added_48" title="Permanent link">&para;</a></h3>
+<h3 id="added_49">Added<a class="headerlink" href="#added_49" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support for Minecraft v1.21.22.</li>
 <li>Boss bar API.</li>
@@ -6916,7 +6964,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   environment on Linux.</li>
 </ul>
 <h2 id="051-2024-08-24"><a href="https://github.com/EndstoneMC/endstone/compare/v0.5.0...v0.5.1">0.5.1</a> - 2024-08-24<a class="headerlink" href="#051-2024-08-24" title="Permanent link">&para;</a></h2>
-<h3 id="added_49">Added<a class="headerlink" href="#added_49" title="Permanent link">&para;</a></h3>
+<h3 id="added_50">Added<a class="headerlink" href="#added_50" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support for Minecraft v1.21.20.</li>
 <li><code>Player::getScoreboard</code> and <code>Player::setScoreboard</code> methods to allow each player to have their own scoreboard (
@@ -6949,7 +6997,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>The Python executable can now be located in multiple possible locations on Linux.</li>
 </ul>
 <h2 id="050-2024-07-29"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.10...v0.5.0">0.5.0</a> - 2024-07-29<a class="headerlink" href="#050-2024-07-29" title="Permanent link">&para;</a></h2>
-<h3 id="added_50">Added<a class="headerlink" href="#added_50" title="Permanent link">&para;</a></h3>
+<h3 id="added_51">Added<a class="headerlink" href="#added_51" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support for Minecraft v1.21.3.</li>
 <li><code>Actor::getId</code> function to get an actor's unique id, persisting between server runs.</li>
@@ -6977,7 +7025,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed issue that python executable cannot be located when running in a virtual environment.</li>
 </ul>
 <h2 id="0410-2024-07-10"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.9...v0.4.10">0.4.10</a> - 2024-07-10<a class="headerlink" href="#0410-2024-07-10" title="Permanent link">&para;</a></h2>
-<h3 id="added_51">Added<a class="headerlink" href="#added_51" title="Permanent link">&para;</a></h3>
+<h3 id="added_52">Added<a class="headerlink" href="#added_52" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support for Minecraft v1.21.2.</li>
 <li><code>Player::getSkin</code> method to retrieve the current skin of a player.</li>
@@ -6989,7 +7037,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Issue with shaped recipes. Recipes that have item tags as input (instead of item names) can now be dumped correctly.</li>
 </ul>
 <h2 id="049-2024-07-05"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.8.1...v0.4.9">0.4.9</a> - 2024-07-05<a class="headerlink" href="#049-2024-07-05" title="Permanent link">&para;</a></h2>
-<h3 id="added_52">Added<a class="headerlink" href="#added_52" title="Permanent link">&para;</a></h3>
+<h3 id="added_53">Added<a class="headerlink" href="#added_53" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support for Minecraft v1.21.1.</li>
 <li><code>ActorDeathEvent</code> and <code>PlayerDeathEvent</code> triggers when an actor or a player dies.</li>
@@ -7017,7 +7065,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Suppressed warning message about empty UDP packets from the output.</li>
 </ul>
 <h2 id="0481-2024-06-15"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.7...v0.4.8.1">0.4.8.1</a> - 2024-06-15<a class="headerlink" href="#0481-2024-06-15" title="Permanent link">&para;</a></h2>
-<h3 id="added_53">Added<a class="headerlink" href="#added_53" title="Permanent link">&para;</a></h3>
+<h3 id="added_54">Added<a class="headerlink" href="#added_54" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support Minecraft v1.21 (Tricky Trials)</li>
 </ul>
@@ -7030,7 +7078,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Permission attachment now works as expected.</li>
 </ul>
 <h2 id="047-2024-06-13"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.6...v0.4.7">0.4.7</a> - 2024-06-13<a class="headerlink" href="#047-2024-06-13" title="Permanent link">&para;</a></h2>
-<h3 id="added_54">Added<a class="headerlink" href="#added_54" title="Permanent link">&para;</a></h3>
+<h3 id="added_55">Added<a class="headerlink" href="#added_55" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Player::performCommand</code> allows a player to execute a given command. During the command execution, the player is
   temporarily granted the operator permission.</li>
@@ -7061,7 +7109,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Improved the detection of Python executable.</li>
 </ul>
 <h2 id="045-2024-05-14"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.3...v0.4.5">0.4.5</a> - 2024-05-14<a class="headerlink" href="#045-2024-05-14" title="Permanent link">&para;</a></h2>
-<h3 id="added_55">Added<a class="headerlink" href="#added_55" title="Permanent link">&para;</a></h3>
+<h3 id="added_56">Added<a class="headerlink" href="#added_56" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Bootstrap now protects specific files from overwriting during update.</li>
 <li>Python plugin loader now loads all <code>*.whl</code> plugins under the <code>plguins</code> folder and their dependencies during server
@@ -7072,7 +7120,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Scheduler now works on Linux.</li>
 </ul>
 <h2 id="043-2024-05-13"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.2...v0.4.3">0.4.3</a> - 2024-05-13<a class="headerlink" href="#043-2024-05-13" title="Permanent link">&para;</a></h2>
-<h3 id="added_56">Added<a class="headerlink" href="#added_56" title="Permanent link">&para;</a></h3>
+<h3 id="added_57">Added<a class="headerlink" href="#added_57" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Server::getOnlinePlayers</code> for getting all online players.</li>
 <li><code>Player::kick</code> for kicking a specific player with a custom message.</li>
@@ -7091,7 +7139,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Endstone server will now ask the user whether to update the Bedrock Dedicated Server if an older version is found.</li>
 </ul>
 <h2 id="042-2024-04-30"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.1...v0.4.2">0.4.2</a> - 2024-04-30<a class="headerlink" href="#042-2024-04-30" title="Permanent link">&para;</a></h2>
-<h3 id="added_57">Added<a class="headerlink" href="#added_57" title="Permanent link">&para;</a></h3>
+<h3 id="added_58">Added<a class="headerlink" href="#added_58" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Level::getDimension</code> for getting the dimension of a specific level.</li>
 <li><code>Player::getAddress</code> and <code>Player::getPort</code> for getting the socket address and port of a specific player, respectively.</li>
@@ -7108,7 +7156,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Server no longer crashes when the weather is changed on Linux.</li>
 </ul>
 <h2 id="041-2024-04-24"><a href="https://github.com/EndstoneMC/endstone/compare/v0.4.0...v0.4.1">0.4.1</a> - 2024-04-24<a class="headerlink" href="#041-2024-04-24" title="Permanent link">&para;</a></h2>
-<h3 id="added_58">Added<a class="headerlink" href="#added_58" title="Permanent link">&para;</a></h3>
+<h3 id="added_59">Added<a class="headerlink" href="#added_59" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Commands executed by players are now logged to the console.</li>
 <li>Message of <code>/say</code> command will be logged to the console.</li>
@@ -7126,7 +7174,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Incorrect UUID for Players corrected.</li>
 </ul>
 <h2 id="040-2024-04-20"><a href="https://github.com/EndstoneMC/endstone/compare/v0.3.0...v0.4.0">0.4.0</a> - 2024-04-20<a class="headerlink" href="#040-2024-04-20" title="Permanent link">&para;</a></h2>
-<h3 id="added_59">Added<a class="headerlink" href="#added_59" title="Permanent link">&para;</a></h3>
+<h3 id="added_60">Added<a class="headerlink" href="#added_60" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Event system that allows plugins to listen for specific events.</li>
 <li><code>ServerLoadEvent</code> is called when a server is started up.</li>
@@ -7159,7 +7207,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Server no longer crashes when <code>/listd</code> command is executed.</li>
 </ul>
 <h2 id="030-2024-03-21"><a href="https://github.com/EndstoneMC/endstone/compare/v0.2.0...v0.3.0">0.3.0</a> - 2024-03-21<a class="headerlink" href="#030-2024-03-21" title="Permanent link">&para;</a></h2>
-<h3 id="added_60">Added<a class="headerlink" href="#added_60" title="Permanent link">&para;</a></h3>
+<h3 id="added_61">Added<a class="headerlink" href="#added_61" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Basic permission systems.</li>
 <li>Enforced Plugin API version checks for C++ and Python plugins to ensure ABI/API compatibility.</li>
@@ -7179,7 +7227,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>C++ plugin loader now respects the <code>prefix</code> property of a plugin.</li>
 </ul>
 <h2 id="020-2024-03-19"><a href="https://github.com/EndstoneMC/endstone/releases/tag/v0.2.0">0.2.0</a> - 2024-03-19<a class="headerlink" href="#020-2024-03-19" title="Permanent link">&para;</a></h2>
-<h3 id="added_61">Added<a class="headerlink" href="#added_61" title="Permanent link">&para;</a></h3>
+<h3 id="added_62">Added<a class="headerlink" href="#added_62" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Basic plugin loader for C++ and Python plugins.</li>
 <li>Basic command system that allows plugins to register custom commands.</li>

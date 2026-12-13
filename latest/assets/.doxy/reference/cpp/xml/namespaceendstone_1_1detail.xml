@@ -248,7 +248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/detail.h" line="131" column="15" bodyfile="include/endstone/detail.h" bodystart="131" bodyend="160"/>
+        <location file="include/endstone/detail.h" line="131" column="15" bodyfile="include/endstone/detail.h" bodystart="131" bodyend="158"/>
       </memberdef>
       <memberdef kind="function" id="format_8h_1a2b4e26cb3a0bd4ab7f195af6db0356ec" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>

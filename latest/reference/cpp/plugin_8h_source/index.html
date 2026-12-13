@@ -2883,7 +2883,7 @@ For latest updates join the chat on
 </span><span id="__span-0-269"><a id="__codelineno-0-269" name="__codelineno-0-269" href="#__codelineno-0-269"></a><span class="p">}</span><span class="w">  </span><span class="c1">// namespace endstone</span>
 </span><span id="__span-0-270"><a id="__codelineno-0-270" name="__codelineno-0-270" href="#__codelineno-0-270"></a>
 </span><span id="__span-0-271"><a id="__codelineno-0-271" name="__codelineno-0-271" href="#__codelineno-0-271"></a><span class="cp">#ifndef ENDSTONE_EXPORT</span>
-</span><span id="__span-0-272"><a id="__codelineno-0-272" name="__codelineno-0-272" href="#__codelineno-0-272"></a><span class="cp">#if defined(WIN32) || defined(_WIN32)</span>
+</span><span id="__span-0-272"><a id="__codelineno-0-272" name="__codelineno-0-272" href="#__codelineno-0-272"></a><span class="cp">#ifdef _WIN32</span>
 </span><span id="__span-0-273"><a id="__codelineno-0-273" name="__codelineno-0-273" href="#__codelineno-0-273"></a><span class="cp">#define ENDSTONE_EXPORT __declspec(dllexport)</span>
 </span><span id="__span-0-274"><a id="__codelineno-0-274" name="__codelineno-0-274" href="#__codelineno-0-274"></a><span class="cp">#else</span>
 </span><span id="__span-0-275"><a id="__codelineno-0-275" name="__codelineno-0-275" href="#__codelineno-0-275"></a><span class="cp">#define ENDSTONE_EXPORT __attribute__((visibility("default")))</span>
