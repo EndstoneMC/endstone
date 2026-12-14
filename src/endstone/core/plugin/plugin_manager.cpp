@@ -606,18 +606,15 @@ Nullable<Permission> EndstonePluginManager::getPermission(std::string name) cons
     return it->second;
 }
 
-NotNull<Permission> EndstonePluginManager::addPermission(NotNull<Permission> perm)
+void EndstonePluginManager::addPermission(NotNull<Permission> perm)
 {
     auto name = perm->getName();
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    if (permissions_.contains(name)) {
-        throw std::runtime_error("The permission '" + name + "' is already defined.");
-    }
+    Preconditions::checkArgument(!permissions_.contains(name), "The permission {} is already defined!", name);
 
     perm->init(*this);
     permissions_.emplace(name, perm);
     calculatePermissionDefault(perm);
-    return perm;
 }
 
 void EndstonePluginManager::removePermission(const NotNull<Permission> &perm)

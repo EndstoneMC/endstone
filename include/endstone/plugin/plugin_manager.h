@@ -171,9 +171,9 @@ public:
      * Adds a Permission to this plugin manager.
      *
      * @param perm Permission to add
-     * @return The added permission
+     * @throws std::invalid_argument if a permission with the same name is already defined
      */
-    virtual NotNull<Permission> addPermission(NotNull<Permission> perm) = 0;
+    virtual void addPermission(NotNull<Permission> perm) = 0;
 
     /**
      * Removes a Permission registration from this plugin manager.

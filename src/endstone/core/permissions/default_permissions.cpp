@@ -24,7 +24,8 @@ Permission &DefaultPermissions::registerPermission(const NotNull<Permission> &pe
     const auto &server = EndstoneServer::getInstance();
     auto result = server.getPluginManager().getPermission(perm->getName());
     if (result == nullptr) {
-        result = server.getPluginManager().addPermission(perm);
+        server.getPluginManager().addPermission(perm);
+        result = perm;
     }
     return *result;
 }

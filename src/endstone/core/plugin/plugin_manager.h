@@ -76,7 +76,7 @@ public:
 
     /** Permission system */
     [[nodiscard]] Nullable<Permission> getPermission(std::string name) const override;
-    NotNull<Permission> addPermission(NotNull<Permission> perm) override;
+    void addPermission(NotNull<Permission> perm) override;
     void removePermission(const NotNull<Permission> &perm) override;
     void removePermission(std::string name) override;
     [[nodiscard]] std::vector<NotNull<Permission>> getDefaultPermissions(PermissionLevel level) const override;
