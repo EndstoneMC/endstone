@@ -85,7 +85,7 @@ int EndstoneBlockState::getZ() const
 
 Location EndstoneBlockState::getLocation() const
 {
-    return Location{*getDimension(), getX(), getY(), getZ()};
+    return Location{getDimension(), getX(), getY(), getZ()};
 }
 
 bool EndstoneBlockState::update()

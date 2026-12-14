@@ -320,9 +320,19 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                       "Gets or sets kick message to display if event is cancelled");
     bind_event<PlayerMoveEvent, PlayerEvent, ICancellable>(m, "PlayerMoveEvent", "Called when a player moves.")
         .def_property("from_location", &PlayerMoveEvent::getFrom, &PlayerMoveEvent::setFrom,
-                      "Gets or sets the location that this player moved from.")
+                      R"doc(
+    Gets or sets the location that this player moved from.
+
+    Raises:
+        ValueError: If the location assigned has no dimension.
+)doc")
         .def_property("to_location", &PlayerMoveEvent::getTo, &PlayerMoveEvent::setTo,
-                      "Gets or sets the location that this player moved to.");
+                      R"doc(
+    Gets or sets the location that this player moved to.
+
+    Raises:
+        ValueError: If the location assigned has no dimension.
+)doc");
     bind_event<PlayerJumpEvent, PlayerMoveEvent>(m, "PlayerJumpEvent", "Called when a player jumps.");
     bind_event<PlayerQuitEvent, PlayerEvent>(m, "PlayerQuitEvent", "Called when a player leaves a server.")
         .def_property("quit_message", &PlayerQuitEvent::getQuitMessage, &PlayerQuitEvent::setQuitMessage,

@@ -125,6 +125,7 @@ public:
      * @return Teleports this actor to the given location.
      *
      * @param location New location to teleport this actor to
+     * @throws std::invalid_argument if the location has no dimension
      */
     virtual bool teleport(const Location &location) = 0;
 

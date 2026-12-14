@@ -82,6 +82,12 @@ class Actor(CommandSender):
     def teleport(self, location: Location) -> bool:
         """
         Teleports this actor to the given location.
+
+            Args:
+                location: New location to teleport this actor to.
+
+            Raises:
+                ValueError: If the location has no dimension.
         """
 
     @typing.overload

@@ -182,19 +182,21 @@ void EndstonePlayer::remove()
 
 bool EndstonePlayer::teleport(const Location &location)
 {
+    const auto to_dimension = location.getDimension();
+    Preconditions::checkArgument(to_dimension != nullptr, "Target dimension cannot be null.");
     if (getHealth() == 0 || getHandle().isRemoved()) {
         return false;
     }
 
     setRotation(location.getYaw(), location.getPitch());
     Vec3 to_location{location.getX(), location.getY(), location.getZ()};
-    const auto from_dimension = getHandle().getDimensionId();
-    const auto to_dimension = static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
-    if (to_dimension != from_dimension) {
+    if (getDimension() != to_dimension) {
+        const auto from_dimension = getHandle().getDimensionId();
+        const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
         auto current_location = getLocation();
         Vec3 from_location{current_location.getX(), current_location.getY(), current_location.getZ()};
         getHandle().getLevel().requestPlayerChangeDimension(
-            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension, from_location, to_location, false, false,
+            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension_id, from_location, to_location, false, false,
                                                 DimensionChangeSource::TeleportCommand});
     }
     else {

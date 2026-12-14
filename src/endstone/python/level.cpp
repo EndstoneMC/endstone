@@ -18,7 +18,7 @@ namespace py = pybind11;
 
 namespace endstone::python {
 namespace {
-Location create_location(Dimension &dimension, float x, float y, float z, float pitch, float yaw)
+Location create_location(const Nullable<Dimension> &dimension, float x, float y, float z, float pitch, float yaw)
 {
     return {dimension, x, y, z, pitch, yaw};
 }
@@ -77,8 +77,10 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
     location
         .def(py::init(&create_location), py::arg("dimension"), py::arg("x"), py::arg("y"), py::arg("z"),
              py::arg("pitch") = 0.0, py::arg("yaw") = 0.0)
-        .def_property("dimension", &Location::getDimension, &Location::setDimension, py::return_value_policy::reference,
-                      "The Dimension that contains this position")
+        .def_property("dimension", &Location::getDimension, &Location::setDimension,
+                      "The Dimension that contains this position, or None if it is not set")
+        .def_property_readonly("is_dimension_loaded", &Location::isDimensionLoaded,
+                               "Checks if the dimension in this location is present and loaded")
         .def_property_readonly("block", &Location::getBlock, "Gets the block at the represented location")
         .def_property("pitch", &Location::getPitch, &Location::setPitch,
                       "The pitch of this location, measured in degrees.")

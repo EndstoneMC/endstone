@@ -269,7 +269,7 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     const auto to_location = endstone::core::EndstoneLocation::toEndstone(search_start, request.to_dimension_id);
     endstone::PlayerPortalEvent e(player, from_location, to_location);
     server.getPluginManager().callEvent(e);
-    if (e.isCancelled() || !isAlive()) {
+    if (e.isCancelled() || !e.getTo().isDimensionLoaded() || !isAlive()) {
         return;
     }
 
@@ -280,7 +280,7 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     }
 
     const auto target_id =
-        static_cast<endstone::core::EndstoneDimension &>(to.getDimension()).getHandle().getDimensionId();
+        to.getDimension().cast<endstone::core::EndstoneDimension>()->getHandle().getDimensionId();
     const Vec3 target{to.getX(), to.getY(), to.getZ()};
     if (!finds_exit_portal) {
         if (target_id == request.from_dimension_id) {
