@@ -17,10 +17,12 @@
 #include <atomic>
 #include <chrono>
 #include <functional>
+#include <optional>
 
 #include "endstone/plugin/plugin.h"
 #include "endstone/scheduler/scheduler.h"
 #include "endstone/scheduler/task.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone::core {
 
@@ -32,11 +34,11 @@ public:
     using CreatedAt = std::chrono::time_point<TaskClock>;
 
     EndstoneTask(EndstoneScheduler &scheduler, std::function<void()> task, TaskId id, std::uint64_t period);
-    EndstoneTask(EndstoneScheduler &scheduler, Plugin &plugin, std::function<void()> task, TaskId id,
+    EndstoneTask(EndstoneScheduler &scheduler, const NotNull<Plugin> &plugin, std::function<void()> task, TaskId id,
                  std::uint64_t period);
     ~EndstoneTask() override = default;
     [[nodiscard]] TaskId getTaskId() const override;
-    [[nodiscard]] Plugin *getOwner() const override;
+    [[nodiscard]] NotNull<Plugin> getOwner() const override;
     [[nodiscard]] bool isSync() const override;
     [[nodiscard]] bool isCancelled() const override;
     void cancel() override;
@@ -51,8 +53,10 @@ public:
     void setNextRun(std::uint64_t next_run);
 
 private:
+    friend class EndstoneScheduler;
+
     EndstoneScheduler &scheduler_;
-    Plugin *plugin_{nullptr};
+    std::optional<WeakReference<Plugin>> plugin_;
     std::function<void()> task_;
     TaskId id_;
     CreatedAt created_at_{TaskClock::now()};

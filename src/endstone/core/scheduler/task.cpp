@@ -25,11 +25,11 @@ EndstoneTask::EndstoneTask(EndstoneScheduler &scheduler, std::function<void()> t
 {
 }
 
-EndstoneTask::EndstoneTask(EndstoneScheduler &scheduler, Plugin &plugin, std::function<void()> task, TaskId id,
-                           std::uint64_t period)
+EndstoneTask::EndstoneTask(EndstoneScheduler &scheduler, const NotNull<Plugin> &plugin, std::function<void()> task,
+                           TaskId id, std::uint64_t period)
     : EndstoneTask(scheduler, std::move(task), id, period)
 {
-    plugin_ = &plugin;
+    plugin_.emplace(plugin);
 }
 
 TaskId EndstoneTask::getTaskId() const
@@ -37,9 +37,11 @@ TaskId EndstoneTask::getTaskId() const
     return id_;
 }
 
-Plugin *EndstoneTask::getOwner() const
+NotNull<Plugin> EndstoneTask::getOwner() const
 {
-    return plugin_;
+    const auto owner = plugin_ ? plugin_->get() : Nullable<Plugin>(nullptr);
+    Preconditions::checkState(owner != nullptr, "The plugin that owns this task no longer exists.");
+    return owner.value();
 }
 
 bool EndstoneTask::isSync() const

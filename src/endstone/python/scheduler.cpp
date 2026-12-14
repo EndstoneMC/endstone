@@ -22,16 +22,14 @@ void init_scheduler(py::module &m)
 {
     py::class_<Task, std::shared_ptr<Task>>(m, "Task", "Represents a task being executed by the scheduler")
         .def_property_readonly("task_id", &Task::getTaskId, "Returns the task id.")
-        .def_property_readonly("owner", &Task::getOwner, py::return_value_policy::reference,
-                               "Returns the Plugin that owns the task.")
+        .def_property_readonly("owner", &Task::getOwner, "Returns the Plugin that owns the task.")
         .def_property_readonly("is_sync", &Task::isSync, "Returns true if the task is run by server thread.")
         .def_property_readonly("is_cancelled", &Task::isCancelled, "Returns true if the task has been cancelled.")
         .def("cancel", &Task::cancel, "Attempts to cancel this task.");
 
     py::class_<Scheduler>(m, "Scheduler", "Represents a scheduler that executes various tasks")
         .def("run_task", &Scheduler::runTaskTimer, py::arg("plugin"), py::arg("task"), py::arg("delay") = 0,
-             py::arg("period") = 0, "Returns a task that will be executed synchronously",
-             py::return_value_policy::reference)
+             py::arg("period") = 0, "Returns a task that will be executed synchronously")
         .def("cancel_task", &Scheduler::cancelTask, py::arg("id"), "Removes task from scheduler.")
         .def("cancel_tasks", &Scheduler::cancelTasks, py::arg("plugin"),
              "Removes all tasks associated with a particular plugin from the scheduler.")

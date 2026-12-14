@@ -21,32 +21,30 @@
 namespace endstone::core {
 
 namespace {
-Result<void> validate(const Plugin &plugin, const std::function<void()> &task)
+void validate(const NotNull<Plugin> &plugin, const std::function<void()> &task)
 {
-    ENDSTONE_CHECKF(task, "Plugin {} attempted to register an empty task", plugin.getName());
-    ENDSTONE_CHECKF(plugin.isEnabled(), "Plugin {} attempted to register task while disabled", plugin.getName());
-    return {};
+    Preconditions::checkArgument(static_cast<bool>(task), "Task cannot be empty");
+    Preconditions::checkState(plugin->isEnabled(), "Plugin attempted to register task while disabled");
 }
 }  // namespace
 
 EndstoneScheduler::EndstoneScheduler(Server &server) : server_(server) {}
 
-std::shared_ptr<Task> EndstoneScheduler::runTask(Plugin &plugin, std::function<void()> task)
+NotNull<Task> EndstoneScheduler::runTask(const NotNull<Plugin> &plugin, std::function<void()> task)
 {
     return runTaskLater(plugin, task, 0);
 }
 
-std::shared_ptr<Task> EndstoneScheduler::runTaskLater(Plugin &plugin, std::function<void()> task, std::uint64_t delay)
+NotNull<Task> EndstoneScheduler::runTaskLater(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                              std::uint64_t delay)
 {
     return runTaskTimer(plugin, task, delay, 0);
 }
 
-std::shared_ptr<Task> EndstoneScheduler::runTaskTimer(Plugin &plugin, std::function<void()> task, std::uint64_t delay,
-                                                      std::uint64_t period)
+NotNull<Task> EndstoneScheduler::runTaskTimer(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                              std::uint64_t delay, std::uint64_t period)
 {
-    if (!validate(plugin, task)) {
-        return nullptr;
-    }
+    validate(plugin, task);
 
     auto t = std::make_shared<EndstoneTask>(*this, plugin, task, nextId(), period);
     t->setNextRun(current_tick_.load(std::memory_order_acquire) + delay);
@@ -54,23 +52,21 @@ std::shared_ptr<Task> EndstoneScheduler::runTaskTimer(Plugin &plugin, std::funct
     return t;
 }
 
-std::shared_ptr<Task> EndstoneScheduler::runTaskAsync(Plugin &plugin, std::function<void()> task)
+NotNull<Task> EndstoneScheduler::runTaskAsync(const NotNull<Plugin> &plugin, std::function<void()> task)
 {
     return runTaskLaterAsync(plugin, task, 0);
 }
 
-std::shared_ptr<Task> EndstoneScheduler::runTaskLaterAsync(Plugin &plugin, std::function<void()> task,
-                                                           std::uint64_t delay)
+NotNull<Task> EndstoneScheduler::runTaskLaterAsync(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                                   std::uint64_t delay)
 {
     return runTaskTimerAsync(plugin, task, delay, 0);
 }
 
-std::shared_ptr<Task> EndstoneScheduler::runTaskTimerAsync(Plugin &plugin, std::function<void()> task,
-                                                           std::uint64_t delay, std::uint64_t period)
+NotNull<Task> EndstoneScheduler::runTaskTimerAsync(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                                   std::uint64_t delay, std::uint64_t period)
 {
-    if (!validate(plugin, task)) {
-        return nullptr;
-    }
+    validate(plugin, task);
 
     auto t = std::make_shared<EndstoneAsyncTask>(*this, plugin, task, nextId(), period);
     t->setNextRun(current_tick_.load(std::memory_order_acquire) + delay);
@@ -100,13 +96,13 @@ void EndstoneScheduler::cancelTask(TaskId id)
     has_cancelled_tasks_.store(true, std::memory_order_release);
 }
 
-void EndstoneScheduler::cancelTasks(Plugin &plugin)
+void EndstoneScheduler::cancelTasks(const NotNull<Plugin> &plugin)
 {
     std::vector<std::shared_ptr<EndstoneTask>> cancelling;
     {
         std::lock_guard lock{tasks_mtx_};
         for (auto it = tasks_.begin(); it != tasks_.end();) {
-            if (it->second->getOwner() != &plugin) {
+            if (!it->second->plugin_ || it->second->plugin_->get() != plugin) {
                 ++it;
                 continue;
             }
@@ -159,7 +155,7 @@ std::vector<NotNull<Task>> EndstoneScheduler::getPendingTasks()
     std::vector<NotNull<Task>> pending;
     std::lock_guard lock{tasks_mtx_};
     for (const auto &[id, task] : tasks_) {
-        if (task->isCancelled()) {
+        if (task->isCancelled() || !task->plugin_) {
             continue;
         }
         pending.emplace_back(task);
