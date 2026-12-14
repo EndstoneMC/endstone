@@ -32,6 +32,8 @@ namespace endstone {
  */
 class HandlerList {
 public:
+    using HandlerArray = std::vector<EventHandler>;
+
     /**
      * Create a new handler list and initialize using EventPriority.
      *
@@ -41,7 +43,7 @@ public:
     {
         for (const auto priority : {EventPriority::Lowest, EventPriority::Low, EventPriority::Normal,
                                     EventPriority::High, EventPriority::Highest, EventPriority::Monitor}) {
-            handlerslots_.emplace(priority, std::vector<NotNull<EventHandler>>{});
+            handlerslots_.emplace(priority, HandlerArray{});
         }
     }
 
@@ -49,18 +51,18 @@ public:
      * Register a new handler in this handler list
      *
      * @param handler handler to register
-     * @return the registered handler, or nullptr if it handles a different event
+     * @return whether the handler was registered, false if it handles a different event
      */
-    Nullable<EventHandler> registerHandler(const NotNull<EventHandler> &handler)
+    bool registerHandler(EventHandler handler)
     {
-        if (handler->getEventType() != event_) {
-            return nullptr;
+        if (handler.getEventType() != event_) {
+            return false;
         }
 
         std::lock_guard lock(mtx_);
         handlers_ = nullptr;
-        handlerslots_.at(handler->getPriority()).push_back(handler);
-        return handler;
+        handlerslots_.at(handler.getPriority()).push_back(std::move(handler));
+        return true;
     }
 
     /**
@@ -68,7 +70,7 @@ public:
      *
      * @param handlers handlers to register
      */
-    void registerAll(const std::vector<NotNull<EventHandler>> &handlers)
+    void registerAll(const HandlerArray &handlers)
     {
         for (const auto &handler : handlers) {
             registerHandler(handler);
@@ -81,13 +83,13 @@ public:
      * @param handler handler to remove
      * @return the handlers this list no longer holds, for the caller to release once it holds no lock
      */
-    [[nodiscard]] std::vector<NotNull<EventHandler>> unregister(const NotNull<EventHandler> &handler)
+    [[nodiscard]] HandlerArray unregister(const EventHandler &handler)
     {
-        std::vector<NotNull<EventHandler>> removed;
+        HandlerArray removed;
         std::lock_guard lock(mtx_);
-        auto &list = handlerslots_.at(handler->getPriority());
+        auto &list = handlerslots_.at(handler.getPriority());
         for (auto i = list.begin(); i != list.end(); ++i) {
-            if (i->get() == handler.get()) {
+            if (&*i == &handler) {
                 removed.push_back(std::move(*i));
                 list.erase(i);
                 handlers_ = nullptr;
@@ -103,13 +105,13 @@ public:
      * @param plugin plugin to remove
      * @return the handlers this list no longer holds, for the caller to release once it holds no lock
      */
-    [[nodiscard]] std::vector<NotNull<EventHandler>> unregister(const Plugin &plugin)
+    [[nodiscard]] HandlerArray unregister(const Plugin &plugin)
     {
-        std::vector<NotNull<EventHandler>> removed;
+        HandlerArray removed;
         std::lock_guard lock(mtx_);
         for (auto &[priority, list] : handlerslots_) {
             for (auto i = list.begin(); i != list.end();) {
-                if (&(*i)->getPlugin() == &plugin) {
+                if (&i->getPlugin() == &plugin) {
                     removed.push_back(std::move(*i));
                     i = list.erase(i);
                 }
@@ -133,11 +135,11 @@ public:
         if (handlers_) {
             return;
         }
-        std::vector<NotNull<EventHandler>> entries;
+        HandlerArray entries;
         for (const auto &[priority, list] : handlerslots_) {
             entries.insert(entries.end(), list.begin(), list.end());
         }
-        handlers_ = std::make_shared<const std::vector<NotNull<EventHandler>>>(std::move(entries));
+        handlers_ = std::make_shared<const HandlerArray>(std::move(entries));
     }
 
     /**
@@ -145,7 +147,7 @@ public:
      *
      * @return the array of registered handlers
      */
-    [[nodiscard]] NotNull<const std::vector<NotNull<EventHandler>>> getRegisteredListeners() const
+    [[nodiscard]] NotNull<const HandlerArray> getRegisteredListeners() const
     {
         std::unique_lock lock(mtx_);
         while (!handlers_) {
@@ -153,7 +155,7 @@ public:
             bake();
             lock.lock();
         }
-        return handlers_.get();
+        return handlers_;
     }
 
     /**
@@ -161,12 +163,21 @@ public:
      *
      * @return whether this handler list has any handlers
      */
-    [[nodiscard]] bool hasListeners() const { return !getRegisteredListeners()->empty(); }
+    [[nodiscard]] bool hasListeners() const
+    {
+        std::unique_lock lock(mtx_);
+        while (!handlers_) {
+            lock.unlock();
+            bake();
+            lock.lock();
+        }
+        return !handlers_->empty();
+    }
 
 private:
     mutable std::mutex mtx_;
-    mutable Nullable<const std::vector<NotNull<EventHandler>>> handlers_;
-    std::map<EventPriority, std::vector<NotNull<EventHandler>>> handlerslots_;
+    mutable std::shared_ptr<const HandlerArray> handlers_;
+    std::map<EventPriority, HandlerArray> handlerslots_;
     std::string event_;
 };
 
