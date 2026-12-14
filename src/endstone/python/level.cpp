@@ -27,7 +27,7 @@ Location create_location(Dimension &dimension, float x, float y, float z, float 
 void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level, py::class_<Dimension> &dimension,
                 py::class_<Location> &location)
 {
-    py::class_<Chunk>(m, "Chunk", "Represents a chunk of blocks.")
+    py::class_<Chunk, py::smart_holder>(m, "Chunk", "Represents a chunk of blocks.")
         .def_property_readonly("x", &Chunk::getX, "Gets the X-coordinate of this chunk")
         .def_property_readonly("z", &Chunk::getZ, "Gets the Z-coordinate of this chunk")
         .def_property_readonly("level", &Chunk::getLevel, "Gets the level containing this chunk",
