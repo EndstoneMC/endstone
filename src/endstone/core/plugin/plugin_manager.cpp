@@ -493,7 +493,7 @@ void EndstonePluginManager::disablePlugin(Plugin &plugin)
         plugin.getPluginLoader().disablePlugin(plugin);
         server_.getScheduler().cancelTasks(plugin);
         server_.getServiceManager().unregisterAll(plugin);
-        std::vector<std::shared_ptr<EventHandler>> removed;
+        std::vector<NotNull<EventHandler>> removed;
         {
             std::shared_lock lock(event_handlers_mtx_);
             for (auto &[name, handler] : event_handlers_) {
@@ -547,15 +547,13 @@ void EndstonePluginManager::callEvent(Event &event)
         return;
     }
 
-    std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> handlers;
-    {
-        std::shared_lock lock(event_handlers_mtx_);
-        const auto it = event_handlers_.find(event.getEventName());
-        if (it == event_handlers_.end()) {
-            return;
-        }
-        handlers = it->second.getHandlers();
+    std::shared_lock lock(event_handlers_mtx_);
+    const auto it = event_handlers_.find(event.getEventName());
+    if (it == event_handlers_.end()) {
+        return;
     }
+    const auto handlers = it->second.getRegisteredListeners();
+    lock.unlock();
 
     for (const auto &handler : *handlers) {
         auto &plugin = handler->getPlugin();
@@ -583,7 +581,7 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
     }
 
     const auto handler = std::make_shared<EventHandler>(event, executor, priority, plugin, ignore_cancelled);
-    std::shared_ptr<EventHandler> registered;
+    Nullable<EventHandler> registered;
     {
         std::unique_lock lock(event_handlers_mtx_);
         registered = event_handlers_.emplace(event, event).first->second.registerHandler(handler);
@@ -599,7 +597,7 @@ bool EndstonePluginManager::isEventRegistered(const std::string_view event) cons
 {
     std::shared_lock lock(event_handlers_mtx_);
     const auto it = event_handlers_.find(event);
-    return it != event_handlers_.end() && !it->second.getHandlers()->empty();
+    return it != event_handlers_.end() && it->second.hasListeners();
 }
 
 Permission *EndstonePluginManager::getPermission(std::string name) const
