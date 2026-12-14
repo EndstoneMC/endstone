@@ -20,6 +20,7 @@
 #include "endstone/damage/damage_source.h"
 #include "endstone/event/actor/actor_event.h"
 #include "endstone/event/cancellable.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -53,10 +54,10 @@ public:
      *
      * @return a DamageSource detailing the source of the damage.
      */
-    [[nodiscard]] DamageSource &getDamageSource() const { return *damage_source_; }
+    [[nodiscard]] const NotNull<DamageSource> &getDamageSource() const { return damage_source_; }
 
 private:
-    std::unique_ptr<DamageSource> damage_source_;
+    NotNull<DamageSource> damage_source_;
     float damage_;
 };
 

@@ -31,8 +31,9 @@ public:
 private:
     static std::string_view toEndstone(ActorDamageCause cause);
 
-    const ActorDamageSource &damage_source_;
     std::string_view type_;
+    ActorUniqueID actor_id_;
+    ActorUniqueID damaging_actor_id_;
 };
 
 }  // namespace endstone::core

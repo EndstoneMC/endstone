@@ -82,10 +82,9 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                                                 "Called when an Actor is damaged.")
         .def_property("damage", &ActorDamageEvent::getDamage, &ActorDamageEvent::setDamage,
                       "Gets or sets the amount of damage caused by the event")
-        .def_property_readonly("damage_source", &ActorDamageEvent::getDamageSource, py::return_value_policy::reference,
-                               "Gets the source of damage.");
+        .def_property_readonly("damage_source", &ActorDamageEvent::getDamageSource, "Gets the source of damage.");
     bind_event<ActorDeathEvent, ActorEvent<Mob>>(m, "ActorDeathEvent", "Called when an Actor dies.")
-        .def_property_readonly("damage_source", &ActorDeathEvent::getDamageSource, py::return_value_policy::reference,
+        .def_property_readonly("damage_source", &ActorDeathEvent::getDamageSource,
                                "Gets the source of damage which caused the death.");
     bind_event<PlayerDeathEvent, ActorDeathEvent>(m, "PlayerDeathEvent", "Called when a player dies")
         .def_property_readonly("player", &PlayerDeathEvent::getPlayer, py::return_value_policy::reference,
