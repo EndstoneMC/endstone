@@ -672,7 +672,7 @@ void EndstonePlayer::sendPacket(int packet_id, std::string_view payload) const
 void EndstonePlayer::sendMap(MapView &map)
 {
     if (deferToServerThread([id = map.getId()](EndstonePlayer &player) {
-            if (auto *view = player.server_.getMap(id)) {
+            if (const auto view = player.server_.getMap(id)) {
                 player.sendMap(*view);
             }
         })) {

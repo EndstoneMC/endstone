@@ -61,9 +61,9 @@ public:
      *
      * @note Plugins should check that hasMapView() returns true before calling this method.
      *
-     * @return the map view, or nullptr if the item hasMapView(), but this map does not exist on the server
+     * @return the map view, or an empty handle if the item hasMapView(), but this map does not exist on the server
      */
-    [[nodiscard]] virtual MapView *getMapView() const = 0;
+    [[nodiscard]] virtual Nullable<MapView> getMapView() const = 0;
 
     /**
      * @brief Sets the associated map. This is used to determine what map is displayed.

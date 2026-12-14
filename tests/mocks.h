@@ -33,8 +33,8 @@ public:
     MOCK_METHOD(endstone::Scheduler &, getScheduler, (), (const, override));
     MOCK_METHOD(endstone::ServiceManager &, getServiceManager, (), (const, override));
     MOCK_METHOD(endstone::IRegistry *, _getRegistry, (const std::string &), (const, override));
-    MOCK_METHOD(endstone::MapView *, getMap, (std::int64_t), (const, override));
-    MOCK_METHOD(endstone::MapView &, createMap, (const endstone::Dimension &), (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::MapView>, getMap, (std::int64_t), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::MapView>, createMap, (const endstone::Dimension &), (const, override));
     MOCK_METHOD(endstone::Level *, getLevel, (), (const, override));
     MOCK_METHOD(std::vector<endstone::Player *>, getOnlinePlayers, (), (const, override));
     MOCK_METHOD(int, getMaxPlayers, (), (const, override));

@@ -419,9 +419,9 @@ public:
      *
      * @param id the id of the map to get
      *
-     * @return a map view if it exists, or null otherwise
+     * @return a map view if it exists, or an empty handle otherwise
      */
-    [[nodiscard]] virtual MapView *getMap(std::int64_t id) const = 0;
+    [[nodiscard]] virtual Nullable<MapView> getMap(std::int64_t id) const = 0;
 
     /**
      * @brief Create a new map with an automatically assigned ID.
@@ -430,7 +430,7 @@ public:
      *
      * @return a newly created map view
      */
-    [[nodiscard]] virtual MapView &createMap(const Dimension &dimension) const = 0;
+    [[nodiscard]] virtual NotNull<MapView> createMap(const Dimension &dimension) const = 0;
 
     /**
      * @brief Used for all administrative messages, such as an operator using a command.

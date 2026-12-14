@@ -293,7 +293,7 @@ class MapMeta(ItemMeta):
         """
 
     @property
-    def map_view(self) -> MapView:
+    def map_view(self) -> MapView | None:
         """
         Gets or sets the map view that is associated with this map item.
         """

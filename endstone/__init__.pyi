@@ -323,7 +323,7 @@ class Server:
         Gets the IP ban list.
         """
 
-    def get_map(self, id: int) -> MapView:
+    def get_map(self, id: int) -> MapView | None:
         """
         Gets the map from the given map ID.
         """

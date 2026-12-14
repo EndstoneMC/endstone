@@ -357,7 +357,7 @@ void EndstoneServer::setLevel(::Level &level)
                                   // The map origin isn't initialized yet at this point.
                                   // Defer the event to the next tick to ensure all data is fully set.
                                   getEndstoneScheduler().runTask([this, id = map_data.getMapId().raw_id]() {
-                                      if (auto *map = getMap(id)) {
+                                      if (const auto map = getMap(id)) {
                                           MapInitializeEvent e{*map};
                                           getPluginManager().callEvent(e);
                                       }
@@ -918,7 +918,7 @@ IRegistry *EndstoneServer::_getRegistry(const std::string &type) const
     return it->second.get();
 }
 
-MapView *EndstoneServer::getMap(std::int64_t id) const
+Nullable<MapView> EndstoneServer::getMap(std::int64_t id) const
 {
     if (!level_) {
         return nullptr;
@@ -927,10 +927,10 @@ MapView *EndstoneServer::getMap(std::int64_t id) const
     if (!saved_data) {
         return nullptr;
     }
-    return &saved_data->getMapView();
+    return saved_data->getMapView();
 }
 
-MapView &EndstoneServer::createMap(const Dimension &dimension) const
+NotNull<MapView> EndstoneServer::createMap(const Dimension &dimension) const
 {
     auto &dim = static_cast<const EndstoneDimension &>(dimension).getHandle();
     auto &level = dim.getLevel();

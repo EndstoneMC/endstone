@@ -82,7 +82,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def_property("map_id", &MapMeta::getMapId, &MapMeta::setMapId,
                       "Gets or sets the map ID. This is used to determine what map is displayed.")
         .def_property_readonly("has_map_view", &MapMeta::hasMapView, "Checks for existence of an associated map.")
-        .def_property("map_view", &MapMeta::getMapView, &MapMeta::setMapView, py::return_value_policy::reference,
+        .def_property("map_view", &MapMeta::getMapView, &MapMeta::setMapView,
                       "Gets or sets the map view that is associated with this map item.");
 
     py::class_<ItemFactory>(m, "ItemFactory")

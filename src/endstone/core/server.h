@@ -139,8 +139,8 @@ public:
     [[nodiscard]] IpBanList &getIpBanList() const override;
     [[nodiscard]] ServiceManager &getServiceManager() const override;
     [[nodiscard]] IRegistry *_getRegistry(const std::string &type) const override;
-    [[nodiscard]] MapView *getMap(std::int64_t id) const override;
-    [[nodiscard]] MapView &createMap(const Dimension &dimension) const override;
+    [[nodiscard]] Nullable<MapView> getMap(std::int64_t id) const override;
+    [[nodiscard]] NotNull<MapView> createMap(const Dimension &dimension) const override;
 
     [[nodiscard]] EndstoneScoreboard &getPlayerBoard(const EndstonePlayer &player) const;
     void setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboard);

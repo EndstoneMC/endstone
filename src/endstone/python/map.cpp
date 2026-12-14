@@ -74,7 +74,7 @@ void init_map(py::module_ &m)
         .def_property("caption", &MapCursor::getCaption, &MapCursor::setCaption,
                       "Get or set the caption on this cursor.");
 
-    auto view = py::class_<MapView>(m, "MapView", "Represents a map item.");
+    auto view = py::class_<MapView, py::smart_holder>(m, "MapView", "Represents a map item.");
 
     py::class_<MapCanvas>(m, "MapCanvas",
                           "Represents a canvas for drawing to a map. Each canvas is associated with a specific "
