@@ -25,6 +25,7 @@
 using endstone::NotNull;
 using endstone::Nullable;
 using endstone::Object;
+using endstone::WeakReference;
 
 namespace {
 struct Base {
@@ -388,4 +389,110 @@ TEST(PointersTest, OrderingFollowsSharedPtr)
     EXPECT_EQ(nullable_b > not_null_a, b > a);
     EXPECT_TRUE(not_null_a <= nullable_a);
     EXPECT_TRUE(nullable_a >= not_null_a);
+}
+
+TEST(WeakReferenceTest, ReferenceToOwnedObjectDoesNotShareOwnership)
+{
+    auto circle = std::make_shared<Circle>();
+    const WeakReference<Shape> shape = *circle;
+    EXPECT_EQ(circle.use_count(), 1);
+    EXPECT_EQ(shape.get().get(), circle);
+    const WeakReference<Circle> same = *circle;
+    EXPECT_EQ(same.get()->tag, 7);
+}
+
+TEST(WeakReferenceTest, ReferenceToObjectOwnedWithCustomDeleter)
+{
+    bool deleted = false;
+    {
+        std::shared_ptr<Shape> owner(new Square, [&deleted](const Shape *p) {
+            deleted = true;
+            delete p;
+        });
+        const WeakReference<Square> square(static_cast<Square &>(*owner));
+        EXPECT_EQ(square.get().get(), owner);
+        EXPECT_EQ(owner.use_count(), 1);
+    }
+    EXPECT_TRUE(deleted);
+}
+
+TEST(WeakReferenceTest, ReferenceToUnownedObjectThrowsBadWeakPtr)
+{
+    Square square;
+    EXPECT_THROW(WeakReference<Shape>{square}, std::bad_weak_ptr);
+}
+
+TEST(WeakReferenceTest, ConstructionFromNotNullAndDerivedNotNull)
+{
+    auto square = std::make_shared<Square>();
+    const NotNull<Square> handle(square);
+    const WeakReference<Square> same = handle;
+    EXPECT_EQ(same.get().get(), square);
+    const WeakReference<Shape> base = handle;
+    EXPECT_EQ(base.get().get(), square);
+    EXPECT_EQ(square.use_count(), 2);
+}
+
+TEST(WeakReferenceTest, ConstructionFromNullableIsExplicitAndRejectsEmpty)
+{
+    static_assert(!std::is_convertible_v<Nullable<Base>, WeakReference<Base>>);
+    static_assert(std::is_constructible_v<WeakReference<Base>, const Nullable<Base> &>);
+
+    auto ptr = std::make_shared<Base>();
+    const WeakReference<Base> filled{Nullable<Base>(ptr)};
+    EXPECT_EQ(filled.get().get(), ptr);
+    EXPECT_THROW(WeakReference<Base>{Nullable<Base>{}}, std::invalid_argument);
+}
+
+TEST(WeakReferenceTest, CopyKeepsItsTarget)
+{
+    auto square = std::make_shared<Square>();
+    const WeakReference<Square> first = *square;
+    const WeakReference<Square> second = first;
+    EXPECT_EQ(first.get().get(), second.get().get());
+    EXPECT_EQ(square.use_count(), 1);
+}
+
+TEST(WeakReferenceTest, GetReturnsTheObjectWhileAnOwnerLives)
+{
+    auto square = std::make_shared<Square>();
+    const WeakReference<Square> ref = *square;
+    EXPECT_FALSE(ref.expired());
+    EXPECT_TRUE(static_cast<bool>(ref.get()));
+    EXPECT_EQ(ref.get().get(), square);
+}
+
+TEST(WeakReferenceTest, GetIsEmptyAndExpiredAfterTheLastOwnerDrops)
+{
+    auto square = std::make_shared<Square>();
+    const WeakReference<Square> ref = *square;
+    {
+        const auto held = ref.get();
+        square.reset();
+        EXPECT_FALSE(ref.expired());
+        EXPECT_TRUE(static_cast<bool>(held));
+    }
+    EXPECT_TRUE(ref.expired());
+    EXPECT_FALSE(static_cast<bool>(ref.get()));
+}
+
+TEST(WeakReferenceTest, HoldingOneDoesNotChangeUseCount)
+{
+    auto square = std::make_shared<Square>();
+    {
+        const WeakReference<Square> a = *square;
+        const WeakReference<Shape> b = *square;
+        const WeakReference<Square> c = a;
+        EXPECT_EQ(square.use_count(), 1);
+    }
+    EXPECT_EQ(square.use_count(), 1);
+}
+
+TEST(WeakReferenceTest, ConstReferenceGivesConstReference)
+{
+    auto square = std::make_shared<Square>();
+    const Square &ref = *square;
+    const WeakReference<const Shape> shape = ref;
+    EXPECT_EQ(shape.get().get(), square);
+    static_assert(!std::is_constructible_v<WeakReference<Shape>, const Square &>);
 }
