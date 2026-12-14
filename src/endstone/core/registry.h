@@ -48,7 +48,7 @@ public:
     void forEach(std::function<bool(const E &)> func) const override
     {
         for (const auto &identifier : identifiers()) {
-            if (!func(*getOrThrow(identifier))) {
+            if (!func(*this->getOrThrow(identifier))) {
                 break;
             }
         }
