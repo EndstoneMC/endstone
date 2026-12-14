@@ -26,6 +26,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -70,7 +71,16 @@ public:
 
     void unsetPermission(Permission &perm) { unsetPermission(perm.getName()); }
 
-    bool remove() { return permissible_.removeAttachment(*this); }
+    bool remove()
+    {
+        try {
+            permissible_.removeAttachment(*this);
+            return true;
+        }
+        catch (const std::invalid_argument &) {
+            return false;
+        }
+    }
 
 private:
     PermissionRemovedExecutor removed_;

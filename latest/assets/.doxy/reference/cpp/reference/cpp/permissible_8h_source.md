@@ -59,7 +59,7 @@ public:
 
     virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
 
-    virtual bool removeAttachment(const NotNull<PermissionAttachment> &attachment) = 0;
+    virtual void removeAttachment(const NotNull<PermissionAttachment> &attachment) = 0;
 
     virtual void recalculatePermissions() = 0;
 

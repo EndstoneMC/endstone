@@ -316,7 +316,7 @@
       <member refid="classendstone_1_1Actor_1a5b744893654143e1d8a1f03b1d3cc459" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>isValid</name></member>
       <member refid="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>recalculatePermissions</name></member>
       <member refid="classendstone_1_1Actor_1a896dcb16d037d3591b0d39480521a193" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>remove</name></member>
-      <member refid="classendstone_1_1Permissible_1ac8dad41fb93f88e0688ca4557884dd38" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>removeAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1ae37664b7432df0193daa60c88e9a16eb" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>removeAttachment</name></member>
       <member refid="classendstone_1_1Actor_1a6f068c4612aa487ba76d3a4c3e3b1033" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>removeScoreboardTag</name></member>
       <member refid="classendstone_1_1CommandSender_1a25f6e7b7397652fd14cb57bc994b00eb" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>sendErrorMessage</name></member>
       <member refid="classendstone_1_1CommandSender_1ab61032bb4ef9bb659a21c69616e2567c" prot="public" virt="non-virtual"><scope>endstone::Item</scope><name>sendErrorMessage</name></member>

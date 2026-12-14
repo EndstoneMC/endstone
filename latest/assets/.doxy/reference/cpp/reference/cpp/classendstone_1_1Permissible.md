@@ -84,7 +84,7 @@ Inherited by the following classes: [endstone::CommandSender](classendstone_1_1C
 | virtual bool | [**isPermissionSet**](#function-ispermissionset-12) (std::string name) const = 0<br>_Checks if this object contains an override for the specified permission, by fully qualified name._  |
 | virtual bool | [**isPermissionSet**](#function-ispermissionset-22) (const [**Permission**](classendstone_1_1Permission.md) & perm) const = 0<br>_Checks if this object contains an override for the specified_ [_**Permission**_](classendstone_1_1Permission.md) _._ |
 | virtual void | [**recalculatePermissions**](#function-recalculatepermissions) () = 0<br>_Recalculates the permissions for this object, if the attachments have changed values. This should very rarely need to be called from a plugin._  |
-| virtual bool | [**removeAttachment**](#function-removeattachment) (const NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment) = 0<br>_Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._ |
+| virtual void | [**removeAttachment**](#function-removeattachment) (const NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment) = 0<br>_Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._ |
 | virtual  | [**~Permissible**](#function-permissible) () = default<br> |
 
 
@@ -469,7 +469,7 @@ virtual void endstone::Permissible::recalculatePermissions () = 0
 
 _Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._
 ```C++
-virtual bool endstone::Permissible::removeAttachment (
+virtual void endstone::Permissible::removeAttachment (
     const NotNull< PermissionAttachment > & attachment
 ) = 0
 ```
@@ -485,10 +485,10 @@ virtual bool endstone::Permissible::removeAttachment (
 
 
 
-**Returns:**
+**Exception:**
 
-true if the specified attachment was removed successfully, false when it isn't part of this object 
 
+* `std::invalid_argument` if the attachment is not part of this object 
 
 
 

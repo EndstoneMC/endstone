@@ -111,18 +111,18 @@
         <name>getMapView</name>
         <qualifiedname>endstone::MapMeta::getMapView</qualifiedname>
         <briefdescription>
-<para>Gets the map view associated with this map item. </para>
+<para>Gets the map view that is associated with this map item. </para>
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="note"><para>Plugins should check that <ref refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kindref="member">hasMapView()</ref> returns true before calling this method.</para>
 </simplesect>
-<simplesect kind="return"><para>the map view, or an empty handle if the item <ref refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kindref="member">hasMapView()</ref>, but this map does not exist on the server </para>
+<simplesect kind="return"><para>the map view, or an empty handle if the item has no map view, or if the item <ref refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kindref="member">hasMapView()</ref>, but this map does not exist on the server </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/meta/map_meta.h" line="66" column="23"/>
+        <location file="include/endstone/inventory/meta/map_meta.h" line="67" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1MapMeta_1a3d972f8961820d35330b7874bb2b7116" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -151,7 +151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/meta/map_meta.h" line="73" column="18"/>
+        <location file="include/endstone/inventory/meta/map_meta.h" line="74" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -183,7 +183,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/inventory/meta/map_meta.h" line="26" column="1" bodyfile="include/endstone/inventory/meta/map_meta.h" bodystart="26" bodyend="74"/>
+    <location file="include/endstone/inventory/meta/map_meta.h" line="26" column="1" bodyfile="include/endstone/inventory/meta/map_meta.h" bodystart="26" bodyend="75"/>
     <listofallmembers>
       <member refid="classendstone_1_1ItemMeta_1ac1ee49d00e1cdd56816e0e775bff4241" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>addEnchant</name></member>
       <member refid="classendstone_1_1ItemMeta_1af179bd7b745731e3d0f1e66828e45149" prot="public" virt="non-virtual"><scope>endstone::MapMeta</scope><name>as</name></member>

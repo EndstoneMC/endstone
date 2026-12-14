@@ -273,13 +273,13 @@
         </inbodydescription>
         <location file="include/endstone/permissions/permissible.h" line="100" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1ac8dad41fb93f88e0688ca4557884dd38" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>bool</type>
-        <definition>virtual bool endstone::Permissible::removeAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1ae37664b7432df0193daa60c88e9a16eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void endstone::Permissible::removeAttachment</definition>
         <argsstring>(const NotNull&lt; PermissionAttachment &gt; &amp;attachment)=0</argsstring>
         <name>removeAttachment</name>
         <qualifiedname>endstone::Permissible::removeAttachment</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a21ad12bb1cd337577acb58c0baaa703d">removeAttachment</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a39eb753513fc2ccb27c17ef36c206974">removeAttachment</reimplementedby>
         <param>
           <type>const NotNull&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt; &amp;</type>
           <declname>attachment</declname>
@@ -297,8 +297,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>true if the specified attachment was removed successfully, false when it isn&apos;t part of this object </para>
-</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the attachment is not part of this object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
@@ -459,7 +466,7 @@
       <member refid="classendstone_1_1Permissible_1ae625f98f57116c559dc35a6cfce960d9" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>isPermissionSet</name></member>
       <member refid="classendstone_1_1Permissible_1af40d6121208b293a05abf56c47792995" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>isPermissionSet</name></member>
       <member refid="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>recalculatePermissions</name></member>
-      <member refid="classendstone_1_1Permissible_1ac8dad41fb93f88e0688ca4557884dd38" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>removeAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1ae37664b7432df0193daa60c88e9a16eb" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>removeAttachment</name></member>
       <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Permissible</scope><name>~Object</name></member>
       <member refid="classendstone_1_1Permissible_1afd630275e217c42932d29208712fe438" prot="public" virt="virtual"><scope>endstone::Permissible</scope><name>~Permissible</name></member>
     </listofallmembers>

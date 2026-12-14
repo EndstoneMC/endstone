@@ -86,7 +86,7 @@ See [endstone::ItemMeta](classendstone_1_1ItemMeta.md)
 | Type | Name |
 | ---: | :--- |
 | virtual MapId | [**getMapId**](#function-getmapid) () const = 0<br>_Gets the map ID that is set. This is used to determine what map is displayed._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**getMapView**](#function-getmapview) () const = 0<br>_Gets the map view associated with this map item._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**getMapView**](#function-getmapview) () const = 0<br>_Gets the map view that is associated with this map item._  |
 | virtual bool | [**hasMapId**](#function-hasmapid) () const = 0<br>_Checks for existence of a map ID number._  |
 | virtual bool | [**hasMapView**](#function-hasmapview) () const = 0<br>_Checks for existence of an associated map._  |
 | virtual void | [**setMapId**](#function-setmapid) (MapId id) = 0<br>_Sets the map ID. This is used to determine what map is displayed._  |
@@ -228,7 +228,7 @@ the map ID that is set
 
 ### function getMapView 
 
-_Gets the map view associated with this map item._ 
+_Gets the map view that is associated with this map item._ 
 ```C++
 virtual Nullable < MapView > endstone::MapMeta::getMapView () const = 0
 ```
@@ -246,7 +246,7 @@ Plugins should check that [**hasMapView()**](classendstone_1_1MapMeta.md#functio
 
 **Returns:**
 
-the map view, or an empty handle if the item [**hasMapView()**](classendstone_1_1MapMeta.md#function-hasmapview), but this map does not exist on the server 
+the map view, or an empty handle if the item has no map view, or if the item [**hasMapView()**](classendstone_1_1MapMeta.md#function-hasmapview), but this map does not exist on the server 
 
 
 
