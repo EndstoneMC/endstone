@@ -68,9 +68,9 @@ class Permissible:
         """
 
     @typing.overload
-    def add_attachment(self, plugin: Plugin, name: str, value: bool) -> PermissionAttachment | None: ...
+    def add_attachment(self, plugin: Plugin, name: str, value: bool) -> PermissionAttachment: ...
     @typing.overload
-    def add_attachment(self, plugin: Plugin) -> PermissionAttachment | None:
+    def add_attachment(self, plugin: Plugin) -> PermissionAttachment:
         """
         Adds a new PermissionAttachment.
         """

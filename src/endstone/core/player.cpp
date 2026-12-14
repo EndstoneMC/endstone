@@ -98,12 +98,12 @@ bool EndstonePlayer::hasPermission(const Permission &perm) const
     return perm_->hasPermission(perm);
 }
 
-Nullable<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin, const std::string &name, bool value)
+NotNull<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin, const std::string &name, bool value)
 {
     return perm_->addAttachment(plugin, name, value);
 }
 
-Nullable<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin)
+NotNull<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin)
 {
     return perm_->addAttachment(plugin);
 }

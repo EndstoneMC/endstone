@@ -79,12 +79,12 @@ public:
         return ActorPermissibleBase::get().hasPermission(perm);
     }
 
-    Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override
+    NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override
     {
         return ActorPermissibleBase::get().addAttachment(plugin, name, value);
     }
 
-    Nullable<PermissionAttachment> addAttachment(Plugin &plugin) override
+    NotNull<PermissionAttachment> addAttachment(Plugin &plugin) override
     {
         return ActorPermissibleBase::get().addAttachment(plugin);
     }

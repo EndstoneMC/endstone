@@ -118,28 +118,17 @@ bool PermissibleBase::hasPermission(PermissionDefault default_value, PermissionL
     }
 }
 
-Nullable<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin, const std::string &name, bool value)
+NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin, const std::string &name, bool value)
 {
-    if (name.empty()) {
-        plugin.getLogger().error("Could not add PermissionAttachment: Permission name cannot be empty");
-        return nullptr;
-    }
-
-    auto result = addAttachment(plugin);
-    if (result) {
-        result->setPermission(name, value);
-        recalculatePermissions();
-    }
-
+    const auto result = addAttachment(plugin);
+    result->setPermission(name, value);
+    recalculatePermissions();
     return result;
 }
 
-Nullable<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin)
+NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin)
 {
-    if (!plugin.isEnabled()) {
-        plugin.getLogger().error("Could not add PermissionAttachment: Plugin is disabled");
-        return nullptr;
-    }
+    Preconditions::checkArgument(plugin.isEnabled(), "Plugin {} is disabled", plugin.getDescription().getFullName());
 
     const auto result = std::make_shared<PermissionAttachment>(plugin, parent_);
     {

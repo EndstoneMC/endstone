@@ -82,20 +82,22 @@ public:
     /**
      * @brief Adds a new PermissionAttachment with a single permission by name and value
      *
-     * @param plugin Plugin responsible for this attachment, may not be null or disabled
+     * @param plugin Plugin responsible for this attachment, may not be disabled
      * @param name Name of the permission to attach
      * @param value Value of the permission
-     * @return The PermissionAttachment that was just created, or nullptr if it could not be added
+     * @return The PermissionAttachment that was just created
+     * @throws std::invalid_argument if the plugin is disabled
      */
-    virtual Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
+    virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
 
     /**
      * @brief Adds a new empty PermissionAttachment to this object
      *
-     * @param plugin Plugin responsible for this attachment, may not be null or disabled
-     * @return The PermissionAttachment that was just created, or nullptr if it could not be added
+     * @param plugin Plugin responsible for this attachment, may not be disabled
+     * @return The PermissionAttachment that was just created
+     * @throws std::invalid_argument if the plugin is disabled
      */
-    virtual Nullable<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
+    virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
 
     /**
      * @brief Removes the given PermissionAttachment from this object
