@@ -41,8 +41,10 @@ protected:
     std::shared_ptr<Service> medium_priority_service_;
     std::shared_ptr<Service> low_priority_service_;
 
-    MockPlugin plugin1;
-    MockPlugin plugin2;
+    std::shared_ptr<MockPlugin> plugin1_owner_ = std::make_shared<MockPlugin>();
+    std::shared_ptr<MockPlugin> plugin2_owner_ = std::make_shared<MockPlugin>();
+    MockPlugin &plugin1 = *plugin1_owner_;
+    MockPlugin &plugin2 = *plugin2_owner_;
 
     void SetUp() override
     {
@@ -74,7 +76,7 @@ TEST_F(EndstoneServiceManagerTest, UnregisterService)
 {
     service_manager_.registerService("TestService", high_priority_service_, plugin1, ServicePriority::High);
     service_manager_.registerService("TestService", medium_priority_service_, plugin1, ServicePriority::Normal);
-    service_manager_.unregister("TestService", *high_priority_service_);
+    service_manager_.unregister("TestService", high_priority_service_);
     auto service = service_manager_.get("TestService");
     ASSERT_EQ(service, medium_priority_service_);
 }
@@ -114,18 +116,39 @@ TEST_F(EndstoneServiceManagerTest, PrioritiesSortedCorrectly)
     auto service = service_manager_.get("TestService");
     ASSERT_EQ(service, high_priority_service_);
 
-    service_manager_.unregister("TestService", *high_priority_service_);
+    service_manager_.unregister("TestService", high_priority_service_);
     service = service_manager_.get("TestService");
     ASSERT_EQ(service, medium_priority_service_);
 
-    service_manager_.unregister("TestService", *medium_priority_service_);
+    service_manager_.unregister("TestService", medium_priority_service_);
     service = service_manager_.get("TestService");
     ASSERT_EQ(service, low_priority_service_);
 }
 
 TEST_F(EndstoneServiceManagerTest, UnregisterNonExistentService)
 {
-    service_manager_.unregister("NonExistentService", *low_priority_service_);
+    service_manager_.unregister("NonExistentService", low_priority_service_);
     auto service = service_manager_.get("NonExistentService");
     ASSERT_EQ(service, nullptr);
+}
+
+TEST_F(EndstoneServiceManagerTest, RegisterNullProviderThrows)
+{
+    EXPECT_THROW(
+        service_manager_.registerService("TestService", std::shared_ptr<Service>{}, plugin1, ServicePriority::High),
+        std::invalid_argument);
+}
+
+TEST_F(EndstoneServiceManagerTest, RegistrationDoesNotOwnPlugin)
+{
+    service_manager_.registerService("TestService", high_priority_service_, plugin1, ServicePriority::High);
+    EXPECT_EQ(plugin1_owner_.use_count(), 1);
+}
+
+TEST_F(EndstoneServiceManagerTest, PluginThatIsAlsoServiceConvertsToHandle)
+{
+    class PluginService : public MockPlugin, public Service {};
+    auto plugin_service = std::make_shared<PluginService>();
+    EXPECT_NO_THROW(service_manager_.registerService("TestService", std::shared_ptr<Service>(plugin_service),
+                                                     *plugin_service, ServicePriority::High));
 }

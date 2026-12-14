@@ -14,12 +14,12 @@
 
 #pragma once
 
-#include <memory>
 #include <string>
 #include <utility>
 
 #include "endstone/plugin/service.h"
 #include "endstone/plugin/service_priority.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -43,7 +43,7 @@ public:
      * @param plugin plugin associated with the service
      * @param priority priority of the provider
      */
-    virtual void registerService(std::string name, std::shared_ptr<Service> provider, const Plugin &plugin,
+    virtual void registerService(std::string name, const NotNull<Service> &provider, const NotNull<Plugin> &plugin,
                                  ServicePriority priority) = 0;
 
     /**
@@ -51,7 +51,7 @@ public:
      *
      * @param plugin The plugin
      */
-    virtual void unregisterAll(const Plugin &plugin) = 0;
+    virtual void unregisterAll(const NotNull<Plugin> &plugin) = 0;
 
     /**
      * @brief Unregister a particular provider for a particular service.
@@ -59,28 +59,28 @@ public:
      * @param name The service name
      * @param provider The service provider implementation
      */
-    virtual void unregister(std::string name, const Service &provider) = 0;
+    virtual void unregister(std::string name, const NotNull<Service> &provider) = 0;
 
     /**
      * @brief Unregister a particular provider.
      *
      * @param provider The service provider implementation
      */
-    virtual void unregister(const Service &provider) = 0;
+    virtual void unregister(const NotNull<Service> &provider) = 0;
 
     /**
-     * @brief Queries for a provider. This may return null if no provider has been registered for a service. The highest
-     * priority provider is returned.
+     * @brief Queries for a provider. This may return an empty handle if no provider has been registered for a service.
+     * The highest priority provider is returned.
      *
      * @param name The service name
-     * @return provider or null
+     * @return provider or an empty handle
      */
-    virtual std::shared_ptr<Service> get(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Service> get(std::string name) const = 0;
 
     template <typename T>
-    std::shared_ptr<T> load(std::string name) const
+    [[nodiscard]] Nullable<T> load(std::string name) const
     {
-        return std::static_pointer_cast<T>(get(std::move(name)));
+        return get(std::move(name)).template cast<T>();
     }
 };
 }  // namespace endstone

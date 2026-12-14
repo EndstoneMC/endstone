@@ -280,10 +280,10 @@ void init_plugin(py::module &m)
              py::arg("priority"), "Register a provider of a service.", py::keep_alive<1, 3>())
         .def("unregister_all", &ServiceManager::unregisterAll, py::arg("plugin"),
              "Unregister all the services registered by a particular plugin.")
-        .def("unregister", py::overload_cast<std::string, const Service &>(&ServiceManager::unregister),
+        .def("unregister", py::overload_cast<std::string, const NotNull<Service> &>(&ServiceManager::unregister),
              py::arg("name"), py::arg("provider"), "Unregister a particular provider for a particular service.")
-        .def("unregister", py::overload_cast<const Service &>(&ServiceManager::unregister), py::arg("provider"),
-             "Unregister a particular provider.")
+        .def("unregister", py::overload_cast<const NotNull<Service> &>(&ServiceManager::unregister),
+             py::arg("provider"), "Unregister a particular provider.")
         .def("load", &ServiceManager::get, py::arg("name"));
 }
 
