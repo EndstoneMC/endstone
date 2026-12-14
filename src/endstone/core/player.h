@@ -29,6 +29,7 @@
 #include "endstone/core/inventory/player_inventory.h"
 #include "endstone/core/util/uuid.h"
 #include "endstone/player.h"
+#include "endstone/util/pointers.h"
 #include "permissions/permissible_base.h"
 
 class Packet;
@@ -148,8 +149,8 @@ private:
     std::string xuid_;
     SocketAddress address_;  // Cached, the connection is gone by the time we disconnect
     std::shared_ptr<PermissibleBase> perm_;
-    std::unique_ptr<EndstonePlayerInventory> inventory_;
-    std::unique_ptr<EndstoneInventory> ender_chest_;
+    NotNull<EndstonePlayerInventory> inventory_;
+    NotNull<EndstoneInventory> ender_chest_;
     std::string locale_ = "en_US";
     std::string device_os_ = "Unknown";
     std::string device_id_;
