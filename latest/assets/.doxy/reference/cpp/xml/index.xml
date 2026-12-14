@@ -1498,6 +1498,7 @@
   <compound refid="classendstone_1_1Object" kind="class"><name>endstone::Object</name>
     <member refid="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" kind="friend"><name>NotNull</name></member>
     <member refid="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" kind="friend"><name>Nullable</name></member>
+    <member refid="classendstone_1_1Object_1a473e1e1c7767168a649124186f2ad03c" kind="friend"><name>WeakReference</name></member>
     <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" kind="function"><name>~Object</name></member>
   </compound>
   <compound refid="classendstone_1_1Objective" kind="class"><name>endstone::Objective</name>

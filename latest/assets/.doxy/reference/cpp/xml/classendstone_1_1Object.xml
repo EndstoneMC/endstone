@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="37" column="18" bodyfile="include/endstone/object.h" bodystart="37" bodyend="-1"/>
+        <location file="include/endstone/object.h" line="39" column="18" bodyfile="include/endstone/object.h" bodystart="39" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -52,7 +52,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="39" column="18" bodyfile="include/endstone/object.h" bodystart="39" bodyend="-1"/>
+        <location file="include/endstone/object.h" line="41" column="18" bodyfile="include/endstone/object.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classendstone_1_1Object_1a473e1e1c7767168a649124186f2ad03c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class WeakReference</definition>
+        <argsstring></argsstring>
+        <name>WeakReference</name>
+        <qualifiedname>endstone::Object::WeakReference</qualifiedname>
+        <param>
+          <type>WeakReference</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="43" column="18" bodyfile="include/endstone/object.h" bodystart="43" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -68,7 +90,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="31" column="13"/>
+        <location file="include/endstone/object.h" line="33" column="13"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -176,10 +198,11 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/object.h" line="29" column="1" bodyfile="include/endstone/object.h" bodystart="29" bodyend="40"/>
+    <location file="include/endstone/object.h" line="31" column="1" bodyfile="include/endstone/object.h" bodystart="31" bodyend="44"/>
     <listofallmembers>
       <member refid="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>Nullable</name></member>
+      <member refid="classendstone_1_1Object_1a473e1e1c7767168a649124186f2ad03c" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>WeakReference</name></member>
       <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Object</scope><name>~Object</name></member>
     </listofallmembers>
   </compounddef>

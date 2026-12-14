@@ -32,6 +32,8 @@ template <class T>
 class NotNull;
 template <class T>
 class Nullable;
+template <class T>
+class WeakReference;
 
 class Object : public std::enable_shared_from_this<Object> {
 public:
@@ -44,6 +46,8 @@ private:
     friend class NotNull;
     template <class T>
     friend class Nullable;
+    template <class T>
+    friend class WeakReference;
 };
 
 }  // namespace endstone

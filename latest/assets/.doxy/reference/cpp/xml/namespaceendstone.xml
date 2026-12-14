@@ -141,6 +141,7 @@
     <innerclass refid="classendstone_1_1ListTag" prot="public">endstone::ListTag</innerclass>
     <innerclass refid="classendstone_1_1NotNull" prot="public">endstone::NotNull</innerclass>
     <innerclass refid="classendstone_1_1Nullable" prot="public">endstone::Nullable</innerclass>
+    <innerclass refid="classendstone_1_1WeakReference" prot="public">endstone::WeakReference</innerclass>
     <innerclass refid="classendstone_1_1Object" prot="public">endstone::Object</innerclass>
     <innerclass refid="classendstone_1_1OfflinePlayer" prot="public">endstone::OfflinePlayer</innerclass>
     <innerclass refid="classendstone_1_1Permissible" prot="public">endstone::Permissible</innerclass>
@@ -168,7 +169,6 @@
     <innerclass refid="classendstone_1_1Color" prot="public">endstone::Color</innerclass>
     <innerclass refid="classendstone_1_1Colors" prot="public">endstone::Colors</innerclass>
     <innerclass refid="classendstone_1_1Image" prot="public">endstone::Image</innerclass>
-    <innerclass refid="classendstone_1_1WeakReference" prot="public">endstone::WeakReference</innerclass>
     <innerclass refid="classendstone_1_1SocketAddress" prot="public">endstone::SocketAddress</innerclass>
     <innerclass refid="classendstone_1_1UUID" prot="public">endstone::UUID</innerclass>
     <innerclass refid="classendstone_1_1Vector" prot="public">endstone::Vector</innerclass>
