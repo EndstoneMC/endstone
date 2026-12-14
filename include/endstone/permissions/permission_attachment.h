@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -119,7 +120,16 @@ public:
      *
      * @return true if the permissible was removed successfully, false if it did not exist
      */
-    bool remove() { return permissible_.removeAttachment(*this); }
+    bool remove()
+    {
+        try {
+            permissible_.removeAttachment(*this);
+            return true;
+        }
+        catch (const std::invalid_argument &) {
+            return false;
+        }
+    }
 
 private:
     PermissionRemovedExecutor removed_;

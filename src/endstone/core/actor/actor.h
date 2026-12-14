@@ -89,9 +89,9 @@ public:
         return ActorPermissibleBase::get().addAttachment(plugin);
     }
 
-    bool removeAttachment(const NotNull<PermissionAttachment> &attachment) override
+    void removeAttachment(const NotNull<PermissionAttachment> &attachment) override
     {
-        return ActorPermissibleBase::get().removeAttachment(attachment);
+        ActorPermissibleBase::get().removeAttachment(attachment);
     }
 
     void recalculatePermissions() override { ActorPermissibleBase::get().recalculatePermissions(); }

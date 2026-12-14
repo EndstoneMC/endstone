@@ -108,9 +108,9 @@ NotNull<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin)
     return perm_->addAttachment(plugin);
 }
 
-bool EndstonePlayer::removeAttachment(const NotNull<PermissionAttachment> &attachment)
+void EndstonePlayer::removeAttachment(const NotNull<PermissionAttachment> &attachment)
 {
-    return perm_->removeAttachment(attachment);
+    perm_->removeAttachment(attachment);
 }
 
 void EndstonePlayer::recalculatePermissions()

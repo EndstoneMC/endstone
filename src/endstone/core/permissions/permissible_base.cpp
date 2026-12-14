@@ -139,13 +139,15 @@ NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin)
     return result;
 }
 
-bool PermissibleBase::removeAttachment(const NotNull<PermissionAttachment> &attachment)
+void PermissibleBase::removeAttachment(const NotNull<PermissionAttachment> &attachment)
 {
     {
         std::unique_lock lock(permissions_mtx_);
         const auto it = std::ranges::find(attachments_, attachment);
         if (it == attachments_.end()) {
-            return false;
+            const auto *sender = parent_.asCommandSender();
+            Preconditions::checkArgument(false, "Given attachment is not part of Permissible object {}",
+                                         sender ? sender->getName() : std::string("unknown"));
         }
         attachments_.erase(it);
     }
@@ -153,7 +155,6 @@ bool PermissibleBase::removeAttachment(const NotNull<PermissionAttachment> &atta
         callback(*attachment);
     }
     recalculatePermissions();
-    return true;
 }
 
 void PermissibleBase::recalculatePermissions()

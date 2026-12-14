@@ -63,9 +63,9 @@ public:
 
     NotNull<PermissionAttachment> addAttachment(Plugin &plugin) override { return sender_->addAttachment(plugin); }
 
-    bool removeAttachment(const NotNull<PermissionAttachment> &attachment) override
+    void removeAttachment(const NotNull<PermissionAttachment> &attachment) override
     {
-        return sender_->removeAttachment(attachment);
+        sender_->removeAttachment(attachment);
     }
 
     void recalculatePermissions() override { sender_->recalculatePermissions(); }

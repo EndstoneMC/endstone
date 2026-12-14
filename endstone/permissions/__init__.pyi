@@ -75,7 +75,7 @@ class Permissible:
         Adds a new PermissionAttachment.
         """
 
-    def remove_attachment(self, attachment: PermissionAttachment) -> bool:
+    def remove_attachment(self, attachment: PermissionAttachment) -> None:
         """
         Removes a given PermissionAttachment.
         """

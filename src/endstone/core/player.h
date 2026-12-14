@@ -50,7 +50,7 @@ public:
     [[nodiscard]] bool hasPermission(const Permission &perm) const override;
     NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override;
     NotNull<PermissionAttachment> addAttachment(Plugin &plugin) override;
-    bool removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
+    void removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
     void recalculatePermissions() override;
     [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override;
 
