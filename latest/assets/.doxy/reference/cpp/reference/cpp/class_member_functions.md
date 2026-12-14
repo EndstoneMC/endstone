@@ -525,7 +525,6 @@
 * **isGliding** ([**endstone::Mob**](classendstone_1_1Mob.md))
 * **isDisplayed** ([**endstone::Objective**](classendstone_1_1Objective.md))
 * **isModifiable** ([**endstone::Objective**](classendstone_1_1Objective.md))
-* **init** ([**endstone::Permission**](classendstone_1_1Permission.md))
 * **isFlying** ([**endstone::Player**](classendstone_1_1Player.md))
 * **isOp** ([**endstone::Player**](classendstone_1_1Player.md))
 * **isSneaking** ([**endstone::Player**](classendstone_1_1Player.md))

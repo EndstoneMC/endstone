@@ -74,8 +74,8 @@ Inherited by the following classes: [endstone::CommandSender](classendstone_1_1C
 
 | Type | Name |
 | ---: | :--- |
-| virtual Nullable&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-12) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, const std::string & name, bool value) = 0<br>_Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._ |
-| virtual Nullable&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-22) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br>_Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._ |
+| virtual NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-12) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, const std::string & name, bool value) = 0<br>_Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._ |
+| virtual NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-22) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br>_Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._ |
 | virtual [**CommandSender**](classendstone_1_1CommandSender.md) \* | [**asCommandSender**](#function-ascommandsender) () const = 0<br>_Casts a_ [_**Permissible**_](classendstone_1_1Permissible.md) _as_[_**CommandSender**_](classendstone_1_1CommandSender.md) _._ |
 | virtual std::unordered\_set&lt; [**PermissionAttachmentInfo**](classendstone_1_1PermissionAttachmentInfo.md) \* &gt; | [**getEffectivePermissions**](#function-geteffectivepermissions) () const = 0<br>_Gets a set containing all the permissions currently in effect by this object._  |
 | virtual PermissionLevel | [**getPermissionLevel**](#function-getpermissionlevel) () const = 0<br>_Gets the permission level of this object._  |
@@ -158,7 +158,7 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 _Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._
 ```C++
-virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
+virtual NotNull< PermissionAttachment > endstone::Permissible::addAttachment (
     Plugin & plugin,
     const std::string & name,
     bool value
@@ -172,7 +172,7 @@ virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
 **Parameters:**
 
 
-* `plugin` [**Plugin**](classendstone_1_1Plugin.md) responsible for this attachment, may not be null or disabled 
+* `plugin` [**Plugin**](classendstone_1_1Plugin.md) responsible for this attachment, may not be disabled 
 * `name` Name of the permission to attach 
 * `value` Value of the permission 
 
@@ -180,8 +180,15 @@ virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
 
 **Returns:**
 
-The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created, or nullptr if it could not be added 
+The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created 
 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the plugin is disabled 
 
 
 
@@ -196,7 +203,7 @@ The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that wa
 
 _Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._
 ```C++
-virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
+virtual NotNull< PermissionAttachment > endstone::Permissible::addAttachment (
     Plugin & plugin
 ) = 0
 ```
@@ -208,14 +215,21 @@ virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
 **Parameters:**
 
 
-* `plugin` [**Plugin**](classendstone_1_1Plugin.md) responsible for this attachment, may not be null or disabled 
+* `plugin` [**Plugin**](classendstone_1_1Plugin.md) responsible for this attachment, may not be disabled 
 
 
 
 **Returns:**
 
-The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created, or nullptr if it could not be added 
+The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created 
 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the plugin is disabled 
 
 
 

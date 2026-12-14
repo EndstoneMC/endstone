@@ -300,13 +300,13 @@
         </inbodydescription>
         <location file="include/endstone/command/command_sender_wrapper.h" line="57" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="57" bodyend="57"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1af4a5a1ccd771b73a3409e281723dc02c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
-        <definition>Nullable&lt; PermissionAttachment &gt; endstone::CommandSenderWrapper::addAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a861ee1ea5dc24fab0ce1e324c62df7f0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
+        <definition>NotNull&lt; PermissionAttachment &gt; endstone::CommandSenderWrapper::addAttachment</definition>
         <argsstring>(Plugin &amp;plugin, const std::string &amp;name, bool value) override</argsstring>
         <name>addAttachment</name>
         <qualifiedname>endstone::CommandSenderWrapper::addAttachment</qualifiedname>
-        <reimplements refid="classendstone_1_1Permissible_1a524167e470b1d5479a8d7b415cd3139b">addAttachment</reimplements>
+        <reimplements refid="classendstone_1_1Permissible_1a849fc5c1e67a17c5b012ab5d94031ec1">addAttachment</reimplements>
         <param>
           <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
           <declname>plugin</declname>
@@ -328,7 +328,7 @@
 <parametername>plugin</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment, may not be null or disabled </para>
+<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment, may not be disabled </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -348,21 +348,30 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created, or nullptr if it could not be added </para>
+<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the plugin is disabled </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="59" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="59" bodyend="62"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="59" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="59" bodyend="62"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a592b1f32f7689d869b7bd856b2be5b32" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
-        <definition>Nullable&lt; PermissionAttachment &gt; endstone::CommandSenderWrapper::addAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1abe25bc7a9b0dafa5045fea40bc7a0f7b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
+        <definition>NotNull&lt; PermissionAttachment &gt; endstone::CommandSenderWrapper::addAttachment</definition>
         <argsstring>(Plugin &amp;plugin) override</argsstring>
         <name>addAttachment</name>
         <qualifiedname>endstone::CommandSenderWrapper::addAttachment</qualifiedname>
-        <reimplements refid="classendstone_1_1Permissible_1a97574cc3b45cbc0fbe6b0d095bf2144c">addAttachment</reimplements>
+        <reimplements refid="classendstone_1_1Permissible_1a0b408f42fc8a1ab752422ff525b55d03">addAttachment</reimplements>
         <param>
           <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
           <declname>plugin</declname>
@@ -376,17 +385,26 @@
 <parametername>plugin</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment, may not be null or disabled </para>
+<para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> responsible for this attachment, may not be disabled </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created, or nullptr if it could not be added </para>
+<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the plugin is disabled </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="64" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="64" bodyend="64"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="64" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="64" bodyend="64"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a21ad12bb1cd337577acb58c0baaa703d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -635,8 +653,8 @@
     </collaborationgraph>
     <location file="include/endstone/command/command_sender_wrapper.h" line="30" column="1" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="30" bodyend="94"/>
     <listofallmembers>
-      <member refid="classendstone_1_1CommandSenderWrapper_1af4a5a1ccd771b73a3409e281723dc02c" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
-      <member refid="classendstone_1_1CommandSenderWrapper_1a592b1f32f7689d869b7bd856b2be5b32" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1CommandSenderWrapper_1a861ee1ea5dc24fab0ce1e324c62df7f0" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1CommandSenderWrapper_1abe25bc7a9b0dafa5045fea40bc7a0f7b" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1a44729e5299e551a8058e457a60c64900" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>asActor</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1a6bcf6c6209c022c36c8d7d923a55f8f2" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>asBlock</name></member>
       <member refid="classendstone_1_1CommandSender_1a4f5be88d28d49e1c7424acd1c30fc893" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>asCommandSender</name></member>

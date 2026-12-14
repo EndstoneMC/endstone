@@ -2765,19 +2765,6 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-init" class="md-nav__link">
-      <span class="md-ellipsis">
-        function init
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-                
-            
-                
-                    <li class="md-nav__item">
     <a href="#function-recalculatepermissibles" class="md-nav__link">
       <span class="md-ellipsis">
         function recalculatePermissibles
@@ -2889,7 +2876,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-permission"><strong>Permission</strong></a> (std::string name, std::string description="", <a href="../namespaceendstone/#enum-permissiondefault"><strong>PermissionDefault</strong></a> default_value=DefaultPermission, std::unordered_map&lt; std::string, bool &gt; children={}) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;">Nullable&lt; Permission &gt;</td>
+<td style="text-align: right;">NotNull&lt; Permission &gt;</td>
 <td style="text-align: left;"><a href="#function-addparent-12"><strong>addParent</strong></a> (std::string name, bool value) <br></td>
 </tr>
 <tr>
@@ -2915,10 +2902,6 @@ For latest updates join the chat on
 <tr>
 <td style="text-align: right;">std::unordered_set&lt; <a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> * &gt;</td>
 <td style="text-align: left;"><a href="#function-getpermissibles"><strong>getPermissibles</strong></a> () const<br></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-init"><strong>init</strong></a> (<a href="../classendstone_1_1PluginManager/"><strong>PluginManager</strong></a> &amp; plugin_manager) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2967,7 +2950,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-addparent-12">function addParent [&frac12;]<a class="headerlink" href="#function-addparent-12" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Nullable</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">addParent</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">addParent</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="w"> </span>
@@ -3037,24 +3020,17 @@ For latest updates join the chat on
 <p>Set containing permissibles with this permission </p>
 <hr>
 
-<h3 id="function-init">function init<a class="headerlink" href="#function-init" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">init</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">PluginManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin_manager</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span>
-</span></code></pre></div>
-<hr>
-
 <h3 id="function-recalculatepermissibles">function recalculatePermissibles<a class="headerlink" href="#function-recalculatepermissibles" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">recalculatePermissibles</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">recalculatePermissibles</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </span></code></pre></div>
 <p>Recalculates all Permissibles that contain this permission.</p>
 <p>This should be called after modifying the children, and is automatically called after modifying the default value </p>
 <hr>
 
 <h3 id="function-setdefault">function setDefault<a class="headerlink" href="#function-setdefault" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">setDefault</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">PermissionDefault</span><span class="w"> </span><span class="n">value</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">setDefault</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">PermissionDefault</span><span class="w"> </span><span class="n">value</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <p>Sets the default value of this permission.</p>
 <p>This will not be saved to disk, and is a temporary operation until the server reloads permissions. Changing this default will cause all Permissibles that contain this permission to recalculate their permissions</p>
@@ -3065,9 +3041,9 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-setdescription">function setDescription<a class="headerlink" href="#function-setdescription" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">setDescription</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">value</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permission</span><span class="o">::</span><span class="n">setDescription</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">value</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <p>Sets the description of this permission.</p>
 <p>This will not be saved to disk, and is a temporary operation until the server reloads permissions.</p>

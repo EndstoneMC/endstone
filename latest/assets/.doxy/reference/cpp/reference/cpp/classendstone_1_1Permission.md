@@ -79,14 +79,13 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**Permission**](#function-permission) (std::string name, std::string description="", [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) default\_value=DefaultPermission, std::unordered\_map&lt; std::string, bool &gt; children={}) <br> |
-|  Nullable&lt; Permission &gt; | [**addParent**](#function-addparent-12) (std::string name, bool value) <br> |
+|  NotNull&lt; Permission &gt; | [**addParent**](#function-addparent-12) (std::string name, bool value) <br> |
 |  void | [**addParent**](#function-addparent-22) (Permission & perm, bool value) const<br> |
 |  std::unordered\_map&lt; std::string, bool &gt; & | [**getChildren**](#function-getchildren) () <br> |
 |  [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) | [**getDefault**](#function-getdefault) () const<br> |
 |  std::string | [**getDescription**](#function-getdescription) () const<br> |
 |  std::string | [**getName**](#function-getname) () const<br> |
 |  std::unordered\_set&lt; [**Permissible**](classendstone_1_1Permissible.md) \* &gt; | [**getPermissibles**](#function-getpermissibles) () const<br> |
-|  void | [**init**](#function-init) ([**PluginManager**](classendstone_1_1PluginManager.md) & plugin\_manager) <br> |
 |  void | [**recalculatePermissibles**](#function-recalculatepermissibles) () <br> |
 |  void | [**setDefault**](#function-setdefault) ([**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) value) <br> |
 |  void | [**setDescription**](#function-setdescription) (std::string value) <br> |
@@ -194,7 +193,7 @@ inline explicit endstone::Permission::Permission (
 ### function addParent [1/2]
 
 ```C++
-inline Nullable< Permission > endstone::Permission::addParent (
+inline NotNull< Permission > endstone::Permission::addParent (
     std::string name,
     bool value
 ) 
@@ -393,21 +392,6 @@ Set containing permissibles with this permission
 
 
         
-
-<hr>
-
-
-
-### function init 
-
-```C++
-inline void endstone::Permission::init (
-    PluginManager & plugin_manager
-) 
-```
-
-
-
 
 <hr>
 

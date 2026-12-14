@@ -16,10 +16,12 @@
 * `#include <unordered_map>`
 * `#include <unordered_set>`
 * `#include <utility>`
+* `#include "endstone/detail.h"`
 * `#include "endstone/object.h"`
 * `#include "endstone/permissions/permissible.h"`
 * `#include "endstone/permissions/permission_default.h"`
 * `#include "endstone/plugin/plugin_manager.h"`
+* `#include "endstone/server.h"`
 
 
 

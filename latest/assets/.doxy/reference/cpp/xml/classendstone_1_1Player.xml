@@ -1728,8 +1728,8 @@
     </collaborationgraph>
     <location file="include/endstone/player.h" line="41" column="1" bodyfile="include/endstone/player.h" bodystart="41" bodyend="483"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Permissible_1a524167e470b1d5479a8d7b415cd3139b" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>addAttachment</name></member>
-      <member refid="classendstone_1_1Permissible_1a97574cc3b45cbc0fbe6b0d095bf2144c" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1a849fc5c1e67a17c5b012ab5d94031ec1" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1a0b408f42fc8a1ab752422ff525b55d03" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1Actor_1a7df17ed4f47907e5022b1eff1f306271" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>addScoreboardTag</name></member>
       <member refid="classendstone_1_1CommandSender_1aa3ff3e9752f3a3a7a84bc9058d7abbdc" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>asActor</name></member>
       <member refid="classendstone_1_1CommandSender_1ad60565f649ada2e97dd8f62c8d791027" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>asBlock</name></member>

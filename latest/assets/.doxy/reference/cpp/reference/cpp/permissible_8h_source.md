@@ -55,9 +55,9 @@ public:
 
     [[nodiscard]] virtual bool hasPermission(const Permission &perm) const = 0;
 
-    virtual Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
+    virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
 
-    virtual Nullable<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
+    virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
 
     virtual bool removeAttachment(const NotNull<PermissionAttachment> &attachment) = 0;
 
