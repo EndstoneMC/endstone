@@ -25,6 +25,12 @@ using endstone::Nullable;
 using endstone::Object;
 
 namespace {
+struct Base {
+    virtual ~Base() = default;
+};
+
+struct Derived : Base {};
+
 struct Tagged {
     virtual ~Tagged() = default;
     int tag = 7;
@@ -98,6 +104,45 @@ TEST(NotNullTest, SharedPtrConstructionRejectsNull)
     EXPECT_ANY_THROW(NotNull<Shape>{std::shared_ptr<Shape>{}});
 }
 
+TEST(NotNullTest, ConvertsFromDerivedSharedPtrAndNotNull)
+{
+    auto derived = std::make_shared<Derived>();
+    NotNull<Base> from_shared = derived;
+    NotNull<Derived> derived_handle(derived);
+    NotNull<Base> from_notnull = derived_handle;
+    EXPECT_EQ(from_shared.get(), derived);
+    EXPECT_EQ(from_notnull.get(), derived);
+}
+
+TEST(NotNullTest, CovariantConstructionRejectsNull)
+{
+    EXPECT_THROW(NotNull<Base>{std::shared_ptr<Derived>{}}, std::invalid_argument);
+}
+
+TEST(NotNullTest, ConstructionFromNullableSharesItsValueAndRejectsNull)
+{
+    auto ptr = std::make_shared<Base>();
+    const Nullable<Base> filled(ptr);
+    const NotNull<Base> handle(filled);
+    EXPECT_EQ(handle.get(), ptr);
+
+    const Nullable<Base> empty;
+    EXPECT_THROW(NotNull<Base>{empty}, std::invalid_argument);
+}
+
+TEST(NotNullTest, ConstructionFromNullableIsExplicit)
+{
+    static_assert(!std::is_convertible_v<Nullable<Base>, NotNull<Base>>);
+    static_assert(std::is_constructible_v<NotNull<Base>, const Nullable<Base> &>);
+}
+
+TEST(NotNullTest, CastReturnsDerivedHandleToSameObject)
+{
+    auto derived = std::make_shared<Derived>();
+    const NotNull<Base> base(derived);
+    EXPECT_EQ(base.cast<Derived>().get(), derived);
+}
+
 TEST(NullableTest, ReferenceToOwnedObjectSharesOwnership)
 {
     auto circle = std::make_shared<Circle>();
@@ -121,6 +166,61 @@ TEST(NullableTest, ConstReferenceGivesConstHandle)
     const Nullable<const Shape> shape(ref);
     EXPECT_EQ(shape.get().get(), square.get());
     EXPECT_EQ(square.use_count(), 2);
+}
+
+TEST(NullableTest, ValueThrowsWhenEmptyAndReturnsTheHeldPointerOtherwise)
+{
+    Nullable<Base> empty;
+    EXPECT_FALSE(static_cast<bool>(empty));
+    EXPECT_TRUE(empty == nullptr);
+    EXPECT_THROW(empty.value(), std::runtime_error);
+
+    auto ptr = std::make_shared<Base>();
+    Nullable<Base> filled(ptr);
+    EXPECT_TRUE(static_cast<bool>(filled));
+    EXPECT_EQ(filled.value().get(), ptr);
+}
+
+TEST(NullableTest, ValueReturnsNotNullSharingOwnership)
+{
+    auto ptr = std::make_shared<Base>();
+    const Nullable<Base> filled(ptr);
+    static_assert(std::is_same_v<decltype(filled.value()), NotNull<Base>>);
+    const NotNull<Base> handle = filled.value();
+    EXPECT_EQ(handle.get(), ptr);
+    EXPECT_EQ(ptr.use_count(), 3);
+}
+
+TEST(NullableTest, EqualsNullptrOnlyWhenEmpty)
+{
+    const Nullable<Base> empty;
+    const Nullable<Base> filled(std::make_shared<Base>());
+    EXPECT_TRUE(empty == nullptr);
+    EXPECT_FALSE(empty != nullptr);
+    EXPECT_TRUE(filled != nullptr);
+}
+
+TEST(NullableTest, ConvertsFromDerivedNotNullSharedPtrAndNullable)
+{
+    auto derived = std::make_shared<Derived>();
+    NotNull<Derived> not_null(derived);
+    const Nullable<Derived> nullable(derived);
+    Nullable<Base> from_not_null = not_null;
+    Nullable<Base> from_shared = derived;
+    Nullable<Base> from_nullable = nullable;
+    EXPECT_EQ(from_not_null.get(), derived);
+    EXPECT_EQ(from_shared.get(), derived);
+    EXPECT_EQ(from_nullable.get(), derived);
+}
+
+TEST(NullableTest, CastReturnsDerivedHandleToSameObjectOrNull)
+{
+    auto derived = std::make_shared<Derived>();
+    const Nullable<Base> base(derived);
+    EXPECT_EQ(base.cast<Derived>().get(), derived);
+
+    const Nullable<Base> empty;
+    EXPECT_FALSE(static_cast<bool>(empty.cast<Derived>()));
 }
 
 TEST(PointersTest, ReferencePassedWhereHandleIsExpected)

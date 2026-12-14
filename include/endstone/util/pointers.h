@@ -25,9 +25,14 @@
 
 namespace endstone {
 template <class T>
+class Nullable;
+
+template <class T>
 class NotNull {
 public:
     using pointer_type = std::shared_ptr<T>;
+    using element_type = T;
+
     NotNull() = delete;
     NotNull(std::shared_ptr<T> ptr) : ptr_(std::move(ptr))
     {
@@ -51,9 +56,34 @@ public:
 
     NotNull(const NotNull &other) = default;
     NotNull &operator=(const NotNull &other) = default;
+
+    /** Covariant conversion from a shared_ptr of a convertible type. */
+    template <class U>
+        requires(!std::is_same_v<U, T>) && std::is_convertible_v<U *, T *>
+    NotNull(std::shared_ptr<U> ptr) : NotNull(std::shared_ptr<T>(std::move(ptr)))
+    {
+    }
+
+    /** Covariant conversion from a NotNull of a convertible type. */
+    template <class U>
+        requires(!std::is_same_v<U, T>) && std::is_convertible_v<U *, T *>
+    NotNull(const NotNull<U> &other) : ptr_(other.get())
+    {
+    }
+
+    /** Explicit conversion from a Nullable the caller knows holds a value. */
+    explicit NotNull(const Nullable<T> &other);
+
     const pointer_type &get() const noexcept { return ptr_; }
     T *operator->() const noexcept { return ptr_.get(); }
     T &operator*() const noexcept { return *get(); }
+
+    /** @internal Statically downcasts to a related type, keeping the shared ownership. */
+    template <class U>
+    [[nodiscard]] NotNull<U> cast() const
+    {
+        return std::static_pointer_cast<U>(ptr_);
+    }
 
     NotNull(std::nullptr_t) = delete;
     NotNull &operator=(std::nullptr_t) = delete;
@@ -73,6 +103,9 @@ private:
 template <class T>
 class Nullable {
 public:
+    using pointer_type = std::shared_ptr<T>;
+    using element_type = T;
+
     constexpr Nullable() noexcept = default;
     constexpr Nullable(std::nullptr_t) noexcept {}
     Nullable(std::shared_ptr<T> ptr) : ptr_(std::move(ptr)) {}
@@ -93,10 +126,46 @@ public:
     {
     }
 
-    const std::shared_ptr<T> &get() const noexcept { return ptr_; }
+    /** Covariant conversion from a shared_ptr of a convertible type. */
+    template <class U>
+        requires(!std::is_same_v<U, T>) && std::is_convertible_v<U *, T *>
+    Nullable(std::shared_ptr<U> ptr) : ptr_(std::move(ptr))
+    {
+    }
+
+    /** Covariant conversion from a Nullable of a convertible type. */
+    template <class U>
+        requires(!std::is_same_v<U, T>) && std::is_convertible_v<U *, T *>
+    Nullable(const Nullable<U> &other) : ptr_(other.get())
+    {
+    }
+
+    /** Covariant conversion from a NotNull of a convertible type. */
+    template <class U>
+        requires(!std::is_same_v<U, T>) && std::is_convertible_v<U *, T *>
+    Nullable(const NotNull<U> &other) : ptr_(other.get())
+    {
+    }
+
+    const pointer_type &get() const noexcept { return ptr_; }
     T *operator->() const noexcept { return ptr_.get(); }
     T &operator*() const noexcept { return *get(); }
     explicit operator bool() const noexcept { return ptr_ != nullptr; }
+
+    /** @internal Statically downcasts to a related type, keeping the shared ownership. */
+    template <class U>
+    [[nodiscard]] Nullable<U> cast() const
+    {
+        return std::static_pointer_cast<U>(ptr_);
+    }
+
+    /** Returns the contained value as a NotNull, throwing `std::runtime_error` if this is null. */
+    NotNull<T> value() const
+    {
+        Preconditions::checkState(ptr_ != nullptr, "Nullable holds no value.");
+        return ptr_;
+    }
+
     bool operator==(const Nullable &) const = default;
     bool operator!=(const Nullable &) const = default;
     bool operator==(std::nullptr_t) const noexcept { return ptr_ == nullptr; }
@@ -105,4 +174,9 @@ public:
 private:
     std::shared_ptr<T> ptr_;
 };
+
+template <class T>
+NotNull<T>::NotNull(const Nullable<T> &other) : NotNull(other.get())
+{
+}
 }  // namespace endstone
