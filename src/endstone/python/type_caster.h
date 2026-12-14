@@ -358,8 +358,12 @@ public:
 
 template <typename T>
 class type_caster<endstone::NotNull<T>> {
-public:
     using value_conv = make_caster<std::shared_ptr<T>>;
+    std::shared_ptr<T> value_;
+
+public:
+    static constexpr auto name = value_conv::name;  // NOLINT(readability-identifier-naming)
+
     bool load(handle src, bool convert)
     {
         if (!src) {
@@ -372,7 +376,7 @@ public:
         if (!caster.load(src, convert)) {
             return false;
         }
-        value = cast_op<std::shared_ptr<T>>(std::move(caster));
+        value_ = cast_op<std::shared_ptr<T>>(std::move(caster));
         return true;
     }
 
@@ -380,7 +384,11 @@ public:
     {
         return value_conv::cast(src.get(), policy, parent);
     }
-    PYBIND11_TYPE_CASTER(endstone::NotNull<T>, value_conv::name);
+
+    template <typename>
+    using cast_op_type = endstone::NotNull<T>;  // NOLINT(readability-identifier-naming)
+    // NOLINTNEXTLINE(google-explicit-constructor)
+    operator endstone::NotNull<T>() { return endstone::NotNull<T>(value_); }
 };
 
 template <typename T>

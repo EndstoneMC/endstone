@@ -581,7 +581,7 @@ void EndstoneServer::enablePlugins(PluginLoadOrder type)
     }
 
     auto plugins = plugin_manager_->getPlugins();
-    for (auto *plugin : plugins) {
+    for (const auto &plugin : plugins) {
         if (!plugin->isEnabled() && plugin->getDescription().getLoad() == type) {
             enablePlugin(*plugin);
         }

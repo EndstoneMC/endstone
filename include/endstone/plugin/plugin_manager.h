@@ -23,6 +23,7 @@
 #include "endstone/event/event.h"
 #include "endstone/event/event_priority.h"
 #include "endstone/permissions/permission_level.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -55,14 +56,14 @@ public:
      * @param name Name of the plugin to check
      * @return Plugin if it exists, otherwise nullptr
      */
-    [[nodiscard]] virtual Plugin *getPlugin(const std::string &name) const = 0;
+    [[nodiscard]] virtual Nullable<Plugin> getPlugin(const std::string &name) const = 0;
 
     /**
      * Gets a list of all currently loaded plugins
      *
      * @return List of Plugins
      */
-    [[nodiscard]] virtual std::vector<Plugin *> getPlugins() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Plugin>> getPlugins() const = 0;
 
     /**
      * Checks if the given plugin is enabled or not
@@ -79,7 +80,7 @@ public:
      * @param plugin Plugin to check
      * @return true if the plugin is enabled, otherwise false
      */
-    [[nodiscard]] virtual bool isPluginEnabled(Plugin *plugin) const = 0;
+    [[nodiscard]] virtual bool isPluginEnabled(const Nullable<Plugin> &plugin) const = 0;
 
     /**
      * Loads the plugin in the specified file
@@ -89,7 +90,7 @@ public:
      * @param file File containing the plugin to load
      * @return The Plugin loaded, or nullptr if it was invalid
      */
-    virtual Plugin *loadPlugin(std::string file) = 0;
+    virtual Nullable<Plugin> loadPlugin(std::string file) = 0;
 
     /**
      * Loads the plugin contained within the specified directory
@@ -97,7 +98,7 @@ public:
      * @param directory Directory to check for plugins
      * @return A list of all plugins loaded
      */
-    virtual std::vector<Plugin *> loadPlugins(std::string directory) = 0;
+    virtual std::vector<NotNull<Plugin>> loadPlugins(std::string directory) = 0;
 
     /**
      * Loads the plugins in the list of the files
@@ -105,7 +106,7 @@ public:
      * @param files List of files containing plugins to load
      * @return A list of all plugins loaded
      */
-    virtual std::vector<Plugin *> loadPlugins(std::vector<std::string> files) = 0;
+    virtual std::vector<NotNull<Plugin>> loadPlugins(std::vector<std::string> files) = 0;
 
     /**
      * Enables the specified plugin

@@ -47,13 +47,13 @@ public:
 
     /** Plugin loading */
     void registerLoader(std::unique_ptr<PluginLoader> loader) override;
-    [[nodiscard]] Plugin *getPlugin(const std::string &name) const override;
-    [[nodiscard]] std::vector<Plugin *> getPlugins() const override;
+    [[nodiscard]] Nullable<Plugin> getPlugin(const std::string &name) const override;
+    [[nodiscard]] std::vector<NotNull<Plugin>> getPlugins() const override;
     [[nodiscard]] bool isPluginEnabled(const std::string &name) const override;
-    bool isPluginEnabled(Plugin *plugin) const override;
-    Plugin *loadPlugin(std::string file) override;
-    std::vector<Plugin *> loadPlugins(std::string directory) override;
-    std::vector<Plugin *> loadPlugins(std::vector<std::string> files) override;
+    bool isPluginEnabled(const Nullable<Plugin> &plugin) const override;
+    Nullable<Plugin> loadPlugin(std::string file) override;
+    std::vector<NotNull<Plugin>> loadPlugins(std::string directory) override;
+    std::vector<NotNull<Plugin>> loadPlugins(std::vector<std::string> files) override;
     void enablePlugin(Plugin &plugin) const override;
     void enablePlugins() const override;
     // TODO(fixme): remove in v0.12, where enablePlugin registers commands through Server::getCommandMap
@@ -105,8 +105,8 @@ private:
         }
     };
 
-    Plugin *loadPlugin(Plugin &plugin);
-    std::vector<Plugin *> loadPlugins(std::vector<Plugin *>);
+    bool loadPlugin(const NotNull<Plugin> &plugin);
+    std::vector<NotNull<Plugin>> loadPlugins(std::vector<NotNull<Plugin>>);
     void initPlugin(Plugin &plugin, PluginLoader &loader, const std::filesystem::path &base_folder);
     void calculatePermissionDefault(Permission &perm);
     void dirtyPermissibles(PermissionLevel level) const;
@@ -114,8 +114,8 @@ private:
     Server &server_;
     std::function<void(Plugin &)> before_enable_;
     std::vector<std::unique_ptr<PluginLoader>> plugin_loaders_;
-    std::vector<Plugin *> plugins_;
-    std::unordered_map<std::string, Plugin *> lookup_names_;
+    std::vector<NotNull<Plugin>> plugins_;
+    std::unordered_map<std::string, NotNull<Plugin>> lookup_names_;
     std::unordered_map<std::string, HandlerList, StringHash, std::equal_to<>> event_handlers_;
     mutable std::shared_mutex event_handlers_mtx_;
     std::unordered_map<std::string, std::unique_ptr<Permission>> permissions_;
