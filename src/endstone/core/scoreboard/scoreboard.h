@@ -24,9 +24,8 @@ namespace endstone::core {
 
 class EndstoneScoreboard : public Scoreboard {
 public:
-    explicit EndstoneScoreboard(::Scoreboard &board);
-    explicit EndstoneScoreboard(std::unique_ptr<::Scoreboard> board);
-    void init();
+    static NotNull<EndstoneScoreboard> create(::Scoreboard &board);
+    static NotNull<EndstoneScoreboard> create(std::unique_ptr<::Scoreboard> board);
 
     std::unique_ptr<Objective> addObjective(std::string name, Criteria::Type criteria) override;
     std::unique_ptr<Objective> addObjective(std::string name, Criteria::Type criteria,
@@ -51,6 +50,10 @@ public:
     static DisplaySlot fromMinecraftSlot(std::string slot);
 
 private:
+    explicit EndstoneScoreboard(::Scoreboard &board);
+    explicit EndstoneScoreboard(std::unique_ptr<::Scoreboard> board);
+    void init();
+
     friend class EndstoneObjective;
     friend class EndstoneScore;
 

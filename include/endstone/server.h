@@ -275,7 +275,7 @@ public:
      *
      * @return the default server scoreboard
      */
-    [[nodiscard]] virtual Scoreboard *getScoreboard() const = 0;
+    [[nodiscard]] virtual Nullable<Scoreboard> getScoreboard() const = 0;
 
     /**
      * @brief Creates a new Scoreboard to be tracked by the server.
@@ -284,7 +284,7 @@ public:
      *
      * @return the newly created Scoreboard
      */
-    [[nodiscard]] virtual std::shared_ptr<Scoreboard> createScoreboard() = 0;
+    [[nodiscard]] virtual NotNull<Scoreboard> createScoreboard() = 0;
 
     /**
      * @brief Gets the current milliseconds per tick (MSPT).

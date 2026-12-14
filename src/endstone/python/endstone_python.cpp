@@ -339,10 +339,8 @@ void init_server(py::class_<Server> &server)
                                "Gets the instance of the item factory (for ItemMeta).",
                                py::return_value_policy::reference)
         .def_property_readonly("scoreboard", &Server::getScoreboard,
-                               "Gets the primary Scoreboard controlled by the server.",
-                               py::return_value_policy::reference)
-        .def("create_scoreboard", &Server::createScoreboard, "Creates a new Scoreboard to be tracked by the server.",
-             py::return_value_policy::reference)
+                               "Gets the primary Scoreboard controlled by the server.")
+        .def("create_scoreboard", &Server::createScoreboard, "Creates a new Scoreboard to be tracked by the server.")
         .def_property_readonly("current_mspt", &Server::getCurrentMillisecondsPerTick,
                                "Gets the current milliseconds per tick (MSPT).")
         .def_property_readonly("average_mspt", &Server::getAverageMillisecondsPerTick,
@@ -436,7 +434,7 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &of
         .def_property("walk_speed", &Player::getWalkSpeed, &Player::setWalkSpeed,
                       "Gets or sets the current allowed speed that a client can walk.")
         .def_property("scoreboard", &Player::getScoreboard, &Player::setScoreboard,
-                      "Gets or sets the player's visible Scoreboard.", py::return_value_policy::reference)
+                      "Gets or sets the player's visible Scoreboard.")
         .def("send_title", py::overload_cast<std::string, std::string, int, int, int>(&Player::sendTitle, py::const_),
              "Sends a title and a subtitle message to the player. If they are empty strings, the display will be "
              "updated as such.",

@@ -409,12 +409,12 @@ void EndstonePlayer::setWalkSpeed(float value) const
     mutable_attr->setDefaultValue(getWalkSpeed(), std::to_underlying(AttributeOperands::OPERAND_CURRENT));
 }
 
-Scoreboard &EndstonePlayer::getScoreboard() const
+NotNull<Scoreboard> EndstonePlayer::getScoreboard() const
 {
     return server_.getPlayerBoard(*this);
 }
 
-void EndstonePlayer::setScoreboard(Scoreboard &scoreboard)
+void EndstonePlayer::setScoreboard(const NotNull<Scoreboard> &scoreboard)
 {
     server_.setPlayerBoard(*this, scoreboard);
 }

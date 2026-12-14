@@ -301,7 +301,7 @@ void EndstoneServer::setLevel(::Level &level)
         throw std::runtime_error("Level already initialized.");
     }
     level_ = std::make_shared<EndstoneLevel>(level);
-    scoreboard_ = std::make_unique<EndstoneScoreboard>(level.getScoreboard());
+    scoreboard_ = EndstoneScoreboard::create(level.getScoreboard());
     command_map_->attach();
     metrics_ = std::make_unique<EndstoneMetrics>(*this);  // start metrics
     loadResourcePacks();
@@ -801,12 +801,12 @@ ItemFactory &EndstoneServer::getItemFactory() const
     return EndstoneItemFactory::instance();
 }
 
-Scoreboard *EndstoneServer::getScoreboard() const
+Nullable<Scoreboard> EndstoneServer::getScoreboard() const
 {
-    return scoreboard_.get();
+    return scoreboard_;
 }
 
-std::shared_ptr<Scoreboard> EndstoneServer::createScoreboard()
+NotNull<Scoreboard> EndstoneServer::createScoreboard()
 {
     if (!level_) {
         throw std::runtime_error("Level has not been loaded yet.");
@@ -814,8 +814,7 @@ std::shared_ptr<Scoreboard> EndstoneServer::createScoreboard()
     auto registry = CommandSoftEnumRegistry();
     auto board = std::make_unique<ServerScoreboard>(registry, nullptr, level_->getHandle().getGameplayUserManager());
     board->setPacketSender(level_->getHandle().getPacketSender());
-    auto result = std::make_shared<EndstoneScoreboard>(std::move(board));
-    return result;
+    return EndstoneScoreboard::create(std::move(board));
 }
 
 float EndstoneServer::getCurrentMillisecondsPerTick()
@@ -940,26 +939,26 @@ NotNull<MapView> EndstoneServer::createMap(const Dimension &dimension) const
     return map.getMapView();
 }
 
-EndstoneScoreboard &EndstoneServer::getPlayerBoard(const EndstonePlayer &player) const
+NotNull<EndstoneScoreboard> EndstoneServer::getPlayerBoard(const EndstonePlayer &player) const
 {
     auto it = player_boards_.find(player.getUniqueId());
     if (it == player_boards_.end()) {
-        return *scoreboard_;
+        return scoreboard_.value();
     }
-    return *it->second;
+    return it->second;
 }
 
-void EndstoneServer::setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboard)
+void EndstoneServer::setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreboard> &scoreboard)
 {
-    auto &old_board = getPlayerBoard(player).getHandle();
-    auto &new_board = static_cast<EndstoneScoreboard &>(scoreboard).getHandle();
+    auto &old_board = getPlayerBoard(player)->getHandle();
+    auto &new_board = static_cast<EndstoneScoreboard &>(*scoreboard).getHandle();
 
     if (&old_board == &new_board) {
         return;
     }
 
     // remove player from the old board
-    getPlayerBoard(player).resetScores(&player);
+    getPlayerBoard(player)->resetScores(&player);
 
     std::unordered_set<const ::Objective *> removed;
     for (const auto &slot : old_board.getDisplayObjectiveSlotNames()) {
@@ -974,12 +973,11 @@ void EndstoneServer::setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboa
     }
 
     // update tracking records
-    if (&scoreboard == scoreboard_.get()) {
+    if (scoreboard == scoreboard_) {
         player_boards_.erase(player.getUniqueId());
     }
     else {
-        player_boards_[player.getUniqueId()] =
-            std::static_pointer_cast<EndstoneScoreboard>(scoreboard.shared_from_this());
+        player_boards_.insert_or_assign(player.getUniqueId(), scoreboard.cast<EndstoneScoreboard>());
     }
 
     // add player to the new board

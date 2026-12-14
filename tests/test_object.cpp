@@ -22,6 +22,7 @@
 #include "endstone/permissions/permission.h"
 #include "endstone/permissions/permission_attachment.h"
 #include "endstone/plugin/plugin.h"
+#include "endstone/scoreboard/scoreboard.h"
 #include "endstone/util/pointers.h"
 
 using namespace endstone;
@@ -37,6 +38,7 @@ TEST(ObjectTest, SharedHandlesDeriveFromObject)
     static_assert(std::is_base_of_v<Object, Permission>);
     static_assert(std::is_base_of_v<Object, PermissionAttachment>);
     static_assert(std::is_base_of_v<Object, Plugin>);
+    static_assert(std::is_base_of_v<Object, Scoreboard>);
 }
 
 TEST(ObjectTest, SharedFromThisIsNotPublic)
@@ -44,6 +46,7 @@ TEST(ObjectTest, SharedFromThisIsNotPublic)
     static_assert(!CanShareFromThis<Object>);
     static_assert(!CanShareFromThis<Permission>);
     static_assert(!CanShareFromThis<Plugin>);
+    static_assert(!CanShareFromThis<Scoreboard>);
 }
 
 TEST(ObjectTest, PermissionOwnedByUniquePtrHasNoSharedOwner)

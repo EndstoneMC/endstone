@@ -75,7 +75,7 @@ Objective &EndstoneScore::getObjective() const
     return *objective_;
 }
 
-Scoreboard &EndstoneScore::getScoreboard() const
+Nullable<Scoreboard> EndstoneScore::getScoreboard() const
 {
     return objective_->getScoreboard();
 }

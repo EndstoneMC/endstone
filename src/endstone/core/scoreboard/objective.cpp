@@ -25,7 +25,8 @@
 
 namespace endstone::core {
 
-EndstoneObjective::EndstoneObjective(EndstoneScoreboard &scoreboard, Bedrock::NonOwnerPointer<::Objective> objective)
+EndstoneObjective::EndstoneObjective(const NotNull<EndstoneScoreboard> &scoreboard,
+                                     Bedrock::NonOwnerPointer<::Objective> objective)
     : scoreboard_(scoreboard), objective_(objective), criteria_(objective->getCriteria())
 {
 }
@@ -60,7 +61,7 @@ bool EndstoneObjective::isModifiable() const
     return !criteria_.isReadOnly();
 }
 
-Scoreboard &EndstoneObjective::getScoreboard() const
+Nullable<Scoreboard> EndstoneObjective::getScoreboard() const
 {
     return scoreboard_;
 }
@@ -186,7 +187,7 @@ std::unique_ptr<Score> EndstoneObjective::getScore(ScoreEntry entry) const
 EndstoneScoreboard &EndstoneObjective::checkState() const
 {
     Preconditions::checkState(objective_.isValid(), "Unregistered scoreboard objective.");
-    return scoreboard_;
+    return *scoreboard_;
 }
 
 std::unique_ptr<EndstoneObjective> EndstoneObjective::copy() const

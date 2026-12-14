@@ -120,8 +120,8 @@ public:
     bool deferToServerThread(std::function<void()> task) const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
-    [[nodiscard]] Scoreboard *getScoreboard() const override;
-    [[nodiscard]] std::shared_ptr<Scoreboard> createScoreboard() override;
+    [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
+    [[nodiscard]] NotNull<Scoreboard> createScoreboard() override;
     float getCurrentMillisecondsPerTick() override;
     float getAverageMillisecondsPerTick() override;
     float getCurrentTicksPerSecond() override;
@@ -142,8 +142,8 @@ public:
     [[nodiscard]] Nullable<MapView> getMap(std::int64_t id) const override;
     [[nodiscard]] NotNull<MapView> createMap(const Dimension &dimension) const override;
 
-    [[nodiscard]] EndstoneScoreboard &getPlayerBoard(const EndstonePlayer &player) const;
-    void setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboard);
+    [[nodiscard]] NotNull<EndstoneScoreboard> getPlayerBoard(const EndstonePlayer &player) const;
+    void setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreboard> &scoreboard);
     void removePlayerBoard(EndstonePlayer &player);
 
     void startTick();
@@ -211,9 +211,9 @@ private:
     std::unique_ptr<EndstoneCommandMap> command_map_;
     Nullable<EndstoneLevel> level_;
     std::unordered_map<std::string, NotNull<IRegistry>> registries_;
-    std::shared_ptr<EndstoneScoreboard> scoreboard_;
+    Nullable<EndstoneScoreboard> scoreboard_;
     std::unique_ptr<EndstoneMetrics> metrics_;
-    std::unordered_map<UUID, std::shared_ptr<EndstoneScoreboard>> player_boards_;
+    std::unordered_map<UUID, NotNull<EndstoneScoreboard>> player_boards_;
     std::chrono::system_clock::time_point start_time_;
     IResourcePackRepository *resource_pack_repository_ = nullptr;
     std::unordered_map<PackIdVersion, std::string> content_keys_;

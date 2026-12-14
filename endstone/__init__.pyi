@@ -245,7 +245,7 @@ class Server:
         """
 
     @property
-    def scoreboard(self) -> Scoreboard:
+    def scoreboard(self) -> Scoreboard | None:
         """
         Gets the primary Scoreboard controlled by the server.
         """
