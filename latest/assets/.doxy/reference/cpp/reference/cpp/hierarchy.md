@@ -133,6 +133,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**endstone::Translatable**](classendstone_1_1Translatable.md) _Represents an object with a text representation that can be translated by the Minecraft client._ 
 * **class** [**endstone::UUID**](classendstone_1_1UUID.md) _Implementation of Universally Unique_ [_**Identifier**_](classendstone_1_1Identifier.md) _(_[_**UUID**_](classendstone_1_1UUID.md) _)._
 * **class** [**endstone::Vector**](classendstone_1_1Vector.md) _Represents a 3-dimensional vector._ 
+* **class** [**endstone::WeakReference**](classendstone_1_1WeakReference.md) _Weak reference to an object, which does not prevent the object from being destroyed._ 
 * **class** [**endstone::detail::CommandBuilder**](classendstone_1_1detail_1_1CommandBuilder.md) 
 * **class** [**endstone::detail::PermissionBuilder**](classendstone_1_1detail_1_1PermissionBuilder.md) 
 * **class** [**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md) 

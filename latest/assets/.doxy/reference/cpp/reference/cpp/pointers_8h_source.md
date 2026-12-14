@@ -168,6 +168,49 @@ NotNull<T>::NotNull(const Nullable<T> &other) : NotNull(other.get())
 {
 }
 
+template <class T>
+class WeakReference {
+public:
+    using element_type = T;
+
+    WeakReference() = delete;
+
+    template <class U>
+        requires std::derived_from<U, T> && std::derived_from<U, Object> && std::is_convertible_v<U *, T *>
+    WeakReference(U &obj)
+        : ptr_(
+              std::static_pointer_cast<U>(std::shared_ptr<std::conditional_t<std::is_const_v<U>, const Object, Object>>(
+                  static_cast<std::conditional_t<std::is_const_v<U>, const Object, Object> &>(obj).weak_from_this())))
+    {
+    }
+
+    template <class U>
+        requires std::is_convertible_v<U *, T *>
+    WeakReference(const NotNull<U> &other) : ptr_(other.get())
+    {
+    }
+
+    template <class U>
+        requires std::is_convertible_v<U *, T *>
+    explicit WeakReference(const Nullable<U> &other) : ptr_(other.get())
+    {
+        Preconditions::checkArgument(!ptr_.expired(), "pointer must not be null.");
+    }
+
+    WeakReference(const WeakReference &other) = default;
+    WeakReference &operator=(const WeakReference &other) = default;
+
+    [[nodiscard]] Nullable<T> get() const noexcept { return ptr_.lock(); }
+
+    [[nodiscard]] bool expired() const noexcept { return ptr_.expired(); }
+
+    WeakReference(std::nullptr_t) = delete;
+    WeakReference &operator=(std::nullptr_t) = delete;
+
+private:
+    std::weak_ptr<T> ptr_;
+};
+
 template <class T, class U>
 bool operator==(const NotNull<T> &lhs, const NotNull<U> &rhs) noexcept
 {

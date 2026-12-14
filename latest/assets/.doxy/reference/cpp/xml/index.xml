@@ -2544,6 +2544,20 @@
     <member refid="classendstone_1_1Vector_1abc0df9acf91bd86b670a8274ff26ee6b" kind="friend"><name>operator*</name></member>
     <member refid="classendstone_1_1Vector_1a605a6f29d321741a9b85c030f0d641d8" kind="friend"><name>operator/</name></member>
   </compound>
+  <compound refid="classendstone_1_1WeakReference" kind="class"><name>endstone::WeakReference</name>
+    <member refid="classendstone_1_1WeakReference_1ab05bcf220a9d08f39d8478e242a53457" kind="typedef"><name>element_type</name></member>
+    <member refid="classendstone_1_1WeakReference_1aa7b61abba23b419ba60b6bd242ddea9d" kind="variable"><name>ptr_</name></member>
+    <member refid="classendstone_1_1WeakReference_1a30f3c8ed4072bb276acf71087b6b7c70" kind="function"><name>WeakReference</name></member>
+    <member refid="classendstone_1_1WeakReference_1af4cefddaa451eca8f1f9e1f72441ebc8" kind="function"><name>WeakReference</name></member>
+    <member refid="classendstone_1_1WeakReference_1a339b05d7af6005e22fe71c04be6e463f" kind="function"><name>WeakReference</name></member>
+    <member refid="classendstone_1_1WeakReference_1ad2f09d4bb605f5176abd388452febf53" kind="function"><name>WeakReference</name></member>
+    <member refid="classendstone_1_1WeakReference_1a9f1ee02e763e06463c9904c596031f2f" kind="function"><name>WeakReference</name></member>
+    <member refid="classendstone_1_1WeakReference_1a1d0908b3c35680a1ca99c05644fbb0bc" kind="function"><name>operator=</name></member>
+    <member refid="classendstone_1_1WeakReference_1a7c5450abdea1b77b9661fb3056222bcb" kind="function"><name>get</name></member>
+    <member refid="classendstone_1_1WeakReference_1a2cf59958cb260d1ae5452bdef75488cc" kind="function"><name>expired</name></member>
+    <member refid="classendstone_1_1WeakReference_1a4d30d3af0d6ab5ee22cfdc9a934f4f88" kind="function"><name>WeakReference</name></member>
+    <member refid="classendstone_1_1WeakReference_1ad34186f748b97e2054a6436daf61337c" kind="function"><name>operator=</name></member>
+  </compound>
   <compound refid="classendstone_1_1WeatherChangeEvent" kind="class"><name>endstone::WeatherChangeEvent</name>
     <member refid="classendstone_1_1WeatherChangeEvent_1a2bde9420885bad855573e4557f771a8d" kind="variable"><name>to_</name></member>
     <member refid="classendstone_1_1WeatherChangeEvent_1a247413fd1f2105fc8ef62d3fffae4f76" kind="function"><name>ENDSTONE_EVENT</name></member>

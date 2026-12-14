@@ -507,6 +507,8 @@
 
 ## w
 
+* [**WeakReference**](classendstone_1_1WeakReference.md)
+([**endstone**](namespaceendstone.md))
 * [**WeatherChangeEvent**](classendstone_1_1WeatherChangeEvent.md)
 ([**endstone**](namespaceendstone.md))
 * [**WeatherEvent**](classendstone_1_1WeatherEvent.md)

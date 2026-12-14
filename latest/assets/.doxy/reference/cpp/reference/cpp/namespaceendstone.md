@@ -202,6 +202,7 @@ _Represents a button with text and an optional icon._
 | class | [**Translatable**](classendstone_1_1Translatable.md) <br>_Represents an object with a text representation that can be translated by the Minecraft client._  |
 | class | [**UUID**](classendstone_1_1UUID.md) <br>_Implementation of Universally Unique_ [_**Identifier**_](classendstone_1_1Identifier.md) _(_[_**UUID**_](classendstone_1_1UUID.md) _)._ |
 | class | [**Vector**](classendstone_1_1Vector.md) <br>_Represents a 3-dimensional vector._  |
+| class | [**WeakReference**](classendstone_1_1WeakReference.md) &lt;class T&gt;<br>_Weak reference to an object, which does not prevent the object from being destroyed._  |
 | class | [**WeatherChangeEvent**](classendstone_1_1WeatherChangeEvent.md) <br>_Called when the weather (rain) state in a world is changing._  |
 | class | [**WeatherEvent**](classendstone_1_1WeatherEvent.md) <br>_Represents a Weather-related event._  |
 | class | [**WritableBookMeta**](classendstone_1_1WritableBookMeta.md) <br>_Represents the meta for a writable book that can have pages._  |

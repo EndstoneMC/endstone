@@ -156,6 +156,7 @@
 * **error** ([**endstone::Logger**](classendstone_1_1Logger.md))
 * **enablePlugin** ([**endstone::PluginLoader**](classendstone_1_1PluginLoader.md), [**endstone::PluginManager**](classendstone_1_1PluginManager.md))
 * **enablePlugins** ([**endstone::PluginManager**](classendstone_1_1PluginManager.md))
+* **expired** ([**endstone::WeakReference**](classendstone_1_1WeakReference.md))
 
 
 ## f
@@ -317,7 +318,7 @@
 * **getHealth** ([**endstone::Mob**](classendstone_1_1Mob.md))
 * **getMaxHealth** ([**endstone::Mob**](classendstone_1_1Mob.md))
 * **getSubmitButton** ([**endstone::ModalForm**](classendstone_1_1ModalForm.md))
-* **get** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Registry**](classendstone_1_1Registry.md), [**endstone::ServiceManager**](classendstone_1_1ServiceManager.md), [**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md))
+* **get** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Registry**](classendstone_1_1Registry.md), [**endstone::ServiceManager**](classendstone_1_1ServiceManager.md), [**endstone::WeakReference**](classendstone_1_1WeakReference.md), [**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md))
 * **getCriteria** ([**endstone::Objective**](classendstone_1_1Objective.md))
 * **getDisplaySlot** ([**endstone::Objective**](classendstone_1_1Objective.md))
 * **getRenderType** ([**endstone::Objective**](classendstone_1_1Objective.md))
@@ -589,7 +590,7 @@
 * **operator!=** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator==** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::SocketAddress**](classendstone_1_1SocketAddress.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **onCommand** ([**endstone::CommandExecutor**](classendstone_1_1CommandExecutor.md))
-* **operator=** ([**endstone::CommandMap**](classendstone_1_1CommandMap.md), [**endstone::Event**](classendstone_1_1Event.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Plugin**](classendstone_1_1Plugin.md), [**endstone::PluginLoader**](classendstone_1_1PluginLoader.md), [**endstone::PluginManager**](classendstone_1_1PluginManager.md), [**endstone::Server**](classendstone_1_1Server.md), [**endstone::Vector**](classendstone_1_1Vector.md))
+* **operator=** ([**endstone::CommandMap**](classendstone_1_1CommandMap.md), [**endstone::Event**](classendstone_1_1Event.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Plugin**](classendstone_1_1Plugin.md), [**endstone::PluginLoader**](classendstone_1_1PluginLoader.md), [**endstone::PluginManager**](classendstone_1_1PluginManager.md), [**endstone::Server**](classendstone_1_1Server.md), [**endstone::Vector**](classendstone_1_1Vector.md), [**endstone::WeakReference**](classendstone_1_1WeakReference.md))
 * **operator[]** ([**endstone::CompoundTag**](classendstone_1_1CompoundTag.md), [**endstone::ListTag**](classendstone_1_1ListTag.md), [**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::nbt::ArrayTag**](classendstone_1_1nbt_1_1ArrayTag.md), [**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md))
 * **operator Vector** ([**endstone::Location**](classendstone_1_1Location.md))
 * **operator\*** ([**endstone::Location**](classendstone_1_1Location.md), [**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Vector**](classendstone_1_1Vector.md))
@@ -911,6 +912,7 @@
 ## w
 
 * **warning** ([**endstone::Logger**](classendstone_1_1Logger.md))
+* **WeakReference** ([**endstone::WeakReference**](classendstone_1_1WeakReference.md))
 * **WeatherChangeEvent** ([**endstone::WeatherChangeEvent**](classendstone_1_1WeatherChangeEvent.md))
 * **WeatherEvent** ([**endstone::WeatherEvent**](classendstone_1_1WeatherEvent.md))
 

@@ -25,7 +25,7 @@
 ## e
 
 * **EntryType** ([**endstone::BanList**](classendstone_1_1BanList.md))
-* **element\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
+* **element\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::WeakReference**](classendstone_1_1WeakReference.md))
 
 
 ## f
