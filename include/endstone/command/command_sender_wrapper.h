@@ -20,6 +20,7 @@
 #include <utility>
 
 #include "endstone/command/command_sender.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -45,49 +46,49 @@ public:
         }
     }
 
-    [[nodiscard]] PermissionLevel getPermissionLevel() const override { return sender_.getPermissionLevel(); }
+    [[nodiscard]] PermissionLevel getPermissionLevel() const override { return sender_->getPermissionLevel(); }
 
-    [[nodiscard]] bool isPermissionSet(std::string name) const override { return sender_.isPermissionSet(name); }
+    [[nodiscard]] bool isPermissionSet(std::string name) const override { return sender_->isPermissionSet(name); }
 
-    [[nodiscard]] bool isPermissionSet(const Permission &perm) const override { return sender_.isPermissionSet(perm); }
+    [[nodiscard]] bool isPermissionSet(const Permission &perm) const override { return sender_->isPermissionSet(perm); }
 
-    [[nodiscard]] bool hasPermission(std::string name) const override { return sender_.hasPermission(name); }
+    [[nodiscard]] bool hasPermission(std::string name) const override { return sender_->hasPermission(name); }
 
-    [[nodiscard]] bool hasPermission(const Permission &perm) const override { return sender_.hasPermission(perm); }
+    [[nodiscard]] bool hasPermission(const Permission &perm) const override { return sender_->hasPermission(perm); }
 
     Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override
     {
-        return sender_.addAttachment(plugin, name, value);
+        return sender_->addAttachment(plugin, name, value);
     }
 
-    Nullable<PermissionAttachment> addAttachment(Plugin &plugin) override { return sender_.addAttachment(plugin); }
+    Nullable<PermissionAttachment> addAttachment(Plugin &plugin) override { return sender_->addAttachment(plugin); }
 
     bool removeAttachment(const NotNull<PermissionAttachment> &attachment) override
     {
-        return sender_.removeAttachment(attachment);
+        return sender_->removeAttachment(attachment);
     }
 
-    void recalculatePermissions() override { sender_.recalculatePermissions(); }
+    void recalculatePermissions() override { sender_->recalculatePermissions(); }
 
     [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override
     {
-        return sender_.getEffectivePermissions();
+        return sender_->getEffectivePermissions();
     }
 
-    [[nodiscard]] ConsoleCommandSender *asConsole() const override { return sender_.asConsole(); }
+    [[nodiscard]] ConsoleCommandSender *asConsole() const override { return sender_->asConsole(); }
 
-    [[nodiscard]] BlockCommandSender *asBlock() const override { return sender_.asBlock(); }
+    [[nodiscard]] BlockCommandSender *asBlock() const override { return sender_->asBlock(); }
 
-    [[nodiscard]] Actor *asActor() const override { return sender_.asActor(); }
+    [[nodiscard]] Actor *asActor() const override { return sender_->asActor(); }
 
-    [[nodiscard]] Player *asPlayer() const override { return sender_.asPlayer(); }
+    [[nodiscard]] Player *asPlayer() const override { return sender_->asPlayer(); }
 
-    [[nodiscard]] Server &getServer() const override { return sender_.getServer(); }
+    [[nodiscard]] Server &getServer() const override { return sender_->getServer(); }
 
-    [[nodiscard]] std::string getName() const override { return sender_.getName(); }
+    [[nodiscard]] std::string getName() const override { return sender_->getName(); }
 
 private:
-    CommandSender &sender_;
+    NotNull<CommandSender> sender_;
     Callback on_message_;
     Callback on_error_;
 };
