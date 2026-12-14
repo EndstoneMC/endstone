@@ -40,7 +40,7 @@ class Level:
         Gets a list of all dimensions within this level.
         """
 
-    def get_dimension(self, name: str) -> Dimension:
+    def get_dimension(self, name: str) -> Dimension | None:
         """
         Gets the dimension with the given name.
         """

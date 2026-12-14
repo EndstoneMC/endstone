@@ -18,13 +18,15 @@
 #include "endstone/core/block/block_data.h"
 #include "endstone/core/block/block_face.h"
 #include "endstone/core/block/block_state.h"
+#include "endstone/core/level/dimension.h"
 #include "endstone/core/server.h"
 
 using endstone::core::EndstoneServer;
 
 namespace endstone::core {
 EndstoneBlock::EndstoneBlock(BlockSource &block_source, BlockPos block_pos)
-    : block_source_(block_source), block_pos_(block_pos)
+    : dimension_(block_source.getDimension().getEndstoneDimension().cast<EndstoneDimension>()),
+      block_source_(block_source), block_pos_(block_pos)
 {
 }
 
@@ -68,7 +70,7 @@ void EndstoneBlock::setData(const BlockData &data, bool apply_physics)
 
 std::unique_ptr<Block> EndstoneBlock::getRelative(int offset_x, int offset_y, int offset_z)
 {
-    return getDimension().getBlockAt(getX() + offset_x, getY() + offset_y, getZ() + offset_z);
+    return getDimension()->getBlockAt(getX() + offset_x, getY() + offset_y, getZ() + offset_z);
 }
 
 std::unique_ptr<Block> EndstoneBlock::getRelative(BlockFace face)
@@ -82,9 +84,9 @@ std::unique_ptr<Block> EndstoneBlock::getRelative(BlockFace face, int distance)
                        EndstoneBlockFace::getOffsetZ(face) * distance);
 }
 
-Dimension &EndstoneBlock::getDimension() const
+NotNull<Dimension> EndstoneBlock::getDimension() const
 {
-    return block_source_.get().getDimension().getEndstoneDimension();
+    return dimension_;
 }
 
 int EndstoneBlock::getX() const
@@ -104,7 +106,7 @@ int EndstoneBlock::getZ() const
 
 Location EndstoneBlock::getLocation() const
 {
-    return {getDimension(), getX(), getY(), getZ()};
+    return {*getDimension(), getX(), getY(), getZ()};
 }
 
 std::unique_ptr<BlockState> EndstoneBlock::captureState() const

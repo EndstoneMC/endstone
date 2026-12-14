@@ -212,7 +212,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("level", &LevelEvent::getLevel, py::return_value_policy::reference,
                                "Gets the level primarily involved with this event");
     bind_event<DimensionEvent, LevelEvent>(m, "DimensionEvent", "Represents events within a dimension")
-        .def_property_readonly("dimension", &DimensionEvent::getDimension, py::return_value_policy::reference,
+        .def_property_readonly("dimension", &DimensionEvent::getDimension,
                                "Gets the dimension primarily involved with this event");
 
     // Chunk events
@@ -253,8 +253,8 @@ void init_event(py::module_ &m, py::class_<Event> &event)
     bind_event<PlayerDimensionChangeEvent, PlayerEvent>(m, "PlayerDimensionChangeEvent",
                                                         "Called when a player switches to another dimension.")
         .def_property_readonly("from_dimension", &PlayerDimensionChangeEvent::getFrom,
-                               py::return_value_policy::reference, "Gets the dimension the player is switching from.")
-        .def_property_readonly("to_dimension", &PlayerDimensionChangeEvent::getTo, py::return_value_policy::reference,
+                               "Gets the dimension the player is switching from.")
+        .def_property_readonly("to_dimension", &PlayerDimensionChangeEvent::getTo,
                                "Gets the dimension the player is switching to.");
     bind_event<PlayerDropItemEvent, PlayerEvent, ICancellable>(
         m, "PlayerDropItemEvent", "Called when a player drops an item from their inventory")

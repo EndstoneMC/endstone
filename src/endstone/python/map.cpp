@@ -116,7 +116,7 @@ void init_map(py::module_ &m)
         .def_property("center_z", &MapView::getCenterZ, &MapView::setCenterZ,
                       "Get or set the center Z position of this map.")
         .def_property("dimension", &MapView::getDimension, &MapView::setDimension,
-                      "Get or set the dimension that this map is associated with.", py::return_value_policy::reference)
+                      "Get or set the dimension that this map is associated with.")
         .def_property_readonly("renderers", &MapView::getRenderers,
                                "Get a copied list of MapRenderers currently in effect.",
                                py::return_value_policy::reference_internal)

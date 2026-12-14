@@ -20,6 +20,8 @@
 #include "endstone/util/result.h"
 
 namespace endstone::core {
+class EndstoneDimension;
+
 class EndstoneBlock : public Block {
 public:
     EndstoneBlock(BlockSource &block_source, BlockPos block_pos);
@@ -32,7 +34,7 @@ public:
     std::unique_ptr<Block> getRelative(int offset_x, int offset_y, int offset_z) override;
     std::unique_ptr<Block> getRelative(BlockFace face) override;
     std::unique_ptr<Block> getRelative(BlockFace face, int distance) override;
-    [[nodiscard]] Dimension &getDimension() const override;
+    [[nodiscard]] NotNull<Dimension> getDimension() const override;
     [[nodiscard]] int getX() const override;
     [[nodiscard]] int getY() const override;
     [[nodiscard]] int getZ() const override;
@@ -47,6 +49,7 @@ public:
     static BlockFace toBlockFace(Direction::Type direction);
 
 private:
+    NotNull<EndstoneDimension> dimension_;
     std::reference_wrapper<BlockSource> block_source_;
     BlockPos block_pos_;
 };

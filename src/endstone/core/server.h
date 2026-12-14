@@ -140,7 +140,7 @@ public:
     [[nodiscard]] ServiceManager &getServiceManager() const override;
     [[nodiscard]] Nullable<IRegistry> _getRegistry(const std::string &type) const override;
     [[nodiscard]] Nullable<MapView> getMap(std::int64_t id) const override;
-    [[nodiscard]] NotNull<MapView> createMap(const Dimension &dimension) const override;
+    [[nodiscard]] NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const override;
 
     [[nodiscard]] NotNull<EndstoneScoreboard> getPlayerBoard(const EndstonePlayer &player) const;
     void setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreboard> &scoreboard);

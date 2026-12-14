@@ -79,7 +79,7 @@ void EndstoneMapView::setCenterZ(const int z)
     }
 }
 
-Dimension *EndstoneMapView::getDimension() const
+Nullable<Dimension> EndstoneMapView::getDimension() const
 {
     const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     const auto dimension = level->getHandle().getDimension(getHandle().getDimensionId());
@@ -89,9 +89,9 @@ Dimension *EndstoneMapView::getDimension() const
     return level->getDimension(dimension.unwrap()->getDimensionId().value);
 }
 
-void EndstoneMapView::setDimension(const Dimension &dimension)
+void EndstoneMapView::setDimension(const NotNull<Dimension> &dimension)
 {
-    getHandle().setDimensionId({std::to_underlying(dimension.getType())});
+    getHandle().setDimensionId({std::to_underlying(dimension->getType())});
 }
 
 std::vector<std::shared_ptr<MapRenderer>> EndstoneMapView::getRenderers() const

@@ -132,7 +132,7 @@ public:
         auto [x, y, z] = getHandle().getPosition();
         y -= ActorOffset::getHeightOffset(getHandle().getEntity());
         const auto &[pitch, yaw] = getHandle().getRotation();
-        return {getDimension(), x, y, z, pitch, yaw};
+        return {*getDimension(), x, y, z, pitch, yaw};
     }
 
     [[nodiscard]] Vector getVelocity() const override
@@ -164,7 +164,10 @@ public:
         }
     }
 
-    [[nodiscard]] Dimension &getDimension() const override { return getHandle().getDimension().getEndstoneDimension(); }
+    [[nodiscard]] NotNull<Dimension> getDimension() const override
+    {
+        return server_.getEndstoneLevel()->getDimension(getHandle().getDimension().getDimensionId().value).value();
+    }
 
     void setRotation(float yaw, float pitch) override { getHandle().setRotationWrapped({pitch, yaw}); }
 
@@ -176,9 +179,9 @@ public:
 
         setRotation(location.getYaw(), location.getPitch());
         Vec3 to_location{location.getX(), location.getY(), location.getZ()};
-        if (&location.getDimension() != &getDimension()) {
-            const auto to_dimension =
-                static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
+        const auto to_dimension =
+            static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
+        if (to_dimension != getHandle().getDimensionId()) {
             const ActorDimensionTransferRequest request{getHandle().getDimensionId(), to_dimension, to_location,
                                                         ActorDimensionTransferRequest::TargetPolicy::LegacyAuto};
             getHandle().getLevel().entityChangeDimension(getHandle(), request);

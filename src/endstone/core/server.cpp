@@ -929,9 +929,9 @@ Nullable<MapView> EndstoneServer::getMap(std::int64_t id) const
     return saved_data->getMapView();
 }
 
-NotNull<MapView> EndstoneServer::createMap(const Dimension &dimension) const
+NotNull<MapView> EndstoneServer::createMap(const NotNull<Dimension> &dimension) const
 {
-    auto &dim = static_cast<const EndstoneDimension &>(dimension).getHandle();
+    auto &dim = static_cast<const EndstoneDimension &>(*dimension).getHandle();
     auto &level = dim.getLevel();
     // TODO: should we use dimension spawn point instead of BlockPos::ZERO?
     // creates a new map at world spawn with the scale of 3, without tracking position and unlimited tracking

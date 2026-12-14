@@ -24,6 +24,8 @@ namespace endstone {
 class CommandSender;
 class Dimension;
 class Level;
+template <class T>
+class NotNull;
 
 namespace core {
 class EndstoneActor;

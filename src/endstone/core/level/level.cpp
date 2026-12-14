@@ -83,33 +83,33 @@ void EndstoneLevel::setTime(int time)
     level_.setTime(time);
 }
 
-std::vector<Dimension *> EndstoneLevel::getDimensions() const
+std::vector<NotNull<Dimension>> EndstoneLevel::getDimensions() const
 {
-    std::vector<Dimension *> dimensions;
+    std::vector<NotNull<Dimension>> dimensions;
     dimensions.reserve(dimensions_.size());
     for (const auto &val : dimensions_ | std::views::values) {
-        dimensions.push_back(val.get());
+        dimensions.emplace_back(val);
     }
     return dimensions;
 }
 
-Dimension *EndstoneLevel::getDimension(std::string name) const
+Nullable<Dimension> EndstoneLevel::getDimension(std::string name) const
 {
     if (name == "the_end") {
         name = "TheEnd";
     }
     for (const auto &dimension : dimensions_ | std::views::values) {
         if (boost::iequals(dimension->getName(), name)) {
-            return dimension.get();
+            return dimension;
         }
     }
     return nullptr;
 }
 
-Dimension *EndstoneLevel::getDimension(int id) const
+Nullable<Dimension> EndstoneLevel::getDimension(int id) const
 {
     if (const auto it = dimensions_.find(id); it != dimensions_.end()) {
-        return it->second.get();
+        return it->second;
     }
     return nullptr;
 }

@@ -227,7 +227,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         const auto &action = *it;
         if (action.player_action_type == PlayerActionType::StartDestroyBlock) {
             const auto item = endstone_player.getInventory().getItemInMainHand();
-            const auto block = endstone_player.getDimension().getBlockAt(action.pos.x, action.pos.y, action.pos.z);
+            const auto block = endstone_player.getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             PlayerInteractEvent e{
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item,
                 block.get(),     static_cast<BlockFace>(action.facing),       std::nullopt,
@@ -250,7 +250,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
 
     const Location from = endstone_player.getLocation();
     const auto height_offset = ActorOffset::getHeightOffset(player->getEntity());
-    const Location to{endstone_player.getDimension(),
+    const Location to{*endstone_player.getDimension(),
                       input.pos.x,
                       input.pos.y - height_offset,
                       input.pos.z,

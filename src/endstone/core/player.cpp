@@ -188,12 +188,11 @@ bool EndstonePlayer::teleport(const Location &location)
 
     setRotation(location.getYaw(), location.getPitch());
     Vec3 to_location{location.getX(), location.getY(), location.getZ()};
-    if (&location.getDimension() != &getDimension()) {
+    const auto from_dimension = getHandle().getDimensionId();
+    const auto to_dimension = static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
+    if (to_dimension != from_dimension) {
         auto current_location = getLocation();
         Vec3 from_location{current_location.getX(), current_location.getY(), current_location.getZ()};
-        const auto from_dimension = static_cast<EndstoneDimension &>(getDimension()).getHandle().getDimensionId();
-        const auto to_dimension =
-            static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
         getHandle().getLevel().requestPlayerChangeDimension(
             getHandle(), ChangeDimensionRequest{from_dimension, to_dimension, from_location, to_location, false, false,
                                                 DimensionChangeSource::TeleportCommand});
@@ -506,7 +505,7 @@ void EndstonePlayer::spawnParticle(std::string name, float x, float y, float z,
         return;
     }
     BinaryStream stream;
-    stream.writeByte(std::to_underlying(getDimension().getType()), "Dimension Id", nullptr);
+    stream.writeByte(std::to_underlying(getDimension()->getType()), "Dimension Id", nullptr);
     stream.writeVarInt64(-1, "Actor Unique ID", nullptr);  // -1 = self
     stream.writeFloat(x, "X", nullptr);
     stream.writeFloat(y, "Y", nullptr);

@@ -31,8 +31,7 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holde
         .def_property_readonly("is_in_lava", &Actor::isInLava, "Returns true if the actor is in lava.")
         .def_property_readonly("level", &Actor::getLevel, "Gets the current Level this actor resides in.",
                                py::return_value_policy::reference)
-        .def_property_readonly("dimension", &Actor::getDimension, "Gets the current Dimension this actor resides in.",
-                               py::return_value_policy::reference)
+        .def_property_readonly("dimension", &Actor::getDimension, "Gets the current Dimension this actor resides in.")
         .def("set_rotation", &Actor::setRotation, "Sets the actor's rotation.", py::arg("yaw"), py::arg("pitch"))
         .def("teleport", py::overload_cast<const Location &>(&Actor::teleport),
              "Teleports this actor to the given location.", py::arg("location"))

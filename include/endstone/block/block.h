@@ -21,6 +21,7 @@
 #include "endstone/block/block_data.h"
 #include "endstone/block/block_face.h"
 #include "endstone/level/location.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -93,7 +94,7 @@ public:
      * @param offset_z Z-coordinate offset
      * @return Block at the given offsets
      */
-    virtual std::unique_ptr<Block> getRelative(int offset_x, int offset_y, int offset_z) = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getRelative(int offset_x, int offset_y, int offset_z) = 0;
 
     /**
      * @brief Gets the block at the given face
@@ -103,7 +104,7 @@ public:
      * @param face Face of this block to return
      * @return Block at the given face
      */
-    virtual std::unique_ptr<Block> getRelative(BlockFace face) = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getRelative(BlockFace face) = 0;
 
     /**
      * @brief Gets the block at the given distance of the given face
@@ -112,14 +113,14 @@ public:
      * @param distance Distance to get the block at
      * @return Block at the given face
      */
-    virtual std::unique_ptr<Block> getRelative(BlockFace face, int distance) = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getRelative(BlockFace face, int distance) = 0;
 
     /**
      * @brief Gets the dimension which contains this Block
      *
      * @return Dimension containing this block
      */
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 
     /**
      * @brief Gets the x-coordinate of this block

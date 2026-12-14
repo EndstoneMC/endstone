@@ -20,6 +20,7 @@
 
 #include "endstone/map/map_renderer.h"
 #include "endstone/object.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -104,16 +105,16 @@ public:
     /**
      * @brief Get the dimension that this map is associated with.
      *
-     * @return Pointer to the World this map is associated with, or nullptr.
+     * @return The Dimension this map is associated with, or an empty handle.
      */
-    [[nodiscard]] virtual Dimension *getDimension() const = 0;
+    [[nodiscard]] virtual Nullable<Dimension> getDimension() const = 0;
 
     /**
      * @brief Set the dimension that this map is associated with.
      *
      * @param dimension The Dimension to associate this map with.
      */
-    virtual void setDimension(const Dimension &dimension) = 0;
+    virtual void setDimension(const NotNull<Dimension> &dimension) = 0;
 
     /**
      * @brief Get a list of MapRenderers currently in effect.

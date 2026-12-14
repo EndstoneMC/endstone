@@ -140,8 +140,8 @@ bool handleEvent(const PlayerDimensionChangeAfterEvent &event)
         const auto &server = endstone::core::EndstoneServer::getInstance();
         endstone::PlayerDimensionChangeEvent e{
             player->getEndstoneActor<endstone::core::EndstonePlayer>(),
-            *server.getEndstoneLevel()->getDimension(event.from_dimension.value),
-            *server.getEndstoneLevel()->getDimension(event.to_dimension.value),
+            server.getEndstoneLevel()->getDimension(event.from_dimension.value).value(),
+            server.getEndstoneLevel()->getDimension(event.to_dimension.value).value(),
         };
         server.getPluginManager().callEvent(e);
     }

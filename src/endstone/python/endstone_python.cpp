@@ -42,8 +42,8 @@ void init_form(py::module_ &);
 void init_game_mode(py::module_ &);
 void init_inventory(py::module_ &, py::class_<ItemStack> &item_stack);
 void init_lang(py::module_ &);
-void init_level(py::module_ &, py::class_<Level, py::smart_holder> &level, py::class_<Dimension> &dimension,
-                py::class_<Location> &location);
+void init_level(py::module_ &, py::class_<Level, py::smart_holder> &level,
+                py::class_<Dimension, py::smart_holder> &dimension, py::class_<Location> &location);
 void init_logger(py::module_ &);
 void init_map(py::module_ &);
 void init_nbt(py::module_ &);
@@ -151,7 +151,8 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
     auto player = py::class_<Player, Mob, OfflinePlayer, py::smart_holder>(m, "Player", "Represents a player.");
     auto item_stack = py::class_<ItemStack>(m_inventory, "ItemStack", "Represents a stack of items.");
     auto level = py::class_<Level, py::smart_holder>(m_level, "Level");
-    auto dimension = py::class_<Dimension>(m_level, "Dimension", "Represents a dimension within a Level.");
+    auto dimension =
+        py::class_<Dimension, py::smart_holder>(m_level, "Dimension", "Represents a dimension within a Level.");
     auto vector = py::class_<Vector>(m_util, "Vector", "Represents a 3-dimensional vector.");
     auto location =
         py::class_<Location>(m_level, "Location", "Represents a 3-dimensional location in a dimension within a level.");

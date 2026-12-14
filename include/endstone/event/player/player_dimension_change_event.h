@@ -16,6 +16,7 @@
 
 #include "endstone/event/cancellable.h"
 #include "endstone/event/player/player_event.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -26,7 +27,7 @@ class PlayerDimensionChangeEvent : public PlayerEvent {
 public:
     ENDSTONE_EVENT(PlayerDimensionChangeEvent);
 
-    explicit PlayerDimensionChangeEvent(Player &player, Dimension &from, Dimension &to)
+    explicit PlayerDimensionChangeEvent(Player &player, const NotNull<Dimension> &from, const NotNull<Dimension> &to)
         : PlayerEvent(player), from_(from), to_(to)
     {
     }
@@ -36,18 +37,18 @@ public:
      *
      * @return player's previous dimension
      */
-    [[nodiscard]] Dimension &getFrom() const { return from_; }
+    [[nodiscard]] const NotNull<Dimension> &getFrom() const { return from_; }
 
     /**
      * @brief Gets the dimension the player is switching to.
      *
      * @return player's new dimension
      */
-    [[nodiscard]] Dimension &getTo() const { return to_; }
+    [[nodiscard]] const NotNull<Dimension> &getTo() const { return to_; }
 
 private:
-    Dimension &from_;
-    Dimension &to_;
+    NotNull<Dimension> from_;
+    NotNull<Dimension> to_;
 };
 
 }  // namespace endstone
