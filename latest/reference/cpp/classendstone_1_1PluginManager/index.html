@@ -3085,8 +3085,8 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-pluginmanager-22"><strong>PluginManager</strong></a> (PluginManager const &amp;) = delete<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="#function-addpermission"><strong>addPermission</strong></a> (std::unique_ptr&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; perm) = 0<br></td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-addpermission"><strong>addPermission</strong></a> (<a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; perm) = 0<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -3117,11 +3117,11 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getdefaultpermsubscriptions"><strong>getDefaultPermSubscriptions</strong></a> (PermissionLevel level) const = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-getdefaultpermissions"><strong>getDefaultPermissions</strong></a> (PermissionLevel level) const = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> *</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-getpermission"><strong>getPermission</strong></a> (std::string name) const = 0<br></td>
 </tr>
 <tr>
@@ -3129,15 +3129,15 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getpermissionsubscriptions"><strong>getPermissionSubscriptions</strong></a> (std::string permission) const = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::unordered_set&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::unordered_set&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-getpermissions"><strong>getPermissions</strong></a> () const = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> *</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-getplugin"><strong>getPlugin</strong></a> (const std::string &amp; name) const = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-getplugins"><strong>getPlugins</strong></a> () const = 0<br></td>
 </tr>
 <tr>
@@ -3146,18 +3146,18 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="#function-ispluginenabled-22"><strong>isPluginEnabled</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> * plugin) const = 0<br></td>
+<td style="text-align: left;"><a href="#function-ispluginenabled-22"><strong>isPluginEnabled</strong></a> (const <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &amp; plugin) const = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> *</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-loadplugin"><strong>loadPlugin</strong></a> (std::string file) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-loadplugins-12"><strong>loadPlugins</strong></a> (std::string directory) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-loadplugins-22"><strong>loadPlugins</strong></a> (std::vector&lt; std::string &gt; files) = 0<br></td>
 </tr>
 <tr>
@@ -3166,7 +3166,7 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="#function-recalculatepermissiondefaults"><strong>recalculatePermissionDefaults</strong></a> (<a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &amp; perm) = 0<br></td>
+<td style="text-align: left;"><a href="#function-recalculatepermissiondefaults"><strong>recalculatePermissionDefaults</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; &amp; perm) = 0<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -3178,7 +3178,7 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="#function-removepermission-12"><strong>removePermission</strong></a> (<a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &amp; perm) = 0<br></td>
+<td style="text-align: left;"><a href="#function-removepermission-12"><strong>removePermission</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; &amp; perm) = 0<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -3220,8 +3220,8 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-addpermission">function addPermission<a class="headerlink" href="#function-addpermission" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">addPermission</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">perm</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">addPermission</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">perm</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Adds a <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> to this plugin manager.</p>
@@ -3230,7 +3230,7 @@ For latest updates join the chat on
 <li><code>perm</code> <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> to add </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p><a href="../classendstone_1_1Permission/"><strong>Permission</strong></a>, or nullptr if a permission is already defined with the given name of the new permission </p>
+<p>The added permission </p>
 <hr>
 
 <h3 id="function-callevent">function callEvent<a class="headerlink" href="#function-callevent" title="Permanent link">&para;</a></h3>
@@ -3302,7 +3302,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getdefaultpermissions">function getDefaultPermissions<a class="headerlink" href="#function-getdefaultpermissions" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getDefaultPermissions</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getDefaultPermissions</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">PermissionLevel</span><span class="w"> </span><span class="n">level</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3316,7 +3316,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getpermission">function getPermission<a class="headerlink" href="#function-getpermission" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPermission</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPermission</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3344,7 +3344,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getpermissions">function getPermissions<a class="headerlink" href="#function-getpermissions" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPermissions</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPermissions</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Gets a set of all registered permissions.</p>
 <p>This set is a copy and will not be modified live.</p>
@@ -3353,7 +3353,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getplugin">function getPlugin<a class="headerlink" href="#function-getplugin" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPlugin</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPlugin</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3367,7 +3367,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getplugins">function getPlugins<a class="headerlink" href="#function-getplugins" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPlugins</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">getPlugins</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Gets a list of all currently loaded plugins</p>
 <p><strong>Returns:</strong></p>
@@ -3390,7 +3390,7 @@ For latest updates join the chat on
 
 <h3 id="function-ispluginenabled-22">function isPluginEnabled [2/2]<a class="headerlink" href="#function-ispluginenabled-22" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">isPluginEnabled</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">plugin</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Checks if the given plugin is enabled or not</p>
@@ -3403,7 +3403,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-loadplugin">function loadPlugin<a class="headerlink" href="#function-loadplugin" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">loadPlugin</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">loadPlugin</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">file</span>
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3418,7 +3418,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-loadplugins-12">function loadPlugins [&frac12;]<a class="headerlink" href="#function-loadplugins-12" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">loadPlugins</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">loadPlugins</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">directory</span>
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3432,7 +3432,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-loadplugins-22">function loadPlugins [2/2]<a class="headerlink" href="#function-loadplugins-22" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">loadPlugins</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">loadPlugins</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">files</span>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3454,7 +3454,7 @@ For latest updates join the chat on
 
 <h3 id="function-recalculatepermissiondefaults">function recalculatePermissionDefaults<a class="headerlink" href="#function-recalculatepermissiondefaults" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">recalculatePermissionDefaults</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">Permission</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span>
 </span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Recalculates the defaults for the given <code>Permission</code>.</p>
@@ -3499,7 +3499,7 @@ For latest updates join the chat on
 
 <h3 id="function-removepermission-12">function removePermission [&frac12;]<a class="headerlink" href="#function-removepermission-12" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">removePermission</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="n">Permission</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span>
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Removes a <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> registration from this plugin manager.</p>

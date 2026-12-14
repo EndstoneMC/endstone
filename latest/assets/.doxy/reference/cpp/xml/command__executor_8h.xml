@@ -10,6 +10,16 @@
     <includedby refid="plugin__command_8h" local="yes">include/endstone/command/plugin_command.h</includedby>
     <includedby refid="plugin_8h" local="yes">include/endstone/plugin/plugin.h</includedby>
     <incdepgraph>
+      <node id="25">
+        <label>endstone/check.h</label>
+        <link refid="check_8h_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
       <node id="5">
         <label>endstone/command/command.h</label>
         <link refid="command_8h_source"/>
@@ -111,9 +121,11 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
       </node>
       <node id="19">
@@ -123,26 +135,62 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
-      <node id="20">
+      <node id="27">
         <label>endstone/permissions/permission_level.h</label>
         <link refid="permission__level_8h_source"/>
       </node>
-      <node id="21">
+      <node id="20">
+        <label>endstone/util/pointers.h</label>
+        <link refid="pointers_8h_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
       <node id="6">
         <label>algorithm</label>
       </node>
+      <node id="21">
+        <label>compare</label>
+      </node>
+      <node id="22">
+        <label>concepts</label>
+      </node>
+      <node id="23">
+        <label>cstddef</label>
+      </node>
       <node id="12">
         <label>format</label>
+      </node>
+      <node id="24">
+        <label>functional</label>
       </node>
       <node id="2">
         <label>map</label>
@@ -150,8 +198,11 @@
       <node id="9">
         <label>memory</label>
       </node>
-      <node id="22">
+      <node id="29">
         <label>nonstd/expected.hpp</label>
+      </node>
+      <node id="26">
+        <label>stdexcept</label>
       </node>
       <node id="3">
         <label>string</label>

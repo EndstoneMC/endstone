@@ -26,17 +26,18 @@
 
 #include "endstone/event/level/dimension_event.h"
 #include "endstone/level/chunk.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class ChunkEvent : public DimensionEvent {
 public:
-    explicit ChunkEvent(Chunk &chunk) : DimensionEvent(chunk.getDimension()), chunk_(chunk) {};
+    explicit ChunkEvent(const NotNull<Chunk> &chunk) : DimensionEvent(chunk->getDimension()), chunk_(chunk) {};
 
-    [[nodiscard]] Chunk &getChunk() const { return chunk_; }
+    [[nodiscard]] const NotNull<Chunk> &getChunk() const { return chunk_; }
 
 private:
-    Chunk &chunk_;
+    NotNull<Chunk> chunk_;
 };
 
 }  // namespace endstone

@@ -159,6 +159,7 @@
 * **container\_type** ([**endstone::ListTag**](classendstone_1_1ListTag.md))
 * **critical** ([**endstone::Logger**](classendstone_1_1Logger.md))
 * **caption\_** ([**endstone::MapCursor**](classendstone_1_1MapCursor.md))
+* **cast** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
 * **children\_** ([**endstone::Permission**](classendstone_1_1Permission.md), [**endstone::detail::PermissionBuilder**](classendstone_1_1detail_1_1PermissionBuilder.md))
 * **closeForm** ([**endstone::Player**](classendstone_1_1Player.md))
 * **command\_** ([**endstone::PlayerCommandEvent**](classendstone_1_1PlayerCommandEvent.md), [**endstone::ServerCommandEvent**](classendstone_1_1ServerCommandEvent.md))
@@ -257,6 +258,7 @@
 * **elements\_** ([**endstone::ListTag**](classendstone_1_1ListTag.md))
 * **emplace\_back** ([**endstone::ListTag**](classendstone_1_1ListTag.md), [**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md))
 * **error** ([**endstone::Logger**](classendstone_1_1Logger.md))
+* **element\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
 * **emote\_id\_** ([**endstone::PlayerEmoteEvent**](classendstone_1_1PlayerEmoteEvent.md))
 * **enabled\_** ([**endstone::Plugin**](classendstone_1_1Plugin.md))
 * **enablePlugin** ([**endstone::PluginLoader**](classendstone_1_1PluginLoader.md), [**endstone::PluginManager**](classendstone_1_1PluginManager.md))
@@ -836,7 +838,7 @@
 * **operation\_** ([**endstone::AttributeModifier**](classendstone_1_1AttributeModifier.md))
 * **OnClickCallback** ([**endstone::Button**](classendstone_1_1Button.md))
 * **on\_click\_** ([**endstone::Button**](classendstone_1_1Button.md))
-* **operator!=** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Vector**](classendstone_1_1Vector.md))
+* **operator!=** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator==** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::SocketAddress**](classendstone_1_1SocketAddress.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **Obfuscated** ([**endstone::ColorFormat**](structendstone_1_1ColorFormat.md))
 * **onCommand** ([**endstone::CommandExecutor**](classendstone_1_1CommandExecutor.md))
@@ -868,7 +870,7 @@
 * **operator/** ([**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator/=** ([**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator const T &** ([**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
-* **operator()** ([**std::hash&lt; endstone::Identifier&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::SocketAddress &gt;**](structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4.md), [**std::hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md))
+* **operator()** ([**std::hash&lt; endstone::Identifier&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::NotNull&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1NotNull_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::Nullable&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::SocketAddress &gt;**](structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4.md), [**std::hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md))
 
 
 ## p
@@ -892,7 +894,7 @@
 * **priority\_** ([**endstone::EventHandler**](classendstone_1_1EventHandler.md))
 * **push\_back** ([**endstone::ListTag**](classendstone_1_1ListTag.md), [**endstone::nbt::ArrayTag**](classendstone_1_1nbt_1_1ArrayTag.md))
 * **pitch\_** ([**endstone::Location**](classendstone_1_1Location.md))
-* **pointer\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md))
+* **pointer\_type** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
 * **ptr\_** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
 * **PacketReceiveEvent** ([**endstone::PacketReceiveEvent**](classendstone_1_1PacketReceiveEvent.md))
 * **packet\_id\_** ([**endstone::PacketReceiveEvent**](classendstone_1_1PacketReceiveEvent.md), [**endstone::PacketSendEvent**](classendstone_1_1PacketSendEvent.md))
@@ -1263,6 +1265,7 @@
 * **value\_type** ([**endstone::CompoundTag**](classendstone_1_1CompoundTag.md), [**endstone::ListTag**](classendstone_1_1ListTag.md), [**endstone::nbt::ArrayTag**](classendstone_1_1nbt_1_1ArrayTag.md), [**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
 * **valid\_** ([**endstone::HandlerList**](classendstone_1_1HandlerList.md))
 * **visible\_** ([**endstone::MapCursor**](classendstone_1_1MapCursor.md))
+* **value** ([**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md), [**endstone::nbt::escape\_view**](structendstone_1_1nbt_1_1escape__view.md))
 * **value\_** ([**endstone::PermissionAttachmentInfo**](classendstone_1_1PermissionAttachmentInfo.md), [**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
 * **version\_** ([**endstone::PluginDescription**](classendstone_1_1PluginDescription.md))
 * **version** ([**endstone::UUID**](classendstone_1_1UUID.md))
@@ -1270,7 +1273,6 @@
 * **v\_** ([**endstone::nbt::ArrayTag**](classendstone_1_1nbt_1_1ArrayTag.md))
 * **visit** ([**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md))
 * **ValueTag** ([**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
-* **value** ([**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md), [**endstone::nbt::escape\_view**](structendstone_1_1nbt_1_1escape__view.md))
 
 
 ## w

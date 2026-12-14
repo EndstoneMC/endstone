@@ -7,9 +7,9 @@
     <derivedcompoundref refid="classendstone_1_1ChunkUnloadEvent" prot="public" virt="non-virtual">endstone::ChunkUnloadEvent</derivedcompoundref>
     <includes refid="chunk__event_8h" local="no">endstone/event/chunk/chunk_event.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1ChunkEvent_1aa4583a861ca944ce8a28202fe959dd60" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &amp;</type>
-        <definition>Chunk&amp; endstone::ChunkEvent::chunk_</definition>
+      <memberdef kind="variable" id="classendstone_1_1ChunkEvent_1a5c589882f0a7dc98b09a6d808e094643" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &gt;</type>
+        <definition>NotNull&lt;Chunk&gt; endstone::ChunkEvent::chunk_</definition>
         <argsstring></argsstring>
         <name>chunk_</name>
         <qualifiedname>endstone::ChunkEvent::chunk_</qualifiedname>
@@ -19,18 +19,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/chunk/chunk_event.h" line="37" column="11" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="37" bodyend="-1"/>
+        <location file="include/endstone/event/chunk/chunk_event.h" line="38" column="13" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="38" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1ChunkEvent_1a0a31bd1419d3b2a6ec089b194e11fcb2" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1ChunkEvent_1a749586e6b952bb42835027de96eba105" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::ChunkEvent::ChunkEvent</definition>
-        <argsstring>(Chunk &amp;chunk)</argsstring>
+        <argsstring>(const NotNull&lt; Chunk &gt; &amp;chunk)</argsstring>
         <name>ChunkEvent</name>
         <qualifiedname>endstone::ChunkEvent::ChunkEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &gt; &amp;</type>
           <declname>chunk</declname>
         </param>
         <briefdescription>
@@ -39,11 +39,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/chunk/chunk_event.h" line="27" column="14" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="27" bodyend="27"/>
+        <location file="include/endstone/event/chunk/chunk_event.h" line="28" column="14" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="28" bodyend="28"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ChunkEvent_1aa78f307af69ce820f4a75b74a4485f0c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &amp;</type>
-        <definition>Chunk &amp; endstone::ChunkEvent::getChunk</definition>
+      <memberdef kind="function" id="classendstone_1_1ChunkEvent_1a6df29a1a4f800b17ab6faa472387f4e2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &gt; &amp;</type>
+        <definition>const NotNull&lt; Chunk &gt; &amp; endstone::ChunkEvent::getChunk</definition>
         <argsstring>() const</argsstring>
         <name>getChunk</name>
         <qualifiedname>endstone::ChunkEvent::getChunk</qualifiedname>
@@ -57,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/chunk/chunk_event.h" line="34" column="12" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="34" bodyend="34"/>
+        <location file="include/endstone/event/chunk/chunk_event.h" line="35" column="20" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="35" bodyend="35"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -125,15 +125,15 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/chunk/chunk_event.h" line="25" column="1" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="25" bodyend="38"/>
+    <location file="include/endstone/event/chunk/chunk_event.h" line="26" column="1" bodyfile="include/endstone/event/chunk/chunk_event.h" bodystart="26" bodyend="39"/>
     <listofallmembers>
-      <member refid="classendstone_1_1ChunkEvent_1aa4583a861ca944ce8a28202fe959dd60" prot="private" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>chunk_</name></member>
-      <member refid="classendstone_1_1ChunkEvent_1a0a31bd1419d3b2a6ec089b194e11fcb2" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>ChunkEvent</name></member>
+      <member refid="classendstone_1_1ChunkEvent_1a5c589882f0a7dc98b09a6d808e094643" prot="private" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>chunk_</name></member>
+      <member refid="classendstone_1_1ChunkEvent_1a749586e6b952bb42835027de96eba105" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>ChunkEvent</name></member>
       <member refid="classendstone_1_1DimensionEvent_1ad3a003262de859e49042454c65cfe383" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>DimensionEvent</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>Event</name></member>
-      <member refid="classendstone_1_1ChunkEvent_1aa78f307af69ce820f4a75b74a4485f0c" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>getChunk</name></member>
+      <member refid="classendstone_1_1ChunkEvent_1a6df29a1a4f800b17ab6faa472387f4e2" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>getChunk</name></member>
       <member refid="classendstone_1_1DimensionEvent_1ac6b765e364d4f1275335726bc8ba65f1" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::ChunkEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1LevelEvent_1ac3be77ffb5a5416fe0c6b138ac01a709" prot="public" virt="non-virtual"><scope>endstone::ChunkEvent</scope><name>getLevel</name></member>

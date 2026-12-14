@@ -29,6 +29,12 @@
 
 
 
+## Public Types
+
+| Type | Name |
+| ---: | :--- |
+| typedef T | [**element\_type**](#typedef-element_type)  <br> |
+| typedef std::shared\_ptr&lt; T &gt; | [**pointer\_type**](#typedef-pointer_type)  <br> |
 
 
 
@@ -53,19 +59,21 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr | [**Nullable**](#function-nullable-15) () noexcept<br> |
-|  constexpr | [**Nullable**](#function-nullable-25) (std::nullptr\_t) noexcept<br> |
-|   | [**Nullable**](#function-nullable-35) (std::shared\_ptr&lt; T &gt; ptr) <br> |
-|   | [**Nullable**](#function-nullable-45) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & other) <br> |
-|   | [**Nullable**](#function-nullable-55) (U & obj) <br> |
-|  const std::shared\_ptr&lt; T &gt; & | [**get**](#function-get) () noexcept const<br> |
+|  constexpr | [**Nullable**](#function-nullable-18) () noexcept<br> |
+|  constexpr | [**Nullable**](#function-nullable-28) (std::nullptr\_t) noexcept<br> |
+|   | [**Nullable**](#function-nullable-38) (std::shared\_ptr&lt; T &gt; ptr) <br> |
+|   | [**Nullable**](#function-nullable-48) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & other) <br> |
+|   | [**Nullable**](#function-nullable-58) (U & obj) <br> |
+|   | [**Nullable**](#function-nullable-68) (std::shared\_ptr&lt; U &gt; ptr) <br> |
+|   | [**Nullable**](#function-nullable-78) (const Nullable&lt; U &gt; & other) <br> |
+|   | [**Nullable**](#function-nullable-88) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; U &gt; & other) <br> |
+|  Nullable&lt; U &gt; | [**cast**](#function-cast) () const<br> |
+|  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
 |   | [**operator bool**](#function-operator-bool) () noexcept const<br> |
-|  bool | [**operator!=**](#function-operator) (const Nullable &) const<br> |
-|  bool | [**operator!=**](#function-operator_1) (std::nullptr\_t) noexcept const<br> |
-|  T & | [**operator\***](#function-operator_2) () noexcept const<br> |
+|  T & | [**operator\***](#function-operator) () noexcept const<br> |
 |  T \* | [**operator-&gt;**](#function-operator-) () noexcept const<br> |
-|  bool | [**operator==**](#function-operator_3) (const Nullable &) const<br> |
-|  bool | [**operator==**](#function-operator_4) (std::nullptr\_t) noexcept const<br> |
+|  bool | [**operator==**](#function-operator_1) (std::nullptr\_t) noexcept const<br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; | [**value**](#function-value) () const<br> |
 
 
 
@@ -94,12 +102,40 @@
 
 
 
+## Public Types Documentation
+
+
+
+
+### typedef element\_type 
+
+```C++
+using endstone::Nullable< T >::element_type =  T;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef pointer\_type 
+
+```C++
+using endstone::Nullable< T >::pointer_type =  std::shared_ptr<T>;
+```
+
+
+
+
+<hr>
 ## Public Functions Documentation
 
 
 
 
-### function Nullable [1/5]
+### function Nullable [1/8]
 
 ```C++
 constexpr endstone::Nullable::Nullable () noexcept
@@ -112,7 +148,7 @@ constexpr endstone::Nullable::Nullable () noexcept
 
 
 
-### function Nullable [2/5]
+### function Nullable [2/8]
 
 ```C++
 inline constexpr endstone::Nullable::Nullable (
@@ -127,7 +163,7 @@ inline constexpr endstone::Nullable::Nullable (
 
 
 
-### function Nullable [3/5]
+### function Nullable [3/8]
 
 ```C++
 inline endstone::Nullable::Nullable (
@@ -142,7 +178,7 @@ inline endstone::Nullable::Nullable (
 
 
 
-### function Nullable [4/5]
+### function Nullable [4/8]
 
 ```C++
 inline endstone::Nullable::Nullable (
@@ -157,7 +193,7 @@ inline endstone::Nullable::Nullable (
 
 
 
-### function Nullable [5/5]
+### function Nullable [5/8]
 
 ```C++
 template<class U>
@@ -194,10 +230,84 @@ Shares ownership of an [**Object**](classendstone_1_1Object.md) already owned by
 
 
 
+### function Nullable [6/8]
+
+```C++
+template<class U>
+inline endstone::Nullable::Nullable (
+    std::shared_ptr< U > ptr
+) 
+```
+
+
+
+Covariant conversion from a shared\_ptr of a convertible type. 
+
+
+        
+
+<hr>
+
+
+
+### function Nullable [7/8]
+
+```C++
+template<class U>
+inline endstone::Nullable::Nullable (
+    const Nullable< U > & other
+) 
+```
+
+
+
+Covariant conversion from a [**Nullable**](classendstone_1_1Nullable.md) of a convertible type. 
+
+
+        
+
+<hr>
+
+
+
+### function Nullable [8/8]
+
+```C++
+template<class U>
+inline endstone::Nullable::Nullable (
+    const NotNull < U > & other
+) 
+```
+
+
+
+Covariant conversion from a [**NotNull**](classendstone_1_1NotNull.md) of a convertible type. 
+
+
+        
+
+<hr>
+
+
+
+### function cast 
+
+```C++
+template<class U>
+inline Nullable< U > endstone::Nullable::cast () const
+```
+
+
+
+
+<hr>
+
+
+
 ### function get 
 
 ```C++
-inline const std::shared_ptr< T > & endstone::Nullable::get () noexcept const
+inline const pointer_type & endstone::Nullable::get () noexcept const
 ```
 
 
@@ -211,36 +321,6 @@ inline const std::shared_ptr< T > & endstone::Nullable::get () noexcept const
 
 ```C++
 inline explicit endstone::Nullable::operator bool () noexcept const
-```
-
-
-
-
-<hr>
-
-
-
-### function operator!= 
-
-```C++
-bool endstone::Nullable::operator!= (
-    const Nullable &
-) const
-```
-
-
-
-
-<hr>
-
-
-
-### function operator!= 
-
-```C++
-inline bool endstone::Nullable::operator!= (
-    std::nullptr_t
-) noexcept const
 ```
 
 
@@ -279,9 +359,9 @@ inline T * endstone::Nullable::operator-> () noexcept const
 ### function operator== 
 
 ```C++
-bool endstone::Nullable::operator== (
-    const Nullable &
-) const
+inline bool endstone::Nullable::operator== (
+    std::nullptr_t
+) noexcept const
 ```
 
 
@@ -291,16 +371,18 @@ bool endstone::Nullable::operator== (
 
 
 
-### function operator== 
+### function value 
 
 ```C++
-inline bool endstone::Nullable::operator== (
-    std::nullptr_t
-) noexcept const
+inline NotNull < T > endstone::Nullable::value () const
 ```
 
 
 
+Returns the contained value as a [**NotNull**](classendstone_1_1NotNull.md), throwing `std::runtime_error` if this is null. 
+
+
+        
 
 <hr>
 

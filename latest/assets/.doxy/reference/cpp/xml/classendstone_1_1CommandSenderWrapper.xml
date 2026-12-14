@@ -17,13 +17,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="31" column="5" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="31" bodyend="-1"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="32" column="5" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="32" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1CommandSenderWrapper_1a41ad90af25dd6fb6255edf5ff2c099b5" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &amp;</type>
-        <definition>CommandSender&amp; endstone::CommandSenderWrapper::sender_</definition>
+      <memberdef kind="variable" id="classendstone_1_1CommandSenderWrapper_1aaffc6a7e6ff2fa2216b3e50f0f8785fe" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt;</type>
+        <definition>NotNull&lt;CommandSender&gt; endstone::CommandSenderWrapper::sender_</definition>
         <argsstring></argsstring>
         <name>sender_</name>
         <qualifiedname>endstone::CommandSenderWrapper::sender_</qualifiedname>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="87" column="19" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="87" bodyend="-1"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="91" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1CommandSenderWrapper_1ab9681dee5565195c3f25dcb2e5f25d43" prot="private" static="no" mutable="no">
         <type>Callback</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="88" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="88" bodyend="-1"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="92" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1CommandSenderWrapper_1a90e1149cfbcb7b6e36a73c4172f84dc5" prot="private" static="no" mutable="no">
         <type>Callback</type>
@@ -61,7 +61,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="89" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="89" bodyend="-1"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="93" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="93" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -91,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="32" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="32" bodyend="33"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="33" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="33" bodyend="34"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a46ff186c06fed5c771888c5d9167852c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -121,7 +121,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="35" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="35" bodyend="40"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="36" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="36" bodyend="41"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1aeb7bc0ed994ee4aacd4834f5c97c5bdf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -151,7 +151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="41" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="41" bodyend="46"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="42" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="42" bodyend="47"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a35ea40a86d08d2e675932a8532b1851b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>PermissionLevel</type>
@@ -170,7 +170,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="48" column="22" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="48" bodyend="48"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="49" column="22" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="49" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a07e8de81fb735c7745c96cbb4d022889" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -202,7 +202,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="50" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="50" bodyend="50"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="51" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="51" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a3a0af073b600c858dc0587c9a399296d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -234,7 +234,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="52" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="52" bodyend="52"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="53" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="53" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1aa112f1f81d557d85be8d85c264ec6038" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -266,7 +266,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="54" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="54" bodyend="54"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="55" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="55" bodyend="55"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a47a9cae3fa4ac1c4cb19a39d3f716a7c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -298,15 +298,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="56" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="56" bodyend="56"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="57" column="11" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="57" bodyend="57"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1af0a7a00e451cb930b2f1f61cdf7f2db5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> *</type>
-        <definition>PermissionAttachment * endstone::CommandSenderWrapper::addAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1af4a5a1ccd771b73a3409e281723dc02c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
+        <definition>Nullable&lt; PermissionAttachment &gt; endstone::CommandSenderWrapper::addAttachment</definition>
         <argsstring>(Plugin &amp;plugin, const std::string &amp;name, bool value) override</argsstring>
         <name>addAttachment</name>
         <qualifiedname>endstone::CommandSenderWrapper::addAttachment</qualifiedname>
-        <reimplements refid="classendstone_1_1Permissible_1a08be02debf01b55544c4566931ed98fc">addAttachment</reimplements>
+        <reimplements refid="classendstone_1_1Permissible_1a524167e470b1d5479a8d7b415cd3139b">addAttachment</reimplements>
         <param>
           <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
           <declname>plugin</declname>
@@ -348,21 +348,21 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created </para>
+<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created, or nullptr if it could not be added </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="58" column="26" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="58" bodyend="61"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="59" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="59" bodyend="62"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a1c6684fab3293ddb3bc6b4edce8ebdd3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
-        <type><ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> *</type>
-        <definition>PermissionAttachment * endstone::CommandSenderWrapper::addAttachment</definition>
+      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a592b1f32f7689d869b7bd856b2be5b32" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
+        <definition>Nullable&lt; PermissionAttachment &gt; endstone::CommandSenderWrapper::addAttachment</definition>
         <argsstring>(Plugin &amp;plugin) override</argsstring>
         <name>addAttachment</name>
         <qualifiedname>endstone::CommandSenderWrapper::addAttachment</qualifiedname>
-        <reimplements refid="classendstone_1_1Permissible_1ab1adef2b8d0494a9bfcd9c9ffb995f2b">addAttachment</reimplements>
+        <reimplements refid="classendstone_1_1Permissible_1a97574cc3b45cbc0fbe6b0d095bf2144c">addAttachment</reimplements>
         <param>
           <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
           <declname>plugin</declname>
@@ -380,23 +380,23 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created </para>
+<simplesect kind="return"><para>The <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> that was just created, or nullptr if it could not be added </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="63" column="26" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="63" bodyend="63"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="64" column="14" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="64" bodyend="64"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a281c847b554cf4a5c6f6e22052bd3293" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a21ad12bb1cd337577acb58c0baaa703d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
         <definition>bool endstone::CommandSenderWrapper::removeAttachment</definition>
-        <argsstring>(PermissionAttachment &amp;attachment) override</argsstring>
+        <argsstring>(const NotNull&lt; PermissionAttachment &gt; &amp;attachment) override</argsstring>
         <name>removeAttachment</name>
         <qualifiedname>endstone::CommandSenderWrapper::removeAttachment</qualifiedname>
-        <reimplements refid="classendstone_1_1Permissible_1abcc26358591f3aef6007d815e8265c47">removeAttachment</reimplements>
+        <reimplements refid="classendstone_1_1Permissible_1ac8dad41fb93f88e0688ca4557884dd38">removeAttachment</reimplements>
         <param>
-          <type><ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt; &amp;</type>
           <declname>attachment</declname>
         </param>
         <briefdescription>
@@ -418,7 +418,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="65" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="65" bodyend="65"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="66" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="66" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a02337d177f390cee414977a16b3e07bd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -434,7 +434,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="67" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="67" bodyend="67"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="71" column="10" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="71" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1aeeb41c929000b7f74f64d289d509edba" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::unordered_set&lt; <ref refid="classendstone_1_1PermissionAttachmentInfo" kindref="compound">PermissionAttachmentInfo</ref> * &gt;</type>
@@ -453,7 +453,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="69" column="25" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="69" bodyend="72"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="73" column="25" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="73" bodyend="76"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a1ad4a226bbf1e73d89839d743585b678" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1ConsoleCommandSender" kindref="compound">ConsoleCommandSender</ref> *</type>
@@ -472,7 +472,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="74" column="27" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="74" bodyend="74"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="78" column="27" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="78" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a6bcf6c6209c022c36c8d7d923a55f8f2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1BlockCommandSender" kindref="compound">BlockCommandSender</ref> *</type>
@@ -491,7 +491,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="76" column="25" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="76" bodyend="76"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="80" column="25" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="80" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a44729e5299e551a8058e457a60c64900" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> *</type>
@@ -510,7 +510,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="78" column="12" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="78" bodyend="78"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="82" column="12" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="82" bodyend="82"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1a367f090917a2dc9a34bfad1fb0fb29c2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *</type>
@@ -529,7 +529,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="80" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="80" bodyend="80"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="84" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="84" bodyend="84"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1ae4c0dbf8ed831f306f660688e294dcce" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1Server" kindref="compound">Server</ref> &amp;</type>
@@ -548,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="82" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="82" bodyend="82"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="86" column="13" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="86" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1CommandSenderWrapper_1af7a2f45adfa1e55eda23bd39a16d3642" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>std::string</type>
@@ -567,7 +567,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/command_sender_wrapper.h" line="84" column="18" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="84" bodyend="84"/>
+        <location file="include/endstone/command/command_sender_wrapper.h" line="88" column="18" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="88" bodyend="88"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -633,10 +633,10 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/command/command_sender_wrapper.h" line="29" column="1" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="29" bodyend="90"/>
+    <location file="include/endstone/command/command_sender_wrapper.h" line="30" column="1" bodyfile="include/endstone/command/command_sender_wrapper.h" bodystart="30" bodyend="94"/>
     <listofallmembers>
-      <member refid="classendstone_1_1CommandSenderWrapper_1af0a7a00e451cb930b2f1f61cdf7f2db5" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
-      <member refid="classendstone_1_1CommandSenderWrapper_1a1c6684fab3293ddb3bc6b4edce8ebdd3" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1CommandSenderWrapper_1af4a5a1ccd771b73a3409e281723dc02c" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1CommandSenderWrapper_1a592b1f32f7689d869b7bd856b2be5b32" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1a44729e5299e551a8058e457a60c64900" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>asActor</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1a6bcf6c6209c022c36c8d7d923a55f8f2" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>asBlock</name></member>
       <member refid="classendstone_1_1CommandSender_1a4f5be88d28d49e1c7424acd1c30fc893" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>asCommandSender</name></member>
@@ -655,8 +655,8 @@
       <member refid="classendstone_1_1CommandSenderWrapper_1a90e1149cfbcb7b6e36a73c4172f84dc5" prot="private" virt="non-virtual"><scope>endstone::CommandSenderWrapper</scope><name>on_error_</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1ab9681dee5565195c3f25dcb2e5f25d43" prot="private" virt="non-virtual"><scope>endstone::CommandSenderWrapper</scope><name>on_message_</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1a02337d177f390cee414977a16b3e07bd" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>recalculatePermissions</name></member>
-      <member refid="classendstone_1_1CommandSenderWrapper_1a281c847b554cf4a5c6f6e22052bd3293" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>removeAttachment</name></member>
-      <member refid="classendstone_1_1CommandSenderWrapper_1a41ad90af25dd6fb6255edf5ff2c099b5" prot="private" virt="non-virtual"><scope>endstone::CommandSenderWrapper</scope><name>sender_</name></member>
+      <member refid="classendstone_1_1CommandSenderWrapper_1a21ad12bb1cd337577acb58c0baaa703d" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>removeAttachment</name></member>
+      <member refid="classendstone_1_1CommandSenderWrapper_1aaffc6a7e6ff2fa2216b3e50f0f8785fe" prot="private" virt="non-virtual"><scope>endstone::CommandSenderWrapper</scope><name>sender_</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1aeb7bc0ed994ee4aacd4834f5c97c5bdf" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>sendErrorMessage</name></member>
       <member refid="classendstone_1_1CommandSender_1ab61032bb4ef9bb659a21c69616e2567c" prot="public" virt="non-virtual" ambiguityscope="endstone::CommandSender::"><scope>endstone::CommandSenderWrapper</scope><name>sendErrorMessage</name></member>
       <member refid="classendstone_1_1CommandSenderWrapper_1a46ff186c06fed5c771888c5d9167852c" prot="public" virt="virtual"><scope>endstone::CommandSenderWrapper</scope><name>sendMessage</name></member>

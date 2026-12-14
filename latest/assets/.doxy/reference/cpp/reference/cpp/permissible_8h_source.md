@@ -31,6 +31,7 @@
 #include "endstone/object.h"
 #include "endstone/permissions/permission_attachment_info.h"
 #include "endstone/permissions/permission_level.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -54,11 +55,11 @@ public:
 
     [[nodiscard]] virtual bool hasPermission(const Permission &perm) const = 0;
 
-    virtual PermissionAttachment *addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
+    virtual Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
 
-    virtual PermissionAttachment *addAttachment(Plugin &plugin) = 0;
+    virtual Nullable<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
 
-    virtual bool removeAttachment(PermissionAttachment &attachment) = 0;
+    virtual bool removeAttachment(const NotNull<PermissionAttachment> &attachment) = 0;
 
     virtual void recalculatePermissions() = 0;
 

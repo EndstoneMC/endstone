@@ -114,8 +114,8 @@ Inherited by the following classes: [endstone::ChunkLoadEvent](classendstone_1_1
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ChunkEvent**](#function-chunkevent) ([**Chunk**](classendstone_1_1Chunk.md) & chunk) <br> |
-|  [**Chunk**](classendstone_1_1Chunk.md) & | [**getChunk**](#function-getchunk) () const<br> |
+|   | [**ChunkEvent**](#function-chunkevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; & chunk) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; & | [**getChunk**](#function-getchunk) () const<br> |
 
 
 ## Public Functions inherited from endstone::DimensionEvent
@@ -267,7 +267,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::ChunkEvent::ChunkEvent (
-    Chunk & chunk
+    const NotNull < Chunk > & chunk
 ) 
 ```
 
@@ -281,7 +281,7 @@ inline explicit endstone::ChunkEvent::ChunkEvent (
 ### function getChunk 
 
 ```C++
-inline Chunk & endstone::ChunkEvent::getChunk () const
+inline const NotNull < Chunk > & endstone::ChunkEvent::getChunk () const
 ```
 
 

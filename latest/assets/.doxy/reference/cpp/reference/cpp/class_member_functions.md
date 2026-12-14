@@ -103,6 +103,7 @@
 * **containsAtLeast** ([**endstone::Inventory**](classendstone_1_1Inventory.md))
 * **createItemStack** ([**endstone::ItemType**](classendstone_1_1ItemType.md))
 * **critical** ([**endstone::Logger**](classendstone_1_1Logger.md))
+* **cast** ([**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Nullable**](classendstone_1_1Nullable.md))
 * **closeForm** ([**endstone::Player**](classendstone_1_1Player.md))
 * **clearPlugins** ([**endstone::PluginManager**](classendstone_1_1PluginManager.md))
 * **checkArgument** ([**endstone::Preconditions**](classendstone_1_1Preconditions.md))
@@ -586,7 +587,7 @@
 
 ## o
 
-* **operator!=** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Vector**](classendstone_1_1Vector.md))
+* **operator!=** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator==** ([**endstone::Color**](classendstone_1_1Color.md), [**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::Location**](classendstone_1_1Location.md), [**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::Objective**](classendstone_1_1Objective.md), [**endstone::Registry::Type**](classendstone_1_1Registry_1_1Type.md), [**endstone::SocketAddress**](classendstone_1_1SocketAddress.md), [**endstone::Vector**](classendstone_1_1Vector.md))
 * **onCommand** ([**endstone::CommandExecutor**](classendstone_1_1CommandExecutor.md))
 * **operator=** ([**endstone::CommandMap**](classendstone_1_1CommandMap.md), [**endstone::Event**](classendstone_1_1Event.md), [**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::NotNull**](classendstone_1_1NotNull.md), [**endstone::Plugin**](classendstone_1_1Plugin.md), [**endstone::PluginLoader**](classendstone_1_1PluginLoader.md), [**endstone::PluginManager**](classendstone_1_1PluginManager.md), [**endstone::Server**](classendstone_1_1Server.md), [**endstone::Vector**](classendstone_1_1Vector.md))
@@ -609,7 +610,7 @@
 * **operator/** ([**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator/=** ([**endstone::Vector**](classendstone_1_1Vector.md))
 * **operator const T &** ([**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
-* **operator()** ([**std::hash&lt; endstone::Identifier&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::SocketAddress &gt;**](structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4.md), [**std::hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md))
+* **operator()** ([**std::hash&lt; endstone::Identifier&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::NotNull&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1NotNull_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::Nullable&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4.md), [**std::hash&lt; endstone::SocketAddress &gt;**](structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4.md), [**std::hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md))
 
 
 ## p
@@ -901,11 +902,11 @@
 
 ## v
 
+* **value** ([**endstone::Nullable**](classendstone_1_1Nullable.md), [**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
 * **version** ([**endstone::UUID**](classendstone_1_1UUID.md))
 * **Vector** ([**endstone::Vector**](classendstone_1_1Vector.md))
 * **visit** ([**endstone::nbt::Tag**](classendstone_1_1nbt_1_1Tag.md))
 * **ValueTag** ([**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
-* **value** ([**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
 
 
 ## w

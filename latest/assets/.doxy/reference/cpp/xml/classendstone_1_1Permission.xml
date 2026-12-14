@@ -295,9 +295,9 @@
         </inbodydescription>
         <location file="include/endstone/permissions/permission.h" line="120" column="10" bodyfile="include/endstone/permissions/permission.h" bodystart="120" bodyend="132"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permission_1a44cb16b9597c2e9a2b6ef6f3a3332344" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Permission *</type>
-        <definition>Permission * endstone::Permission::addParent</definition>
+      <memberdef kind="function" id="classendstone_1_1Permission_1a67ee06b299a0cff31e3739d291a2f28b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Nullable&lt; Permission &gt;</type>
+        <definition>Nullable&lt; Permission &gt; endstone::Permission::addParent</definition>
         <argsstring>(std::string name, bool value)</argsstring>
         <name>addParent</name>
         <qualifiedname>endstone::Permission::addParent</qualifiedname>
@@ -337,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="143" column="16" bodyfile="include/endstone/permissions/permission.h" bodystart="143" bodyend="155"/>
+        <location file="include/endstone/permissions/permission.h" line="143" column="14" bodyfile="include/endstone/permissions/permission.h" bodystart="143" bodyend="155"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Permission_1abce4255512cee5e3a6c8932cece8aa0a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -440,7 +440,7 @@
     </collaborationgraph>
     <location file="include/endstone/permissions/permission.h" line="34" column="1" bodyfile="include/endstone/permissions/permission.h" bodystart="34" bodyend="177"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Permission_1a44cb16b9597c2e9a2b6ef6f3a3332344" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
+      <member refid="classendstone_1_1Permission_1a67ee06b299a0cff31e3739d291a2f28b" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
       <member refid="classendstone_1_1Permission_1abce4255512cee5e3a6c8932cece8aa0a" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
       <member refid="classendstone_1_1Permission_1ad529bf3a412dac6d4ecd993786aeb2e5" prot="private" virt="non-virtual"><scope>endstone::Permission</scope><name>children_</name></member>
       <member refid="classendstone_1_1Permission_1a5c738f9da8b8ba26ad2270b8945b542f" prot="private" virt="non-virtual"><scope>endstone::Permission</scope><name>default_value_</name></member>

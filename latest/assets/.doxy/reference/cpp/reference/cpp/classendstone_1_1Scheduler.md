@@ -54,7 +54,7 @@ _Represents a scheduler that executes various tasks._
 | ---: | :--- |
 | virtual void | [**cancelTask**](#function-canceltask) (TaskId id) = 0<br> |
 | virtual void | [**cancelTasks**](#function-canceltasks) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br> |
-| virtual std::vector&lt; [**Task**](classendstone_1_1Task.md) \* &gt; | [**getPendingTasks**](#function-getpendingtasks) () = 0<br> |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Task**](classendstone_1_1Task.md) &gt; &gt; | [**getPendingTasks**](#function-getpendingtasks) () = 0<br> |
 | virtual bool | [**isQueued**](#function-isqueued) (TaskId id) = 0<br> |
 | virtual bool | [**isRunning**](#function-isrunning) (TaskId id) = 0<br> |
 | virtual std::shared\_ptr&lt; [**Task**](classendstone_1_1Task.md) &gt; | [**runTask**](#function-runtask) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, std::function&lt; void()&gt; task) = 0<br> |
@@ -158,7 +158,7 @@ Removes all tasks associated with a particular plugin from the scheduler.
 ### function getPendingTasks 
 
 ```C++
-virtual std::vector< Task * > endstone::Scheduler::getPendingTasks () = 0
+virtual std::vector< NotNull < Task > > endstone::Scheduler::getPendingTasks () = 0
 ```
 
 

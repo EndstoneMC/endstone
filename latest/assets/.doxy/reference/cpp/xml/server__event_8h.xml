@@ -28,7 +28,17 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>endstone/check.h</label>
+        <link refid="check_8h_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
       <node id="7">
@@ -45,10 +55,10 @@
         <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="33">
         <label>endstone/event/event.h</label>
         <link refid="event_8h_source"/>
-        <childnode refid="27" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -58,7 +68,7 @@
         <link refid="server__event_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
       </node>
       <node id="11">
@@ -71,20 +81,20 @@
         <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="28">
         <label>endstone/level/location.h</label>
         <link refid="location_8h_source"/>
-        <childnode refid="21" relation="include">
+        <childnode refid="29" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -118,9 +128,11 @@
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -130,41 +142,71 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
       </node>
-      <node id="17">
+      <node id="25">
         <label>endstone/permissions/permission_level.h</label>
         <link refid="permission__level_8h_source"/>
       </node>
-      <node id="18">
+      <node id="17">
+        <label>endstone/util/pointers.h</label>
+        <link refid="pointers_8h_source"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="31">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="24" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="32">
         <label>algorithm</label>
       </node>
-      <node id="21">
+      <node id="29">
         <label>cmath</label>
       </node>
-      <node id="25">
+      <node id="18">
+        <label>compare</label>
+      </node>
+      <node id="19">
         <label>concepts</label>
+      </node>
+      <node id="20">
+        <label>cstddef</label>
       </node>
       <node id="3">
         <label>cstdint</label>
@@ -172,20 +214,26 @@
       <node id="4">
         <label>format</label>
       </node>
+      <node id="21">
+        <label>functional</label>
+      </node>
       <node id="13">
         <label>memory</label>
       </node>
-      <node id="19">
+      <node id="27">
         <label>nonstd/expected.hpp</label>
       </node>
-      <node id="22">
+      <node id="30">
         <label>numbers</label>
       </node>
-      <node id="27">
+      <node id="24">
         <label>stdexcept</label>
       </node>
       <node id="5">
         <label>string</label>
+      </node>
+      <node id="22">
+        <label>type_traits</label>
       </node>
       <node id="14">
         <label>unordered_set</label>

@@ -15,6 +15,7 @@
 * `#include "endstone/damage/damage_source.h"`
 * `#include "endstone/event/actor/actor_event.h"`
 * `#include "endstone/event/cancellable.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

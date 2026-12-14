@@ -2830,11 +2830,11 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> *</td>
+<td style="text-align: right;">virtual Nullable&lt; <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-addattachment-12"><strong>addAttachment</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin, const std::string &amp; name, bool value) = 0<br><em>Adds a new</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>with a single permission by name and value.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> *</td>
+<td style="text-align: right;">virtual Nullable&lt; <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-addattachment-22"><strong>addAttachment</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin) = 0<br><em>Adds a new empty</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>to this object.</em></td>
 </tr>
 <tr>
@@ -2871,7 +2871,7 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="#function-removeattachment"><strong>removeAttachment</strong></a> (<a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> &amp; attachment) = 0<br><em>Removes the given</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>from this object.</em></td>
+<td style="text-align: left;"><a href="#function-removeattachment"><strong>removeAttachment</strong></a> (const NotNull&lt; <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> &gt; &amp; attachment) = 0<br><em>Removes the given</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>from this object.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual</td>
@@ -2898,7 +2898,7 @@ For latest updates join the chat on
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-addattachment-12">function addAttachment [&frac12;]<a class="headerlink" href="#function-addattachment-12" title="Permanent link">&para;</a></h3>
 <p><em>Adds a new</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>with a single permission by name and value.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permissible</span><span class="o">::</span><span class="n">addAttachment</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permissible</span><span class="o">::</span><span class="n">addAttachment</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span>
@@ -2911,12 +2911,12 @@ For latest updates join the chat on
 <li><code>value</code> Value of the permission </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>The <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> that was just created </p>
+<p>The <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> that was just created, or nullptr if it could not be added </p>
 <hr>
 
 <h3 id="function-addattachment-22">function addAttachment [2/2]<a class="headerlink" href="#function-addattachment-22" title="Permanent link">&para;</a></h3>
 <p><em>Adds a new empty</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>to this object.</em>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permissible</span><span class="o">::</span><span class="n">addAttachment</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permissible</span><span class="o">::</span><span class="n">addAttachment</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
@@ -2925,7 +2925,7 @@ For latest updates join the chat on
 <li><code>plugin</code> <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> responsible for this attachment, may not be null or disabled </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>The <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> that was just created </p>
+<p>The <a href="../classendstone_1_1PermissionAttachment/"><strong>PermissionAttachment</strong></a> that was just created, or nullptr if it could not be added </p>
 <hr>
 
 <h3 id="function-ascommandsender">function asCommandSender<a class="headerlink" href="#function-ascommandsender" title="Permanent link">&para;</a></h3>
@@ -3017,7 +3017,7 @@ For latest updates join the chat on
 <h3 id="function-removeattachment">function removeAttachment<a class="headerlink" href="#function-removeattachment" title="Permanent link">&para;</a></h3>
 <p><em>Removes the given</em> <a href="../classendstone_1_1PermissionAttachment/"><em><strong>PermissionAttachment</strong></em></a> <em>from this object.</em>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Permissible</span><span class="o">::</span><span class="n">removeAttachment</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">attachment</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">attachment</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>

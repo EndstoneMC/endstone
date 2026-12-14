@@ -5902,6 +5902,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added a <code>[proxies.endgate]</code> section to <code>endstone.toml</code> that accepts players only through the endgate proxy and gives them their real address.</li>
 <li>Added the console-only <code>/restart</code> command, which kicks every player, stops the server and starts it again when it was launched with the <code>endstone</code> command.</li>
 <li>Added <code>EffectType.FREEZING</code>, <code>PotionType.FREEZING</code> and <code>PotionType.LONG_FREEZING</code>.</li>
+<li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, a reference to an <code>Object</code> converts to either implicitly, handles of related types convert to each other and compare, and <code>Nullable::value()</code> returns a <code>NotNull</code>.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5910,6 +5911,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>The server stops at startup when <code>endstone.toml</code> cannot be parsed.</li>
 <li>The crash report now names the operating system version and architecture.</li>
 <li>The server no longer stops when its standard input ends.</li>
+<li><strong>BREAKING</strong>: C++ <code>Scheduler::getPendingTasks()</code> returns <code>NotNull&lt;Task&gt;</code> handles instead of raw pointers.</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5963,6 +5965,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Fixed <code>ActorExplodeEvent.block_list</code> and <code>BlockExplodeEvent.block_list</code> reading freed memory when a Python plugin assigned a filtered copy of the list.</li>
 <li>Fixed <code>ItemStack</code> raising <code>RuntimeError</code> instead of <code>ValueError</code> for an unknown item type.</li>
 <li>Fixed <code>PlayerInventory.item_in_off_hand</code> returning an air <code>ItemStack</code> instead of <code>None</code> for an empty off hand.</li>
+<li>Fixed a <code>Task</code> from <code>Scheduler.get_pending_tasks()</code> reading freed memory once the task had run.</li>
 </ul>
 <h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
 <ul>

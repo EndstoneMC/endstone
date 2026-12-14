@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "endstone/scheduler/task.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -60,7 +61,7 @@ public:
 
     virtual bool isQueued(TaskId id) = 0;
 
-    virtual std::vector<Task *> getPendingTasks() = 0;
+    virtual std::vector<NotNull<Task>> getPendingTasks() = 0;
 };
 
 }  // namespace endstone

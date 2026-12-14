@@ -19,6 +19,7 @@
 * `#include "endstone/logger.h"`
 * `#include "endstone/plugin/plugin.h"`
 * `#include "endstone/server.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

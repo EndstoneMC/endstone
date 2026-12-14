@@ -20,7 +20,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="30" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="30" bodyend="-1"/>
+        <location file="include/endstone/util/pointers.h" line="35" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classendstone_1_1NotNull_1a718ea290bdcac85b25e982aeb6f0e71b" prot="public" static="no">
+        <type>T</type>
+        <definition>using endstone::NotNull&lt; T &gt;::element_type =  T</definition>
+        <argsstring></argsstring>
+        <name>element_type</name>
+        <qualifiedname>endstone::NotNull::element_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="36" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="36" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -36,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="70" column="18" bodyfile="include/endstone/util/pointers.h" bodystart="70" bodyend="-1"/>
+        <location file="include/endstone/util/pointers.h" line="102" column="18" bodyfile="include/endstone/util/pointers.h" bodystart="102" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -52,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="31" column="5"/>
+        <location file="include/endstone/util/pointers.h" line="38" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a56afe76a737e3b587497adfae3f4ec9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -70,7 +84,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="32" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="32" bodyend="35"/>
+        <location file="include/endstone/util/pointers.h" line="39" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="39" bodyend="42"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1ad8863a52a6ebe3c96c9fe0820937d4e5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -114,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="45" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="45" bodyend="50"/>
+        <location file="include/endstone/util/pointers.h" line="52" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="52" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a61bbfe33e76c9258f86fecb07f224a6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -132,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="52" column="5"/>
+        <location file="include/endstone/util/pointers.h" line="59" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1aa7fb65135484ebb79da3d599da6f500f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull &amp;</type>
@@ -150,7 +164,76 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="53" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="60" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1NotNull_1ac30007a7e20399423e2f46a16809a6cf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>endstone::NotNull&lt; T &gt;::NotNull</definition>
+        <argsstring>(std::shared_ptr&lt; U &gt; ptr)</argsstring>
+        <name>NotNull</name>
+        <qualifiedname>endstone::NotNull::NotNull</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; U &gt;</type>
+          <declname>ptr</declname>
+        </param>
+    <requiresclause>(!std::is_same_v&lt;U, T&gt;) &amp;&amp; std::is_convertible_v&lt;U *, T *&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Covariant conversion from a shared_ptr of a convertible type. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="65" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="65" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1NotNull_1acc1708655120fd354d50f8ec5b10bb63" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>endstone::NotNull&lt; T &gt;::NotNull</definition>
+        <argsstring>(const NotNull&lt; U &gt; &amp;other)</argsstring>
+        <name>NotNull</name>
+        <qualifiedname>endstone::NotNull::NotNull</qualifiedname>
+        <param>
+          <type>const NotNull&lt; U &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+    <requiresclause>(!std::is_same_v&lt;U, T&gt;) &amp;&amp; std::is_convertible_v&lt;U *, T *&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Covariant conversion from a <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref> of a convertible type. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="72" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="72" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1NotNull_1aaece29f3c92b50f4cbde9ebcac1f3c2f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>endstone::NotNull&lt; T &gt;::NotNull</definition>
+        <argsstring>(const Nullable&lt; T &gt; &amp;other)</argsstring>
+        <name>NotNull</name>
+        <qualifiedname>endstone::NotNull::NotNull</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Explicit conversion from a <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref> the caller knows holds a value. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="77" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="178" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const pointer_type &amp;</type>
@@ -164,7 +247,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="54" column="24" bodyfile="include/endstone/util/pointers.h" bodystart="54" bodyend="54"/>
+        <location file="include/endstone/util/pointers.h" line="79" column="24" bodyfile="include/endstone/util/pointers.h" bodystart="79" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a21a8f4d85591cb435433f126f1b8f7b6" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>T *</type>
@@ -178,7 +261,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="55" column="7" bodyfile="include/endstone/util/pointers.h" bodystart="55" bodyend="55"/>
+        <location file="include/endstone/util/pointers.h" line="80" column="7" bodyfile="include/endstone/util/pointers.h" bodystart="80" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a10782f46cb764067d938eb9f09164bd8" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>T &amp;</type>
@@ -192,7 +275,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="56" column="7" bodyfile="include/endstone/util/pointers.h" bodystart="56" bodyend="56"/>
+        <location file="include/endstone/util/pointers.h" line="81" column="7" bodyfile="include/endstone/util/pointers.h" bodystart="81" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>NotNull&lt; U &gt;</type>
+        <definition>NotNull&lt; U &gt; endstone::NotNull&lt; T &gt;::cast</definition>
+        <argsstring>() const</argsstring>
+        <name>cast</name>
+        <qualifiedname>endstone::NotNull::cast</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="85" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="85" bodyend="88"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a4b74a11f0815fff2cbd6e97e16010758" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -209,7 +311,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="58" column="5"/>
+        <location file="include/endstone/util/pointers.h" line="90" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1aa13cb05033bf872ad518942a3a685a39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull &amp;</type>
@@ -226,7 +328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="59" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="91" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1aa5c8f8df6b82922f6f8ed994580d5e87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull &amp;</type>
@@ -240,7 +342,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="60" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="92" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1ae0ae6cb934ff096d25778ae85f9d5836" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull &amp;</type>
@@ -254,7 +356,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="61" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="93" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a1012fd4cb537045703262607b464f045" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull</type>
@@ -271,7 +373,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="62" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="94" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a10cd4f71796664feba9512e51de3984a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull</type>
@@ -288,7 +390,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="63" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="95" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a14ce33c0a3857ca010b140b1dc155463" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull &amp;</type>
@@ -305,7 +407,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="64" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="96" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a56a78ca5ed1a136d46c6b5d5fc521f7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>NotNull &amp;</type>
@@ -322,7 +424,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="65" column="13"/>
+        <location file="include/endstone/util/pointers.h" line="97" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1ac9addf65a9ad25ebc593311383ff2fbc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -339,7 +441,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="66" column="10"/>
+        <location file="include/endstone/util/pointers.h" line="98" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a71569c477dbe7c3fa58f8a684db3de55" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -357,20 +459,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="67" column="10" bodyfile="include/endstone/util/pointers.h" bodystart="67" bodyend="67"/>
+        <location file="include/endstone/util/pointers.h" line="99" column="10" bodyfile="include/endstone/util/pointers.h" bodystart="99" bodyend="99"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/util/pointers.h" line="28" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="28" bodyend="71"/>
+    <location file="include/endstone/util/pointers.h" line="33" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="33" bodyend="103"/>
     <listofallmembers>
+      <member refid="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>cast</name></member>
+      <member refid="classendstone_1_1NotNull_1a718ea290bdcac85b25e982aeb6f0e71b" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>element_type</name></member>
       <member refid="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>get</name></member>
       <member refid="classendstone_1_1NotNull_1a402089231c348f213539e7f7dc87845a" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1NotNull_1a56afe76a737e3b587497adfae3f4ec9c" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1NotNull_1ad8863a52a6ebe3c96c9fe0820937d4e5" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1NotNull_1a61bbfe33e76c9258f86fecb07f224a6d" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
+      <member refid="classendstone_1_1NotNull_1ac30007a7e20399423e2f46a16809a6cf" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
+      <member refid="classendstone_1_1NotNull_1acc1708655120fd354d50f8ec5b10bb63" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
+      <member refid="classendstone_1_1NotNull_1aaece29f3c92b50f4cbde9ebcac1f3c2f" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1NotNull_1a4b74a11f0815fff2cbd6e97e16010758" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1NotNull_1a10782f46cb764067d938eb9f09164bd8" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator*</name></member>
       <member refid="classendstone_1_1NotNull_1aa5c8f8df6b82922f6f8ed994580d5e87" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator++</name></member>

@@ -10,8 +10,10 @@
 
 
 
+* `#include <compare>`
 * `#include <concepts>`
 * `#include <cstddef>`
+* `#include <functional>`
 * `#include <memory>`
 * `#include <type_traits>`
 * `#include <utility>`
@@ -43,6 +45,8 @@
 | ---: | :--- |
 | class | [**NotNull**](classendstone_1_1NotNull.md) &lt;class T&gt;<br> |
 | class | [**Nullable**](classendstone_1_1Nullable.md) &lt;class T&gt;<br> |
+| struct | [**hash&lt; endstone::NotNull&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1NotNull_3_01T_01_4_01_4.md) &lt;class T&gt;<br> |
+| struct | [**hash&lt; endstone::Nullable&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4.md) &lt;class T&gt;<br> |
 
 
 

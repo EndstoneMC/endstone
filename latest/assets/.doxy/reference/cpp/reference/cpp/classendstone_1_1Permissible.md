@@ -74,8 +74,8 @@ Inherited by the following classes: [endstone::CommandSender](classendstone_1_1C
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) \* | [**addAttachment**](#function-addattachment-12) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, const std::string & name, bool value) = 0<br>_Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._ |
-| virtual [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) \* | [**addAttachment**](#function-addattachment-22) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br>_Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._ |
+| virtual Nullable&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-12) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, const std::string & name, bool value) = 0<br>_Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._ |
+| virtual Nullable&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-22) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br>_Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._ |
 | virtual [**CommandSender**](classendstone_1_1CommandSender.md) \* | [**asCommandSender**](#function-ascommandsender) () const = 0<br>_Casts a_ [_**Permissible**_](classendstone_1_1Permissible.md) _as_[_**CommandSender**_](classendstone_1_1CommandSender.md) _._ |
 | virtual std::unordered\_set&lt; [**PermissionAttachmentInfo**](classendstone_1_1PermissionAttachmentInfo.md) \* &gt; | [**getEffectivePermissions**](#function-geteffectivepermissions) () const = 0<br>_Gets a set containing all the permissions currently in effect by this object._  |
 | virtual PermissionLevel | [**getPermissionLevel**](#function-getpermissionlevel) () const = 0<br>_Gets the permission level of this object._  |
@@ -84,7 +84,7 @@ Inherited by the following classes: [endstone::CommandSender](classendstone_1_1C
 | virtual bool | [**isPermissionSet**](#function-ispermissionset-12) (std::string name) const = 0<br>_Checks if this object contains an override for the specified permission, by fully qualified name._  |
 | virtual bool | [**isPermissionSet**](#function-ispermissionset-22) (const [**Permission**](classendstone_1_1Permission.md) & perm) const = 0<br>_Checks if this object contains an override for the specified_ [_**Permission**_](classendstone_1_1Permission.md) _._ |
 | virtual void | [**recalculatePermissions**](#function-recalculatepermissions) () = 0<br>_Recalculates the permissions for this object, if the attachments have changed values. This should very rarely need to be called from a plugin._  |
-| virtual bool | [**removeAttachment**](#function-removeattachment) ([**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) & attachment) = 0<br>_Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._ |
+| virtual bool | [**removeAttachment**](#function-removeattachment) (const NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment) = 0<br>_Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._ |
 | virtual  | [**~Permissible**](#function-permissible) () = default<br> |
 
 
@@ -158,7 +158,7 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 _Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._
 ```C++
-virtual PermissionAttachment * endstone::Permissible::addAttachment (
+virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
     Plugin & plugin,
     const std::string & name,
     bool value
@@ -180,7 +180,7 @@ virtual PermissionAttachment * endstone::Permissible::addAttachment (
 
 **Returns:**
 
-The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created 
+The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created, or nullptr if it could not be added 
 
 
 
@@ -196,7 +196,7 @@ The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that wa
 
 _Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._
 ```C++
-virtual PermissionAttachment * endstone::Permissible::addAttachment (
+virtual Nullable< PermissionAttachment > endstone::Permissible::addAttachment (
     Plugin & plugin
 ) = 0
 ```
@@ -214,7 +214,7 @@ virtual PermissionAttachment * endstone::Permissible::addAttachment (
 
 **Returns:**
 
-The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created 
+The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that was just created, or nullptr if it could not be added 
 
 
 
@@ -456,7 +456,7 @@ virtual void endstone::Permissible::recalculatePermissions () = 0
 _Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._
 ```C++
 virtual bool endstone::Permissible::removeAttachment (
-    PermissionAttachment & attachment
+    const NotNull< PermissionAttachment > & attachment
 ) = 0
 ```
 

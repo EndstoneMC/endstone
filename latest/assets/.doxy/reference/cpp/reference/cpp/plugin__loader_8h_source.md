@@ -34,6 +34,7 @@
 #include "endstone/logger.h"
 #include "endstone/plugin/plugin.h"
 #include "endstone/server.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -45,9 +46,9 @@ public:
 
     virtual ~PluginLoader() = default;
 
-    [[nodiscard]] virtual Plugin *loadPlugin(std::string file) = 0;
+    [[nodiscard]] virtual Nullable<Plugin> loadPlugin(std::string file) = 0;
 
-    [[nodiscard]] virtual std::vector<Plugin *> loadPlugins(std::string directory)
+    [[nodiscard]] virtual std::vector<NotNull<Plugin>> loadPlugins(std::string directory)
     {
         auto &logger = server_.getLogger();
 
@@ -64,7 +65,7 @@ public:
             return {};
         }
 
-        std::vector<Plugin *> loaded_plugins;
+        std::vector<NotNull<Plugin>> loaded_plugins;
 
         for (const auto &entry : std::filesystem::directory_iterator(dir)) {
             if (!is_regular_file(entry.status())) {
@@ -74,8 +75,8 @@ public:
             const auto &file = entry.path();
             for (const auto &pattern : getPluginFileFilters()) {
                 if (std::regex r(pattern); std::regex_search(file.string(), r)) {
-                    if (auto *plugin = loadPlugin(file.string())) {
-                        loaded_plugins.push_back(plugin);
+                    if (auto plugin = loadPlugin(file.string())) {
+                        loaded_plugins.emplace_back(plugin);
                     }
                 }
             }

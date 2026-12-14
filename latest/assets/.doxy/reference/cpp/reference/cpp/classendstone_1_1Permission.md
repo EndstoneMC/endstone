@@ -79,7 +79,7 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**Permission**](#function-permission) (std::string name, std::string description="", [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) default\_value=DefaultPermission, std::unordered\_map&lt; std::string, bool &gt; children={}) <br> |
-|  Permission \* | [**addParent**](#function-addparent-12) (std::string name, bool value) <br> |
+|  Nullable&lt; Permission &gt; | [**addParent**](#function-addparent-12) (std::string name, bool value) <br> |
 |  void | [**addParent**](#function-addparent-22) (Permission & perm, bool value) const<br> |
 |  std::unordered\_map&lt; std::string, bool &gt; & | [**getChildren**](#function-getchildren) () <br> |
 |  [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) | [**getDefault**](#function-getdefault) () const<br> |
@@ -194,7 +194,7 @@ inline explicit endstone::Permission::Permission (
 ### function addParent [1/2]
 
 ```C++
-inline Permission * endstone::Permission::addParent (
+inline Nullable< Permission > endstone::Permission::addParent (
     std::string name,
     bool value
 ) 

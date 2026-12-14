@@ -58,8 +58,8 @@ _Represents a plugin loader, which handles direct access to specific types of pl
 | virtual void | [**enablePlugin**](#function-enableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) const<br>_Enables the specified plugin Attempting to enable a plugin that is already enabled will have no effect._  |
 | virtual std::vector&lt; std::string &gt; | [**getPluginFileFilters**](#function-getpluginfilefilters) () const = 0<br>_Returns a list of all filename filters expected by this_ [_**PluginLoader**_](classendstone_1_1PluginLoader.md) _._ |
 |  [**Server**](classendstone_1_1Server.md) & | [**getServer**](#function-getserver) () const<br>_Retrieves the_ [_**Server**_](classendstone_1_1Server.md) _object associated with the_[_**PluginLoader**_](classendstone_1_1PluginLoader.md) _._ |
-| virtual [**Plugin**](classendstone_1_1Plugin.md) \* | [**loadPlugin**](#function-loadplugin) (std::string file) = 0<br> |
-| virtual std::vector&lt; [**Plugin**](classendstone_1_1Plugin.md) \* &gt; | [**loadPlugins**](#function-loadplugins) (std::string directory) <br>_Loads the plugin contained within the specified directory._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**loadPlugin**](#function-loadplugin) (std::string file) = 0<br> |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; &gt; | [**loadPlugins**](#function-loadplugins) (std::string directory) <br>_Loads the plugin contained within the specified directory._  |
 |  PluginLoader & | [**operator=**](#function-operator) (const PluginLoader &) = delete<br> |
 | virtual  | [**~PluginLoader**](#function-pluginloader) () = default<br> |
 
@@ -240,7 +240,7 @@ The [**Server**](classendstone_1_1Server.md) reference.
 ### function loadPlugin 
 
 ```C++
-virtual Plugin * endstone::PluginLoader::loadPlugin (
+virtual Nullable < Plugin > endstone::PluginLoader::loadPlugin (
     std::string file
 ) = 0
 ```
@@ -277,7 +277,7 @@ Loads the plugin contained in the specified file
 
 _Loads the plugin contained within the specified directory._ 
 ```C++
-inline virtual std::vector< Plugin * > endstone::PluginLoader::loadPlugins (
+inline virtual std::vector< NotNull < Plugin > > endstone::PluginLoader::loadPlugins (
     std::string directory
 ) 
 ```

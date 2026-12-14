@@ -1253,6 +1253,306 @@
         </inbodydescription>
         <location file="include/endstone/nbt/tag.h" line="552" column="13" bodyfile="include/endstone/nbt/tag.h" bodystart="552" bodyend="555"/>
       </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1aaf553a13564e7f6e350f071acdef9c15" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool endstone::operator==</definition>
+        <argsstring>(const NotNull&lt; T &gt; &amp;lhs, const NotNull&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="183" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="183" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a9df3b95ba4b7e8e0172e6e7fbd86623b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>std::strong_ordering</type>
+        <definition>std::strong_ordering endstone::operator&lt;=&gt;</definition>
+        <argsstring>(const NotNull&lt; T &gt; &amp;lhs, const NotNull&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator&lt;=&gt;</name>
+        <qualifiedname>endstone::operator&lt;=&gt;</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="189" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="189" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a00b5379bdef36adaf64d6054a4650525" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool endstone::operator==</definition>
+        <argsstring>(const Nullable&lt; T &gt; &amp;lhs, const Nullable&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="195" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="195" bodyend="198"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a6043ad60501245ee68b1c4e224cd0dc7" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>std::strong_ordering</type>
+        <definition>std::strong_ordering endstone::operator&lt;=&gt;</definition>
+        <argsstring>(const Nullable&lt; T &gt; &amp;lhs, const Nullable&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator&lt;=&gt;</name>
+        <qualifiedname>endstone::operator&lt;=&gt;</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="201" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="201" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a4f429d5c676fe4046cfdf25dfb8954d1" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool endstone::operator==</definition>
+        <argsstring>(const NotNull&lt; T &gt; &amp;lhs, const Nullable&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="207" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="207" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a9644a151a6f26edb242b1707c0b2eb72" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>std::strong_ordering</type>
+        <definition>std::strong_ordering endstone::operator&lt;=&gt;</definition>
+        <argsstring>(const NotNull&lt; T &gt; &amp;lhs, const Nullable&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator&lt;=&gt;</name>
+        <qualifiedname>endstone::operator&lt;=&gt;</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="213" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="213" bodyend="216"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a65274ecb07be0e0b20d431ac6eb613b8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool endstone::operator==</definition>
+        <argsstring>(const NotNull&lt; T &gt; &amp;lhs, const std::shared_ptr&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::shared_ptr&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="219" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="219" bodyend="222"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1ab928244d263b8e474e899210bfcc5ad0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>std::strong_ordering</type>
+        <definition>std::strong_ordering endstone::operator&lt;=&gt;</definition>
+        <argsstring>(const NotNull&lt; T &gt; &amp;lhs, const std::shared_ptr&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator&lt;=&gt;</name>
+        <qualifiedname>endstone::operator&lt;=&gt;</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::shared_ptr&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="225" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="225" bodyend="228"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1ab0ac87ac2347944a92f4da1bddb07f3b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool endstone::operator==</definition>
+        <argsstring>(const Nullable&lt; T &gt; &amp;lhs, const std::shared_ptr&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::shared_ptr&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="231" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="231" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceendstone_1a8126ea4d482fefedc712a20b3dff3006" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class U</type>
+          </param>
+        </templateparamlist>
+        <type>std::strong_ordering</type>
+        <definition>std::strong_ordering endstone::operator&lt;=&gt;</definition>
+        <argsstring>(const Nullable&lt; T &gt; &amp;lhs, const std::shared_ptr&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator&lt;=&gt;</name>
+        <qualifiedname>endstone::operator&lt;=&gt;</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::shared_ptr&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="237" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="237" bodyend="240"/>
+      </memberdef>
       <memberdef kind="function" id="namespaceendstone_1ad7d0fbae7e1dd31cae1c84965a2f65a8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool endstone::operator==</definition>

@@ -52,8 +52,8 @@ _Holds information on a permission and which_ [_**PermissionAttachment**_](class
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PermissionAttachmentInfo**](#function-permissionattachmentinfo) ([**Permissible**](classendstone_1_1Permissible.md) & permissible, std::string permission, [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) \* attachment, bool value) <br> |
-|  [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) \* | [**getAttachment**](#function-getattachment) () const<br> |
+|   | [**PermissionAttachmentInfo**](#function-permissionattachmentinfo) ([**Permissible**](classendstone_1_1Permissible.md) & permissible, std::string permission, const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment, bool value) <br> |
+|  [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**getAttachment**](#function-getattachment) () const<br> |
 |  [**Permissible**](classendstone_1_1Permissible.md) & | [**getPermissible**](#function-getpermissible) () const<br> |
 |  std::string | [**getPermission**](#function-getpermission) () const<br> |
 |  bool | [**getValue**](#function-getvalue) () const<br> |
@@ -96,7 +96,7 @@ _Holds information on a permission and which_ [_**PermissionAttachment**_](class
 inline endstone::PermissionAttachmentInfo::PermissionAttachmentInfo (
     Permissible & permissible,
     std::string permission,
-    PermissionAttachment * attachment,
+    const Nullable < PermissionAttachment > & attachment,
     bool value
 ) 
 ```
@@ -111,7 +111,7 @@ inline endstone::PermissionAttachmentInfo::PermissionAttachmentInfo (
 ### function getAttachment 
 
 ```C++
-inline PermissionAttachment * endstone::PermissionAttachmentInfo::getAttachment () const
+inline Nullable < PermissionAttachment > endstone::PermissionAttachmentInfo::getAttachment () const
 ```
 
 

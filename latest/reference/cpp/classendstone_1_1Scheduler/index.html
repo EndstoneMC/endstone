@@ -2825,7 +2825,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-canceltasks"><strong>cancelTasks</strong></a> (<a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &amp; plugin) = 0<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Task/"><strong>Task</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-getpendingtasks"><strong>getPendingTasks</strong></a> () = 0<br></td>
 </tr>
 <tr>
@@ -2892,7 +2892,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getpendingtasks">function getPendingTasks<a class="headerlink" href="#function-getpendingtasks" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">getPendingTasks</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Scheduler</span><span class="o">::</span><span class="n">getPendingTasks</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
 <p>Returns a vector of all pending tasks.</p>
 <p>The ordering of the tasks is NOT related to their order of execution.</p>

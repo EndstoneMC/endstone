@@ -33,6 +33,7 @@
 
 | Type | Name |
 | ---: | :--- |
+| typedef T | [**element\_type**](#typedef-element_type)  <br> |
 | typedef std::shared\_ptr&lt; T &gt; | [**pointer\_type**](#typedef-pointer_type)  <br> |
 
 
@@ -58,11 +59,15 @@
 
 | Type | Name |
 | ---: | :--- |
-|   | [**NotNull**](#function-notnull-15) () = delete<br> |
-|   | [**NotNull**](#function-notnull-25) (std::shared\_ptr&lt; T &gt; ptr) <br> |
-|   | [**NotNull**](#function-notnull-35) (U & obj) <br> |
-|   | [**NotNull**](#function-notnull-45) (const NotNull & other) = default<br> |
-|   | [**NotNull**](#function-notnull-55) (std::nullptr\_t) = delete<br> |
+|   | [**NotNull**](#function-notnull-18) () = delete<br> |
+|   | [**NotNull**](#function-notnull-28) (std::shared\_ptr&lt; T &gt; ptr) <br> |
+|   | [**NotNull**](#function-notnull-38) (U & obj) <br> |
+|   | [**NotNull**](#function-notnull-48) (const NotNull & other) = default<br> |
+|   | [**NotNull**](#function-notnull-58) (std::shared\_ptr&lt; U &gt; ptr) <br> |
+|   | [**NotNull**](#function-notnull-68) (const NotNull&lt; U &gt; & other) <br> |
+|   | [**NotNull**](#function-notnull-78) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & other) <br> |
+|   | [**NotNull**](#function-notnull-88) (std::nullptr\_t) = delete<br> |
+|  NotNull&lt; U &gt; | [**cast**](#function-cast) () const<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
 |  T & | [**operator\***](#function-operator) () noexcept const<br> |
 |  NotNull & | [**operator++**](#function-operator_1) () = delete<br> |
@@ -109,6 +114,19 @@
 
 
 
+### typedef element\_type 
+
+```C++
+using endstone::NotNull< T >::element_type =  T;
+```
+
+
+
+
+<hr>
+
+
+
 ### typedef pointer\_type 
 
 ```C++
@@ -124,7 +142,7 @@ using endstone::NotNull< T >::pointer_type =  std::shared_ptr<T>;
 
 
 
-### function NotNull [1/5]
+### function NotNull [1/8]
 
 ```C++
 endstone::NotNull::NotNull () = delete
@@ -137,7 +155,7 @@ endstone::NotNull::NotNull () = delete
 
 
 
-### function NotNull [2/5]
+### function NotNull [2/8]
 
 ```C++
 inline endstone::NotNull::NotNull (
@@ -152,7 +170,7 @@ inline endstone::NotNull::NotNull (
 
 
 
-### function NotNull [3/5]
+### function NotNull [3/8]
 
 ```C++
 template<class U>
@@ -189,7 +207,7 @@ Shares ownership of an [**Object**](classendstone_1_1Object.md) already owned by
 
 
 
-### function NotNull [4/5]
+### function NotNull [4/8]
 
 ```C++
 endstone::NotNull::NotNull (
@@ -204,12 +222,85 @@ endstone::NotNull::NotNull (
 
 
 
-### function NotNull [5/5]
+### function NotNull [5/8]
+
+```C++
+template<class U>
+inline endstone::NotNull::NotNull (
+    std::shared_ptr< U > ptr
+) 
+```
+
+
+
+Covariant conversion from a shared\_ptr of a convertible type. 
+
+
+        
+
+<hr>
+
+
+
+### function NotNull [6/8]
+
+```C++
+template<class U>
+inline endstone::NotNull::NotNull (
+    const NotNull< U > & other
+) 
+```
+
+
+
+Covariant conversion from a [**NotNull**](classendstone_1_1NotNull.md) of a convertible type. 
+
+
+        
+
+<hr>
+
+
+
+### function NotNull [7/8]
+
+```C++
+explicit endstone::NotNull::NotNull (
+    const Nullable < T > & other
+) 
+```
+
+
+
+Explicit conversion from a [**Nullable**](classendstone_1_1Nullable.md) the caller knows holds a value. 
+
+
+        
+
+<hr>
+
+
+
+### function NotNull [8/8]
 
 ```C++
 endstone::NotNull::NotNull (
     std::nullptr_t
 ) = delete
+```
+
+
+
+
+<hr>
+
+
+
+### function cast 
+
+```C++
+template<class U>
+inline NotNull< U > endstone::NotNull::cast () const
 ```
 
 

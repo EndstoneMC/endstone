@@ -33,6 +33,7 @@
 #include "endstone/event/event.h"
 #include "endstone/event/event_priority.h"
 #include "endstone/permissions/permission_level.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -50,19 +51,19 @@ public:
 
     virtual void registerLoader(std::unique_ptr<PluginLoader> loader) = 0;
 
-    [[nodiscard]] virtual Plugin *getPlugin(const std::string &name) const = 0;
+    [[nodiscard]] virtual Nullable<Plugin> getPlugin(const std::string &name) const = 0;
 
-    [[nodiscard]] virtual std::vector<Plugin *> getPlugins() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Plugin>> getPlugins() const = 0;
 
     [[nodiscard]] virtual bool isPluginEnabled(const std::string &name) const = 0;
 
-    [[nodiscard]] virtual bool isPluginEnabled(Plugin *plugin) const = 0;
+    [[nodiscard]] virtual bool isPluginEnabled(const Nullable<Plugin> &plugin) const = 0;
 
-    virtual Plugin *loadPlugin(std::string file) = 0;
+    virtual Nullable<Plugin> loadPlugin(std::string file) = 0;
 
-    virtual std::vector<Plugin *> loadPlugins(std::string directory) = 0;
+    virtual std::vector<NotNull<Plugin>> loadPlugins(std::string directory) = 0;
 
-    virtual std::vector<Plugin *> loadPlugins(std::vector<std::string> files) = 0;
+    virtual std::vector<NotNull<Plugin>> loadPlugins(std::vector<std::string> files) = 0;
 
     virtual void enablePlugin(Plugin &plugin) const = 0;
 
@@ -79,17 +80,17 @@ public:
     virtual void registerEvent(std::string event, std::function<void(Event &)> executor, EventPriority priority,
                                Plugin &plugin, bool ignore_cancelled) = 0;
 
-    [[nodiscard]] virtual Permission *getPermission(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Permission> getPermission(std::string name) const = 0;
 
-    virtual Permission &addPermission(std::unique_ptr<Permission> perm) = 0;
+    virtual NotNull<Permission> addPermission(NotNull<Permission> perm) = 0;
 
-    virtual void removePermission(Permission &perm) = 0;
+    virtual void removePermission(const NotNull<Permission> &perm) = 0;
 
     virtual void removePermission(std::string name) = 0;
 
-    [[nodiscard]] virtual std::vector<Permission *> getDefaultPermissions(PermissionLevel level) const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Permission>> getDefaultPermissions(PermissionLevel level) const = 0;
 
-    virtual void recalculatePermissionDefaults(Permission &perm) = 0;
+    virtual void recalculatePermissionDefaults(const NotNull<Permission> &perm) = 0;
 
     virtual void subscribeToPermission(std::string permission, Permissible &permissible) = 0;
 
@@ -105,7 +106,7 @@ public:
     [[nodiscard]] virtual std::unordered_set<Permissible *> getDefaultPermSubscriptions(
         PermissionLevel level) const = 0;
 
-    [[nodiscard]] virtual std::unordered_set<Permission *> getPermissions() const = 0;
+    [[nodiscard]] virtual std::unordered_set<NotNull<Permission>> getPermissions() const = 0;
 };
 
 }  // namespace endstone

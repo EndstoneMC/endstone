@@ -133,7 +133,7 @@ Inherits the following classes: [endstone::ChunkEvent](classendstone_1_1ChunkEve
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ChunkLoadEvent**](#function-chunkloadevent) ([**Chunk**](classendstone_1_1Chunk.md) & chunk) <br> |
+|   | [**ChunkLoadEvent**](#function-chunkloadevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; & chunk) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (ChunkLoadEvent) <br> |
 |   | [**~ChunkLoadEvent**](#function-chunkloadevent) () override<br> |
 
@@ -144,8 +144,8 @@ See [endstone::ChunkEvent](classendstone_1_1ChunkEvent.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ChunkEvent**](classendstone_1_1ChunkEvent.md#function-chunkevent) ([**Chunk**](classendstone_1_1Chunk.md) & chunk) <br> |
-|  [**Chunk**](classendstone_1_1Chunk.md) & | [**getChunk**](classendstone_1_1ChunkEvent.md#function-getchunk) () const<br> |
+|   | [**ChunkEvent**](classendstone_1_1ChunkEvent.md#function-chunkevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; & chunk) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; & | [**getChunk**](classendstone_1_1ChunkEvent.md#function-getchunk) () const<br> |
 
 
 ## Public Functions inherited from endstone::DimensionEvent
@@ -323,7 +323,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::ChunkLoadEvent::ChunkLoadEvent (
-    Chunk & chunk
+    const NotNull < Chunk > & chunk
 ) 
 ```
 

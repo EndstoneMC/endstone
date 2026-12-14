@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="39" column="5"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="40" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a9abdd544558986b3037204b669bd3753" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="40" column="5"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="41" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a773e9898c1364422297e68b04877ded6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>PluginManager &amp;</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="41" column="19"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="42" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a648f03d094a5d49c697c6dbd3a94b9a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="42" column="13"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="43" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ac8aee762e697dfff805f6fcba27d973b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -93,11 +93,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="49" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="50" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a156155bc2b7611c66b63822501d3e426" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> *</type>
-        <definition>virtual Plugin * endstone::PluginManager::getPlugin</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a6dbd871498654c037fd17003041251e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Plugin &gt; endstone::PluginManager::getPlugin</definition>
         <argsstring>(const std::string &amp;name) const =0</argsstring>
         <name>getPlugin</name>
         <qualifiedname>endstone::PluginManager::getPlugin</qualifiedname>
@@ -124,11 +124,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="58" column="21"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="59" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1aa91ce71b20fd55f651b2a9adad8e1533" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Plugin * &gt; endstone::PluginManager::getPlugins</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1aff80dd8b72d5da2c8c6e39aa083b2122" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Plugin &gt; &gt; endstone::PluginManager::getPlugins</definition>
         <argsstring>() const =0</argsstring>
         <name>getPlugins</name>
         <qualifiedname>endstone::PluginManager::getPlugins</qualifiedname>
@@ -142,7 +142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="65" column="26"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="66" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a4727c832fc835f645d111ce008a7c9d0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -173,16 +173,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="74" column="19"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="75" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1af271c20893989ead66a7b2b65d2067fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a9d35ef08360845b3ecc983e901ecda29" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
         <definition>virtual bool endstone::PluginManager::isPluginEnabled</definition>
-        <argsstring>(Plugin *plugin) const =0</argsstring>
+        <argsstring>(const Nullable&lt; Plugin &gt; &amp;plugin) const =0</argsstring>
         <name>isPluginEnabled</name>
         <qualifiedname>endstone::PluginManager::isPluginEnabled</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> *</type>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -204,11 +204,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="82" column="19"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="83" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a7f21fe6870ae38c909691398863ea6e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> *</type>
-        <definition>virtual Plugin * endstone::PluginManager::loadPlugin</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1af211a848177d3589ac0f713e12e8d347" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Plugin &gt; endstone::PluginManager::loadPlugin</definition>
         <argsstring>(std::string file)=0</argsstring>
         <name>loadPlugin</name>
         <qualifiedname>endstone::PluginManager::loadPlugin</qualifiedname>
@@ -236,11 +236,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="92" column="20"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="93" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a7955f44204bab938fb2647fa717d5405" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Plugin * &gt; endstone::PluginManager::loadPlugins</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ad423fa8d4b4bf92ec3885ddfb5203827" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Plugin &gt; &gt; endstone::PluginManager::loadPlugins</definition>
         <argsstring>(std::string directory)=0</argsstring>
         <name>loadPlugins</name>
         <qualifiedname>endstone::PluginManager::loadPlugins</qualifiedname>
@@ -267,11 +267,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="100" column="25"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="101" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1ae31db542d6a5f82c406bf3e23d6ef2d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Plugin * &gt; endstone::PluginManager::loadPlugins</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a29980afa24dfb80f921af663454c297f" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Plugin &gt; &gt; endstone::PluginManager::loadPlugins</definition>
         <argsstring>(std::vector&lt; std::string &gt; files)=0</argsstring>
         <name>loadPlugins</name>
         <qualifiedname>endstone::PluginManager::loadPlugins</qualifiedname>
@@ -298,7 +298,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="108" column="25"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="109" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1aa4ba7ce935f60390b5522a2bdb41a37b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -327,7 +327,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="116" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="117" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a2f0223eca4a793a2265d943b0d8347f4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -342,7 +342,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="121" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="122" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -371,7 +371,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="129" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="130" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ab56ff89a7ecf2d6b912f95c77c1508d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -386,7 +386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="134" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="135" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -401,7 +401,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="139" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="140" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -430,7 +430,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="146" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="147" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a3f7b1b0a5e838c7b299a93e12a816ea6" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -507,11 +507,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="158" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="159" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a6eec3de712d8eb401cba594c25702a6b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> *</type>
-        <definition>virtual Permission * endstone::PluginManager::getPermission</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a9385adab1c50ebe9d50eade00567dfd0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Permission &gt; endstone::PluginManager::getPermission</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>getPermission</name>
         <qualifiedname>endstone::PluginManager::getPermission</qualifiedname>
@@ -538,16 +538,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="167" column="25"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="168" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1ae2ac19f29b0e2d363d749a464dd32750" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
-        <definition>virtual Permission &amp; endstone::PluginManager::addPermission</definition>
-        <argsstring>(std::unique_ptr&lt; Permission &gt; perm)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Permission &gt; endstone::PluginManager::addPermission</definition>
+        <argsstring>(NotNull&lt; Permission &gt; perm)=0</argsstring>
         <name>addPermission</name>
         <qualifiedname>endstone::PluginManager::addPermission</qualifiedname>
         <param>
-          <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
@@ -563,22 +563,22 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref>, or nullptr if a permission is already defined with the given name of the new permission </para>
+<simplesect kind="return"><para>The added permission </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="175" column="24"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="176" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a8e228f95cb9ae2fa7691a0bab7a4ab15" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::PluginManager::removePermission</definition>
-        <argsstring>(Permission &amp;perm)=0</argsstring>
+        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm)=0</argsstring>
         <name>removePermission</name>
         <qualifiedname>endstone::PluginManager::removePermission</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &amp;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
@@ -599,7 +599,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="185" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="186" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a88d24d0be87c7a5905c69638c667e324" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -629,11 +629,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="195" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="196" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a2a17944a7454c57e59e24d9da35c2603" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Permission * &gt; endstone::PluginManager::getDefaultPermissions</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a4db90729887a2364ee67c085e368d033" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Permission &gt; &gt; endstone::PluginManager::getDefaultPermissions</definition>
         <argsstring>(PermissionLevel level) const =0</argsstring>
         <name>getDefaultPermissions</name>
         <qualifiedname>endstone::PluginManager::getDefaultPermissions</qualifiedname>
@@ -660,16 +660,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="203" column="26"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="204" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a6b871de71ea1884cf526b4c5880e732e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ad6b67b4bd1227605aa45915ce6c20cf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::PluginManager::recalculatePermissionDefaults</definition>
-        <argsstring>(Permission &amp;perm)=0</argsstring>
+        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm)=0</argsstring>
         <name>recalculatePermissionDefaults</name>
         <qualifiedname>endstone::PluginManager::recalculatePermissionDefaults</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &amp;</type>
           <declname>perm</declname>
         </param>
         <briefdescription>
@@ -690,7 +690,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="212" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="213" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a368d558addb19a455e0616a134a32e51" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -731,7 +731,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="221" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="222" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a701f8e4b82cf233b04a0aeb5f9fba330" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -772,7 +772,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="229" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="230" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a51aaf24ca653d67c3ea010637ecca94d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> * &gt;</type>
@@ -803,7 +803,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="237" column="33"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="238" column="33"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ad6f9c928e31f02639e0f2bc39a97bd96" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -845,7 +845,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="248" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="249" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a933fe9395fb93db5bcad5e687523ccbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -886,7 +886,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="256" column="18"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="257" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1a9a414d170b547bce47ac00933a4f1020" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> * &gt;</type>
@@ -917,11 +917,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="264" column="33"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="265" column="33"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1ad2545d188bff41477fe3fd5264251cfc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> * &gt;</type>
-        <definition>virtual std::unordered_set&lt; Permission * &gt; endstone::PluginManager::getPermissions</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a499766613cee4377253908fe911d88e0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt; &gt;</type>
+        <definition>virtual std::unordered_set&lt; NotNull&lt; Permission &gt; &gt; endstone::PluginManager::getPermissions</definition>
         <argsstring>() const =0</argsstring>
         <name>getPermissions</name>
         <qualifiedname>endstone::PluginManager::getPermissions</qualifiedname>
@@ -936,7 +936,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="274" column="33"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="275" column="33"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -944,34 +944,34 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/plugin/plugin_manager.h" line="37" column="1" bodyfile="include/endstone/plugin/plugin_manager.h" bodystart="37" bodyend="275"/>
+    <location file="include/endstone/plugin/plugin_manager.h" line="38" column="1" bodyfile="include/endstone/plugin/plugin_manager.h" bodystart="38" bodyend="276"/>
     <listofallmembers>
-      <member refid="classendstone_1_1PluginManager_1ae2ac19f29b0e2d363d749a464dd32750" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>callEvent</name></member>
       <member refid="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>clearPlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1ab56ff89a7ecf2d6b912f95c77c1508d9" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1aa4ba7ce935f60390b5522a2bdb41a37b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1a2f0223eca4a793a2265d943b0d8347f4" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugins</name></member>
-      <member refid="classendstone_1_1PluginManager_1a2a17944a7454c57e59e24d9da35c2603" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermissions</name></member>
+      <member refid="classendstone_1_1PluginManager_1a4db90729887a2364ee67c085e368d033" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermissions</name></member>
       <member refid="classendstone_1_1PluginManager_1a9a414d170b547bce47ac00933a4f1020" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermSubscriptions</name></member>
-      <member refid="classendstone_1_1PluginManager_1a6eec3de712d8eb401cba594c25702a6b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermission</name></member>
-      <member refid="classendstone_1_1PluginManager_1ad2545d188bff41477fe3fd5264251cfc" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissions</name></member>
+      <member refid="classendstone_1_1PluginManager_1a9385adab1c50ebe9d50eade00567dfd0" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1a499766613cee4377253908fe911d88e0" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissions</name></member>
       <member refid="classendstone_1_1PluginManager_1a51aaf24ca653d67c3ea010637ecca94d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPermissionSubscriptions</name></member>
-      <member refid="classendstone_1_1PluginManager_1a156155bc2b7611c66b63822501d3e426" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPlugin</name></member>
-      <member refid="classendstone_1_1PluginManager_1aa91ce71b20fd55f651b2a9adad8e1533" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPlugins</name></member>
+      <member refid="classendstone_1_1PluginManager_1a6dbd871498654c037fd17003041251e4" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPlugin</name></member>
+      <member refid="classendstone_1_1PluginManager_1aff80dd8b72d5da2c8c6e39aa083b2122" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getPlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a4727c832fc835f645d111ce008a7c9d0" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>isPluginEnabled</name></member>
-      <member refid="classendstone_1_1PluginManager_1af271c20893989ead66a7b2b65d2067fa" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>isPluginEnabled</name></member>
-      <member refid="classendstone_1_1PluginManager_1a7f21fe6870ae38c909691398863ea6e9" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>loadPlugin</name></member>
-      <member refid="classendstone_1_1PluginManager_1a7955f44204bab938fb2647fa717d5405" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>loadPlugins</name></member>
-      <member refid="classendstone_1_1PluginManager_1ae31db542d6a5f82c406bf3e23d6ef2d7" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>loadPlugins</name></member>
+      <member refid="classendstone_1_1PluginManager_1a9d35ef08360845b3ecc983e901ecda29" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>isPluginEnabled</name></member>
+      <member refid="classendstone_1_1PluginManager_1af211a848177d3589ac0f713e12e8d347" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>loadPlugin</name></member>
+      <member refid="classendstone_1_1PluginManager_1ad423fa8d4b4bf92ec3885ddfb5203827" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>loadPlugins</name></member>
+      <member refid="classendstone_1_1PluginManager_1a29980afa24dfb80f921af663454c297f" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>loadPlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a773e9898c1364422297e68b04877ded6" prot="public" virt="non-virtual"><scope>endstone::PluginManager</scope><name>operator=</name></member>
       <member refid="classendstone_1_1PluginManager_1a281ccb3de8a92c07a4e29f7ad2156424" prot="public" virt="non-virtual"><scope>endstone::PluginManager</scope><name>PluginManager</name></member>
       <member refid="classendstone_1_1PluginManager_1a9abdd544558986b3037204b669bd3753" prot="public" virt="non-virtual"><scope>endstone::PluginManager</scope><name>PluginManager</name></member>
-      <member refid="classendstone_1_1PluginManager_1a6b871de71ea1884cf526b4c5880e732e" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>recalculatePermissionDefaults</name></member>
+      <member refid="classendstone_1_1PluginManager_1ad6b67b4bd1227605aa45915ce6c20cf7" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>recalculatePermissionDefaults</name></member>
       <member refid="classendstone_1_1PluginManager_1a3f7b1b0a5e838c7b299a93e12a816ea6" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>registerEvent</name></member>
       <member refid="classendstone_1_1PluginManager_1ac8aee762e697dfff805f6fcba27d973b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>registerLoader</name></member>
-      <member refid="classendstone_1_1PluginManager_1a8e228f95cb9ae2fa7691a0bab7a4ab15" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>removePermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>removePermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a88d24d0be87c7a5905c69638c667e324" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>removePermission</name></member>
       <member refid="classendstone_1_1PluginManager_1ad6f9c928e31f02639e0f2bc39a97bd96" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>subscribeToDefaultPerms</name></member>
       <member refid="classendstone_1_1PluginManager_1a368d558addb19a455e0616a134a32e51" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>subscribeToPermission</name></member>

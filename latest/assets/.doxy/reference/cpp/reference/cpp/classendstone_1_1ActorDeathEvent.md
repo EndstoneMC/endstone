@@ -96,7 +96,7 @@ Inherited by the following classes: [endstone::PlayerDeathEvent](classendstone_1
 | ---: | :--- |
 |   | [**ActorDeathEvent**](#function-actordeathevent) ([**Mob**](classendstone_1_1Mob.md) & actor, std::unique\_ptr&lt; [**DamageSource**](classendstone_1_1DamageSource.md) &gt; damage\_source) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (ActorDeathEvent) <br> |
-|  [**DamageSource**](classendstone_1_1DamageSource.md) & | [**getDamageSource**](#function-getdamagesource) () const<br>_Gets the source of damage which caused the death._  |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**DamageSource**](classendstone_1_1DamageSource.md) &gt; & | [**getDamageSource**](#function-getdamagesource) () const<br>_Gets the source of damage which caused the death._  |
 
 
 ## Public Functions inherited from endstone::ActorEvent
@@ -244,7 +244,7 @@ endstone::ActorDeathEvent::ENDSTONE_EVENT (
 
 _Gets the source of damage which caused the death._ 
 ```C++
-inline DamageSource & endstone::ActorDeathEvent::getDamageSource () const
+inline const NotNull < DamageSource > & endstone::ActorDeathEvent::getDamageSource () const
 ```
 
 

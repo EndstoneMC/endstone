@@ -33,6 +33,7 @@
 * **operator!=** ([**endstone**](namespaceendstone.md))
 * **operator&lt;** ([**endstone**](namespaceendstone.md))
 * **operator&lt;=** ([**endstone**](namespaceendstone.md))
+* **operator&lt;=&gt;** ([**endstone**](namespaceendstone.md))
 * **operator==** ([**endstone**](namespaceendstone.md))
 * **operator&gt;** ([**endstone**](namespaceendstone.md))
 * **operator&gt;=** ([**endstone**](namespaceendstone.md))

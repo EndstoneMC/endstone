@@ -29,6 +29,7 @@
 
 #include "endstone/damage/damage_source.h"
 #include "endstone/event/actor/actor_event.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -40,10 +41,10 @@ public:
     {
     }
 
-    [[nodiscard]] DamageSource &getDamageSource() const { return *damage_source_; }
+    [[nodiscard]] const NotNull<DamageSource> &getDamageSource() const { return damage_source_; }
 
 private:
-    std::unique_ptr<DamageSource> damage_source_;
+    NotNull<DamageSource> damage_source_;
     // TODO(event): add drops and dropExp
 };
 

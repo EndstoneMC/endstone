@@ -91,15 +91,15 @@ public:
         }
     }
 
-    Permission *addParent(std::string name, bool value)
+    Nullable<Permission> addParent(std::string name, bool value)
     {
         if (!plugin_manager_) {
             return nullptr;
         }
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
-        auto *perm = plugin_manager_->getPermission(name);
+        auto perm = plugin_manager_->getPermission(name);
         if (!perm) {
-            perm = &plugin_manager_->addPermission(std::make_unique<Permission>(name));
+            perm = plugin_manager_->addPermission(std::make_shared<Permission>(name));
         }
         addParent(*perm, value);
         return perm;
