@@ -38,6 +38,8 @@
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
       </node>
       <node id="7">
         <label>endstone/actor/mob.h</label>
@@ -306,6 +308,10 @@
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
         <childnode refid="30" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
@@ -357,6 +363,8 @@
         <childnode refid="55" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="14">
@@ -482,6 +490,8 @@
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
         <childnode refid="30" relation="include">
         </childnode>
       </node>
@@ -499,6 +509,8 @@
         <label>endstone/scoreboard/score.h</label>
         <link refid="score_8h_source"/>
         <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="30" relation="include">
         </childnode>
@@ -521,6 +533,8 @@
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="64" relation="include">
         </childnode>
@@ -1206,9 +1220,9 @@
 <codeline lineno="264"><highlight class="normal"></highlight></codeline>
 <codeline lineno="270" refid="classendstone_1_1Player_1ae06900ef1cc1453b40f6af3c8c22a28f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Player_1ae06900ef1cc1453b40f6af3c8c22a28f" kindref="member">setWalkSpeed</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>value)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="271"><highlight class="normal"></highlight></codeline>
-<codeline lineno="277" refid="classendstone_1_1Player_1ae04868c49c3dc7236adea90083ab7351" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref><sp/>&amp;<ref refid="classendstone_1_1Player_1ae04868c49c3dc7236adea90083ab7351" kindref="member">getScoreboard</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="277" refid="classendstone_1_1Player_1ab1f6c949d1ddb348d2159002982e6e2a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Scoreboard&gt;</ref><sp/><ref refid="classendstone_1_1Player_1ab1f6c949d1ddb348d2159002982e6e2a" kindref="member">getScoreboard</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="278"><highlight class="normal"></highlight></codeline>
-<codeline lineno="284" refid="classendstone_1_1Player_1a90d8066d7e5715f245ab270bac8cb3ce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Player_1a90d8066d7e5715f245ab270bac8cb3ce" kindref="member">setScoreboard</ref>(<ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref><sp/>&amp;scoreboard)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="284" refid="classendstone_1_1Player_1ac54199015d9167cac75c165bccd67306" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Player_1ac54199015d9167cac75c165bccd67306" kindref="member">setScoreboard</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Scoreboard&gt;</ref><sp/>&amp;scoreboard)<sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="285"><highlight class="normal"></highlight></codeline>
 <codeline lineno="291" refid="classendstone_1_1Player_1a57b35a3e8772c746590f3331bd41fab2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Player_1a57b35a3e8772c746590f3331bd41fab2" kindref="member">sendPopup</ref>(std::string<sp/>message)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="292"><highlight class="normal"></highlight></codeline>

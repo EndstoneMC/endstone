@@ -53,7 +53,7 @@ _Represents a task being executed by the scheduler._
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**cancel**](#function-cancel) () = 0<br> |
-| virtual [**Plugin**](classendstone_1_1Plugin.md) \* | [**getOwner**](#function-getowner) () const = 0<br> |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getOwner**](#function-getowner) () const = 0<br> |
 | virtual TaskId | [**getTaskId**](#function-gettaskid) () const = 0<br> |
 | virtual bool | [**isCancelled**](#function-iscancelled) () const = 0<br> |
 | virtual bool | [**isSync**](#function-issync) () const = 0<br> |
@@ -111,7 +111,7 @@ Attempts to cancel this task.
 ### function getOwner 
 
 ```C++
-virtual Plugin * endstone::Task::getOwner () const = 0
+virtual NotNull < Plugin > endstone::Task::getOwner () const = 0
 ```
 
 
@@ -125,6 +125,13 @@ Returns the [**Plugin**](classendstone_1_1Plugin.md) that owns this task.
 
 The [**Plugin**](classendstone_1_1Plugin.md) that owns the task 
 
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if the plugin that owns the task no longer exists 
 
 
 

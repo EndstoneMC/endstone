@@ -31,6 +31,7 @@
 #include "endstone/block/block_data.h"
 #include "endstone/block/block_face.h"
 #include "endstone/level/location.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -55,13 +56,13 @@ public:
 
     virtual void setData(const BlockData &data, bool apply_physics) = 0;
 
-    virtual std::unique_ptr<Block> getRelative(int offset_x, int offset_y, int offset_z) = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getRelative(int offset_x, int offset_y, int offset_z) = 0;
 
-    virtual std::unique_ptr<Block> getRelative(BlockFace face) = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getRelative(BlockFace face) = 0;
 
-    virtual std::unique_ptr<Block> getRelative(BlockFace face, int distance) = 0;
+    [[nodiscard]] virtual std::unique_ptr<Block> getRelative(BlockFace face, int distance) = 0;
 
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 
     [[nodiscard]] virtual int getX() const = 0;
 

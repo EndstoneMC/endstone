@@ -29,6 +29,7 @@
 #include <string>
 
 #include "endstone/block/block.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -47,7 +48,7 @@ public:
 
     virtual void setData(const BlockData &data) = 0;
 
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 
     [[nodiscard]] virtual int getX() const = 0;
 

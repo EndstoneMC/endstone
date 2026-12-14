@@ -25,6 +25,8 @@
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="79">
         <label>endstone/actor/mob.h</label>
@@ -523,6 +525,8 @@
         </childnode>
         <childnode refid="67" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="68">
         <label>endstone/level/location.h</label>
@@ -534,6 +538,10 @@
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -604,6 +612,8 @@
         <childnode refid="73" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -821,14 +831,10 @@
       <node id="108">
         <label>endstone/plugin/service.h</label>
         <link refid="service_8h_source"/>
-        <childnode refid="2" relation="include">
-        </childnode>
       </node>
       <node id="107">
         <label>endstone/plugin/service_manager.h</label>
         <link refid="service__manager_8h_source"/>
-        <childnode refid="2" relation="include">
-        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
@@ -836,6 +842,8 @@
         <childnode refid="108" relation="include">
         </childnode>
         <childnode refid="109" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
       <node id="109">
@@ -867,6 +875,8 @@
         </childnode>
         <childnode refid="103" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
         <childnode refid="27" relation="include">
         </childnode>
       </node>
@@ -884,6 +894,8 @@
         <label>endstone/scoreboard/score.h</label>
         <link refid="score_8h_source"/>
         <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -906,6 +918,8 @@
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="98" relation="include">
         </childnode>

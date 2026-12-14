@@ -26,6 +26,7 @@
 
 #include <utility>
 
+#include "endstone/check.h"
 #include "endstone/event/cancellable.h"
 #include "endstone/event/player/player_event.h"
 #include "endstone/level/location.h"
@@ -44,11 +45,19 @@ public:
 
     [[nodiscard]] const Location &getFrom() const { return from_; }
 
-    void setFrom(const Location &from) { from_ = from; }
+    void setFrom(const Location &from)
+    {
+        Preconditions::checkArgument(from.getDimension() != nullptr, "Cannot use a location with no dimension.");
+        from_ = from;
+    }
 
     [[nodiscard]] const Location &getTo() const { return to_; }
 
-    void setTo(const Location &to) { to_ = to; }
+    void setTo(const Location &to)
+    {
+        Preconditions::checkArgument(to.getDimension() != nullptr, "Cannot use a location with no dimension.");
+        to_ = to;
+    }
 
     Location from_;
     Location to_;

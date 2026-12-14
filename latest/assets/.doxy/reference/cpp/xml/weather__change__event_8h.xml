@@ -21,6 +21,8 @@
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
       </node>
       <node id="28">
         <label>endstone/check.h</label>
@@ -99,6 +101,8 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
       </node>
       <node id="32">
         <label>endstone/level/location.h</label>
@@ -111,9 +115,13 @@
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
         <childnode refid="30" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
       </node>
       <node id="15">
@@ -200,10 +208,10 @@
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="35">
+      <node id="36">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
@@ -212,7 +220,7 @@
         <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="36">
+      <node id="37">
         <label>algorithm</label>
       </node>
       <node id="33">
@@ -244,6 +252,9 @@
       </node>
       <node id="34">
         <label>numbers</label>
+      </node>
+      <node id="35">
+        <label>optional</label>
       </node>
       <node id="6">
         <label>stdexcept</label>

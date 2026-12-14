@@ -344,6 +344,13 @@ inline void endstone::PlayerMoveEvent::setFrom (
 
 
 
+**Exception:**
+
+
+* `std::invalid_argument` if the location has no dimension 
+
+
+
 
         
 
@@ -368,6 +375,13 @@ inline void endstone::PlayerMoveEvent::setTo (
 
 
 * `to` New [**Location**](classendstone_1_1Location.md) this player will move to 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the location has no dimension 
 
 
 

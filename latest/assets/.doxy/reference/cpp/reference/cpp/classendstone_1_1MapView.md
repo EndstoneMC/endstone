@@ -81,7 +81,7 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | virtual void | [**addRenderer**](#function-addrenderer) (std::shared\_ptr&lt; [**MapRenderer**](classendstone_1_1MapRenderer.md) &gt; renderer) = 0<br>_Add a renderer to this map._  |
 | virtual int | [**getCenterX**](#function-getcenterx) () const = 0<br>_Get the center X position of this map._  |
 | virtual int | [**getCenterZ**](#function-getcenterz) () const = 0<br>_Get the center Z position of this map._  |
-| virtual [**Dimension**](classendstone_1_1Dimension.md) \* | [**getDimension**](#function-getdimension) () const = 0<br>_Get the dimension that this map is associated with._  |
+| virtual Nullable&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const = 0<br>_Get the dimension that this map is associated with._  |
 | virtual std::int64\_t | [**getId**](#function-getid) () const = 0<br>_Get the ID of this map item for use with_ [_**MapMeta**_](classendstone_1_1MapMeta.md) _._ |
 | virtual std::vector&lt; std::shared\_ptr&lt; [**MapRenderer**](classendstone_1_1MapRenderer.md) &gt; &gt; | [**getRenderers**](#function-getrenderers) () const = 0<br>_Get a list of MapRenderers currently in effect._  |
 | virtual [**Scale**](classendstone_1_1MapView.md#enum-scale) | [**getScale**](#function-getscale) () const = 0<br>_Get the scale of this map._  |
@@ -91,7 +91,7 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | virtual bool | [**removeRenderer**](#function-removerenderer) (const std::shared\_ptr&lt; [**MapRenderer**](classendstone_1_1MapRenderer.md) &gt; & renderer) = 0<br>_Remove a renderer from this map._  |
 | virtual void | [**setCenterX**](#function-setcenterx) (int x) = 0<br>_Set the center X position of this map._  |
 | virtual void | [**setCenterZ**](#function-setcenterz) (int z) = 0<br>_Set the center Z position of this map._  |
-| virtual void | [**setDimension**](#function-setdimension) (const [**Dimension**](classendstone_1_1Dimension.md) & dimension) = 0<br>_Set the dimension that this map is associated with._  |
+| virtual void | [**setDimension**](#function-setdimension) (const NotNull&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & dimension) = 0<br>_Set the dimension that this map is associated with._  |
 | virtual void | [**setLocked**](#function-setlocked) (bool locked) = 0<br>_Sets whether the map is locked or not. A locked map may not be explored further._  |
 | virtual void | [**setScale**](#function-setscale) ([**Scale**](classendstone_1_1MapView.md#enum-scale) scale) = 0<br>_Set the scale of this map._  |
 | virtual void | [**setUnlimitedTracking**](#function-setunlimitedtracking) (bool unlimited) = 0<br>_Whether the map will show a smaller position cursor (true), or no position cursor (false) when cursor is outside of map's range._  |
@@ -267,7 +267,7 @@ The center Z position.
 
 _Get the dimension that this map is associated with._ 
 ```C++
-virtual Dimension * endstone::MapView::getDimension () const = 0
+virtual Nullable< Dimension > endstone::MapView::getDimension () const = 0
 ```
 
 
@@ -276,7 +276,7 @@ virtual Dimension * endstone::MapView::getDimension () const = 0
 
 **Returns:**
 
-Pointer to the World this map is associated with, or nullptr. 
+The [**Dimension**](classendstone_1_1Dimension.md) this map is associated with, or an empty handle. 
 
 
 
@@ -534,7 +534,7 @@ virtual void endstone::MapView::setCenterZ (
 _Set the dimension that this map is associated with._ 
 ```C++
 virtual void endstone::MapView::setDimension (
-    const Dimension & dimension
+    const NotNull< Dimension > & dimension
 ) = 0
 ```
 

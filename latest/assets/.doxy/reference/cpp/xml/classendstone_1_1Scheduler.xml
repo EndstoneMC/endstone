@@ -18,14 +18,14 @@
         </inbodydescription>
         <location file="include/endstone/scheduler/scheduler.h" line="32" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1a9f4787f0c3bcbd771935a8a58fb40198" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Task &gt; endstone::Scheduler::runTask</definition>
-        <argsstring>(Plugin &amp;plugin, std::function&lt; void()&gt; task)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1a985d7cca21eb25ffd9bb9bd8770f05b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Task &gt; endstone::Scheduler::runTask</definition>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin, std::function&lt; void()&gt; task)=0</argsstring>
         <name>runTask</name>
         <qualifiedname>endstone::Scheduler::runTask</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
@@ -53,22 +53,31 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number (nullptr if task is empty) </para>
+<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if task is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="41" column="29"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="42" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1a756a006b06a7ceca85281bf4b1928631" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Task &gt; endstone::Scheduler::runTaskLater</definition>
-        <argsstring>(Plugin &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1a9fcecda4906377892d2d9385ac94f9d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Task &gt; endstone::Scheduler::runTaskLater</definition>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay)=0</argsstring>
         <name>runTaskLater</name>
         <qualifiedname>endstone::Scheduler::runTaskLater</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
@@ -108,22 +117,31 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number (nullptr if task is empty) </para>
+<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if task is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="51" column="29"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="53" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1a5e51e79411db6d37584d8ef311c34d16" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Task &gt; endstone::Scheduler::runTaskTimer</definition>
-        <argsstring>(Plugin &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay, std::uint64_t period)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1a44a9330c473b41785c1b74376240e9a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Task &gt; endstone::Scheduler::runTaskTimer</definition>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay, std::uint64_t period)=0</argsstring>
         <name>runTaskTimer</name>
         <qualifiedname>endstone::Scheduler::runTaskTimer</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
@@ -175,22 +193,31 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number (nullptr if task is empty) </para>
+<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if task is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="63" column="29"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="67" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1a00bc012bc77248bfe0334f0e7b3020a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Task &gt; endstone::Scheduler::runTaskAsync</definition>
-        <argsstring>(Plugin &amp;plugin, std::function&lt; void()&gt; task)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1a36aa62f4762b66dd37b3cfaec10c3c2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Task &gt; endstone::Scheduler::runTaskAsync</definition>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin, std::function&lt; void()&gt; task)=0</argsstring>
         <name>runTaskAsync</name>
         <qualifiedname>endstone::Scheduler::runTaskAsync</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
@@ -220,22 +247,31 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number (nullptr if task is empty) </para>
+<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if task is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="74" column="29"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="79" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1aa025f22de368fa7a952d874e6c47af6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Task &gt; endstone::Scheduler::runTaskLaterAsync</definition>
-        <argsstring>(Plugin &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1a606978639e44424a69bbd72d9f9c1927" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Task &gt; endstone::Scheduler::runTaskLaterAsync</definition>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay)=0</argsstring>
         <name>runTaskLaterAsync</name>
         <qualifiedname>endstone::Scheduler::runTaskLaterAsync</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
@@ -277,22 +313,31 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number (nullptr if task is empty) </para>
+<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if task is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="85" column="29"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="91" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1ace8829c467271bbf23c72ebfb821aca2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Task &gt; endstone::Scheduler::runTaskTimerAsync</definition>
-        <argsstring>(Plugin &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay, std::uint64_t period)=0</argsstring>
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1a69ad830a837a091af6e886ec8055d3b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Task &gt; endstone::Scheduler::runTaskTimerAsync</definition>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin, std::function&lt; void()&gt; task, std::uint64_t delay, std::uint64_t period)=0</argsstring>
         <name>runTaskTimerAsync</name>
         <qualifiedname>endstone::Scheduler::runTaskTimerAsync</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <param>
@@ -346,13 +391,22 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number (nullptr if task is empty) </para>
+<simplesect kind="return"><para>a <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> that contains the id number </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if task is empty </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="99" column="29"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="106" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Scheduler_1ae1d4003f6f8035f2679b91c09441d53a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -381,16 +435,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="107" column="18"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="114" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Scheduler_1aff8ea940f0038a278a0d5f230280398c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Scheduler_1ae802226b114b9e4163d1d141742a90ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::Scheduler::cancelTasks</definition>
-        <argsstring>(Plugin &amp;plugin)=0</argsstring>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin)=0</argsstring>
         <name>cancelTasks</name>
         <qualifiedname>endstone::Scheduler::cancelTasks</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -410,7 +464,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="115" column="18"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="122" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Scheduler_1a8b427434811562ba2b4a49f1bd2e3e82" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -441,7 +495,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="124" column="18"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="131" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Scheduler_1ae47c4d2e864c797a41d33be6982e9a43" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -472,7 +526,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="133" column="18"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="140" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Scheduler_1aa30da82aecc8a532d2350832614dcb54" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Task" kindref="compound">Task</ref> &gt; &gt;</type>
@@ -491,7 +545,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/scheduler.h" line="142" column="25"/>
+        <location file="include/endstone/scheduler/scheduler.h" line="149" column="25"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -499,19 +553,19 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/scheduler/scheduler.h" line="30" column="1" bodyfile="include/endstone/scheduler/scheduler.h" bodystart="30" bodyend="143"/>
+    <location file="include/endstone/scheduler/scheduler.h" line="30" column="1" bodyfile="include/endstone/scheduler/scheduler.h" bodystart="30" bodyend="150"/>
     <listofallmembers>
       <member refid="classendstone_1_1Scheduler_1ae1d4003f6f8035f2679b91c09441d53a" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>cancelTask</name></member>
-      <member refid="classendstone_1_1Scheduler_1aff8ea940f0038a278a0d5f230280398c" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>cancelTasks</name></member>
+      <member refid="classendstone_1_1Scheduler_1ae802226b114b9e4163d1d141742a90ae" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>cancelTasks</name></member>
       <member refid="classendstone_1_1Scheduler_1aa30da82aecc8a532d2350832614dcb54" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>getPendingTasks</name></member>
       <member refid="classendstone_1_1Scheduler_1ae47c4d2e864c797a41d33be6982e9a43" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>isQueued</name></member>
       <member refid="classendstone_1_1Scheduler_1a8b427434811562ba2b4a49f1bd2e3e82" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>isRunning</name></member>
-      <member refid="classendstone_1_1Scheduler_1a9f4787f0c3bcbd771935a8a58fb40198" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTask</name></member>
-      <member refid="classendstone_1_1Scheduler_1a00bc012bc77248bfe0334f0e7b3020a2" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskAsync</name></member>
-      <member refid="classendstone_1_1Scheduler_1a756a006b06a7ceca85281bf4b1928631" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskLater</name></member>
-      <member refid="classendstone_1_1Scheduler_1aa025f22de368fa7a952d874e6c47af6e" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskLaterAsync</name></member>
-      <member refid="classendstone_1_1Scheduler_1a5e51e79411db6d37584d8ef311c34d16" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskTimer</name></member>
-      <member refid="classendstone_1_1Scheduler_1ace8829c467271bbf23c72ebfb821aca2" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskTimerAsync</name></member>
+      <member refid="classendstone_1_1Scheduler_1a985d7cca21eb25ffd9bb9bd8770f05b8" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTask</name></member>
+      <member refid="classendstone_1_1Scheduler_1a36aa62f4762b66dd37b3cfaec10c3c2c" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskAsync</name></member>
+      <member refid="classendstone_1_1Scheduler_1a9fcecda4906377892d2d9385ac94f9d9" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskLater</name></member>
+      <member refid="classendstone_1_1Scheduler_1a606978639e44424a69bbd72d9f9c1927" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskLaterAsync</name></member>
+      <member refid="classendstone_1_1Scheduler_1a44a9330c473b41785c1b74376240e9a1" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskTimer</name></member>
+      <member refid="classendstone_1_1Scheduler_1a69ad830a837a091af6e886ec8055d3b5" prot="public" virt="pure-virtual"><scope>endstone::Scheduler</scope><name>runTaskTimerAsync</name></member>
       <member refid="classendstone_1_1Scheduler_1a869448c7e94100977f5c3026c6a16a45" prot="public" virt="virtual"><scope>endstone::Scheduler</scope><name>~Scheduler</name></member>
     </listofallmembers>
   </compounddef>

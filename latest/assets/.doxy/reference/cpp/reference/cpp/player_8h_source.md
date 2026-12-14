@@ -116,9 +116,9 @@ public:
 
     virtual void setWalkSpeed(float value) const = 0;
 
-    [[nodiscard]] virtual Scoreboard &getScoreboard() const = 0;
+    [[nodiscard]] virtual NotNull<Scoreboard> getScoreboard() const = 0;
 
-    void virtual setScoreboard(Scoreboard &scoreboard) = 0;
+    void virtual setScoreboard(const NotNull<Scoreboard> &scoreboard) = 0;
 
     virtual void sendPopup(std::string message) const = 0;
 

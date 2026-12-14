@@ -42,6 +42,8 @@
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
       </node>
       <node id="11">
         <label>endstone/actor/mob.h</label>
@@ -328,6 +330,10 @@
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="32" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
@@ -379,6 +385,8 @@
         <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
       <node id="18">
@@ -504,6 +512,8 @@
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="32" relation="include">
         </childnode>
       </node>
@@ -521,6 +531,8 @@
         <label>endstone/scoreboard/score.h</label>
         <link refid="score_8h_source"/>
         <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
@@ -543,6 +555,8 @@
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="66" relation="include">
         </childnode>

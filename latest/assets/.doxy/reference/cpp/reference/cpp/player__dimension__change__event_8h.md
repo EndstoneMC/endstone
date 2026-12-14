@@ -12,6 +12,7 @@
 
 * `#include "endstone/event/cancellable.h"`
 * `#include "endstone/event/player/player_event.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

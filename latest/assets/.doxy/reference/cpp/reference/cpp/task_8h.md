@@ -12,6 +12,7 @@
 
 * `#include <cstdint>`
 * `#include "endstone/plugin/plugin.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

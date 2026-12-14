@@ -53,8 +53,8 @@ _Represents a level, which may contain actors, chunks and blocks._
 | Type | Name |
 | ---: | :--- |
 | virtual std::vector&lt; [**Actor**](classendstone_1_1Actor.md) \* &gt; | [**getActors**](#function-getactors) () const = 0<br>_Get a list of all actors in this level._  |
-| virtual [**Dimension**](classendstone_1_1Dimension.md) \* | [**getDimension**](#function-getdimension) (std::string name) const = 0<br>_Gets the dimension with the given name._  |
-| virtual std::vector&lt; [**Dimension**](classendstone_1_1Dimension.md) \* &gt; | [**getDimensions**](#function-getdimensions) () const = 0<br>_Gets a list of all dimensions within this level._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) (std::string name) const = 0<br>_Gets the dimension with the given name._  |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; &gt; | [**getDimensions**](#function-getdimensions) () const = 0<br>_Gets a list of all dimensions within this level._  |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the unique name of this level._  |
 | virtual std::int64\_t | [**getSeed**](#function-getseed) () const = 0<br>_Gets the Seed for this level._  |
 | virtual int | [**getTime**](#function-gettime) () const = 0<br>_Gets the relative in-game time of this level._  |
@@ -122,7 +122,7 @@ A List of all actors currently residing in this level
 
 _Gets the dimension with the given name._ 
 ```C++
-virtual Dimension * endstone::Level::getDimension (
+virtual Nullable < Dimension > endstone::Level::getDimension (
     std::string name
 ) const = 0
 ```
@@ -140,7 +140,7 @@ virtual Dimension * endstone::Level::getDimension (
 
 **Returns:**
 
-The [**Dimension**](classendstone_1_1Dimension.md) with the given name, or nullptr if none exists 
+The [**Dimension**](classendstone_1_1Dimension.md) with the given name, or an empty handle if none exists 
 
 
 
@@ -156,7 +156,7 @@ The [**Dimension**](classendstone_1_1Dimension.md) with the given name, or nullp
 
 _Gets a list of all dimensions within this level._ 
 ```C++
-virtual std::vector< Dimension * > endstone::Level::getDimensions () const = 0
+virtual std::vector< NotNull < Dimension > > endstone::Level::getDimensions () const = 0
 ```
 
 

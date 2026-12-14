@@ -718,9 +718,9 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="268" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a1017e6993532d46e06eb80871d3e0053" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> *</type>
-        <definition>virtual Scoreboard * endstone::Server::getScoreboard</definition>
+      <memberdef kind="function" id="classendstone_1_1Server_1a3326599925a9f42da3edc28a9df6601b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Scoreboard &gt; endstone::Server::getScoreboard</definition>
         <argsstring>() const =0</argsstring>
         <name>getScoreboard</name>
         <qualifiedname>endstone::Server::getScoreboard</qualifiedname>
@@ -735,11 +735,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="278" column="25"/>
+        <location file="include/endstone/server.h" line="278" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a6bff7fa11f6c5256df465cc74aab51e9" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::shared_ptr&lt; <ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> &gt;</type>
-        <definition>virtual std::shared_ptr&lt; Scoreboard &gt; endstone::Server::createScoreboard</definition>
+      <memberdef kind="function" id="classendstone_1_1Server_1af3830307c60cf17ae0f31c259d17074f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Scoreboard &gt; endstone::Server::createScoreboard</definition>
         <argsstring>()=0</argsstring>
         <name>createScoreboard</name>
         <qualifiedname>endstone::Server::createScoreboard</qualifiedname>
@@ -754,9 +754,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="287" column="30"/>
+        <location file="include/endstone/server.h" line="287" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a2a9e4988b27ff1cfa65df290a8d61c7c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a2a9e4988b27ff1cfa65df290a8d61c7c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>float</type>
         <definition>virtual float endstone::Server::getCurrentMillisecondsPerTick</definition>
         <argsstring>()=0</argsstring>
@@ -772,9 +772,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="294" column="19"/>
+        <location file="include/endstone/server.h" line="294" column="20"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a63e3ffb84311f233e965144501ceb195" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a63e3ffb84311f233e965144501ceb195" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>float</type>
         <definition>virtual float endstone::Server::getAverageMillisecondsPerTick</definition>
         <argsstring>()=0</argsstring>
@@ -790,9 +790,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="301" column="19"/>
+        <location file="include/endstone/server.h" line="301" column="20"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a3b94b752dcf483b607c247ff335a0deb" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a3b94b752dcf483b607c247ff335a0deb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>float</type>
         <definition>virtual float endstone::Server::getCurrentTicksPerSecond</definition>
         <argsstring>()=0</argsstring>
@@ -808,9 +808,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="308" column="19"/>
+        <location file="include/endstone/server.h" line="308" column="20"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a23be2bfc5675e6b04cce1e2a7f7f3277" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a23be2bfc5675e6b04cce1e2a7f7f3277" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>float</type>
         <definition>virtual float endstone::Server::getAverageTicksPerSecond</definition>
         <argsstring>()=0</argsstring>
@@ -826,9 +826,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="314" column="19"/>
+        <location file="include/endstone/server.h" line="314" column="20"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a4961829bb78b2cbb9e53393f6c4ee3ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a4961829bb78b2cbb9e53393f6c4ee3ad" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>float</type>
         <definition>virtual float endstone::Server::getCurrentTickUsage</definition>
         <argsstring>()=0</argsstring>
@@ -844,9 +844,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="321" column="19"/>
+        <location file="include/endstone/server.h" line="321" column="20"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a08daaf367859b76040b252ba7e2b3dcf" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a08daaf367859b76040b252ba7e2b3dcf" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>float</type>
         <definition>virtual float endstone::Server::getAverageTickUsage</definition>
         <argsstring>()=0</argsstring>
@@ -862,7 +862,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="328" column="19"/>
+        <location file="include/endstone/server.h" line="328" column="20"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a1a8387bc10d12e8b2895fa29654ded55" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::chrono::system_clock::time_point</type>
@@ -1237,14 +1237,14 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="436" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a1ac5ad03766376b08d1105fe9e7b847e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &gt;</type>
         <definition>virtual NotNull&lt; MapView &gt; endstone::Server::createMap</definition>
-        <argsstring>(const Dimension &amp;dimension) const =0</argsstring>
+        <argsstring>(const NotNull&lt; Dimension &gt; &amp;dimension) const =0</argsstring>
         <name>createMap</name>
         <qualifiedname>endstone::Server::createMap</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt; &amp;</type>
           <declname>dimension</declname>
         </param>
         <briefdescription>
@@ -1286,8 +1286,8 @@
       <member refid="classendstone_1_1Server_1a89fe4c0d8fc3f072e796e5312366db73" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createBlockData</name></member>
       <member refid="classendstone_1_1Server_1a7e443c131695f212023c111ae764d404" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createBossBar</name></member>
       <member refid="classendstone_1_1Server_1a2536be1d6e7e8756a2827762ab9896ba" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createBossBar</name></member>
-      <member refid="classendstone_1_1Server_1a1ac5ad03766376b08d1105fe9e7b847e" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createMap</name></member>
-      <member refid="classendstone_1_1Server_1a6bff7fa11f6c5256df465cc74aab51e9" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createScoreboard</name></member>
+      <member refid="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createMap</name></member>
+      <member refid="classendstone_1_1Server_1af3830307c60cf17ae0f31c259d17074f" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>createScoreboard</name></member>
       <member refid="classendstone_1_1Server_1ae51b7402688f21fe9779349df0c5df73" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>dispatchCommand</name></member>
       <member refid="classendstone_1_1Server_1a63e3ffb84311f233e965144501ceb195" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getAverageMillisecondsPerTick</name></member>
       <member refid="classendstone_1_1Server_1a23be2bfc5675e6b04cce1e2a7f7f3277" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getAverageTicksPerSecond</name></member>
@@ -1317,7 +1317,7 @@
       <member refid="classendstone_1_1Server_1a18c9bcc8cd31afdf4e5294c64135d2f4" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getProtocolVersion</name></member>
       <member refid="classendstone_1_1Server_1a5afd27cac570725b6a4ada9cdde6e3f5" prot="public" virt="non-virtual"><scope>endstone::Server</scope><name>getRegistry</name></member>
       <member refid="classendstone_1_1Server_1a5c2d347170670b60809ea7ca42e8f045" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getScheduler</name></member>
-      <member refid="classendstone_1_1Server_1a1017e6993532d46e06eb80871d3e0053" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getScoreboard</name></member>
+      <member refid="classendstone_1_1Server_1a3326599925a9f42da3edc28a9df6601b" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getScoreboard</name></member>
       <member refid="classendstone_1_1Server_1a846007f57bf27a84e78f49b218c2fa7c" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getServiceManager</name></member>
       <member refid="classendstone_1_1Server_1a1a8387bc10d12e8b2895fa29654ded55" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getStartTime</name></member>
       <member refid="classendstone_1_1Server_1a29d50cb9b2c09942f11148c2e78a9d6b" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getVersion</name></member>

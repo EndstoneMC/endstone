@@ -38,24 +38,25 @@ class Scheduler {
 public:
     virtual ~Scheduler() = default;
 
-    virtual std::shared_ptr<Task> runTask(Plugin &plugin, std::function<void()> task) = 0;
+    virtual NotNull<Task> runTask(const NotNull<Plugin> &plugin, std::function<void()> task) = 0;
 
-    virtual std::shared_ptr<Task> runTaskLater(Plugin &plugin, std::function<void()> task, std::uint64_t delay) = 0;
+    virtual NotNull<Task> runTaskLater(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                       std::uint64_t delay) = 0;
 
-    virtual std::shared_ptr<Task> runTaskTimer(Plugin &plugin, std::function<void()> task, std::uint64_t delay,
-                                               std::uint64_t period) = 0;
+    virtual NotNull<Task> runTaskTimer(const NotNull<Plugin> &plugin, std::function<void()> task, std::uint64_t delay,
+                                       std::uint64_t period) = 0;
 
-    virtual std::shared_ptr<Task> runTaskAsync(Plugin &plugin, std::function<void()> task) = 0;
+    virtual NotNull<Task> runTaskAsync(const NotNull<Plugin> &plugin, std::function<void()> task) = 0;
 
-    virtual std::shared_ptr<Task> runTaskLaterAsync(Plugin &plugin, std::function<void()> task,
-                                                    std::uint64_t delay) = 0;
+    virtual NotNull<Task> runTaskLaterAsync(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                            std::uint64_t delay) = 0;
 
-    virtual std::shared_ptr<Task> runTaskTimerAsync(Plugin &plugin, std::function<void()> task, std::uint64_t delay,
-                                                    std::uint64_t period) = 0;
+    virtual NotNull<Task> runTaskTimerAsync(const NotNull<Plugin> &plugin, std::function<void()> task,
+                                            std::uint64_t delay, std::uint64_t period) = 0;
 
     virtual void cancelTask(TaskId id) = 0;
 
-    virtual void cancelTasks(Plugin &plugin) = 0;
+    virtual void cancelTasks(const NotNull<Plugin> &plugin) = 0;
 
     virtual bool isRunning(TaskId id) = 0;
 

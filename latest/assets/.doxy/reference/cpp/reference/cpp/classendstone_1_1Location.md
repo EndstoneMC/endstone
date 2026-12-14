@@ -52,20 +52,21 @@ _Represents a 3-dimensional location in a dimension within a level._
 
 | Type | Name |
 | ---: | :--- |
-|   | [**Location**](#function-location) ([**Dimension**](classendstone_1_1Dimension.md) & dimension, T x, T y, T z, const float pitch=0.0, const float yaw=0.0) <br> |
+|   | [**Location**](#function-location) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & dimension, T x, T y, T z, const float pitch=0.0, const float yaw=0.0) <br> |
 |  float | [**distance**](#function-distance) (const Location & other) const<br>_Get the distance between this location and another._  |
 |  float | [**distanceSquared**](#function-distancesquared) (const Location & other) const<br>_Get the squared distance between this location and another._  |
 |  std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getBlock**](#function-getblock) () const<br>_Gets the block at the represented location._  |
 |  int | [**getBlockX**](#function-getblockx) () const<br>_Gets the floored value of the X component, indicating the block that this location is contained with._  |
 |  int | [**getBlockY**](#function-getblocky) () const<br>_Gets the floored value of the Y component, indicating the block that this location is contained with._  |
 |  int | [**getBlockZ**](#function-getblockz) () const<br>_Gets the floored value of the Z component, indicating the block that this location is contained with._  |
-|  [**Dimension**](classendstone_1_1Dimension.md) & | [**getDimension**](#function-getdimension) () const<br>_Gets the dimension that this location resides in._  |
+|  [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const<br>_Gets the dimension that this location resides in._  |
 |  [**Vector**](classendstone_1_1Vector.md) | [**getDirection**](#function-getdirection) () const<br>_Gets a unit-vector pointing in the direction that this_ [_**Location**_](classendstone_1_1Location.md) _is facing._ |
 |  float | [**getPitch**](#function-getpitch) () const<br>_Gets the pitch of this location, measured in degrees._  |
 |  float | [**getX**](#function-getx) () const<br>_Gets the x-coordinate of this location._  |
 |  float | [**getY**](#function-gety) () const<br>_Gets the y-coordinate of this location._  |
 |  float | [**getYaw**](#function-getyaw) () const<br>_Gets the yaw of this location, measured in degrees._  |
 |  float | [**getZ**](#function-getz) () const<br>_Gets the z-coordinate of this location._  |
+|  bool | [**isDimensionLoaded**](#function-isdimensionloaded) () const<br>_Checks if the dimension in this location is present and loaded._  |
 |  float | [**length**](#function-length) () const<br>_Gets the magnitude of the location, defined as sqrt(x^2+y^2+z^2)._  |
 |  float | [**lengthSquared**](#function-lengthsquared) () const<br>_Gets the magnitude of the location squared._  |
 |   | [**operator Vector**](#function-operator-vector) () noexcept const<br> |
@@ -81,7 +82,7 @@ _Represents a 3-dimensional location in a dimension within a level._
 |  Location & | [**operator-=**](#function-operator-_2) (const Location & other) <br> |
 |  Location & | [**operator-=**](#function-operator-_3) (const [**Vector**](classendstone_1_1Vector.md) & other) <br> |
 |  bool | [**operator==**](#function-operator_7) (const Location & other) noexcept const<br> |
-|  void | [**setDimension**](#function-setdimension) ([**Dimension**](classendstone_1_1Dimension.md) & dimension) <br>_Sets the dimension that this position resides in._  |
+|  void | [**setDimension**](#function-setdimension) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & dimension) <br>_Sets the dimension that this position resides in._  |
 |  Location & | [**setDirection**](#function-setdirection) (const [**Vector**](classendstone_1_1Vector.md) & vector) <br>_Sets the yaw and pitch to point in the direction of the vector._  |
 |  void | [**setPitch**](#function-setpitch) (float pitch) <br>_Sets the pitch of this location, measured in degrees._  |
 |  void | [**setX**](#function-setx) (T x) <br>_Sets the x-coordinate of this location._  |
@@ -133,7 +134,7 @@ _Represents a 3-dimensional location in a dimension within a level._
 ```C++
 template<std::convertible_to< float > T>
 inline endstone::Location::Location (
-    Dimension & dimension,
+    const Nullable < Dimension > & dimension,
     T x,
     T y,
     T z,
@@ -321,7 +322,7 @@ block Z
 
 _Gets the dimension that this location resides in._ 
 ```C++
-inline Dimension & endstone::Location::getDimension () const
+inline Nullable < Dimension > endstone::Location::getDimension () const
 ```
 
 
@@ -330,9 +331,19 @@ inline Dimension & endstone::Location::getDimension () const
 
 **Returns:**
 
-[**Dimension**](classendstone_1_1Dimension.md) that contains this location 
+[**Dimension**](classendstone_1_1Dimension.md) that contains this location, or an empty handle if it is not set 
 
 
+
+
+**Exception:**
+
+
+* `std::invalid_argument` when the dimension is unloaded 
+
+
+
+**See also:** [**isDimensionLoaded()**](classendstone_1_1Location.md#function-isdimensionloaded) 
 
 
 
@@ -481,6 +492,31 @@ inline float endstone::Location::getZ () const
 **Returns:**
 
 z-coordinate 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function isDimensionLoaded 
+
+_Checks if the dimension in this location is present and loaded._ 
+```C++
+inline bool endstone::Location::isDimensionLoaded () const
+```
+
+
+
+
+
+**Returns:**
+
+true if is loaded, otherwise false 
 
 
 
@@ -748,7 +784,7 @@ inline bool endstone::Location::operator== (
 _Sets the dimension that this position resides in._ 
 ```C++
 inline void endstone::Location::setDimension (
-    Dimension & dimension
+    const Nullable < Dimension > & dimension
 ) 
 ```
 

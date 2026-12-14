@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="30" column="13"/>
+        <location file="include/endstone/scheduler/task.h" line="31" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Task_1ab08c9a5deee528abf87f8e827c420e30" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>TaskId</type>
@@ -34,11 +34,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="37" column="21"/>
+        <location file="include/endstone/scheduler/task.h" line="38" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Task_1a2e9cdffd945930487342851df0a54b06" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> *</type>
-        <definition>virtual Plugin * endstone::Task::getOwner</definition>
+      <memberdef kind="function" id="classendstone_1_1Task_1ad33ea1a41ec6c0b106dbde6eda702681" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Plugin &gt; endstone::Task::getOwner</definition>
         <argsstring>() const =0</argsstring>
         <name>getOwner</name>
         <qualifiedname>endstone::Task::getOwner</qualifiedname>
@@ -48,11 +48,20 @@
 <para>Returns the <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> that owns this task.</para>
 <para><simplesect kind="return"><para>The <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> that owns the task </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the plugin that owns the task no longer exists </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="44" column="21"/>
+        <location file="include/endstone/scheduler/task.h" line="46" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Task_1ad091016fe3fae7796852709bade2c079" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -70,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="51" column="19"/>
+        <location file="include/endstone/scheduler/task.h" line="53" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Task_1ab758d7bc88367c07f090b758496daada" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -88,7 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="58" column="19"/>
+        <location file="include/endstone/scheduler/task.h" line="60" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Task_1a3455812d65cf5c8f173e5cf5ab8a1fd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -103,7 +112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="63" column="18"/>
+        <location file="include/endstone/scheduler/task.h" line="65" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -111,10 +120,10 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/scheduler/task.h" line="28" column="1" bodyfile="include/endstone/scheduler/task.h" bodystart="28" bodyend="64"/>
+    <location file="include/endstone/scheduler/task.h" line="29" column="1" bodyfile="include/endstone/scheduler/task.h" bodystart="29" bodyend="66"/>
     <listofallmembers>
       <member refid="classendstone_1_1Task_1a3455812d65cf5c8f173e5cf5ab8a1fd0" prot="public" virt="pure-virtual"><scope>endstone::Task</scope><name>cancel</name></member>
-      <member refid="classendstone_1_1Task_1a2e9cdffd945930487342851df0a54b06" prot="public" virt="pure-virtual"><scope>endstone::Task</scope><name>getOwner</name></member>
+      <member refid="classendstone_1_1Task_1ad33ea1a41ec6c0b106dbde6eda702681" prot="public" virt="pure-virtual"><scope>endstone::Task</scope><name>getOwner</name></member>
       <member refid="classendstone_1_1Task_1ab08c9a5deee528abf87f8e827c420e30" prot="public" virt="pure-virtual"><scope>endstone::Task</scope><name>getTaskId</name></member>
       <member refid="classendstone_1_1Task_1ab758d7bc88367c07f090b758496daada" prot="public" virt="pure-virtual"><scope>endstone::Task</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1Task_1ad091016fe3fae7796852709bade2c079" prot="public" virt="pure-virtual"><scope>endstone::Task</scope><name>isSync</name></member>

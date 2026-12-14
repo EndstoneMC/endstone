@@ -13,6 +13,7 @@
 * `#include <memory>`
 * `#include <string>`
 * `#include <vector>`
+* `#include "endstone/object.h"`
 * `#include "endstone/scoreboard/criteria.h"`
 * `#include "endstone/scoreboard/display_slot.h"`
 * `#include "endstone/scoreboard/objective.h"`

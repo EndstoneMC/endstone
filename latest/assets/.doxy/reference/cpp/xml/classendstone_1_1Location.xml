@@ -4,9 +4,9 @@
     <compoundname>endstone::Location</compoundname>
     <includes refid="location_8h" local="no">endstone/level/location.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1Location_1acaf254c9147c8657abe7df69d946456f" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> *</type>
-        <definition>Dimension* endstone::Location::dimension_</definition>
+      <memberdef kind="variable" id="classendstone_1_1Location_1a420a920137d9b550b89b3e0fbc2bdf45" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="classendstone_1_1WeakReference" kindref="compound">WeakReference</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt; &gt;</type>
+        <definition>std::optional&lt;WeakReference&lt;Dimension&gt; &gt; endstone::Location::dimension_</definition>
         <argsstring></argsstring>
         <name>dimension_</name>
         <qualifiedname>endstone::Location::dimension_</qualifiedname>
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="361" column="15" bodyfile="include/endstone/level/location.h" bodystart="361" bodyend="-1"/>
+        <location file="include/endstone/level/location.h" line="388" column="19" bodyfile="include/endstone/level/location.h" bodystart="388" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Location_1addf87fd8f00d5d8d78932106625bd10d" prot="private" static="no" mutable="no">
         <type>float</type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="362" column="11" bodyfile="include/endstone/level/location.h" bodystart="362" bodyend="-1"/>
+        <location file="include/endstone/level/location.h" line="389" column="11" bodyfile="include/endstone/level/location.h" bodystart="389" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Location_1a8512a96a57f3199098960a66b853ce8f" prot="private" static="no" mutable="no">
         <type>float</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="363" column="11" bodyfile="include/endstone/level/location.h" bodystart="363" bodyend="-1"/>
+        <location file="include/endstone/level/location.h" line="390" column="11" bodyfile="include/endstone/level/location.h" bodystart="390" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Location_1aaa5166e515957652d91610715bbcccde" prot="private" static="no" mutable="no">
         <type>float</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="364" column="11" bodyfile="include/endstone/level/location.h" bodystart="364" bodyend="-1"/>
+        <location file="include/endstone/level/location.h" line="391" column="11" bodyfile="include/endstone/level/location.h" bodystart="391" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Location_1a37ad0c40bff7253e01685337daab888d" prot="private" static="no" mutable="no">
         <type>float</type>
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="365" column="11" bodyfile="include/endstone/level/location.h" bodystart="365" bodyend="-1"/>
+        <location file="include/endstone/level/location.h" line="392" column="11" bodyfile="include/endstone/level/location.h" bodystart="392" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Location_1ab03975ca7b7bd6374bb8c461d753682c" prot="private" static="no" mutable="no">
         <type>float</type>
@@ -86,11 +86,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="366" column="11" bodyfile="include/endstone/level/location.h" bodystart="366" bodyend="-1"/>
+        <location file="include/endstone/level/location.h" line="393" column="11" bodyfile="include/endstone/level/location.h" bodystart="393" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1Location_1afe169382a1f41e8d5a84b6da63a4e72a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Location_1a6fc70d283d07e1ed7e928a607cee83b0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>std::convertible_to&lt; float &gt;</type>
@@ -100,11 +100,11 @@
         </templateparamlist>
         <type></type>
         <definition>endstone::Location::Location</definition>
-        <argsstring>(Dimension &amp;dimension, T x, T y, T z, const float pitch=0.0, const float yaw=0.0)</argsstring>
+        <argsstring>(const Nullable&lt; Dimension &gt; &amp;dimension, T x, T y, T z, const float pitch=0.0, const float yaw=0.0)</argsstring>
         <name>Location</name>
         <qualifiedname>endstone::Location::Location</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt; &amp;</type>
           <declname>dimension</declname>
         </param>
         <param>
@@ -135,16 +135,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="36" column="5" bodyfile="include/endstone/level/location.h" bodystart="36" bodyend="40"/>
+        <location file="include/endstone/level/location.h" line="38" column="5" bodyfile="include/endstone/level/location.h" bodystart="38" bodyend="42"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Location_1a086a7eaea1e45d5753f844ec422c6206" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Location_1aa92456d1b2f74783b6d0e8df1470822e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void endstone::Location::setDimension</definition>
-        <argsstring>(Dimension &amp;dimension)</argsstring>
+        <argsstring>(const Nullable&lt; Dimension &gt; &amp;dimension)</argsstring>
         <name>setDimension</name>
         <qualifiedname>endstone::Location::setDimension</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt; &amp;</type>
           <declname>dimension</declname>
         </param>
         <briefdescription>
@@ -164,11 +164,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="47" column="10" bodyfile="include/endstone/level/location.h" bodystart="47" bodyend="47"/>
+        <location file="include/endstone/level/location.h" line="49" column="10" bodyfile="include/endstone/level/location.h" bodystart="49" bodyend="55"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Location_1ad3f236e56d9680feab68e25e7ae67e8a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &amp;</type>
-        <definition>Dimension &amp; endstone::Location::getDimension</definition>
+      <memberdef kind="function" id="classendstone_1_1Location_1a653e0a6c08b5f87def96e83387e69cb4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::Location::isDimensionLoaded</definition>
+        <argsstring>() const</argsstring>
+        <name>isDimensionLoaded</name>
+        <qualifiedname>endstone::Location::isDimensionLoaded</qualifiedname>
+        <briefdescription>
+<para>Checks if the dimension in this location is present and loaded. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true if is loaded, otherwise false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/level/location.h" line="62" column="11" bodyfile="include/endstone/level/location.h" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Location_1a72c84a3103df280a6aa8d0c7be3011b9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt;</type>
+        <definition>Nullable&lt; Dimension &gt; endstone::Location::getDimension</definition>
         <argsstring>() const</argsstring>
         <name>getDimension</name>
         <qualifiedname>endstone::Location::getDimension</qualifiedname>
@@ -176,13 +194,24 @@
 <para>Gets the dimension that this location resides in. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> that contains this location </para>
+<para><simplesect kind="return"><para><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> that contains this location, or an empty handle if it is not set </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>when the dimension is unloaded </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="see"><para><ref refid="classendstone_1_1Location_1a653e0a6c08b5f87def96e83387e69cb4" kindref="member">isDimensionLoaded()</ref> </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="54" column="16" bodyfile="include/endstone/level/location.h" bodystart="54" bodyend="54"/>
+        <location file="include/endstone/level/location.h" line="71" column="15" bodyfile="include/endstone/level/location.h" bodystart="71" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a8854bf92ad004cab6557d0249547c2d1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
@@ -200,7 +229,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="61" column="22" bodyfile="include/endstone/level/dimension.h" bodystart="145" bodyend="148"/>
+        <location file="include/endstone/level/location.h" line="86" column="22" bodyfile="include/endstone/level/dimension.h" bodystart="145" bodyend="148"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a5ba25937640328506266b859ef860a64" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -236,7 +265,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="69" column="20" bodyfile="include/endstone/level/location.h" bodystart="69" bodyend="72"/>
+        <location file="include/endstone/level/location.h" line="94" column="20" bodyfile="include/endstone/level/location.h" bodystart="94" bodyend="97"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a27bde48c3a633d40874d32745834a69f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -254,7 +283,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="79" column="22" bodyfile="include/endstone/level/location.h" bodystart="79" bodyend="79"/>
+        <location file="include/endstone/level/location.h" line="104" column="22" bodyfile="include/endstone/level/location.h" bodystart="104" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1ac6300ab01c9a429cbfa0f146b92e53c7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -272,7 +301,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="86" column="10" bodyfile="include/endstone/level/location.h" bodystart="86" bodyend="86"/>
+        <location file="include/endstone/level/location.h" line="111" column="10" bodyfile="include/endstone/level/location.h" bodystart="111" bodyend="111"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a6b1988da236839ea271850027a7399a1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -308,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="94" column="20" bodyfile="include/endstone/level/location.h" bodystart="94" bodyend="97"/>
+        <location file="include/endstone/level/location.h" line="119" column="20" bodyfile="include/endstone/level/location.h" bodystart="119" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a67733c12ebcdd942494d7b7aa6b1266b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -326,7 +355,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="104" column="22" bodyfile="include/endstone/level/location.h" bodystart="104" bodyend="104"/>
+        <location file="include/endstone/level/location.h" line="129" column="22" bodyfile="include/endstone/level/location.h" bodystart="129" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a9c1dc513631382f76879a53726d67353" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -344,7 +373,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="111" column="10" bodyfile="include/endstone/level/location.h" bodystart="111" bodyend="111"/>
+        <location file="include/endstone/level/location.h" line="136" column="10" bodyfile="include/endstone/level/location.h" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1af15ab5d534c9131a96e9fe29d7b310c7" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -380,7 +409,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="119" column="20" bodyfile="include/endstone/level/location.h" bodystart="119" bodyend="122"/>
+        <location file="include/endstone/level/location.h" line="144" column="20" bodyfile="include/endstone/level/location.h" bodystart="144" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1af01e4dc1a35192d28d1f676db8e6fd9a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -398,7 +427,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="129" column="22" bodyfile="include/endstone/level/location.h" bodystart="129" bodyend="129"/>
+        <location file="include/endstone/level/location.h" line="154" column="22" bodyfile="include/endstone/level/location.h" bodystart="154" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a63c3292662cc08cdfb01cfa3d4f104dc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -416,7 +445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="136" column="10" bodyfile="include/endstone/level/location.h" bodystart="136" bodyend="136"/>
+        <location file="include/endstone/level/location.h" line="161" column="10" bodyfile="include/endstone/level/location.h" bodystart="161" bodyend="161"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a8d5d7508809220f179abd3aab4432272" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -434,7 +463,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="143" column="12" bodyfile="include/endstone/level/location.h" bodystart="143" bodyend="143"/>
+        <location file="include/endstone/level/location.h" line="168" column="12" bodyfile="include/endstone/level/location.h" bodystart="168" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a27175a2731840cf6a10438adb80e8ad1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -470,7 +499,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="157" column="10" bodyfile="include/endstone/level/location.h" bodystart="157" bodyend="157"/>
+        <location file="include/endstone/level/location.h" line="182" column="10" bodyfile="include/endstone/level/location.h" bodystart="182" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a15b337fd56d6e8e4cb24ba1b6b745a41" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -488,7 +517,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="164" column="12" bodyfile="include/endstone/level/location.h" bodystart="164" bodyend="164"/>
+        <location file="include/endstone/level/location.h" line="189" column="12" bodyfile="include/endstone/level/location.h" bodystart="189" bodyend="189"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1adc5ba432e8d7e277ad1a004f51fe5e5d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -525,7 +554,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="180" column="10" bodyfile="include/endstone/level/location.h" bodystart="180" bodyend="180"/>
+        <location file="include/endstone/level/location.h" line="205" column="10" bodyfile="include/endstone/level/location.h" bodystart="205" bodyend="205"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1ac7bbf98fefeb8b94ed69c98382fec84e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1Vector" kindref="compound">Vector</ref></type>
@@ -543,7 +572,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="187" column="13" bodyfile="include/endstone/level/location.h" bodystart="187" bodyend="197"/>
+        <location file="include/endstone/level/location.h" line="212" column="13" bodyfile="include/endstone/level/location.h" bodystart="212" bodyend="222"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a7ae3ac63d486b07f24ca094e1b51b622" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -574,7 +603,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="205" column="14" bodyfile="include/endstone/level/location.h" bodystart="205" bodyend="220"/>
+        <location file="include/endstone/level/location.h" line="230" column="14" bodyfile="include/endstone/level/location.h" bodystart="230" bodyend="245"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1ae87fd6d4f6c1ca8a44970992c03fb2d3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -593,7 +622,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="229" column="12" bodyfile="include/endstone/level/location.h" bodystart="229" bodyend="229"/>
+        <location file="include/endstone/level/location.h" line="254" column="12" bodyfile="include/endstone/level/location.h" bodystart="254" bodyend="254"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a2355a07bc4bf1a638e39da9384e5feab" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -612,7 +641,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="238" column="22" bodyfile="include/endstone/level/location.h" bodystart="238" bodyend="238"/>
+        <location file="include/endstone/level/location.h" line="263" column="22" bodyfile="include/endstone/level/location.h" bodystart="263" bodyend="263"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a0f4172520ab11dc9b41158334e81fedc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -643,7 +672,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="246" column="12" bodyfile="include/endstone/level/location.h" bodystart="246" bodyend="246"/>
+        <location file="include/endstone/level/location.h" line="271" column="12" bodyfile="include/endstone/level/location.h" bodystart="271" bodyend="271"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a08de7b2db144638050d41198588210e8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -674,7 +703,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="254" column="12" bodyfile="include/endstone/level/dimension.h" bodystart="150" bodyend="156"/>
+        <location file="include/endstone/level/location.h" line="279" column="12" bodyfile="include/endstone/level/dimension.h" bodystart="150" bodyend="159"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a253139f4781dfc8a8ee7c1363d7745a0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -692,7 +721,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="256" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="158" bodyend="166"/>
+        <location file="include/endstone/level/location.h" line="281" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="161" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a1c5847e442cdbfcdef7cde89d3a36c89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -710,7 +739,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="258" column="14" bodyfile="include/endstone/level/location.h" bodystart="258" bodyend="264"/>
+        <location file="include/endstone/level/location.h" line="283" column="14" bodyfile="include/endstone/level/location.h" bodystart="283" bodyend="289"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1acf93a3cfc2a2405ab87b4015b987be6b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -728,7 +757,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="266" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="168" bodyend="176"/>
+        <location file="include/endstone/level/location.h" line="291" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="171" bodyend="179"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1aa25ef6378594a6a4565558d7859328ed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -746,7 +775,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="268" column="14" bodyfile="include/endstone/level/location.h" bodystart="268" bodyend="274"/>
+        <location file="include/endstone/level/location.h" line="293" column="14" bodyfile="include/endstone/level/location.h" bodystart="293" bodyend="299"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a7543fa80da847863af13f91aa989df7a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -771,7 +800,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="277" column="14" bodyfile="include/endstone/level/location.h" bodystart="277" bodyend="284"/>
+        <location file="include/endstone/level/location.h" line="302" column="14" bodyfile="include/endstone/level/location.h" bodystart="302" bodyend="309"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a91fc078353797b2d9cd18979b7df9882" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Location</type>
@@ -789,7 +818,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="286" column="14" bodyfile="include/endstone/level/location.h" bodystart="286" bodyend="286"/>
+        <location file="include/endstone/level/location.h" line="311" column="14" bodyfile="include/endstone/level/location.h" bodystart="311" bodyend="311"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1aa35361f1989a181f7db59b6bbf9cfd32" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Location</type>
@@ -807,7 +836,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="288" column="14" bodyfile="include/endstone/level/location.h" bodystart="288" bodyend="288"/>
+        <location file="include/endstone/level/location.h" line="313" column="14" bodyfile="include/endstone/level/location.h" bodystart="313" bodyend="313"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a771b2861ee81216e524d42259b9dba03" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Location</type>
@@ -825,7 +854,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="290" column="14" bodyfile="include/endstone/level/location.h" bodystart="290" bodyend="290"/>
+        <location file="include/endstone/level/location.h" line="315" column="14" bodyfile="include/endstone/level/location.h" bodystart="315" bodyend="315"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a0fbb8d0142a70c845a2ad2ffe56827bd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Location</type>
@@ -843,7 +872,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="292" column="14" bodyfile="include/endstone/level/location.h" bodystart="292" bodyend="292"/>
+        <location file="include/endstone/level/location.h" line="317" column="14" bodyfile="include/endstone/level/location.h" bodystart="317" bodyend="317"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1ae593d1a61d0e3ddf7340f57aee30c835" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -868,7 +897,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="295" column="14" bodyfile="include/endstone/level/location.h" bodystart="295" bodyend="298"/>
+        <location file="include/endstone/level/location.h" line="320" column="14" bodyfile="include/endstone/level/location.h" bodystart="320" bodyend="323"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a9943a7572a508035305b055a7b84a17e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -886,7 +915,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="305" column="24" bodyfile="include/endstone/level/location.h" bodystart="305" bodyend="311"/>
+        <location file="include/endstone/level/location.h" line="330" column="24" bodyfile="include/endstone/level/location.h" bodystart="330" bodyend="336"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1aa911c0cc822480da2d074e742d48bfa6" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -904,7 +933,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="313" column="10" bodyfile="include/endstone/level/location.h" bodystart="313" bodyend="319"/>
+        <location file="include/endstone/level/location.h" line="338" column="10" bodyfile="include/endstone/level/location.h" bodystart="338" bodyend="346"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1adc3f8a174082b40975e739d42af6dcc0" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -922,7 +951,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="321" column="10" bodyfile="include/endstone/level/location.h" bodystart="321" bodyend="321"/>
+        <location file="include/endstone/level/location.h" line="348" column="10" bodyfile="include/endstone/level/location.h" bodystart="348" bodyend="348"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a2305ecedae47fc00c3e91a287a287aee" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -936,7 +965,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="323" column="5" bodyfile="include/endstone/level/location.h" bodystart="323" bodyend="323"/>
+        <location file="include/endstone/level/location.h" line="350" column="5" bodyfile="include/endstone/level/location.h" bodystart="350" bodyend="350"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -969,7 +998,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="331" column="18" bodyfile="include/endstone/level/location.h" bodystart="331" bodyend="341"/>
+        <location file="include/endstone/level/location.h" line="358" column="18" bodyfile="include/endstone/level/location.h" bodystart="358" bodyend="368"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a665a0371b05e4e41b01f2ca4f805238f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -1000,7 +1029,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="349" column="18" bodyfile="include/endstone/level/location.h" bodystart="349" bodyend="358"/>
+        <location file="include/endstone/level/location.h" line="376" column="18" bodyfile="include/endstone/level/location.h" bodystart="376" bodyend="385"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1008,25 +1037,26 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/level/location.h" line="33" column="1" bodyfile="include/endstone/level/location.h" bodystart="33" bodyend="367"/>
+    <location file="include/endstone/level/location.h" line="35" column="1" bodyfile="include/endstone/level/location.h" bodystart="35" bodyend="394"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Location_1acaf254c9147c8657abe7df69d946456f" prot="private" virt="non-virtual"><scope>endstone::Location</scope><name>dimension_</name></member>
+      <member refid="classendstone_1_1Location_1a420a920137d9b550b89b3e0fbc2bdf45" prot="private" virt="non-virtual"><scope>endstone::Location</scope><name>dimension_</name></member>
       <member refid="classendstone_1_1Location_1a0f4172520ab11dc9b41158334e81fedc" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>distance</name></member>
       <member refid="classendstone_1_1Location_1a08de7b2db144638050d41198588210e8" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>distanceSquared</name></member>
       <member refid="classendstone_1_1Location_1a8854bf92ad004cab6557d0249547c2d1" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getBlock</name></member>
       <member refid="classendstone_1_1Location_1ac6300ab01c9a429cbfa0f146b92e53c7" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getBlockX</name></member>
       <member refid="classendstone_1_1Location_1a9c1dc513631382f76879a53726d67353" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getBlockY</name></member>
       <member refid="classendstone_1_1Location_1a63c3292662cc08cdfb01cfa3d4f104dc" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getBlockZ</name></member>
-      <member refid="classendstone_1_1Location_1ad3f236e56d9680feab68e25e7ae67e8a" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getDimension</name></member>
+      <member refid="classendstone_1_1Location_1a72c84a3103df280a6aa8d0c7be3011b9" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1Location_1ac7bbf98fefeb8b94ed69c98382fec84e" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getDirection</name></member>
       <member refid="classendstone_1_1Location_1a8d5d7508809220f179abd3aab4432272" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getPitch</name></member>
       <member refid="classendstone_1_1Location_1a27bde48c3a633d40874d32745834a69f" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getX</name></member>
       <member refid="classendstone_1_1Location_1a67733c12ebcdd942494d7b7aa6b1266b" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getY</name></member>
       <member refid="classendstone_1_1Location_1a15b337fd56d6e8e4cb24ba1b6b745a41" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getYaw</name></member>
       <member refid="classendstone_1_1Location_1af01e4dc1a35192d28d1f676db8e6fd9a" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>getZ</name></member>
+      <member refid="classendstone_1_1Location_1a653e0a6c08b5f87def96e83387e69cb4" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>isDimensionLoaded</name></member>
       <member refid="classendstone_1_1Location_1ae87fd6d4f6c1ca8a44970992c03fb2d3" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>length</name></member>
       <member refid="classendstone_1_1Location_1a2355a07bc4bf1a638e39da9384e5feab" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>lengthSquared</name></member>
-      <member refid="classendstone_1_1Location_1afe169382a1f41e8d5a84b6da63a4e72a" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>Location</name></member>
+      <member refid="classendstone_1_1Location_1a6fc70d283d07e1ed7e928a607cee83b0" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>Location</name></member>
       <member refid="classendstone_1_1Location_1a665a0371b05e4e41b01f2ca4f805238f" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>normalizePitch</name></member>
       <member refid="classendstone_1_1Location_1a34678b50303d3b04db76ed4d1b0c684b" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>normalizeYaw</name></member>
       <member refid="classendstone_1_1Location_1a2305ecedae47fc00c3e91a287a287aee" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>operator Vector</name></member>
@@ -1043,7 +1073,7 @@
       <member refid="classendstone_1_1Location_1aa25ef6378594a6a4565558d7859328ed" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>operator-=</name></member>
       <member refid="classendstone_1_1Location_1aa911c0cc822480da2d074e742d48bfa6" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>operator==</name></member>
       <member refid="classendstone_1_1Location_1a37ad0c40bff7253e01685337daab888d" prot="private" virt="non-virtual"><scope>endstone::Location</scope><name>pitch_</name></member>
-      <member refid="classendstone_1_1Location_1a086a7eaea1e45d5753f844ec422c6206" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>setDimension</name></member>
+      <member refid="classendstone_1_1Location_1aa92456d1b2f74783b6d0e8df1470822e" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>setDimension</name></member>
       <member refid="classendstone_1_1Location_1a7ae3ac63d486b07f24ca094e1b51b622" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>setDirection</name></member>
       <member refid="classendstone_1_1Location_1a27175a2731840cf6a10438adb80e8ad1" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>setPitch</name></member>
       <member refid="classendstone_1_1Location_1a5ba25937640328506266b859ef860a64" prot="public" virt="non-virtual"><scope>endstone::Location</scope><name>setX</name></member>

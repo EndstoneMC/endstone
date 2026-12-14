@@ -74,20 +74,23 @@ public:
 
 inline std::unique_ptr<Block> Location::getBlock() const
 {
-    return getDimension().getBlockAt(*this);
+    return getDimension().value()->getBlockAt(*this);
 }
 
 inline float Location::distanceSquared(const Location &other) const
 {
-    Preconditions::checkArgument(dimension_ == other.dimension_, "Cannot measure distance between {} and {}.",
-                                 dimension_->getName(), other.dimension_->getName());
+    const auto dimension = getDimension();
+    const auto other_dimension = other.getDimension();
+    Preconditions::checkArgument(dimension && other_dimension, "Cannot measure distance to a null dimension.");
+    Preconditions::checkArgument(dimension == other_dimension, "Cannot measure distance between {} and {}.",
+                                 dimension->getName(), other_dimension->getName());
     return ((x_ - other.x_) * (x_ - other.x_)) + ((y_ - other.y_) * (y_ - other.y_)) +
            ((z_ - other.z_) * (z_ - other.z_));
 }
 
 inline Location &Location::operator+=(const Location &other)
 {
-    Preconditions::checkArgument(dimension_ == other.dimension_,
+    Preconditions::checkArgument(getDimension() == other.getDimension(),
                                  "Cannot add Locations of differing dimensions.");
     x_ += other.x_;
     y_ += other.y_;
@@ -97,7 +100,7 @@ inline Location &Location::operator+=(const Location &other)
 
 inline Location &Location::operator-=(const Location &other)
 {
-    Preconditions::checkArgument(dimension_ == other.dimension_,
+    Preconditions::checkArgument(getDimension() == other.getDimension(),
                                  "Cannot subtract Locations of differing dimensions.");
     x_ -= other.x_;
     y_ -= other.y_;

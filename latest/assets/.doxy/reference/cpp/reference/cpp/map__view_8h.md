@@ -15,6 +15,7 @@
 * `#include <vector>`
 * `#include "endstone/map/map_renderer.h"`
 * `#include "endstone/object.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

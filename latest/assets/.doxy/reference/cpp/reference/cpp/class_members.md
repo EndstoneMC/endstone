@@ -664,6 +664,7 @@
 * **ItemStack** ([**endstone::ItemStack**](classendstone_1_1ItemStack.md))
 * **impl\_** ([**endstone::ItemStack**](classendstone_1_1ItemStack.md))
 * **isSimilar** ([**endstone::ItemStack**](classendstone_1_1ItemStack.md), [**endstone::ItemStack::Impl**](classendstone_1_1ItemStack_1_1Impl.md))
+* **isDimensionLoaded** ([**endstone::Location**](classendstone_1_1Location.md))
 * **info** ([**endstone::Logger**](classendstone_1_1Logger.md))
 * **isEnabledFor** ([**endstone::Logger**](classendstone_1_1Logger.md))
 * **initialize** ([**endstone::MapRenderer**](classendstone_1_1MapRenderer.md))

@@ -8,6 +8,7 @@
     <derivedcompoundref refid="classendstone_1_1Permission" prot="public" virt="non-virtual">endstone::Permission</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PermissionAttachment" prot="public" virt="non-virtual">endstone::PermissionAttachment</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Plugin" prot="public" virt="non-virtual">endstone::Plugin</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1Scoreboard" prot="public" virt="non-virtual">endstone::Scoreboard</derivedcompoundref>
     <includes refid="object_8h" local="no">endstone/object.h</includes>
     <sectiondef kind="friend">
       <memberdef kind="friend" id="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -180,6 +181,12 @@
       <node id="15">
         <label>endstone::Plugin</label>
         <link refid="classendstone_1_1Plugin"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>endstone::Scoreboard</label>
+        <link refid="classendstone_1_1Scoreboard"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>

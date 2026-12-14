@@ -29,7 +29,7 @@
     <member refid="classendstone_1_1Actor_1a07d1ec2bc5458fbd0c4d60711e4ddcd1" kind="function"><name>isInWater</name></member>
     <member refid="classendstone_1_1Actor_1a876f9f220c4628b15556f2b50b103928" kind="function"><name>isInLava</name></member>
     <member refid="classendstone_1_1Actor_1aff1ed8218696acc7009bf7ce5a5069a2" kind="function"><name>getLevel</name></member>
-    <member refid="classendstone_1_1Actor_1ab4562c41d071b945338d742ac8d1e639" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Actor_1a857512cc626e30cb57d03cacae88dd9f" kind="function"><name>setRotation</name></member>
     <member refid="classendstone_1_1Actor_1aecfec6af43ddcb9ab2dfa1d23e2b0b82" kind="function"><name>teleport</name></member>
     <member refid="classendstone_1_1Actor_1a4be9f8132bce43f6aa06660cb2439e66" kind="function"><name>teleport</name></member>
@@ -231,7 +231,7 @@
     <member refid="classendstone_1_1Block_1ade7ede2f68266c797efbb8b5a237304b" kind="function"><name>getRelative</name></member>
     <member refid="classendstone_1_1Block_1ae60ad017cb35887e0cad09c2d76b354b" kind="function"><name>getRelative</name></member>
     <member refid="classendstone_1_1Block_1a360bc161449ffdd18506c4775408af14" kind="function"><name>getRelative</name></member>
-    <member refid="classendstone_1_1Block_1a8d18ed25f0fc34c51152ec0a1dd09854" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1Block_1aff694d5f821d3db6a861e19e02d7c01a" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Block_1a1ec1fc7c6fe1aab63db232b0f0684c76" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1Block_1a390b31ef485c4b5176842bd3a59b01bc" kind="function"><name>getY</name></member>
     <member refid="classendstone_1_1Block_1a9509b72c86339e30a4b50567f6d5279c" kind="function"><name>getZ</name></member>
@@ -326,7 +326,7 @@
     <member refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1BlockState_1a18ebe2b1c527ebb7b915157bb2d0c557" kind="function"><name>getData</name></member>
     <member refid="classendstone_1_1BlockState_1ac85e292da7159b3835cc3919e68c08c7" kind="function"><name>setData</name></member>
-    <member refid="classendstone_1_1BlockState_1a0d30c01fe70f8e5b591a23fe36490738" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1BlockState_1a761183a7cef8831563b40ca0da0081ed" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" kind="function"><name>getY</name></member>
     <member refid="classendstone_1_1BlockState_1a1d4ccdc3539f2d549ef3d98393bb89af" kind="function"><name>getZ</name></member>
@@ -409,7 +409,7 @@
     <member refid="classendstone_1_1Chunk_1a8f8d55f6c6a9a27772da990c6aa533b1" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1Chunk_1aa41c6ad331470b359dc503a9542f6637" kind="function"><name>getZ</name></member>
     <member refid="classendstone_1_1Chunk_1ad6b110bcd41022ffbf923d732debbb93" kind="function"><name>getLevel</name></member>
-    <member refid="classendstone_1_1Chunk_1ab18bb55fcb0a26706f9cb59406bdf0cc" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1Chunk_1aadc09bebf53d22748a3f49252e6a3487" kind="function"><name>getDimension</name></member>
   </compound>
   <compound refid="classendstone_1_1ChunkEvent" kind="class"><name>endstone::ChunkEvent</name>
     <member refid="classendstone_1_1ChunkEvent_1a5c589882f0a7dc98b09a6d808e094643" kind="variable"><name>chunk_</name></member>
@@ -671,9 +671,9 @@
     <member refid="classendstone_1_1Dimension_1aabf69434e780cefd4856459196439fe1" kind="function"><name>getActors</name></member>
   </compound>
   <compound refid="classendstone_1_1DimensionEvent" kind="class"><name>endstone::DimensionEvent</name>
-    <member refid="classendstone_1_1DimensionEvent_1a06fb7621f6fd742856ae7b24537365d7" kind="variable"><name>dimension_</name></member>
-    <member refid="classendstone_1_1DimensionEvent_1ad3a003262de859e49042454c65cfe383" kind="function"><name>DimensionEvent</name></member>
-    <member refid="classendstone_1_1DimensionEvent_1ac6b765e364d4f1275335726bc8ba65f1" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1DimensionEvent_1af8cce93484fa6cb254029c15a684cd44" kind="variable"><name>dimension_</name></member>
+    <member refid="classendstone_1_1DimensionEvent_1a14fa3f1e46c72c6f4d379be69195b9da" kind="function"><name>DimensionEvent</name></member>
+    <member refid="classendstone_1_1DimensionEvent_1a3bc5f18108033e1159d97dbe3be62dd3" kind="function"><name>getDimension</name></member>
   </compound>
   <compound refid="classendstone_1_1Divider" kind="class"><name>endstone::Divider</name>
     <member refid="classendstone_1_1Divider_1a8a5122832b87ae7c59cb6786e9d3c8d1" kind="function"><name>Divider</name></member>
@@ -1183,8 +1183,8 @@
     <member refid="classendstone_1_1Level_1a6eac0b57be7148b605cbe9961261a833" kind="function"><name>getActors</name></member>
     <member refid="classendstone_1_1Level_1a2a0a6904b53c1d0952c6bdcfce91d0cd" kind="function"><name>getTime</name></member>
     <member refid="classendstone_1_1Level_1a52d11546e286762d10b7c2a523fd2dd7" kind="function"><name>setTime</name></member>
-    <member refid="classendstone_1_1Level_1ac4329b1323d1e61be61c1efeb4e8ecd9" kind="function"><name>getDimensions</name></member>
-    <member refid="classendstone_1_1Level_1ad688e6ab223f171816d8ed7956075c7e" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1Level_1aad771f893a562f8af11262b48f14b1b5" kind="function"><name>getDimensions</name></member>
+    <member refid="classendstone_1_1Level_1a165d375361a0a97f9d2f2e8d819233f6" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Level_1a353a8752c7825d35373287ede5e4019a" kind="function"><name>getSeed</name></member>
   </compound>
   <compound refid="classendstone_1_1LevelEvent" kind="class"><name>endstone::LevelEvent</name>
@@ -1225,15 +1225,16 @@
     <member refid="classendstone_1_1ListTag_1a1218651526e2c3820c23378ea2824990" kind="friend"><name>operator!=</name></member>
   </compound>
   <compound refid="classendstone_1_1Location" kind="class"><name>endstone::Location</name>
-    <member refid="classendstone_1_1Location_1acaf254c9147c8657abe7df69d946456f" kind="variable"><name>dimension_</name></member>
+    <member refid="classendstone_1_1Location_1a420a920137d9b550b89b3e0fbc2bdf45" kind="variable"><name>dimension_</name></member>
     <member refid="classendstone_1_1Location_1addf87fd8f00d5d8d78932106625bd10d" kind="variable"><name>x_</name></member>
     <member refid="classendstone_1_1Location_1a8512a96a57f3199098960a66b853ce8f" kind="variable"><name>y_</name></member>
     <member refid="classendstone_1_1Location_1aaa5166e515957652d91610715bbcccde" kind="variable"><name>z_</name></member>
     <member refid="classendstone_1_1Location_1a37ad0c40bff7253e01685337daab888d" kind="variable"><name>pitch_</name></member>
     <member refid="classendstone_1_1Location_1ab03975ca7b7bd6374bb8c461d753682c" kind="variable"><name>yaw_</name></member>
-    <member refid="classendstone_1_1Location_1afe169382a1f41e8d5a84b6da63a4e72a" kind="function"><name>Location</name></member>
-    <member refid="classendstone_1_1Location_1a086a7eaea1e45d5753f844ec422c6206" kind="function"><name>setDimension</name></member>
-    <member refid="classendstone_1_1Location_1ad3f236e56d9680feab68e25e7ae67e8a" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1Location_1a6fc70d283d07e1ed7e928a607cee83b0" kind="function"><name>Location</name></member>
+    <member refid="classendstone_1_1Location_1aa92456d1b2f74783b6d0e8df1470822e" kind="function"><name>setDimension</name></member>
+    <member refid="classendstone_1_1Location_1a653e0a6c08b5f87def96e83387e69cb4" kind="function"><name>isDimensionLoaded</name></member>
+    <member refid="classendstone_1_1Location_1a72c84a3103df280a6aa8d0c7be3011b9" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Location_1a8854bf92ad004cab6557d0249547c2d1" kind="function"><name>getBlock</name></member>
     <member refid="classendstone_1_1Location_1a5ba25937640328506266b859ef860a64" kind="function"><name>setX</name></member>
     <member refid="classendstone_1_1Location_1a27bde48c3a633d40874d32745834a69f" kind="function"><name>getX</name></member>
@@ -1399,8 +1400,8 @@
     <member refid="classendstone_1_1MapView_1a730857d1da98ce90d93e6ef1da89af2d" kind="function"><name>getCenterZ</name></member>
     <member refid="classendstone_1_1MapView_1a909106f650cd8d8755bca25a7b5c76aa" kind="function"><name>setCenterX</name></member>
     <member refid="classendstone_1_1MapView_1ae4875770b34a02497ccdcc081e3d71ec" kind="function"><name>setCenterZ</name></member>
-    <member refid="classendstone_1_1MapView_1ab739c4252289cfd9ca7436a537cf62d9" kind="function"><name>getDimension</name></member>
-    <member refid="classendstone_1_1MapView_1a0ff3209db49eb4585652c8ca104cf7c6" kind="function"><name>setDimension</name></member>
+    <member refid="classendstone_1_1MapView_1ab2001972badba74404636dc2379785be" kind="function"><name>getDimension</name></member>
+    <member refid="classendstone_1_1MapView_1aba37705e57a5d2ce11f5c2c74ed11e02" kind="function"><name>setDimension</name></member>
     <member refid="classendstone_1_1MapView_1a91a42244a4f6e209e3d80fd2d1343bda" kind="function"><name>getRenderers</name></member>
     <member refid="classendstone_1_1MapView_1a759c2ca352b140a77f6aec185c1f2561" kind="function"><name>addRenderer</name></member>
     <member refid="classendstone_1_1MapView_1a778c94e5095993dd7c5895d7f8c24eee" kind="function"><name>removeRenderer</name></member>
@@ -1508,7 +1509,7 @@
     <member refid="classendstone_1_1Objective_1aef9a2e958f08540ef6c2f0c8bfc6663d" kind="function"><name>setDisplayName</name></member>
     <member refid="classendstone_1_1Objective_1ae125ae418556b2c6842c79b2b5de6690" kind="function"><name>getCriteria</name></member>
     <member refid="classendstone_1_1Objective_1abfd716f0de3c85f04700f06f4eb48a9a" kind="function"><name>isModifiable</name></member>
-    <member refid="classendstone_1_1Objective_1ada9df9db7d4dab1a2a129891a58822b9" kind="function"><name>getScoreboard</name></member>
+    <member refid="classendstone_1_1Objective_1ac0a87d4a97e83adbb4f48ff0101d3c12" kind="function"><name>getScoreboard</name></member>
     <member refid="classendstone_1_1Objective_1aa121126c45b531b856e831ad2aa77722" kind="function"><name>unregister</name></member>
     <member refid="classendstone_1_1Objective_1afdcfd70f9cbfa5034cccdc374388208b" kind="function"><name>isDisplayed</name></member>
     <member refid="classendstone_1_1Objective_1a9b750f03e9ddd5a2b37816cefc594950" kind="function"><name>getDisplaySlot</name></member>
@@ -1663,8 +1664,8 @@
     <member refid="classendstone_1_1Player_1a36fe0a887b27ac602c0392cc0154001b" kind="function"><name>setFlySpeed</name></member>
     <member refid="classendstone_1_1Player_1af8f804891833ccea4e124df9390557b6" kind="function"><name>getWalkSpeed</name></member>
     <member refid="classendstone_1_1Player_1ae06900ef1cc1453b40f6af3c8c22a28f" kind="function"><name>setWalkSpeed</name></member>
-    <member refid="classendstone_1_1Player_1ae04868c49c3dc7236adea90083ab7351" kind="function"><name>getScoreboard</name></member>
-    <member refid="classendstone_1_1Player_1a90d8066d7e5715f245ab270bac8cb3ce" kind="function"><name>setScoreboard</name></member>
+    <member refid="classendstone_1_1Player_1ab1f6c949d1ddb348d2159002982e6e2a" kind="function"><name>getScoreboard</name></member>
+    <member refid="classendstone_1_1Player_1ac54199015d9167cac75c165bccd67306" kind="function"><name>setScoreboard</name></member>
     <member refid="classendstone_1_1Player_1a57b35a3e8772c746590f3331bd41fab2" kind="function"><name>sendPopup</name></member>
     <member refid="classendstone_1_1Player_1ace6a01c98934469d0d7a1d3c61f444be" kind="function"><name>sendTip</name></member>
     <member refid="classendstone_1_1Player_1a2558a7cac1d76547e05eee61db8cc1ea" kind="function"><name>sendToast</name></member>
@@ -1754,12 +1755,12 @@
     <member refid="classendstone_1_1PlayerDeathEvent_1a6a243db2fbf5bdcb6163b39b151338a5" kind="function"><name>setDeathMessage</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerDimensionChangeEvent" kind="class"><name>endstone::PlayerDimensionChangeEvent</name>
-    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1a8ccd365034bf854e02777b79f4b00312" kind="variable"><name>from_</name></member>
-    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1af8722bb0c87b4df64a92628c134d7657" kind="variable"><name>to_</name></member>
+    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1abf1d0cc7489995e03c311ed41d44f17b" kind="variable"><name>from_</name></member>
+    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1a460e899d5f8b22ff38810bfab1d4bafc" kind="variable"><name>to_</name></member>
     <member refid="classendstone_1_1PlayerDimensionChangeEvent_1af8ebc15049381181867a6a0bd2db3668" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1aca862ce9713f483abbb1a0b6150b3373" kind="function"><name>PlayerDimensionChangeEvent</name></member>
-    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1a9fe866587b790b24d5b811b70a2e9d19" kind="function"><name>getFrom</name></member>
-    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1a6fc95e56eba0598121273b95006ead5a" kind="function"><name>getTo</name></member>
+    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1afb6d0a5e95d2175b0c213ad75b85be4b" kind="function"><name>PlayerDimensionChangeEvent</name></member>
+    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1a7c42e2f01a5d1dbd88bdc16be716be1d" kind="function"><name>getFrom</name></member>
+    <member refid="classendstone_1_1PlayerDimensionChangeEvent_1a5c99a7afe04b9dcd961b5d3ef5ae2a37" kind="function"><name>getTo</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerDropItemEvent" kind="class"><name>endstone::PlayerDropItemEvent</name>
     <member refid="classendstone_1_1PlayerDropItemEvent_1aa96b55c52eff51ed96cd0bf4d989efb8" kind="variable"><name>drop_</name></member>
@@ -2137,14 +2138,14 @@
   </compound>
   <compound refid="classendstone_1_1Scheduler" kind="class"><name>endstone::Scheduler</name>
     <member refid="classendstone_1_1Scheduler_1a869448c7e94100977f5c3026c6a16a45" kind="function"><name>~Scheduler</name></member>
-    <member refid="classendstone_1_1Scheduler_1a9f4787f0c3bcbd771935a8a58fb40198" kind="function"><name>runTask</name></member>
-    <member refid="classendstone_1_1Scheduler_1a756a006b06a7ceca85281bf4b1928631" kind="function"><name>runTaskLater</name></member>
-    <member refid="classendstone_1_1Scheduler_1a5e51e79411db6d37584d8ef311c34d16" kind="function"><name>runTaskTimer</name></member>
-    <member refid="classendstone_1_1Scheduler_1a00bc012bc77248bfe0334f0e7b3020a2" kind="function"><name>runTaskAsync</name></member>
-    <member refid="classendstone_1_1Scheduler_1aa025f22de368fa7a952d874e6c47af6e" kind="function"><name>runTaskLaterAsync</name></member>
-    <member refid="classendstone_1_1Scheduler_1ace8829c467271bbf23c72ebfb821aca2" kind="function"><name>runTaskTimerAsync</name></member>
+    <member refid="classendstone_1_1Scheduler_1a985d7cca21eb25ffd9bb9bd8770f05b8" kind="function"><name>runTask</name></member>
+    <member refid="classendstone_1_1Scheduler_1a9fcecda4906377892d2d9385ac94f9d9" kind="function"><name>runTaskLater</name></member>
+    <member refid="classendstone_1_1Scheduler_1a44a9330c473b41785c1b74376240e9a1" kind="function"><name>runTaskTimer</name></member>
+    <member refid="classendstone_1_1Scheduler_1a36aa62f4762b66dd37b3cfaec10c3c2c" kind="function"><name>runTaskAsync</name></member>
+    <member refid="classendstone_1_1Scheduler_1a606978639e44424a69bbd72d9f9c1927" kind="function"><name>runTaskLaterAsync</name></member>
+    <member refid="classendstone_1_1Scheduler_1a69ad830a837a091af6e886ec8055d3b5" kind="function"><name>runTaskTimerAsync</name></member>
     <member refid="classendstone_1_1Scheduler_1ae1d4003f6f8035f2679b91c09441d53a" kind="function"><name>cancelTask</name></member>
-    <member refid="classendstone_1_1Scheduler_1aff8ea940f0038a278a0d5f230280398c" kind="function"><name>cancelTasks</name></member>
+    <member refid="classendstone_1_1Scheduler_1ae802226b114b9e4163d1d141742a90ae" kind="function"><name>cancelTasks</name></member>
     <member refid="classendstone_1_1Scheduler_1a8b427434811562ba2b4a49f1bd2e3e82" kind="function"><name>isRunning</name></member>
     <member refid="classendstone_1_1Scheduler_1ae47c4d2e864c797a41d33be6982e9a43" kind="function"><name>isQueued</name></member>
     <member refid="classendstone_1_1Scheduler_1aa30da82aecc8a532d2350832614dcb54" kind="function"><name>getPendingTasks</name></member>
@@ -2156,7 +2157,7 @@
     <member refid="classendstone_1_1Score_1af1f7bffee5b2dc2919d9c12e12ba36fe" kind="function"><name>setValue</name></member>
     <member refid="classendstone_1_1Score_1a1bdd66c862ca7134a12b4abbcc81c52e" kind="function"><name>isScoreSet</name></member>
     <member refid="classendstone_1_1Score_1a15ddb09b97449ea2805cc1b68ad1231a" kind="function"><name>getObjective</name></member>
-    <member refid="classendstone_1_1Score_1a3501e51b79e4d696e4d2513752d9967d" kind="function"><name>getScoreboard</name></member>
+    <member refid="classendstone_1_1Score_1a3420f791278f66fd5977d9bcd64a580b" kind="function"><name>getScoreboard</name></member>
   </compound>
   <compound refid="classendstone_1_1Scoreboard" kind="class"><name>endstone::Scoreboard</name>
     <member refid="classendstone_1_1Scoreboard_1a3353d465636fad59aab0c4656f80ff37" kind="function"><name>~Scoreboard</name></member>
@@ -2217,8 +2218,8 @@
     <member refid="classendstone_1_1Server_1a049a25c58efc38008bb38eebd4e885d4" kind="function"><name>broadcastMessage</name></member>
     <member refid="classendstone_1_1Server_1a1a2968bddfbf66a9421477b42219799e" kind="function"><name>isPrimaryThread</name></member>
     <member refid="classendstone_1_1Server_1a889e988b65a8e60440b2ac4ac668a2e3" kind="function"><name>getItemFactory</name></member>
-    <member refid="classendstone_1_1Server_1a1017e6993532d46e06eb80871d3e0053" kind="function"><name>getScoreboard</name></member>
-    <member refid="classendstone_1_1Server_1a6bff7fa11f6c5256df465cc74aab51e9" kind="function"><name>createScoreboard</name></member>
+    <member refid="classendstone_1_1Server_1a3326599925a9f42da3edc28a9df6601b" kind="function"><name>getScoreboard</name></member>
+    <member refid="classendstone_1_1Server_1af3830307c60cf17ae0f31c259d17074f" kind="function"><name>createScoreboard</name></member>
     <member refid="classendstone_1_1Server_1a2a9e4988b27ff1cfa65df290a8d61c7c" kind="function"><name>getCurrentMillisecondsPerTick</name></member>
     <member refid="classendstone_1_1Server_1a63e3ffb84311f233e965144501ceb195" kind="function"><name>getAverageMillisecondsPerTick</name></member>
     <member refid="classendstone_1_1Server_1a3b94b752dcf483b607c247ff335a0deb" kind="function"><name>getCurrentTicksPerSecond</name></member>
@@ -2236,7 +2237,7 @@
     <member refid="classendstone_1_1Server_1ae16c450a5fc1dd5811e954def0a8549d" kind="function"><name>_getRegistry</name></member>
     <member refid="classendstone_1_1Server_1a5afd27cac570725b6a4ada9cdde6e3f5" kind="function"><name>getRegistry</name></member>
     <member refid="classendstone_1_1Server_1a72a03111c8b66f63f7e6dd179f4eee7a" kind="function"><name>getMap</name></member>
-    <member refid="classendstone_1_1Server_1a1ac5ad03766376b08d1105fe9e7b847e" kind="function"><name>createMap</name></member>
+    <member refid="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" kind="function"><name>createMap</name></member>
   </compound>
   <compound refid="classendstone_1_1ServerCommandEvent" kind="class"><name>endstone::ServerCommandEvent</name>
     <member refid="classendstone_1_1ServerCommandEvent_1a7cffd99adc29d5cbf698c13bbffaaa4a" kind="variable"><name>sender_</name></member>
@@ -2301,12 +2302,12 @@
   </compound>
   <compound refid="classendstone_1_1ServiceManager" kind="class"><name>endstone::ServiceManager</name>
     <member refid="classendstone_1_1ServiceManager_1abbb8cc4e6fb216c72faeba297e006eb7" kind="function"><name>~ServiceManager</name></member>
-    <member refid="classendstone_1_1ServiceManager_1a8fbe97b8dcbc297e6386f0e6c1c6e3f6" kind="function"><name>registerService</name></member>
-    <member refid="classendstone_1_1ServiceManager_1af62f98b2abdd3fa261d372dd10b5d831" kind="function"><name>unregisterAll</name></member>
-    <member refid="classendstone_1_1ServiceManager_1ad6e9b9f07037a0fa971697bf9de486ec" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1ServiceManager_1aa8f39bf20330d57e8d3d242645ef5109" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1ServiceManager_1a329a71e32b64af8ed4df189f3976739f" kind="function"><name>get</name></member>
-    <member refid="classendstone_1_1ServiceManager_1ac2fcb33a1d0fc89902100b7244fa55b0" kind="function"><name>load</name></member>
+    <member refid="classendstone_1_1ServiceManager_1a8ec4318f1a4d6f4757f8d51655fab826" kind="function"><name>registerService</name></member>
+    <member refid="classendstone_1_1ServiceManager_1a077bee637a8bbcc05bcd8f611670bc22" kind="function"><name>unregisterAll</name></member>
+    <member refid="classendstone_1_1ServiceManager_1a0a2d7123f88265cb7dc05cf2f1ac2687" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1ServiceManager_1a5520f82d237cf4bae8ba97bdaa63f037" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1ServiceManager_1a0fdf2bb43656c95b59cda365f188adb8" kind="function"><name>get</name></member>
+    <member refid="classendstone_1_1ServiceManager_1a6bbf7c90809c4b037f810cca50c4d17c" kind="function"><name>load</name></member>
   </compound>
   <compound refid="classendstone_1_1Skin" kind="class"><name>endstone::Skin</name>
     <member refid="classendstone_1_1Skin_1a273ae02704f5c5092c71515347ced54a" kind="variable"><name>id_</name></member>
@@ -2403,7 +2404,7 @@
   <compound refid="classendstone_1_1Task" kind="class"><name>endstone::Task</name>
     <member refid="classendstone_1_1Task_1ae40a9449683399a480b757911fb30ef4" kind="function"><name>~Task</name></member>
     <member refid="classendstone_1_1Task_1ab08c9a5deee528abf87f8e827c420e30" kind="function"><name>getTaskId</name></member>
-    <member refid="classendstone_1_1Task_1a2e9cdffd945930487342851df0a54b06" kind="function"><name>getOwner</name></member>
+    <member refid="classendstone_1_1Task_1ad33ea1a41ec6c0b106dbde6eda702681" kind="function"><name>getOwner</name></member>
     <member refid="classendstone_1_1Task_1ad091016fe3fae7796852709bade2c079" kind="function"><name>isSync</name></member>
     <member refid="classendstone_1_1Task_1ab758d7bc88367c07f090b758496daada" kind="function"><name>isCancelled</name></member>
     <member refid="classendstone_1_1Task_1a3455812d65cf5c8f173e5cf5ab8a1fd0" kind="function"><name>cancel</name></member>

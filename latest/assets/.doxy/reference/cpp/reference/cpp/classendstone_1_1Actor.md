@@ -117,7 +117,7 @@ Inherited by the following classes: [endstone::Item](classendstone_1_1Item.md), 
 | virtual bool | [**addScoreboardTag**](#function-addscoreboardtag) (std::string tag) const = 0<br>_Adds a tag to this actor._  |
 | virtual [**Item**](classendstone_1_1Item.md) \* | [**asItem**](#function-asitem) () const = 0<br>_Gets an_ [_**Actor**_](classendstone_1_1Actor.md) _as_[_**Item**_](classendstone_1_1Item.md) _._ |
 | virtual [**Mob**](classendstone_1_1Mob.md) \* | [**asMob**](#function-asmob) () const = 0<br>_Gets an_ [_**Actor**_](classendstone_1_1Actor.md) _as_[_**Mob**_](classendstone_1_1Mob.md) _._ |
-| virtual [**Dimension**](classendstone_1_1Dimension.md) & | [**getDimension**](#function-getdimension) () const = 0<br> |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const = 0<br> |
 | virtual std::int64\_t | [**getId**](#function-getid) () const = 0<br>_Returns a unique id for this actor._  |
 | virtual [**Level**](classendstone_1_1Level.md) & | [**getLevel**](#function-getlevel) () const = 0<br> |
 | virtual [**Location**](classendstone_1_1Location.md) | [**getLocation**](#function-getlocation) () const = 0<br> |
@@ -389,7 +389,7 @@ virtual Mob * endstone::Actor::asMob () const = 0
 ### function getDimension 
 
 ```C++
-virtual Dimension & endstone::Actor::getDimension () const = 0
+virtual NotNull < Dimension > endstone::Actor::getDimension () const = 0
 ```
 
 
@@ -1058,6 +1058,13 @@ Teleports this actor to the given location.
 
 
 * `location` New location to teleport this actor to 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the location has no dimension 
 
 
 

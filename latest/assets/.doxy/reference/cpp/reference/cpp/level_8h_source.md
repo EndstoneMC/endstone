@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "endstone/actor/actor.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -45,9 +46,9 @@ public:
 
     virtual void setTime(int time) = 0;
 
-    [[nodiscard]] virtual std::vector<Dimension *> getDimensions() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Dimension>> getDimensions() const = 0;
 
-    [[nodiscard]] virtual Dimension *getDimension(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Dimension> getDimension(std::string name) const = 0;
 
     [[nodiscard]] virtual std::int64_t getSeed() const = 0;
 };

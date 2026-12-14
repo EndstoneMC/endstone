@@ -14,6 +14,8 @@
 * `#include <format>`
 * `#include <memory>`
 * `#include <numbers>`
+* `#include <optional>`
+* `#include "endstone/util/pointers.h"`
 * `#include "endstone/util/result.h"`
 * `#include "endstone/util/vector.h"`
 

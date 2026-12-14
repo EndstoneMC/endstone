@@ -27,6 +27,7 @@
 #include <format>
 
 #include "endstone/actor/actor.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -40,7 +41,7 @@ public:
 
     [[nodiscard]] virtual Level &getLevel() const = 0;
 
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 };
 
 }  // namespace endstone

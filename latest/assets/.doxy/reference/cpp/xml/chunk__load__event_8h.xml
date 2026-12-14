@@ -19,6 +19,8 @@
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
       </node>
       <node id="78">
         <label>endstone/actor/mob.h</label>
@@ -29,9 +31,9 @@
       <node id="60">
         <label>endstone/ban/ban_entry.h</label>
         <link refid="ban__entry_8h_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -41,9 +43,9 @@
       <node id="59">
         <label>endstone/ban/ban_list.h</label>
         <link refid="ban__list_8h_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -64,12 +66,12 @@
         <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="57">
+      <node id="58">
         <label>endstone/ban/ip_ban_list.h</label>
         <link refid="ip__ban__list_8h_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -83,7 +85,7 @@
       <node id="63">
         <label>endstone/ban/player_ban_entry.h</label>
         <link refid="player__ban__entry_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -97,9 +99,9 @@
       <node id="62">
         <label>endstone/ban/player_ban_list.h</label>
         <link refid="player__ban__list_8h_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -110,7 +112,7 @@
         <childnode refid="63" relation="include">
         </childnode>
       </node>
-      <node id="39">
+      <node id="40">
         <label>endstone/block/block.h</label>
         <link refid="block_8h_source"/>
         <childnode refid="13" relation="include">
@@ -119,16 +121,18 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
         <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="40">
+      <node id="41">
         <label>endstone/block/block_data.h</label>
         <link refid="block__data_8h_source"/>
         <childnode refid="9" relation="include">
@@ -137,16 +141,16 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
-      <node id="46">
+      <node id="47">
         <label>endstone/block/block_face.h</label>
         <link refid="block__face_8h_source"/>
       </node>
@@ -200,24 +204,24 @@
         <childnode refid="19" relation="include">
         </childnode>
       </node>
-      <node id="50">
+      <node id="51">
         <label>detail.h</label>
         <link refid="detail_8h_source"/>
-        <childnode refid="51" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
       </node>
       <node id="110">
         <label>endstone/enchantments/enchantment.h</label>
         <link refid="enchantment_8h_source"/>
-        <childnode refid="49" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -249,7 +253,9 @@
         <link refid="dimension__event_8h_source"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
       <node id="4">
@@ -265,7 +271,7 @@
         <link refid="action__form_8h_source"/>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -291,7 +297,7 @@
         <link refid="button_8h_source"/>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -303,7 +309,7 @@
       <node id="81">
         <label>endstone/form/controls/divider.h</label>
         <link refid="divider_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -315,7 +321,7 @@
       <node id="87">
         <label>endstone/form/controls/dropdown.h</label>
         <link refid="dropdown_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -329,7 +335,7 @@
       <node id="82">
         <label>endstone/form/controls/header.h</label>
         <link refid="header_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -341,7 +347,7 @@
       <node id="83">
         <label>endstone/form/controls/label.h</label>
         <link refid="label_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -353,7 +359,7 @@
       <node id="88">
         <label>endstone/form/controls/slider.h</label>
         <link refid="slider_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -371,7 +377,7 @@
       <node id="90">
         <label>endstone/form/controls/text_input.h</label>
         <link refid="text__input_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -383,7 +389,7 @@
       <node id="91">
         <label>endstone/form/controls/toggle.h</label>
         <link refid="toggle_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -417,7 +423,7 @@
         <link refid="modal__form_8h_source"/>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -450,7 +456,7 @@
         <label>endstone/game_mode.h</label>
         <link refid="game__mode_8h_source"/>
       </node>
-      <node id="54">
+      <node id="55">
         <label>identifier.h</label>
         <link refid="identifier_8h_source"/>
         <childnode refid="13" relation="include">
@@ -459,19 +465,19 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
       <node id="94">
         <label>endstone/inventory/inventory.h</label>
         <link refid="inventory_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -480,7 +486,7 @@
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="47">
+      <node id="48">
         <label>endstone/inventory/item_stack.h</label>
         <link refid="item__stack_8h_source"/>
         <childnode refid="13" relation="include">
@@ -493,17 +499,17 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="109" relation="include">
         </childnode>
         <childnode refid="111" relation="include">
         </childnode>
       </node>
-      <node id="48">
+      <node id="49">
         <label>endstone/inventory/item_type.h</label>
         <link refid="item__type_8h_source"/>
-        <childnode refid="49" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
       <node id="109">
@@ -511,13 +517,13 @@
         <link refid="item__meta_8h_source"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -527,7 +533,7 @@
       <node id="93">
         <label>endstone/inventory/player_inventory.h</label>
         <link refid="player__inventory_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="94" relation="include">
         </childnode>
@@ -559,8 +565,10 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
       </node>
-      <node id="38">
+      <node id="39">
         <label>endstone/level/dimension.h</label>
         <link refid="dimension_8h_source"/>
         <childnode refid="13" relation="include">
@@ -571,9 +579,9 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="119" relation="include">
         </childnode>
@@ -593,6 +601,8 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
       </node>
       <node id="33">
         <label>endstone/level/location.h</label>
@@ -605,9 +615,13 @@
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
         <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
       </node>
       <node id="70">
@@ -621,7 +635,7 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
@@ -675,6 +689,8 @@
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
       </node>
       <node id="16">
         <label>endstone/message.h</label>
@@ -691,7 +707,7 @@
       <node id="113">
         <label>endstone/nbt/array.h</label>
         <link refid="array_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -707,7 +723,7 @@
       <node id="115">
         <label>endstone/nbt/compound.h</label>
         <link refid="compound_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -725,7 +741,7 @@
       <node id="117">
         <label>endstone/nbt/list.h</label>
         <link refid="list_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -755,7 +771,7 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
@@ -773,7 +789,7 @@
         </childnode>
         <childnode refid="118" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
       <node id="114">
@@ -785,7 +801,7 @@
       <node id="118">
         <label>endstone/nbt/value.h</label>
         <link refid="value_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -843,13 +859,13 @@
       <node id="77">
         <label>endstone/player.h</label>
         <link refid="player_8h_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
@@ -881,14 +897,10 @@
       <node id="107">
         <label>endstone/plugin/service.h</label>
         <link refid="service_8h_source"/>
-        <childnode refid="10" relation="include">
-        </childnode>
       </node>
       <node id="106">
         <label>endstone/plugin/service_manager.h</label>
         <link refid="service__manager_8h_source"/>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
@@ -897,12 +909,14 @@
         </childnode>
         <childnode refid="108" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
       </node>
       <node id="108">
         <label>endstone/plugin/service_priority.h</label>
         <link refid="service__priority_8h_source"/>
       </node>
-      <node id="49">
+      <node id="50">
         <label>endstone/registry.h</label>
         <link refid="registry_8h_source"/>
         <childnode refid="25" relation="include">
@@ -915,11 +929,11 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
@@ -941,13 +955,15 @@
         <link refid="objective_8h_source"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="101" relation="include">
         </childnode>
         <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
@@ -966,6 +982,8 @@
         <label>endstone/scoreboard/score.h</label>
         <link refid="score_8h_source"/>
         <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
@@ -989,6 +1007,8 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
         <childnode refid="97" relation="include">
         </childnode>
         <childnode refid="99" relation="include">
@@ -1000,10 +1020,10 @@
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="55">
+      <node id="56">
         <label>server.h</label>
         <link refid="server_8h_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
@@ -1015,17 +1035,17 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
         <childnode refid="62" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
@@ -1053,7 +1073,7 @@
       <node id="104">
         <label>endstone/skin.h</label>
         <link refid="skin_8h_source"/>
-        <childnode refid="58" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -1068,26 +1088,26 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="42">
+      <node id="43">
         <label>endstone/util/format.h</label>
         <link refid="format_8h_source"/>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
       <node id="76">
         <label>endstone/util/image.h</label>
         <link refid="image_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -1149,23 +1169,23 @@
       <node id="64">
         <label>endstone/util/uuid.h</label>
         <link refid="uuid_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="36">
+      <node id="37">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
@@ -1174,14 +1194,14 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="45">
+      <node id="46">
         <label>endstone/variant.h</label>
         <link refid="variant_8h_source"/>
       </node>
-      <node id="37">
+      <node id="38">
         <label>algorithm</label>
       </node>
-      <node id="56">
+      <node id="57">
         <label>chrono</label>
       </node>
       <node id="34">
@@ -1199,13 +1219,13 @@
       <node id="9">
         <label>cstdint</label>
       </node>
-      <node id="51">
+      <node id="52">
         <label>cstring</label>
       </node>
-      <node id="52">
+      <node id="53">
         <label>dlfcn.h</label>
       </node>
-      <node id="53">
+      <node id="54">
         <label>endstone/version.h</label>
       </node>
       <node id="13">
@@ -1214,7 +1234,7 @@
       <node id="27">
         <label>functional</label>
       </node>
-      <node id="43">
+      <node id="44">
         <label>iterator</label>
       </node>
       <node id="116">
@@ -1229,7 +1249,7 @@
       <node id="35">
         <label>numbers</label>
       </node>
-      <node id="58">
+      <node id="36">
         <label>optional</label>
       </node>
       <node id="112">
@@ -1241,13 +1261,13 @@
       <node id="7">
         <label>string</label>
       </node>
-      <node id="44">
+      <node id="45">
         <label>string_view</label>
       </node>
       <node id="28">
         <label>type_traits</label>
       </node>
-      <node id="41">
+      <node id="42">
         <label>unordered_map</label>
       </node>
       <node id="20">

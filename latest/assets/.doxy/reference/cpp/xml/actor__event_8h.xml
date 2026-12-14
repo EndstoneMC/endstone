@@ -27,6 +27,8 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
       </node>
       <node id="23">
         <label>endstone/check.h</label>
@@ -57,10 +59,10 @@
         <link refid="actor__event_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
-      <node id="33">
+      <node id="34">
         <label>endstone/event/event.h</label>
         <link refid="event_8h_source"/>
         <childnode refid="24" relation="include">
@@ -89,9 +91,13 @@
         </childnode>
         <childnode refid="30" relation="include">
         </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -178,10 +184,10 @@
         <childnode refid="27" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="32">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
@@ -190,7 +196,7 @@
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="33">
         <label>algorithm</label>
       </node>
       <node id="29">
@@ -222,6 +228,9 @@
       </node>
       <node id="30">
         <label>numbers</label>
+      </node>
+      <node id="31">
+        <label>optional</label>
       </node>
       <node id="24">
         <label>stdexcept</label>

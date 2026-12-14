@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="31" column="13"/>
+        <location file="include/endstone/level/level.h" line="32" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Level_1aa55eace2debac6499fd261db27a260bf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="38" column="26"/>
+        <location file="include/endstone/level/level.h" line="39" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Level_1a6eac0b57be7148b605cbe9961261a833" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> * &gt;</type>
@@ -52,7 +52,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="45" column="26"/>
+        <location file="include/endstone/level/level.h" line="46" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Level_1a2a0a6904b53c1d0952c6bdcfce91d0cd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="52" column="18"/>
+        <location file="include/endstone/level/level.h" line="53" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Level_1a52d11546e286762d10b7c2a523fd2dd7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -99,11 +99,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="59" column="18"/>
+        <location file="include/endstone/level/level.h" line="60" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Level_1ac4329b1323d1e61be61c1efeb4e8ecd9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Dimension * &gt; endstone::Level::getDimensions</definition>
+      <memberdef kind="function" id="classendstone_1_1Level_1aad771f893a562f8af11262b48f14b1b5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Dimension &gt; &gt; endstone::Level::getDimensions</definition>
         <argsstring>() const =0</argsstring>
         <name>getDimensions</name>
         <qualifiedname>endstone::Level::getDimensions</qualifiedname>
@@ -117,11 +117,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="66" column="26"/>
+        <location file="include/endstone/level/level.h" line="67" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Level_1ad688e6ab223f171816d8ed7956075c7e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> *</type>
-        <definition>virtual Dimension * endstone::Level::getDimension</definition>
+      <memberdef kind="function" id="classendstone_1_1Level_1a165d375361a0a97f9d2f2e8d819233f6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Dimension &gt; endstone::Level::getDimension</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>getDimension</name>
         <qualifiedname>endstone::Level::getDimension</qualifiedname>
@@ -142,13 +142,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> with the given name, or nullptr if none exists </para>
+<simplesect kind="return"><para>The <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> with the given name, or an empty handle if none exists </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="75" column="24"/>
+        <location file="include/endstone/level/level.h" line="76" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Level_1a353a8752c7825d35373287ede5e4019a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::int64_t</type>
@@ -166,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/level.h" line="82" column="27"/>
+        <location file="include/endstone/level/level.h" line="83" column="27"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -174,11 +174,11 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/level/level.h" line="29" column="1" bodyfile="include/endstone/level/level.h" bodystart="29" bodyend="83"/>
+    <location file="include/endstone/level/level.h" line="30" column="1" bodyfile="include/endstone/level/level.h" bodystart="30" bodyend="84"/>
     <listofallmembers>
       <member refid="classendstone_1_1Level_1a6eac0b57be7148b605cbe9961261a833" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getActors</name></member>
-      <member refid="classendstone_1_1Level_1ad688e6ab223f171816d8ed7956075c7e" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getDimension</name></member>
-      <member refid="classendstone_1_1Level_1ac4329b1323d1e61be61c1efeb4e8ecd9" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getDimensions</name></member>
+      <member refid="classendstone_1_1Level_1a165d375361a0a97f9d2f2e8d819233f6" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getDimension</name></member>
+      <member refid="classendstone_1_1Level_1aad771f893a562f8af11262b48f14b1b5" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getDimensions</name></member>
       <member refid="classendstone_1_1Level_1aa55eace2debac6499fd261db27a260bf" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getName</name></member>
       <member refid="classendstone_1_1Level_1a353a8752c7825d35373287ede5e4019a" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getSeed</name></member>
       <member refid="classendstone_1_1Level_1a2a0a6904b53c1d0952c6bdcfce91d0cd" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getTime</name></member>

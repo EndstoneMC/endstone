@@ -17,7 +17,7 @@
 Inherits the following classes: std::enable_shared_from_this< Object >
 
 
-Inherited by the following classes: [endstone::MapView](classendstone_1_1MapView.md),  [endstone::Permissible](classendstone_1_1Permissible.md),  [endstone::Permission](classendstone_1_1Permission.md),  [endstone::PermissionAttachment](classendstone_1_1PermissionAttachment.md),  [endstone::Plugin](classendstone_1_1Plugin.md)
+Inherited by the following classes: [endstone::MapView](classendstone_1_1MapView.md),  [endstone::Permissible](classendstone_1_1Permissible.md),  [endstone::Permission](classendstone_1_1Permission.md),  [endstone::PermissionAttachment](classendstone_1_1PermissionAttachment.md),  [endstone::Plugin](classendstone_1_1Plugin.md),  [endstone::Scoreboard](classendstone_1_1Scoreboard.md)
 
 
 

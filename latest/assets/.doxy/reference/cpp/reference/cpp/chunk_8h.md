@@ -12,6 +12,7 @@
 
 * `#include <format>`
 * `#include "endstone/actor/actor.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

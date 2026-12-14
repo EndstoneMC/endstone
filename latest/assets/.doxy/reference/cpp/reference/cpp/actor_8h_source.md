@@ -31,6 +31,7 @@
 
 #include "endstone/command/command_sender.h"
 #include "endstone/level/location.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 class Item;
@@ -58,7 +59,7 @@ public:
 
     [[nodiscard]] virtual Level &getLevel() const = 0;
 
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 
     virtual void setRotation(float yaw, float pitch) = 0;
 

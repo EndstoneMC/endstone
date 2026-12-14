@@ -94,8 +94,8 @@ Inherited by the following classes: [endstone::ChunkEvent](classendstone_1_1Chun
 
 | Type | Name |
 | ---: | :--- |
-|   | [**DimensionEvent**](#function-dimensionevent) ([**Dimension**](classendstone_1_1Dimension.md) & dimension) <br> |
-|  [**Dimension**](classendstone_1_1Dimension.md) & | [**getDimension**](#function-getdimension) () const<br> |
+|   | [**DimensionEvent**](#function-dimensionevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & dimension) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & | [**getDimension**](#function-getdimension) () const<br> |
 
 
 ## Public Functions inherited from endstone::LevelEvent
@@ -211,7 +211,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::DimensionEvent::DimensionEvent (
-    Dimension & dimension
+    const NotNull < Dimension > & dimension
 ) 
 ```
 
@@ -225,7 +225,7 @@ inline explicit endstone::DimensionEvent::DimensionEvent (
 ### function getDimension 
 
 ```C++
-inline Dimension & endstone::DimensionEvent::getDimension () const
+inline const NotNull < Dimension > & endstone::DimensionEvent::getDimension () const
 ```
 
 

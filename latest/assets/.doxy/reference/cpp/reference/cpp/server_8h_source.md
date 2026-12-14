@@ -136,20 +136,20 @@ public:
 
     [[nodiscard]] virtual ItemFactory &getItemFactory() const = 0;
 
-    [[nodiscard]] virtual Scoreboard *getScoreboard() const = 0;
+    [[nodiscard]] virtual Nullable<Scoreboard> getScoreboard() const = 0;
 
-    [[nodiscard]] virtual std::shared_ptr<Scoreboard> createScoreboard() = 0;
+    [[nodiscard]] virtual NotNull<Scoreboard> createScoreboard() = 0;
 
-    virtual float getCurrentMillisecondsPerTick() = 0;
+    [[nodiscard]] virtual float getCurrentMillisecondsPerTick() = 0;
 
-    virtual float getAverageMillisecondsPerTick() = 0;
+    [[nodiscard]] virtual float getAverageMillisecondsPerTick() = 0;
 
-    virtual float getCurrentTicksPerSecond() = 0;
-    virtual float getAverageTicksPerSecond() = 0;
+    [[nodiscard]] virtual float getCurrentTicksPerSecond() = 0;
+    [[nodiscard]] virtual float getAverageTicksPerSecond() = 0;
 
-    virtual float getCurrentTickUsage() = 0;
+    [[nodiscard]] virtual float getCurrentTickUsage() = 0;
 
-    virtual float getAverageTickUsage() = 0;
+    [[nodiscard]] virtual float getAverageTickUsage() = 0;
 
     [[nodiscard]] virtual std::chrono::system_clock::time_point getStartTime() = 0;
 
@@ -184,7 +184,7 @@ public:
 
     [[nodiscard]] virtual Nullable<MapView> getMap(std::int64_t id) const = 0;
 
-    [[nodiscard]] virtual NotNull<MapView> createMap(const Dimension &dimension) const = 0;
+    [[nodiscard]] virtual NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const = 0;
 
     inline static const std::string BroadcastChannelAdmin = "endstone.broadcast.admin";
 

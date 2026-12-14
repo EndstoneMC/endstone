@@ -58,7 +58,7 @@ _Represents an objective on a scoreboard that can show scores specific to entrie
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the name of this_ [_**Objective**_](classendstone_1_1Objective.md) _._ |
 | virtual [**RenderType**](namespaceendstone.md#enum-rendertype) | [**getRenderType**](#function-getrendertype) () const = 0<br> |
 | virtual std::unique\_ptr&lt; [**Score**](classendstone_1_1Score.md) &gt; | [**getScore**](#function-getscore) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) const = 0<br>_Sets manner in which this objective will be rendered._  |
-| virtual [**Scoreboard**](classendstone_1_1Scoreboard.md) & | [**getScoreboard**](#function-getscoreboard) () const = 0<br>_Gets the scoreboard to which this objective is attached._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Scoreboard**](classendstone_1_1Scoreboard.md) &gt; | [**getScoreboard**](#function-getscoreboard) () const = 0<br>_Gets the scoreboard to which this objective is attached._  |
 | virtual std::optional&lt; [**ObjectiveSortOrder**](namespaceendstone.md#enum-objectivesortorder) &gt; | [**getSortOrder**](#function-getsortorder) () const = 0<br>_Gets the sort order for this objective._  |
 | virtual bool | [**isDisplayed**](#function-isdisplayed) () const = 0<br>_Gets if the objective is currently displayed in a slot._  |
 | virtual bool | [**isModifiable**](#function-ismodifiable) () const = 0<br>_Gets if the objective's scores can be modified directly by a plugin._  |
@@ -278,7 +278,7 @@ Gets an entry's [**Score**](classendstone_1_1Score.md) for this objective.
 
 _Gets the scoreboard to which this objective is attached._ 
 ```C++
-virtual Scoreboard & endstone::Objective::getScoreboard () const = 0
+virtual Nullable < Scoreboard > endstone::Objective::getScoreboard () const = 0
 ```
 
 
@@ -287,7 +287,7 @@ virtual Scoreboard & endstone::Objective::getScoreboard () const = 0
 
 **Returns:**
 
-Owning scoreboard 
+Owning scoreboard, or null if it has been unregistered 
 
 
 

@@ -1128,7 +1128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scheduler/task.h" line="23" column="1" bodyfile="include/endstone/scheduler/task.h" bodystart="23" bodyend="-1"/>
+        <location file="include/endstone/scheduler/task.h" line="24" column="1" bodyfile="include/endstone/scheduler/task.h" bodystart="24" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" prot="public" static="no">
         <type>std::variant&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *, <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> *, std::string &gt;</type>
@@ -1767,6 +1767,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/actor/actor.h" line="25" column="1"/>
+    <location file="include/endstone/actor/actor.h" line="26" column="1"/>
   </compounddef>
 </doxygen>
