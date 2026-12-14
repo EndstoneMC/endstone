@@ -45,7 +45,7 @@ namespace {
 void patchPacket(const StartGamePacket &packet)
 {
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    if (const auto *level = server.getEndstoneLevel(); level && !level->getHandle().isClientSideGenerationEnabled()) {
+    if (const auto level = server.getEndstoneLevel(); level && !level->getHandle().isClientSideGenerationEnabled()) {
         auto &pk = const_cast<StartGamePacket &>(packet);
         pk.payload.settings.setRandomSeed(0);
     }

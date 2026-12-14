@@ -42,7 +42,7 @@ void init_form(py::module_ &);
 void init_game_mode(py::module_ &);
 void init_inventory(py::module_ &, py::class_<ItemStack> &item_stack);
 void init_lang(py::module_ &);
-void init_level(py::module_ &, py::class_<Level> &level, py::class_<Dimension> &dimension,
+void init_level(py::module_ &, py::class_<Level, py::smart_holder> &level, py::class_<Dimension> &dimension,
                 py::class_<Location> &location);
 void init_logger(py::module_ &);
 void init_map(py::module_ &);
@@ -150,7 +150,7 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
         "can, thus, be retrieved without the player needing to be online.");
     auto player = py::class_<Player, Mob, OfflinePlayer, py::smart_holder>(m, "Player", "Represents a player.");
     auto item_stack = py::class_<ItemStack>(m_inventory, "ItemStack", "Represents a stack of items.");
-    auto level = py::class_<Level>(m_level, "Level");
+    auto level = py::class_<Level, py::smart_holder>(m_level, "Level");
     auto dimension = py::class_<Dimension>(m_level, "Dimension", "Represents a dimension within a Level.");
     auto vector = py::class_<Vector>(m_util, "Vector", "Represents a 3-dimensional vector.");
     auto location =
@@ -313,8 +313,7 @@ void init_server(py::class_<Server> &server)
             "get_registry",
             [](const Server &self, const py::type &t) -> py::object { return get_registry(self, t, RegistryTypes{}); },
             py::arg("type"), "Returns the registry for all the enchantments.")
-        .def_property_readonly("level", &Server::getLevel, py::return_value_policy::reference_internal,
-                               "Gets the server level.")
+        .def_property_readonly("level", &Server::getLevel, "Gets the server level.")
         .def_property_readonly("online_players", &Server::getOnlinePlayers, py::return_value_policy::reference_internal,
                                "Gets a list of all currently online players.")
         .def_property("max_players", &Server::getMaxPlayers, &Server::setMaxPlayers,

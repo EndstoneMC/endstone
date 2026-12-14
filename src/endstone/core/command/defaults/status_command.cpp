@@ -91,7 +91,7 @@ bool StatusCommand::execute(CommandSender &sender, const std::vector<std::string
     sender.sendMessage("{}Total memory: {}{:.2f} MB", ColorFormat::Gold, ColorFormat::Red,
                        os::committed_virtual_memory_size() / 1024.0F / 1024.0F);
 
-    auto *level = server.getLevel();
+    const auto level = server.getLevel();
     sender.sendMessage("{}Level \"{}\":", ColorFormat::Gold, level->getName());
     auto actors = server.getLevel()->getActors();
     for (const auto &dimension : server.getLevel()->getDimensions()) {

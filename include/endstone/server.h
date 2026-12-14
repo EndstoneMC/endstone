@@ -149,7 +149,7 @@ public:
      *
      * @return the server level
      */
-    [[nodiscard]] virtual Level *getLevel() const = 0;
+    [[nodiscard]] virtual Nullable<Level> getLevel() const = 0;
 
     /**
      * @brief Gets a list of all currently online players.

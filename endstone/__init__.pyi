@@ -164,7 +164,7 @@ class Server:
         """
 
     @property
-    def level(self) -> Level:
+    def level(self) -> Level | None:
         """
         Gets the server level.
         """

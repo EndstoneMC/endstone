@@ -24,7 +24,7 @@ Location create_location(Dimension &dimension, float x, float y, float z, float 
 }
 }  // namespace
 
-void init_level(py::module_ &m, py::class_<Level> &level, py::class_<Dimension> &dimension,
+void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level, py::class_<Dimension> &dimension,
                 py::class_<Location> &location)
 {
     py::class_<Chunk>(m, "Chunk", "Represents a chunk of blocks.")

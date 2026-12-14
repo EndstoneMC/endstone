@@ -76,7 +76,7 @@ void EndstoneMapView::setCenterZ(const int z)
 
 Dimension *EndstoneMapView::getDimension() const
 {
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     const auto dimension = level->getHandle().getDimension(getHandle().getDimensionId());
     if (!dimension.isSet()) {
         return nullptr;

@@ -34,7 +34,7 @@ std::string_view EndstoneDamageSource::getType() const
 
 Actor *EndstoneDamageSource::getActor() const
 {
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     if (const auto *actor = level->getHandle().fetchEntity(actor_id_, false); actor) {
         return &actor->getEndstoneActor();
     }
@@ -43,7 +43,7 @@ Actor *EndstoneDamageSource::getActor() const
 
 Actor *EndstoneDamageSource::getDamagingActor() const
 {
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     if (const auto *actor = level->getHandle().fetchEntity(damaging_actor_id_, false); actor) {
         return &actor->getEndstoneActor();
     }

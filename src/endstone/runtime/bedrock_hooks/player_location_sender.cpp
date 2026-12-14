@@ -173,9 +173,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
             return;
         }
         // Runs before PlayerListManager's handler, which drops the player's pairs and its player list entry.
-        auto &level =
-            static_cast<endstone::core::EndstoneLevel *>(endstone::core::EndstoneServer::getInstance().getLevel())
-                ->getHandle();
+        auto &level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel()->getHandle();
         on_gameplay_user_removed = level.getGameplayUserManager()->getGameplayUserRemovedConnector().connect(
             [&level](EntityContext &entity) {
                 if (!sent_positions_owner || !entity.hasComponent<PlayerComponent>()) {

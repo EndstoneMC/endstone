@@ -300,7 +300,7 @@ void EndstoneServer::setLevel(::Level &level)
     if (level_) {
         throw std::runtime_error("Level already initialized.");
     }
-    level_ = std::make_unique<EndstoneLevel>(level);
+    level_ = std::make_shared<EndstoneLevel>(level);
     scoreboard_ = std::make_unique<EndstoneScoreboard>(level.getScoreboard());
     command_map_->attach();
     metrics_ = std::make_unique<EndstoneMetrics>(*this);  // start metrics
@@ -621,14 +621,14 @@ EndstoneScheduler &EndstoneServer::getEndstoneScheduler() const
     return *scheduler_;
 }
 
-Level *EndstoneServer::getLevel() const
+Nullable<Level> EndstoneServer::getLevel() const
 {
-    return level_.get();
+    return level_;
 }
 
-EndstoneLevel *EndstoneServer::getEndstoneLevel() const
+Nullable<EndstoneLevel> EndstoneServer::getEndstoneLevel() const
 {
-    return level_.get();
+    return level_;
 }
 
 std::vector<Player *> EndstoneServer::getOnlinePlayers() const

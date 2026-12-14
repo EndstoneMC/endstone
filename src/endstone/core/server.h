@@ -97,8 +97,8 @@ public:
     [[nodiscard]] Scheduler &getScheduler() const override;
     [[nodiscard]] EndstoneScheduler &getEndstoneScheduler() const;
 
-    [[nodiscard]] Level *getLevel() const override;
-    [[nodiscard]] EndstoneLevel *getEndstoneLevel() const;
+    [[nodiscard]] Nullable<Level> getLevel() const override;
+    [[nodiscard]] Nullable<EndstoneLevel> getEndstoneLevel() const;
 
     [[nodiscard]] std::vector<Player *> getOnlinePlayers() const override;
     [[nodiscard]] int getMaxPlayers() const override;
@@ -209,7 +209,7 @@ private:
     std::shared_ptr<EndstoneConsoleCommandSender> command_sender_;
     std::unique_ptr<EndstoneScheduler> scheduler_;
     std::unique_ptr<EndstoneCommandMap> command_map_;
-    std::unique_ptr<EndstoneLevel> level_;
+    Nullable<EndstoneLevel> level_;
     std::unordered_map<std::string, NotNull<IRegistry>> registries_;
     std::shared_ptr<EndstoneScoreboard> scoreboard_;
     std::unique_ptr<EndstoneMetrics> metrics_;

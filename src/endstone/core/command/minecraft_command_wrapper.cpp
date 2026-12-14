@@ -108,7 +108,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
         return origin_wrapper->getOrigin().clone();
     }
 
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     if (const auto *console = sender.asConsole(); console) {
         ::CompoundTag tag;
         {
