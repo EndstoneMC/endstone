@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 78> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 151756346},
     {"DBChunkStorage::_hasChunk::cache_cap", 22054288},
@@ -116,6 +116,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 78> symbol
     {"?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z", 49982880},
     // PlayerTickManager
     {"?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z", 49989120},
+    // ProjectileComponent
+    {"?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z", 35155408},
     // RepositoryFactory
     {"?createSources@RepositoryFactory@@UEBA?AV?$shared_ptr@VRepositorySources@@@std@@AEBVIResourcePackRepository@@@Z", 21496400},
     // SayCommand

@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed memory growing with every distinct command a player, the console or a plugin runs (#581).
+- Fixed memory growing with every arrow, snowball, egg or other projectile spawned.
 
 ## [0.11.17] - 2026-12-13
 

@@ -966,6 +966,29 @@ extra = 0
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD ? ? 00 00"
 
 [[signatures]]
+name = "?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "45 6E 74 69 74 79 20 27 25 73 27 20 68 61 73 20 27 69 73 6F 6C 61 74 65 64 5F 70 68 79 73 69 63 73 27
+#    20 65 6E 61 62 6C 65 64 20 6F 6E 20 60 6D 69 6E 65 63 72 61 66 74 3A 70 72 6F 6A 65 63 74 69 6C 65 60 2C 20 62 75
+#    74 20 74 68 69 73 20 66 69 65 6C 64 20 68 61 73 20 6E 6F 20 65 66 66 65 63 74 20 6F 6E 20 65 6E 74 69 74 69 65 73
+#    20 75 73 69 6E 67 20 61 20 56 61 6E 69 6C 6C 61 20 70 72 6F 6A 65 63 74 69 6C 65 20 60 72 75 6E 74 69 6D 65 5F 69
+#    64 65 6E 74 69 66 69 65 72 60 2E 00" = "Entity '%s' has 'isolated_physics' enabled on `minecraft:projectile`, but
+#    this field has no effect on entities using a Vanilla projectile `runtime_identifier`.\0" (one .rdata copy); its
+#    lone xref (lea r9 at RVA 0x21875cf) is inside the 0x9e9-byte .pdata function at RVA 0x2186dd0
+# 2. that function resets the end of the on-hit vector at +0x128 to its begin at +0x120, then pushes the subcomponents
+#    its factory map makes; its one direct caller is Actor::initializeComponents (.pdata RVA 0x1753da0, 0x514a bytes)
+# 3. the pattern is that call, right after the ProjectileComponent storage page lookup (128 per page, element stride
+#    0x300 as `lea rcx,[rax+rax*2]; shl ecx,8`); it also matches 1.26.65 once, at RVA 0x37189f, resolving to RVA
+#    0x19209f0
+# 4. identity: the string, the sole caller and the +0x120 reset match the Linux entry; check the 1.26.70 PDB public
+#    `?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z` at the resolved RVA when the PDB is at hand
+# call site in Actor::initializeComponents (unique)
+pattern = "48 8D 0C 40 C1 E1 08 4A 03 0C C2 48 89 F2 E8 ? ? ? ? E9"
+rip_relative = true
+rip_offset = 15
+
+[[signatures]]
 name = "?createSources@RepositoryFactory@@UEBA?AV?$shared_ptr@VRepositorySources@@@std@@AEBVIResourcePackRepository@@@Z"
 relative = false
 extra = 0

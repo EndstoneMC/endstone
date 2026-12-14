@@ -1017,6 +1017,28 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZN19ProjectileComponent18initFromDefinitionER5Actor"
+relative = false
+extra = 0
+# 1. find bytes "45 6E 74 69 74 79 20 27 25 73 27 20 68 61 73 20 27 69 73 6F 6C 61 74 65 64 5F 70 68 79 73 69 63 73 27
+#    20 65 6E 61 62 6C 65 64 20 6F 6E 20 60 6D 69 6E 65 63 72 61 66 74 3A 70 72 6F 6A 65 63 74 69 6C 65 60 2C 20 62 75
+#    74 20 74 68 69 73 20 66 69 65 6C 64 20 68 61 73 20 6E 6F 20 65 66 66 65 63 74 20 6F 6E 20 65 6E 74 69 74 69 65 73
+#    20 75 73 69 6E 67 20 61 20 56 61 6E 69 6C 6C 61 20 70 72 6F 6A 65 63 74 69 6C 65 20 60 72 75 6E 74 69 6D 65 5F 69
+#    64 65 6E 74 69 66 69 65 72 60 2E 00" = "Entity '%s' has 'isolated_physics' enabled on `minecraft:projectile`, but
+#    this field has no effect on entities using a Vanilla projectile `runtime_identifier`.\0" (one .rodata copy); its
+#    lone xref (lea at 0x6afab9e, by a whole-.text rip-ref scan) is inside the 0x9a9-byte FDE at 0x6afa2e0
+# 2. that function resets the end of the on-hit vector at +0x128 to its begin at +0x120, then pushes the subcomponents
+#    its factory map makes; its one direct caller is Actor::initializeComponents (FDE 0xb6f2890, 0x4cc6 bytes)
+# 3. the pattern is that call, right after the ProjectileComponent storage page lookup (128 per page, element stride
+#    0x2f8); it also matches 1.26.65 once, at 0xb3902d3, resolving to 0x7143b40
+# 4. identity: the 1.26.60 named database names this body `_ZN19ProjectileComponent18initFromDefinitionER5Actor`
+#    (0x7143660); check the 1.26.70 .symtab symbol at the resolved address when the .debug is at hand
+# call site in Actor::initializeComponents (unique)
+pattern = "48 69 FA F8 02 00 00 48 03 3C C8 48 89 DE E8 ? ? ? ? E9"
+rip_relative = true
+rip_offset = 15
+
+[[signatures]]
 name = "_ZNK17RepositoryFactory13createSourcesERK23IResourcePackRepository"
 relative = false
 extra = 0

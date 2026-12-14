@@ -212,6 +212,7 @@ class NetworkChunkPublisher;
 class NetworkSessionOwner;
 class NetworkStatistics {};
 class OfflineMusicPackManager;
+class OnHitSubcomponent;
 class OptionRegistry;
 struct PackedItemUseLegacyInventoryTransaction {};
 class PacketSender;
@@ -244,6 +245,7 @@ struct PlaySoundOptions;
 class PortalForcer;
 class PostprocessingManager;
 class PrivateKeyManager;
+class ProjectileComponent;
 class ProjectileFactory;
 class PropertyGroupManager;
 class RandomizableContainerBlockActorComponent {};
@@ -458,7 +460,8 @@ enum class NoteBlockInstrument : std::uint8_t;
 }
 namespace SharedTypes::v1_26_50 {
 struct CameraPreset;
-}
+struct ProjectileOnHitSubcomponent;
+}  // namespace SharedTypes::v1_26_50
 namespace SharedTypes::v1_26_70 {
 struct ItemDocument;
 }
@@ -466,6 +469,7 @@ namespace SharedTypes::Comprehensive {
 using CameraPreset = v1_26_50::CameraPreset;
 using ItemDocument = v1_26_70::ItemDocument;
 using NoteBlockInstrument = v1_26_20::NoteBlockInstrument;
+using ProjectileOnHitSubcomponent = v1_26_50::ProjectileOnHitSubcomponent;
 }  // namespace SharedTypes::Comprehensive
 
 class PacketGroupDefinition {

@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "bedrock/bedrock.h"
 #include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/world/phys/aabb.h"
 
@@ -44,3 +45,4 @@ private:
     Vec3 liquid_pos_{Vec3::ZERO};
     bool indirect_hit_{false};
 };
+BEDROCK_STATIC_ASSERT_SIZE(HitResult, 136, 136);
