@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
 - Added the console-only `/restart` command, which kicks every player, stops the server and starts it again when it was launched with the `endstone` command.
 - Added `EffectType.FREEZING`, `PotionType.FREEZING` and `PotionType.LONG_FREEZING`.
-- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other, and `Nullable::value()` returns a `NotNull`.
+- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
 
 ### Changed
 

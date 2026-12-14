@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <compare>
 #include <memory>
 #include <stdexcept>
 #include <type_traits>
+#include <unordered_set>
 
 #include <gtest/gtest.h>
 
@@ -143,6 +145,23 @@ TEST(NotNullTest, CastReturnsDerivedHandleToSameObject)
     EXPECT_EQ(base.cast<Derived>().get(), derived);
 }
 
+TEST(NotNullTest, HandlesToSameObjectCompareAndHashEqual)
+{
+    auto a = std::make_shared<Base>();
+    auto b = std::make_shared<Base>();
+    NotNull<Base> ha(a);
+    NotNull<Base> ha2(a);
+    NotNull<Base> hb(b);
+    EXPECT_EQ(ha, ha2);
+    EXPECT_NE(ha, hb);
+
+    std::unordered_set<NotNull<Base>> set;
+    set.insert(ha);
+    set.insert(ha2);
+    set.insert(hb);
+    EXPECT_EQ(set.size(), 2);
+}
+
 TEST(NullableTest, ReferenceToOwnedObjectSharesOwnership)
 {
     auto circle = std::make_shared<Circle>();
@@ -196,8 +215,10 @@ TEST(NullableTest, EqualsNullptrOnlyWhenEmpty)
     const Nullable<Base> empty;
     const Nullable<Base> filled(std::make_shared<Base>());
     EXPECT_TRUE(empty == nullptr);
+    EXPECT_TRUE(nullptr == empty);
     EXPECT_FALSE(empty != nullptr);
     EXPECT_TRUE(filled != nullptr);
+    EXPECT_TRUE(nullptr != filled);
 }
 
 TEST(NullableTest, ConvertsFromDerivedNotNullSharedPtrAndNullable)
@@ -221,6 +242,16 @@ TEST(NullableTest, CastReturnsDerivedHandleToSameObjectOrNull)
 
     const Nullable<Base> empty;
     EXPECT_FALSE(static_cast<bool>(empty.cast<Derived>()));
+}
+
+TEST(NullableTest, HandlesToSameObjectHashEqualAndNullIsDistinct)
+{
+    auto a = std::make_shared<Base>();
+    std::unordered_set<Nullable<Base>> set;
+    set.insert(Nullable<Base>(a));
+    set.insert(Nullable<Base>(a));
+    set.insert(Nullable<Base>{});
+    EXPECT_EQ(set.size(), 2);
 }
 
 TEST(PointersTest, ReferencePassedWhereHandleIsExpected)
@@ -267,4 +298,94 @@ TEST(PointersTest, SharedPtrAndReferenceOverloadsStayUnambiguous)
     std::shared_ptr<Shape> square = std::make_shared<Square>();
     EXPECT_EQ(Receiver::pick(square), 0);
     EXPECT_EQ(Receiver::pick(*square), 0);
+}
+
+TEST(PointersTest, NotNullAndNullableAreEqualOnlyWhenHoldingTheSameObject)
+{
+    auto a = std::make_shared<Base>();
+    auto b = std::make_shared<Base>();
+    const NotNull<Base> not_null(a);
+    const Nullable<Base> same(a);
+    const Nullable<Base> other(b);
+    const Nullable<Base> empty;
+
+    EXPECT_TRUE(not_null == same);
+    EXPECT_TRUE(same == not_null);
+    EXPECT_FALSE(not_null == other);
+    EXPECT_FALSE(other == not_null);
+    EXPECT_FALSE(not_null == empty);
+    EXPECT_FALSE(empty == not_null);
+}
+
+TEST(PointersTest, DerivedNotNullEqualsBaseNullableHoldingTheSameObject)
+{
+    auto derived = std::make_shared<Derived>();
+    const NotNull<Derived> not_null(derived);
+    const Nullable<Base> as_base(derived);
+    const Nullable<Base> other(std::make_shared<Base>());
+
+    EXPECT_TRUE(not_null == as_base);
+    EXPECT_TRUE(as_base == not_null);
+    EXPECT_FALSE(not_null == other);
+}
+
+TEST(PointersTest, HandlesOfRelatedTypesAreEqualWhenHoldingTheSameObject)
+{
+    auto circle = std::make_shared<Circle>();
+    const NotNull<Circle> not_null_circle(circle);
+    const NotNull<Shape> not_null_shape(circle);
+    const NotNull<Shape> square(std::make_shared<Square>());
+    const Nullable<Circle> nullable_circle(circle);
+    const Nullable<Shape> nullable_shape(circle);
+
+    EXPECT_TRUE(not_null_circle == not_null_shape);
+    EXPECT_TRUE(not_null_shape == not_null_circle);
+    EXPECT_TRUE(not_null_circle != square);
+    EXPECT_TRUE(square != not_null_circle);
+    EXPECT_TRUE(nullable_circle == nullable_shape);
+    EXPECT_TRUE(nullable_shape == nullable_circle);
+    EXPECT_TRUE(nullable_circle != Nullable<Shape>{});
+}
+
+TEST(PointersTest, HandlesCompareWithSharedPtrByHeldPointer)
+{
+    auto circle = std::make_shared<Circle>();
+    const std::shared_ptr<Shape> other = std::make_shared<Square>();
+    const NotNull<Shape> not_null(circle);
+    const Nullable<Shape> nullable(circle);
+    const Nullable<Shape> empty;
+
+    EXPECT_TRUE(not_null == circle);
+    EXPECT_TRUE(circle == not_null);
+    EXPECT_TRUE(not_null != other);
+    EXPECT_TRUE(other != not_null);
+    EXPECT_TRUE(nullable == circle);
+    EXPECT_TRUE(circle == nullable);
+    EXPECT_TRUE(nullable != other);
+    EXPECT_TRUE(other != nullable);
+    EXPECT_TRUE(empty == std::shared_ptr<Shape>{});
+    EXPECT_FALSE(empty == other);
+}
+
+TEST(PointersTest, OrderingFollowsSharedPtr)
+{
+    auto a = std::make_shared<Base>();
+    auto b = std::make_shared<Base>();
+    const NotNull<Base> not_null_a(a);
+    const NotNull<Base> not_null_b(b);
+    const Nullable<Base> nullable_a(a);
+    const Nullable<Base> nullable_b(b);
+
+    EXPECT_EQ(not_null_a <=> not_null_b, a <=> b);
+    EXPECT_EQ(nullable_a <=> nullable_b, a <=> b);
+    EXPECT_EQ(not_null_a <=> nullable_b, a <=> b);
+    EXPECT_EQ(nullable_a <=> not_null_b, a <=> b);
+    EXPECT_EQ(not_null_a <=> b, a <=> b);
+    EXPECT_EQ(a <=> not_null_b, a <=> b);
+    EXPECT_EQ(nullable_a <=> b, a <=> b);
+    EXPECT_EQ(a <=> nullable_b, a <=> b);
+    EXPECT_EQ(not_null_a < not_null_b, a < b);
+    EXPECT_EQ(nullable_b > not_null_a, b > a);
+    EXPECT_TRUE(not_null_a <= nullable_a);
+    EXPECT_TRUE(nullable_a >= not_null_a);
 }

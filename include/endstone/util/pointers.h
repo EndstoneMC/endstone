@@ -14,8 +14,10 @@
 
 #pragma once
 
+#include <compare>
 #include <concepts>
 #include <cstddef>
+#include <functional>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -166,10 +168,7 @@ public:
         return ptr_;
     }
 
-    bool operator==(const Nullable &) const = default;
-    bool operator!=(const Nullable &) const = default;
     bool operator==(std::nullptr_t) const noexcept { return ptr_ == nullptr; }
-    bool operator!=(std::nullptr_t) const noexcept { return ptr_ != nullptr; }
 
 private:
     std::shared_ptr<T> ptr_;
@@ -179,4 +178,80 @@ template <class T>
 NotNull<T>::NotNull(const Nullable<T> &other) : NotNull(other.get())
 {
 }
+
+template <class T, class U>
+bool operator==(const NotNull<T> &lhs, const NotNull<U> &rhs) noexcept
+{
+    return lhs.get() == rhs.get();
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const NotNull<T> &lhs, const NotNull<U> &rhs) noexcept
+{
+    return lhs.get() <=> rhs.get();
+}
+
+template <class T, class U>
+bool operator==(const Nullable<T> &lhs, const Nullable<U> &rhs) noexcept
+{
+    return lhs.get() == rhs.get();
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const Nullable<T> &lhs, const Nullable<U> &rhs) noexcept
+{
+    return lhs.get() <=> rhs.get();
+}
+
+template <class T, class U>
+bool operator==(const NotNull<T> &lhs, const Nullable<U> &rhs) noexcept
+{
+    return lhs.get() == rhs.get();
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const NotNull<T> &lhs, const Nullable<U> &rhs) noexcept
+{
+    return lhs.get() <=> rhs.get();
+}
+
+template <class T, class U>
+bool operator==(const NotNull<T> &lhs, const std::shared_ptr<U> &rhs) noexcept
+{
+    return lhs.get() == rhs;
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const NotNull<T> &lhs, const std::shared_ptr<U> &rhs) noexcept
+{
+    return lhs.get() <=> rhs;
+}
+
+template <class T, class U>
+bool operator==(const Nullable<T> &lhs, const std::shared_ptr<U> &rhs) noexcept
+{
+    return lhs.get() == rhs;
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const Nullable<T> &lhs, const std::shared_ptr<U> &rhs) noexcept
+{
+    return lhs.get() <=> rhs;
+}
 }  // namespace endstone
+
+template <class T>
+struct std::hash<endstone::NotNull<T>> {
+    std::size_t operator()(const endstone::NotNull<T> &value) const noexcept
+    {
+        return std::hash<std::shared_ptr<T>>{}(value.get());
+    }
+};
+
+template <class T>
+struct std::hash<endstone::Nullable<T>> {
+    std::size_t operator()(const endstone::Nullable<T> &value) const noexcept
+    {
+        return std::hash<std::shared_ptr<T>>{}(value.get());
+    }
+};
