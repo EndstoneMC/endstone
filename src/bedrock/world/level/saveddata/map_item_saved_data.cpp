@@ -90,7 +90,7 @@ endstone::NotNull<endstone::core::EndstoneMapView> MapItemSavedData::getMapView(
     static std::unordered_map<ActorUniqueID, endstone::NotNull<endstone::core::EndstoneMapView>> map_views;
     auto it = map_views.find(map_id_);
     if (it == map_views.end()) {
-        it = map_views.emplace(map_id_, endstone::core::EndstoneMapView::create(map_id_)).first;
+        it = map_views.emplace(map_id_, std::make_shared<endstone::core::EndstoneMapView>(map_id_)).first;
     }
     return it->second;
 }

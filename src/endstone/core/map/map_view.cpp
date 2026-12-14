@@ -24,13 +24,11 @@
 #include "endstone/core/server.h"
 
 namespace endstone::core {
-EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id) {}
-
-NotNull<EndstoneMapView> EndstoneMapView::create(ActorUniqueID map_id)
+EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id)
 {
-    const auto map_view = std::make_shared<EndstoneMapView>(map_id);
-    map_view->addRenderer(std::make_shared<EndstoneMapRenderer>());
-    return map_view;
+    const auto renderer = std::make_shared<EndstoneMapRenderer>();
+    renderers_.emplace_back(renderer);
+    canvases_[renderer] = std::unordered_map<std::uint64_t, std::shared_ptr<EndstoneMapCanvas>>();
 }
 
 std::int64_t EndstoneMapView::getId() const
