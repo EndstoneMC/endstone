@@ -86,7 +86,7 @@ class Dimension : public IDimension,
 public:
     Dimension(DimensionArguments &&args);
     ~Dimension() override;
-    ENDSTONE_HOOK void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
+    void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
     ENDSTONE_HOOK void forEachPlayer(brstd::function_ref<bool(Player &)> callback) const override;
 
     virtual void init(const br::worldgen::StructureSetRegistry &) = 0;

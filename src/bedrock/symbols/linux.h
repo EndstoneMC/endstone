@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 78> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 69426632},
     {"DBChunkStorage::_hasChunk::cache_cap", 222811386},
@@ -57,7 +57,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     {"_ZN15DedicatedServer4stopEv", 67523760},
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 67525040},
     // Dimension
-    {"_ZN9Dimension19sendPacketForEntityERK5ActorRK6PacketPK6Player", 214241248},
     {"_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE", 214224080},
     // Explosion
     {"_ZN9Explosion7explodeER7IRandom", 213112928},
@@ -78,7 +77,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     {"_ZNK11LeavesBlock10randomTickERN11BlockEvents20BlockRandomTickEventE", 209879984},
     // Level
     {"_ZN5Level4tickEv", 213286608},
-    {"_ZNK5Level20getActivePlayerCountEv", 213316672},
     // LevelChunk
     {"_ZN10LevelChunk8tickImplER11BlockSourceRK4TickNSt3__18functionIFvvEEE", 214730960},
     // LiquidBlock

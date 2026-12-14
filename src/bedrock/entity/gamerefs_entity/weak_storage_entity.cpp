@@ -22,6 +22,16 @@ WeakStorageEntity::WeakStorageEntity(const EntityContext &ctx)
 {
 }
 
+bool WeakStorageEntity::operator==(const WeakStorageEntity &other) const
+{
+    const auto is_null = entity_ == entt::null;
+    const auto other_is_null = other.entity_ == entt::null;
+    if (is_null || other_is_null) {
+        return is_null == other_is_null;
+    }
+    return entt::to_integral(entity_) == entt::to_integral(other.entity_) && registry_ == other.registry_;
+}
+
 bool WeakStorageEntity::_isSet() const
 {
     return registry_.isSet() && entity_ != entt::null;

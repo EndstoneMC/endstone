@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 78> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 151756346},
     {"DBChunkStorage::_hasChunk::cache_cap", 22054288},
@@ -57,7 +57,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     {"?stop@DedicatedServer@@QEAA_NXZ", 8092064},
     // Dimension
     {"?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z", 31812976},
-    {"?sendPacketForEntity@Dimension@@UEAAXAEBVActor@@AEBVPacket@@PEBVPlayer@@@Z", 31830848},
     // Explosion
     {"?explode@Explosion@@QEAA_NAEAVIRandom@@@Z", 14122880},
     // FurnaceBlockActor
@@ -76,7 +75,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     // LeavesBlock
     {"?randomTick@LeavesBlock@@QEBAXAEAVBlockRandomTickEvent@BlockEvents@@@Z", 74283232},
     // Level
-    {"?getActivePlayerCount@Level@@UEBAHXZ", 14384448},
     {"?tick@Level@@UEAAXXZ", 14348784},
     // LevelChunk
     {"?tickImpl@LevelChunk@@AEAAXAEAVBlockSource@@AEBUTick@@V?$function@$$A6AXXZ@std@@@Z", 19236928},

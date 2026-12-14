@@ -103,10 +103,4 @@ private:
     };
     std::unordered_map<ActorUniqueID, NearbyActor> nearby_actors_;
     // ...
-
-public:
-    [[nodiscard]] const std::unordered_map<ActorUniqueID, NearbyActor> &getNearbyActors() const  // Endstone
-    {
-        return nearby_actors_;
-    }
 };
