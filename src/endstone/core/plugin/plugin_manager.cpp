@@ -612,7 +612,6 @@ void EndstonePluginManager::addPermission(NotNull<Permission> perm)
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     Preconditions::checkArgument(!permissions_.contains(name), "The permission {} is already defined!", name);
 
-    perm->init(*this);
     permissions_.emplace(name, perm);
     calculatePermissionDefault(perm);
 }

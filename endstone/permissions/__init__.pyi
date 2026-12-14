@@ -144,7 +144,11 @@ class Permission:
         """
 
     @typing.overload
-    def add_parent(self, name: str, value: bool) -> Permission | None: ...
+    def add_parent(self, name: str, value: bool) -> Permission:
+        """
+        Adds this permission to the specified parent permission, creating and registering the parent if it does not exist.
+        """
+
     @typing.overload
     def add_parent(self, perm: Permission, value: bool) -> None:
         """

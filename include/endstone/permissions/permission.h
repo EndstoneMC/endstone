@@ -21,10 +21,12 @@
 #include <unordered_set>
 #include <utility>
 
+#include "endstone/detail.h"
 #include "endstone/object.h"
 #include "endstone/permissions/permissible.h"
 #include "endstone/permissions/permission_default.h"
 #include "endstone/plugin/plugin_manager.h"
+#include "endstone/server.h"
 
 namespace endstone {
 
@@ -105,11 +107,7 @@ public:
      */
     [[nodiscard]] std::unordered_set<Permissible *> getPermissibles() const
     {
-        if (!plugin_manager_) {
-            return {};
-        }
-
-        return plugin_manager_->getPermissionSubscriptions(name_);
+        return detail::getServer().getPluginManager().getPermissionSubscriptions(name_);
     }
 
     /**
@@ -119,12 +117,14 @@ public:
      */
     void recalculatePermissibles()
     {
-        if (!plugin_manager_) {
+        auto &plugin_manager = detail::getServer().getPluginManager();
+        const auto registered = plugin_manager.getPermission(name_);
+        if (!registered || &*registered != this) {
             return;
         }
 
         auto perms = getPermissibles();
-        plugin_manager_->recalculatePermissionDefaults(*this);
+        plugin_manager.recalculatePermissionDefaults(registered.value());
 
         for (auto *p : perms) {
             p->recalculatePermissions();
@@ -140,20 +140,18 @@ public:
      * @param value The value to set this permission to
      * @return Parent permission it created or loaded
      */
-    Nullable<Permission> addParent(std::string name, bool value)
+    NotNull<Permission> addParent(std::string name, bool value)
     {
-        if (!plugin_manager_) {
-            return nullptr;
-        }
+        auto &plugin_manager = detail::getServer().getPluginManager();
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
-        auto perm = plugin_manager_->getPermission(name);
+        auto perm = plugin_manager.getPermission(name);
         if (!perm) {
             const auto parent = std::make_shared<Permission>(name);
-            plugin_manager_->addPermission(parent);
+            plugin_manager.addPermission(parent);
             perm = parent;
         }
         addParent(*perm, value);
-        return perm;
+        return perm.value();
     }
 
     /**
@@ -168,14 +166,11 @@ public:
         perm.recalculatePermissibles();
     }
 
-    void init(PluginManager &plugin_manager) { plugin_manager_ = &plugin_manager; }
-
 private:
     std::string name_;
     std::unordered_map<std::string, bool> children_;
     PermissionDefault default_value_ = DefaultPermission;
     std::string description_;
-    PluginManager *plugin_manager_ = nullptr;
 };
 
 }  // namespace endstone

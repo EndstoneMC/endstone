@@ -50,7 +50,9 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
         .def("recalculate_permissibles", &Permission::recalculatePermissibles,
              "Recalculates all Permissibles that contain this permission.")
         .def("add_parent", py::overload_cast<std::string, bool>(&Permission::addParent), py::arg("name"),
-             py::arg("value"), "Adds this permission to the specified parent permission.")
+             py::arg("value"),
+             "Adds this permission to the specified parent permission, creating and registering the parent if it does "
+             "not exist.")
         .def("add_parent", py::overload_cast<Permission &, bool>(&Permission::addParent, py::const_), py::arg("perm"),
              py::arg("value"), "Adds this permission to the specified parent permission.");
 
