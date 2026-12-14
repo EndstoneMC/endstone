@@ -116,7 +116,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 
 | Type | Name |
 | ---: | :--- |
-|  const T \* | [**get**](classendstone_1_1Registry_1_1Type.md#function-get) (Id id) <br>_Look up a registry entry by identifier._  |
+|  [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; | [**get**](classendstone_1_1Registry_1_1Type.md#function-get) (Id id) <br>_Look up a registry entry by identifier._  |
 
 
 

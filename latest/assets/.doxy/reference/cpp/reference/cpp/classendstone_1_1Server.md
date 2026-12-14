@@ -60,7 +60,7 @@ _Represents a server implementation._
 | ---: | :--- |
 |   | [**Server**](#function-server-12) () = default<br> |
 |   | [**Server**](#function-server-22) (const Server &) = delete<br> |
-| virtual [**IRegistry**](classendstone_1_1IRegistry.md) \* | [**\_getRegistry**](#function-_getregistry) (const std::string & type) const = 0<br>_Returns the registry for the given type._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**IRegistry**](classendstone_1_1IRegistry.md) &gt; | [**\_getRegistry**](#function-_getregistry) (const std::string & type) const = 0<br>_Returns the registry for the given type name._  |
 | virtual void | [**broadcast**](#function-broadcast) (const Message & message, const std::string & permission) const = 0<br>_Broadcasts the specified message to every user with the given permission name._  |
 | virtual void | [**broadcastMessage**](#function-broadcastmessage-12) (const Message & message) const = 0<br>_Broadcasts the specified message to every user with permission endstone.broadcast.user._  |
 |  void | [**broadcastMessage**](#function-broadcastmessage-22) (const std::format\_string&lt; Args... &gt; format, Args &&... args) const<br> |
@@ -68,7 +68,7 @@ _Represents a server implementation._
 | virtual std::unique\_ptr&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**createBlockData**](#function-createblockdata-22) (std::string type, BlockStates block\_states) const = 0<br>_Creates a new_ [_**BlockData**_](classendstone_1_1BlockData.md) _instance for the specified block type, with all properties initialized to defaults, except for those provided in data._ |
 | virtual std::unique\_ptr&lt; [**BossBar**](classendstone_1_1BossBar.md) &gt; | [**createBossBar**](#function-createbossbar-12) (std::string title, BarColor color, [**BarStyle**](namespaceendstone.md#enum-barstyle) style) const = 0<br>_Creates a boss bar instance to display to players. The progress defaults to 1.0._  |
 | virtual std::unique\_ptr&lt; [**BossBar**](classendstone_1_1BossBar.md) &gt; | [**createBossBar**](#function-createbossbar-22) (std::string title, BarColor color, [**BarStyle**](namespaceendstone.md#enum-barstyle) style, std::vector&lt; [**BarFlag**](namespaceendstone.md#enum-barflag) &gt; flags) const = 0<br>_Creates a boss bar instance to display to players. The progress defaults to 1.0._  |
-| virtual [**MapView**](classendstone_1_1MapView.md) & | [**createMap**](#function-createmap) (const [**Dimension**](classendstone_1_1Dimension.md) & dimension) const = 0<br>_Create a new map with an automatically assigned ID._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**createMap**](#function-createmap) (const [**Dimension**](classendstone_1_1Dimension.md) & dimension) const = 0<br>_Create a new map with an automatically assigned ID._  |
 | virtual std::shared\_ptr&lt; [**Scoreboard**](classendstone_1_1Scoreboard.md) &gt; | [**createScoreboard**](#function-createscoreboard) () = 0<br>_Creates a new_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _to be tracked by the server._ |
 | virtual bool | [**dispatchCommand**](#function-dispatchcommand) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, std::string command\_line) const = 0<br>_Dispatches a command on this server, and executes it if found._  |
 | virtual float | [**getAverageMillisecondsPerTick**](#function-getaveragemillisecondspertick) () = 0<br>_Gets the average milliseconds per tick (MSPT)._  |
@@ -82,9 +82,9 @@ _Represents a server implementation._
 | virtual [**IpBanList**](classendstone_1_1IpBanList.md) & | [**getIpBanList**](#function-getipbanlist) () const = 0<br> |
 | virtual [**ItemFactory**](classendstone_1_1ItemFactory.md) & | [**getItemFactory**](#function-getitemfactory) () const = 0<br> |
 | virtual [**Language**](classendstone_1_1Language.md) & | [**getLanguage**](#function-getlanguage) () const = 0<br>_Gets the current language interface used by the server._  |
-| virtual [**Level**](classendstone_1_1Level.md) \* | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the server level._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the server level._  |
 | virtual [**Logger**](classendstone_1_1Logger.md) & | [**getLogger**](#function-getlogger) () const = 0<br>_Returns the primary logger associated with this server instance._  |
-| virtual [**MapView**](classendstone_1_1MapView.md) \* | [**getMap**](#function-getmap) (std::int64\_t id) const = 0<br>_Gets the map from the given item ID._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**getMap**](#function-getmap) (std::int64\_t id) const = 0<br>_Gets the map from the given item ID._  |
 | virtual int | [**getMaxPlayers**](#function-getmaxplayers) () const = 0<br>_Get the maximum amount of players which can login to this server._  |
 | virtual std::string | [**getMinecraftVersion**](#function-getminecraftversion) () const = 0<br>_Gets the Minecraft version that this server is running._  |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the name of this server implementation._  |
@@ -97,7 +97,7 @@ _Represents a server implementation._
 | virtual int | [**getPort**](#function-getport) () const = 0<br>_Get the game port that the server runs on._  |
 | virtual int | [**getPortV6**](#function-getportv6) () const = 0<br>_Get the game port (IPv6) that the server runs on._  |
 | virtual int | [**getProtocolVersion**](#function-getprotocolversion) () const = 0<br>_Gets the network protocol version that this server supports._  |
-|  const [**Registry**](classendstone_1_1Registry.md)&lt; T &gt; & | [**getRegistry**](#function-getregistry) () const<br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Registry**](classendstone_1_1Registry.md)&lt; T &gt; &gt; | [**getRegistry**](#function-getregistry) () const<br>_Returns the registry for the given element type._  |
 | virtual [**Scheduler**](classendstone_1_1Scheduler.md) & | [**getScheduler**](#function-getscheduler) () const = 0<br>_Gets the scheduler for managing scheduled events._  |
 | virtual [**Scoreboard**](classendstone_1_1Scoreboard.md) \* | [**getScoreboard**](#function-getscoreboard) () const = 0<br>_Gets the primary_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _controlled by the server._ |
 | virtual [**ServiceManager**](classendstone_1_1ServiceManager.md) & | [**getServiceManager**](#function-getservicemanager) () const = 0<br> |
@@ -203,16 +203,16 @@ endstone::Server::Server (
 
 ### function \_getRegistry 
 
-_Returns the registry for the given type._ 
+_Returns the registry for the given type name._ 
 ```C++
-virtual IRegistry * endstone::Server::_getRegistry (
+virtual Nullable < IRegistry > endstone::Server::_getRegistry (
     const std::string & type
 ) const = 0
 ```
 
 
 
-If no registry is present for the given type null will be returned.
+If no registry is present for the given type name, an empty handle will be returned.
 
 
 
@@ -226,7 +226,7 @@ If no registry is present for the given type null will be returned.
 
 **Returns:**
 
-the corresponding registry or null if not present 
+the corresponding registry, or an empty handle if not present 
 
 
 
@@ -463,7 +463,7 @@ the created boss bar
 
 _Create a new map with an automatically assigned ID._ 
 ```C++
-virtual MapView & endstone::Server::createMap (
+virtual NotNull < MapView > endstone::Server::createMap (
     const Dimension & dimension
 ) const = 0
 ```
@@ -845,7 +845,7 @@ virtual Language & endstone::Server::getLanguage () const = 0
 
 _Gets the server level._ 
 ```C++
-virtual Level * endstone::Server::getLevel () const = 0
+virtual Nullable < Level > endstone::Server::getLevel () const = 0
 ```
 
 
@@ -895,7 +895,7 @@ virtual Logger & endstone::Server::getLogger () const = 0
 
 _Gets the map from the given item ID._ 
 ```C++
-virtual MapView * endstone::Server::getMap (
+virtual Nullable < MapView > endstone::Server::getMap (
     std::int64_t id
 ) const = 0
 ```
@@ -913,7 +913,7 @@ virtual MapView * endstone::Server::getMap (
 
 **Returns:**
 
-a map view if it exists, or null otherwise 
+a map view if it exists, or an empty handle otherwise 
 
 
 
@@ -1254,13 +1254,39 @@ version of network protocol
 
 ### function getRegistry 
 
+_Returns the registry for the given element type._ 
 ```C++
 template<typename T>
-inline const Registry < T > & endstone::Server::getRegistry () const
+inline NotNull < Registry < T > > endstone::Server::getRegistry () const
 ```
 
 
 
+
+
+**Template parameters:**
+
+
+* `T` The element type whose registry to retrieve, which declares ENDSTONE\_REGISTRY\_TYPE. 
+
+
+
+**Returns:**
+
+the corresponding registry. 
+
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the registry is not available yet, which is the case until the world is loaded. 
+
+
+
+
+        
 
 <hr>
 

@@ -565,6 +565,8 @@
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
       </node>
       <node id="66">
         <label>endstone/map/map_cursor.h</label>
@@ -594,6 +596,8 @@
         <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="51">
@@ -841,6 +845,8 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
       </node>
       <node id="89">
         <label>endstone/scoreboard/criteria.h</label>
@@ -946,6 +952,8 @@
         <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
@@ -1303,7 +1311,7 @@
 <codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="45" refid="classendstone_1_1ItemStack_1a7b5936ea2de322b1569345d7e4808eb5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1ItemStack_1a7b5936ea2de322b1569345d7e4808eb5" kindref="member">ItemStack</ref>(<ref refid="namespaceendstone_1a03ed208db348a3e38bf85b783483a1c8" kindref="member">ItemTypeId</ref><sp/>type,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>amount<sp/>=<sp/>1,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>data<sp/>=<sp/>0)</highlight></codeline>
 <codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>*item_type<sp/>=<sp/><ref refid="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" kindref="member">ItemType::get</ref>(type);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>item_type<sp/>=<sp/><ref refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" kindref="member">ItemType::get</ref>(type);</highlight></codeline>
 <codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!item_type)<sp/>{</highlight></codeline>
 <codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(std::format(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>item<sp/>type:<sp/>{}&quot;</highlight><highlight class="normal">,<sp/>type));</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>

@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="51" column="9" bodyfile="include/endstone/registry.h" bodystart="51" bodyend="-1"/>
+        <location file="include/endstone/registry.h" line="52" column="9" bodyfile="include/endstone/registry.h" bodystart="52" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="53" column="17"/>
+        <location file="include/endstone/registry.h" line="54" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>Id</type>
@@ -53,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="60" column="21"/>
+        <location file="include/endstone/registry.h" line="61" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="67" column="30"/>
+        <location file="include/endstone/registry.h" line="68" column="30"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ae1f1c16d4904b521e7f727ae1e9715e7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -90,7 +90,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="77" column="14" bodyfile="include/endstone/registry.h" bodystart="77" bodyend="77"/>
+        <location file="include/endstone/registry.h" line="79" column="14" bodyfile="include/endstone/registry.h" bodystart="79" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a9e32d0cd444cf6e98cece1f89fd16fb4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -108,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="78" column="14" bodyfile="include/endstone/registry.h" bodystart="78" bodyend="78"/>
+        <location file="include/endstone/registry.h" line="80" column="14" bodyfile="include/endstone/registry.h" bodystart="80" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a0e07b4427e10e44725cefa814de62a11" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -126,7 +126,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="79" column="14" bodyfile="include/endstone/registry.h" bodystart="79" bodyend="79"/>
+        <location file="include/endstone/registry.h" line="81" column="14" bodyfile="include/endstone/registry.h" bodystart="81" bodyend="81"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1aece109daae5dede57edc8c23ef174aff" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -144,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="80" column="14" bodyfile="include/endstone/registry.h" bodystart="80" bodyend="80"/>
+        <location file="include/endstone/registry.h" line="82" column="14" bodyfile="include/endstone/registry.h" bodystart="82" bodyend="82"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1ab333d4c3e969abfb5dd01c4ce34d7154" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -158,13 +158,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="81" column="9" bodyfile="include/endstone/registry.h" bodystart="81" bodyend="81"/>
+        <location file="include/endstone/registry.h" line="83" column="9" bodyfile="include/endstone/registry.h" bodystart="83" bodyend="83"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>const T *</type>
-        <definition>static const T * endstone::Registry&lt; T &gt;::Type::get</definition>
+      <memberdef kind="function" id="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt;</type>
+        <definition>static Nullable&lt; T &gt; endstone::Registry&lt; T &gt;::Type::get</definition>
         <argsstring>(Id id)</argsstring>
         <name>get</name>
         <qualifiedname>endstone::Registry::Type::get</qualifiedname>
@@ -185,20 +185,29 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Pointer to the entry, or nullptr if not found. </para>
+<simplesect kind="return"><para>The entry, or an empty handle if not found. </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the registry is not available yet. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="75" column="24" bodyfile="include/endstone/registry.h" bodystart="75" bodyend="75"/>
+        <location file="include/endstone/registry.h" line="77" column="25" bodyfile="include/endstone/registry.h" bodystart="77" bodyend="77"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>CRTP base for registry-backed types identified by an <ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>. </para>
     </briefdescription>
     <detaileddescription>
-<para>Provides <ref refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" kindref="member">getId()</ref>, <ref refid="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" kindref="member">getTranslationKey()</ref> pure virtual declarations, comparison operators, implicit conversion to Id, and a static <ref refid="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" kindref="member">get()</ref> method. </para>
+<para>Provides <ref refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" kindref="member">getId()</ref>, <ref refid="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" kindref="member">getTranslationKey()</ref> pure virtual declarations, comparison operators, implicit conversion to Id, and a static <ref refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" kindref="member">get()</ref> method. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
@@ -224,9 +233,9 @@
         <link refid="classendstone_1_1Registry_1_1Type"/>
       </node>
     </inheritancegraph>
-    <location file="include/endstone/registry.h" line="49" column="5" bodyfile="include/endstone/registry.h" bodystart="49" bodyend="82"/>
+    <location file="include/endstone/registry.h" line="50" column="5" bodyfile="include/endstone/registry.h" bodystart="50" bodyend="84"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" prot="public" virt="non-virtual"><scope>endstone::Registry::Type</scope><name>get</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" prot="public" virt="non-virtual"><scope>endstone::Registry::Type</scope><name>get</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" virt="pure-virtual"><scope>endstone::Registry::Type</scope><name>getId</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" prot="public" virt="pure-virtual"><scope>endstone::Registry::Type</scope><name>getTranslationKey</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" prot="public" virt="non-virtual"><scope>endstone::Registry::Type</scope><name>Id</name></member>

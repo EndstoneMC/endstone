@@ -81,10 +81,8 @@ Inherits the following classes: [endstone::IRegistry](classendstone_1_1IRegistry
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**forEach**](#function-foreach) (std::function&lt; bool(const T &)&gt; func) const = 0<br>_Apply a function to each stored element._  |
-| virtual T \* | [**get**](#function-get-12) ([**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; id) noexcept = 0<br>_Get the object by its identifier._  |
-| virtual const T \* | [**get**](#function-get-22) ([**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; id) noexcept const = 0<br>_Get the object by its identifier._  |
-| virtual T & | [**getOrThrow**](#function-getorthrow-12) ([**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; id) <br>_Get the object by its identifier or throw if missing._  |
-| virtual const T & | [**getOrThrow**](#function-getorthrow-22) ([**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; id) const<br>_Get the object by its identifier or throw if missing._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; | [**get**](#function-get) ([**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; id) noexcept const = 0<br>_Get the object by its identifier._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; | [**getOrThrow**](#function-getorthrow) ([**Identifier**](classendstone_1_1Identifier.md)&lt; T &gt; id) const<br>_Get the object by its identifier or throw if missing._  |
 
 
 ## Public Functions inherited from endstone::IRegistry
@@ -200,18 +198,15 @@ Iterates over all stored elements and applies the provided function to them. The
 
 
 
-### function get [1/2]
+### function get 
 
 _Get the object by its identifier._ 
 ```C++
-virtual T * endstone::Registry::get (
+virtual Nullable < T > endstone::Registry::get (
     Identifier < T > id
-) noexcept = 0
+) noexcept const = 0
 ```
 
-
-
-Returns a raw pointer to the object, or nullptr if not found.
 
 
 
@@ -225,7 +220,7 @@ Returns a raw pointer to the object, or nullptr if not found.
 
 **Returns:**
 
-T\* Pointer to the object, or nullptr if it does not exist. 
+The object, or an empty handle if it does not exist. 
 
 
 
@@ -237,89 +232,11 @@ T\* Pointer to the object, or nullptr if it does not exist.
 
 
 
-### function get [2/2]
-
-_Get the object by its identifier._ 
-```C++
-virtual const T * endstone::Registry::get (
-    Identifier < T > id
-) noexcept const = 0
-```
-
-
-
-Returns a raw pointer to the object, or nullptr if not found.
-
-
-
-
-**Parameters:**
-
-
-* `id` Non-null identifier to look up. 
-
-
-
-**Returns:**
-
-const T\* Pointer to the object, or nullptr if it does not exist. 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function getOrThrow [1/2]
+### function getOrThrow 
 
 _Get the object by its identifier or throw if missing._ 
 ```C++
-inline virtual T & endstone::Registry::getOrThrow (
-    Identifier < T > id
-) 
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `id` identifier of the object to retrieve. 
-
-
-
-**Returns:**
-
-T& Reference to the object with the given identifier. 
-
-
-
-
-**Exception:**
-
-
-* `std::invalid_argument` if no object with the given identifier exists. 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function getOrThrow [2/2]
-
-_Get the object by its identifier or throw if missing._ 
-```C++
-inline virtual const T & endstone::Registry::getOrThrow (
+inline virtual NotNull < T > endstone::Registry::getOrThrow (
     Identifier < T > id
 ) const
 ```
@@ -337,7 +254,7 @@ inline virtual const T & endstone::Registry::getOrThrow (
 
 **Returns:**
 
-const T& Const reference to the object with the given identifier. 
+The object with the given identifier. 
 
 
 
@@ -345,7 +262,7 @@ const T& Const reference to the object with the given identifier.
 **Exception:**
 
 
-* `std::invalid_argument` if no object with the given identifier exists. 
+* `std::out_of_range` if no object with the given identifier exists. 
 
 
 

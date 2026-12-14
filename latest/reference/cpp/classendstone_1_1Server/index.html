@@ -3418,8 +3418,8 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-server-22"><strong>Server</strong></a> (const Server &amp;) = delete<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1IRegistry/"><strong>IRegistry</strong></a> *</td>
-<td style="text-align: left;"><a href="#function-_getregistry"><strong>_getRegistry</strong></a> (const std::string &amp; type) const = 0<br><em>Returns the registry for the given type.</em></td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1IRegistry/"><strong>IRegistry</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-_getregistry"><strong>_getRegistry</strong></a> (const std::string &amp; type) const = 0<br><em>Returns the registry for the given type name.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -3450,7 +3450,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-createbossbar-22"><strong>createBossBar</strong></a> (std::string title, BarColor color, <a href="../namespaceendstone/#enum-barstyle"><strong>BarStyle</strong></a> style, std::vector&lt; <a href="../namespaceendstone/#enum-barflag"><strong>BarFlag</strong></a> &gt; flags) const = 0<br><em>Creates a boss bar instance to display to players. The progress defaults to 1.0.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1MapView/"><strong>MapView</strong></a> &amp;</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1MapView/"><strong>MapView</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-createmap"><strong>createMap</strong></a> (const <a href="../classendstone_1_1Dimension/"><strong>Dimension</strong></a> &amp; dimension) const = 0<br><em>Create a new map with an automatically assigned ID.</em></td>
 </tr>
 <tr>
@@ -3506,7 +3506,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getlanguage"><strong>getLanguage</strong></a> () const = 0<br><em>Gets the current language interface used by the server.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1Level/"><strong>Level</strong></a> *</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1Level/"><strong>Level</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-getlevel"><strong>getLevel</strong></a> () const = 0<br><em>Gets the server level.</em></td>
 </tr>
 <tr>
@@ -3514,7 +3514,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getlogger"><strong>getLogger</strong></a> () const = 0<br><em>Returns the primary logger associated with this server instance.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1MapView/"><strong>MapView</strong></a> *</td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; <a href="../classendstone_1_1MapView/"><strong>MapView</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-getmap"><strong>getMap</strong></a> (std::int64_t id) const = 0<br><em>Gets the map from the given item ID.</em></td>
 </tr>
 <tr>
@@ -3566,8 +3566,8 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getprotocolversion"><strong>getProtocolVersion</strong></a> () const = 0<br><em>Gets the network protocol version that this server supports.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const <a href="../classendstone_1_1Registry/"><strong>Registry</strong></a>&lt; T &gt; &amp;</td>
-<td style="text-align: left;"><a href="#function-getregistry"><strong>getRegistry</strong></a> () const<br></td>
+<td style="text-align: right;"><a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Registry/"><strong>Registry</strong></a>&lt; T &gt; &gt;</td>
+<td style="text-align: left;"><a href="#function-getregistry"><strong>getRegistry</strong></a> () const<br><em>Returns the registry for the given element type.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../classendstone_1_1Scheduler/"><strong>Scheduler</strong></a> &amp;</td>
@@ -3645,18 +3645,18 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-_getregistry">function _getRegistry<a class="headerlink" href="#function-_getregistry" title="Permanent link">&para;</a></h3>
-<p><em>Returns the registry for the given type.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">IRegistry</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">_getRegistry</span><span class="w"> </span><span class="p">(</span>
+<p><em>Returns the registry for the given type name.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">IRegistry</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">_getRegistry</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">type</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
-<p>If no registry is present for the given type null will be returned.</p>
+<p>If no registry is present for the given type name, an empty handle will be returned.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>type</code> of the registry to get</li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>the corresponding registry or null if not present </p>
+<p>the corresponding registry, or an empty handle if not present </p>
 <hr>
 
 <h3 id="function-broadcast">function broadcast<a class="headerlink" href="#function-broadcast" title="Permanent link">&para;</a></h3>
@@ -3764,7 +3764,7 @@ For latest updates join the chat on
 
 <h3 id="function-createmap">function createMap<a class="headerlink" href="#function-createmap" title="Permanent link">&para;</a></h3>
 <p><em>Create a new map with an automatically assigned ID.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MapView</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">createMap</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapView</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">createMap</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dimension</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
@@ -3892,7 +3892,7 @@ For latest updates join the chat on
 
 <h3 id="function-getlevel">function getLevel<a class="headerlink" href="#function-getlevel" title="Permanent link">&para;</a></h3>
 <p><em>Gets the server level.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Level</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">getLevel</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Level</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">getLevel</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>the server level </p>
@@ -3908,7 +3908,7 @@ For latest updates join the chat on
 
 <h3 id="function-getmap">function getMap<a class="headerlink" href="#function-getmap" title="Permanent link">&para;</a></h3>
 <p><em>Gets the map from the given item ID.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MapView</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">getMap</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MapView</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">getMap</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">id</span>
 </span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
@@ -3917,7 +3917,7 @@ For latest updates join the chat on
 <li><code>id</code> the id of the map to get</li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>a map view if it exists, or null otherwise </p>
+<p>a map view if it exists, or an empty handle otherwise </p>
 <hr>
 
 <h3 id="function-getmaxplayers">function getMaxPlayers<a class="headerlink" href="#function-getmaxplayers" title="Permanent link">&para;</a></h3>
@@ -4035,9 +4035,20 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-getregistry">function getRegistry<a class="headerlink" href="#function-getregistry" title="Permanent link">&para;</a></h3>
+<p><em>Returns the registry for the given element type.</em> 
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Registry</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">getRegistry</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Registry</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Server</span><span class="o">::</span><span class="n">getRegistry</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> The element type whose registry to retrieve, which declares ENDSTONE_REGISTRY_TYPE. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>the corresponding registry. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> if the registry is not available yet, which is the case until the world is loaded. </li>
+</ul>
 <hr>
 
 <h3 id="function-getscheduler">function getScheduler<a class="headerlink" href="#function-getscheduler" title="Permanent link">&para;</a></h3>

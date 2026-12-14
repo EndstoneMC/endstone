@@ -86,11 +86,11 @@ See [endstone::ItemMeta](classendstone_1_1ItemMeta.md)
 | Type | Name |
 | ---: | :--- |
 | virtual MapId | [**getMapId**](#function-getmapid) () const = 0<br>_Gets the map ID that is set. This is used to determine what map is displayed._  |
-| virtual [**MapView**](classendstone_1_1MapView.md) \* | [**getMapView**](#function-getmapview) () const = 0<br>_Gets the map view associated with this map item._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**getMapView**](#function-getmapview) () const = 0<br>_Gets the map view associated with this map item._  |
 | virtual bool | [**hasMapId**](#function-hasmapid) () const = 0<br>_Checks for existence of a map ID number._  |
 | virtual bool | [**hasMapView**](#function-hasmapview) () const = 0<br>_Checks for existence of an associated map._  |
 | virtual void | [**setMapId**](#function-setmapid) (MapId id) = 0<br>_Sets the map ID. This is used to determine what map is displayed._  |
-| virtual void | [**setMapView**](#function-setmapview) (const [**MapView**](classendstone_1_1MapView.md) \* map) = 0<br>_Sets the associated map. This is used to determine what map is displayed._  |
+| virtual void | [**setMapView**](#function-setmapview) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; & map) = 0<br>_Sets the associated map. This is used to determine what map is displayed._  |
 
 
 ## Public Functions inherited from endstone::ItemMeta
@@ -106,7 +106,7 @@ See [endstone::ItemMeta](classendstone_1_1ItemMeta.md)
 | virtual int | [**getDamage**](classendstone_1_1ItemMeta.md#function-getdamage) () const = 0<br>_Gets the damage._  |
 | virtual std::string | [**getDisplayName**](classendstone_1_1ItemMeta.md#function-getdisplayname) () const = 0<br>_Gets the display name that is set._  |
 | virtual int | [**getEnchantLevel**](classendstone_1_1ItemMeta.md#function-getenchantlevel) (EnchantmentId id) const = 0<br>_Checks for the level of the specified enchantment._  |
-| virtual std::unordered\_map&lt; const [**Enchantment**](classendstone_1_1Enchantment.md) \*, int &gt; | [**getEnchants**](classendstone_1_1ItemMeta.md#function-getenchants) () const = 0<br>_Returns a copy the enchantments in this_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _._ |
+| virtual std::unordered\_map&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Enchantment**](classendstone_1_1Enchantment.md) &gt;, int &gt; | [**getEnchants**](classendstone_1_1ItemMeta.md#function-getenchants) () const = 0<br>_Returns a copy the enchantments in this_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _._ |
 | virtual const core::ItemMetaExtras & | [**getExtras**](classendstone_1_1ItemMeta.md#function-getextras) () const = 0<br> |
 | virtual std::vector&lt; std::string &gt; | [**getLore**](classendstone_1_1ItemMeta.md#function-getlore) () const = 0<br>_Gets the lore that is set._  |
 | virtual int | [**getRepairCost**](classendstone_1_1ItemMeta.md#function-getrepaircost) () const = 0<br>_Gets the repair penalty._  |
@@ -230,7 +230,7 @@ the map ID that is set
 
 _Gets the map view associated with this map item._ 
 ```C++
-virtual MapView * endstone::MapMeta::getMapView () const = 0
+virtual Nullable < MapView > endstone::MapMeta::getMapView () const = 0
 ```
 
 
@@ -246,7 +246,7 @@ Plugins should check that [**hasMapView()**](classendstone_1_1MapMeta.md#functio
 
 **Returns:**
 
-the map view, or nullptr if the item [**hasMapView()**](classendstone_1_1MapMeta.md#function-hasmapview), but this map does not exist on the server 
+the map view, or an empty handle if the item [**hasMapView()**](classendstone_1_1MapMeta.md#function-hasmapview), but this map does not exist on the server 
 
 
 
@@ -340,7 +340,7 @@ virtual void endstone::MapMeta::setMapId (
 _Sets the associated map. This is used to determine what map is displayed._ 
 ```C++
 virtual void endstone::MapMeta::setMapView (
-    const MapView * map
+    const Nullable < MapView > & map
 ) = 0
 ```
 

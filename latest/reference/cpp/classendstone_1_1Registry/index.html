@@ -2655,9 +2655,9 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-get-12" class="md-nav__link">
+    <a href="#function-get" class="md-nav__link">
       <span class="md-ellipsis">
-        function get [&frac12;]
+        function get
       </span>
     </a>
 
@@ -2668,35 +2668,9 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-get-22" class="md-nav__link">
+    <a href="#function-getorthrow" class="md-nav__link">
       <span class="md-ellipsis">
-        function get [2/2]
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-                
-            
-                
-                    <li class="md-nav__item">
-    <a href="#function-getorthrow-12" class="md-nav__link">
-      <span class="md-ellipsis">
-        function getOrThrow [&frac12;]
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-                
-            
-                
-                    <li class="md-nav__item">
-    <a href="#function-getorthrow-22" class="md-nav__link">
-      <span class="md-ellipsis">
-        function getOrThrow [2/2]
+        function getOrThrow
       </span>
     </a>
 
@@ -2780,20 +2754,12 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-foreach"><strong>forEach</strong></a> (std::function&lt; bool(const T &amp;)&gt; func) const = 0<br><em>Apply a function to each stored element.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual T *</td>
-<td style="text-align: left;"><a href="#function-get-12"><strong>get</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a>&lt; T &gt; id) noexcept = 0<br><em>Get the object by its identifier.</em></td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1Nullable/"><strong>Nullable</strong></a>&lt; T &gt;</td>
+<td style="text-align: left;"><a href="#function-get"><strong>get</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a>&lt; T &gt; id) noexcept const = 0<br><em>Get the object by its identifier.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual const T *</td>
-<td style="text-align: left;"><a href="#function-get-22"><strong>get</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a>&lt; T &gt; id) noexcept const = 0<br><em>Get the object by its identifier.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">virtual T &amp;</td>
-<td style="text-align: left;"><a href="#function-getorthrow-12"><strong>getOrThrow</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a>&lt; T &gt; id) <br><em>Get the object by its identifier or throw if missing.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">virtual const T &amp;</td>
-<td style="text-align: left;"><a href="#function-getorthrow-22"><strong>getOrThrow</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a>&lt; T &gt; id) const<br><em>Get the object by its identifier or throw if missing.</em></td>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; T &gt;</td>
+<td style="text-align: left;"><a href="#function-getorthrow"><strong>getOrThrow</strong></a> (<a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a>&lt; T &gt; id) const<br><em>Get the object by its identifier or throw if missing.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2833,69 +2799,35 @@ For latest updates join the chat on
 </ul>
 <hr>
 
-<h3 id="function-get-12">function get [&frac12;]<a class="headerlink" href="#function-get-12" title="Permanent link">&para;</a></h3>
+<h3 id="function-get">function get<a class="headerlink" href="#function-get" title="Permanent link">&para;</a></h3>
 <p><em>Get the object by its identifier.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">Identifier</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">id</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
-<p>Returns a raw pointer to the object, or nullptr if not found.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>id</code> <a href="../classendstone_1_1Identifier/"><strong>Identifier</strong></a> to look up. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>T* Pointer to the object, or nullptr if it does not exist. </p>
+<p>The object, or an empty handle if it does not exist. </p>
 <hr>
 
-<h3 id="function-get-22">function get [2/2]<a class="headerlink" href="#function-get-22" title="Permanent link">&para;</a></h3>
-<p><em>Get the object by its identifier.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">get</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-getorthrow">function getOrThrow<a class="headerlink" href="#function-getorthrow" title="Permanent link">&para;</a></h3>
+<p><em>Get the object by its identifier or throw if missing.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">getOrThrow</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">Identifier</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">id</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-</span></code></pre></div></p>
-<p>Returns a raw pointer to the object, or nullptr if not found.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>id</code> Non-null identifier to look up. </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>const T* Pointer to the object, or nullptr if it does not exist. </p>
-<hr>
-
-<h3 id="function-getorthrow-12">function getOrThrow [&frac12;]<a class="headerlink" href="#function-getorthrow-12" title="Permanent link">&para;</a></h3>
-<p><em>Get the object by its identifier or throw if missing.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">getOrThrow</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">Identifier</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">id</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>id</code> identifier of the object to retrieve. </li>
 </ul>
 <p><strong>Returns:</strong></p>
-<p>T&amp; Reference to the object with the given identifier. </p>
+<p>The object with the given identifier. </p>
 <p><strong>Exception:</strong></p>
 <ul>
-<li><code>std::invalid_argument</code> if no object with the given identifier exists. </li>
-</ul>
-<hr>
-
-<h3 id="function-getorthrow-22">function getOrThrow [2/2]<a class="headerlink" href="#function-getorthrow-22" title="Permanent link">&para;</a></h3>
-<p><em>Get the object by its identifier or throw if missing.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">getOrThrow</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">Identifier</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">id</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div></p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>id</code> identifier of the object to retrieve. </li>
-</ul>
-<p><strong>Returns:</strong></p>
-<p>const T&amp; Const reference to the object with the given identifier. </p>
-<p><strong>Exception:</strong></p>
-<ul>
-<li><code>std::invalid_argument</code> if no object with the given identifier exists. </li>
+<li><code>std::out_of_range</code> if no object with the given identifier exists. </li>
 </ul>
 <hr>
 

@@ -54,7 +54,7 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 | ---: | :--- |
 |   | [**PluginManager**](#function-pluginmanager-12) () = default<br> |
 |   | [**PluginManager**](#function-pluginmanager-22) (PluginManager const &) = delete<br> |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; | [**addPermission**](#function-addpermission) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; perm) = 0<br> |
+| virtual void | [**addPermission**](#function-addpermission) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; perm) = 0<br> |
 | virtual void | [**callEvent**](#function-callevent) ([**Event**](classendstone_1_1Event.md) & event) = 0<br> |
 | virtual void | [**clearPlugins**](#function-clearplugins) () = 0<br> |
 | virtual void | [**disablePlugin**](#function-disableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) = 0<br> |
@@ -148,7 +148,7 @@ endstone::PluginManager::PluginManager (
 ### function addPermission 
 
 ```C++
-virtual NotNull < Permission > endstone::PluginManager::addPermission (
+virtual void endstone::PluginManager::addPermission (
     NotNull < Permission > perm
 ) = 0
 ```
@@ -167,10 +167,10 @@ Adds a [**Permission**](classendstone_1_1Permission.md) to this plugin manager.
 
 
 
-**Returns:**
+**Exception:**
 
-The added permission 
 
+* `std::invalid_argument` if a permission with the same name is already defined 
 
 
 

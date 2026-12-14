@@ -1098,7 +1098,7 @@
     <member refid="classendstone_1_1ItemMeta_1ac43230ac05adb1a16d1d6d60049dc010" kind="function"><name>hasEnchants</name></member>
     <member refid="classendstone_1_1ItemMeta_1ade351771a140fed5f755067c9fa8d6e3" kind="function"><name>hasEnchant</name></member>
     <member refid="classendstone_1_1ItemMeta_1a4ada54133ca59faa19c55d38b3be845f" kind="function"><name>getEnchantLevel</name></member>
-    <member refid="classendstone_1_1ItemMeta_1afe5fbc4ed421b33e455d1e2e679d76e5" kind="function"><name>getEnchants</name></member>
+    <member refid="classendstone_1_1ItemMeta_1ab9269e814d666500f78581949de92166" kind="function"><name>getEnchants</name></member>
     <member refid="classendstone_1_1ItemMeta_1ac1ee49d00e1cdd56816e0e775bff4241" kind="function"><name>addEnchant</name></member>
     <member refid="classendstone_1_1ItemMeta_1ad00a6e480dbda4f8e054f48cd318756f" kind="function"><name>removeEnchant</name></member>
     <member refid="classendstone_1_1ItemMeta_1ada041111e07c6434bc9ac04a0b82cd61" kind="function"><name>removeEnchants</name></member>
@@ -1302,7 +1302,7 @@
   </compound>
   <compound refid="classendstone_1_1MapCanvas" kind="class"><name>endstone::MapCanvas</name>
     <member refid="classendstone_1_1MapCanvas_1a5130d9187ef7596b7fa535241dd0b8d6" kind="function"><name>~MapCanvas</name></member>
-    <member refid="classendstone_1_1MapCanvas_1a49128d914ad9dd72f7c10231ea91b613" kind="function"><name>getMapView</name></member>
+    <member refid="classendstone_1_1MapCanvas_1ac5ebce61ba1c3945492330338eb8b393" kind="function"><name>getMapView</name></member>
     <member refid="classendstone_1_1MapCanvas_1a1b9ebc993a915ba2eb8998b428a847a5" kind="function"><name>getCursors</name></member>
     <member refid="classendstone_1_1MapCanvas_1abc7a84ff2147636d451c6e9a87294d31" kind="function"><name>setCursors</name></member>
     <member refid="classendstone_1_1MapCanvas_1ab9a56206d8bb2728a78f500059c805ae" kind="function"><name>setPixelColor</name></member>
@@ -1360,9 +1360,9 @@
     <member refid="classendstone_1_1MapCursor_1a5dca61d7f87cb3113256b691645467c6" kind="function"><name>setCaption</name></member>
   </compound>
   <compound refid="classendstone_1_1MapInitializeEvent" kind="class"><name>endstone::MapInitializeEvent</name>
-    <member refid="classendstone_1_1MapInitializeEvent_1a4c38adc35361eb0bdd9de48665244369" kind="variable"><name>map_</name></member>
-    <member refid="classendstone_1_1MapInitializeEvent_1ae3c1caa0f7a0d1fb7987307e6305fa35" kind="function"><name>MapInitializeEvent</name></member>
-    <member refid="classendstone_1_1MapInitializeEvent_1ab82614a939a5a9a0ec1bd7ed24007994" kind="function"><name>getMap</name></member>
+    <member refid="classendstone_1_1MapInitializeEvent_1a820e57734125ead4caa9b4ef2d57b121" kind="variable"><name>map_</name></member>
+    <member refid="classendstone_1_1MapInitializeEvent_1a299f79f27a438dfd8c511efe26373a03" kind="function"><name>MapInitializeEvent</name></member>
+    <member refid="classendstone_1_1MapInitializeEvent_1a3c8b72f9ca4a3852f4836f8d3db4633e" kind="function"><name>getMap</name></member>
   </compound>
   <compound refid="classendstone_1_1MapMeta" kind="class"><name>endstone::MapMeta</name>
     <member refid="classendstone_1_1MapMeta_1a0c1d1fc1447dcd87b0a57fc76769a209" kind="typedef"><name>MapId</name></member>
@@ -1370,8 +1370,8 @@
     <member refid="classendstone_1_1MapMeta_1a7061bbab491883854847dba81ca9b858" kind="function"><name>getMapId</name></member>
     <member refid="classendstone_1_1MapMeta_1aef8d3210e296dfbfcab867466c16af9f" kind="function"><name>setMapId</name></member>
     <member refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kind="function"><name>hasMapView</name></member>
-    <member refid="classendstone_1_1MapMeta_1a01254f080fe2baea5430b5cd1f6b083d" kind="function"><name>getMapView</name></member>
-    <member refid="classendstone_1_1MapMeta_1af6a08274ff7dcecc69da6da904a250ac" kind="function"><name>setMapView</name></member>
+    <member refid="classendstone_1_1MapMeta_1ad6f562dddeb2031d0a3b9c15fc0d2901" kind="function"><name>getMapView</name></member>
+    <member refid="classendstone_1_1MapMeta_1a3d972f8961820d35330b7874bb2b7116" kind="function"><name>setMapView</name></member>
   </compound>
   <compound refid="classendstone_1_1MapRenderer" kind="class"><name>endstone::MapRenderer</name>
     <member refid="classendstone_1_1MapRenderer_1a241417d1788753148454dc43c62db045" kind="friend"><name>core::EndstoneMapView</name></member>
@@ -1379,8 +1379,8 @@
     <member refid="classendstone_1_1MapRenderer_1ac44bbcfebbdd168c39e5653ab03805ba" kind="function"><name>MapRenderer</name></member>
     <member refid="classendstone_1_1MapRenderer_1a8772440cd8520c99a6ab6b3c5f4d1cbc" kind="function"><name>~MapRenderer</name></member>
     <member refid="classendstone_1_1MapRenderer_1a2b1e4003332c6d6d04cb86417f857fd3" kind="function"><name>isContextual</name></member>
-    <member refid="classendstone_1_1MapRenderer_1aa373a4708be2892341831df75a246bfc" kind="function"><name>initialize</name></member>
-    <member refid="classendstone_1_1MapRenderer_1a2ffd5d14ab9ff49f698f187b14159778" kind="function"><name>render</name></member>
+    <member refid="classendstone_1_1MapRenderer_1a5bc80d3ed9c534c196ac96fb0d1326f5" kind="function"><name>initialize</name></member>
+    <member refid="classendstone_1_1MapRenderer_1a7a674e24d3b104f2e6dbae3411f4fd27" kind="function"><name>render</name></member>
     <member refid="classendstone_1_1MapRenderer_1a6c4589d423e45ff060a37cb4f7e7a0c9" kind="function"><name>isEndstoneMapRenderer</name></member>
   </compound>
   <compound refid="classendstone_1_1MapView" kind="class"><name>endstone::MapView</name>
@@ -2058,7 +2058,7 @@
     <member refid="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" kind="function"><name>callEvent</name></member>
     <member refid="classendstone_1_1PluginManager_1a3f7b1b0a5e838c7b299a93e12a816ea6" kind="function"><name>registerEvent</name></member>
     <member refid="classendstone_1_1PluginManager_1a9385adab1c50ebe9d50eade00567dfd0" kind="function"><name>getPermission</name></member>
-    <member refid="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" kind="function"><name>addPermission</name></member>
+    <member refid="classendstone_1_1PluginManager_1ae128d01a9ed33e36fad3469c29164b14" kind="function"><name>addPermission</name></member>
     <member refid="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" kind="function"><name>removePermission</name></member>
     <member refid="classendstone_1_1PluginManager_1a88d24d0be87c7a5905c69638c667e324" kind="function"><name>removePermission</name></member>
     <member refid="classendstone_1_1PluginManager_1a4db90729887a2364ee67c085e368d033" kind="function"><name>getDefaultPermissions</name></member>
@@ -2132,10 +2132,8 @@
     <member refid="classendstone_1_1Recipe_1a4e20782db3c7f6ea868059af8f2b1cc1" kind="function"><name>getResult</name></member>
   </compound>
   <compound refid="classendstone_1_1Registry" kind="class"><name>endstone::Registry</name>
-    <member refid="classendstone_1_1Registry_1a97c2758ea2a49ded5abeae90e02a31a0" kind="function"><name>get</name></member>
-    <member refid="classendstone_1_1Registry_1a1e7e2da1521bc7755ca57cbf5bd41fda" kind="function"><name>get</name></member>
-    <member refid="classendstone_1_1Registry_1a3c9abfdf664a59b267798fd1dfc1a884" kind="function"><name>getOrThrow</name></member>
-    <member refid="classendstone_1_1Registry_1a341f0a7dbb53815740f1c23b47ccddec" kind="function"><name>getOrThrow</name></member>
+    <member refid="classendstone_1_1Registry_1ad35f4b76335662614e9abf7a12a2b339" kind="function"><name>get</name></member>
+    <member refid="classendstone_1_1Registry_1a2f8eac6ab9555a7ec0315915f068b042" kind="function"><name>getOrThrow</name></member>
     <member refid="classendstone_1_1Registry_1ad4ccf75b2d21093309be4663cbc9e71b" kind="function"><name>forEach</name></member>
   </compound>
   <compound refid="classendstone_1_1Scheduler" kind="class"><name>endstone::Scheduler</name>
@@ -2203,7 +2201,7 @@
     <member refid="classendstone_1_1Server_1ad67d5847b45b8fb7d23efbb4f1321a01" kind="function"><name>getCommandSender</name></member>
     <member refid="classendstone_1_1Server_1ae51b7402688f21fe9779349df0c5df73" kind="function"><name>dispatchCommand</name></member>
     <member refid="classendstone_1_1Server_1a5c2d347170670b60809ea7ca42e8f045" kind="function"><name>getScheduler</name></member>
-    <member refid="classendstone_1_1Server_1a22293d531e15da6ab46fcf6f303385b7" kind="function"><name>getLevel</name></member>
+    <member refid="classendstone_1_1Server_1a42d1c218dfe541ac64cb043c8631e90b" kind="function"><name>getLevel</name></member>
     <member refid="classendstone_1_1Server_1a6d63beaa8eac5c79ccb387447e977214" kind="function"><name>getOnlinePlayers</name></member>
     <member refid="classendstone_1_1Server_1acac268b65787dd0261790dab8c4f110d" kind="function"><name>getMaxPlayers</name></member>
     <member refid="classendstone_1_1Server_1a44ff16f118e70e3a032854124ffca958" kind="function"><name>setMaxPlayers</name></member>
@@ -2236,10 +2234,10 @@
     <member refid="classendstone_1_1Server_1a6aabbee05ed99ba41702ae926c6374b2" kind="function"><name>getBanList</name></member>
     <member refid="classendstone_1_1Server_1a8ab4971ec939f666bf3b98d1a80c7af3" kind="function"><name>getIpBanList</name></member>
     <member refid="classendstone_1_1Server_1a846007f57bf27a84e78f49b218c2fa7c" kind="function"><name>getServiceManager</name></member>
-    <member refid="classendstone_1_1Server_1a9ea05521ca2c068fb9acf07dd7af2eeb" kind="function"><name>_getRegistry</name></member>
-    <member refid="classendstone_1_1Server_1a767171af5232bcf5c1d1502f4903edea" kind="function"><name>getRegistry</name></member>
-    <member refid="classendstone_1_1Server_1a1934abd049be85a1a3bf8170a0c56d49" kind="function"><name>getMap</name></member>
-    <member refid="classendstone_1_1Server_1a4d65ff2e2b62f582c1615497bb8b5d83" kind="function"><name>createMap</name></member>
+    <member refid="classendstone_1_1Server_1ae16c450a5fc1dd5811e954def0a8549d" kind="function"><name>_getRegistry</name></member>
+    <member refid="classendstone_1_1Server_1a5afd27cac570725b6a4ada9cdde6e3f5" kind="function"><name>getRegistry</name></member>
+    <member refid="classendstone_1_1Server_1a72a03111c8b66f63f7e6dd179f4eee7a" kind="function"><name>getMap</name></member>
+    <member refid="classendstone_1_1Server_1a1ac5ad03766376b08d1105fe9e7b847e" kind="function"><name>createMap</name></member>
   </compound>
   <compound refid="classendstone_1_1ServerCommandEvent" kind="class"><name>endstone::ServerCommandEvent</name>
     <member refid="classendstone_1_1ServerCommandEvent_1a7cffd99adc29d5cbf698c13bbffaaa4a" kind="variable"><name>sender_</name></member>
@@ -2459,7 +2457,7 @@
     <member refid="classendstone_1_1Registry_1_1Type_1a0e07b4427e10e44725cefa814de62a11" kind="function"><name>operator==</name></member>
     <member refid="classendstone_1_1Registry_1_1Type_1aece109daae5dede57edc8c23ef174aff" kind="function"><name>operator!=</name></member>
     <member refid="classendstone_1_1Registry_1_1Type_1ab333d4c3e969abfb5dd01c4ce34d7154" kind="function"><name>operator Id</name></member>
-    <member refid="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" kind="function"><name>get</name></member>
+    <member refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" kind="function"><name>get</name></member>
   </compound>
   <compound refid="classendstone_1_1UUID" kind="class"><name>endstone::UUID</name>
     <member refid="classendstone_1_1UUID_1a1364e6289755ab27da41bf19976530d1" kind="variable"><name>data</name></member>

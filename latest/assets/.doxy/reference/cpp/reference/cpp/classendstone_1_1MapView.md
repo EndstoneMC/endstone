@@ -14,6 +14,7 @@ _Represents a map item._
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 
 
 
@@ -33,6 +34,26 @@ _Represents a map item._
 | Type | Name |
 | ---: | :--- |
 | enum uint8\_t | [**Scale**](#enum-scale)  <br>_An enum representing all possible scales a map can be set to._  |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -75,6 +96,41 @@ _Represents a map item._
 | virtual void | [**setScale**](#function-setscale) ([**Scale**](classendstone_1_1MapView.md#enum-scale) scale) = 0<br>_Set the scale of this map._  |
 | virtual void | [**setUnlimitedTracking**](#function-setunlimitedtracking) (bool unlimited) = 0<br>_Whether the map will show a smaller position cursor (true), or no position cursor (false) when cursor is outside of map's range._  |
 | virtual  | [**~MapView**](#function-mapview) () = default<br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

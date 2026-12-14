@@ -38,6 +38,7 @@
 #include "endstone/ban/player_ban_list.h"
 #include "endstone/block/block_data.h"
 #include "endstone/boss/boss_bar.h"
+#include "endstone/check.h"
 #include "endstone/lang/language.h"
 #include "endstone/level/level.h"
 #include "endstone/logger.h"
@@ -92,7 +93,7 @@ public:
 
     [[nodiscard]] virtual Scheduler &getScheduler() const = 0;
 
-    [[nodiscard]] virtual Level *getLevel() const = 0;
+    [[nodiscard]] virtual Nullable<Level> getLevel() const = 0;
 
     [[nodiscard]] virtual std::vector<Player *> getOnlinePlayers() const = 0;
 
@@ -169,17 +170,21 @@ public:
 
     [[nodiscard]] virtual ServiceManager &getServiceManager() const = 0;
 
-    [[nodiscard]] virtual IRegistry *_getRegistry(const std::string &type) const = 0;
+    [[nodiscard]] virtual Nullable<IRegistry> _getRegistry(const std::string &type) const = 0;
 
     template <typename T>
-    [[nodiscard]] const Registry<T> &getRegistry() const
+        requires requires { T::RegistryType; }
+    [[nodiscard]] NotNull<Registry<T>> getRegistry() const
     {
-        return *static_cast<Registry<T> *>(_getRegistry(T::RegistryType));
+        const auto registry = _getRegistry(T::RegistryType);
+        Preconditions::checkArgument(static_cast<bool>(registry), "{} points to a registry that is not available yet",
+                                     T::RegistryType);
+        return registry.template cast<Registry<T>>().value();
     }
 
-    [[nodiscard]] virtual MapView *getMap(std::int64_t id) const = 0;
+    [[nodiscard]] virtual Nullable<MapView> getMap(std::int64_t id) const = 0;
 
-    [[nodiscard]] virtual MapView &createMap(const Dimension &dimension) const = 0;
+    [[nodiscard]] virtual NotNull<MapView> createMap(const Dimension &dimension) const = 0;
 
     inline static const std::string BroadcastChannelAdmin = "endstone.broadcast.admin";
 

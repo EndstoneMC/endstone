@@ -48,9 +48,9 @@ private:
 public:
     [[nodiscard]] bool isContextual() const { return is_contextual_; }
 
-    virtual void initialize(MapView &map) {}
+    virtual void initialize(NotNull<MapView> map) {}
 
-    virtual void render(MapView &map, MapCanvas &canvas, Player &player) = 0;
+    virtual void render(NotNull<MapView> map, MapCanvas &canvas, Player &player) = 0;
 
 private:
     bool is_contextual_;

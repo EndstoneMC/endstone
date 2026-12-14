@@ -11,41 +11,9 @@
       </param>
     </templateparamlist>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1Registry_1a97c2758ea2a49ded5abeae90e02a31a0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
-        <type>T *</type>
-        <definition>virtual T * endstone::Registry&lt; T &gt;::get</definition>
-        <argsstring>(Identifier&lt; T &gt; id) noexcept=0</argsstring>
-        <name>get</name>
-        <qualifiedname>endstone::Registry::get</qualifiedname>
-        <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; T &gt;</type>
-          <declname>id</declname>
-        </param>
-        <briefdescription>
-<para>Get the object by its identifier. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Returns a raw pointer to the object, or nullptr if not found.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>id</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref> to look up. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>T* Pointer to the object, or nullptr if it does not exist. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/registry.h" line="92" column="15"/>
-      </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Registry_1a1e7e2da1521bc7755ca57cbf5bd41fda" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
-        <type>const T *</type>
-        <definition>virtual const T * endstone::Registry&lt; T &gt;::get</definition>
+      <memberdef kind="function" id="classendstone_1_1Registry_1ad35f4b76335662614e9abf7a12a2b339" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt;</type>
+        <definition>virtual Nullable&lt; T &gt; endstone::Registry&lt; T &gt;::get</definition>
         <argsstring>(Identifier&lt; T &gt; id) const noexcept=0</argsstring>
         <name>get</name>
         <qualifiedname>endstone::Registry::get</qualifiedname>
@@ -57,67 +25,26 @@
 <para>Get the object by its identifier. </para>
         </briefdescription>
         <detaileddescription>
-<para>Returns a raw pointer to the object, or nullptr if not found.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>id</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Non-null identifier to look up. </para>
+<para><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref> to look up. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>const T* Pointer to the object, or nullptr if it does not exist. </para>
+<simplesect kind="return"><para>The object, or an empty handle if it does not exist. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="102" column="21"/>
+        <location file="include/endstone/registry.h" line="92" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Registry_1a3c9abfdf664a59b267798fd1dfc1a884" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
-        <type>T &amp;</type>
-        <definition>virtual T &amp; endstone::Registry&lt; T &gt;::getOrThrow</definition>
-        <argsstring>(Identifier&lt; T &gt; id)</argsstring>
-        <name>getOrThrow</name>
-        <qualifiedname>endstone::Registry::getOrThrow</qualifiedname>
-        <param>
-          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; T &gt;</type>
-          <declname>id</declname>
-        </param>
-        <briefdescription>
-<para>Get the object by its identifier or throw if missing. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>id</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>identifier of the object to retrieve. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>T&amp; Reference to the object with the given identifier. </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::invalid_argument</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if no object with the given identifier exists. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/registry.h" line="111" column="15" bodyfile="include/endstone/registry.h" bodystart="111" bodyend="117"/>
-      </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Registry_1a341f0a7dbb53815740f1c23b47ccddec" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
-        <type>const T &amp;</type>
-        <definition>virtual const T &amp; endstone::Registry&lt; T &gt;::getOrThrow</definition>
+      <memberdef kind="function" id="classendstone_1_1Registry_1a2f8eac6ab9555a7ec0315915f068b042" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; T &gt;</type>
+        <definition>virtual NotNull&lt; T &gt; endstone::Registry&lt; T &gt;::getOrThrow</definition>
         <argsstring>(Identifier&lt; T &gt; id) const</argsstring>
         <name>getOrThrow</name>
         <qualifiedname>endstone::Registry::getOrThrow</qualifiedname>
@@ -138,11 +65,11 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>const T&amp; Const reference to the object with the given identifier. </para>
+<simplesect kind="return"><para>The object with the given identifier. </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername>std::invalid_argument</parametername>
+<parametername>std::out_of_range</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>if no object with the given identifier exists. </para>
@@ -153,7 +80,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="126" column="21" bodyfile="include/endstone/registry.h" bodystart="126" bodyend="132"/>
+        <location file="include/endstone/registry.h" line="101" column="22" bodyfile="include/endstone/registry.h" bodystart="101" bodyend="107"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Registry_1ad4ccf75b2d21093309be4663cbc9e71b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -183,7 +110,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="144" column="18"/>
+        <location file="include/endstone/registry.h" line="119" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -226,13 +153,11 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/registry.h" line="41" column="1" bodyfile="include/endstone/registry.h" bodystart="41" bodyend="145"/>
+    <location file="include/endstone/registry.h" line="42" column="1" bodyfile="include/endstone/registry.h" bodystart="42" bodyend="120"/>
     <listofallmembers>
       <member refid="classendstone_1_1Registry_1ad4ccf75b2d21093309be4663cbc9e71b" prot="public" virt="pure-virtual"><scope>endstone::Registry</scope><name>forEach</name></member>
-      <member refid="classendstone_1_1Registry_1a97c2758ea2a49ded5abeae90e02a31a0" prot="public" virt="pure-virtual"><scope>endstone::Registry</scope><name>get</name></member>
-      <member refid="classendstone_1_1Registry_1a1e7e2da1521bc7755ca57cbf5bd41fda" prot="public" virt="pure-virtual"><scope>endstone::Registry</scope><name>get</name></member>
-      <member refid="classendstone_1_1Registry_1a3c9abfdf664a59b267798fd1dfc1a884" prot="public" virt="virtual"><scope>endstone::Registry</scope><name>getOrThrow</name></member>
-      <member refid="classendstone_1_1Registry_1a341f0a7dbb53815740f1c23b47ccddec" prot="public" virt="virtual"><scope>endstone::Registry</scope><name>getOrThrow</name></member>
+      <member refid="classendstone_1_1Registry_1ad35f4b76335662614e9abf7a12a2b339" prot="public" virt="pure-virtual"><scope>endstone::Registry</scope><name>get</name></member>
+      <member refid="classendstone_1_1Registry_1a2f8eac6ab9555a7ec0315915f068b042" prot="public" virt="virtual"><scope>endstone::Registry</scope><name>getOrThrow</name></member>
       <member refid="classendstone_1_1IRegistry_1a06d066c86d938e8ab986cb51eadae54f" prot="public" virt="virtual"><scope>endstone::Registry</scope><name>~IRegistry</name></member>
     </listofallmembers>
   </compounddef>

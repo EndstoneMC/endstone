@@ -29,12 +29,13 @@
 #include <vector>
 
 #include "endstone/map/map_renderer.h"
+#include "endstone/object.h"
 
 namespace endstone {
 
 class Dimension;
 
-class MapView {
+class MapView : public Object {
 public:
     enum class Scale : uint8_t {
         Closest = 0,

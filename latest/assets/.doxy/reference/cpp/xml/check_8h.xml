@@ -6,6 +6,7 @@
     <includes local="no">stdexcept</includes>
     <includes local="no">utility</includes>
     <includedby refid="map__cursor_8h" local="yes">include/endstone/map/map_cursor.h</includedby>
+    <includedby refid="server_8h" local="yes">include/endstone/server.h</includedby>
     <includedby refid="pointers_8h" local="yes">include/endstone/util/pointers.h</includedby>
     <incdepgraph>
       <node id="1">
@@ -89,6 +90,8 @@
         <label>include/endstone/check.h</label>
         <link refid="check_8h"/>
         <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
@@ -732,6 +735,8 @@
         </childnode>
         <childnode refid="56" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
         <childnode refid="70" relation="include">
         </childnode>
         <childnode refid="103" relation="include">
@@ -739,6 +744,8 @@
         <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="44" relation="include">
         </childnode>

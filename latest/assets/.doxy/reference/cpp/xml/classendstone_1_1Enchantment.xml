@@ -826,7 +826,7 @@
       <member refid="classendstone_1_1Enchantment_1a39447ccc523ab709f9aad17dd6dfba06" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>Flame</name></member>
       <member refid="classendstone_1_1Enchantment_1a77cbd7b93fbfcc75fb8afcfb7b33b6cb" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>Fortune</name></member>
       <member refid="classendstone_1_1Enchantment_1a4d2377f98184f466cfe11b4e4b931d2d" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>FrostWalker</name></member>
-      <member refid="classendstone_1_1Registry_1_1Type_1adb225834ec0af1fdd72f998cbee22946" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>get</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>get</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" virt="pure-virtual"><scope>endstone::Enchantment</scope><name>getId</name></member>
       <member refid="classendstone_1_1Enchantment_1a136c9d559081586af3d83318c1934b34" prot="public" virt="pure-virtual"><scope>endstone::Enchantment</scope><name>getMaxLevel</name></member>
       <member refid="classendstone_1_1Enchantment_1acbc90855ee54a401ea5e8e3e45e80d09" prot="public" virt="pure-virtual"><scope>endstone::Enchantment</scope><name>getStartLevel</name></member>

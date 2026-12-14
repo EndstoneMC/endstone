@@ -347,6 +347,8 @@
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
       </node>
       <node id="61">
         <label>endstone/map/map_cursor.h</label>
@@ -376,6 +378,8 @@
         <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
       <node id="20">

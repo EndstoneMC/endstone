@@ -104,9 +104,9 @@
         </inbodydescription>
         <location file="include/endstone/inventory/meta/map_meta.h" line="57" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1MapMeta_1a01254f080fe2baea5430b5cd1f6b083d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> *</type>
-        <definition>virtual MapView * endstone::MapMeta::getMapView</definition>
+      <memberdef kind="function" id="classendstone_1_1MapMeta_1ad6f562dddeb2031d0a3b9c15fc0d2901" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &gt;</type>
+        <definition>virtual Nullable&lt; MapView &gt; endstone::MapMeta::getMapView</definition>
         <argsstring>() const =0</argsstring>
         <name>getMapView</name>
         <qualifiedname>endstone::MapMeta::getMapView</qualifiedname>
@@ -116,22 +116,22 @@
         <detaileddescription>
 <para><simplesect kind="note"><para>Plugins should check that <ref refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kindref="member">hasMapView()</ref> returns true before calling this method.</para>
 </simplesect>
-<simplesect kind="return"><para>the map view, or nullptr if the item <ref refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kindref="member">hasMapView()</ref>, but this map does not exist on the server </para>
+<simplesect kind="return"><para>the map view, or an empty handle if the item <ref refid="classendstone_1_1MapMeta_1aa57ad60c4a27d82e4a9ff4be97d803b9" kindref="member">hasMapView()</ref>, but this map does not exist on the server </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/meta/map_meta.h" line="66" column="22"/>
+        <location file="include/endstone/inventory/meta/map_meta.h" line="66" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1MapMeta_1af6a08274ff7dcecc69da6da904a250ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1MapMeta_1a3d972f8961820d35330b7874bb2b7116" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::MapMeta::setMapView</definition>
-        <argsstring>(const MapView *map)=0</argsstring>
+        <argsstring>(const Nullable&lt; MapView &gt; &amp;map)=0</argsstring>
         <name>setMapView</name>
         <qualifiedname>endstone::MapMeta::setMapView</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> *</type>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &gt; &amp;</type>
           <declname>map</declname>
         </param>
         <briefdescription>
@@ -192,11 +192,11 @@
       <member refid="classendstone_1_1ItemMeta_1a3892649cd822bf85b603d6a2b64b7ebd" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getDamage</name></member>
       <member refid="classendstone_1_1ItemMeta_1a612f7b82c6ece41678ed8881acab96ee" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getDisplayName</name></member>
       <member refid="classendstone_1_1ItemMeta_1a4ada54133ca59faa19c55d38b3be845f" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getEnchantLevel</name></member>
-      <member refid="classendstone_1_1ItemMeta_1afe5fbc4ed421b33e455d1e2e679d76e5" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getEnchants</name></member>
+      <member refid="classendstone_1_1ItemMeta_1ab9269e814d666500f78581949de92166" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getEnchants</name></member>
       <member refid="classendstone_1_1ItemMeta_1aa9ac1cb2bb1fb71ff465001603b3cddf" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getExtras</name></member>
       <member refid="classendstone_1_1ItemMeta_1a170ca4e3a87a7a590ba03019129793d1" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getLore</name></member>
       <member refid="classendstone_1_1MapMeta_1a7061bbab491883854847dba81ca9b858" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getMapId</name></member>
-      <member refid="classendstone_1_1MapMeta_1a01254f080fe2baea5430b5cd1f6b083d" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getMapView</name></member>
+      <member refid="classendstone_1_1MapMeta_1ad6f562dddeb2031d0a3b9c15fc0d2901" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getMapView</name></member>
       <member refid="classendstone_1_1ItemMeta_1ad8d3243a6a5621568ef2f4ce505c42d7" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getRepairCost</name></member>
       <member refid="classendstone_1_1ItemMeta_1a56697c8ef6a8e62f40571cbc7632ef95" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>getType</name></member>
       <member refid="classendstone_1_1ItemMeta_1af5939a3ac6202136120dcab179c8e9d6" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>hasConflictingEnchant</name></member>
@@ -216,7 +216,7 @@
       <member refid="classendstone_1_1ItemMeta_1a282788eea1a8f607e7fcf4cbc181951f" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setDisplayName</name></member>
       <member refid="classendstone_1_1ItemMeta_1ae2d1ff3f93a5fe805dd0a74bbcfaf028" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setLore</name></member>
       <member refid="classendstone_1_1MapMeta_1aef8d3210e296dfbfcab867466c16af9f" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setMapId</name></member>
-      <member refid="classendstone_1_1MapMeta_1af6a08274ff7dcecc69da6da904a250ac" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setMapView</name></member>
+      <member refid="classendstone_1_1MapMeta_1a3d972f8961820d35330b7874bb2b7116" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setMapView</name></member>
       <member refid="classendstone_1_1ItemMeta_1a5377c0928c991a4e9ea1294b1f38bc1d" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setRepairCost</name></member>
       <member refid="classendstone_1_1ItemMeta_1a4cd10bea89892329e54fec6ffc67a137" prot="public" virt="pure-virtual"><scope>endstone::MapMeta</scope><name>setUnbreakable</name></member>
       <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044" prot="public" virt="non-virtual"><scope>endstone::MapMeta</scope><name>Type</name></member>

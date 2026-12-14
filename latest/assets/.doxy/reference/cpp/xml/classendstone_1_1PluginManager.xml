@@ -540,9 +540,9 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_manager.h" line="168" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permission" kindref="compound">Permission</ref> &gt;</type>
-        <definition>virtual NotNull&lt; Permission &gt; endstone::PluginManager::addPermission</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1ae128d01a9ed33e36fad3469c29164b14" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void endstone::PluginManager::addPermission</definition>
         <argsstring>(NotNull&lt; Permission &gt; perm)=0</argsstring>
         <name>addPermission</name>
         <qualifiedname>endstone::PluginManager::addPermission</qualifiedname>
@@ -563,13 +563,20 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The added permission </para>
-</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if a permission with the same name is already defined </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin_manager.h" line="176" column="21"/>
+        <location file="include/endstone/plugin/plugin_manager.h" line="176" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -946,7 +953,7 @@
     </detaileddescription>
     <location file="include/endstone/plugin/plugin_manager.h" line="38" column="1" bodyfile="include/endstone/plugin/plugin_manager.h" bodystart="38" bodyend="276"/>
     <listofallmembers>
-      <member refid="classendstone_1_1PluginManager_1acabefcba453cb3673f452fe5d3fc7a0d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
+      <member refid="classendstone_1_1PluginManager_1ae128d01a9ed33e36fad3469c29164b14" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>callEvent</name></member>
       <member refid="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>clearPlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugin</name></member>

@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/registry.h" line="157" column="10" bodyfile="include/endstone/registry.h" bodystart="157" bodyend="160"/>
+        <location file="include/endstone/registry.h" line="132" column="10" bodyfile="include/endstone/registry.h" bodystart="132" bodyend="135"/>
       </memberdef>
     </sectiondef>
     <requiresclause>requires(const T &amp;t) { { t.getId() } -&gt; std::convertible_to&lt;<ref refid="classendstone_1_1Identifier" kindref="compound">endstone::Identifier</ref>&lt;T&gt;&gt;; }    </requiresclause>
@@ -64,7 +64,7 @@
         <label>std::formatter&lt; std::string_view &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/registry.h" line="155" column="1" bodyfile="include/endstone/registry.h" bodystart="155" bodyend="161"/>
+    <location file="include/endstone/registry.h" line="130" column="1" bodyfile="include/endstone/registry.h" bodystart="130" bodyend="136"/>
     <listofallmembers>
       <member refid="structstd_1_1formatter_3_01T_01_4_1afe00bc1288dc59e2b4bac098d5e697e1" prot="public" virt="non-virtual"><scope>std::formatter&lt; T &gt;</scope><name>format</name></member>
     </listofallmembers>

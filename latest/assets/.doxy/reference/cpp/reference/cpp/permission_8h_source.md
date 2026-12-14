@@ -99,7 +99,9 @@ public:
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         auto perm = plugin_manager_->getPermission(name);
         if (!perm) {
-            perm = plugin_manager_->addPermission(std::make_shared<Permission>(name));
+            const auto parent = std::make_shared<Permission>(name);
+            plugin_manager_->addPermission(parent);
+            perm = parent;
         }
         addParent(*perm, value);
         return perm;

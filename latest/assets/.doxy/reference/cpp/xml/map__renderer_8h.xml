@@ -28,6 +28,8 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
       </node>
       <node id="5">
         <label>endstone/map/map_cursor.h</label>
@@ -45,6 +47,12 @@
         <label>include/endstone/map/map_renderer.h</label>
         <link refid="map__renderer_8h"/>
         <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>endstone/object.h</label>
+        <link refid="object_8h_source"/>
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="11">
@@ -71,6 +79,28 @@
         <childnode refid="16" relation="include">
         </childnode>
       </node>
+      <node id="18">
+        <label>endstone/util/pointers.h</label>
+        <link refid="pointers_8h_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
       <node id="16">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
@@ -84,6 +114,12 @@
       <node id="13">
         <label>algorithm</label>
       </node>
+      <node id="19">
+        <label>compare</label>
+      </node>
+      <node id="20">
+        <label>concepts</label>
+      </node>
       <node id="14">
         <label>cstddef</label>
       </node>
@@ -96,6 +132,12 @@
       <node id="9">
         <label>format</label>
       </node>
+      <node id="21">
+        <label>functional</label>
+      </node>
+      <node id="22">
+        <label>memory</label>
+      </node>
       <node id="17">
         <label>nonstd/expected.hpp</label>
       </node>
@@ -104,6 +146,9 @@
       </node>
       <node id="6">
         <label>string</label>
+      </node>
+      <node id="23">
+        <label>type_traits</label>
       </node>
       <node id="7">
         <label>utility</label>
@@ -536,9 +581,9 @@
 <codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="52" refid="classendstone_1_1MapRenderer_1a2b1e4003332c6d6d04cb86417f857fd3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1MapRenderer_1a2b1e4003332c6d6d04cb86417f857fd3" kindref="member">isContextual</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>is_contextual_;<sp/>}</highlight></codeline>
 <codeline lineno="53"><highlight class="normal"></highlight></codeline>
-<codeline lineno="59" refid="classendstone_1_1MapRenderer_1aa373a4708be2892341831df75a246bfc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1MapRenderer_1aa373a4708be2892341831df75a246bfc" kindref="member">initialize</ref>(<ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref><sp/>&amp;map)<sp/>{}</highlight></codeline>
+<codeline lineno="59" refid="classendstone_1_1MapRenderer_1a5bc80d3ed9c534c196ac96fb0d1326f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1MapRenderer_1a5bc80d3ed9c534c196ac96fb0d1326f5" kindref="member">initialize</ref>(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;MapView&gt;</ref><sp/>map)<sp/>{}</highlight></codeline>
 <codeline lineno="60"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68" refid="classendstone_1_1MapRenderer_1a2ffd5d14ab9ff49f698f187b14159778" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1MapRenderer_1a2ffd5d14ab9ff49f698f187b14159778" kindref="member">render</ref>(<ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref><sp/>&amp;map,<sp/><ref refid="classendstone_1_1MapCanvas" kindref="compound">MapCanvas</ref><sp/>&amp;canvas,<sp/><ref refid="classendstone_1_1Player" kindref="compound">Player</ref><sp/>&amp;player)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="68" refid="classendstone_1_1MapRenderer_1a7a674e24d3b104f2e6dbae3411f4fd27" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1MapRenderer_1a7a674e24d3b104f2e6dbae3411f4fd27" kindref="member">render</ref>(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;MapView&gt;</ref><sp/>map,<sp/><ref refid="classendstone_1_1MapCanvas" kindref="compound">MapCanvas</ref><sp/>&amp;canvas,<sp/><ref refid="classendstone_1_1Player" kindref="compound">Player</ref><sp/>&amp;player)<sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="69"><highlight class="normal"></highlight></codeline>
 <codeline lineno="70"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>is_contextual_;</highlight></codeline>

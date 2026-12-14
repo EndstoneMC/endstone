@@ -538,6 +538,8 @@
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
       <node id="67">
         <label>endstone/map/map_cursor.h</label>
@@ -567,6 +569,8 @@
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
       <node id="52">
@@ -710,6 +714,8 @@
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
       <node id="90">
         <label>endstone/scoreboard/criteria.h</label>
@@ -815,6 +821,8 @@
         <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>

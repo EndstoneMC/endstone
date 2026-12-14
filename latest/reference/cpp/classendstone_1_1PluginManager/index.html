@@ -3085,7 +3085,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-pluginmanager-22"><strong>PluginManager</strong></a> (PluginManager const &amp;) = delete<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt;</td>
+<td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-addpermission"><strong>addPermission</strong></a> (<a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; perm) = 0<br></td>
 </tr>
 <tr>
@@ -3220,7 +3220,7 @@ For latest updates join the chat on
 <hr>
 
 <h3 id="function-addpermission">function addPermission<a class="headerlink" href="#function-addpermission" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">addPermission</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginManager</span><span class="o">::</span><span class="n">addPermission</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">perm</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
@@ -3229,8 +3229,10 @@ For latest updates join the chat on
 <ul>
 <li><code>perm</code> <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> to add </li>
 </ul>
-<p><strong>Returns:</strong></p>
-<p>The added permission </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> if a permission with the same name is already defined </li>
+</ul>
 <hr>
 
 <h3 id="function-callevent">function callEvent<a class="headerlink" href="#function-callevent" title="Permanent link">&para;</a></h3>

@@ -43,9 +43,9 @@ public:
 
     [[nodiscard]] virtual bool hasMapView() const = 0;
 
-    [[nodiscard]] virtual MapView *getMapView() const = 0;
+    [[nodiscard]] virtual Nullable<MapView> getMapView() const = 0;
 
-    virtual void setMapView(const MapView *map) = 0;
+    virtual void setMapView(const Nullable<MapView> &map) = 0;
 };
 }  // namespace endstone
 ```

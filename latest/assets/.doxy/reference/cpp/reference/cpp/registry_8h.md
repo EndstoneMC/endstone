@@ -18,6 +18,7 @@
 * `#include "detail.h"`
 * `#include "identifier.h"`
 * `#include "server.h"`
+* `#include "util/pointers.h"`
 
 
 

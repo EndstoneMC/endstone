@@ -56,7 +56,7 @@ _Represents a canvas for drawing to a map._ [More...](#detailed-description)
 | virtual std::uint32\_t | [**getBasePixel**](#function-getbasepixel) (int x, int y) const = 0<br>_Get a pixel from the layers below this canvas._  |
 | virtual [**Color**](classendstone_1_1Color.md) | [**getBasePixelColor**](#function-getbasepixelcolor) (int x, int y) const = 0<br>_Get a pixel from the layers below this canvas._  |
 | virtual std::vector&lt; [**MapCursor**](classendstone_1_1MapCursor.md) &gt; | [**getCursors**](#function-getcursors) () const = 0<br>_Get the cursors associated with this canvas._  |
-| virtual [**MapView**](classendstone_1_1MapView.md) & | [**getMapView**](#function-getmapview) () const = 0<br>_Get the map this canvas is attached to._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**getMapView**](#function-getmapview) () const = 0<br>_Get the map this canvas is attached to._  |
 | virtual std::uint32\_t | [**getPixel**](#function-getpixel) (int x, int y) const = 0<br>_Get a pixel from the canvas._  |
 | virtual [**Color**](classendstone_1_1Color.md) | [**getPixelColor**](#function-getpixelcolor) (int x, int y) const = 0<br>_Get a pixel from the canvas._  |
 | virtual void | [**setCursors**](#function-setcursors) (const std::vector&lt; [**MapCursor**](classendstone_1_1MapCursor.md) &gt; & cursors) = 0<br>_Set the cursors associated with this canvas._  |
@@ -242,7 +242,7 @@ The MapCursorCollection associated with this canvas.
 
 _Get the map this canvas is attached to._ 
 ```C++
-virtual MapView & endstone::MapCanvas::getMapView () const = 0
+virtual NotNull < MapView > endstone::MapCanvas::getMapView () const = 0
 ```
 
 

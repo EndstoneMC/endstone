@@ -82,7 +82,7 @@ public:
 
     [[nodiscard]] virtual Nullable<Permission> getPermission(std::string name) const = 0;
 
-    virtual NotNull<Permission> addPermission(NotNull<Permission> perm) = 0;
+    virtual void addPermission(NotNull<Permission> perm) = 0;
 
     virtual void removePermission(const NotNull<Permission> &perm) = 0;
 

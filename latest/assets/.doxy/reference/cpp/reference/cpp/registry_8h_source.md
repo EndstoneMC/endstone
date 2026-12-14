@@ -33,6 +33,7 @@
 #include "detail.h"
 #include "identifier.h"
 #include "server.h"
+#include "util/pointers.h"
 
 namespace endstone {
 class IRegistry {
@@ -53,7 +54,7 @@ public:
 
         [[nodiscard]] virtual std::string getTranslationKey() const = 0;
 
-        static const T *get(Id id) { return detail::getServer().getRegistry<T>().get(id); }
+        static Nullable<T> get(Id id) { return detail::getServer().getRegistry<T>()->get(id); }
 
         bool operator==(const Id &other) const { return getId() == other; }
         bool operator!=(const Id &other) const { return !(*this == other); }
@@ -62,24 +63,14 @@ public:
         operator Id() const { return getId(); }
     };
 
-    virtual T *get(Identifier<T> id) noexcept = 0;
+    [[nodiscard]] virtual Nullable<T> get(Identifier<T> id) const noexcept = 0;
 
-    virtual const T *get(Identifier<T> id) const noexcept = 0;
-
-    virtual T &getOrThrow(Identifier<T> id)
+    [[nodiscard]] virtual NotNull<T> getOrThrow(Identifier<T> id) const
     {
-        if (auto *p = get(id)) {
-            return *p;
+        if (const auto entry = get(id)) {
+            return entry.value();
         }
-        throw std::invalid_argument(std::format("No registry entry found for identifier: {}", id));
-    }
-
-    virtual const T &getOrThrow(Identifier<T> id) const
-    {
-        if (auto *p = get(id)) {
-            return *p;
-        }
-        throw std::invalid_argument(std::format("No registry entry found for identifier: {}", id));
+        throw std::out_of_range(std::format("No value for {} in {}", id, T::RegistryType));
     }
 
     virtual void forEach(std::function<bool(const T &)> func) const = 0;

@@ -108,7 +108,6 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**endstone::MapCanvas**](classendstone_1_1MapCanvas.md) _Represents a canvas for drawing to a map._ 
 * **class** [**endstone::MapCursor**](classendstone_1_1MapCursor.md) _Represents a cursor on a map._ 
 * **class** [**endstone::MapRenderer**](classendstone_1_1MapRenderer.md) _Represents a renderer for a map._ 
-* **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
 * **class** [**endstone::NotNull**](classendstone_1_1NotNull.md) 
 * **class** [**endstone::Nullable**](classendstone_1_1Nullable.md) 
 * **class** [**endstone::Objective**](classendstone_1_1Objective.md) _Represents an objective on a scoreboard that can show scores specific to entries._ 
@@ -149,6 +148,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**std::hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md) 
 * **class** **std::enable_shared_from_this< Object >**    
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -162,6 +162,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -175,6 +176,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -188,6 +190,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -201,6 +204,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -214,6 +218,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -227,6 +232,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -240,6 +246,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -253,6 +260,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -266,6 +274,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -279,6 +288,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -292,6 +302,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
@@ -305,6 +316,21 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
+        * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
+            * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
+                * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
+                    * **class** [**endstone::Item**](classendstone_1_1Item.md) _Represents a base actor in the level._ 
+                    * **class** [**endstone::Mob**](classendstone_1_1Mob.md) _Represents a mobile entity (i.e. living entity), such as a monster or player._     
+                        * **class** [**endstone::Player**](classendstone_1_1Player.md) _Represents a player._ 
+                * **class** [**endstone::BlockCommandSender**](classendstone_1_1BlockCommandSender.md) _Represents a block command sender._ 
+                * **class** [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._
+                * **class** [**endstone::ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+        * **class** [**endstone::Permission**](classendstone_1_1Permission.md) _Represents a unique permission that may be attached to a_ [_**Permissible**_](classendstone_1_1Permissible.md) _._
+        * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
+        * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
+    * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
         * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
             * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
                 * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     

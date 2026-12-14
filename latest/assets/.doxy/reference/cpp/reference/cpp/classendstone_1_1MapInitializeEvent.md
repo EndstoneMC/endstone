@@ -93,8 +93,8 @@ Inherits the following classes: [endstone::ServerEvent](classendstone_1_1ServerE
 
 | Type | Name |
 | ---: | :--- |
-|   | [**MapInitializeEvent**](#function-mapinitializeevent) ([**MapView**](classendstone_1_1MapView.md) & map) <br> |
-|  [**MapView**](classendstone_1_1MapView.md) & | [**getMap**](#function-getmap) () const<br>_Gets the map initialized in this event._  |
+|   | [**MapInitializeEvent**](#function-mapinitializeevent) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; map) <br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; | [**getMap**](#function-getmap) () const<br>_Gets the map initialized in this event._  |
 
 
 ## Public Functions inherited from endstone::ServerEvent
@@ -211,7 +211,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::MapInitializeEvent::MapInitializeEvent (
-    MapView & map
+    NotNull < MapView > map
 ) 
 ```
 
@@ -226,7 +226,7 @@ inline explicit endstone::MapInitializeEvent::MapInitializeEvent (
 
 _Gets the map initialized in this event._ 
 ```C++
-inline MapView & endstone::MapInitializeEvent::getMap () const
+inline NotNull < MapView > endstone::MapInitializeEvent::getMap () const
 ```
 
 

@@ -72,7 +72,7 @@ Inherited by the following classes: [endstone::BlockType](classendstone_1_1Block
 
 | Type | Name |
 | ---: | :--- |
-|  const T \* | [**get**](#function-get) (Id id) <br>_Look up a registry entry by identifier._  |
+|  [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; | [**get**](#function-get) (Id id) <br>_Look up a registry entry by identifier._  |
 
 
 
@@ -268,7 +268,7 @@ virtual endstone::Registry::Type::~Type () = default
 
 _Look up a registry entry by identifier._ 
 ```C++
-static inline const T * endstone::Registry::Type::get (
+static inline Nullable < T > endstone::Registry::Type::get (
     Id id
 ) 
 ```
@@ -286,8 +286,15 @@ static inline const T * endstone::Registry::Type::get (
 
 **Returns:**
 
-Pointer to the entry, or nullptr if not found. 
+The entry, or an empty handle if not found. 
 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the registry is not available yet. 
 
 
 

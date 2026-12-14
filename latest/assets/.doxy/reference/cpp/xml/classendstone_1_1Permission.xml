@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="172" column="17" bodyfile="include/endstone/permissions/permission.h" bodystart="172" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission.h" line="174" column="17" bodyfile="include/endstone/permissions/permission.h" bodystart="174" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Permission_1ad529bf3a412dac6d4ecd993786aeb2e5" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; std::string, bool &gt;</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="173" column="24" bodyfile="include/endstone/permissions/permission.h" bodystart="173" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission.h" line="175" column="24" bodyfile="include/endstone/permissions/permission.h" bodystart="175" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Permission_1a5c738f9da8b8ba26ad2270b8945b542f" prot="private" static="no" mutable="no">
         <type><ref refid="namespaceendstone_1a2d8e7efa02701e05bf89e43b98227481" kindref="member">PermissionDefault</ref></type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="174" column="23" bodyfile="include/endstone/permissions/permission.h" bodystart="174" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission.h" line="176" column="23" bodyfile="include/endstone/permissions/permission.h" bodystart="176" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Permission_1ac170221aaff4f514fe4a1581d706a7cd" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="175" column="17" bodyfile="include/endstone/permissions/permission.h" bodystart="175" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission.h" line="177" column="17" bodyfile="include/endstone/permissions/permission.h" bodystart="177" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Permission_1ae7cf16709b500c43716abb4c5b5a1bb3" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1PluginManager" kindref="compound">PluginManager</ref> *</type>
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="176" column="19" bodyfile="include/endstone/permissions/permission.h" bodystart="176" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission.h" line="178" column="19" bodyfile="include/endstone/permissions/permission.h" bodystart="178" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -337,7 +337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="143" column="14" bodyfile="include/endstone/permissions/permission.h" bodystart="143" bodyend="155"/>
+        <location file="include/endstone/permissions/permission.h" line="143" column="14" bodyfile="include/endstone/permissions/permission.h" bodystart="143" bodyend="157"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Permission_1abce4255512cee5e3a6c8932cece8aa0a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -378,7 +378,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="163" column="10" bodyfile="include/endstone/permissions/permission.h" bodystart="163" bodyend="167"/>
+        <location file="include/endstone/permissions/permission.h" line="165" column="10" bodyfile="include/endstone/permissions/permission.h" bodystart="165" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Permission_1a53ca57f91063211ddebc05e1ea97c26d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -396,7 +396,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission.h" line="169" column="10" bodyfile="include/endstone/permissions/permission.h" bodystart="169" bodyend="169"/>
+        <location file="include/endstone/permissions/permission.h" line="171" column="10" bodyfile="include/endstone/permissions/permission.h" bodystart="171" bodyend="171"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -438,7 +438,7 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/permissions/permission.h" line="34" column="1" bodyfile="include/endstone/permissions/permission.h" bodystart="34" bodyend="177"/>
+    <location file="include/endstone/permissions/permission.h" line="34" column="1" bodyfile="include/endstone/permissions/permission.h" bodystart="34" bodyend="179"/>
     <listofallmembers>
       <member refid="classendstone_1_1Permission_1a67ee06b299a0cff31e3739d291a2f28b" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
       <member refid="classendstone_1_1Permission_1abce4255512cee5e3a6c8932cece8aa0a" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
