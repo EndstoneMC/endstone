@@ -56,7 +56,7 @@ public:
      *
      * @param map The MapView being initialized.
      */
-    virtual void initialize(MapView &map) {}
+    virtual void initialize(NotNull<MapView> map) {}
 
     /**
      * @brief Render to the given map.
@@ -65,7 +65,7 @@ public:
      * @param canvas The canvas to use for rendering.
      * @param player The player who triggered the rendering.
      */
-    virtual void render(MapView &map, MapCanvas &canvas, Player &player) = 0;
+    virtual void render(NotNull<MapView> map, MapCanvas &canvas, Player &player) = 0;
 
 private:
     bool is_contextual_;

@@ -15,6 +15,7 @@
 #pragma once
 
 #include <string>
+#include <utility>
 
 #include "endstone/event/event.h"
 #include "endstone/event/server/server_event.h"
@@ -29,17 +30,17 @@ class MapInitializeEvent : public ServerEvent {
 public:
     ENDSTONE_EVENT(MapInitializeEvent)
 
-    explicit MapInitializeEvent(MapView &map) : map_(map) {}
+    explicit MapInitializeEvent(NotNull<MapView> map) : map_(std::move(map)) {}
 
     /**
      * @brief Gets the map initialized in this event.
      *
      * @return Map for this event
      */
-    [[nodiscard]] MapView &getMap() const { return map_; }
+    [[nodiscard]] NotNull<MapView> getMap() const { return map_; }
 
 private:
-    MapView &map_;
+    NotNull<MapView> map_;
 };
 
 }  // namespace endstone

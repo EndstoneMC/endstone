@@ -70,6 +70,6 @@ public:
      *
      * @param map the map to set
      */
-    virtual void setMapView(const MapView *map) = 0;
+    virtual void setMapView(const Nullable<MapView> &map) = 0;
 };
 }  // namespace endstone

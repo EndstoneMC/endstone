@@ -20,9 +20,9 @@
 namespace endstone::core {
 EndstoneMapRenderer::EndstoneMapRenderer() : MapRenderer(false) {}
 
-void EndstoneMapRenderer::render(MapView &map, MapCanvas &canvas, Player &player)
+void EndstoneMapRenderer::render(NotNull<MapView> map, MapCanvas &canvas, Player &player)
 {
-    auto &handle = static_cast<EndstoneMapView &>(map).getHandle();
+    auto &handle = map.cast<EndstoneMapView>()->getHandle();
 
     // Map
     auto pixels = handle.getPixels();

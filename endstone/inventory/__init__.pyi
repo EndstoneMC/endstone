@@ -299,7 +299,7 @@ class MapMeta(ItemMeta):
         """
 
     @map_view.setter
-    def map_view(self, arg1: MapView) -> None: ...
+    def map_view(self, arg1: MapView | None) -> None: ...
 
 class ItemFactory:
     def get_item_meta(self, type: str) -> ItemMeta:

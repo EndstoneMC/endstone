@@ -22,11 +22,11 @@ class PyMapRenderer : public MapRenderer, public py::trampoline_self_life_suppor
 public:
     using MapRenderer::MapRenderer;
 
-    void initialize(MapView &map) override { PYBIND11_OVERRIDE(void, MapRenderer, initialize, std::ref(map)); }
+    void initialize(NotNull<MapView> map) override { PYBIND11_OVERRIDE(void, MapRenderer, initialize, map); }
 
-    void render(MapView &map, MapCanvas &canvas, Player &player) override
+    void render(NotNull<MapView> map, MapCanvas &canvas, Player &player) override
     {
-        PYBIND11_OVERRIDE_PURE(void, MapRenderer, render, std::ref(map), std::ref(canvas), std::ref(player));
+        PYBIND11_OVERRIDE_PURE(void, MapRenderer, render, map, std::ref(canvas), std::ref(player));
     }
 };
 
@@ -79,8 +79,7 @@ void init_map(py::module_ &m)
     py::class_<MapCanvas>(m, "MapCanvas",
                           "Represents a canvas for drawing to a map. Each canvas is associated with a specific "
                           "MapRenderer and represents that renderer's layer on the map.")
-        .def_property_readonly("map_view", &MapCanvas::getMapView, "Get the map this canvas is attached to.",
-                               py::return_value_policy::reference)
+        .def_property_readonly("map_view", &MapCanvas::getMapView, "Get the map this canvas is attached to.")
         .def_property("cursors", &MapCanvas::getCursors, &MapCanvas::setCursors,
                       "Get the cursorS associated with this canvas.")
         .def("set_pixel_color", &MapCanvas::setPixelColor, py::arg("x"), py::arg("y"), py::arg("color"),

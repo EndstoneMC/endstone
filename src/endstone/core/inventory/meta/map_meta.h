@@ -29,7 +29,7 @@ public:
     void setMapId(MapId id) override;
     [[nodiscard]] bool hasMapView() const override;
     [[nodiscard]] Nullable<MapView> getMapView() const override;
-    void setMapView(const MapView *map) override;
+    void setMapView(const Nullable<MapView> &map) override;
 
     void applyToItem(::CompoundTag &tag) const override;
     [[nodiscard]] bool isEmpty() const override;

@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "endstone/map/map_renderer.h"
+#include "endstone/object.h"
 
 namespace endstone {
 
@@ -27,7 +28,7 @@ class Dimension;
 /**
  * @brief Represents a map item.
  */
-class MapView {
+class MapView : public Object {
 public:
     /**
      * @brief An enum representing all possible scales a map can be set to.

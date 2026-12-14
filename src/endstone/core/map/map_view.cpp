@@ -24,10 +24,7 @@
 #include "endstone/core/server.h"
 
 namespace endstone::core {
-EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id)
-{
-    EndstoneMapView::addRenderer(std::make_unique<EndstoneMapRenderer>());
-}
+EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id) {}
 
 std::int64_t EndstoneMapView::getId() const
 {

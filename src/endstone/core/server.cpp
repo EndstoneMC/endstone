@@ -358,7 +358,7 @@ void EndstoneServer::setLevel(::Level &level)
                                   // Defer the event to the next tick to ensure all data is fully set.
                                   getEndstoneScheduler().runTask([this, id = map_data.getMapId().raw_id]() {
                                       if (const auto map = getMap(id)) {
-                                          MapInitializeEvent e{*map};
+                                          MapInitializeEvent e{map.value()};
                                           getPluginManager().callEvent(e);
                                       }
                                   });

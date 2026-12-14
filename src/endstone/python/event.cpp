@@ -359,8 +359,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                py::return_value_policy::reference_internal,
                                "Gets a set of recipients that this broadcast message will be displayed to.");
     bind_event<MapInitializeEvent, ServerEvent>(m, "MapInitializeEvent", "Called when a map is initialized.")
-        .def_property_readonly("map", &MapInitializeEvent::getMap, py::return_value_policy::reference,
-                               "Gets the map initialized in this event.");
+        .def_property_readonly("map", &MapInitializeEvent::getMap, "Gets the map initialized in this event.");
     bind_event<PacketReceiveEvent, ServerEvent, ICancellable>(
         m, "PacketReceiveEvent", "Called when the server receives a packet from a connected client.")
         .def_property_readonly("packet_id", &PacketReceiveEvent::getPacketId, "Gets the ID of the packet.")
