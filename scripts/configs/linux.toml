@@ -145,22 +145,20 @@ extra = 0
 pattern = "41 57 41 56 53 48 81 EC ? ? ? ? 48 89 F3 49 89 FE 48 8B 07 48 85 C0"
 
 [[signatures]]
-name = "_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f"
+name = "_ZN12ServerPlayer13prepareRegionER11ChunkSource"
 relative = false
 extra = 0
 # 1. find bytes "50 6C 61 79 65 72 20 53 70 61 77 6E 65 64 3A 20 7B 7D 20 78 75 69 64 3A 20 7B 7D 2C 20 70 66 69 64
 #    3A 20 7B 7D 00" = "Player Spawned: {} xuid: {}, pfid: {}\0" (unique); its lone xref is ServerPlayer::_logInitialSpawn
 # 2. 1.26.70 has no RTTI type names; _logInitialSpawn's only .data.rel.ro reference is the last slot (249) of
-#    ServerPlayer's 250-slot vtable, and _updateChunkPublisherView is the slot just before it (248, +0x7c0)
-# 3. the derived SimulatedPlayer vtable differs from it at slots 3, 8, 9, 22 and in the tail, and stubs slot 248
-#    with a bare `ret`
-# 4. confirm the body: spills the float arg, floors the Vec3 in rsi into a BlockPos, calls vtable +0x688 on this,
-#    then hands off to the chunk publisher at this+0x7c8 with the float
-# 5. preReplicationTick calls it through the vtable
-# 6. identity: the 1.26.70 .symtab symbol `_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f` is at 0x9bb6980
-#    (st_size 0x141)
+#    ServerPlayer's 250-slot vtable; prepareRegion is slot 175 (+0x578), and one derived vtable holds
+#    the same function in the same slot
+# 3. confirm the body: after one call it reads this+0xd2c, and its last call is NetworkChunkPublisher::prepareRegion,
+#    the only function apart from the two __clone slots that leas the vtable of the publisher's add-callback lambda
+#    and the one that swaps that lambda into the publisher
+# 4. identity: by structure only; the 1.26.70 symbols were not available when this entry was cut
 # function prologue
-pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
+pattern = "41 56 53 50 48 89 F3 49 89 FE E8 ? ? ? ? 41 8B B6 ? ? ? ? 85 F6"
 
 [[signatures]]
 name = "_ZN14ServerWaypoint6updateERK6Player"

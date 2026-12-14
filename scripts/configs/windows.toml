@@ -1143,20 +1143,20 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
 
 [[signatures]]
-name = "?_updateChunkPublisherView@ServerPlayer@@MEAAXAEBVVec3@@M@Z"
+name = "?prepareRegion@ServerPlayer@@UEAAXAEAVChunkSource@@@Z"
 relative = false
 extra = 0
-# 1. find "NetworkChunkPublisherUpdatePacket" and follow getName to the packet's vtable; of the functions that lea it
-#    (dtor, make_packet, cereal/entt glue), this is the one that also calls ChunkViewSource::move
-# 2. confirm the body: look direction from the SIN table, then vtable +0x20 and +0x30 on the chunk build order policy at
-#    [[ChunkViewSource+0x28]+0x3b0], then the 16-block move check before ChunkViewSource::move
-# 3. in 1.26.60 the vtable slot (ServerPlayer, last) is a 444 B front half calling an outlined body that refs the
-#    packet vtable; take the slot, not the outlined body; it is slot 247 (+0x7b8) of the ServerPlayer vtable, right
-#    after _getSpawnChunkLimit at +0x7b0, and preReplicationTick calls it through ServerPlayer vtable +0x7b8
-# 4. identity: the 1.26.70 PDB has no public for it; its function symbol `ServerPlayer::_updateChunkPublisherView` is
-#    at RVA 0x1839970 with the parameter list of the name
+# 1. find "NetworkChunkPublisherUpdatePacket" and follow getName to the packet's vtable; of the functions that lea it,
+#    the one that also calls ChunkViewSource::move is ServerPlayer::_updateChunkPublisherView, slot 247 (+0x7b8) of
+#    the ServerPlayer vtable
+# 2. prepareRegion is slot 174 (+0x570) of that vtable; one derived vftable holds the same function in
+#    the same slot
+# 3. confirm the body: after the security cookie and one call it reads this+0xe34, and its last call is
+#    NetworkChunkPublisher::prepareRegion, the only function apart from _Copy that leas the vftable of the publisher's
+#    add-callback lambda and the one that swaps that lambda into the publisher at +0x110
+# 4. identity: by structure only; the 1.26.70 symbols were not available when this entry was cut
 # function prologue
-pattern = "56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 0F 28 F2"
+pattern = "56 57 48 83 EC ? 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? E8 ? ? ? ? 8B 97 ? ? ? ? 85 D2"
 
 [[signatures]]
 name = "?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z"
