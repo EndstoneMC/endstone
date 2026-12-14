@@ -19,19 +19,6 @@ rip_relative = true
 rip_offset = 3
 
 [[signatures]]
-name = "ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap"
-relative = false
-extra = 6
-# 1. in ChunkBlenderFactory::getOrCreateChunkBlender, reached from OverworldGeneratorMultinoise::chunkPosNeedsBlending
-#    (the generator vtable slot after canLaunchTasks), find the per-ChunkPos blender cache's size compare against
-#    10000 (0x2710; Linux compares 9999 with jbe), right after the cache insert and before the whole-cache wipe; it is
-#    the only such immediate in the function
-# 2. the entry is the third byte of that imm32; raising it from 0x00 raises the cap
-# 3. identity: the key is a patch site, not a symbol; the resolved entry 0x4235dc8 lies +0x1bf8 inside the 1.26.70
-#    .symtab function `ChunkBlenderFactory::getOrCreateChunkBlender(ChunkPos const&)` (st_size 0x21fe)
-pattern = "49 81 7F ? 0F 27 00 00 76"
-
-[[signatures]]
 name = "_ZN21ChunkBuildOrderPolicy16updateInfluencesEv"
 relative = false
 extra = 0
@@ -48,18 +35,6 @@ extra = 0
 #    0x1ff)
 # function prologue
 pattern = "41 57 41 56 41 55 41 54 53 48 83 EC 40 48 89 FB 0F 57 C0 0F 29 04 24 48 C7 44 24 10 00 00 00 00 4C 8B 7F 18"
-
-[[signatures]]
-name = "DBChunkStorage::_hasChunk::cache_cap"
-relative = false
-extra = 9
-# 1. in DBChunkStorage::_hasChunk, reached from the lambda at DBChunkStorage.cpp:323:28 that returns the blending-data
-#    pair, find the chunk-existence cache's size compare against 30000 (0x7530; Linux compares 29999 with jbe), right
-#    after the cache insert and before the whole-cache wipe; it is the only such immediate in the function
-# 2. the entry is the third byte of that imm32; raising it from 0x00 raises the cap
-# 3. identity: the key is a patch site, not a symbol; the resolved entry 0xd47d4fa lies +0x9a inside the 1.26.70
-#    .symtab function `DBChunkStorage::_hasChunk(DBChunkStorageKey const&)` (st_size 0x558)
-pattern = "49 81 BE ? ? ? ? 2F 75 00 00"
 
 [[signatures]]
 name = "_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE"

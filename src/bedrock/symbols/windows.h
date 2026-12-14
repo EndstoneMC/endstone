@@ -11,10 +11,8 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
-    {"ChunkBlenderFactory::getOrCreateChunkBlender::cache_cap", 151756346},
-    {"DBChunkStorage::_hasChunk::cache_cap", 22054288},
     {"EnchantmentRegistry::instanceMutable::me", 234698344},
     {"LevelChunkConstants::RANDVALUE", 234015328},
     {"MinecraftWorkerPool::ASYNC", 234462080},
