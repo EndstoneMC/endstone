@@ -32,7 +32,11 @@ namespace endstone {
  */
 class HandlerList {
 public:
-    explicit HandlerList(std::string event) : event_(std::move(event)) {}
+    explicit HandlerList(std::string event)
+        : baked_handlers_(std::make_shared<const std::vector<std::shared_ptr<EventHandler>>>()),
+          event_(std::move(event))
+    {
+    }
 
     /**
      * Register a new handler
@@ -47,9 +51,9 @@ public:
         }
 
         std::lock_guard lock(mtx_);
-        valid_ = false;
         handlers_.emplace(handler->getPriority(), std::vector<std::shared_ptr<EventHandler>>{})
             .first->second.push_back(handler);
+        bake();
         return handler;
     }
 
@@ -73,7 +77,7 @@ public:
         if (it != vector.end()) {
             removed.push_back(*it);
             vector.erase(it);
-            dropBaked(removed);
+            bake();
         }
         return removed;
     }
@@ -97,7 +101,7 @@ public:
             vector.erase(first, vector.end());
         }
         if (!removed.empty()) {
-            dropBaked(removed);
+            bake();
         }
         return removed;
     }
@@ -107,43 +111,26 @@ public:
      *
      * @return the array of registered handlers
      */
-    std::vector<std::shared_ptr<EventHandler>> getHandlers() const
+    [[nodiscard]] std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> getHandlers() const
     {
         std::lock_guard lock(mtx_);
-        if (!valid_) {
-            bake();
-        }
         return baked_handlers_;
     }
 
 protected:
-    void dropBaked(std::vector<std::shared_ptr<EventHandler>> &removed)
+    void bake()
     {
-        removed.insert(removed.end(), baked_handlers_.begin(), baked_handlers_.end());
-        baked_handlers_.clear();
-        valid_ = false;
-    }
-
-    void bake() const
-    {
-        if (valid_) {
-            return;
-        }
-
-        baked_handlers_.clear();
+        std::vector<std::shared_ptr<EventHandler>> baked;
         for (const auto &[priority, vector] : handlers_) {
-            for (const auto &handler : vector) {
-                baked_handlers_.push_back(handler);
-            }
+            baked.insert(baked.end(), vector.begin(), vector.end());
         }
-        valid_ = true;
+        baked_handlers_ = std::make_shared<const std::vector<std::shared_ptr<EventHandler>>>(std::move(baked));
     }
 
 private:
     mutable std::mutex mtx_;
     std::map<EventPriority, std::vector<std::shared_ptr<EventHandler>>> handlers_;
-    mutable std::vector<std::shared_ptr<EventHandler>> baked_handlers_;
-    mutable bool valid_{false};
+    std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked_handlers_;
     std::string event_;
 };
 

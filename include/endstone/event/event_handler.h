@@ -65,9 +65,6 @@ public:
      */
     void callEvent(Event &event) const
     {
-        if (event.getEventName() != event_) {
-            return;
-        }
         if (event.isCancellable() && event.cancelled_ && isIgnoreCancelled()) {
             return;
         }
