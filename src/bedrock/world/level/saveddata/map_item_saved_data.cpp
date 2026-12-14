@@ -17,7 +17,6 @@
 #include <ranges>
 #include <unordered_map>
 
-#include <endstone/core/map/map_renderer.h>
 #include <endstone/core/map/map_view.h>
 
 void MapItemSavedData::setScale(int scale)
@@ -91,9 +90,7 @@ endstone::NotNull<endstone::core::EndstoneMapView> MapItemSavedData::getMapView(
     static std::unordered_map<ActorUniqueID, endstone::NotNull<endstone::core::EndstoneMapView>> map_views;
     auto it = map_views.find(map_id_);
     if (it == map_views.end()) {
-        const auto map_view = std::make_shared<endstone::core::EndstoneMapView>(map_id_);
-        map_view->addRenderer(std::make_shared<endstone::core::EndstoneMapRenderer>());
-        it = map_views.emplace(map_id_, map_view).first;
+        it = map_views.emplace(map_id_, endstone::core::EndstoneMapView::create(map_id_)).first;
     }
     return it->second;
 }

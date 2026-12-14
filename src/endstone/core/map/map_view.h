@@ -34,6 +34,7 @@ struct RenderData {
 class EndstoneMapView : public MapView {
 public:
     explicit EndstoneMapView(ActorUniqueID map_id);
+    static NotNull<EndstoneMapView> create(ActorUniqueID map_id);
     [[nodiscard]] std::int64_t getId() const override;
     [[nodiscard]] bool isVirtual() const override;
     [[nodiscard]] Scale getScale() const override;

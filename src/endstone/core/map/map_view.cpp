@@ -26,6 +26,13 @@
 namespace endstone::core {
 EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id) {}
 
+NotNull<EndstoneMapView> EndstoneMapView::create(ActorUniqueID map_id)
+{
+    const auto map_view = std::make_shared<EndstoneMapView>(map_id);
+    map_view->addRenderer(std::make_shared<EndstoneMapRenderer>());
+    return map_view;
+}
+
 std::int64_t EndstoneMapView::getId() const
 {
     return map_id_.raw_id;
