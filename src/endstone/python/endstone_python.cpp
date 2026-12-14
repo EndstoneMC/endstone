@@ -312,7 +312,7 @@ void init_server(py::class_<Server> &server)
         .def(
             "get_registry",
             [](const Server &self, const py::type &t) -> py::object { return get_registry(self, t, RegistryTypes{}); },
-            py::arg("type"), py::return_value_policy::reference, "Returns the registry for all the enchantments.")
+            py::arg("type"), "Returns the registry for all the enchantments.")
         .def_property_readonly("level", &Server::getLevel, py::return_value_policy::reference_internal,
                                "Gets the server level.")
         .def_property_readonly("online_players", &Server::getOnlinePlayers, py::return_value_policy::reference_internal,

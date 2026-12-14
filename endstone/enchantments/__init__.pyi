@@ -90,7 +90,7 @@ class Enchantment:
         """
 
     @staticmethod
-    def get(name: str) -> Enchantment:
+    def get(name: str) -> Enchantment | None:
         """
         Attempts to get the Enchantment with the given name.
         """

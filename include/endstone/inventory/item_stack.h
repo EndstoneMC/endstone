@@ -44,7 +44,7 @@ public:
      */
     explicit ItemStack(ItemTypeId type, int amount = 1, int data = 0)
     {
-        auto *item_type = ItemType::get(type);
+        const auto item_type = ItemType::get(type);
         if (!item_type) {
             throw std::invalid_argument(std::format("Unknown item type: {}", type));
         }

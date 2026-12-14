@@ -141,7 +141,7 @@ class ItemType:
         """
 
     @staticmethod
-    def get(name: str) -> ItemType:
+    def get(name: str) -> ItemType | None:
         """
         Attempts to get the ItemType with the given name.
         """

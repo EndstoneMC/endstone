@@ -32,7 +32,7 @@ void init_block(py::module_ &m, py::class_<Block> &block)
         .finalize();
 
     // register class handles up front so cross-references render as Python names in the stubs
-    auto block_type = py::class_<BlockType>(m, "BlockType", "Represents a block type.");
+    auto block_type = py::class_<BlockType, py::smart_holder>(m, "BlockType", "Represents a block type.");
     auto block_data = py::class_<BlockData>(m, "BlockData", "Represents the data related to a live block");
     auto block_state = py::class_<BlockState>(
         m, "BlockState", "Represents a captured state of a block, which will not update automatically.");
@@ -44,8 +44,7 @@ void init_block(py::module_ &m, py::class_<Block> &block)
                                "Returns true if this BlockType has a corresponding ItemType.")
         .def("create_block_data", &BlockType::createBlockData,
              "Creates a new BlockData instance for this block type, with all properties initialized to defaults.")
-        .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.",
-                    py::return_value_policy::reference)
+        .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.")
         .def("__str__", &BlockType::getId)
         .def("__repr__", [](const BlockType &self) { return std::format("BlockType({})", self.getId()); })
         .def("__hash__", [](const BlockType &self) { return py::hash(py::str(std::string(self.getId()))); })

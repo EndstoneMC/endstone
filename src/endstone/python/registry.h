@@ -41,8 +41,7 @@ struct registry_getter<type_list<Ts...>> {
             [&] {
                 if (!matched && t.is(py::type::of<Ts>())) {
                     matched = true;
-                    result =
-                        py::cast(&self.getRegistry<Ts>(), py::return_value_policy::reference_internal, py::cast(self));
+                    result = py::cast(self.getRegistry<Ts>());
                 }
             }(),
             ...);
@@ -54,43 +53,44 @@ struct registry_getter<type_list<Ts...>> {
 template <typename... Ts>
 py::object get_registry(const Server &self, const py::type &t, type_list<Ts...>)
 {
-    py::object result = py::none();
-    bool matched = false;
+    py::object result;
     (
         [&] {
-            if (!matched && t.is(py::type::of<Ts>())) {
-                matched = true;
-                result = py::cast(&self.getRegistry<Ts>(), py::return_value_policy::reference);
+            if (!result && t.is(py::type::of<Ts>())) {
+                result = py::cast(self.getRegistry<Ts>());
             }
         }(),
         ...);
+    if (!result) {
+        throw py::type_error("No registry is present for the given type.");
+    }
     return result;
 }
 
 template <typename T, typename... Args>
 void bind_registry(py::module &m, Args &&...args)
 {
-    py::class_<Registry<T>>(m, (std::string(T::RegistryType) + "Registry").c_str(), std::forward<Args>(args)...)
-        .def("get", py::overload_cast<Identifier<T>>(&Registry<T>::get, py::const_), py::arg("id"),
-             py::return_value_policy::reference, "Get the object by its identifier.")
+    py::class_<Registry<T>, py::smart_holder>(m, (std::string(T::RegistryType) + "Registry").c_str(),
+                                              std::forward<Args>(args)...)
+        .def("get", &Registry<T>::get, py::arg("id"), "Get the object by its identifier.")
         .def(
             "get_or_throw",
-            [](const Registry<T> &self, const Identifier<T> id) -> const T & {
-                if (auto *p = self.get(id)) {
-                    return *p;
+            [](const Registry<T> &self, const Identifier<T> id) -> NotNull<T> {
+                if (const auto entry = self.get(id)) {
+                    return entry.value();
                 }
                 throw py::key_error(std::format("No registry entry found for identifier: {}", id));
             },
-            py::arg("id"), py::return_value_policy::reference, "Get the object by its identifier or throw if missing.")
+            py::arg("id"), "Get the object by its identifier or throw if missing.")
         .def(
             "__getitem__",
-            [](const Registry<T> &self, const Identifier<T> id) -> const T & {
-                if (auto *p = self.get(id)) {
-                    return *p;
+            [](const Registry<T> &self, const Identifier<T> id) -> NotNull<T> {
+                if (const auto entry = self.get(id)) {
+                    return entry.value();
                 }
                 throw py::key_error(std::format("No registry entry found for identifier: {}", id));
             },
-            py::arg("id"), py::return_value_policy::reference)
+            py::arg("id"))
         .def(
             "__iter__",
             [](const Registry<T> &self) {
