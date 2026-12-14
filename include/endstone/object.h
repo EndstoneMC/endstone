@@ -22,6 +22,8 @@ template <class T>
 class NotNull;
 template <class T>
 class Nullable;
+template <class T>
+class WeakReference;
 
 /**
  * Base class of types whose instances are shared through std::shared_ptr.
@@ -37,6 +39,8 @@ private:
     friend class NotNull;
     template <class T>
     friend class Nullable;
+    template <class T>
+    friend class WeakReference;
 };
 
 }  // namespace endstone
