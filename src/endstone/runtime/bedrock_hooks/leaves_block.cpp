@@ -11,8 +11,15 @@
 #include "endstone/core/server.h"
 #include "endstone/event/block/leaves_decay_event.h"
 
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+void verifyRandomTickPos(const BlockPos &pos);
+#endif
+
 void LeavesBlock::randomTick(BlockEvents::BlockRandomTickEvent &event_data) const
 {
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+    verifyRandomTickPos(event_data.pos);
+#endif
     auto &region = event_data.region;
     const auto &pos = event_data.pos;
     const auto &block = region.getBlock(pos);

@@ -18,6 +18,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <span>
 #include <unordered_set>
 #include <vector>
 
@@ -66,6 +67,17 @@ public:
     [[nodiscard]] Dimension &getDimension() const;
     [[nodiscard]] ILevel &getLevel() const;
     [[nodiscard]] brstd::span<const SubChunk> getAllSubChunks() const;
+
+    // Endstone begins
+    struct RandomTickSample {
+        const SubChunk *sub_chunk;
+        std::uint16_t index;
+    };
+    static std::uint32_t nextRandomTickValue(std::uint32_t value);
+    static ChunkBlockPos getRandomTickPos(std::uint32_t value, std::int16_t height);
+    std::uint32_t predictRandomTickSamples(std::uint32_t value, int speed, const Block &air,
+                                           std::span<RandomTickSample> out) const;
+    // Endstone ends
 
 private:
     ENDSTONE_HOOK void tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback);

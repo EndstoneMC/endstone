@@ -16,12 +16,10 @@
 
 #include <xmmintrin.h>
 
-#include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstdint>
-#include <cstdlib>
 #include <functional>
-#include <variant>
 
 #include "bedrock/symbol.h"
 #include "bedrock/world/level/block/bedrock_block_names.h"
@@ -30,91 +28,167 @@
 #include "bedrock/world/level/level.h"
 #include "endstone/runtime/hook.h"
 
-namespace {
-constexpr std::uint32_t MaxWarmedSamples = 256;
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+#include <chrono>
+#include <vector>
 
-const Block *getAir(const ILevel &level)
+#include "endstone/core/server.h"
+#endif
+
+namespace {
+constexpr std::size_t MaxWarmedSamples = 256;
+
+std::atomic<std::uint32_t> &getRandValue()
 {
-    static const Block *air = [&level] {
-        const Block *result = nullptr;
-        level.getBlockTypeRegistry()->forEachBlockType([&result](const BlockType &block_type) {
-            if (block_type.getName() == BedrockBlockNames::Air) {
-                result = &block_type.getDefaultState();
-            }
-            return result == nullptr;
-        });
-        return result;
-    }();
+    static auto *value = BEDROCK_VAR(std::atomic<std::uint32_t> *, "LevelChunkConstants::RANDVALUE");
+    return *value;
+}
+
+const Block *findAir(const BlockTypeRegistry &registry)
+{
+    const Block *result = nullptr;
+    registry.forEachBlockType([&result](const BlockType &block_type) {
+        if (block_type.getName() == BedrockBlockNames::Air) {
+            result = &block_type.getDefaultState();
+        }
+        return result == nullptr;
+    });
+    return result;
+}
+
+const Block *getAir(const BlockTypeRegistry &registry)
+{
+    static const Block *air = findAir(registry);
     return air;
 }
 
-void warmRandomTicks(const LevelChunk &chunk)
-{
-    static const auto *seed_global = BEDROCK_VAR(const std::uint32_t *, "LevelChunkConstants::RANDVALUE");
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+struct RandomTickCheck {
+    const LevelChunk *chunk = nullptr;
+    std::uint32_t value = 0;
+    std::uint32_t steps = 0;
+    std::vector<LevelChunk::RandomTickSample> samples[2];
+    std::vector<BlockPos> ticked;
+};
 
-    auto &level = chunk.getLevel();
-    const auto *rule = level.getGameRules().getRule(GameRuleId(GameRules::RANDOM_TICK_SPEED));
-    const auto *speed = rule ? std::get_if<int>(&rule->getValue()) : nullptr;
-    const auto *air = getAir(level);
-    if (!speed || *speed <= 0 || !air) {
+struct RandomTickStats {
+    std::uint64_t chunks = 0;
+    std::uint64_t lightning = 0;
+    std::uint64_t stream_mismatches = 0;
+    std::uint64_t ticked = 0;
+    std::uint64_t position_mismatches = 0;
+    std::chrono::steady_clock::time_point last_report = std::chrono::steady_clock::now();
+};
+
+thread_local RandomTickCheck check;
+RandomTickStats stats;
+
+void prepareCheck(const LevelChunk &chunk, std::uint32_t value, int speed, const Block &air)
+{
+    check.chunk = &chunk;
+    check.value = value;
+    check.ticked.clear();
+    check.steps = chunk.predictRandomTickSamples(value, speed, air, {});
+    for (int i = 0; i < 2; ++i) {
+        check.samples[i].resize(check.steps);
+        chunk.predictRandomTickSamples(value, speed, air, check.samples[i]);
+        value = LevelChunk::nextRandomTickValue(value);
+    }
+}
+
+void finishCheck(const LevelChunk &chunk)
+{
+    if (check.chunk != &chunk) {
         return;
+    }
+    check.chunk = nullptr;
+    auto &logger = endstone::core::EndstoneServer::getInstance().getLogger();
+    auto expected = check.value;
+    for (std::uint32_t i = 0; i < check.steps; ++i) {
+        expected = LevelChunk::nextRandomTickValue(expected);
+    }
+    const auto actual = getRandValue().load(std::memory_order_relaxed);
+    ++stats.chunks;
+    int stream = 0;
+    if (actual == LevelChunk::nextRandomTickValue(expected)) {
+        stream = 1;
+        ++stats.lightning;
+    }
+    else if (actual != expected) {
+        if (++stats.stream_mismatches <= 20) {
+            logger.warning("Random tick stream mismatch at chunk ({}, {}): {} steps from {:#x}, got {:#x}",
+                           chunk.getPosition().x, chunk.getPosition().z, check.steps, check.value, actual);
+        }
     }
 
     const auto sub_chunks = chunk.getAllSubChunks();
-    int top = -1;
-    for (auto i = static_cast<int>(sub_chunks.size()) - 1; i >= 0; --i) {
-        const auto *standard = sub_chunks[i].blocks_read_ptr_[0];
-        if (!standard) {
-            return;
+    const auto &min = chunk.getMin();
+    const auto &samples = check.samples[stream];
+    std::size_t cursor = 0;
+    for (const auto &pos : check.ticked) {
+        ++stats.ticked;
+        const auto y = pos.y - min.y;
+        const auto *sub_chunk = (y >> 4) < static_cast<int>(sub_chunks.size()) ? &sub_chunks[y >> 4] : nullptr;
+        const auto index = static_cast<std::uint16_t>(((pos.x - min.x) << 8) | ((pos.z - min.z) << 4) | (y & 15));
+        while (cursor < samples.size() && (samples[cursor].sub_chunk != sub_chunk || samples[cursor].index != index)) {
+            ++cursor;
         }
-        const auto *extra = sub_chunks[i].blocks_read_ptr_[1];
-        if (!standard->isPaletteUniform(*air) || (extra && !extra->isPaletteUniform(*air))) {
-            top = i;
+        if (cursor == samples.size()) {
+            if (++stats.position_mismatches <= 20) {
+                logger.warning("Random tick position mismatch at chunk ({}, {}): ({}, {}, {}) is no predicted sample",
+                               chunk.getPosition().x, chunk.getPosition().z, pos.x, pos.y, pos.z);
+            }
             break;
         }
+        ++cursor;
     }
-    if (top < 0) {
+
+    const auto now = std::chrono::steady_clock::now();
+    if (now - stats.last_report >= std::chrono::minutes(1)) {
+        stats.last_report = now;
+        logger.info("Random tick verify: chunks={} lightning={} stream_mismatches={} ticked={} position_mismatches={}",
+                    stats.chunks, stats.lightning, stats.stream_mismatches, stats.ticked, stats.position_mismatches);
+    }
+}
+#endif
+
+void warmRandomTicks(const LevelChunk &chunk)
+{
+    auto &level = chunk.getLevel();
+    const auto speed = level.getGameRules().getInt(GameRuleId(GameRules::RANDOM_TICK_SPEED));
+    const auto *air = getAir(*level.getBlockTypeRegistry());
+    if (!air) {
         return;
     }
 
-    const auto count = static_cast<std::uint32_t>(static_cast<int>(static_cast<float>(top + 1) * 2.5F));
-    const auto total = std::min(count * static_cast<std::uint32_t>(*speed), MaxWarmedSamples);
-    const auto height = (top + 1) * 16;
+    const auto value = getRandValue().load(std::memory_order_relaxed);
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+    prepareCheck(chunk, value, speed, *air);
+#endif
+    std::array<LevelChunk::RandomTickSample, MaxWarmedSamples> samples;
+    const auto n = std::min<std::size_t>(chunk.predictRandomTickSamples(value, speed, *air, samples), samples.size());
 
-    std::array<const SubChunk *, MaxWarmedSamples> records;
-    std::array<std::uint16_t, MaxWarmedSamples> indices;
-    std::uint32_t n = 0;
-    auto seed = *seed_global;
-    for (std::uint32_t i = 0; i < total; ++i) {
-        seed = seed * 3 + 0x3C6EF35F;
-        // long is 32-bit on Windows, 64-bit on Linux
-        const auto value = std::abs(static_cast<long>(seed) >> 2);  // NOLINT(*-runtime-int)
-        const auto x = value & 15;
-        const auto z = (value >> 8) & 15;
-        const auto y = static_cast<std::uint32_t>(static_cast<int>((value >> 16) & 0xFFFF) % height);
-        if ((y >> 4) >= sub_chunks.size()) {
-            continue;
+    for (std::size_t k = 0; k < n; ++k) {
+        if (samples[k].sub_chunk) {
+            _mm_prefetch(reinterpret_cast<const char *>(&samples[k].sub_chunk->blocks_read_ptr_[0]), _MM_HINT_T0);
         }
-        records[n] = &sub_chunks[y >> 4];
-        indices[n] = static_cast<std::uint16_t>((x << 8) | (z << 4) | (y & 15));
-        _mm_prefetch(reinterpret_cast<const char *>(&records[n]->blocks_read_ptr_[0]), _MM_HINT_T0);
-        ++n;
     }
 
-    std::array<const SubChunkBlockStorage *, MaxWarmedSamples> storages;
-    for (std::uint32_t k = 0; k < n; ++k) {
-        storages[k] = records[k]->blocks_read_ptr_[0];
-        if (storages[k]) {
-            _mm_prefetch(reinterpret_cast<const char *>(storages[k]), _MM_HINT_T0);
+    for (std::size_t k = 0; k < n; ++k) {
+        if (samples[k].sub_chunk && samples[k].sub_chunk->blocks_read_ptr_[0]) {
+            _mm_prefetch(reinterpret_cast<const char *>(samples[k].sub_chunk->blocks_read_ptr_[0]), _MM_HINT_T0);
+        }
+        else {
+            samples[k].sub_chunk = nullptr;
         }
     }
 
     std::array<const Block *, MaxWarmedSamples> blocks;
-    for (std::uint32_t k = 0; k < n; ++k) {
-        blocks[k] = storages[k] ? &storages[k]->getElement(indices[k]) : nullptr;
+    for (std::size_t k = 0; k < n; ++k) {
+        blocks[k] = samples[k].sub_chunk ? &samples[k].sub_chunk->getBlock(samples[k].index) : nullptr;
     }
 
-    for (std::uint32_t k = 0; k < n; ++k) {
+    for (std::size_t k = 0; k < n; ++k) {
         if (blocks[k]) {
             _mm_prefetch(reinterpret_cast<const char *>(&blocks[k]->getBlockType().getEventManager()), _MM_HINT_T0);
         }
@@ -122,9 +196,17 @@ void warmRandomTicks(const LevelChunk &chunk)
 }
 }  // namespace
 
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+void verifyRandomTickPos(const BlockPos &pos)
+{
+    if (check.chunk) {
+        check.ticked.push_back(pos);
+    }
+}
+#endif
+
 void LevelChunk::tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback)
 {
-    // Vanilla runs the random-tick loop shortly after the spawner, so warm the lines it is about to read.
     ENDSTONE_HOOK_CALL_ORIGINAL(&LevelChunk::tickImpl, this, tick_region, tick,
                                 std::function<void()>([this, &spawner_callback] {
                                     if (spawner_callback) {
@@ -132,4 +214,7 @@ void LevelChunk::tickImpl(BlockSource &tick_region, const Tick &tick, std::funct
                                     }
                                     warmRandomTicks(*this);
                                 }));
+#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
+    finishCheck(*this);
+#endif
 }
