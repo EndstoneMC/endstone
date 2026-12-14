@@ -75,6 +75,6 @@ When BDS's declaration does not name it, give it a placeholder of exact size, po
 ## Endstone's own code
 
 - Fence a multi-line Endstone addition with the `// Endstone` begin and end markers. When porting a type from BDS's declaration, keep its hand-written helpers and their `// Endstone` markers. Put invented plumbing, such as a `thread_local` scope, in its hook file's anonymous namespace (`rules/hooks.md` "Inside a detour").
-- When a struct only Endstone fills and drains differs from BDS's, keep its released behaviour and name the difference in the commit message.
+- When a struct only Endstone fills and drains differs from BDS's, keep its released behaviour and name the difference on the Linear issue.
 
 Before changing a virtual, a member, a size assert, a truncation, a parameter or return type, an enum, a packet payload or an event variant, invoke `abi`.
