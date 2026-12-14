@@ -229,14 +229,13 @@ void init_plugin(py::module &m)
             },
             py::arg("name"), py::arg("executor"), py::arg("priority"), py::arg("plugin"), py::arg("ignore_cancelled"),
             "Registers the given event")
-        .def("get_permission", &PluginManager::getPermission, py::arg("name"), py::return_value_policy::reference,
+        .def("get_permission", &PluginManager::getPermission, py::arg("name"),
              "Gets a Permission from its fully qualified name.")
-        .def("remove_permission", py::overload_cast<Permission &>(&PluginManager::removePermission), py::arg("perm"),
-             "Removes a Permission registration from this plugin manager by permission object.")
+        .def("remove_permission", py::overload_cast<const NotNull<Permission> &>(&PluginManager::removePermission),
+             py::arg("perm"), "Removes a Permission registration from this plugin manager by permission object.")
         .def("remove_permission", py::overload_cast<std::string>(&PluginManager::removePermission), py::arg("name"),
              "Removes a Permission registration from this plugin manager by name.")
         .def("get_default_permissions", &PluginManager::getDefaultPermissions, py::arg("level"),
-             py::return_value_policy::reference_internal,
              "Gets the default permissions for the given permission level.")
         .def("recalculate_permission_defaults", &PluginManager::recalculatePermissionDefaults, py::arg("perm"),
              "Recalculates the defaults for the given Permission.")

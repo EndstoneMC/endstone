@@ -25,8 +25,8 @@ class DefaultPermissions {
     constexpr static std::string_view ROOT = "endstone";
 
 public:
-    static Permission &registerPermission(std::unique_ptr<Permission> perm);
-    static Permission &registerPermission(std::unique_ptr<Permission> perm, Permission &parent);
+    static Permission &registerPermission(const NotNull<Permission> &perm);
+    static Permission &registerPermission(const NotNull<Permission> &perm, Permission &parent);
     static Permission &registerPermission(std::string_view name, std::string_view desc);
     static Permission &registerPermission(std::string_view name, std::string_view desc, Permission &parent);
     static Permission &registerPermission(std::string_view name, std::string_view desc, PermissionDefault def,

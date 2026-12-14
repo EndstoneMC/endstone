@@ -79,17 +79,17 @@ public:
         return ActorPermissibleBase::get().hasPermission(perm);
     }
 
-    PermissionAttachment *addAttachment(Plugin &plugin, const std::string &name, bool value) override
+    Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override
     {
         return ActorPermissibleBase::get().addAttachment(plugin, name, value);
     }
 
-    PermissionAttachment *addAttachment(Plugin &plugin) override
+    Nullable<PermissionAttachment> addAttachment(Plugin &plugin) override
     {
         return ActorPermissibleBase::get().addAttachment(plugin);
     }
 
-    bool removeAttachment(PermissionAttachment &attachment) override
+    bool removeAttachment(const NotNull<PermissionAttachment> &attachment) override
     {
         return ActorPermissibleBase::get().removeAttachment(attachment);
     }
@@ -164,10 +164,7 @@ public:
         }
     }
 
-    [[nodiscard]] Dimension &getDimension() const override
-    {
-        return getHandle().getDimension().getEndstoneDimension();
-    }
+    [[nodiscard]] Dimension &getDimension() const override { return getHandle().getDimension().getEndstoneDimension(); }
 
     void setRotation(float yaw, float pitch) override { getHandle().setRotationWrapped({pitch, yaw}); }
 

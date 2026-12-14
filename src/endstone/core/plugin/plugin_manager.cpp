@@ -596,17 +596,17 @@ bool EndstonePluginManager::isEventRegistered(const std::string_view event) cons
     return it != event_handlers_.end() && !it->second.getHandlers().empty();
 }
 
-Permission *EndstonePluginManager::getPermission(std::string name) const
+Nullable<Permission> EndstonePluginManager::getPermission(std::string name) const
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     const auto it = permissions_.find(name);
     if (it == permissions_.end()) {
         return nullptr;
     }
-    return it->second.get();
+    return it->second;
 }
 
-Permission &EndstonePluginManager::addPermission(std::unique_ptr<Permission> perm)
+NotNull<Permission> EndstonePluginManager::addPermission(NotNull<Permission> perm)
 {
     auto name = perm->getName();
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
@@ -615,14 +615,14 @@ Permission &EndstonePluginManager::addPermission(std::unique_ptr<Permission> per
     }
 
     perm->init(*this);
-    const auto it = permissions_.emplace(name, std::move(perm)).first;
-    calculatePermissionDefault(*it->second);
-    return *it->second.get();
+    permissions_.emplace(name, perm);
+    calculatePermissionDefault(perm);
+    return perm;
 }
 
-void EndstonePluginManager::removePermission(Permission &perm)
+void EndstonePluginManager::removePermission(const NotNull<Permission> &perm)
 {
-    removePermission(perm.getName());
+    removePermission(perm->getName());
 }
 
 void EndstonePluginManager::removePermission(std::string name)
@@ -632,53 +632,53 @@ void EndstonePluginManager::removePermission(std::string name)
     if (it == permissions_.end()) {
         return;
     }
-    auto *perm = it->second.get();
+    const auto perm = it->second;
     default_perms_.at(PermissionLevel::Default).get<1>().erase(perm);
     default_perms_.at(PermissionLevel::Operator).get<1>().erase(perm);
     default_perms_.at(PermissionLevel::Console).get<1>().erase(perm);
     permissions_.erase(it);
 }
 
-std::vector<Permission *> EndstonePluginManager::getDefaultPermissions(PermissionLevel level) const
+std::vector<NotNull<Permission>> EndstonePluginManager::getDefaultPermissions(PermissionLevel level) const
 {
-    std::vector<Permission *> permissions;
+    std::vector<NotNull<Permission>> permissions;
     for (const auto &perm : default_perms_.at(level).get<0>()) {
         permissions.emplace_back(perm);
     }
     return permissions;
 }
 
-void EndstonePluginManager::recalculatePermissionDefaults(Permission &perm)
+void EndstonePluginManager::recalculatePermissionDefaults(const NotNull<Permission> &perm)
 {
-    if (getPermission(perm.getName()) != nullptr) {
-        default_perms_.at(PermissionLevel::Default).get<1>().erase(&perm);
-        default_perms_.at(PermissionLevel::Operator).get<1>().erase(&perm);
-        default_perms_.at(PermissionLevel::Console).get<1>().erase(&perm);
+    if (getPermission(perm->getName()) != nullptr) {
+        default_perms_.at(PermissionLevel::Default).get<1>().erase(perm);
+        default_perms_.at(PermissionLevel::Operator).get<1>().erase(perm);
+        default_perms_.at(PermissionLevel::Console).get<1>().erase(perm);
         calculatePermissionDefault(perm);
     }
 }
 
-void EndstonePluginManager::calculatePermissionDefault(Permission &perm)
+void EndstonePluginManager::calculatePermissionDefault(const NotNull<Permission> &perm)
 {
-    switch (perm.getDefault()) {
+    switch (perm->getDefault()) {
     case PermissionDefault::Console:
-        default_perms_.at(PermissionLevel::Console).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Console).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Console);
         break;
     case PermissionDefault::Operator:
-        default_perms_.at(PermissionLevel::Operator).emplace_back(&perm);
-        default_perms_.at(PermissionLevel::Console).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Operator).emplace_back(perm);
+        default_perms_.at(PermissionLevel::Console).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Operator);
         dirtyPermissibles(PermissionLevel::Console);
         break;
     case PermissionDefault::NotOperator:
-        default_perms_.at(PermissionLevel::Default).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Default).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Default);
         break;
     case PermissionDefault::True:
-        default_perms_.at(PermissionLevel::Default).emplace_back(&perm);
-        default_perms_.at(PermissionLevel::Operator).emplace_back(&perm);
-        default_perms_.at(PermissionLevel::Console).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Default).emplace_back(perm);
+        default_perms_.at(PermissionLevel::Operator).emplace_back(perm);
+        default_perms_.at(PermissionLevel::Console).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Default);
         dirtyPermissibles(PermissionLevel::Operator);
         dirtyPermissibles(PermissionLevel::Console);
@@ -769,11 +769,11 @@ std::unordered_set<Permissible *> EndstonePluginManager::getDefaultPermSubscript
     return {};
 }
 
-std::unordered_set<Permission *> EndstonePluginManager::getPermissions() const
+std::unordered_set<NotNull<Permission>> EndstonePluginManager::getPermissions() const
 {
-    std::unordered_set<Permission *> perms;
+    std::unordered_set<NotNull<Permission>> perms;
     for (const auto &entry : permissions_) {
-        perms.insert(entry.second.get());
+        perms.insert(entry.second);
     }
     return perms;
 }

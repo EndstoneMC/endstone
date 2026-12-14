@@ -68,9 +68,9 @@ class Permissible:
         """
 
     @typing.overload
-    def add_attachment(self, plugin: Plugin, name: str, value: bool) -> PermissionAttachment: ...
+    def add_attachment(self, plugin: Plugin, name: str, value: bool) -> PermissionAttachment | None: ...
     @typing.overload
-    def add_attachment(self, plugin: Plugin) -> PermissionAttachment:
+    def add_attachment(self, plugin: Plugin) -> PermissionAttachment | None:
         """
         Adds a new PermissionAttachment.
         """
@@ -144,7 +144,7 @@ class Permission:
         """
 
     @typing.overload
-    def add_parent(self, name: str, value: bool) -> Permission: ...
+    def add_parent(self, name: str, value: bool) -> Permission | None: ...
     @typing.overload
     def add_parent(self, perm: Permission, value: bool) -> None:
         """
@@ -217,7 +217,7 @@ class PermissionAttachmentInfo:
     Holds information on a permission and which PermissionAttachment provides it
     """
     def __init__(
-        self, permissible: Permissible, permission: str, attachment: PermissionAttachment, value: bool
+        self, permissible: Permissible, permission: str, attachment: PermissionAttachment | None, value: bool
     ) -> None: ...
     @property
     def permissible(self) -> Permissible:
@@ -232,7 +232,7 @@ class PermissionAttachmentInfo:
         """
 
     @property
-    def attachment(self) -> PermissionAttachment:
+    def attachment(self) -> PermissionAttachment | None:
         """
         Gets the attachment providing this permission.
         """

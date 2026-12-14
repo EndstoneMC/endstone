@@ -43,9 +43,9 @@ public:
     [[nodiscard]] bool isPermissionSet(const Permission &perm) const override;
     [[nodiscard]] bool hasPermission(std::string name) const override;
     [[nodiscard]] bool hasPermission(const Permission &perm) const override;
-    PermissionAttachment *addAttachment(Plugin &plugin, const std::string &name, bool value) override;
-    PermissionAttachment *addAttachment(Plugin &plugin) override;
-    bool removeAttachment(PermissionAttachment &attachment) override;
+    Nullable<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override;
+    Nullable<PermissionAttachment> addAttachment(Plugin &plugin) override;
+    bool removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
     void recalculatePermissions() override;
     [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override;
     [[nodiscard]] CommandSender *asCommandSender() const override;
@@ -54,13 +54,13 @@ public:
 private:
     [[nodiscard]] static PluginManager *getPluginManager();
     void calculateChildPermissions(const std::unordered_map<std::string, bool> &children, bool invert,
-                                   PermissionAttachment *attachment);
+                                   const Nullable<PermissionAttachment> &attachment);
     [[nodiscard]] static bool hasPermission(PermissionDefault default_value, PermissionLevel level);
     [[nodiscard]] PermissionLevel getCurrentPermissionLevel() const;
     void unsubscribeAndClearPermissions();
     Permissible *opable_;
     Permissible &parent_;
-    std::vector<std::unique_ptr<PermissionAttachment>> attachments_;
+    std::vector<NotNull<PermissionAttachment>> attachments_;
     std::unordered_map<std::string, std::unique_ptr<PermissionAttachmentInfo>> permissions_;
     PermissionLevel recalculated_level_ = PermissionLevel::Default;
     mutable std::shared_mutex permissions_mtx_;

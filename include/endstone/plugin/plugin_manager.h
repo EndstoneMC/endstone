@@ -165,15 +165,15 @@ public:
      * @param name Name of the permission
      * @return Permission, or null if none
      */
-    [[nodiscard]] virtual Permission *getPermission(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Permission> getPermission(std::string name) const = 0;
 
     /**
      * Adds a Permission to this plugin manager.
      *
      * @param perm Permission to add
-     * @return Permission, or nullptr if a permission is already defined with the given name of the new permission
+     * @return The added permission
      */
-    virtual Permission &addPermission(std::unique_ptr<Permission> perm) = 0;
+    virtual NotNull<Permission> addPermission(NotNull<Permission> perm) = 0;
 
     /**
      * Removes a Permission registration from this plugin manager.
@@ -183,7 +183,7 @@ public:
      *
      * @param perm Permission to remove
      */
-    virtual void removePermission(Permission &perm) = 0;
+    virtual void removePermission(const NotNull<Permission> &perm) = 0;
 
     /**
      * Removes a Permission registration from this plugin manager.
@@ -201,7 +201,7 @@ public:
      * @param level Which set of default permissions to get
      * @return The default permissions
      */
-    [[nodiscard]] virtual std::vector<Permission *> getDefaultPermissions(PermissionLevel level) const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Permission>> getDefaultPermissions(PermissionLevel level) const = 0;
 
     /**
      * Recalculates the defaults for the given {@link Permission}.
@@ -210,7 +210,7 @@ public:
      *
      * @param perm Permission to recalculate
      */
-    virtual void recalculatePermissionDefaults(Permission &perm) = 0;
+    virtual void recalculatePermissionDefaults(const NotNull<Permission> &perm) = 0;
 
     /**
      * Subscribes the given Permissible for information about the requested Permission, by name.
@@ -272,7 +272,7 @@ public:
      *
      * @return Set containing all current registered permissions
      */
-    [[nodiscard]] virtual std::unordered_set<Permission *> getPermissions() const = 0;
+    [[nodiscard]] virtual std::unordered_set<NotNull<Permission>> getPermissions() const = 0;
 };
 
 }  // namespace endstone

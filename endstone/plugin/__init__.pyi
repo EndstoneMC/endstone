@@ -441,7 +441,7 @@ class PluginManager:
         Registers the given event
         """
 
-    def get_permission(self, name: str) -> Permission:
+    def get_permission(self, name: str) -> Permission | None:
         """
         Gets a Permission from its fully qualified name.
         """

@@ -593,7 +593,7 @@ void EndstoneServer::enablePlugin(Plugin &plugin)
     auto perms = plugin.getDescription().getPermissions();
     for (const auto &perm : perms) {
         if (plugin_manager_->getPermission(perm.getName()) == nullptr) {
-            plugin_manager_->addPermission(std::make_unique<Permission>(perm));
+            plugin_manager_->addPermission(std::make_shared<Permission>(perm));
         }
         else {
             getLogger().error("Plugin {} tried to register permission '{}' that was already registered.",

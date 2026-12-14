@@ -79,13 +79,13 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
 
     py::class_<PermissionAttachmentInfo>(m, "PermissionAttachmentInfo",
                                          "Holds information on a permission and which PermissionAttachment provides it")
-        .def(py::init<Permissible &, std::string, PermissionAttachment *, bool>(), py::arg("permissible"),
-             py::arg("permission"), py::arg("attachment"), py::arg("value"))
+        .def(py::init<Permissible &, std::string, const Nullable<PermissionAttachment> &, bool>(),
+             py::arg("permissible"), py::arg("permission"), py::arg("attachment"), py::arg("value"))
         .def_property_readonly("permissible", &PermissionAttachmentInfo::getPermissible,
                                py::return_value_policy::reference, "Get the permissible this is attached to")
         .def_property_readonly("permission", &PermissionAttachmentInfo::getPermission, "Gets the permission being set")
         .def_property_readonly("attachment", &PermissionAttachmentInfo::getAttachment,
-                               py::return_value_policy::reference, "Gets the attachment providing this permission.")
+                               "Gets the attachment providing this permission.")
         .def_property_readonly("value", &PermissionAttachmentInfo::getValue, "Gets the value of this permission");
 
     permissible
@@ -100,10 +100,9 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
         .def("has_permission", py::overload_cast<const Permission &>(&Permissible::hasPermission, py::const_),
              py::arg("perm"), "Checks if a permissions is available by permission.")
         .def("add_attachment", py::overload_cast<Plugin &, const std::string &, bool>(&Permissible::addAttachment),
-             py::arg("plugin"), py::arg("name"), py::arg("value"), py::return_value_policy::reference,
-             "Adds a new PermissionAttachment.")
+             py::arg("plugin"), py::arg("name"), py::arg("value"), "Adds a new PermissionAttachment.")
         .def("add_attachment", py::overload_cast<Plugin &>(&Permissible::addAttachment), py::arg("plugin"),
-             py::return_value_policy::reference, "Adds a new PermissionAttachment.")
+             "Adds a new PermissionAttachment.")
         .def("remove_attachment", &Permissible::removeAttachment, py::arg("attachment"),
              "Removes a given PermissionAttachment.")
         .def("recalculate_permissions", &Permissible::recalculatePermissions, "Recalculates the permissions.")

@@ -19,26 +19,26 @@
 #include "bedrock/server/server_instance.h"
 
 namespace endstone::core {
-Permission &DefaultPermissions::registerPermission(std::unique_ptr<Permission> perm)
+Permission &DefaultPermissions::registerPermission(const NotNull<Permission> &perm)
 {
     const auto &server = EndstoneServer::getInstance();
-    auto *result = server.getPluginManager().getPermission(perm->getName());
+    auto result = server.getPluginManager().getPermission(perm->getName());
     if (result == nullptr) {
-        result = &server.getPluginManager().addPermission(std::move(perm));
+        result = server.getPluginManager().addPermission(perm);
     }
     return *result;
 }
 
-Permission &DefaultPermissions::registerPermission(std::unique_ptr<Permission> perm, Permission &parent)
+Permission &DefaultPermissions::registerPermission(const NotNull<Permission> &perm, Permission &parent)
 {
     parent.getChildren()[perm->getName()] = true;
-    return registerPermission(std::move(perm));
+    return registerPermission(perm);
 }
 
 Permission &DefaultPermissions::registerPermission(std::string_view name, std::string_view desc)
 {
     return registerPermission(
-        std::make_unique<Permission>(std::string(name), std::string(desc), PermissionDefault::False));
+        std::make_shared<Permission>(std::string(name), std::string(desc), PermissionDefault::False));
 }
 
 Permission &DefaultPermissions::registerPermission(std::string_view name, std::string_view desc, Permission &parent)
@@ -51,7 +51,7 @@ Permission &DefaultPermissions::registerPermission(std::string_view name, std::s
 Permission &DefaultPermissions::registerPermission(std::string_view name, std::string_view desc, PermissionDefault def,
                                                    Permission &parent)
 {
-    auto &perm = registerPermission(std::make_unique<Permission>(std::string(name), std::string(desc), def));
+    auto &perm = registerPermission(std::make_shared<Permission>(std::string(name), std::string(desc), def));
     parent.getChildren()[perm.getName()] = true;
     return perm;
 }
