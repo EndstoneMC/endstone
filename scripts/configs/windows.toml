@@ -1,4 +1,4 @@
-version = "1.26.70"
+version = "1.26.71"
 platform = "windows"
 executable = "bedrock_server.exe"
 filename = "bedrock_server"
