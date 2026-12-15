@@ -1159,22 +1159,6 @@ extra = 0
 pattern = "56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 0F 28 F2"
 
 [[signatures]]
-name = "?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z"
-relative = false
-extra = 0
-# 1. VanillaWaypointManager::update (see below) builds each player waypoint inline and stores three vtables in
-#    turn: ServerWaypoint, ServerEntityWaypoint, ServerPlayerWaypoint. update is slot 8 (+0x40) of the first
-# 2. cross-check: slot 8 of the second vtable (ServerEntityWaypoint::update) ends with a `jmp` to it
-# 3. confirm the body: it walks the texture vector at this+0x70 in 0x38-byte steps comparing cvtsi2ss bounds with
-#    the viewer distance, calls setTexturePath, then the virtual at +0x50 (calculateIsVisible) and
-#    `or byte ptr [rsi+0x88], 2`
-# 4. slot 8 in 1.26.65 and 1.26.70; the 1.26.65 prologue matched three functions in 1.26.70, so it now runs to the
-#    first member loads (0x444 bytes in both)
-# 5. identity: the 1.26.70 PDB public `?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z` is at RVA 0x9e2720
-# function prologue (grown to unique)
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 49 89 D4 48 89 CE 4C 8B 69 ? 48 8B 41"
-
-[[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"
 relative = false
 extra = 0

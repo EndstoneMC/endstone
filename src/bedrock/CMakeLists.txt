@@ -98,6 +98,7 @@ add_library(bedrock STATIC
         world/item/item_stack.cpp
         world/item/item_stack_base.cpp
         world/item/vanilla_item_tags.cpp
+        world/item/components/wearable_item_component.cpp
         world/item/crafting/recipes.cpp
         world/item/enchanting/enchant.cpp
         world/item/registry/creative_group_info.cpp
@@ -136,6 +137,7 @@ add_library(bedrock STATIC
         world/scores/scoreboard_id.cpp
         world/scores/scoreboard_identity_ref.cpp
         world/scores/server_scoreboard.cpp
+        world/waypoint_group.cpp
 )
 add_library(bedrock::bedrock ALIAS bedrock)
 set_target_properties(bedrock PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
