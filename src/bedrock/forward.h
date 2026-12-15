@@ -39,15 +39,15 @@ using AttributeMessageType = int64_t;
 
 // Classes
 class _TickPtr;  // NOLINT
-class ActionQueue;
+class ActionQueue {};
 class Actor;
 class ActorAnimationControllerGroup;
 class ActorAnimationGroup;
 struct ActorBlockSyncMessage;
 struct ActorChunkTransferEntry;
 class ActorDefinition;
-class ActorDefinitionDescriptor;
-class ActorDefinitionDiffList;
+class ActorDefinitionDescriptor {};
+class ActorDefinitionDiffList {};
 class ActorDefinitionGroup;
 class ActorDimensionTransferManager;
 class ActorEventBroadcaster;
@@ -205,7 +205,7 @@ struct MobAnimationComponent;
 struct MobHurtTimeComponent;
 struct MobWalkAnimationComponent;
 class MolangPackSettingsCache;
-class MolangVariable;
+class MolangVariable {};
 struct MoveInputComponent;
 class NavigationComponent;
 class NetworkChunkPublisher;
