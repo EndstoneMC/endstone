@@ -115,6 +115,8 @@ add_library(endstone_core
         spdlog/thread_formatter.cpp
         util/socket_address.cpp
         util/uuid.cpp
+        waypoints/server_waypoint_manager.cpp
+        waypoints/waypoint_transmitter.cpp
 )
 add_library(endstone::core ALIAS endstone_core)
 set_target_properties(endstone_core PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)

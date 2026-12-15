@@ -34,13 +34,16 @@ extern const HashedString BirchLog;
 extern const HashedString BirchWood;
 extern const HashedString BlueIce;
 extern const HashedString CampFire;
+extern const HashedString CarvedPumpkin;
 extern const HashedString CherryLeaves;
 extern const HashedString CherryLog;
 extern const HashedString CherryWood;
 extern const HashedString Cobblestone;
+extern const HashedString CreeperHead;
 extern const HashedString DarkOakLeaves;
 extern const HashedString DarkOakLog;
 extern const HashedString DarkOakWood;
+extern const HashedString DragonHead;
 extern const HashedString EndPortal;
 extern const HashedString EndPortalFrame;
 extern const HashedString JungleLeaves;
@@ -57,9 +60,12 @@ extern const HashedString OrangePoplarLeaves;
 extern const HashedString PaleOakLeaves;
 extern const HashedString PaleOakLog;
 extern const HashedString PaleOakWood;
+extern const HashedString PiglinHead;
+extern const HashedString PlayerHead;
 extern const HashedString PoplarLog;
 extern const HashedString PoplarWood;
 extern const HashedString RedPoplarLeaves;
+extern const HashedString SkeletonSkull;
 extern const HashedString SoulCampfire;
 extern const HashedString SoulSoil;
 extern const HashedString SpruceLeaves;
@@ -88,12 +94,15 @@ extern const HashedString StrippedSpruceWood;
 extern const HashedString Tnt;
 extern const HashedString UnderwaterTnt;
 extern const HashedString WitherRose;
+extern const HashedString WitherSkeletonSkull;
 extern const HashedString YellowPoplarLeaves;
+extern const HashedString ZombieHead;
 }  // namespace VanillaBlockTypeIds
 
 namespace VanillaBlockTypeGroups {
 extern const std::vector<std::reference_wrapper<const HashedString>> DecayingBlocks;
 extern const std::vector<std::reference_wrapper<const HashedString>> LogAndStrippedLogBlockIds;
+extern const std::vector<std::reference_wrapper<const HashedString>> SkullIds;
 extern const std::vector<std::reference_wrapper<const HashedString>> TntIds;
 extern const std::vector<std::reference_wrapper<const HashedString>> WoodAndStrippedWoodBlockIds;
 }  // namespace VanillaBlockTypeGroups

@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbols = {{
     {"?getI18n@@YAAEAVI18n@@XZ", 8888080},
     {"BlockState::StateListNode::mHead", 234668800},
     {"EnchantmentRegistry::instanceMutable::me", 234698344},
@@ -134,8 +134,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z", 25436400},
     // ServerScoreboard
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9232752},
-    // ServerWaypoint
-    {"?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z", 10364704},
     // VanillaWaypointManager
     {"?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z", 73936240},
     // WeatherManager

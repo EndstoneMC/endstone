@@ -14,40 +14,35 @@
 
 #include "bedrock/world/actor/player/vanilla_waypoint_manager.h"
 
-#include <algorithm>
-#include <cstdint>
-#include <vector>
-
 #include "bedrock/world/actor/player/player.h"
-#include "bedrock/world/actor/player/player_list_entry.h"
-#include "bedrock/world/level/level.h"
+#include "bedrock/world/level/player_list_manager.h"
+#include "bedrock/world/level/player_location_sender.h"
+#include "bedrock/world/level/storage/vanilla_player_waypoint_mode.h"
+#include "endstone/core/level/level.h"
+#include "endstone/core/server.h"
 #include "endstone/runtime/hook.h"
 
 void VanillaWaypointManager::update(Player &self, ServerLocatorBar &server_locator_bar, bool is_locator_bar_enabled)
 {
-    // #blameMojang - vanilla scans the whole group for every player-list entry, every player, every tick.
-    if (is_locator_bar_enabled_ == is_locator_bar_enabled && waypoint_group_) {
-        std::vector<std::int64_t> ids;
-        ids.reserve(waypoint_group_->waypoints_.size());
-        for (const auto &[handle, waypoint] : waypoint_group_->waypoints_) {
-            if (!waypoint) {
-                continue;
-            }
-            if (const auto id = waypoint->tryGetActorID()) {
-                ids.push_back(id->raw_id);
-            }
-        }
-        std::ranges::sort(ids);
-        const auto self_id = self.getOrCreateUniqueID();
-        const auto &level = self.getLevel();
-        const auto missing = std::ranges::any_of(level.getPlayerList(), [&](const auto &entry) {
-            const auto id = entry.second.id;
-            return id != self_id && !std::ranges::binary_search(ids, id.raw_id) && level.fetchEntity(id, false);
-        });
-        if (!missing) {
-            return;
-        }
+    if (auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel()) {
+        level->getWaypointManager().tick(self, is_locator_bar_enabled);
     }
-    ENDSTONE_HOOK_CALL_ORIGINAL(&VanillaWaypointManager::update, this, self, server_locator_bar,
-                                is_locator_bar_enabled);
+}
+
+void PlayerLocationSender::_forEachClientPlayerPair(
+    const std::vector<WeakEntityRef> &gameplay_users,
+    std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
+{
+    auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel();
+    if (!level || static_cast<VanillaPlayerWaypointMode>(level->getHandle().getGameRules().getInt(
+                      GameRuleId(GameRules::PLAYER_WAYPOINTS))) != VanillaPlayerWaypointMode::Everyone) {
+        ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
+                                    std::move(action));
+        if (level) {
+            level->getWaypointManager().stopPlayerLocations();
+        }
+        return;
+    }
+    level->getWaypointManager().startPlayerLocations(
+        *level->getHandle().getPlayerListManager()->player_location_sender_.access());
 }
