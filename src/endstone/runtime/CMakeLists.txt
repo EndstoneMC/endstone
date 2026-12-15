@@ -37,7 +37,6 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/p2p_transport_channel.cpp
         bedrock_hooks/packet.cpp
         bedrock_hooks/piston_block_actor.cpp
-        bedrock_hooks/player_location_sender.cpp
         bedrock_hooks/player.cpp
         bedrock_hooks/projectile_component.cpp
         bedrock_hooks/resource_pack_repository.cpp

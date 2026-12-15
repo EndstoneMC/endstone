@@ -15,6 +15,7 @@
 #include "bedrock/world/actor/player/vanilla_waypoint_manager.h"
 
 #include <algorithm>
+#include <bit>
 #include <cfloat>
 #include <cmath>
 #include <cstdint>
@@ -24,12 +25,15 @@
 #include <random>
 #include <unordered_map>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "bedrock/network/packet/locator_bar_packet.h"
+#include "bedrock/network/packet/player_location_packet.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
 #include "bedrock/world/level/level.h"
+#include "bedrock/world/level/player_location_sender.h"
 #include "endstone/core/waypoints/server_waypoint_manager.h"
 #include "endstone/runtime/hook.h"
 
@@ -86,14 +90,40 @@ bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
     return angle - pi > 0.06981317F;
 }
 
+class TurnTest {
+public:
+    bool operator()(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
+    {
+        if (!previous_ || !same(*previous_, previous)) {
+            previous_ = previous;
+            turned_ = hasTurned(viewer, previous, current);
+        }
+        return turned_;
+    }
+
+private:
+    static bool same(const Vec3 &a, const Vec3 &b)
+    {
+        return std::bit_cast<std::uint32_t>(a.x) == std::bit_cast<std::uint32_t>(b.x) &&
+               std::bit_cast<std::uint32_t>(a.y) == std::bit_cast<std::uint32_t>(b.y) &&
+               std::bit_cast<std::uint32_t>(a.z) == std::bit_cast<std::uint32_t>(b.z);
+    }
+
+    std::optional<Vec3> previous_;
+    bool turned_ = false;
+};
+
 struct WaypointPlayer {
     ActorUniqueID id;
+    const UserEntityIdentifierComponent *user = nullptr;
     std::optional<mce::Color> color;
     Vec3 position{};
     DimensionType dimension{};
     bool is_spectator = false;
     bool is_hidden = false;
     bool is_equipment_hidden = false;
+    bool is_location_hidden = false;
+    PlayerLocationSender::PlayerLocationData location{std::nullopt, DimensionType{}, false};
     std::vector<LocatorBarWaypointPayload> payloads;
     bool seen = false;
     bool moved = false;
@@ -105,14 +135,26 @@ struct WaypointPlayer {
         const auto old_spectator = is_spectator;
         const auto old_hidden = is_hidden;
         const auto old_equipment_hidden = is_equipment_hidden;
+        const auto old_location_hidden = is_location_hidden;
+        user = player.tryGetComponent<UserEntityIdentifierComponent>();
         position = player.getPosition();
         dimension = player.getDimensionId();
         is_spectator = player.isSpectator();
         is_hidden = player.isDead() || player.isInvisible() || player.isSneaking();
         is_equipment_hidden = player.isEquipmentHidden();
+        is_location_hidden = player.isSneaking() || !player.isAlive() || is_equipment_hidden || player.isInvisible();
+        if (is_spectator) {
+            location = {position, dimension, true};
+        }
+        else if (is_location_hidden) {
+            location = {std::nullopt, dimension, false};
+        }
+        else {
+            location = {position, dimension, false};
+        }
         return position.x != old_position.x || position.y != old_position.y || position.z != old_position.z ||
                dimension != old_dimension || is_spectator != old_spectator || is_hidden != old_hidden ||
-               is_equipment_hidden != old_equipment_hidden;
+               is_equipment_hidden != old_equipment_hidden || is_location_hidden != old_location_hidden;
     }
 };
 
@@ -127,11 +169,11 @@ public:
         color_ = source->color;
     }
 
-    void connect()
+    void connect(TurnTest &turn)
     {
         action_ = Action::Add;
         record_flags_ = flag(UpdateFlags::All);
-        update();
+        update(turn);
     }
 
     void disconnect()
@@ -147,7 +189,7 @@ public:
         action_ = Action::None;
     }
 
-    void update()
+    void update(TurnTest &turn)
     {
         const auto &viewer = *receiver_;
         const auto &observed = *source_;
@@ -166,7 +208,7 @@ public:
 
         if (!client_world_position_ || client_world_position_->dimension_type != observed.dimension ||
             (viewer.dimension == observed.dimension && !client_position_authority_ &&
-             hasTurned(viewer.position, client_world_position_->pos, observed.position))) {
+             turn(viewer.position, client_world_position_->pos, observed.position))) {
             update_flags_ |= flag(UpdateFlags::Position);
             client_world_position_ = WorldPosition{observed.position, observed.dimension};
         }
@@ -206,8 +248,6 @@ public:
             is_visible_ = visible;
         }
     }
-
-    [[nodiscard]] bool isBroken() const { return false; }
 
     void consumeChanges()
     {
@@ -303,26 +343,233 @@ private:
     std::uint32_t record_flags_ = 0;
 };
 
-bool locator_bar_enabled = false;
+struct LocationPass {
+    const PlayerLocationSender *sender = nullptr;
+    PacketSender *packet_sender = nullptr;
+    float simulation_distance = 0.0F;
+    bool reconnect = false;
+    std::shared_ptr<Packet> packet;
 
-struct WaypointHooks {
-    bool isLocatorBarEnabledFor(WaypointPlayer *) const { return locator_bar_enabled; }
-
-    bool isTransmittingWaypoint(WaypointPlayer *) const { return true; }
-
-    std::optional<PlayerWaypointConnection> makeWaypointConnectionWith(WaypointPlayer *waypoint,
-                                                                       WaypointPlayer *player) const
+    void send(const WaypointPlayer &viewer, const WaypointPlayer &observed, const std::optional<Vec3> &position)
     {
-        return PlayerWaypointConnection{player, waypoint};
+        if (!packet) {
+            packet = MinecraftPackets::createPacket(MinecraftPacketIds::PlayerLocation);
+        }
+        auto &pk = static_cast<PlayerLocationPacket &>(*packet);
+        pk.payload.id = observed.id;
+        if (position) {
+            pk.payload.location = PlayerLocationPacketPayload::CoordinatesLocation{
+                PlayerLocationPacketPayload::Type::PLAYER_LOCATION_COORDINATES, *position};
+        }
+        else {
+            pk.payload.location =
+                PlayerLocationPacketPayload::HiddenLocation{PlayerLocationPacketPayload::Type::PLAYER_LOCATION_HIDE};
+        }
+        packet_sender->sendToClient(viewer.user, pk);
     }
 };
 
-using WaypointManager =
-    endstone::core::ServerWaypointManager<WaypointPlayer *, PlayerWaypointConnection, WaypointHooks>;
+LocationPass location_pass;
+
+class PlayerLocationConnection {
+public:
+    PlayerLocationConnection(WaypointPlayer *receiver, WaypointPlayer *source) : receiver_(receiver), source_(source) {}
+
+    void update(TurnTest &turn)
+    {
+        if (sent_position_) {
+            if (!(receiver_->is_spectator && source_->is_spectator) &&
+                (source_->is_location_hidden || source_->is_spectator)) {
+                hide();
+                return;
+            }
+            if (receiver_->dimension != source_->dimension) {
+                hide();
+                return;
+            }
+        }
+        if (shouldSendPositionPacket(turn)) {
+            location_pass.send(*receiver_, *source_, source_->location.position);
+            sent_position_ = source_->location.position;
+        }
+    }
+
+    void reset() { sent_position_.reset(); }
+
+private:
+    [[nodiscard]] bool shouldSendPositionPacket(TurnTest &turn) const
+    {
+        const auto &viewer = *receiver_;
+        const auto &observed = source_->location;
+        if (!observed.position.has_value()) {
+            return false;
+        }
+        if (!viewer.is_spectator && observed.is_spectator) {
+            return false;
+        }
+        if (viewer.dimension != observed.dimension) {
+            return false;
+        }
+        const Vec3 &observed_position = *observed.position;
+        const Vec3 to_observed = observed_position - viewer.position;
+        const float distance = std::sqrt(to_observed.lengthSquared());
+        if (distance < location_pass.simulation_distance) {
+            return false;
+        }
+        if (!sent_position_.has_value()) {
+            return true;
+        }
+        const Vec3 &previous_position = *sent_position_;
+        if (distance < 432.0F && (observed_position - previous_position).lengthSquared() > 2304.0F) {
+            return true;
+        }
+        return turn(viewer.position, previous_position, observed_position);
+    }
+
+    void hide()
+    {
+        location_pass.send(*receiver_, *source_, std::nullopt);
+        sent_position_.reset();
+    }
+
+    WaypointPlayer *receiver_;
+    WaypointPlayer *source_;
+    std::optional<Vec3> sent_position_;
+};
+
+bool locator_bar_enabled = false;
+
+class PlayerConnection {
+public:
+    PlayerConnection(WaypointPlayer *receiver, WaypointPlayer *source)
+        : receiver_(receiver), source_(source), location_(receiver, source)
+    {
+        if (locator_bar_enabled) {
+            waypoint_.emplace(receiver, source);
+        }
+    }
+
+    void connect()
+    {
+        TurnTest turn;
+        if (waypoint_) {
+            waypoint_->connect(turn);
+        }
+        updateLocation(turn);
+    }
+
+    void disconnect()
+    {
+        if (waypoint_) {
+            waypoint_->disconnect();
+        }
+    }
+
+    void update()
+    {
+        TurnTest turn;
+        if (waypoint_) {
+            waypoint_->update(turn);
+        }
+        updateLocation(turn);
+    }
+
+    [[nodiscard]] bool isBroken() const { return false; }
+
+    void connectWaypoint()
+    {
+        TurnTest turn;
+        waypoint_.emplace(receiver_, source_).connect(turn);
+    }
+
+    void disconnectWaypoint()
+    {
+        if (waypoint_) {
+            waypoint_->disconnect();
+            waypoint_.reset();
+        }
+    }
+
+    void connectLocation()
+    {
+        TurnTest turn;
+        updateLocation(turn);
+    }
+
+    void resetLocation() { location_.reset(); }
+
+    void consumeChanges()
+    {
+        if (waypoint_) {
+            waypoint_->consumeChanges();
+        }
+    }
+
+private:
+    void updateLocation(TurnTest &turn)
+    {
+        if (location_pass.sender && receiver_->user) {
+            location_.update(turn);
+        }
+    }
+
+    WaypointPlayer *receiver_;
+    WaypointPlayer *source_;
+    std::optional<PlayerWaypointConnection> waypoint_;
+    PlayerLocationConnection location_;
+};
+
+struct WaypointHooks {
+    bool isLocatorBarEnabledFor(WaypointPlayer *) const { return locator_bar_enabled || location_pass.sender; }
+
+    bool isTransmittingWaypoint(WaypointPlayer *) const { return true; }
+
+    std::optional<PlayerConnection> makeWaypointConnectionWith(WaypointPlayer *waypoint, WaypointPlayer *player) const
+    {
+        return PlayerConnection{player, waypoint};
+    }
+};
+
+using WaypointManager = endstone::core::ServerWaypointManager<WaypointPlayer *, PlayerConnection, WaypointHooks>;
 
 WaypointManager waypoint_manager{WaypointHooks{}};
 std::unordered_map<std::int64_t, std::unique_ptr<WaypointPlayer>> waypoint_players;
 std::optional<std::uint64_t> last_tick;
+
+template <typename Function>
+void forEachConnection(Function &&function)
+{
+    for (const auto &[id, player] : waypoint_players) {
+        waypoint_manager.forEachConnection(player.get(), function);
+    }
+}
+
+void remakeAllConnections()
+{
+    for (auto *waypoint : std::vector(waypoint_manager.transmitters().begin(), waypoint_manager.transmitters().end())) {
+        waypoint_manager.remakeConnections(waypoint);
+    }
+}
+
+void resetLocations()
+{
+    location_pass.sender = nullptr;
+    location_pass.packet_sender = nullptr;
+    forEachConnection([](PlayerConnection &connection) { connection.resetLocation(); });
+    if (!locator_bar_enabled) {
+        waypoint_manager.breakAllConnections();
+    }
+}
+
+bool isPlayerWaypointsEnabled(const Level &level)
+{
+    const auto *rule = level.getGameRules().getRule(GameRuleId(GameRules::PLAYER_WAYPOINTS));
+    if (!rule) {
+        return false;
+    }
+    const auto *value = std::get_if<int>(&rule->getValue());
+    return value && *value == 1;
+}
 
 void tickPlayers(const Level &level)
 {
@@ -364,6 +611,15 @@ void tickPlayers(const Level &level)
         it->second->seen = false;
         ++it;
     }
+    if (location_pass.reconnect) {
+        location_pass.reconnect = false;
+        if (locator_bar_enabled) {
+            forEachConnection([](PlayerConnection &connection) { connection.connectLocation(); });
+        }
+        else {
+            remakeAllConnections();
+        }
+    }
     for (auto *player : added) {
         waypoint_manager.addPlayer(player);
     }
@@ -386,11 +642,14 @@ void VanillaWaypointManager::update(Player &self, ServerLocatorBar &server_locat
     chunk_tick_range = level.getChunkTickRange();
     if (locator_bar_enabled != is_locator_bar_enabled) {
         locator_bar_enabled = is_locator_bar_enabled;
-        if (locator_bar_enabled) {
-            for (auto *waypoint :
-                 std::vector(waypoint_manager.transmitters().begin(), waypoint_manager.transmitters().end())) {
-                waypoint_manager.remakeConnections(waypoint);
-            }
+        if (locator_bar_enabled && location_pass.sender) {
+            forEachConnection([](PlayerConnection &connection) { connection.connectWaypoint(); });
+        }
+        else if (locator_bar_enabled) {
+            remakeAllConnections();
+        }
+        else if (location_pass.sender) {
+            forEachConnection([](PlayerConnection &connection) { connection.disconnectWaypoint(); });
         }
         else {
             waypoint_manager.breakAllConnections();
@@ -410,8 +669,7 @@ void VanillaWaypointManager::update(Player &self, ServerLocatorBar &server_locat
         waypoint_manager.updateWaypoint(viewer);
         waypoint_manager.updatePlayer(viewer);
     }
-    waypoint_manager.forEachConnection(viewer,
-                                       [](PlayerWaypointConnection &connection) { connection.consumeChanges(); });
+    waypoint_manager.forEachConnection(viewer, [](PlayerConnection &connection) { connection.consumeChanges(); });
     if (viewer->payloads.empty()) {
         return;
     }
@@ -420,4 +678,39 @@ void VanillaWaypointManager::update(Player &self, ServerLocatorBar &server_locat
     pk.payload.waypoints = std::move(viewer->payloads);
     viewer->payloads.clear();
     level.getPacketSender()->sendToClient(self.tryGetComponent<UserEntityIdentifierComponent>(), pk);
+}
+
+void PlayerLocationSender::_forEachClientPlayerPair(
+    const std::vector<WeakEntityRef> &gameplay_users,
+    std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
+{
+#ifdef _WIN32
+    const auto *callable = reinterpret_cast<void *const *>(&action)[7];
+#else
+    const auto *callable = reinterpret_cast<void *const *>(&action)[4];
+#endif
+    auto *sender = callable ? static_cast<PlayerLocationSender *const *>(callable)[1] : nullptr;
+    const Player *any_player = nullptr;
+    for (const auto &user : gameplay_users) {
+        if ((any_player = user.tryUnwrap<Player>())) {
+            break;
+        }
+    }
+    if (!sender || !any_player || !isPlayerWaypointsEnabled(any_player->getLevel())) {
+        ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
+                                    std::move(action));
+        if (location_pass.sender) {
+            resetLocations();
+        }
+        return;
+    }
+    if (location_pass.sender != sender) {
+        if (location_pass.sender) {
+            resetLocations();
+        }
+        location_pass.sender = sender;
+        location_pass.reconnect = true;
+    }
+    location_pass.packet_sender = sender->packet_sender_.access();
+    location_pass.simulation_distance = sender->simulation_distance_;
 }
