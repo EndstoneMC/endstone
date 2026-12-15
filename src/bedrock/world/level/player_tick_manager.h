@@ -14,12 +14,11 @@
 
 #pragma once
 
-#include "bedrock/bedrock.h"
 #include "bedrock/world/level/tick.h"
 
 class PlayerTickManager {
 public:
     ~PlayerTickManager();
     void tick(const Tick &current_tick);
-    ENDSTONE_HOOK void processPlayerNetworking(const Tick &current_tick);
+    void processPlayerNetworking(const Tick &current_tick);
 };

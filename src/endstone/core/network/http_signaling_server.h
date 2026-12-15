@@ -60,7 +60,6 @@ private:
 
         asio::steady_timer timer;
         std::optional<HttpResponse> response;
-        std::string candidates;
     };
 
     /** @see NetherNet::HttpSignalingServer::_handleJoinGET */

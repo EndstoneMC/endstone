@@ -11,11 +11,10 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"EnchantmentRegistry::instanceMutable::me", 234698344},
     {"LevelChunkConstants::RANDVALUE", 234015328},
-    {"MinecraftWorkerPool::ASYNC", 234462080},
     // Actor
     {"?teleportTo@Actor@@UEAAXAEBVVec3@@_NHH1@Z", 24564352},
     // ActorFactory
@@ -29,8 +28,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"?tryGetStateFromLegacyData@BlockType@@QEBAPEBVBlock@@G@Z", 33198656},
     // CampfireBlockActor
     {"?_finishCooking@CampfireBlockActor@@AEAAXAEAVBlockSource@@H@Z", 57024880},
-    // ChunkBuildOrderPolicy
-    {"?updateInfluences@ChunkBuildOrderPolicy@@UEAAXXZ", 31767408},
     // CircuitSceneGraph
     {"?update@CircuitSceneGraph@@QEAAXPEAVBlockSource@@@Z", 74053856},
     // Command
@@ -54,6 +51,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"?start@DedicatedServer@@QEAA?AW4ServerExitCode@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBVActivationArguments@Bedrock@@@Z", 8093584},
     {"?stop@DedicatedServer@@QEAA_NXZ", 8092064},
     // Dimension
+    {"?_createChunkBuildOrderPolicy@Dimension@@EEAA?AV?$unique_ptr@VChunkBuildOrderPolicyBase@@U?$default_delete@VChunkBuildOrderPolicyBase@@@std@@@std@@XZ", 31798944},
     {"?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z", 31812976},
     // Explosion
     {"?explode@Explosion@@QEAA_NAEAVIRandom@@@Z", 14122880},
@@ -112,8 +110,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"?teleportTo@Player@@UEAAXAEBVVec3@@_NHH1@Z", 24215280},
     // PlayerLocationSender
     {"?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z", 49982880},
-    // PlayerTickManager
-    {"?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z", 49989120},
     // ProjectileComponent
     {"?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z", 35155408},
     // RepositoryFactory
@@ -134,6 +130,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z", 25436400},
     // ServerScoreboard
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9232752},
+    // VWorkerPool::YA?AV?$NonOwnerPointer
+    {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13730144},
     // VanillaWaypointManager
     {"?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z", 73936240},
     // WeatherManager

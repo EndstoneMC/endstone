@@ -53,6 +53,8 @@ struct SubChunk {
     SubChunk &operator=(const SubChunk &);
     SubChunk(SubChunk &&rhs);
     SubChunk &operator=(SubChunk &&rhs);
+    [[nodiscard]] bool isPaletteUniform(const Block &block) const;
+    [[nodiscard]] const Block &getBlock(std::uint16_t index) const;
 
 protected:
     static const Util::XXHash::Digest DEFAULT_HASH = 0;
