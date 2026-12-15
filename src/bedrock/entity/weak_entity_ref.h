@@ -31,6 +31,10 @@ public:
         }
         return T::tryGetFromEntity(stack_result._getStackRef(), std::forward<Args>(args)...);
     }
+    bool operator==(const WeakEntityRef &other) const  // Endstone: by reference
+    {
+        return weak_entity == other.weak_entity;
+    }
     operator WeakRef<EntityContext>() const  // NOLINT(*-explicit-constructor)
     {
         return weak_entity;
