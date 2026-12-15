@@ -14,8 +14,6 @@
 
 #include "bedrock/world/actor/player/vanilla_waypoint_manager.h"
 
-#include <variant>
-
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/player_list_manager.h"
 #include "bedrock/world/level/player_location_sender.h"
@@ -35,16 +33,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
 {
     auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel();
-    const Player *any_player = nullptr;
-    for (const auto &user : gameplay_users) {
-        if ((any_player = user.tryUnwrap<Player>())) {
-            break;
-        }
-    }
-    const auto *rule =
-        any_player ? any_player->getLevel().getGameRules().getRule(GameRuleId(GameRules::PLAYER_WAYPOINTS)) : nullptr;
-    const auto *value = rule ? std::get_if<int>(&rule->getValue()) : nullptr;
-    if (!level || !value || *value != 1) {
+    if (!level || level->getHandle().getGameRules().getInt(GameRuleId(GameRules::PLAYER_WAYPOINTS)) != 1) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
                                     std::move(action));
         if (level) {
@@ -64,7 +53,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
                                     std::move(action));
         return;
     }
-    auto *sender = any_player->getLevel().getPlayerListManager()->player_location_sender_.access();
+    auto *sender = level->getHandle().getPlayerListManager()->player_location_sender_.access();
     level->getWaypointManager().startPlayerLocations(*sender, *sender->packet_sender_.access(),
                                                      sender->simulation_distance_);
 }
