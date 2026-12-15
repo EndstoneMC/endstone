@@ -18,16 +18,7 @@
 
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/pub_sub/subscription.h"
-
-class ComponentItem;
-
-class ItemComponent {
-public:
-    virtual ~ItemComponent() = 0;
-
-protected:
-    ComponentItem *owner_;
-};
+#include "bedrock/world/item/components/item_component.h"
 
 class WearableItemComponent : public ItemComponent {
 public:
