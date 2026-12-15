@@ -1242,3 +1242,31 @@ extra = 0
 #    `_ZN9NetherNet12_GLOBAL__N_120TransportFactoryImpl24createTransportInterfaceERKNS_9NetworkIDERKNS_22TransportConfigurationEPNS_37INetherNetTransportInterfaceCallbacksE`,
 #    whose anonymous-namespace scope the key lacks
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 58 48 89 4C 24 50 48 89"
+
+[[signatures]]
+name = "_ZN15ChunkViewSource4moveERK6Boundsb27ChunkSourceViewGenerateModeNSt3__18functionIFvN5brstd4spanINS4_10shared_ptrI10LevelChunkEELm18446744073709551615EEEEEEPKf"
+relative = false
+extra = 0
+# 1. find bytes "88 88 87 42" = 67.76666f, the squared disc radius of the 13x13 neighbour loops; a whole-.text scan for
+#    rip-relative loads of it finds two functions on 1.26.70: ChunkTickRangeManager::isChunkInTickRange (0xcbbb130) and
+#    the operator() of the generate lambda that ChunkSource::createEmptyView builds (0xcd423d0)
+# 2. createEmptyView (0xcd0aca0) stores that lambda's __func vtable; a whole-.text E8 scan finds one caller of it, at
+#    0xcd13eb6, in this function, which reads the area's Bounds side under the shared lock and calls createEmptyView
+#    only when it is 0
+# 3. identity: the prologue is byte-identical to `_ZN15ChunkViewSource4moveERK6Boundsb27ChunkSourceViewGenerateMode...`
+#    at 0xcfe56a0 in the 1.26.60 named database, whose callback parameter was still a gsl::span
+# function prologue (grown to unique)
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? 00 00 4C 89 4C 24 ? 4C 89 C3 89 4C 24 ? 41 89 D5"
+
+[[signatures]]
+name = "_ZNK21ChunkTickRangeManager18isChunkInTickRangeERK8ChunkPosRK9Dimensionbfii"
+relative = false
+extra = 0
+# 1. the `operator()` of the generate callback built in ChunkSource::createEmptyView (0xcd423d0 on 1.26.70) calls
+#    ILevel vtable+0x80 (getChunkTickRangeManager) and +0x6F8 (getActiveUsersCount), then this function with the bool
+#    zeroed in ecx, the build ratio in xmm0, the view radius in r8d and the user count in r9d
+# 2. the other overload, `isChunkInTickRange(LevelChunk const&, std::optional<int>)`, sits 0x1b0 bytes before it
+# 3. identity: the 1.26.70 .symtab symbol `_ZNK21ChunkTickRangeManager18isChunkInTickRangeERK8ChunkPosRK9Dimensionbfii`
+#    is at 0xcbbb130
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 45 89 CE 49 89 D7 49 89 F4 88 4C 24 ? 0F 57 C9 0F 2E C1 76 ? 0F 57 C9 F3 41 0F 2A C8"

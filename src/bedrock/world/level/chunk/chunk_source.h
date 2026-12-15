@@ -16,6 +16,7 @@
 
 #include <unordered_set>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/utility/enable_non_owner_references.h"
 #include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/world/level/block_source.h"
@@ -80,7 +81,7 @@ public:
     virtual bool canLaunchTasks() const = 0;
     virtual bool chunkPosNeedsBlending(const ChunkPos &) = 0;
 
-private:
+public:  // Endstone: protected -> public
     int chunk_side_;
     Level *level_;
     Dimension *dimension_;
@@ -91,3 +92,4 @@ private:
     Bedrock::PubSub::Subscription on_save_subscription_;
     Bedrock::PubSub::Subscription on_level_storage_app_suspend_subscription_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(ChunkSource, 112, 112);

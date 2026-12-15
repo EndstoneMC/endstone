@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"EnchantmentRegistry::instanceMutable::me", 234698344},
     {"LevelChunkConstants::RANDVALUE", 234015328},
@@ -28,6 +28,10 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbol
     {"?tryGetStateFromLegacyData@BlockType@@QEBAPEBVBlock@@G@Z", 33198656},
     // CampfireBlockActor
     {"?_finishCooking@CampfireBlockActor@@AEAAXAEAVBlockSource@@H@Z", 57024880},
+    // ChunkTickRangeManager
+    {"?isChunkInTickRange@ChunkTickRangeManager@@QEBA_NAEBVChunkPos@@AEBVDimension@@_NMHH@Z", 28872656},
+    // ChunkViewSource
+    {"?move@ChunkViewSource@@QEAAXAEBUBounds@@_NW4ChunkSourceViewGenerateMode@@V?$function@$$A6AXV?$span@V?$shared_ptr@VLevelChunk@@@std@@$0?0@brstd@@@Z@std@@PEBM@Z", 29599408},
     // CircuitSceneGraph
     {"?update@CircuitSceneGraph@@QEAAXPEAVBlockSource@@@Z", 74053856},
     // Command

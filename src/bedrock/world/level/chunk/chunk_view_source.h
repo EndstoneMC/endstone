@@ -14,9 +14,23 @@
 
 #pragma once
 
+#include "bedrock/bedrock.h"
+#include "bedrock/chunk_source_view.h"
+#include "bedrock/util/bounds.h"
 #include "bedrock/world/level/chunk/chunk_source.h"
+#include "bedrock/world/level/chunk/chunk_source_view_generate_mode.h"
 
 class ChunkViewSource : public ChunkSource {
 public:
+    ChunkViewSource(ChunkSource &main_source, ChunkSource::LoadMode parent_load_mode);
     ~ChunkViewSource() override;
+
+    ENDSTONE_HOOK void move(const Bounds &bounds, bool circle, ChunkSourceViewGenerateMode chunk_view_generate_mode,
+                            ChunkSourceView::AddCallback add, const float *server_build_ratio);
+
+private:
+    ChunkSource::LoadMode parent_load_mode_;
+    ChunkSourceView area_;
+    ChunkSource &main_source_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(ChunkViewSource, 432, 544);
