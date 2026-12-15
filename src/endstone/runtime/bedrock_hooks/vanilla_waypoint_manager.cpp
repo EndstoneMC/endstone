@@ -17,26 +17,16 @@
 #include <variant>
 
 #include "bedrock/world/actor/player/player.h"
-#include "bedrock/world/level/level.h"
 #include "bedrock/world/level/player_list_manager.h"
 #include "bedrock/world/level/player_location_sender.h"
 #include "endstone/core/level/level.h"
 #include "endstone/core/server.h"
 #include "endstone/runtime/hook.h"
 
-namespace {
-endstone::core::ServerWaypointManager *getWaypointManager()
-{
-    auto *level =
-        static_cast<endstone::core::EndstoneLevel *>(endstone::core::EndstoneServer::getInstance().getLevel());
-    return level ? &level->getWaypointManager() : nullptr;
-}
-}  // namespace
-
 void VanillaWaypointManager::update(Player &self, ServerLocatorBar &server_locator_bar, bool is_locator_bar_enabled)
 {
-    if (auto *manager = getWaypointManager()) {
-        manager->tick(self, is_locator_bar_enabled);
+    if (auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel()) {
+        level->getWaypointManager().tick(self, is_locator_bar_enabled);
     }
 }
 
@@ -44,7 +34,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     const std::vector<WeakEntityRef> &gameplay_users,
     std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
 {
-    auto *manager = getWaypointManager();
+    auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel();
     const Player *any_player = nullptr;
     for (const auto &user : gameplay_users) {
         if ((any_player = user.tryUnwrap<Player>())) {
@@ -54,13 +44,26 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     const auto *rule =
         any_player ? any_player->getLevel().getGameRules().getRule(GameRuleId(GameRules::PLAYER_WAYPOINTS)) : nullptr;
     const auto *value = rule ? std::get_if<int>(&rule->getValue()) : nullptr;
-    if (!manager || !value || *value != 1) {
+    if (!level || !value || *value != 1) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
                                     std::move(action));
-        if (manager) {
-            manager->stopPlayerLocations();
+        if (level) {
+            level->getWaypointManager().stopPlayerLocations();
         }
         return;
     }
-    manager->startPlayerLocations(*any_player->getLevel().getPlayerListManager()->player_location_sender_.access());
+#ifdef _WIN32
+    const auto *callable = reinterpret_cast<void *const *>(&action)[7];
+#else
+    const auto *callable = reinterpret_cast<void *const *>(&action)[4];
+#endif
+    const auto *action_vtable = *static_cast<void *const *>(callable);
+    static const auto *check_pairs_action = action_vtable;
+    if (action_vtable != check_pairs_action) {
+        ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
+                                    std::move(action));
+        return;
+    }
+    level->getWaypointManager().startPlayerLocations(
+        *any_player->getLevel().getPlayerListManager()->player_location_sender_.access());
 }

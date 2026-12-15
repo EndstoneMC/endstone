@@ -30,7 +30,6 @@
 #include "bedrock/world/level/player_location_sender.h"
 #include "bedrock/world/server_waypoint_group.h"
 #include "bedrock/world/waypoint_group.h"
-#include "endstone/core/waypoints/turn_test.h"
 
 namespace endstone::core {
 
@@ -42,9 +41,9 @@ struct WaypointTransmitter {
         LocatorBarConnection(const ServerWaypointManager &manager, WaypointTransmitter *receiver,
                              WaypointTransmitter *source);
 
-        void connect(TurnTest &turn);
+        void connect();
         void disconnect();
-        void update(TurnTest &turn);
+        void update();
         void consumeChanges();
 
     private:
@@ -80,11 +79,11 @@ struct WaypointTransmitter {
         PlayerLocationConnection(ServerWaypointManager &manager, WaypointTransmitter *receiver,
                                  WaypointTransmitter *source);
 
-        void update(TurnTest &turn);
+        void update();
         void reset();
 
     private:
-        [[nodiscard]] bool shouldSendPositionPacket(TurnTest &turn) const;
+        [[nodiscard]] bool shouldSendPositionPacket() const;
         void hide();
 
         ServerWaypointManager *manager_;
@@ -107,7 +106,7 @@ struct WaypointTransmitter {
         void consumeChanges();
 
     private:
-        void updateLocation(TurnTest &turn);
+        void updateLocation();
 
         ServerWaypointManager *manager_;
         WaypointTransmitter *receiver_;

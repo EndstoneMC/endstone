@@ -44,7 +44,7 @@ public:
 
     [[nodiscard]] EndstoneServer &getServer() const;
     [[nodiscard]] ::Level &getHandle() const;
-    [[nodiscard]] ServerWaypointManager &getWaypointManager();
+    [[nodiscard]] ServerWaypointManager &getWaypointManager() { return waypoint_manager_; }
 
 private:
     void addDimension(::Dimension &dimension);

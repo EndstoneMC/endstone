@@ -116,7 +116,6 @@ add_library(endstone_core
         util/socket_address.cpp
         util/uuid.cpp
         waypoints/server_waypoint_manager.cpp
-        waypoints/turn_test.cpp
         waypoints/waypoint_transmitter.cpp
 )
 add_library(endstone::core ALIAS endstone_core)

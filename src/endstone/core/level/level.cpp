@@ -129,9 +129,4 @@ EndstoneServer &EndstoneLevel::getServer() const
     return level_;
 }
 
-ServerWaypointManager &EndstoneLevel::getWaypointManager()
-{
-    return waypoint_manager_;
-}
-
 };  // namespace endstone::core

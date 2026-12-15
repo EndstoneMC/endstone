@@ -16,6 +16,7 @@
 
 #include <cfloat>
 #include <cmath>
+#include <numbers>
 #include <random>
 
 #include "bedrock/world/server_waypoint.h"
@@ -34,6 +35,45 @@ constexpr auto flag(UpdateFlags flag)
 float distance(const Vec3 &a, const Vec3 &b)
 {
     return std::sqrt((a - b).lengthSquared());
+}
+
+Vec3 normalized(const Vec3 &v)
+{
+    const auto length = std::sqrt(v.lengthSquared());
+    if (length < 0.0001F) {
+        return {0.0F, 0.0F, 0.0F};
+    }
+    return v / length;
+}
+
+bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
+{
+    const auto u = previous - viewer;
+    const auto v = current - viewer;
+    const auto dot = u * v;
+    if (dot > 0.0F && u.lengthSquared() >= 1e-6F && v.lengthSquared() >= 1e-6F) {
+        const auto cx = (u.y * v.z) - (u.z * v.y);
+        const auto cy = (u.z * v.x) - (u.x * v.z);
+        const auto cz = (u.x * v.y) - (u.y * v.x);
+        const auto cross = ((cx * cx) + (cy * cy)) + (cz * cz);
+        if (cross > 0.0049F * (dot * dot)) {
+            return true;
+        }
+        if (cross < 0.00488F * (dot * dot)) {
+            return false;
+        }
+    }
+    const auto a = normalized(u);
+    const auto b = normalized(v);
+    const auto cx = (a.y * b.z) - (a.z * b.y);
+    const auto cy = (a.z * b.x) - (a.x * b.z);
+    const auto cz = (a.x * b.y) - (a.y * b.x);
+    constexpr auto pi = std::numbers::pi_v<float>;
+    auto angle = std::fmod(std::atan2(std::sqrt(((cx * cx) + (cy * cy)) + (cz * cz)), a * b) + pi, 2.0F * pi);
+    if (angle < 0.0F) {
+        angle += 2.0F * pi;
+    }
+    return angle - pi > 0.06981317F;
 }
 }  // namespace
 
@@ -54,11 +94,11 @@ WaypointTransmitter::LocatorBarConnection::LocatorBarConnection(const ServerWayp
     color_ = source->color;
 }
 
-void WaypointTransmitter::LocatorBarConnection::connect(TurnTest &turn)
+void WaypointTransmitter::LocatorBarConnection::connect()
 {
     action_ = Action::Add;
     record_flags_ = flag(UpdateFlags::All);
-    update(turn);
+    update();
 }
 
 void WaypointTransmitter::LocatorBarConnection::disconnect()
@@ -74,7 +114,7 @@ void WaypointTransmitter::LocatorBarConnection::disconnect()
     action_ = Action::None;
 }
 
-void WaypointTransmitter::LocatorBarConnection::update(TurnTest &turn)
+void WaypointTransmitter::LocatorBarConnection::update()
 {
     const auto &viewer = *receiver_;
     const auto &observed = *source_;
@@ -93,7 +133,7 @@ void WaypointTransmitter::LocatorBarConnection::update(TurnTest &turn)
 
     if (!client_world_position_ || client_world_position_->dimension_type != observed.dimension ||
         (viewer.dimension == observed.dimension && !client_position_authority_ &&
-         turn(viewer.position, client_world_position_->pos, observed.position))) {
+         hasTurned(viewer.position, client_world_position_->pos, observed.position))) {
         update_flags_ |= flag(UpdateFlags::Position);
         client_world_position_ = WorldPosition{observed.position, observed.dimension};
     }
@@ -219,7 +259,7 @@ WaypointTransmitter::PlayerLocationConnection::PlayerLocationConnection(ServerWa
 {
 }
 
-void WaypointTransmitter::PlayerLocationConnection::update(TurnTest &turn)
+void WaypointTransmitter::PlayerLocationConnection::update()
 {
     if (sent_position_) {
         if (!(receiver_->is_spectator && source_->is_spectator) &&
@@ -232,7 +272,7 @@ void WaypointTransmitter::PlayerLocationConnection::update(TurnTest &turn)
             return;
         }
     }
-    if (shouldSendPositionPacket(turn)) {
+    if (shouldSendPositionPacket()) {
         manager_->sendPlayerLocation(*receiver_, *source_, source_->location.position);
         sent_position_ = source_->location.position;
     }
@@ -243,7 +283,7 @@ void WaypointTransmitter::PlayerLocationConnection::reset()
     sent_position_.reset();
 }
 
-bool WaypointTransmitter::PlayerLocationConnection::shouldSendPositionPacket(TurnTest &turn) const
+bool WaypointTransmitter::PlayerLocationConnection::shouldSendPositionPacket() const
 {
     const auto &viewer = *receiver_;
     const auto &observed = source_->location;
@@ -268,7 +308,7 @@ bool WaypointTransmitter::PlayerLocationConnection::shouldSendPositionPacket(Tur
     if (distance < 432.0F && (observed_position - previous_position).lengthSquared() > 2304.0F) {
         return true;
     }
-    return turn(viewer.position, previous_position, observed_position);
+    return hasTurned(viewer.position, previous_position, observed_position);
 }
 
 void WaypointTransmitter::PlayerLocationConnection::hide()
@@ -288,11 +328,10 @@ WaypointTransmitter::Connection::Connection(ServerWaypointManager &manager, Wayp
 
 void WaypointTransmitter::Connection::connect()
 {
-    TurnTest turn;
     if (waypoint_) {
-        waypoint_->connect(turn);
+        waypoint_->connect();
     }
-    updateLocation(turn);
+    updateLocation();
 }
 
 void WaypointTransmitter::Connection::disconnect()
@@ -304,17 +343,15 @@ void WaypointTransmitter::Connection::disconnect()
 
 void WaypointTransmitter::Connection::update()
 {
-    TurnTest turn;
     if (waypoint_) {
-        waypoint_->update(turn);
+        waypoint_->update();
     }
-    updateLocation(turn);
+    updateLocation();
 }
 
 void WaypointTransmitter::Connection::connectWaypoint()
 {
-    TurnTest turn;
-    waypoint_.emplace(*manager_, receiver_, source_).connect(turn);
+    waypoint_.emplace(*manager_, receiver_, source_).connect();
 }
 
 void WaypointTransmitter::Connection::disconnectWaypoint()
@@ -325,8 +362,7 @@ void WaypointTransmitter::Connection::disconnectWaypoint()
 
 void WaypointTransmitter::Connection::connectLocation()
 {
-    TurnTest turn;
-    updateLocation(turn);
+    updateLocation();
 }
 
 void WaypointTransmitter::Connection::resetLocation()
@@ -341,10 +377,10 @@ void WaypointTransmitter::Connection::consumeChanges()
     }
 }
 
-void WaypointTransmitter::Connection::updateLocation(TurnTest &turn)
+void WaypointTransmitter::Connection::updateLocation()
 {
     if (manager_->isSendingPlayerLocations() && receiver_->user) {
-        location_.update(turn);
+        location_.update();
     }
 }
 
