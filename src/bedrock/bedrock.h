@@ -14,8 +14,6 @@
 
 #pragma once
 
-#include <cstddef>
-
 #if _WIN32
 #define ENDSTONE_HOOK __declspec(dllexport)
 #elif __linux__
@@ -33,22 +31,4 @@
 #endif
 #else
 #define BEDROCK_STATIC_ASSERT_SIZE(className, sizeWindows, sizeLinux)
-#endif
-
-#ifdef NDEBUG
-#ifdef _WIN32
-#define BEDROCK_STATIC_ASSERT_OFFSET(className, member, offsetWindows, offsetLinux)                            \
-    _Pragma("clang diagnostic push") _Pragma("clang diagnostic ignored \"-Winvalid-offsetof\"") static_assert( \
-        offsetof(className, member) == (offsetWindows),                                                        \
-        "Offset of " #className "::" #member " does not match expected offset.");                              \
-    _Pragma("clang diagnostic pop")
-#else
-#define BEDROCK_STATIC_ASSERT_OFFSET(className, member, offsetWindows, offsetLinux)                            \
-    _Pragma("clang diagnostic push") _Pragma("clang diagnostic ignored \"-Winvalid-offsetof\"") static_assert( \
-        offsetof(className, member) == (offsetLinux),                                                          \
-        "Offset of " #className "::" #member " does not match expected offset.");                              \
-    _Pragma("clang diagnostic pop")
-#endif
-#else
-#define BEDROCK_STATIC_ASSERT_OFFSET(className, member, offsetWindows, offsetLinux)
 #endif

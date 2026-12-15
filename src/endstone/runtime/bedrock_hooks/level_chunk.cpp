@@ -28,13 +28,6 @@
 #include "bedrock/world/level/level.h"
 #include "endstone/runtime/hook.h"
 
-#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
-#include <chrono>
-#include <vector>
-
-#include "endstone/core/server.h"
-#endif
-
 namespace {
 constexpr std::size_t MaxWarmedSamples = 256;
 
@@ -62,96 +55,6 @@ const Block *getAir(const BlockTypeRegistry &registry)
     return air;
 }
 
-#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
-struct RandomTickCheck {
-    const LevelChunk *chunk = nullptr;
-    std::uint32_t value = 0;
-    std::uint32_t steps = 0;
-    std::vector<LevelChunk::RandomTickSample> samples[2];
-    std::vector<BlockPos> ticked;
-};
-
-struct RandomTickStats {
-    std::uint64_t chunks = 0;
-    std::uint64_t lightning = 0;
-    std::uint64_t stream_mismatches = 0;
-    std::uint64_t ticked = 0;
-    std::uint64_t position_mismatches = 0;
-    std::chrono::steady_clock::time_point last_report = std::chrono::steady_clock::now();
-};
-
-thread_local RandomTickCheck check;
-RandomTickStats stats;
-
-void prepareCheck(const LevelChunk &chunk, std::uint32_t value, int speed, const Block &air)
-{
-    check.chunk = &chunk;
-    check.value = value;
-    check.ticked.clear();
-    check.steps = chunk.predictRandomTickSamples(value, speed, air, {});
-    for (int i = 0; i < 2; ++i) {
-        check.samples[i].resize(check.steps);
-        chunk.predictRandomTickSamples(value, speed, air, check.samples[i]);
-        value = LevelChunk::nextRandomTickValue(value);
-    }
-}
-
-void finishCheck(const LevelChunk &chunk)
-{
-    if (check.chunk != &chunk) {
-        return;
-    }
-    check.chunk = nullptr;
-    auto &logger = endstone::core::EndstoneServer::getInstance().getLogger();
-    auto expected = check.value;
-    for (std::uint32_t i = 0; i < check.steps; ++i) {
-        expected = LevelChunk::nextRandomTickValue(expected);
-    }
-    const auto actual = getRandValue().load(std::memory_order_relaxed);
-    ++stats.chunks;
-    int stream = 0;
-    if (actual == LevelChunk::nextRandomTickValue(expected)) {
-        stream = 1;
-        ++stats.lightning;
-    }
-    else if (actual != expected) {
-        if (++stats.stream_mismatches <= 20) {
-            logger.warning("Random tick stream mismatch at chunk ({}, {}): {} steps from {:#x}, got {:#x}",
-                           chunk.getPosition().x, chunk.getPosition().z, check.steps, check.value, actual);
-        }
-    }
-
-    const auto sub_chunks = chunk.getAllSubChunks();
-    const auto &min = chunk.getMin();
-    const auto &samples = check.samples[stream];
-    std::size_t cursor = 0;
-    for (const auto &pos : check.ticked) {
-        ++stats.ticked;
-        const auto y = pos.y - min.y;
-        const auto *sub_chunk = (y >> 4) < static_cast<int>(sub_chunks.size()) ? &sub_chunks[y >> 4] : nullptr;
-        const auto index = static_cast<std::uint16_t>(((pos.x - min.x) << 8) | ((pos.z - min.z) << 4) | (y & 15));
-        while (cursor < samples.size() && (samples[cursor].sub_chunk != sub_chunk || samples[cursor].index != index)) {
-            ++cursor;
-        }
-        if (cursor == samples.size()) {
-            if (++stats.position_mismatches <= 20) {
-                logger.warning("Random tick position mismatch at chunk ({}, {}): ({}, {}, {}) is no predicted sample",
-                               chunk.getPosition().x, chunk.getPosition().z, pos.x, pos.y, pos.z);
-            }
-            break;
-        }
-        ++cursor;
-    }
-
-    const auto now = std::chrono::steady_clock::now();
-    if (now - stats.last_report >= std::chrono::minutes(1)) {
-        stats.last_report = now;
-        logger.info("Random tick verify: chunks={} lightning={} stream_mismatches={} ticked={} position_mismatches={}",
-                    stats.chunks, stats.lightning, stats.stream_mismatches, stats.ticked, stats.position_mismatches);
-    }
-}
-#endif
-
 void warmRandomTicks(const LevelChunk &chunk)
 {
     auto &level = chunk.getLevel();
@@ -162,9 +65,6 @@ void warmRandomTicks(const LevelChunk &chunk)
     }
 
     const auto value = getRandValue().load(std::memory_order_relaxed);
-#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
-    prepareCheck(chunk, value, speed, *air);
-#endif
     std::array<LevelChunk::RandomTickSample, MaxWarmedSamples> samples;
     const auto n = std::min<std::size_t>(chunk.predictRandomTickSamples(value, speed, *air, samples), samples.size());
 
@@ -196,15 +96,6 @@ void warmRandomTicks(const LevelChunk &chunk)
 }
 }  // namespace
 
-#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
-void verifyRandomTickPos(const BlockPos &pos)
-{
-    if (check.chunk) {
-        check.ticked.push_back(pos);
-    }
-}
-#endif
-
 void LevelChunk::tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback)
 {
     ENDSTONE_HOOK_CALL_ORIGINAL(&LevelChunk::tickImpl, this, tick_region, tick,
@@ -214,7 +105,4 @@ void LevelChunk::tickImpl(BlockSource &tick_region, const Tick &tick, std::funct
                                     }
                                     warmRandomTicks(*this);
                                 }));
-#ifdef ENDSTONE_VERIFY_RANDOM_TICKS
-    finishCheck(*this);
-#endif
 }

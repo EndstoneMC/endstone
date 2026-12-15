@@ -50,7 +50,6 @@ endif ()
 # Options
 option(CODE_COVERAGE "Enable code coverage reporting" OFF)
 option(ENDSTONE_SEPARATE_DEBUG_INFO "Separate debug info into .dbg files on Linux using objcopy" OFF)
-option(ENDSTONE_VERIFY_RANDOM_TICKS "Check the random-tick prefetch against the samples BDS reads" OFF)
 
 if (CODE_COVERAGE AND UNIX)
     add_compile_options(-g --coverage)

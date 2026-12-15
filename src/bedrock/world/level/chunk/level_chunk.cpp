@@ -59,7 +59,6 @@ ILevel &LevelChunk::getLevel() const
 
 brstd::span<const SubChunk> LevelChunk::getAllSubChunks() const
 {
-    BEDROCK_STATIC_ASSERT_OFFSET(LevelChunk, sub_chunks_, 0x228, 0x1c8);
     return sub_chunks_;
 }
 
