@@ -14,13 +14,11 @@
 #include "endstone/core/network/http_signaling_server.h"
 
 #include <cerrno>
-#include <charconv>
 #include <chrono>
 #include <cstdlib>
 #include <format>
 
 #include <asio/as_tuple.hpp>
-#include <asio/cancel_after.hpp>
 #include <asio/post.hpp>
 #include <asio/use_awaitable.hpp>
 
@@ -140,46 +138,6 @@ asio::awaitable<HttpResponse> EndstoneHttpSignalingServer::_handleJoinPOST(const
         co_return HttpResponse::error(503, "Service Unavailable");
     }
     auto join = std::make_shared<PendingJoin>(io_context_);
-    std::string_view host = request.host;
-    std::string_view port_text;
-    if (host.starts_with('[')) {
-        const auto close = host.find(']');
-        port_text = close == std::string_view::npos ? "" : host.substr(close + 1);
-        host = host.substr(1, close == std::string_view::npos ? close : close - 1);
-        port_text.remove_prefix(port_text.empty() ? 0 : 1);
-    }
-    else if (const auto colon = host.find(':'); colon != std::string_view::npos && colon == host.rfind(':')) {
-        port_text = host.substr(colon + 1);
-        host = host.substr(0, colon);
-    }
-    std::uint16_t candidate_port = 0;
-    std::from_chars(port_text.data(), port_text.data() + port_text.size(), candidate_port);
-    if (candidate_port == 0) {
-        candidate_port = port();
-    }
-
-    std::vector<asio::ip::address> addresses;
-    std::error_code ec;
-    if (const auto literal = asio::ip::make_address(host, ec); !ec) {
-        addresses.push_back(literal);
-    }
-    else if (!host.empty()) {
-        asio::ip::tcp::resolver resolver(io_context_);
-        const auto [error, results] =
-            co_await resolver.async_resolve(std::string(host), "0", asio::ip::tcp::resolver::numeric_service,
-                                            asio::cancel_after(2s, asio::as_tuple(asio::use_awaitable)));
-        for (const auto &result : results) {
-            if (!result.endpoint().address().is_unspecified() && !result.endpoint().address().is_multicast()) {
-                addresses.push_back(result.endpoint().address());
-            }
-        }
-    }
-    for (std::size_t i = 0; i < addresses.size(); ++i) {
-        join->candidates +=
-            std::format("a=candidate:{} 1 udp {} {} {} typ srflx raddr {} rport 0\r\n", 1000 + i, 1677721855 - i,
-                        addresses[i].to_string(), candidate_port, addresses[i].is_v6() ? "::" : "0.0.0.0");
-    }
-
     static std::atomic<std::uint64_t> next_session_id{1};
     const PendingKey key{NetherNet::NetworkID(NetherNet::P2P::NetworkID(remote_id)),
                          std::to_string(next_session_id.fetch_add(1))};
@@ -216,10 +174,6 @@ void EndstoneHttpSignalingServer::_completePendingJoin(const NetherNet::NetworkI
     pending_join_promises_.erase(it);
 
     auto payload = second == std::string::npos ? std::string{} : signal.substr(second + 1);
-    if (signal.starts_with("CONNECTRESPONSE ")) {
-        payload += payload.empty() || payload.back() == '\n' ? "" : "\r\n";
-        payload += join->candidates;
-    }
     join->response = HttpResponse{200, "OK", "application/sdp", std::move(payload)};
     join->timer.cancel();
 }

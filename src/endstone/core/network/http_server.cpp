@@ -211,9 +211,6 @@ asio::awaitable<void> HttpServer::_serve(tcp::socket socket)
                 if (is("content-length")) {
                     std::from_chars(value.data(), value.data() + value.size(), length);
                 }
-                else if (is("host")) {
-                    request.host = value;
-                }
             }
             total = head_end + 4 + length;
         }

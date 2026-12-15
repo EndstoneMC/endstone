@@ -157,6 +157,7 @@ public:
     void setResourcePackRepository(IResourcePackRepository &repo);
     [[nodiscard]] const std::string *getContentKey(const PackIdVersion &pack_id) const;
     [[nodiscard]] bool getAllowClientPacks() const;
+    [[nodiscard]] const std::vector<std::string> &getStunServers() const;
     [[nodiscard]] bool logCommands() const;
     [[nodiscard]] bool isServerTextEnabled(ServerTextEvent event) const;
     /**
@@ -229,6 +230,7 @@ private:
     bool has_stopped_ = false;
     // TODO(config): move the following the a separate class/struct
     bool allow_client_packs_ = false;
+    std::vector<std::string> stun_servers_;
     bool log_commands_ = true;
     bool config_invalid_ = false;
     bool endgate_enabled_ = false;
