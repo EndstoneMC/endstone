@@ -41,24 +41,19 @@ public:
         if (!waypoints_.contains(waypoint)) {
             return;
         }
-        std::vector<Player> connected;
-        std::vector<Player> potential_players;
+        std::vector<std::pair<Player, Connection *>> player_connections;
+        for (auto &[player, row] : connections_) {
+            if (const auto it = row.find(waypoint); it != row.end()) {
+                player_connections.emplace_back(player, &it->second);
+            }
+        }
+        for (const auto &[player, connection] : player_connections) {
+            updateConnection(player, waypoint, *connection);
+        }
         for (const auto &player : players_) {
-            const auto row = connections_.find(player);
-            if (row != connections_.end() && row->second.contains(waypoint)) {
-                connected.push_back(player);
+            if (!find(player, waypoint)) {
+                createConnection(player, waypoint);
             }
-            else {
-                potential_players.push_back(player);
-            }
-        }
-        for (const auto &player : connected) {
-            if (auto *connection = find(player, waypoint)) {
-                updateConnection(player, waypoint, *connection);
-            }
-        }
-        for (const auto &player : potential_players) {
-            createConnection(player, waypoint);
         }
     }
 
@@ -86,26 +81,22 @@ public:
 
     void updatePlayer(Player player)
     {
-        std::vector<Player> connected;
-        if (const auto row = connections_.find(player); row != connections_.end()) {
-            connected.reserve(row->second.size());
-            for (const auto &[waypoint, connection] : row->second) {
-                connected.push_back(waypoint);
+        const auto row = connections_.find(player);
+        auto *waypoint_connections = row != connections_.end() ? &row->second : nullptr;
+        std::vector<std::pair<Player, Connection *>> entries;
+        if (waypoint_connections) {
+            entries.reserve(waypoint_connections->size());
+            for (auto &[waypoint, connection] : *waypoint_connections) {
+                entries.emplace_back(waypoint, &connection);
             }
         }
-        std::vector<Player> potential_waypoints;
+        for (const auto &[waypoint, connection] : entries) {
+            updateConnection(player, waypoint, *connection);
+        }
         for (const auto &waypoint : waypoints_) {
-            if (!find(player, waypoint)) {
-                potential_waypoints.push_back(waypoint);
+            if (!waypoint_connections || !waypoint_connections->contains(waypoint)) {
+                createConnection(player, waypoint);
             }
-        }
-        for (const auto &waypoint : connected) {
-            if (auto *connection = find(player, waypoint)) {
-                updateConnection(player, waypoint, *connection);
-            }
-        }
-        for (const auto &waypoint : potential_waypoints) {
-            createConnection(player, waypoint);
         }
     }
 

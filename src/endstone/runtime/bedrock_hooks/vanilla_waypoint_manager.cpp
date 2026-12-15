@@ -14,6 +14,7 @@
 
 #include "bedrock/world/actor/player/vanilla_waypoint_manager.h"
 
+#include <algorithm>
 #include <cfloat>
 #include <cmath>
 #include <cstdint>
@@ -21,7 +22,6 @@
 #include <numbers>
 #include <optional>
 #include <random>
-#include <string>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -182,15 +182,15 @@ public:
             break;
         }
         if (!texture) {
-            if (texture_path_) {
+            if (texture_) {
                 update_flags_ |= flag(UpdateFlags::TexturePath);
-                texture_path_.reset();
+                texture_ = nullptr;
             }
         }
         else {
-            if (texture_path_ != texture->texture_path) {
+            if (texture_ != texture) {
                 update_flags_ |= flag(UpdateFlags::TexturePath);
-                texture_path_ = texture->texture_path;
+                texture_ = texture;
             }
             if (std::fabs(texture->icon_size.x - icon_size_.x) > FLT_EPSILON ||
                 std::fabs(texture->icon_size.y - icon_size_.y) > FLT_EPSILON) {
@@ -238,7 +238,7 @@ private:
     {
         const auto &viewer = *receiver_;
         const auto &observed = *source_;
-        if (viewer.dimension != world_position_.dimension_type || !texture_path_) {
+        if (viewer.dimension != world_position_.dimension_type || !texture_) {
             return false;
         }
         if (observed.is_hidden || observed.is_equipment_hidden) {
@@ -265,7 +265,9 @@ private:
             p.world_position = world_position_;
         }
         if ((record_flags_ & flag(UpdateFlags::TexturePath)) != 0) {
-            p.texture_path = texture_path_;
+            if (texture_) {
+                p.texture_path = texture_->texture_path;
+            }
         }
         if ((record_flags_ & flag(UpdateFlags::IconSize)) != 0) {
             p.icon_size = icon_size_;
@@ -290,7 +292,7 @@ private:
     WaypointGroup::WaypointHandle handle_;
     WorldPosition world_position_{{0.0F, 0.0F, 0.0F}, DimensionType{-1}};
     std::optional<mce::Color> color_;
-    std::optional<std::string> texture_path_;
+    const Texture *texture_ = nullptr;
     Vec2 icon_size_{0.0F, 0.0F};
     bool is_visible_ = false;
     bool client_position_authority_ = false;
@@ -325,18 +327,27 @@ void tickPlayers(const Level &level)
 {
     std::vector<WaypointPlayer *> added;
     std::vector<WaypointPlayer *> moved;
-    for (const auto &[uuid, entry] : level.getPlayerList()) {
-        auto *actor = level.fetchEntity(entry.id, false);
-        const auto *player = actor ? Player::tryGetFromEntity(actor->getEntity()) : nullptr;
+    for (const auto &user : level.getActiveUsers()) {
+        const auto *player = user.tryUnwrap<Player>();
         if (!player) {
             continue;
         }
-        auto &waypoint_player = waypoint_players[entry.id.raw_id];
+        const auto id = player->getOrCreateUniqueID();
+        auto &waypoint_player = waypoint_players[id.raw_id];
         const auto is_new = !waypoint_player;
         if (is_new) {
             waypoint_player = std::make_unique<WaypointPlayer>();
-            waypoint_player->id = entry.id;
-            waypoint_player->color = entry.color;
+            waypoint_player->id = id;
+            const auto &player_list = level.getPlayerList();
+            const auto entry = std::ranges::find(
+                player_list, player->getPersistentComponent<UserEntityIdentifierComponent>()->getClientUUID(),
+                [](const auto &pair) -> const mce::UUID & { return pair.first; });
+            if (entry != player_list.end()) {
+                waypoint_player->color = entry->second.color;
+            }
+        }
+        if (waypoint_player->seen) {
+            continue;
         }
         waypoint_player->seen = true;
         if (waypoint_player->update(*player) || is_new) {
