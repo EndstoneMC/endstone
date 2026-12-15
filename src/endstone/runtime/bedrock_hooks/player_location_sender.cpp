@@ -39,6 +39,7 @@ struct LocatedPlayer {
     bool is_hidden = false;
     PlayerLocationSender::PlayerLocationData data{std::nullopt, DimensionType{}, false};
     bool seen = false;
+    bool moved = false;
 
     bool update(const Player &player)
     {
@@ -238,7 +239,13 @@ void PlayerLocationSender::_forEachClientPlayerPair(
         location_manager.addPlayer(player);
     }
     for (auto *player : moved) {
+        player->moved = true;
+    }
+    for (auto *player : moved) {
         location_manager.updateWaypoint(player);
-        location_manager.updatePlayer(player);
+        location_manager.updatePlayer(player, [](const LocatedPlayer *waypoint) { return waypoint->moved; });
+    }
+    for (auto *player : moved) {
+        player->moved = false;
     }
 }

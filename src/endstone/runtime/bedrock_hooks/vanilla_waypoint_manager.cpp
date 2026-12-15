@@ -96,6 +96,7 @@ struct WaypointPlayer {
     bool is_equipment_hidden = false;
     std::vector<LocatorBarWaypointPayload> payloads;
     bool seen = false;
+    bool moved = false;
 
     bool update(const Player &player)
     {
@@ -367,8 +368,14 @@ void tickPlayers(const Level &level)
         waypoint_manager.addPlayer(player);
     }
     for (auto *player : moved) {
+        player->moved = true;
+    }
+    for (auto *player : moved) {
         waypoint_manager.updateWaypoint(player);
-        waypoint_manager.updatePlayer(player);
+        waypoint_manager.updatePlayer(player, [](const WaypointPlayer *waypoint) { return waypoint->moved; });
+    }
+    for (auto *player : moved) {
+        player->moved = false;
     }
 }
 }  // namespace

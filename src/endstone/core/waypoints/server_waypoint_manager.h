@@ -81,13 +81,21 @@ public:
 
     void updatePlayer(Player player)
     {
+        updatePlayer(player, [](const Player &) { return false; });
+    }
+
+    template <typename Skip>
+    void updatePlayer(Player player, Skip skip)
+    {
         const auto row = connections_.find(player);
         auto *waypoint_connections = row != connections_.end() ? &row->second : nullptr;
         std::vector<std::pair<Player, Connection *>> entries;
         if (waypoint_connections) {
             entries.reserve(waypoint_connections->size());
             for (auto &[waypoint, connection] : *waypoint_connections) {
-                entries.emplace_back(waypoint, &connection);
+                if (!skip(waypoint)) {
+                    entries.emplace_back(waypoint, &connection);
+                }
             }
         }
         for (const auto &[waypoint, connection] : entries) {
