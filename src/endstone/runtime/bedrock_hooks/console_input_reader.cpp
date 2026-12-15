@@ -43,9 +43,5 @@ void *ConsoleInputReader::run(void *arg)
             }
         }
     }
-#ifdef _WIN32
-    return nullptr;
-#else
     return ENDSTONE_HOOK_CALL_ORIGINAL(&ConsoleInputReader::run, arg);
-#endif
 }
