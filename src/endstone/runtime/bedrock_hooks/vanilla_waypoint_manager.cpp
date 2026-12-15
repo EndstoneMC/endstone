@@ -74,7 +74,7 @@ Vec3 normalized(const Vec3 &v)
     return {v.x / length, v.y / length, v.z / length};
 }
 
-bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
+bool hasTurnedByAngle(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
 {
     const auto a = normalized(previous - viewer);
     const auto b = normalized(current - viewer);
@@ -88,6 +88,26 @@ bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
         angle += 2.0F * pi;
     }
     return angle - pi > 0.06981317F;
+}
+
+bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
+{
+    const auto u = previous - viewer;
+    const auto v = current - viewer;
+    const auto dot = ((u.x * v.x) + (u.y * v.y)) + (u.z * v.z);
+    if (dot > 0.0F && u.lengthSquared() >= 1e-6F && v.lengthSquared() >= 1e-6F) {
+        const auto cx = (u.y * v.z) - (u.z * v.y);
+        const auto cy = (u.z * v.x) - (u.x * v.z);
+        const auto cz = (u.x * v.y) - (u.y * v.x);
+        const auto cross = ((cx * cx) + (cy * cy)) + (cz * cz);
+        if (cross > 0.0049F * (dot * dot)) {
+            return true;
+        }
+        if (cross < 0.00488F * (dot * dot)) {
+            return false;
+        }
+    }
+    return hasTurnedByAngle(viewer, previous, current);
 }
 
 class TurnTest {
