@@ -29,13 +29,16 @@ const HashedString BirchLog = "minecraft:birch_log";
 const HashedString BirchWood = "minecraft:birch_wood";
 const HashedString BlueIce = "minecraft:blue_ice";
 const HashedString CampFire = "minecraft:campfire";
+const HashedString CarvedPumpkin = "minecraft:carved_pumpkin";
 const HashedString CherryLeaves = "minecraft:cherry_leaves";
 const HashedString CherryLog = "minecraft:cherry_log";
 const HashedString CherryWood = "minecraft:cherry_wood";
 const HashedString Cobblestone = "minecraft:cobblestone";
+const HashedString CreeperHead = "minecraft:creeper_head";
 const HashedString DarkOakLeaves = "minecraft:dark_oak_leaves";
 const HashedString DarkOakLog = "minecraft:dark_oak_log";
 const HashedString DarkOakWood = "minecraft:dark_oak_wood";
+const HashedString DragonHead = "minecraft:dragon_head";
 const HashedString EndPortal = "minecraft:end_portal";
 const HashedString EndPortalFrame = "minecraft:end_portal_frame";
 const HashedString JungleLeaves = "minecraft:jungle_leaves";
@@ -52,9 +55,12 @@ const HashedString OrangePoplarLeaves = "minecraft:orange_poplar_leaves";
 const HashedString PaleOakLeaves = "minecraft:pale_oak_leaves";
 const HashedString PaleOakLog = "minecraft:pale_oak_log";
 const HashedString PaleOakWood = "minecraft:pale_oak_wood";
+const HashedString PiglinHead = "minecraft:piglin_head";
+const HashedString PlayerHead = "minecraft:player_head";
 const HashedString PoplarLog = "minecraft:poplar_log";
 const HashedString PoplarWood = "minecraft:poplar_wood";
 const HashedString RedPoplarLeaves = "minecraft:red_poplar_leaves";
+const HashedString SkeletonSkull = "minecraft:skeleton_skull";
 const HashedString SoulCampfire = "minecraft:soul_campfire";
 const HashedString SoulSoil = "minecraft:soul_soil";
 const HashedString SpruceLeaves = "minecraft:spruce_leaves";
@@ -83,7 +89,9 @@ const HashedString StrippedSpruceWood = "minecraft:stripped_spruce_wood";
 const HashedString Tnt = "minecraft:tnt";
 const HashedString UnderwaterTnt = "minecraft:underwater_tnt";
 const HashedString WitherRose = "minecraft:wither_rose";
+const HashedString WitherSkeletonSkull = "minecraft:wither_skeleton_skull";
 const HashedString YellowPoplarLeaves = "minecraft:yellow_poplar_leaves";
+const HashedString ZombieHead = "minecraft:zombie_head";
 }  // namespace VanillaBlockTypeIds
 
 namespace VanillaBlockTypeGroups {
@@ -114,6 +122,11 @@ const std::vector<std::reference_wrapper<const HashedString>> LogAndStrippedLogB
     VanillaBlockTypeIds::CherryLog,   VanillaBlockTypeIds::StrippedCherryLog,
     VanillaBlockTypeIds::PaleOakLog,  VanillaBlockTypeIds::StrippedPaleOakLog,
     VanillaBlockTypeIds::PoplarLog,   VanillaBlockTypeIds::StrippedPoplarLog,
+};
+const std::vector<std::reference_wrapper<const HashedString>> SkullIds = {
+    VanillaBlockTypeIds::SkeletonSkull, VanillaBlockTypeIds::WitherSkeletonSkull, VanillaBlockTypeIds::ZombieHead,
+    VanillaBlockTypeIds::PlayerHead,    VanillaBlockTypeIds::CreeperHead,         VanillaBlockTypeIds::DragonHead,
+    VanillaBlockTypeIds::PiglinHead,
 };
 const std::vector<std::reference_wrapper<const HashedString>> TntIds = {VanillaBlockTypeIds::Tnt,
                                                                         VanillaBlockTypeIds::UnderwaterTnt};

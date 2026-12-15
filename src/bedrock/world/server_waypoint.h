@@ -25,6 +25,7 @@
 #include "bedrock/world/waypoint.h"
 
 class ServerWaypoint : public Waypoint {
+public:  // Endstone: private -> public
     enum class UpdateFlags : std::uint32_t {
         Position = 1,
         Visibility = 2,
@@ -73,7 +74,7 @@ public:
     Payload generatePayload(std::uint32_t update_flag);
     [[nodiscard]] virtual bool isValid() const;
     [[nodiscard]] virtual bool calculateIsVisible(const Player &viewing_player) const;
-    ENDSTONE_HOOK void update(const Player &viewing_player) override;
+    void update(const Player &viewing_player) override;
     [[nodiscard]] std::optional<Texture> tryGetTexture(const Vec3 &, const Vec3 &) const;
 
 private:

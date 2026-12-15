@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbols = {{
     {"BlockState::StateListNode::mHead", 234668800},
     {"EnchantmentRegistry::instanceMutable::me", 234698344},
     {"LevelChunkConstants::RANDVALUE", 234015328},
@@ -130,8 +130,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z", 25436400},
     // ServerScoreboard
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9232752},
-    // ServerWaypoint
-    {"?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z", 10364704},
     // VWorkerPool::YA?AV?$NonOwnerPointer
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13730144},
     // VanillaWaypointManager

@@ -151,24 +151,6 @@ extra = 0
 pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
 
 [[signatures]]
-name = "_ZN14ServerWaypoint6updateERK6Player"
-relative = false
-extra = 0
-# 1. find bytes "74 65 78 74 75 72 65 73 2F 75 69 2F 6C 6F 63 61 74 6F 72 5F 62 61 72 5F 64 6F 74 5F 30 00" =
-#    "textures/ui/locator_bar_dot_0\0" (one copy, two xrefs by a whole-.text rip-ref scan); the
-#    ~0x10e8-byte function holding one is VanillaWaypointManager::update
-# 2. it leas three 12-slot vtable address points in turn (the inlined player waypoint ctor); no RTTI in 1.26.70
-# 3. update is slot 9 (+0x48) of the first; slot 9 of the other two is a ~0xa74-byte override whose tail jump to this
-#    function is its only direct caller
-# 4. confirm the body: it walks the texture vector at this+0x60 in 0x30-byte steps comparing cvtsi2ss bounds with
-#    the viewer distance, then calls the virtual at +0x58 (calculateIsVisible)
-# 5. confirm vs 1.26.65: the three vtables carry the RTTI names "14ServerWaypoint", "20ServerEntityWaypoint" and
-#    "20ServerPlayerWaypoint"
-# 6. identity: the 1.26.70 .symtab symbol `_ZN14ServerWaypoint6updateERK6Player` is at 0xaed6460 (st_size 0x30e)
-# function prologue
-pattern = "55 41 57 41 56 41 54 53 48 83 EC 60 49 89 F6 48 89 FB 4C 8B 67 60 48 8B 47 68"
-
-[[signatures]]
 name = "_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb"
 relative = false
 extra = 0

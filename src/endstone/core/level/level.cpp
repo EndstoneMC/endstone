@@ -28,7 +28,8 @@
 
 namespace endstone::core {
 
-EndstoneLevel::EndstoneLevel(::Level &level) : server_(EndstoneServer::getInstance()), level_(level)
+EndstoneLevel::EndstoneLevel(::Level &level)
+    : server_(EndstoneServer::getInstance()), level_(level), waypoint_manager_(level)
 {
     // Load all vanilla dimensions on start up
     level.getOrCreateDimension(VanillaDimensions::Overworld);
