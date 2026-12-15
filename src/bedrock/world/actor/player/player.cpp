@@ -262,12 +262,10 @@ bool Player::isEquipmentHidden() const
     if (!block_type) {
         return false;
     }
-    const auto hash = block_type->getName().getHash();
-    if (std::ranges::any_of(VanillaBlockTypeGroups::SkullIds,
-                            [&](const HashedString &id) { return id.getHash() == hash; })) {
-        return true;
-    }
-    return hash == VanillaBlockTypeIds::CarvedPumpkin.getHash();
+    const auto &name = block_type->getName();
+    return std::ranges::any_of(VanillaBlockTypeGroups::SkullIds,
+                               [&](const HashedString &skull) { return name == skull; }) ||
+           name == VanillaBlockTypeIds::CarvedPumpkin;
 }
 
 int Player::getPlayerLevel() const
