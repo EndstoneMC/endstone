@@ -41,7 +41,7 @@ public:
     {
         for (const auto priority : {EventPriority::Lowest, EventPriority::Low, EventPriority::Normal,
                                     EventPriority::High, EventPriority::Highest, EventPriority::Monitor}) {
-            handlerslots_.emplace(priority, std::vector<EventHandler>{});
+            handlerslots_.emplace(priority, std::vector<std::shared_ptr<EventHandler>>{});
         }
     }
 
@@ -51,15 +51,16 @@ public:
      * @param handler handler to register
      * @return whether the handler was registered, false if it handles a different event
      */
-    bool registerHandler(EventHandler handler)
+    bool registerHandler(const std::shared_ptr<EventHandler> &handler)
     {
-        if (handler.getEventType() != event_) {
+        if (handler->getEventType() != event_) {
             return false;
         }
 
+        std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
-        handlers_ = nullptr;
-        handlerslots_.at(handler.getPriority()).push_back(std::move(handler));
+        baked = std::move(handlers_);
+        handlerslots_.at(handler->getPriority()).push_back(handler);
         return true;
     }
 
@@ -68,7 +69,7 @@ public:
      *
      * @param handlers handlers to register
      */
-    void registerAll(const std::vector<EventHandler> &handlers)
+    void registerAll(const std::vector<std::shared_ptr<EventHandler>> &handlers)
     {
         for (const auto &handler : handlers) {
             registerHandler(handler);
@@ -81,16 +82,17 @@ public:
      * @param handler handler to remove
      * @return the handlers this list no longer holds, for the caller to release once it holds no lock
      */
-    [[nodiscard]] std::vector<EventHandler> unregister(const EventHandler &handler)
+    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const EventHandler &handler)
     {
-        std::vector<EventHandler> removed;
+        std::vector<std::shared_ptr<EventHandler>> removed;
+        std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
         auto &list = handlerslots_.at(handler.getPriority());
         for (auto i = list.begin(); i != list.end(); ++i) {
-            if (&*i == &handler) {
+            if (i->get() == &handler) {
                 removed.push_back(std::move(*i));
                 list.erase(i);
-                handlers_ = nullptr;
+                baked = std::move(handlers_);
                 break;
             }
         }
@@ -103,13 +105,14 @@ public:
      * @param plugin plugin to remove
      * @return the handlers this list no longer holds, for the caller to release once it holds no lock
      */
-    [[nodiscard]] std::vector<EventHandler> unregister(const Plugin &plugin)
+    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const Plugin &plugin)
     {
-        std::vector<EventHandler> removed;
+        std::vector<std::shared_ptr<EventHandler>> removed;
+        std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
         for (auto &[priority, list] : handlerslots_) {
             for (auto i = list.begin(); i != list.end();) {
-                if (&i->getPlugin() == &plugin) {
+                if (&(*i)->getPlugin() == &plugin) {
                     removed.push_back(std::move(*i));
                     i = list.erase(i);
                 }
@@ -119,7 +122,7 @@ public:
             }
         }
         if (!removed.empty()) {
-            handlers_ = nullptr;
+            baked = std::move(handlers_);
         }
         return removed;
     }
@@ -130,14 +133,7 @@ public:
     void bake() const
     {
         std::lock_guard lock(mtx_);
-        if (handlers_) {
-            return;
-        }
-        std::vector<EventHandler> entries;
-        for (const auto &[priority, list] : handlerslots_) {
-            entries.insert(entries.end(), list.begin(), list.end());
-        }
-        handlers_ = std::make_shared<const std::vector<EventHandler>>(std::move(entries));
+        bakeLocked();
     }
 
     /**
@@ -145,14 +141,10 @@ public:
      *
      * @return the array of registered handlers
      */
-    [[nodiscard]] NotNull<const std::vector<EventHandler>> getRegisteredListeners() const
+    [[nodiscard]] NotNull<const std::vector<std::shared_ptr<EventHandler>>> getRegisteredListeners() const
     {
-        std::unique_lock lock(mtx_);
-        while (!handlers_) {
-            lock.unlock();
-            bake();
-            lock.lock();
-        }
+        std::lock_guard lock(mtx_);
+        bakeLocked();
         return handlers_;
     }
 
@@ -163,19 +155,31 @@ public:
      */
     [[nodiscard]] bool hasListeners() const
     {
-        std::unique_lock lock(mtx_);
-        while (!handlers_) {
-            lock.unlock();
-            bake();
-            lock.lock();
+        std::lock_guard lock(mtx_);
+        for (const auto &[priority, list] : handlerslots_) {
+            if (!list.empty()) {
+                return true;
+            }
         }
-        return !handlers_->empty();
+        return false;
     }
 
 private:
+    void bakeLocked() const
+    {
+        if (handlers_) {
+            return;
+        }
+        std::vector<std::shared_ptr<EventHandler>> entries;
+        for (const auto &[priority, list] : handlerslots_) {
+            entries.insert(entries.end(), list.begin(), list.end());
+        }
+        handlers_ = std::make_shared<const std::vector<std::shared_ptr<EventHandler>>>(std::move(entries));
+    }
+
     mutable std::mutex mtx_;
-    mutable std::shared_ptr<const std::vector<EventHandler>> handlers_;
-    std::map<EventPriority, std::vector<EventHandler>> handlerslots_;
+    mutable std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> handlers_;
+    std::map<EventPriority, std::vector<std::shared_ptr<EventHandler>>> handlerslots_;
     std::string event_;
 };
 
