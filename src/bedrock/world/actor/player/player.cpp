@@ -236,33 +236,22 @@ bool Player::isFlying() const
 bool Player::isEquipmentHidden() const
 {
     for (const auto slot : {ArmorSlot::Head, ArmorSlot::Torso, ArmorSlot::Legs, ArmorSlot::Feet}) {
-        const auto *item = getArmor(slot).getItem();
-        if (item && item->isComponentBased()) {
-            const auto *wearable =
-                static_cast<const WearableItemComponent *>(item->getComponent(WearableItemComponent::getIdentifier()));
-            if (wearable && wearable->hidesPlayerLocation()) {
-                return true;
-            }
-        }
-    }
-    const auto *offhand = getOffhandSlot().getItem();
-    if (offhand && offhand->isComponentBased()) {
-        const auto *wearable =
-            static_cast<const WearableItemComponent *>(offhand->getComponent(WearableItemComponent::getIdentifier()));
+        const auto *wearable = static_cast<const WearableItemComponent *>(
+            getArmor(slot).getComponent(WearableItemComponent::getIdentifier()));
         if (wearable && wearable->hidesPlayerLocation()) {
             return true;
         }
     }
-
-    const auto *head = getArmor(ArmorSlot::Head).getItem();
-    if (!head) {
+    const auto *wearable = static_cast<const WearableItemComponent *>(
+        getOffhandSlot().getComponent(WearableItemComponent::getIdentifier()));
+    if (wearable && wearable->hidesPlayerLocation()) {
+        return true;
+    }
+    const auto &head = getArmor(ArmorSlot::Head);
+    if (!head.isBlock()) {
         return false;
     }
-    const auto *block_type = head->getBlockType();
-    if (!block_type) {
-        return false;
-    }
-    const auto &name = block_type->getName();
+    const auto &name = head.getBlockType()->getName();
     return std::ranges::any_of(VanillaBlockTypeGroups::SkullIds,
                                [&](const HashedString &skull) { return name == skull; }) ||
            name == VanillaBlockTypeIds::CarvedPumpkin;
