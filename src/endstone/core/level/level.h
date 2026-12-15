@@ -20,6 +20,7 @@
 #include "bedrock/world/level/dimension/dimension.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/actor/actor.h"
+#include "endstone/core/waypoints/server_waypoint_manager.h"
 #include "endstone/level/dimension.h"
 #include "endstone/level/level.h"
 
@@ -43,6 +44,7 @@ public:
 
     [[nodiscard]] EndstoneServer &getServer() const;
     [[nodiscard]] ::Level &getHandle() const;
+    [[nodiscard]] ServerWaypointManager &getWaypointManager();
 
 private:
     void addDimension(::Dimension &dimension);
@@ -50,6 +52,7 @@ private:
     EndstoneServer &server_;
     ::Level &level_;
     std::map<int, std::unique_ptr<Dimension>> dimensions_;
+    ServerWaypointManager waypoint_manager_;
 };
 
 }  // namespace endstone::core
