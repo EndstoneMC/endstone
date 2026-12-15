@@ -11,11 +11,11 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"EnchantmentRegistry::instanceMutable::me", 267987824},
     {"LevelChunkConstants::RANDVALUE", 266253344},
-    {"MinecraftWorkerPool::ASYNC", 268367536},
+    {"_Z16createWorkerPoolNSt3__117basic_string_viewIcNS_11char_traitsIcEEEEN4Core7Profile15ThreadFrameTypeERK19WorkerConfigurationRNS_10shared_ptrIN7Bedrock25WorkerPoolHandleInterfaceEEE", 229633936},
     {"_Z7getI18nv", 141812096},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 191940448},
@@ -30,8 +30,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"_ZNK9BlockType25tryGetStateFromLegacyDataEt", 210532704},
     // CampfireBlockActor
     {"_ZN18CampfireBlockActor14_finishCookingER11BlockSourcei", 219406944},
-    // ChunkBuildOrderPolicy
-    {"_ZN21ChunkBuildOrderPolicy16updateInfluencesEv", 214188208},
     // CircuitSceneGraph
     {"_ZN17CircuitSceneGraph6updateEP11BlockSource", 221678320},
     // Command
@@ -55,6 +53,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"_ZN15DedicatedServer4stopEv", 67523760},
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 67525040},
     // Dimension
+    {"_ZN9Dimension28_createChunkBuildOrderPolicyEv", 214208192},
     {"_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE", 214224080},
     // Explosion
     {"_ZN9Explosion7explodeER7IRandom", 213112928},
@@ -113,8 +112,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"_ZN6Player4takeER5Actorii", 202464704},
     // PlayerLocationSender
     {"_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE", 212751472},
-    // PlayerTickManager
-    {"_ZN17PlayerTickManager23processPlayerNetworkingERK4Tick", 212757760},
     // ProjectileComponent
     {"_ZN19ProjectileComponent18initFromDefinitionER5Actor", 112173792},
     // RepositoryFactory

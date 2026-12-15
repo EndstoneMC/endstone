@@ -28,6 +28,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/liquid_block.cpp
         bedrock_hooks/main_chunk_source.cpp
         bedrock_hooks/map_data_manager.cpp
+        bedrock_hooks/minecraft_worker_pool.cpp
         bedrock_hooks/minecraft_commands.cpp
         bedrock_hooks/minecraft_service_key_manager.cpp
         bedrock_hooks/mob.cpp
@@ -37,7 +38,6 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/packet.cpp
         bedrock_hooks/piston_block_actor.cpp
         bedrock_hooks/player_location_sender.cpp
-        bedrock_hooks/player_tick_manager.cpp
         bedrock_hooks/player.cpp
         bedrock_hooks/projectile_component.cpp
         bedrock_hooks/resource_pack_repository.cpp
