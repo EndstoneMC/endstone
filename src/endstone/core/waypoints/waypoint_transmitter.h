@@ -27,7 +27,6 @@
 #include "bedrock/world/actor/actor_unique_id.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/dimension/dimension_type.h"
-#include "bedrock/world/level/player_location_sender.h"
 #include "bedrock/world/server_waypoint_group.h"
 #include "bedrock/world/waypoint_group.h"
 
@@ -101,13 +100,11 @@ struct WaypointTransmitter {
         void update();
         void connectWaypoint();
         void disconnectWaypoint();
-        void connectLocation();
+        void updateLocation();
         void resetLocation();
         void consumeChanges();
 
     private:
-        void updateLocation();
-
         ServerWaypointManager *manager_;
         WaypointTransmitter *receiver_;
         WaypointTransmitter *source_;
@@ -126,9 +123,7 @@ struct WaypointTransmitter {
     bool is_hidden = false;
     bool is_equipment_hidden = false;
     bool is_location_hidden = false;
-    PlayerLocationSender::PlayerLocationData location{std::nullopt, DimensionType{}, false};
     std::vector<LocatorBarWaypointPayload> payloads;
-    bool seen = false;
     bool moved = false;
 };
 

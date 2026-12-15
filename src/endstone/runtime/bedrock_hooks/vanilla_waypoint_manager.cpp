@@ -41,19 +41,6 @@ void PlayerLocationSender::_forEachClientPlayerPair(
         }
         return;
     }
-#ifdef _WIN32
-    const auto *callable = reinterpret_cast<void *const *>(&action)[7];
-#else
-    const auto *callable = reinterpret_cast<void *const *>(&action)[4];
-#endif
-    const auto *action_vtable = *static_cast<void *const *>(callable);
-    static const auto *check_pairs_action = action_vtable;
-    if (action_vtable != check_pairs_action) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
-                                    std::move(action));
-        return;
-    }
-    auto *sender = level->getHandle().getPlayerListManager()->player_location_sender_.access();
-    level->getWaypointManager().startPlayerLocations(*sender, *sender->packet_sender_.access(),
-                                                     sender->simulation_distance_);
+    level->getWaypointManager().startPlayerLocations(
+        *level->getHandle().getPlayerListManager()->player_location_sender_.access());
 }

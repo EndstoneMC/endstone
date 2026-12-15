@@ -30,6 +30,9 @@
 #include "bedrock/world/level/dimension/dimension_type.h"
 
 class Player;
+namespace endstone::core {
+class ServerWaypointManager;
+}  // namespace endstone::core
 
 class PlayerLocationSender {
 public:
@@ -48,6 +51,8 @@ public:
     void sendPacketsHidingAllPlayers(const std::vector<WeakEntityRef> &gameplay_users);
 
 private:
+    friend class endstone::core::ServerWaypointManager;  // Endstone
+
     ENDSTONE_HOOK void _forEachClientPlayerPair(
         const std::vector<WeakEntityRef> &gameplay_users,
         std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action);

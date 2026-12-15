@@ -22,17 +22,18 @@
 #include <boost/unordered/unordered_flat_map.hpp>
 #include <boost/unordered/unordered_flat_set.hpp>
 
-#include "bedrock/network/packet.h"
-#include "bedrock/network/packet_sender.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/level.h"
 #include "bedrock/world/level/player_location_sender.h"
+#include "bedrock/world/level/tick.h"
 #include "endstone/core/waypoints/waypoint_transmitter.h"
 
 namespace endstone::core {
 
 class ServerWaypointManager {
 public:
+    explicit ServerWaypointManager(::Level &level);
+
     void trackWaypoint(WaypointTransmitter *waypoint);
     void updateWaypoint(WaypointTransmitter *waypoint);
     void untrackWaypoint(WaypointTransmitter *waypoint);
@@ -43,8 +44,7 @@ public:
     void remakeConnections(WaypointTransmitter *waypoint);
 
     void tick(::Player &player, bool is_locator_bar_enabled);
-    void startPlayerLocations(const PlayerLocationSender &sender, PacketSender &packet_sender,
-                              float simulation_distance);
+    void startPlayerLocations(const PlayerLocationSender &sender);
     void stopPlayerLocations();
 
     [[nodiscard]] std::uint32_t getChunkTickRange() const;
@@ -56,22 +56,19 @@ public:
 
 private:
     void createConnection(WaypointTransmitter *player, WaypointTransmitter *waypoint);
-    void tickPlayers(const ::Level &level);
+    void tickPlayers();
 
     boost::unordered_flat_set<WaypointTransmitter *> waypoints_;
     boost::unordered_flat_set<WaypointTransmitter *> players_;
     boost::unordered_flat_map<WaypointTransmitter *,
                               boost::unordered_flat_map<WaypointTransmitter *, WaypointTransmitter::Connection>>
         connections_;
-    std::unordered_map<std::int64_t, std::unique_ptr<WaypointTransmitter>> transmitters_;
-    std::optional<std::uint64_t> last_tick_;
-    std::uint32_t chunk_tick_range_ = 0;
+    ::Level &level_;
+    std::unordered_map<ActorUniqueID, std::unique_ptr<WaypointTransmitter>> transmitters_;
+    std::optional<Tick> last_tick_;
     bool locator_bar_enabled_ = false;
     const PlayerLocationSender *location_sender_ = nullptr;
-    PacketSender *packet_sender_ = nullptr;
-    float simulation_distance_ = 0.0F;
     bool reconnect_locations_ = false;
-    std::shared_ptr<Packet> location_packet_;
 };
 
 }  // namespace endstone::core

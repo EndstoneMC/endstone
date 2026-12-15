@@ -24,6 +24,8 @@
 
 namespace endstone::core {
 
+ServerWaypointManager::ServerWaypointManager(::Level &level) : level_(level) {}
+
 void ServerWaypointManager::trackWaypoint(WaypointTransmitter *waypoint)
 {
     waypoints_.insert(waypoint);
@@ -118,8 +120,6 @@ void ServerWaypointManager::remakeConnections(WaypointTransmitter *waypoint)
 
 void ServerWaypointManager::tick(::Player &player, bool is_locator_bar_enabled)
 {
-    auto &level = player.getLevel();
-    chunk_tick_range_ = level.getChunkTickRange();
     if (locator_bar_enabled_ != is_locator_bar_enabled) {
         locator_bar_enabled_ = is_locator_bar_enabled;
         if (locator_bar_enabled_ && location_sender_) {
@@ -145,12 +145,12 @@ void ServerWaypointManager::tick(::Player &player, bool is_locator_bar_enabled)
             breakAllConnections();
         }
     }
-    if (const auto tick = level.getCurrentServerTick().tick_id; tick != last_tick_) {
+    if (const auto tick = level_.getCurrentServerTick(); tick != last_tick_) {
         last_tick_ = tick;
-        tickPlayers(level);
+        tickPlayers();
     }
 
-    const auto it = transmitters_.find(player.getOrCreateUniqueID().raw_id);
+    const auto it = transmitters_.find(player.getOrCreateUniqueID());
     if (it == transmitters_.end()) {
         return;
     }
@@ -171,19 +171,16 @@ void ServerWaypointManager::tick(::Player &player, bool is_locator_bar_enabled)
     auto &pk = static_cast<LocatorBarPacket &>(*packet);
     pk.payload.waypoints = std::move(viewer->payloads);
     viewer->payloads.clear();
-    level.getPacketSender()->sendToClient(player.tryGetComponent<UserEntityIdentifierComponent>(), pk);
+    player.sendNetworkPacket(pk);
 }
 
-void ServerWaypointManager::startPlayerLocations(const PlayerLocationSender &sender, PacketSender &packet_sender,
-                                                 float simulation_distance)
+void ServerWaypointManager::startPlayerLocations(const PlayerLocationSender &sender)
 {
     if (location_sender_ != &sender) {
         stopPlayerLocations();
         location_sender_ = &sender;
         reconnect_locations_ = true;
     }
-    packet_sender_ = &packet_sender;
-    simulation_distance_ = simulation_distance;
 }
 
 void ServerWaypointManager::stopPlayerLocations()
@@ -192,7 +189,6 @@ void ServerWaypointManager::stopPlayerLocations()
         return;
     }
     location_sender_ = nullptr;
-    packet_sender_ = nullptr;
     for (auto &[receiver, row] : connections_) {
         for (auto &[waypoint, connection] : row) {
             connection.resetLocation();
@@ -205,12 +201,12 @@ void ServerWaypointManager::stopPlayerLocations()
 
 std::uint32_t ServerWaypointManager::getChunkTickRange() const
 {
-    return chunk_tick_range_;
+    return level_.getChunkTickRange();
 }
 
 float ServerWaypointManager::getSimulationDistance() const
 {
-    return simulation_distance_;
+    return location_sender_->simulation_distance_;
 }
 
 bool ServerWaypointManager::isLocatorBarEnabled() const
@@ -226,10 +222,8 @@ bool ServerWaypointManager::isSendingPlayerLocations() const
 void ServerWaypointManager::sendPlayerLocation(const WaypointTransmitter &viewer, const WaypointTransmitter &observed,
                                                const std::optional<Vec3> &position)
 {
-    if (!location_packet_) {
-        location_packet_ = MinecraftPackets::createPacket(MinecraftPacketIds::PlayerLocation);
-    }
-    auto &pk = static_cast<PlayerLocationPacket &>(*location_packet_);
+    const auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::PlayerLocation);
+    auto &pk = static_cast<PlayerLocationPacket &>(*packet);
     pk.payload.id = observed.id;
     if (position) {
         pk.payload.location = PlayerLocationPacketPayload::CoordinatesLocation{
@@ -239,7 +233,7 @@ void ServerWaypointManager::sendPlayerLocation(const WaypointTransmitter &viewer
         pk.payload.location =
             PlayerLocationPacketPayload::HiddenLocation{PlayerLocationPacketPayload::Type::PLAYER_LOCATION_HIDE};
     }
-    packet_sender_->sendToClient(viewer.user, pk);
+    location_sender_->packet_sender_.access()->sendToClient(viewer.user, pk);
 }
 
 void ServerWaypointManager::createConnection(WaypointTransmitter *player, WaypointTransmitter *waypoint)
@@ -252,44 +246,46 @@ void ServerWaypointManager::createConnection(WaypointTransmitter *player, Waypoi
         .first->second.connect();
 }
 
-void ServerWaypointManager::tickPlayers(const ::Level &level)
+void ServerWaypointManager::tickPlayers()
 {
+    boost::unordered_flat_set<WaypointTransmitter *> active;
     std::vector<WaypointTransmitter *> added;
     std::vector<WaypointTransmitter *> moved;
-    for (const auto &user : level.getActiveUsers()) {
+    for (const auto &user : level_.getActiveUsers()) {
         const auto *player = user.tryUnwrap<::Player>();
         if (!player) {
             continue;
         }
         const auto id = player->getOrCreateUniqueID();
-        auto &transmitter = transmitters_[id.raw_id];
+        auto &transmitter = transmitters_[id];
         const auto is_new = !transmitter;
         if (is_new) {
             transmitter = std::make_unique<WaypointTransmitter>();
             transmitter->id = id;
-            const auto &player_list = level.getPlayerList();
-            const auto entry = std::ranges::find(
-                player_list, player->getPersistentComponent<UserEntityIdentifierComponent>()->getClientUUID(),
-                [](const auto &pair) -> const mce::UUID & { return pair.first; });
+        }
+        if (!active.insert(transmitter.get()).second) {
+            continue;
+        }
+        const auto changed = transmitter->update(*player);
+        if (is_new) {
+            const auto &player_list = level_.getPlayerList();
+            const auto entry = std::ranges::find(player_list, transmitter->user->getClientUUID(),
+                                                 [](const auto &pair) -> const mce::UUID & { return pair.first; });
             if (entry != player_list.end()) {
                 transmitter->color = entry->second.color;
             }
+            added.push_back(transmitter.get());
         }
-        if (transmitter->seen) {
-            continue;
-        }
-        transmitter->seen = true;
-        if (transmitter->update(*player) || is_new) {
-            (is_new ? added : moved).push_back(transmitter.get());
+        else if (changed) {
+            moved.push_back(transmitter.get());
         }
     }
     for (auto it = transmitters_.begin(); it != transmitters_.end();) {
-        if (!it->second->seen) {
+        if (!active.contains(it->second.get())) {
             removePlayer(it->second.get());
             it = transmitters_.erase(it);
             continue;
         }
-        it->second->seen = false;
         ++it;
     }
     if (reconnect_locations_) {
@@ -297,7 +293,7 @@ void ServerWaypointManager::tickPlayers(const ::Level &level)
         if (locator_bar_enabled_) {
             for (auto &[receiver, row] : connections_) {
                 for (auto &[waypoint, connection] : row) {
-                    connection.connectLocation();
+                    connection.updateLocation();
                 }
             }
         }
