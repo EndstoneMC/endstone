@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <cmath>
+
 #include "bedrock/bedrock.h"
 
 class Vec3 {
@@ -42,7 +44,18 @@ public:
         return *this;
     }
 
+    [[nodiscard]] float length() const { return std::sqrt(lengthSquared()); }
+
     [[nodiscard]] float lengthSquared() const { return x * x + y * y + z * z; }
+
+    [[nodiscard]] Vec3 normalized() const
+    {
+        const auto len = length();
+        if (len < 0.0001F) {
+            return ZERO;
+        }
+        return *this / len;
+    }
 
     float x;
     float y;

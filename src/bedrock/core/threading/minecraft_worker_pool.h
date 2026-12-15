@@ -38,6 +38,11 @@ struct WorkerConfiguration : ThreadConfiguration {
 };
 BEDROCK_STATIC_ASSERT_SIZE(WorkerConfiguration, 40, 32);
 
-ENDSTONE_HOOK Bedrock::NonOwnerPointer<WorkerPool> createWorkerPool(
-    std::string_view name, Core::Profile::ThreadFrameType frame_type, const WorkerConfiguration &config,
-    std::shared_ptr<Bedrock::WorkerPoolHandleInterface> &dest_handle);
+Bedrock::NonOwnerPointer<WorkerPool> createWorkerPool(std::string_view name, Core::Profile::ThreadFrameType frame_type,
+                                                      const WorkerConfiguration &config,
+                                                      std::shared_ptr<Bedrock::WorkerPoolHandleInterface> &dest_handle);
+
+class MinecraftWorkerPool {
+public:
+    ENDSTONE_HOOK static void createSingletons();
+};

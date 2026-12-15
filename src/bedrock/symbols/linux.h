@@ -11,11 +11,11 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
     {"BlockState::StateListNode::mHead", 268166800},
     {"EnchantmentRegistry::instanceMutable::me", 267987824},
     {"LevelChunkConstants::RANDVALUE", 266253344},
-    {"_Z16createWorkerPoolNSt3__117basic_string_viewIcNS_11char_traitsIcEEEEN4Core7Profile15ThreadFrameTypeERK19WorkerConfigurationRNS_10shared_ptrIN7Bedrock25WorkerPoolHandleInterfaceEEE", 229633936},
+    {"MinecraftWorkerPool::ASYNC", 268367536},
     {"_Z7getI18nv", 141812096},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 191940448},
@@ -91,6 +91,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"_ZN16MinecraftPackets12createPacketE18MinecraftPacketIds", 141567488},
     // MinecraftServiceKeyManager
     {"_ZNK26MinecraftServiceKeyManager9tryGetKeyERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE", 226109440},
+    // MinecraftWorkerPool
+    {"_ZN19MinecraftWorkerPool16createSingletonsEv", 229635280},
     // Mob
     {"_ZN3Mob9knockbackEP5ActorfffRK19KnockbackParameters", 202127776},
     // NetherNet::LanThreadManager

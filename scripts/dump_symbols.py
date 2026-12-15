@@ -236,6 +236,8 @@ def get_scopes_msvc(mangled: str) -> str | None:
             return None
 
     rest = mangled[i:]
+    if rest.startswith("@"):
+        return None
     end = rest.find("@@")
     if end == -1:
         return None
