@@ -34,6 +34,12 @@ namespace endstone::core {
 class ServerWaypointManager;
 }  // namespace endstone::core
 
+namespace PlayerLocationSenderConstants {
+constexpr float MIN_UPDATE_ANGLE_RAD = 0.06981317F;
+constexpr float MIN_UPDATE_DISTANCE_SQR = 2304.0F;
+constexpr float LINEAR_UPDATE_DISTANCE_THRESHOLD = 432.0F;
+}  // namespace PlayerLocationSenderConstants
+
 class PlayerLocationSender {
 public:
     PlayerLocationSender(PacketSender &packet_sender, int simulation_distance_chunks,

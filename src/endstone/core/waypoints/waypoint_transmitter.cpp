@@ -20,6 +20,7 @@
 #include <random>
 #include <utility>
 
+#include "bedrock/world/level/player_location_sender.h"
 #include "bedrock/world/server_waypoint.h"
 #include "endstone/core/waypoints/server_waypoint_manager.h"
 
@@ -27,9 +28,6 @@ namespace endstone::core {
 namespace {
 using Action = ServerWaypointGroup::Action;
 using UpdateFlags = ServerWaypoint::UpdateFlags;
-
-constexpr float MAX_JUMP_CHECK_DISTANCE = 432.0F;
-constexpr float MAX_JUMP_DISTANCE_SQUARED = 2304.0F;
 
 bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
 {
@@ -48,7 +46,8 @@ bool hasTurned(const Vec3 &viewer, const Vec3 &previous, const Vec3 &current)
     const auto a = u.normalized();
     const auto b = v.normalized();
     constexpr auto pi = std::numbers::pi_v<float>;
-    return std::fmod(std::atan2(std::sqrt(a.cross(b).lengthSquared()), a * b) + pi, 2.0F * pi) - pi > 0.06981317F;
+    return std::fmod(std::atan2(std::sqrt(a.cross(b).lengthSquared()), a * b) + pi, 2.0F * pi) - pi >
+           PlayerLocationSenderConstants::MIN_UPDATE_ANGLE_RAD;
 }
 }  // namespace
 
@@ -272,8 +271,9 @@ bool WaypointTransmitter::PlayerLocationConnection::shouldSendPositionPacket() c
     if (!sent_position_.has_value()) {
         return true;
     }
-    if (distance < MAX_JUMP_CHECK_DISTANCE &&
-        (observed.position - *sent_position_).lengthSquared() > MAX_JUMP_DISTANCE_SQUARED) {
+    if (distance < PlayerLocationSenderConstants::LINEAR_UPDATE_DISTANCE_THRESHOLD &&
+        (observed.position - *sent_position_).lengthSquared() >
+            PlayerLocationSenderConstants::MIN_UPDATE_DISTANCE_SQR) {
         return true;
     }
     return hasTurned(viewer.position, *sent_position_, observed.position);

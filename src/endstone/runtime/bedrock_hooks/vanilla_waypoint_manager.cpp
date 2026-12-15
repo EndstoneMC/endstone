@@ -17,6 +17,7 @@
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/player_list_manager.h"
 #include "bedrock/world/level/player_location_sender.h"
+#include "bedrock/world/level/storage/vanilla_player_waypoint_mode.h"
 #include "endstone/core/level/level.h"
 #include "endstone/core/server.h"
 #include "endstone/runtime/hook.h"
@@ -33,7 +34,8 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
 {
     auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel();
-    if (!level || level->getHandle().getGameRules().getInt(GameRuleId(GameRules::PLAYER_WAYPOINTS)) != 1) {
+    if (!level || static_cast<VanillaPlayerWaypointMode>(level->getHandle().getGameRules().getInt(
+                      GameRuleId(GameRules::PLAYER_WAYPOINTS))) != VanillaPlayerWaypointMode::Everyone) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,
                                     std::move(action));
         if (level) {
