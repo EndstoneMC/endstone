@@ -42,7 +42,7 @@ namespace {
 constexpr auto StunTimeout = std::chrono::seconds(2);
 
 // The transport reads the mapped addresses once, when it is built, so the STUN answer has to be here first.
-void addStunAddress(NetherNet::TransportConfiguration &config, const std::uint16_t local_port)
+void addStunAddress(NetherNet::TransportConfiguration &config)
 {
     if (config.default_external_address.has_value()) {
         return;
@@ -59,7 +59,7 @@ void addStunAddress(NetherNet::TransportConfiguration &config, const std::uint16
         return;
     }
     config.default_external_address = *address;
-    server.getLogger().info("Discovered {}:{} as the mapped address for NetherNet.", *address, local_port);
+    server.getLogger().info("Discovered {} as the public address for NetherNet.", *address);
 }
 
 }  // namespace
@@ -87,7 +87,7 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
         config.max_udp_port = port;
         config.global_udp_port = true;
     }
-    addStunAddress(config, port);
+    addStunAddress(config);
 
     auto *transport = ENDSTONE_HOOK_CALL_ORIGINAL(&TransportFactoryImpl::createTransportInterface, this, local_id,
                                                   configuration, callbacks);
