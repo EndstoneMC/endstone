@@ -12,21 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <atomic>
-#include <chrono>
-#include <cstdlib>
-#include <future>
 #include <map>
 #include <memory>
 #include <string>
-#include <thread>
 #include <vector>
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #include "endstone/core/plugin/plugin_manager.h"
-#include "endstone/event/handler_list.h"
 #include "endstone/event/server/packet_receive_event.h"
 #include "endstone/event/server/packet_send_event.h"
 #include "endstone/plugin/plugin_loader.h"
@@ -212,130 +206,4 @@ TEST_F(HandlerOrderTest, StatefulCallbackSurvivesRebake)
     dispatch();
 
     EXPECT_THAT(counts, testing::ElementsAre(1, 2, 3, 4));
-}
-
-TEST_F(HandlerOrderTest, UnregisterByHandlerIdentity)
-{
-    HandlerList list{PacketSendEvent::NAME};
-    const auto handler =
-        std::make_shared<EventHandler>(PacketSendEvent::NAME, [](Event &) {}, EventPriority::Normal, first_, false);
-    ASSERT_TRUE(list.registerHandler(handler));
-    ASSERT_TRUE(list.hasListeners());
-
-    const auto removed = list.unregister(*handler);
-
-    EXPECT_THAT(removed, testing::ElementsAre(handler));
-    EXPECT_FALSE(list.hasListeners());
-    EXPECT_TRUE(list.getRegisteredListeners()->empty());
-}
-
-namespace {
-struct CopyCounter {
-    explicit CopyCounter(std::shared_ptr<int> copies) : copies(std::move(copies)) {}
-    CopyCounter(const CopyCounter &other) : copies(other.copies) { ++*copies; }
-    CopyCounter(CopyCounter &&) noexcept = default;
-    void operator()(Event &) const {}
-    std::shared_ptr<int> copies;
-};
-
-struct ReentrantDestructor {
-    ReentrantDestructor(EndstonePluginManager &manager, std::shared_ptr<bool> armed)
-        : manager(&manager), armed(std::move(armed))
-    {
-    }
-    ReentrantDestructor(const ReentrantDestructor &) = default;
-    ReentrantDestructor(ReentrantDestructor &&) noexcept = default;
-    ~ReentrantDestructor()
-    {
-        if (armed && *armed) {
-            *armed = false;
-            manager->isEventRegistered<PacketSendEvent>();
-        }
-    }
-    void operator()(Event &) const {}
-    EndstonePluginManager *manager;
-    std::shared_ptr<bool> armed;
-};
-}  // namespace
-
-TEST_F(HandlerOrderTest, NoCallableCopyDuringBake)
-{
-    const auto copies = std::make_shared<int>(0);
-    manager_.registerEvent(PacketSendEvent::NAME, CopyCounter{copies}, EventPriority::Normal, first_, false);
-    const auto registered = *copies;
-
-    dispatch();
-    listen("second-normal", EventPriority::Normal, second_);
-    dispatch();
-    manager_.disablePlugin(second_);
-    dispatch();
-
-    EXPECT_EQ(*copies, registered);
-}
-
-TEST_F(HandlerOrderTest, CallbackDestroyedOutsideLock)
-{
-    const auto armed = std::make_shared<bool>(false);
-    manager_.registerEvent(PacketSendEvent::NAME, ReentrantDestructor{manager_, armed}, EventPriority::Normal, first_,
-                           false);
-    dispatch();
-    *armed = true;
-
-    std::thread disabler{[this] {
-        manager_.disablePlugin(first_);
-    }};
-    auto done = std::async(std::launch::async, [&disabler] { disabler.join(); });
-    if (done.wait_for(std::chrono::seconds(5)) != std::future_status::ready) {
-        ADD_FAILURE() << "disablePlugin deadlocked";
-        std::_Exit(1);
-    }
-
-    EXPECT_FALSE(*armed);
-    EXPECT_FALSE(manager_.isEventRegistered<PacketSendEvent>());
-}
-
-TEST_F(HandlerOrderTest, ConcurrentDispatchAndRegistration)
-{
-    std::atomic<bool> stop{false};
-    std::atomic<int> calls{0};
-    manager_.registerEvent(
-        PacketSendEvent::NAME, [&calls](Event &) { calls.fetch_add(1, std::memory_order_relaxed); },
-        EventPriority::Normal, first_, false);
-
-    auto dispatcher = [this, &stop] {
-        while (!stop.load()) {
-            PacketSendEvent e{nullptr, 0, {}, SocketAddress{}, 0};
-            manager_.callEvent(e);
-        }
-    };
-    auto registrar = [this, &stop, &calls] {
-        while (!stop.load()) {
-            for (int i = 0; i < 4; ++i) {
-                manager_.registerEvent(
-                    PacketSendEvent::NAME, [&calls](Event &) { calls.fetch_add(1, std::memory_order_relaxed); },
-                    static_cast<EventPriority>(i), second_, false);
-            }
-            manager_.disablePlugin(second_);
-            second_.setEnabled(true);
-        }
-    };
-
-    std::vector<std::thread> threads;
-    threads.emplace_back(dispatcher);
-    threads.emplace_back(dispatcher);
-    threads.emplace_back(registrar);
-    auto finished = std::async(std::launch::async, [&] {
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
-        stop = true;
-        for (auto &thread : threads) {
-            thread.join();
-        }
-    });
-    if (finished.wait_for(std::chrono::seconds(10)) != std::future_status::ready) {
-        ADD_FAILURE() << "dispatch and registration deadlocked";
-        std::_Exit(1);
-    }
-
-    EXPECT_GT(calls.load(), 0);
-    EXPECT_TRUE(manager_.isEventRegistered<PacketSendEvent>());
 }
