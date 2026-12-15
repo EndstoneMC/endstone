@@ -22,6 +22,8 @@
 #include "bedrock/util/random.h"
 
 namespace {
+constexpr int MaxEmptyBucketsPerPick = 20;
+
 struct BucketCursor {
     std::size_t bucket = 0;
     std::size_t offset = 0;
@@ -38,12 +40,11 @@ std::shared_ptr<LevelChunk> MainChunkSource::getRandomChunk(Random &random)
     if (map.empty()) {
         return nullptr;
     }
-    // Draw as vanilla does so the level's random sequence stays the same.
     std::ignore = random.nextInt(static_cast<int>(map.size()));
     auto &cursor = cursors[this];
     auto buckets_scanned = 0;
     while (cursor.bucket >= map.bucket_count() || cursor.offset >= map.bucket_size(cursor.bucket)) {
-        if (++buckets_scanned > 20) {
+        if (++buckets_scanned > MaxEmptyBucketsPerPick) {
             return nullptr;
         }
         cursor.bucket = (cursor.bucket + 1) % map.bucket_count();

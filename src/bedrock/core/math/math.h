@@ -15,6 +15,8 @@
 #pragma once
 
 #include <cmath>
+#include <cstddef>
+#include <functional>
 
 namespace mce {
 class Math {
@@ -26,6 +28,20 @@ public:
             x += 360.0F;
         }
         return x - 180.0F;
+    }
+
+    template <typename T>
+    static std::size_t hash_accumulate(std::size_t hash, const T &to_hash)
+    {
+        return hash ^ (std::hash<T>{}(to_hash) + 0x9e3779b9 + (hash << 6) + (hash >> 2));
+    }
+
+    template <typename... Ts>
+    static std::size_t hash_combine(const Ts &...objects)
+    {
+        std::size_t hash = 0;
+        ((hash = hash_accumulate(hash, objects)), ...);
+        return hash;
     }
 };
 }  // namespace mce
