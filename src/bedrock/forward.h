@@ -356,6 +356,7 @@ class AutomationClient;
 }
 namespace Bedrock {
 class ActivationArguments;
+class WorkerPoolHandleInterface;
 namespace LevelDb {
 class ProfilingStatistics;
 }

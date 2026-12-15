@@ -77,6 +77,7 @@ add_library(endstone_core
         inventory/player_inventory.cpp
         lang/language.cpp
         level/chunk.cpp
+        level/chunk_build_order_policy.cpp
         level/dimension.cpp
         level/level.cpp
         map/map_canvas.cpp
