@@ -340,6 +340,7 @@ enum class ItemTransformType : unsigned int;
 enum class LevelChunkFormat : char;
 enum class NewInteractionModel : int;
 enum class PlatformType : int;
+enum class PotionType : int;
 enum class RedstoneLogicExecutionFlags : std::uint8_t;
 enum class ShowStoreOfferRedirectType : unsigned char;
 
