@@ -107,6 +107,7 @@ add_library(bedrock STATIC
         world/item/registry/item_registry.cpp
         world/item/registry/item_registry_ref.cpp
         world/level/block_source.cpp
+        world/level/chunk_tick_range_manager.cpp
         world/level/explosion.cpp
         world/level/level.cpp
         world/level/portal_forcer.cpp

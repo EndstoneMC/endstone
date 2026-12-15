@@ -16,18 +16,42 @@
 
 #include <functional>
 #include <memory>
+#include <vector>
 
-#include <gsl/gsl>
-
+#include "bedrock/bedrock.h"
+#include "bedrock/core/threading/lockbox.h"
 #include "bedrock/platform/brstd/span.h"
+#include "bedrock/shared_types/height.h"
+#include "bedrock/shared_types/versionless/world/pos.h"
+#include "bedrock/util/bounds.h"
 
 class LevelChunk;
 
-template <typename Elem>
+template <typename Elem, template <typename...> class LockBoxT = Bedrock::Threading::SharedLockbox>
 class GridArea;
 
 template <>
-class GridArea<std::shared_ptr<LevelChunk>> {
+class GridArea<std::shared_ptr<LevelChunk>, Bedrock::Threading::SharedLockbox> {
 public:
+    using ChunkList = std::vector<std::shared_ptr<LevelChunk>>;
+    using DestroyCallback = std::function<void(brstd::span<std::shared_ptr<LevelChunk>>)>;
     using AddCallback = std::function<void(brstd::span<std::shared_ptr<LevelChunk>>)>;
+    using GenerateCallback = std::function<void(brstd::span<const Pos>, brstd::span<std::shared_ptr<LevelChunk>>, int)>;
+
+public:  // Endstone: protected -> public
+    struct GridAreaChunkData {
+        Bounds bounds;
+        ChunkList chunks;
+        ChunkList new_chunks;
+    };
+
+    DestroyCallback destroy_callback_;
+    GenerateCallback generate_callback_;
+    AddCallback add_callback_;
+    Bedrock::Threading::SharedLockbox<GridAreaChunkData> chunk_data_box_;
+    bool circle_;
+    Height min_height_;
+    Height max_height_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(GridArea<std::shared_ptr<LevelChunk>>::GridAreaChunkData, 96, 96);
+BEDROCK_STATIC_ASSERT_SIZE(GridArea<std::shared_ptr<LevelChunk>>, 304, 400);
