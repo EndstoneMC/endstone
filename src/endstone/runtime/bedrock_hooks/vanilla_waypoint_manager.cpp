@@ -64,6 +64,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
                                     std::move(action));
         return;
     }
-    level->getWaypointManager().startPlayerLocations(
-        *any_player->getLevel().getPlayerListManager()->player_location_sender_.access());
+    auto *sender = any_player->getLevel().getPlayerListManager()->player_location_sender_.access();
+    level->getWaypointManager().startPlayerLocations(*sender, *sender->packet_sender_.access(),
+                                                     sender->simulation_distance_);
 }

@@ -42,8 +42,9 @@ public:
     void breakAllConnections();
     void remakeConnections(WaypointTransmitter *waypoint);
 
-    void tick(Player &player, bool is_locator_bar_enabled);
-    void startPlayerLocations(const PlayerLocationSender &sender);
+    void tick(::Player &player, bool is_locator_bar_enabled);
+    void startPlayerLocations(const PlayerLocationSender &sender, PacketSender &packet_sender,
+                              float simulation_distance);
     void stopPlayerLocations();
 
     [[nodiscard]] std::uint32_t getChunkTickRange() const;
@@ -55,7 +56,7 @@ public:
 
 private:
     void createConnection(WaypointTransmitter *player, WaypointTransmitter *waypoint);
-    void tickPlayers(const Level &level);
+    void tickPlayers(const ::Level &level);
 
     boost::unordered_flat_set<WaypointTransmitter *> waypoints_;
     boost::unordered_flat_set<WaypointTransmitter *> players_;

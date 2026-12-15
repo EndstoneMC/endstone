@@ -384,7 +384,7 @@ void WaypointTransmitter::Connection::updateLocation()
     }
 }
 
-bool WaypointTransmitter::update(const Player &player)
+bool WaypointTransmitter::update(const ::Player &player)
 {
     const auto old_position = position;
     const auto old_dimension = dimension;

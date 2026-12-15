@@ -115,7 +115,7 @@ struct WaypointTransmitter {
         PlayerLocationConnection location_;
     };
 
-    bool update(const Player &player);
+    bool update(const ::Player &player);
 
     ActorUniqueID id;
     const UserEntityIdentifierComponent *user = nullptr;

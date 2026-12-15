@@ -116,7 +116,7 @@ void ServerWaypointManager::remakeConnections(WaypointTransmitter *waypoint)
     }
 }
 
-void ServerWaypointManager::tick(Player &player, bool is_locator_bar_enabled)
+void ServerWaypointManager::tick(::Player &player, bool is_locator_bar_enabled)
 {
     auto &level = player.getLevel();
     chunk_tick_range_ = level.getChunkTickRange();
@@ -174,15 +174,16 @@ void ServerWaypointManager::tick(Player &player, bool is_locator_bar_enabled)
     level.getPacketSender()->sendToClient(player.tryGetComponent<UserEntityIdentifierComponent>(), pk);
 }
 
-void ServerWaypointManager::startPlayerLocations(const PlayerLocationSender &sender)
+void ServerWaypointManager::startPlayerLocations(const PlayerLocationSender &sender, PacketSender &packet_sender,
+                                                 float simulation_distance)
 {
     if (location_sender_ != &sender) {
         stopPlayerLocations();
         location_sender_ = &sender;
         reconnect_locations_ = true;
     }
-    packet_sender_ = sender.packet_sender_.access();
-    simulation_distance_ = sender.simulation_distance_;
+    packet_sender_ = &packet_sender;
+    simulation_distance_ = simulation_distance;
 }
 
 void ServerWaypointManager::stopPlayerLocations()
@@ -251,12 +252,12 @@ void ServerWaypointManager::createConnection(WaypointTransmitter *player, Waypoi
         .first->second.connect();
 }
 
-void ServerWaypointManager::tickPlayers(const Level &level)
+void ServerWaypointManager::tickPlayers(const ::Level &level)
 {
     std::vector<WaypointTransmitter *> added;
     std::vector<WaypointTransmitter *> moved;
     for (const auto &user : level.getActiveUsers()) {
-        const auto *player = user.tryUnwrap<Player>();
+        const auto *player = user.tryUnwrap<::Player>();
         if (!player) {
             continue;
         }
