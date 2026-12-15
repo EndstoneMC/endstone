@@ -14,6 +14,7 @@
 
 #include "bedrock/world/actor/player/player.h"
 
+#include <algorithm>
 #include <stdexcept>
 
 #include "bedrock/entity/components/abilities_component.h"
@@ -234,28 +235,39 @@ bool Player::isFlying() const
 
 bool Player::isEquipmentHidden() const
 {
-    const auto hides_player_location = [](const ItemStack &item_stack) {
-        const auto *item = item_stack.getItem();
-        if (!item || !item->isComponentBased()) {
-            return false;
+    for (const auto slot : {ArmorSlot::Head, ArmorSlot::Torso, ArmorSlot::Legs, ArmorSlot::Feet}) {
+        const auto *item = getArmor(slot).getItem();
+        if (item && item->isComponentBased()) {
+            const auto *wearable =
+                static_cast<const WearableItemComponent *>(item->getComponent(WearableItemComponent::getIdentifier()));
+            if (wearable && wearable->hidesPlayerLocation()) {
+                return true;
+            }
         }
-        const auto *wearable =
-            static_cast<const WearableItemComponent *>(item->getComponent(WearableItemComponent::getIdentifier()));
-        return wearable && wearable->hidesPlayerLocation();
-    };
-    if (hides_player_location(getArmor(ArmorSlot::Head)) || hides_player_location(getArmor(ArmorSlot::Torso)) ||
-        hides_player_location(getArmor(ArmorSlot::Legs)) || hides_player_location(getArmor(ArmorSlot::Feet)) ||
-        hides_player_location(getOffhandSlot())) {
-        return true;
     }
-    const auto *item = getArmor(ArmorSlot::Head).getItem();
-    if (!item || !item->getBlockType()) {
+    const auto *offhand = getOffhandSlot().getItem();
+    if (offhand && offhand->isComponentBased()) {
+        const auto *wearable =
+            static_cast<const WearableItemComponent *>(offhand->getComponent(WearableItemComponent::getIdentifier()));
+        if (wearable && wearable->hidesPlayerLocation()) {
+            return true;
+        }
+    }
+
+    const auto *head = getArmor(ArmorSlot::Head).getItem();
+    if (!head) {
         return false;
     }
-    const auto &name = item->getBlockType()->getName();
-    return std::ranges::any_of(VanillaBlockTypeGroups::SkullIds,
-                               [&](const HashedString &skull) { return name == skull; }) ||
-           name == VanillaBlockTypeIds::CarvedPumpkin;
+    const auto *block_type = head->getBlockType();
+    if (!block_type) {
+        return false;
+    }
+    const auto hash = block_type->getName().getHash();
+    if (std::ranges::any_of(VanillaBlockTypeGroups::SkullIds,
+                            [&](const HashedString &id) { return id.getHash() == hash; })) {
+        return true;
+    }
+    return hash == VanillaBlockTypeIds::CarvedPumpkin.getHash();
 }
 
 int Player::getPlayerLevel() const
