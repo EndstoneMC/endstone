@@ -49,11 +49,10 @@ public:
                  EntityContext &, PlatformType, InputMode, SyncedClientOptionsComponent);
     ~ServerPlayer() override = 0;
     ENDSTONE_HOOK void changeDimension(DimensionType toId) override;
-    ENDSTONE_HOOK void prepareRegion(ChunkSource &chunk_source) override;
 
 protected:
     [[nodiscard]] virtual int _getSpawnChunkLimit() const = 0;
-    virtual void _updateChunkPublisherView(const Vec3 &position, float min_distance) = 0;
+    ENDSTONE_HOOK virtual void _updateChunkPublisherView(const Vec3 &position, float min_distance);
     virtual void _logInitialSpawn() const = 0;
     PlatformType platform_type_;
     std::string language_code_;

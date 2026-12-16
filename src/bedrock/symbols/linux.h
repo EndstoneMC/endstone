@@ -131,8 +131,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"_ZN20ServerNetworkHandler24updateServerAnnouncementEv", 142239536},
     {"_ZN20ServerNetworkHandler27disconnectClientWithMessageERK17NetworkIdentifier11SubClientIdN10Connection20DisconnectFailReasonERKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS6_8optionalISC_EE", 142175968},
     // ServerPlayer
-    {"_ZN12ServerPlayer13prepareRegionER11ChunkSource", 163302592},
     {"_ZN12ServerPlayer15changeDimensionE13DimensionType", 163310160},
+    {"_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f", 163277184},
     // ServerScoreboard
     {"_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE", 220941744},
     // ServerWaypoint

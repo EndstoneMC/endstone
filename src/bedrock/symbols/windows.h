@@ -130,8 +130,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"?tryToLoadPlayer@ServerNetworkHandler@@QEAA_NAEAVServerPlayer@@AEBVConnectionRequest@@AEBUPlayerAuthenticationInfo@@@Z", 18886352},
     {"?updateServerAnnouncement@ServerNetworkHandler@@QEAAXXZ", 18778688},
     // ServerPlayer
+    {"?_updateChunkPublisherView@ServerPlayer@@MEAAXAEBVVec3@@M@Z", 25401712},
     {"?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z", 25436400},
-    {"?prepareRegion@ServerPlayer@@UEAAXAEAVChunkSource@@@Z", 25429568},
     // ServerScoreboard
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9232752},
     // ServerWaypoint
