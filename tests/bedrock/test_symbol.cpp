@@ -14,11 +14,11 @@
 
 #include "bedrock/symbol.h"
 
-using endstone::runtime::detail::itanium_fragment;
-using endstone::runtime::detail::itanium_matches;
-using endstone::runtime::detail::msvc_fragment;
-using endstone::runtime::detail::msvc_matches;
-using endstone::runtime::detail::split_qualified_name;
+using endstone::runtime::mangling::itanium_fragment;
+using endstone::runtime::mangling::itanium_matches;
+using endstone::runtime::mangling::msvc_fragment;
+using endstone::runtime::mangling::msvc_matches;
+using endstone::runtime::mangling::split_qualified_name;
 
 static_assert(split_qualified_name("tick").size() == 1);
 static_assert(split_qualified_name("Level::tick").size() == 2);
