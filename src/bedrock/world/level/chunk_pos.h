@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <functional>
 
 class ChunkPos {
@@ -39,19 +40,21 @@ public:
     }
     ChunkPos(const Vec3 &pos) : ChunkPos(BlockPos(pos)) {}
 
+    [[nodiscard]] std::size_t hashCode() const
+    {
+        std::hash<int> hasher;
+        std::size_t seed = 0;
+        seed ^= hasher(x) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        seed ^= hasher(z) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        return seed;
+    }
+
     bool operator==(const ChunkPos &other) const { return x == other.x && z == other.z; }
 };
 
 namespace std {
 template <>
 struct hash<ChunkPos> {  // NOLINT
-    std::size_t operator()(const ChunkPos &pos) const noexcept
-    {
-        std::hash<int> hasher;
-        std::size_t seed = 0;
-        seed ^= hasher(pos.x) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-        seed ^= hasher(pos.z) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-        return seed;
-    }
+    std::size_t operator()(const ChunkPos &pos) const noexcept { return pos.hashCode(); }
 };
 }  // namespace std

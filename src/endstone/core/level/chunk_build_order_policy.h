@@ -16,7 +16,6 @@
 
 #include <cstdint>
 #include <memory>
-#include <mutex>
 #include <span>
 #include <unordered_map>
 #include <vector>
@@ -97,7 +96,6 @@ private:
     [[nodiscard]] static std::int32_t getPlayersPriority(std::span<const PlayerInfluence> players, const ChunkPos &cp);
     void publish();
 
-    std::mutex position_map_mutex_;
     std::unordered_map<std::uint32_t, Influence> position_map_;
     std::uint32_t last_handle_ = 0;
     bool influences_updated_ = false;
