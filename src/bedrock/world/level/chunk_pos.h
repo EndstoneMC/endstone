@@ -17,8 +17,6 @@
 #include <cstddef>
 #include <functional>
 
-#include "bedrock/core/math/math.h"
-
 class ChunkPos {
 public:
     union {
@@ -42,7 +40,14 @@ public:
     }
     ChunkPos(const Vec3 &pos) : ChunkPos(BlockPos(pos)) {}
 
-    [[nodiscard]] std::size_t hashCode() const { return mce::Math::hash_combine(x, z); }
+    [[nodiscard]] std::size_t hashCode() const
+    {
+        std::hash<int> hasher;
+        std::size_t seed = 0;
+        seed ^= hasher(x) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        seed ^= hasher(z) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        return seed;
+    }
 
     bool operator==(const ChunkPos &other) const { return x == other.x && z == other.z; }
 };
