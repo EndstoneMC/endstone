@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Autosave no longer causes periodic lag spikes when many chunks are loaded.
 
+### Removed
+
+- **BREAKING**: `Server.port_v6` and `ServerListPingEvent.local_port_v6`. NetherNet shares one port across IPv4 and IPv6. Use `Server.port` and `ServerListPingEvent.local_port`.
+
 ### Fixed
 
 - Fixed memory growing with every distinct command a player, the console or a plugin runs (#581).

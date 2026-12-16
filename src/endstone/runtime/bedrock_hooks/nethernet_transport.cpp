@@ -108,7 +108,7 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
                 endstone::SocketAddress{request.remote_address, 0}, ping->motd, server.getProtocolVersion(),
                 std::format("{}.{}.{}", SharedConstants::MajorVersion, SharedConstants::MinorVersion,
                             SharedConstants::PatchVersion),
-                ping->num_players, ping->max_players, "", ping->level_name, ping->game_mode, 0, 0);
+                ping->num_players, ping->max_players, "", ping->level_name, ping->game_mode, 0);
             server.getPluginManager().callEvent(event);
             if (event.isCancelled()) {
                 return std::nullopt;

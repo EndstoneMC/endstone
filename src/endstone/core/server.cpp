@@ -700,11 +700,6 @@ int EndstoneServer::getPort() const
     return getSignalingPort();
 }
 
-int EndstoneServer::getPortV6() const
-{
-    return getSignalingPort();
-}
-
 bool EndstoneServer::getOnlineMode() const
 {
     return getServer().getMinecraft()->getServerNetworkHandler()->network_server_config_.require_trusted_authentication;

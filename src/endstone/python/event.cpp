@@ -428,8 +428,6 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                       "Get or set the unique identifier of the server.")
         .def_property("local_port", &ServerListPingEvent::getLocalPort, &ServerListPingEvent::setLocalPort,
                       "Get or set the local port of the server.")
-        .def_property("local_port_v6", &ServerListPingEvent::getLocalPortV6, &ServerListPingEvent::setLocalPortV6,
-                      "Get or set the local port of the server for IPv6 support")
         .def_property("motd", &ServerListPingEvent::getMotd, &ServerListPingEvent::setMotd,
                       "Gets or sets the message of the day message.")
         .def_property_readonly("network_protocol_version", &ServerListPingEvent::getNetworkProtocolVersion,

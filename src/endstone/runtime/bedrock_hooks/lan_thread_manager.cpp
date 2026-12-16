@@ -97,7 +97,7 @@ void NetherNet::LanThreadManager::SendLanBroadcastResponse(const webrtc::SocketA
     endstone::ServerListPingEvent event(
         endstone::core::EndstoneSocketAddress::fromWebRtcSocketAddress(destination), server_data.server_name,
         server_data.protocol_version, server_data.getAppVersion(), server_data.num_players, server_data.max_num_players,
-        from.toString(), server_data.level_name, game_mode, 0, 0);
+        from.toString(), server_data.level_name, game_mode, 0);
     server.getPluginManager().callEvent(event);
     if (event.isCancelled()) {
         return;
