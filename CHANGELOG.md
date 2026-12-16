@@ -9,11 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, and a reference to an `Object` converts to either implicitly.
+- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
+
+### Changed
+
+- **BREAKING**: C++ `Scheduler::getPendingTasks()` returns `NotNull<Task>` handles instead of raw pointers.
 
 ### Removed
 
 - **BREAKING**: `Server.port_v6` and `ServerListPingEvent.local_port_v6`. NetherNet shares one port across IPv4 and IPv6. Use `Server.port` and `ServerListPingEvent.local_port`.
+
+### Fixed
+
+- Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
 
 ## [0.11.18] - 2026-12-16
 
@@ -43,7 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a `[proxies.endgate]` section to `endstone.toml` that accepts players only through the endgate proxy and gives them their real address.
 - Added the console-only `/restart` command, which kicks every player, stops the server and starts it again when it was launched with the `endstone` command.
 - Added `EffectType.FREEZING`, `PotionType.FREEZING` and `PotionType.LONG_FREEZING`.
-- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
 
 ### Changed
 
@@ -52,7 +59,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server stops at startup when `endstone.toml` cannot be parsed.
 - The crash report now names the operating system version and architecture.
 - The server no longer stops when its standard input ends.
-- **BREAKING**: C++ `Scheduler::getPendingTasks()` returns `NotNull<Task>` handles instead of raw pointers.
 
 ### Removed
 
@@ -106,7 +112,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` reading freed memory when a Python plugin assigned a filtered copy of the list.
 - Fixed `ItemStack` raising `RuntimeError` instead of `ValueError` for an unknown item type.
 - Fixed `PlayerInventory.item_in_off_hand` returning an air `ItemStack` instead of `None` for an empty off hand.
-- Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
 
 ### Security
 
