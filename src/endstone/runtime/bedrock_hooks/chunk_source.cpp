@@ -30,10 +30,9 @@ void ChunkSource::checkAndLaunchChunkGenerationTasks(bool called_from_task)
     while (true) {
         const auto tasks = queue->pollTasks();
         for (const auto &[pos, state] : tasks) {
-            ENDSTONE_HOOK_CALL_ORIGINAL_NAME(
-                &LevelChunkBuilderData::enqueueChunkForProcessing,
-                endstone::runtime::find_symbol("LevelChunkBuilderData::enqueueChunkForProcessing"),
-                level_chunk_builder_data_, pos, state);
+            ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&LevelChunkBuilderData::enqueueChunkForProcessing,
+                                             "LevelChunkBuilderData::enqueueChunkForProcessing",
+                                             level_chunk_builder_data_, pos, state);
         }
         ENDSTONE_HOOK_CALL_ORIGINAL(&ChunkSource::checkAndLaunchChunkGenerationTasks, this, called_from_task);
         if (tasks.empty()) {

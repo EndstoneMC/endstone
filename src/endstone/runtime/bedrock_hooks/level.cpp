@@ -30,10 +30,9 @@ using endstone::core::EndstoneServer;
 
 void Level::tick()
 {
-    constexpr auto symbol = __FUNCDNAME__;
     auto &server = EndstoneServer::getInstance();
     server.tick(getCurrentServerTick().tick_id,
-                [&]() { ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, symbol, this); });
+                [&]() { ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, "Level::tick", this); });
     endstone::core::EndstoneChunkBuildOrderPolicy::publishInfluences();
     endstone::core::ChunkTaskQueue::launchQueuedTasks();
 }
