@@ -40,7 +40,6 @@
 * **BaneOfArthropods** ([**endstone::Enchantment**](classendstone_1_1Enchantment.md))
 * **BlastProtection** ([**endstone::Enchantment**](classendstone_1_1Enchantment.md))
 * **Breach** ([**endstone::Enchantment**](classendstone_1_1Enchantment.md))
-* **baked\_handlers\_** ([**endstone::HandlerList**](classendstone_1_1HandlerList.md))
 * **button1\_text\_** ([**endstone::MessageForm**](classendstone_1_1MessageForm.md))
 * **button2\_text\_** ([**endstone::MessageForm**](classendstone_1_1MessageForm.md))
 * **bed\_** ([**endstone::PlayerBedEnterEvent**](classendstone_1_1PlayerBedEnterEvent.md), [**endstone::PlayerBedLeaveEvent**](classendstone_1_1PlayerBedLeaveEvent.md))
@@ -158,6 +157,7 @@
 * **HeroOfTheVillage** ([**endstone::EffectType**](classendstone_1_1EffectType.md))
 * **Hunger** ([**endstone::EffectType**](classendstone_1_1EffectType.md))
 * **handlers\_** ([**endstone::HandlerList**](classendstone_1_1HandlerList.md))
+* **handlerslots\_** ([**endstone::HandlerList**](classendstone_1_1HandlerList.md))
 * **height\_** ([**endstone::Image**](classendstone_1_1Image.md))
 * **hand\_** ([**endstone::PlayerItemConsumeEvent**](classendstone_1_1PlayerItemConsumeEvent.md))
 * **Harming** ([**endstone::PotionType**](classendstone_1_1PotionType.md))
@@ -417,7 +417,6 @@
 
 ## v
 
-* **valid\_** ([**endstone::HandlerList**](classendstone_1_1HandlerList.md))
 * **visible\_** ([**endstone::MapCursor**](classendstone_1_1MapCursor.md))
 * **value\_** ([**endstone::PermissionAttachmentInfo**](classendstone_1_1PermissionAttachmentInfo.md), [**endstone::nbt::ValueTag**](classendstone_1_1nbt_1_1ValueTag.md))
 * **version\_** ([**endstone::PluginDescription**](classendstone_1_1PluginDescription.md))

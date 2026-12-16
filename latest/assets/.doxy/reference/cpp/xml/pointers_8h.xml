@@ -19,6 +19,7 @@
     <includedby refid="actor__damage__event_8h" local="yes">include/endstone/event/actor/actor_damage_event.h</includedby>
     <includedby refid="actor__death__event_8h" local="yes">include/endstone/event/actor/actor_death_event.h</includedby>
     <includedby refid="chunk__event_8h" local="yes">include/endstone/event/chunk/chunk_event.h</includedby>
+    <includedby refid="handler__list_8h" local="yes">include/endstone/event/handler_list.h</includedby>
     <includedby refid="dimension__event_8h" local="yes">include/endstone/event/level/dimension_event.h</includedby>
     <includedby refid="player__dimension__change__event_8h" local="yes">include/endstone/event/player/player_dimension_change_event.h</includedby>
     <includedby refid="chunk_8h" local="yes">include/endstone/level/chunk.h</includedby>
@@ -928,6 +929,8 @@
         <childnode refid="66" relation="include">
         </childnode>
         <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>

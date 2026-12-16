@@ -10,7 +10,6 @@
 
 
 
-* `#include <algorithm>`
 * `#include <map>`
 * `#include <memory>`
 * `#include <mutex>`
@@ -19,6 +18,7 @@
 * `#include <vector>`
 * `#include "endstone/event/event_handler.h"`
 * `#include "endstone/event/event_priority.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 
