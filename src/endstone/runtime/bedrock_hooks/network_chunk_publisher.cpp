@@ -17,7 +17,7 @@
 #include <algorithm>
 #include <chrono>
 #include <memory>
-#include <vector>
+#include <unordered_map>
 
 #include "bedrock/network/server_network_handler.h"
 #include "bedrock/network/server_network_system.h"
@@ -42,22 +42,21 @@ public:
 
     void operator()(brstd::span<std::shared_ptr<LevelChunk>> chunks) const { data_->addToQueue(chunks); }
 
-    [[nodiscard]] const std::shared_ptr<PlayerChunkLoaderData> &data() const { return data_; }
-
 private:
     std::shared_ptr<PlayerChunkLoaderData> data_;
 };
 
-std::vector<std::weak_ptr<PlayerChunkLoaderData>> loader_data_list;
+std::unordered_map<const NetworkChunkPublisher *, std::weak_ptr<PlayerChunkLoaderData>> loader_data_map;
 
 std::shared_ptr<PlayerChunkLoaderData> getLoaderData(NetworkChunkPublisher &publisher)
 {
-    if (const auto *offer = publisher.add_callback_.target<ChunkSendQueueOffer>()) {
-        return offer->data();
+    auto &weak = loader_data_map[&publisher];
+    if (auto data = weak.lock()) {
+        return data;
     }
     auto data = std::make_shared<PlayerChunkLoaderData>(std::move(publisher.add_callback_));
     publisher.add_callback_ = ChunkSendQueueOffer(data);
-    loader_data_list.push_back(data);
+    weak = data;
     return data;
 }
 }  // namespace
@@ -85,8 +84,8 @@ void NetworkChunkPublisher::sendQueuedChunks()
     }
     static const auto on_chunk_loaded = level_.getLevelChunkEventManager()->getOnChunkLoadedConnector().connect(
         [](ChunkSource &, LevelChunk &lc, int) {
-            std::erase_if(loader_data_list, [&](const auto &weak) {
-                const auto data = weak.lock();
+            std::erase_if(loader_data_map, [&](const auto &entry) {
+                const auto data = entry.second.lock();
                 if (data) {
                     data->offerLoaded(lc);
                 }
