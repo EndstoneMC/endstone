@@ -14,6 +14,13 @@
 
 #include "bedrock/deps/nethernet/network_id.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <string>
+#include <type_traits>
+#include <variant>
+
 namespace NetherNet {
 
 std::string NetworkID::toString() const
@@ -27,6 +34,24 @@ std::string NetworkID::toString() const
         return realms->value.asString();
     }
     return "";
+}
+
+std::size_t NetworkID::getHash() const
+{
+    using Base = std::variant<std::monostate, P2P::NetworkID, Realms::NetworkID>;
+    return std::visit(
+        []<typename T>(const T &id) -> std::size_t {
+            if constexpr (std::is_same_v<T, P2P::NetworkID>) {
+                return std::hash<std::uint64_t>{}(id.value);
+            }
+            else if constexpr (std::is_same_v<T, Realms::NetworkID>) {
+                return std::hash<mce::UUID>{}(id.value);
+            }
+            else {
+                return 0;
+            }
+        },
+        static_cast<const Base &>(*this));
 }
 
 }  // namespace NetherNet

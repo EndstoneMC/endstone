@@ -57,6 +57,9 @@ add_library(bedrock STATIC
         resources/resource_pack_manager.cpp
         resources/resource_pack_stack.cpp
         server/allow_list.cpp
+        server/blob_cache/active_transfers_manager.cpp
+        server/blob_cache/transfer_builder.cpp
+        server/network_chunk_publisher.cpp
         server/server_instance.cpp
         server/commands/command.cpp
         server/commands/command_origin.cpp
@@ -126,6 +129,7 @@ add_library(bedrock STATIC
         world/level/block/registry/block_type_registry.cpp
         world/level/block/states/block_state.cpp
         world/level/block/states/vanilla_block_states.cpp
+        world/level/chunk/chunk_source.cpp
         world/level/chunk/level_chunk.cpp
         world/level/chunk/sub_chunk.cpp
         world/level/dimension/dimension.cpp
