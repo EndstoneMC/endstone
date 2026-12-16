@@ -18,6 +18,9 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
+#include <optional>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -28,6 +31,8 @@
 #include "bedrock/server/server_instance.h"
 #include "bedrock/server/server_player.h"
 #include "bedrock/world/level/chunk/chunk_view_source.h"
+#include "bedrock/world/level/chunk/level_chunk.h"
+#include "bedrock/world/level/chunk/level_chunk_event_manager.h"
 #include "bedrock/world/level/dimension/dimension.h"
 #include "bedrock/world/level/level_interface.h"
 #include "endstone/core/server.h"
@@ -58,6 +63,130 @@ double getMaxChunkSendRate()
 struct ChunkSendLimiterComponent {
     StaggeredRateLimiter chunk_send_limiter = createChunkLimiter();
 };
+
+using AddCallback = GridArea<std::shared_ptr<LevelChunk>>::AddCallback;
+
+std::shared_ptr<LevelChunk> findSendable(ChunkSource &source, const ChunkPos &pos,
+                                         const std::weak_ptr<LevelChunk> &weak)
+{
+    auto chunk = weak.lock();
+    if (!chunk || source.getExistingChunk(pos) != chunk || chunk->getState() != ChunkState::Loaded) {
+        return nullptr;
+    }
+    return chunk;
+}
+
+class ChunkSendQueue {
+public:
+    struct Entry {
+        std::int64_t distance;
+        ChunkPositionAndDimension key;
+        std::weak_ptr<LevelChunk> chunk;
+    };
+
+    explicit ChunkSendQueue(AddCallback add_to_queue) : add_to_queue_(std::move(add_to_queue)) {}
+
+    void offer(brstd::span<std::shared_ptr<LevelChunk>> chunks)
+    {
+        for (const auto &chunk : chunks) {
+            if (!chunk || chunk->getState() != ChunkState::Loaded) {
+                continue;
+            }
+            const ChunkPositionAndDimension key{chunk->getPosition(), chunk->getDimension().getDimensionId(), false};
+            if (pending_.insert(key).second) {
+                push({squaredDistance(key.pos), key, chunk});
+            }
+        }
+    }
+
+    void requeue(Entry entry)
+    {
+        pending_.insert(entry.key);
+        push(std::move(entry));
+    }
+
+    std::optional<Entry> popSendable(ChunkSource &source)
+    {
+        while (!heap_.empty()) {
+            std::pop_heap(heap_.begin(), heap_.end(), Farther{});
+            auto entry = std::move(heap_.back());
+            heap_.pop_back();
+            pending_.erase(entry.key);
+            if (findSendable(source, entry.key.pos, entry.chunk)) {
+                return entry;
+            }
+        }
+        return std::nullopt;
+    }
+
+    void moveView(ChunkSource &source, const ChunkPos &center, std::uint32_t radius)
+    {
+        if (center.packed == center_.packed && radius == radius_) {
+            return;
+        }
+        center_ = center;
+        radius_ = radius;
+        std::erase_if(heap_, [&](const Entry &entry) {
+            if (findSendable(source, entry.key.pos, entry.chunk)) {
+                return false;
+            }
+            pending_.erase(entry.key);
+            return true;
+        });
+        for (auto &entry : heap_) {
+            entry.distance = squaredDistance(entry.key.pos);
+        }
+        std::make_heap(heap_.begin(), heap_.end(), Farther{});
+    }
+
+    [[nodiscard]] std::size_t size() const { return heap_.size(); }
+
+private:
+    struct Farther {
+        bool operator()(const Entry &a, const Entry &b) const { return a.distance > b.distance; }
+    };
+
+    void push(Entry entry)
+    {
+        heap_.push_back(std::move(entry));
+        std::push_heap(heap_.begin(), heap_.end(), Farther{});
+    }
+
+    [[nodiscard]] std::int64_t squaredDistance(const ChunkPos &pos) const
+    {
+        const auto dx = static_cast<std::int64_t>(pos.x) - center_.x;
+        const auto dz = static_cast<std::int64_t>(pos.z) - center_.z;
+        return dx * dx + dz * dz;
+    }
+
+    AddCallback add_to_queue_;
+    ChunkPos center_;
+    std::uint32_t radius_ = 0;
+    std::vector<Entry> heap_;
+    std::unordered_set<ChunkPositionAndDimension> pending_;
+};
+
+class ChunkSendQueueOffer {
+public:
+    explicit ChunkSendQueueOffer(std::shared_ptr<ChunkSendQueue> send_queue) : send_queue_(std::move(send_queue)) {}
+
+    void operator()(brstd::span<std::shared_ptr<LevelChunk>> chunks) const { send_queue_->offer(chunks); }
+
+    [[nodiscard]] const std::shared_ptr<ChunkSendQueue> &sendQueue() const { return send_queue_; }
+
+private:
+    std::shared_ptr<ChunkSendQueue> send_queue_;
+};
+
+std::shared_ptr<ChunkSendQueue> getSendQueue(NetworkChunkPublisher &publisher)
+{
+    if (const auto *offer = publisher.add_callback_.target<ChunkSendQueueOffer>()) {
+        return offer->sendQueue();
+    }
+    auto send_queue = std::make_shared<ChunkSendQueue>(std::move(publisher.add_callback_));
+    publisher.add_callback_ = ChunkSendQueueOffer(send_queue);
+    return send_queue;
+}
 }  // namespace
 
 void NetworkChunkPublisher::sendQueuedChunks()
@@ -83,62 +212,84 @@ void NetworkChunkPublisher::sendQueuedChunks()
     }
     const bool use_cache = client_cache_->isCacheEnabledFor(owner_);
 
-    std::vector<std::pair<float, ChunkPositionAndDimension>> sorted_chunks;
-    sorted_chunks.reserve(queued_chunks_.size());
-    for (auto it = queued_chunks_.begin(); it != queued_chunks_.end();) {
-        const auto &key = it->first;
-        if (it->second.expired() || (source_ && source_->getDimension().getDimensionId() != key.type)) {
-            it = queued_chunks_.erase(it);
-            continue;
-        }
-        const auto dx = (last_chunk_update_position_.x >> 4) - key.pos.x;
-        const auto dz = (last_chunk_update_position_.z >> 4) - key.pos.z;
-        sorted_chunks.emplace_back(static_cast<float>(dx * dx + dz * dz), key);
-        ++it;
+    if (!add_callback_) {
+        ENDSTONE_HOOK_CALL_ORIGINAL(&NetworkChunkPublisher::sendQueuedChunks, this);
+        return;
     }
+    static const auto on_chunk_loaded = level_.getLevelChunkEventManager()->getOnChunkLoadedConnector().connect(
+        [&level = level_](ChunkSource &, LevelChunk &lc, int) {
+            level.forEachPlayer([&](Player &player) {
+                const auto &view = static_cast<ServerPlayer &>(player).chunk_publisher_view_;
+                if (!view || !view->source_) {
+                    return true;
+                }
+                if (const auto *offer = view->add_callback_.target<ChunkSendQueueOffer>()) {
+                    if (auto chunk = view->source_->getExistingChunk(lc.getPosition()); chunk.get() == &lc) {
+                        offer->sendQueue()->offer(brstd::span<std::shared_ptr<LevelChunk>>(&chunk, 1));
+                    }
+                }
+                return true;
+            });
+        },
+        Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
+
+    const auto send_queue = getSendQueue(*this);
+    for (auto &entry : queued_chunks_) {
+        if (auto chunk = entry.second.lock()) {
+            send_queue->offer(brstd::span<std::shared_ptr<LevelChunk>>(&chunk, 1));
+        }
+    }
+    queued_chunks_.clear();
+    send_queue->moveView(*source_, ChunkPos(last_chunk_update_position_), last_chunk_update_radius_);
+
     const auto time =
         std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
             .count();
     auto &limiter = player->getEntity().getOrAddComponent<ChunkSendLimiterComponent>().chunk_send_limiter;
     limiter.tick(time, getMaxChunkSendRate(), INITIAL_ALLOCATION_FACTOR);
     const auto max_sends =
-        std::max<std::int64_t>(0, std::min<std::int64_t>(MAX_RATE, static_cast<std::int64_t>(sorted_chunks.size())));
+        std::max<std::int64_t>(0, std::min<std::int64_t>(MAX_RATE, static_cast<std::int64_t>(send_queue->size())));
     const auto max_sends_this_tick = limiter.takeAllocation(max_sends);
     if (max_sends_this_tick == 0) {
         return;
     }
-    std::sort(sorted_chunks.begin(), sorted_chunks.end(),
-              [](const auto &lhs, const auto &rhs) { return lhs.first < rhs.first; });
 
     std::int64_t chunks_sent = 0;
+    std::vector<ChunkSendQueue::Entry> refused;
     if (use_cache) {
-        for (auto it = sorted_chunks.begin();; ++it) {
+        while (chunks_sent < max_sends_this_tick) {
             auto *tracker = client_cache_->getTrackerFor(owner_);
             if (!tracker || tracker->transfers_.size() > tracker->max_concurrent_transfers_) {
                 break;
             }
             ClientBlobCache::Server::TransferBuilder builder(tracker->cache_, tracker->owner_);
-            if (it == sorted_chunks.end()) {
+            auto entry = send_queue->popSendable(*source_);
+            if (!entry) {
                 break;
             }
-            if (_sendQueuedChunk(it->second, &builder)) {
-                if (const auto queued = queued_chunks_.find(it->second); queued != queued_chunks_.end()) {
-                    queued_chunks_.erase(queued);
-                }
+            if (_sendQueuedChunk(entry->key, &builder)) {
                 ++chunks_sent;
             }
-            if (chunks_sent >= max_sends_this_tick) {
+            else {
+                refused.push_back(std::move(*entry));
+            }
+        }
+    }
+    else {
+        while (chunks_sent < max_sends_this_tick) {
+            auto entry = send_queue->popSendable(*source_);
+            if (!entry) {
                 break;
             }
-        }
-        return;
-    }
-    for (auto it = sorted_chunks.begin(); it != sorted_chunks.end() && chunks_sent < max_sends_this_tick; ++it) {
-        if (_sendQueuedChunk(it->second, nullptr)) {
-            if (const auto queued = queued_chunks_.find(it->second); queued != queued_chunks_.end()) {
-                queued_chunks_.erase(queued);
+            if (_sendQueuedChunk(entry->key, nullptr)) {
+                ++chunks_sent;
             }
-            ++chunks_sent;
+            else {
+                refused.push_back(std::move(*entry));
+            }
         }
+    }
+    for (auto &entry : refused) {
+        send_queue->requeue(std::move(entry));
     }
 }
