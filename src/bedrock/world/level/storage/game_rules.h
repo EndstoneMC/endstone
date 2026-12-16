@@ -48,11 +48,7 @@ public:
         const auto *value = std::get_if<bool>(&value_);
         return value != nullptr && *value;
     }
-    [[nodiscard]] int getInt() const
-    {
-        const auto *value = std::get_if<int>(&value_);
-        return value != nullptr ? *value : 0;
-    }
+    [[nodiscard]] int getInt() const { return std::get<int>(value_); }
     [[nodiscard]] const Value &getValue() const { return value_; }
 
 private:
