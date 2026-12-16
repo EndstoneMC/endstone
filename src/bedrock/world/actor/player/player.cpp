@@ -14,6 +14,7 @@
 
 #include "bedrock/world/actor/player/player.h"
 
+#include <algorithm>
 #include <stdexcept>
 
 #include "bedrock/entity/components/abilities_component.h"
@@ -29,6 +30,8 @@
 #include "bedrock/world/actor/actor_flags.h"
 #include "bedrock/world/actor/actor_value_validation.h"
 #include "bedrock/world/actor/provider/player_movement.h"
+#include "bedrock/world/item/components/wearable_item_component.h"
+#include "bedrock/world/level/block/vanilla_block_type_ids.h"
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "bedrock/world/level/level.h"
 
@@ -228,6 +231,30 @@ bool Player::isEmoting() const
 bool Player::isFlying() const
 {
     return getAbilities().getBool(AbilitiesIndex::Flying);
+}
+
+bool Player::isEquipmentHidden() const
+{
+    for (const auto slot : {ArmorSlot::Head, ArmorSlot::Torso, ArmorSlot::Legs, ArmorSlot::Feet}) {
+        const auto *wearable = static_cast<const WearableItemComponent *>(
+            getArmor(slot).getComponent(WearableItemComponent::getIdentifier()));
+        if (wearable && wearable->hidesPlayerLocation()) {
+            return true;
+        }
+    }
+    const auto *wearable = static_cast<const WearableItemComponent *>(
+        getOffhandSlot().getComponent(WearableItemComponent::getIdentifier()));
+    if (wearable && wearable->hidesPlayerLocation()) {
+        return true;
+    }
+    const auto &head = getArmor(ArmorSlot::Head);
+    if (!head.isBlock()) {
+        return false;
+    }
+    const auto &name = head.getBlockType()->getName();
+    return std::ranges::any_of(VanillaBlockTypeGroups::SkullIds,
+                               [&](const HashedString &skull) { return name == skull; }) ||
+           name == VanillaBlockTypeIds::CarvedPumpkin;
 }
 
 int Player::getPlayerLevel() const

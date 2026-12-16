@@ -16,6 +16,7 @@
 
 #include <unordered_set>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/utility/enable_non_owner_references.h"
 #include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/world/level/block_source.h"
@@ -79,6 +80,8 @@ public:
     virtual void setLevelChunk(std::shared_ptr<LevelChunk>) = 0;
     virtual bool canLaunchTasks() const = 0;
     virtual bool chunkPosNeedsBlending(const ChunkPos &) = 0;
+
+    ENDSTONE_HOOK void checkAndLaunchChunkGenerationTasks(bool called_from_task);
 
 private:
     int chunk_side_;

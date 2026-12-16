@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, and a reference to an `Object` converts to either implicitly.
+- Added support for BDS version 1.26.71.
+
+### Changed
+
+- Autosave no longer causes periodic lag spikes when many chunks are loaded.
+
+### Fixed
+
+- Fixed memory growing with every distinct command a player, the console or a plugin runs (#581).
+- Fixed memory growing with every arrow, snowball, egg or other projectile spawned.
 
 ## [0.11.17] - 2026-12-13
 

@@ -11,6 +11,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/actor.cpp
         bedrock_hooks/bedrock_event_logger.cpp
         bedrock_hooks/campfire_block_actor.cpp
+        bedrock_hooks/chunk_source.cpp
         bedrock_hooks/circuit_scene_graph.cpp
         bedrock_hooks/complex_inventory_transaction.cpp
         bedrock_hooks/console_input_reader.cpp
@@ -25,9 +26,11 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/leaves_block.cpp
         bedrock_hooks/level.cpp
         bedrock_hooks/level_chunk.cpp
+        bedrock_hooks/level_chunk_builder_data.cpp
         bedrock_hooks/liquid_block.cpp
         bedrock_hooks/main_chunk_source.cpp
         bedrock_hooks/map_data_manager.cpp
+        bedrock_hooks/minecraft_worker_pool.cpp
         bedrock_hooks/minecraft_commands.cpp
         bedrock_hooks/minecraft_service_key_manager.cpp
         bedrock_hooks/mob.cpp
@@ -36,9 +39,8 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/p2p_transport_channel.cpp
         bedrock_hooks/packet.cpp
         bedrock_hooks/piston_block_actor.cpp
-        bedrock_hooks/player_location_sender.cpp
-        bedrock_hooks/player_tick_manager.cpp
         bedrock_hooks/player.cpp
+        bedrock_hooks/projectile_component.cpp
         bedrock_hooks/resource_pack_repository.cpp
         bedrock_hooks/say_command.cpp
         bedrock_hooks/script_actor_gameplay_handler.cpp
@@ -48,7 +50,6 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/script_player_gameplay_handler.cpp
         bedrock_hooks/script_scripting_event_handler.cpp
         bedrock_hooks/script_server_network_event_handler.cpp
-        bedrock_hooks/server_waypoint.cpp
         bedrock_hooks/simple_network_interface_impl.cpp
         bedrock_hooks/server_instance.cpp
         bedrock_hooks/server_network_handler.cpp

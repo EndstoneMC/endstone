@@ -173,25 +173,7 @@ TEST_F(HttpSignalingServerTest, OfferIsPublishedAndAnswered)
     const auto text = reply.get();
     EXPECT_TRUE(text.starts_with("HTTP/1.1 200 OK\r\n"));
     EXPECT_NE(text.find("Content-Type: application/sdp\r\n"), std::string::npos);
-    EXPECT_NE(text.find("\r\n\r\nanswer-sdp\r\na=candidate:"), std::string::npos);
-    EXPECT_NE(text.find(" 127.0.0.1 4242 typ srflx raddr 0.0.0.0 rport 0\r\n"), std::string::npos);
-}
-
-TEST_F(HttpSignalingServerTest, CandidatesAreInjectedIntoAnswersOnly)
-{
-    auto reply = post("/v1/join/7", "[::1]", "offer-sdp");
-    const auto event = handler.wait();
-    server->SendSignal(p2p(0), p2p(7), "CANDIDATEADD " + session(event) + " a=candidate:x");
-    EXPECT_TRUE(reply.get().ends_with("\r\n\r\na=candidate:x"));
-}
-
-TEST_F(HttpSignalingServerTest, IpV6HostUsesTheBoundPortWhenHostHasNone)
-{
-    auto reply = post("/v1/join/7", "[::1]", "offer-sdp");
-    const auto event = handler.wait();
-    server->SendSignal(p2p(0), p2p(7), "CONNECTRESPONSE " + session(event) + " ");
-    EXPECT_NE(reply.get().find(" ::1 " + std::to_string(server->port()) + " typ srflx raddr :: rport 0"),
-              std::string::npos);
+    EXPECT_TRUE(text.ends_with("\r\n\r\nanswer-sdp"));
 }
 
 TEST_F(HttpSignalingServerTest, UnknownPeerOrSessionIsDroppedSilently)

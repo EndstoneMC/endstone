@@ -540,18 +540,15 @@ void EndstonePluginManager::callEvent(Event &event)
         return;
     }
 
-    const auto name = event.getEventName();
-    std::vector<std::shared_ptr<EventHandler>> handlers;
-    {
-        std::shared_lock lock(event_handlers_mtx_);
-        const auto it = event_handlers_.find(name);
-        if (it == event_handlers_.end()) {
-            return;
-        }
-        handlers = it->second.getHandlers();
+    std::shared_lock lock(event_handlers_mtx_);
+    const auto it = event_handlers_.find(event.getEventName());
+    if (it == event_handlers_.end()) {
+        return;
     }
+    const auto handlers = it->second.getRegisteredListeners();
+    lock.unlock();
 
-    for (const auto &handler : handlers) {
+    for (const auto &handler : *handlers) {
         auto &plugin = handler->getPlugin();
         if (!plugin.isEnabled()) {
             continue;
@@ -576,8 +573,8 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
         return;
     }
 
-    const auto handler = std::make_shared<EventHandler>(event, executor, priority, plugin, ignore_cancelled);
-    std::shared_ptr<EventHandler> registered;
+    const auto handler = std::make_shared<EventHandler>(event, std::move(executor), priority, plugin, ignore_cancelled);
+    bool registered;
     {
         std::unique_lock lock(event_handlers_mtx_);
         registered = event_handlers_.emplace(event, event).first->second.registerHandler(handler);
@@ -593,7 +590,7 @@ bool EndstonePluginManager::isEventRegistered(const std::string_view event) cons
 {
     std::shared_lock lock(event_handlers_mtx_);
     const auto it = event_handlers_.find(event);
-    return it != event_handlers_.end() && !it->second.getHandlers().empty();
+    return it != event_handlers_.end() && it->second.hasListeners();
 }
 
 Nullable<Permission> EndstonePluginManager::getPermission(std::string name) const

@@ -48,6 +48,7 @@ public:
         const auto *value = std::get_if<bool>(&value_);
         return value != nullptr && *value;
     }
+    [[nodiscard]] int getInt() const { return std::get<int>(value_); }
     [[nodiscard]] const Value &getValue() const { return value_; }
 
 private:
@@ -93,6 +94,13 @@ public:
             return game_rules_[id].getBool();
         }
         return default_value;
+    }
+    [[nodiscard]] int getInt(GameRuleId id) const
+    {
+        if (id >= 0 && id < game_rules_.size()) {
+            return game_rules_[id].getInt();
+        }
+        return 0;
     }
 
     enum GameRulesIndex : int {  // NOLINTBEGIN

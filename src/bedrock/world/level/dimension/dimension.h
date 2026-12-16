@@ -29,6 +29,7 @@
 #include "bedrock/world/level/biome/registry/biome_registry.h"
 #include "bedrock/world/level/block_source.h"
 #include "bedrock/world/level/chunk/chunk_source.h"
+#include "bedrock/world/level/dimension/chunk_build_order_policy_base.h"
 #include "bedrock/world/level/dimension/dimension_height_range.h"
 #include "bedrock/world/level/dimension/dimension_type.h"
 #include "bedrock/world/level/level_listener.h"
@@ -86,7 +87,7 @@ class Dimension : public IDimension,
 public:
     Dimension(DimensionArguments &&args);
     ~Dimension() override;
-    ENDSTONE_HOOK void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
+    void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
     ENDSTONE_HOOK void forEachPlayer(brstd::function_ref<bool(Player &)> callback) const override;
 
     virtual void init(const br::worldgen::StructureSetRegistry &) = 0;
@@ -108,6 +109,10 @@ public:
     [[nodiscard]] virtual BlockPos getSpawnPos() const = 0;
     [[nodiscard]] virtual int getSpawnYPosition() const = 0;
 
+private:
+    ENDSTONE_HOOK virtual std::unique_ptr<ChunkBuildOrderPolicyBase> _createChunkBuildOrderPolicy();
+
+public:
     [[nodiscard]] bool isBrightOutside() const;
     [[nodiscard]] std::string getLocalizationKey() const;
     [[nodiscard]] Level &getLevel() const;

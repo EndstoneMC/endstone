@@ -18,6 +18,12 @@
 
 template <typename T>
 class WeakStorageSharePtr {
+public:
+    bool operator==(const WeakStorageSharePtr &other) const
+    {
+        return !handle_.owner_before(other.handle_) && !other.handle_.owner_before(handle_);
+    }
+
 protected:
     WeakStorageSharePtr() = default;
     explicit WeakStorageSharePtr(std::weak_ptr<T> const &handle) : handle_(handle) {};

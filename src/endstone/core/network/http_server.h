@@ -32,7 +32,6 @@ struct HttpRequest {
     std::string method;
     std::string path;
     std::string query;
-    std::string host;
     std::string body;
     std::string remote_address;
 };

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <cmath>
+
 #include "bedrock/bedrock.h"
 
 class Vec3 {
@@ -43,6 +45,24 @@ public:
     }
 
     [[nodiscard]] float lengthSquared() const { return x * x + y * y + z * z; }
+
+    [[nodiscard]] float distanceTo(const Vec3 &other) const { return std::sqrt((*this - other).lengthSquared()); }
+
+    [[nodiscard]] Vec3 cross(const Vec3 &other) const
+    {
+        return {(y * other.z) - (z * other.y), (z * other.x) - (x * other.z), (x * other.y) - (y * other.x)};
+    }
+
+    [[nodiscard]] Vec3 normalized() const
+    {
+        const auto length = std::sqrt(lengthSquared());
+        if (length < 0.0001F) {
+            return {0.0F, 0.0F, 0.0F};
+        }
+        return *this / length;
+    }
+
+    constexpr bool operator==(const Vec3 &other) const { return x == other.x && y == other.y && z == other.z; }
 
     float x;
     float y;

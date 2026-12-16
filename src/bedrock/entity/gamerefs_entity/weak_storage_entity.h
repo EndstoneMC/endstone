@@ -21,6 +21,9 @@
 #include "bedrock/gamerefs/weak_ref.h"
 
 class WeakStorageEntity {
+public:
+    bool operator==(const WeakStorageEntity &other) const;
+
 protected:
     WeakStorageEntity() = default;
     explicit WeakStorageEntity(const EntityContext &ctx);
