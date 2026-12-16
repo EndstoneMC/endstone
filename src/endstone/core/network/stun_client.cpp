@@ -15,10 +15,9 @@
 
 #include <algorithm>
 #include <array>
-#include <bit>
 #include <charconv>
 #include <cstdint>
-#include <cstring>
+#include <functional>
 #include <future>
 #include <memory>
 #include <random>
@@ -27,17 +26,12 @@
 #include <thread>
 #include <utility>
 
-#include <asio/as_tuple.hpp>
 #include <asio/buffer.hpp>
-#include <asio/co_spawn.hpp>
-#include <asio/detached.hpp>
 #include <asio/error.hpp>
 #include <asio/io_context.hpp>
 #include <asio/ip/address_v4.hpp>
 #include <asio/ip/udp.hpp>
 #include <asio/steady_timer.hpp>
-#include <asio/this_coro.hpp>
-#include <asio/use_awaitable.hpp>
 
 namespace endstone::core {
 
@@ -58,21 +52,30 @@ constexpr std::size_t MaxResponseSize = 1500;
 constexpr auto RetransmitInterval = std::chrono::milliseconds(500);
 
 using TransactionId = std::array<std::uint8_t, 12>;
-using Request = std::array<std::uint8_t, HeaderSize>;
 
-template <typename T>
-T readBigEndian(const std::uint8_t *data)
+std::uint16_t readU16(const std::uint8_t *data)
 {
-    T value;
-    std::memcpy(&value, data, sizeof(T));
-    return std::endian::native == std::endian::big ? value : std::byteswap(value);
+    return static_cast<std::uint16_t>((data[0] << 8) | data[1]);
 }
 
-template <typename T>
-void writeBigEndian(std::uint8_t *data, const T value)
+std::uint32_t readU32(const std::uint8_t *data)
 {
-    const auto big = std::endian::native == std::endian::big ? value : std::byteswap(value);
-    std::memcpy(data, &big, sizeof(T));
+    return (std::uint32_t{data[0]} << 24) | (std::uint32_t{data[1]} << 16) | (std::uint32_t{data[2]} << 8) |
+           std::uint32_t{data[3]};
+}
+
+void writeU16(std::uint8_t *data, const std::uint16_t value)
+{
+    data[0] = static_cast<std::uint8_t>(value >> 8);
+    data[1] = static_cast<std::uint8_t>(value);
+}
+
+void writeU32(std::uint8_t *data, const std::uint32_t value)
+{
+    data[0] = static_cast<std::uint8_t>(value >> 24);
+    data[1] = static_cast<std::uint8_t>(value >> 16);
+    data[2] = static_cast<std::uint8_t>(value >> 8);
+    data[3] = static_cast<std::uint8_t>(value);
 }
 
 // [stun:]host[:port]
@@ -97,31 +100,30 @@ std::optional<std::pair<std::string, std::uint16_t>> parseUri(std::string_view u
     return std::pair{std::string{host}, port};
 }
 
-asio::awaitable<std::vector<udp::endpoint>> resolve(const std::vector<std::string> &uris)
+std::vector<udp::endpoint> resolve(udp::resolver &resolver, const std::vector<std::string> &uris)
 {
-    udp::resolver resolver(co_await asio::this_coro::executor);
     std::vector<udp::endpoint> servers;
     for (const auto &uri : uris) {
         const auto target = parseUri(uri);
         if (!target) {
             continue;
         }
-        const auto [error, results] =
-            co_await resolver.async_resolve(udp::v4(), target->first, "", asio::as_tuple(asio::use_awaitable));
+        std::error_code error;
+        const auto results = resolver.resolve(udp::v4(), target->first, "", error);
         if (!error && !results.empty()) {
             auto endpoint = results.begin()->endpoint();
             endpoint.port(target->second);
             servers.push_back(endpoint);
         }
     }
-    co_return servers;
+    return servers;
 }
 
-Request makeBindingRequest(const TransactionId &id)
+std::array<std::uint8_t, HeaderSize> makeBindingRequest(const TransactionId &id)
 {
-    Request message{};
-    writeBigEndian(message.data(), BindingRequest);
-    writeBigEndian(message.data() + 4, MagicCookie);
+    std::array<std::uint8_t, HeaderSize> message{};
+    writeU16(message.data(), BindingRequest);
+    writeU32(message.data() + 4, MagicCookie);
     std::ranges::copy(id, message.begin() + 8);
     return message;
 }
@@ -129,29 +131,22 @@ Request makeBindingRequest(const TransactionId &id)
 std::optional<std::string> parseBindingResponse(const std::uint8_t *data, const std::size_t size,
                                                 const TransactionId &id)
 {
-    if (size < HeaderSize || readBigEndian<std::uint16_t>(data) != BindingSuccessResponse ||
-        readBigEndian<std::uint32_t>(data + 4) != MagicCookie || !std::equal(id.begin(), id.end(), data + 8)) {
+    if (size < HeaderSize || readU16(data) != BindingSuccessResponse || readU32(data + 4) != MagicCookie ||
+        !std::equal(id.begin(), id.end(), data + 8)) {
         return std::nullopt;
     }
 
-    const auto end = HeaderSize + std::min<std::size_t>(readBigEndian<std::uint16_t>(data + 2), size - HeaderSize);
-    std::optional<asio::ip::address_v4> mapped;
+    const auto end = HeaderSize + std::min<std::size_t>(readU16(data + 2), size - HeaderSize);
+    std::optional<std::uint32_t> mapped;
     for (auto offset = HeaderSize; offset + 4 <= end;) {
-        const auto type = readBigEndian<std::uint16_t>(data + offset);
-        const auto length = readBigEndian<std::uint16_t>(data + offset + 2);
+        const auto type = readU16(data + offset);
+        const auto length = readU16(data + offset + 2);
         const auto *value = data + offset + 4;
         if (offset + 4 + length > end) {
             break;
         }
         if ((type == XorMappedAddress || type == MappedAddress) && length >= 8 && value[1] == FamilyIpv4) {
-            asio::ip::address_v4::bytes_type bytes;
-            std::copy_n(value + 4, bytes.size(), bytes.begin());
-            if (type == XorMappedAddress) {
-                std::array<std::uint8_t, 4> cookie{};
-                writeBigEndian(cookie.data(), MagicCookie);
-                std::ranges::transform(bytes, cookie, bytes.begin(), std::bit_xor{});
-            }
-            mapped.emplace(bytes);
+            mapped = type == XorMappedAddress ? readU32(value + 4) ^ MagicCookie : readU32(value + 4);
             if (type == XorMappedAddress) {
                 break;
             }
@@ -161,30 +156,17 @@ std::optional<std::string> parseBindingResponse(const std::uint8_t *data, const 
     if (!mapped) {
         return std::nullopt;
     }
-    return mapped->to_string();
+    return asio::ip::address_v4(*mapped).to_string();
 }
 
-asio::awaitable<void> sendRequests(udp::socket &socket, const std::vector<udp::endpoint> &servers,
-                                   const Request &request)
+std::optional<std::string> query(const std::vector<std::string> &uris,
+                                 const std::chrono::steady_clock::time_point deadline)
 {
-    asio::steady_timer timer(co_await asio::this_coro::executor);
-    for (;;) {
-        for (const auto &server : servers) {
-            std::error_code ignored;
-            socket.send_to(asio::buffer(request), server, 0, ignored);
-        }
-        timer.expires_after(RetransmitInterval);
-        if (const auto [error] = co_await timer.async_wait(asio::as_tuple(asio::use_awaitable)); error) {
-            co_return;
-        }
-    }
-}
-
-asio::awaitable<std::optional<std::string>> query(std::vector<std::string> uris)
-{
-    const auto servers = co_await resolve(uris);
+    asio::io_context io;
+    udp::resolver resolver(io);
+    const auto servers = resolve(resolver, uris);
     if (servers.empty()) {
-        co_return std::nullopt;
+        return std::nullopt;
     }
 
     TransactionId id{};
@@ -194,32 +176,52 @@ asio::awaitable<std::optional<std::string>> query(std::vector<std::string> uris)
     }
     const auto request = makeBindingRequest(id);
 
-    udp::socket socket(co_await asio::this_coro::executor);
+    std::optional<std::string> result;
+    std::array<std::uint8_t, MaxResponseSize> buffer{};
+    udp::endpoint sender;
+    udp::socket socket(io);
     std::error_code error;
     socket.open(udp::v4(), error);
     if (!error) {
         socket.bind(udp::endpoint(udp::v4(), 0), error);
     }
     if (error) {
-        co_return std::nullopt;
+        return std::nullopt;
     }
 
-    asio::co_spawn(socket.get_executor(), sendRequests(socket, servers, request), asio::detached);
-    std::array<std::uint8_t, MaxResponseSize> buffer{};
-    udp::endpoint sender;
-    for (;;) {
-        const auto [ec, size] =
-            co_await socket.async_receive_from(asio::buffer(buffer), sender, asio::as_tuple(asio::use_awaitable));
-        if (ec == asio::error::operation_aborted) {
-            co_return std::nullopt;
+    asio::steady_timer timer(io);
+    std::function<void()> send = [&] {
+        for (const auto &server : servers) {
+            std::error_code ignored;
+            socket.send_to(asio::buffer(request), server, 0, ignored);
         }
-        if (ec) {
-            continue;
-        }
-        if (auto result = parseBindingResponse(buffer.data(), size, id)) {
-            co_return result;
-        }
-    }
+        timer.expires_after(RetransmitInterval);
+        timer.async_wait([&](const std::error_code &ec) {
+            if (!ec) {
+                send();
+            }
+        });
+    };
+    std::function<void()> receive = [&] {
+        socket.async_receive_from(asio::buffer(buffer), sender, [&](const std::error_code &ec, const std::size_t size) {
+            if (ec == asio::error::operation_aborted) {
+                return;
+            }
+            if (!ec) {
+                result = parseBindingResponse(buffer.data(), size, id);
+            }
+            if (result) {
+                io.stop();
+                return;
+            }
+            receive();
+        });
+    };
+
+    send();
+    receive();
+    io.run_until(deadline);
+    return result;
 }
 
 }  // namespace
@@ -235,23 +237,13 @@ std::optional<std::string> queryPublicAddress(std::vector<std::string> uris, con
     auto promise = std::make_shared<std::promise<std::optional<std::string>>>();
     auto future = promise->get_future();
     try {
-        std::thread([uris = std::move(uris), promise, deadline]() mutable {
-            std::optional<std::string> result;
+        std::thread([uris = std::move(uris), promise, deadline] {
             try {
-                asio::io_context io;
-                asio::co_spawn(io, query(std::move(uris)),
-                               [&](const std::exception_ptr &error, std::optional<std::string> address) {
-                                   if (!error) {
-                                       result = std::move(address);
-                                   }
-                                   io.stop();
-                               });
-                io.run_until(deadline);
+                promise->set_value(query(uris, deadline));
             }
             catch (...) {
-                result.reset();
+                promise->set_value(std::nullopt);
             }
-            promise->set_value(std::move(result));
         }).detach();
     }
     catch (const std::system_error &) {
