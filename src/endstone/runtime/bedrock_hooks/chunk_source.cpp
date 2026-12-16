@@ -18,14 +18,6 @@
 #include "endstone/core/level/chunk_task_queue.h"
 #include "endstone/runtime/hook.h"
 
-namespace {
-#ifdef _WIN32
-constexpr auto enqueue_symbol = "?enqueueChunkForProcessing@LevelChunkBuilderData@@QEAAXAEBVChunkPos@@W4ChunkState@@@Z";
-#else
-constexpr auto enqueue_symbol = "_ZN21LevelChunkBuilderData25enqueueChunkForProcessingERK8ChunkPos10ChunkState";
-#endif
-}  // namespace
-
 void ChunkSource::checkAndLaunchChunkGenerationTasks(bool called_from_task)
 {
     auto *queue = dimension_ != nullptr
@@ -38,8 +30,10 @@ void ChunkSource::checkAndLaunchChunkGenerationTasks(bool called_from_task)
     while (true) {
         const auto tasks = queue->pollTasks();
         for (const auto &[pos, state] : tasks) {
-            ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&LevelChunkBuilderData::enqueueChunkForProcessing, enqueue_symbol,
-                                             level_chunk_builder_data_, pos, state);
+            ENDSTONE_HOOK_CALL_ORIGINAL_NAME(
+                &LevelChunkBuilderData::enqueueChunkForProcessing,
+                endstone::runtime::find_symbol("LevelChunkBuilderData::enqueueChunkForProcessing"),
+                level_chunk_builder_data_, pos, state);
         }
         ENDSTONE_HOOK_CALL_ORIGINAL(&ChunkSource::checkAndLaunchChunkGenerationTasks, this, called_from_task);
         if (tasks.empty()) {

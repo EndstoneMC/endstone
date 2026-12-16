@@ -18,8 +18,10 @@
 #include <array>
 #include <memory>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 #include "endstone/detail.h"
 
@@ -44,6 +46,108 @@ consteval std::size_t get_symbol(const std::string_view symbol)
         }
     }
     throw "symbol not found";
+}
+
+namespace detail {
+constexpr std::vector<std::string_view> split_qualified_name(std::string_view name)
+{
+    std::vector<std::string_view> parts;
+    while (true) {
+        const auto pos = name.find("::");
+        const auto part = name.substr(0, pos);
+        if (part.empty()) {
+            throw "empty component in qualified name";
+        }
+        parts.push_back(part);
+        if (pos == std::string_view::npos) {
+            return parts;
+        }
+        name.remove_prefix(pos + 2);
+    }
+}
+
+constexpr void append_length(std::string &out, std::size_t length)
+{
+    if (length >= 10) {
+        append_length(out, length / 10);
+    }
+    out += static_cast<char>('0' + length % 10);
+}
+
+constexpr std::string itanium_fragment(std::string_view name)
+{
+    const auto parts = split_qualified_name(name);
+    std::string out = parts.size() > 1 ? "N" : "";
+    for (const auto part : parts) {
+        append_length(out, part.size());
+        out += part;
+    }
+    if (parts.size() > 1) {
+        out += 'E';
+    }
+    return out;
+}
+
+constexpr std::string msvc_fragment(std::string_view name)
+{
+    const auto parts = split_qualified_name(name);
+    std::string out = "?";
+    for (auto it = parts.rbegin(); it != parts.rend(); ++it) {
+        out += *it;
+        out += '@';
+    }
+    out += '@';
+    return out;
+}
+
+constexpr bool itanium_matches(std::string_view key, std::string_view fragment)
+{
+    if (!key.starts_with("_Z")) {
+        return false;
+    }
+    key.remove_prefix(2);
+    if (!fragment.starts_with('N')) {
+        return key.starts_with(fragment);
+    }
+    if (!key.starts_with('N')) {
+        return false;
+    }
+    key.remove_prefix(1);
+    fragment.remove_prefix(1);
+    while (!key.empty() && std::string_view("rVKRO").find(key.front()) != std::string_view::npos) {
+        key.remove_prefix(1);
+    }
+    return key.starts_with(fragment);
+}
+
+constexpr bool msvc_matches(std::string_view key, std::string_view fragment)
+{
+    return key.starts_with(fragment);
+}
+}  // namespace detail
+
+consteval std::string_view find_symbol(const std::string_view name)
+{
+#ifdef _WIN32
+    const auto fragment = detail::msvc_fragment(name);
+    constexpr auto matches = detail::msvc_matches;
+#else
+    const auto fragment = detail::itanium_fragment(name);
+    constexpr auto matches = detail::itanium_matches;
+#endif
+    std::string_view found;
+    for (const auto &[key, value] : symbols) {
+        if (key == name || matches(key, fragment)) {
+            if (!found.empty()) {
+                throw "more than one symbol matches";
+            }
+            found = key;
+        }
+    }
+    if (found.empty()) {
+        throw "no symbol matches";
+    }
+    return found;
 }
 
 template <typename Func>
