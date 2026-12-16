@@ -7,18 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.18] - 2026-12-16
+
 ### Added
 
 - Added support for BDS version 1.26.71.
 
 ### Changed
 
-- Autosave no longer causes periodic lag spikes when many chunks are loaded.
+- Improved chunk loading speed when many players join or teleport at once.
+- Improved chunk generation speed with many players online.
+- Further reduced the cost of the locator bar with many players online.
+- Reduced the cost of autosave when many chunks are loaded.
 
 ### Fixed
 
-- Fixed memory growing with every distinct command a player, the console or a plugin runs (#581).
-- Fixed memory growing with every arrow, snowball, egg or other projectile spawned.
+- Fixed a memory leak while players explore new areas (#580).
+- Fixed players outside the local network being unable to join a NetherNet server behind NAT (#592).
+- Fixed a memory leak when players, the console or plugins run commands (#581).
+- Fixed a memory leak when arrows, snowballs, eggs or other projectiles are spawned.
 
 ## [0.11.17] - 2026-12-13
 
@@ -1425,7 +1432,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic plugin loader for C++ and Python plugins.
 - Basic command system that allows plugins to register custom commands.
 
-[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.17...HEAD
+[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.18...HEAD
+[0.11.18]: https://github.com/EndstoneMC/endstone/compare/v0.11.17...v0.11.18
 [0.11.17]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...v0.11.17
 [0.11.16]: https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16
 [0.11.15]: https://github.com/EndstoneMC/endstone/compare/v0.11.14...v0.11.15
