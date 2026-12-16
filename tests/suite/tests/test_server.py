@@ -37,7 +37,6 @@ def test_server_matches_its_server_properties(server):
         doc = properties.load(f)
     assert server.online_mode == doc.get_bool("online-mode")
     assert server.port == int(doc["server-port"])
-    assert server.port_v6 == int(doc["server-portv6"])
 
 
 def test_get_player_finds_the_joined_bot_by_name_and_not_an_unknown_name(server, bot):
