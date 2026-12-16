@@ -19,8 +19,6 @@
 #include <optional>
 #include <vector>
 
-#include <gsl/util>
-
 #include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/level.h"
@@ -34,16 +32,12 @@ struct ActivePlayer {
     Player *player = nullptr;
 };
 std::vector<ActivePlayer> active_players;
-int depth = 0;
 
-std::vector<ActivePlayer> *getActivePlayers(const Level &level)
+std::vector<ActivePlayer> &getActivePlayers(const Level &level)
 {
     const auto &users = level.getActiveUsers();
     if (std::ranges::equal(users, active_players, {}, {}, &ActivePlayer::user)) {
-        return &active_players;
-    }
-    if (depth > 0) {
-        return nullptr;
+        return active_players;
     }
     active_players.clear();
     for (const auto &user : users) {
@@ -54,7 +48,7 @@ std::vector<ActivePlayer> *getActivePlayers(const Level &level)
             active.player = Player::tryGetFromEntity(*active.entity, true);
         }
     }
-    return &active_players;
+    return active_players;
 }
 
 Player *resolve(ActivePlayer &active)
@@ -73,15 +67,8 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
 {
     // #blameMojang - each call locks every active user's weak ref and looks up three components, thousands of
     // times per tick. Fix: walk a snapshot of the level's active users, rebuilt when the list changes.
-    auto *players = getActivePlayers(getLevel());
-    if (!players) {
-        ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::forEachPlayer, this, callback);
-        return;
-    }
     const auto id = getDimensionId();
-    ++depth;
-    const auto leave = gsl::finally([] { --depth; });
-    for (auto &active : *players) {
+    for (auto &active : getActivePlayers(getLevel())) {
         if (auto *player = resolve(active); player != nullptr && player->getDimensionId() == id && !callback(*player)) {
             break;
         }
