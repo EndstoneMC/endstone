@@ -14,18 +14,14 @@
 
 #pragma once
 
-#include <chrono>
 #include <memory>
-#include <set>
 #include <unordered_map>
 #include <vector>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/core/threading/task_group.h"
-#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/forward.h"
 #include "bedrock/gamerefs/owner_ptr.h"
-#include "bedrock/nbt/compound_tag.h"
 #include "bedrock/network/packet.h"
 #include "bedrock/platform/brstd/function_ref.h"
 #include "bedrock/platform/brstd/move_only_function.h"
@@ -33,13 +29,10 @@
 #include "bedrock/world/level/biome/registry/biome_registry.h"
 #include "bedrock/world/level/block_source.h"
 #include "bedrock/world/level/chunk/chunk_source.h"
-#include "bedrock/world/level/chunk/level_chunk_builder_data.h"
-#include "bedrock/world/level/chunk/level_chunk_garbage_collector.h"
 #include "bedrock/world/level/dimension/chunk_build_order_policy_base.h"
 #include "bedrock/world/level/dimension/dimension_height_range.h"
 #include "bedrock/world/level/dimension/dimension_type.h"
 #include "bedrock/world/level/level_listener.h"
-#include "bedrock/world/level/levelgen/v1/feature_terrain_adjustments.h"
 #include "bedrock/world/level/levelgen/v2/providers/int_provider.h"
 #include "bedrock/world/level/saveddata/saved_data.h"
 #include "bedrock/world/level/weather.h"
@@ -124,8 +117,6 @@ public:
     [[nodiscard]] std::string getLocalizationKey() const;
     [[nodiscard]] Level &getLevel() const;
     [[nodiscard]] ChunkSource &getChunkSource() const;
-    ChunkBuildOrderPolicyBase &getChunkBuildOrderPolicy();
-    LevelChunkBuilderData *getLevelChunkBuilderData();
     Weather &getWeather() const;
     CircuitSystem &getCircuitSystem();
     bool isRedstoneTick();
@@ -174,17 +165,5 @@ private:
     std::unique_ptr<CircuitSystem> circuit_system_;
     const int CIRCUIT_TICK_RATE;
     int circuit_system_tick_rate_;
-    std::unordered_map<ActorUniqueID, WeakEntityRef> actor_id_entity_id_map_;
-    std::vector<WeakEntityRef> display_entities_;
-    FeatureTerrainAdjustments feature_terrain_adjustments_;
-    std::unordered_map<ChunkPos, std::vector<std::unique_ptr<CompoundTag>>> limbo_entities_;
-    std::set<ActorUniqueID> entities_to_move_chunks_;
-    std::shared_ptr<TickingAreaList> ticking_area_list_;
-    LevelChunkGarbageCollector level_chunk_garbage_collector_;
-    std::set<ActorUniqueID> wither_ids_;
-    std::unique_ptr<LevelChunkBuilderData> level_chunk_builder_data_;
-    std::chrono::steady_clock::time_point last_prune_time_;
-    std::chrono::steady_clock::time_point last_structure_prune_time_;
-    std::unique_ptr<ChunkBuildOrderPolicyBase> chunk_build_order_policy_;
     // ...
 };

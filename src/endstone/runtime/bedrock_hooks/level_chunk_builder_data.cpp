@@ -14,13 +14,13 @@
 
 #include "bedrock/world/level/chunk/level_chunk_builder_data.h"
 
-#include "endstone/core/level/chunk_task_scheduler.h"
+#include "endstone/core/level/chunk_task_queue.h"
 #include "endstone/runtime/hook.h"
 
 void LevelChunkBuilderData::enqueueChunkForProcessing(const ChunkPos &pos, ChunkState state)
 {
-    if (auto *scheduler = endstone::core::ChunkTaskScheduler::find(*this)) {
-        scheduler->queueTask({pos, state});
+    if (auto *queue = endstone::core::ChunkTaskQueue::get(*this)) {
+        queue->queueTask({pos, state});
         return;
     }
     ENDSTONE_HOOK_CALL_ORIGINAL(&LevelChunkBuilderData::enqueueChunkForProcessing, this, pos, state);

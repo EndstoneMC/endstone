@@ -15,29 +15,27 @@
 #include "bedrock/world/level/chunk/chunk_source.h"
 
 #include "bedrock/world/level/chunk/level_chunk_builder_data.h"
-#include "bedrock/world/level/dimension/dimension.h"
-#include "endstone/core/level/chunk_build_order_policy.h"
+#include "endstone/core/level/chunk_task_queue.h"
 #include "endstone/runtime/hook.h"
 
 void ChunkSource::checkAndLaunchChunkGenerationTasks(bool called_from_task)
 {
-    auto *scheduler =
-        dimension_ != nullptr
-            ? static_cast<endstone::core::EndstoneChunkBuildOrderPolicy &>(dimension_->getChunkBuildOrderPolicy())
-                  .getScheduler()
-            : nullptr;
-    if (scheduler == nullptr) {
+    auto *queue = dimension_ != nullptr
+                    ? endstone::core::ChunkTaskQueue::get(*dimension_, *this, *level_chunk_builder_data_)
+                    : nullptr;
+    if (queue == nullptr) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&ChunkSource::checkAndLaunchChunkGenerationTasks, this, called_from_task);
         return;
     }
     while (true) {
-        const auto fed = scheduler->feed([this](const auto &task) {
+        const auto tasks = queue->pollTasks();
+        for (const auto &[pos, state] : tasks) {
             ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&LevelChunkBuilderData::enqueueChunkForProcessing,
                                              "LevelChunkBuilderData::enqueueChunkForProcessing",
-                                             level_chunk_builder_data_, task.first, task.second);
-        });
+                                             level_chunk_builder_data_, pos, state);
+        }
         ENDSTONE_HOOK_CALL_ORIGINAL(&ChunkSource::checkAndLaunchChunkGenerationTasks, this, called_from_task);
-        if (fed == 0) {
+        if (tasks.empty()) {
             return;
         }
     }

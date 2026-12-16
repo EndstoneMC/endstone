@@ -18,14 +18,11 @@
 #include <cstddef>
 #include <memory>
 #include <mutex>
-#include <optional>
-#include <string_view>
 #include <unordered_map>
+#include <vector>
 
 #include "bedrock/core/math/vec3.h"
-#include "bedrock/core/threading/minecraft_worker_pool.h"
 #include "bedrock/forward.h"
-#include "bedrock/platform/brstd/function_ref.h"
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/chunk/chunk_state.h"
 #include "bedrock/world/level/chunk_pos.h"
@@ -34,43 +31,35 @@
 
 namespace endstone::core {
 
-class ChunkTaskScheduler {
+class ChunkTaskQueue {
 public:
     using ChunkTask = PrioritisedTaskQueue::ChunkTask;
 
-    ChunkTaskScheduler(::Dimension &dimension, ::LevelChunkBuilderData &data, const ::ChunkBuildOrderPolicyBase &policy,
-                       const ::WorkerPool &worker_pool);
-    ChunkTaskScheduler(const ChunkTaskScheduler &) = delete;
-    ChunkTaskScheduler &operator=(const ChunkTaskScheduler &) = delete;
-    ~ChunkTaskScheduler();
+    ChunkTaskQueue(const ::Dimension &dimension, const ::ChunkBuildOrderPolicyBase &policy);
+    ChunkTaskQueue(const ChunkTaskQueue &) = delete;
+    ChunkTaskQueue &operator=(const ChunkTaskQueue &) = delete;
+    ~ChunkTaskQueue();
 
-    [[nodiscard]] static std::unique_ptr<ChunkTaskScheduler> create(::Dimension &dimension,
-                                                                    const ::ChunkBuildOrderPolicyBase &policy);
-    [[nodiscard]] static ChunkTaskScheduler *find(const ::LevelChunkBuilderData &data);
+    [[nodiscard]] static ChunkTaskQueue *get(const ::Dimension &dimension, ::ChunkSource &source,
+                                             ::LevelChunkBuilderData &data);
+    [[nodiscard]] static ChunkTaskQueue *get(const ::LevelChunkBuilderData &data);
+    static void setWorkerPool(const ::WorkerPool &pool);
+    static void launchQueuedTasks();
 
-    void tick();
     void queueTask(const ChunkTask &task);
-    std::size_t feed(brstd::function_ref<void(const ChunkTask &)> submit);
+    [[nodiscard]] std::vector<ChunkTask> pollTasks();
 
 private:
-    friend Bedrock::NonOwnerPointer<WorkerPool>(::createWorkerPool)(
-        std::string_view name, Core::Profile::ThreadFrameType frame_type, const WorkerConfiguration &config,
-        std::shared_ptr<Bedrock::WorkerPoolHandleInterface> &dest_handle);
-
     struct ChunkTaskHash {
         std::size_t operator()(const ChunkTask &task) const noexcept;
     };
 
-    [[nodiscard]] std::size_t getFreeSlots() const;
-    [[nodiscard]] std::optional<ChunkTask> pollTask();
+    [[nodiscard]] std::size_t getLaunchBudget() const;
 
-    static inline std::atomic<const ::WorkerPool *> streaming_pool_ = nullptr;
-
-    ::Dimension &dimension_;
-    ::LevelChunkBuilderData &data_;
+    const ::Dimension &dimension_;
     const ::ChunkBuildOrderPolicyBase &policy_;
-    const ::WorkerPool &worker_pool_;
-    std::mutex feed_mutex_;
+    std::atomic<::ChunkSource *> source_ = nullptr;
+    std::atomic<::LevelChunkBuilderData *> data_ = nullptr;
     std::mutex mutex_;
     PrioritisedTaskQueue queue_;
     std::unordered_map<ChunkTask, std::shared_ptr<PrioritisedTaskQueue::PrioritisedQueuedTask>, ChunkTaskHash> tasks_;

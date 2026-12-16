@@ -26,13 +26,13 @@
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/chunk_pos.h"
 #include "bedrock/world/level/dimension/chunk_build_order_policy_base.h"
-#include "endstone/core/level/chunk_task_scheduler.h"
+#include "endstone/core/level/chunk_task_queue.h"
 
 namespace endstone::core {
 
 class EndstoneChunkBuildOrderPolicy : public ::ChunkBuildOrderPolicyBase {
 public:
-    explicit EndstoneChunkBuildOrderPolicy(::Dimension &dimension);
+    explicit EndstoneChunkBuildOrderPolicy(const ::Dimension &dimension);
     EndstoneChunkBuildOrderPolicy(const EndstoneChunkBuildOrderPolicy &) = delete;
     EndstoneChunkBuildOrderPolicy &operator=(const EndstoneChunkBuildOrderPolicy &) = delete;
     ~EndstoneChunkBuildOrderPolicy() override;
@@ -45,8 +45,6 @@ public:
     void setTickingAreaInfluence(std::uint32_t handle, const ChunkPos &ticking_area_position, int size_x, int size_z,
                                  bool is_circle, bool preload) override;
     void updateInfluences() override;
-
-    [[nodiscard]] ChunkTaskScheduler *getScheduler() const;
 
     static void publishInfluences();
 
@@ -105,7 +103,7 @@ private:
     bool influences_updated_ = false;
     mutable SpinLock influences_lock_;
     std::unique_ptr<const InfluenceGrid> influences_;
-    std::unique_ptr<ChunkTaskScheduler> scheduler_;
+    ChunkTaskQueue task_queue_;
 };
 
 }  // namespace endstone::core
