@@ -925,17 +925,18 @@
   </compound>
   <compound refid="classendstone_1_1HandlerList" kind="class"><name>endstone::HandlerList</name>
     <member refid="classendstone_1_1HandlerList_1ab763f006b235b0de384c00307a837f67" kind="variable"><name>mtx_</name></member>
-    <member refid="classendstone_1_1HandlerList_1a0f1c53a7b2684240246bebc199298d3d" kind="variable"><name>handlers_</name></member>
-    <member refid="classendstone_1_1HandlerList_1a7789255c3f7b2361379f48166b007976" kind="variable"><name>baked_handlers_</name></member>
-    <member refid="classendstone_1_1HandlerList_1a495f3b97e658b65ee688803e6058f98e" kind="variable"><name>valid_</name></member>
+    <member refid="classendstone_1_1HandlerList_1a8ebae5034335dcd8e90a35ae275c0149" kind="variable"><name>handlers_</name></member>
+    <member refid="classendstone_1_1HandlerList_1afc239493838e073f517bfeeaf769e5fa" kind="variable"><name>handlerslots_</name></member>
     <member refid="classendstone_1_1HandlerList_1a232dbfba6d8ceeb53735a41578bddefd" kind="variable"><name>event_</name></member>
     <member refid="classendstone_1_1HandlerList_1abc3c311d2c072cde29bff7fe6ae1d2e0" kind="function"><name>HandlerList</name></member>
-    <member refid="classendstone_1_1HandlerList_1a0a51d58a8efd289df46e975574c78bc8" kind="function"><name>registerHandler</name></member>
+    <member refid="classendstone_1_1HandlerList_1a50d2d7c76f9ba242911830509e66b79b" kind="function"><name>registerHandler</name></member>
+    <member refid="classendstone_1_1HandlerList_1a41c7bad6eba1637ed6a51869b35f99d7" kind="function"><name>registerAll</name></member>
     <member refid="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" kind="function"><name>unregister</name></member>
     <member refid="classendstone_1_1HandlerList_1a970b56b807ab61c7828f169dea50482e" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1HandlerList_1a1c6d768abbd9db5b8bd8ebc4d5b17c8b" kind="function"><name>getHandlers</name></member>
-    <member refid="classendstone_1_1HandlerList_1a05c903f25b078eaf6aa9402186c2b9f0" kind="function"><name>dropBaked</name></member>
     <member refid="classendstone_1_1HandlerList_1a60ca2f071683e43f5d601d886cc3a622" kind="function"><name>bake</name></member>
+    <member refid="classendstone_1_1HandlerList_1a063d80b8d00235a8bda812049966b75c" kind="function"><name>getRegisteredListeners</name></member>
+    <member refid="classendstone_1_1HandlerList_1a9e77a274a58ca44f9a1db70e6de9dd15" kind="function"><name>hasListeners</name></member>
+    <member refid="classendstone_1_1HandlerList_1af3997de99ccf69844284a80285af0138" kind="function"><name>bakeLocked</name></member>
   </compound>
   <compound refid="structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4" kind="struct"><name>std::hash&lt; endstone::Identifier&lt; T &gt; &gt;</name>
     <member refid="structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4_1a779cbc2cf32eff5779c321ccafc4df0e" kind="function"><name>operator()</name></member>

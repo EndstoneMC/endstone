@@ -7,6 +7,7 @@
     <includes local="no">utility</includes>
     <includes refid="check_8h" local="yes">endstone/check.h</includes>
     <includedby refid="ban__list_8h" local="yes">include/endstone/ban/ban_list.h</includedby>
+    <includedby refid="handler__list_8h" local="yes">include/endstone/event/handler_list.h</includedby>
     <incdepgraph>
       <node id="5">
         <label>endstone/check.h</label>
@@ -277,6 +278,8 @@
         <label>include/endstone/util/pointers.h</label>
         <link refid="pointers_8h"/>
         <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
