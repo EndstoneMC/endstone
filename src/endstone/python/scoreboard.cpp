@@ -38,7 +38,7 @@ void init_scoreboard(py::module_ &m)
         .value("DESCENDING", ObjectiveSortOrder::Descending, "Sorts the objectives in the descending order")
         .finalize();
 
-    auto scoreboard = py::class_<Scoreboard, std::shared_ptr<Scoreboard>>(m, "Scoreboard", "Represents a scoreboard");
+    auto scoreboard = py::class_<Scoreboard, py::smart_holder>(m, "Scoreboard", "Represents a scoreboard");
     auto objective = py::class_<Objective>(
         m, "Objective", "Represents an objective on a scoreboard that can show scores specific to entries.");
 
