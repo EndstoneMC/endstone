@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, and a reference to an `Object` converts to either implicitly.
+
+### Removed
+
+- **BREAKING**: `Server.port_v6` and `ServerListPingEvent.local_port_v6`. NetherNet shares one port across IPv4 and IPv6. Use `Server.port` and `ServerListPingEvent.local_port`.
+
 ## [0.11.18] - 2026-12-16
 
 ### Added
 
-- Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, and a reference to an `Object` converts to either implicitly.
 - Added support for BDS version 1.26.71.
 
 ### Changed
@@ -20,10 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved chunk generation speed with many players online.
 - Further reduced the cost of the locator bar with many players online.
 - Reduced the cost of autosave when many chunks are loaded.
-
-### Removed
-
-- **BREAKING**: `Server.port_v6` and `ServerListPingEvent.local_port_v6`. NetherNet shares one port across IPv4 and IPv6. Use `Server.port` and `ServerListPingEvent.local_port`.
 
 ### Fixed
 
