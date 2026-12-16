@@ -19,6 +19,8 @@
 #include <unordered_map>
 #include <utility>
 
+#include <gsl/util>
+
 #include "bedrock/bedrock.h"
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/mc_result.h"
@@ -61,16 +63,22 @@ public:
     Command *compileCommand(HashedString const &command_str, CommandOrigin &origin, CurrentCmdVersion command_version,
                             std::function<void(const std::string &)> on_parser_error);
     // Endstone begins
-    std::pair<Command *, std::unique_ptr<Command>> compileCommandOnce(
-        HashedString const &command_str, CommandOrigin &origin, CurrentCmdVersion command_version,
-        std::function<void(const std::string &)> on_parser_error)
+    std::unique_ptr<Command> parseCommand(HashedString const &command_str, CommandOrigin &origin,
+                                          CurrentCmdVersion command_version,
+                                          std::function<void(const std::string &)> on_parser_error)
     {
-        const auto cached = compiled_command_map_.contains(command_str);
-        auto *command = compileCommand(command_str, origin, command_version, std::move(on_parser_error));
-        if (!command || cached) {
-            return {command, nullptr};
+        auto cached = compiled_command_map_.extract(command_str);
+        const auto restore = gsl::finally([&] {
+            if (cached) {
+                compiled_command_map_.insert(std::move(cached));
+            }
+        });
+        compileCommand(command_str, origin, command_version, std::move(on_parser_error));
+        auto compiled = compiled_command_map_.extract(command_str);
+        if (!compiled) {
+            return nullptr;
         }
-        return {command, std::move(compiled_command_map_.extract(command_str).mapped())};
+        return std::move(compiled.mapped());
     }
     // Endstone ends
 
