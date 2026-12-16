@@ -101,6 +101,11 @@ void ChunkTaskQueue::queueTask(const ChunkTask &task)
     tasks_.emplace(task, queue_.queueTask(task, priority));
 }
 
+std::unique_lock<std::mutex> ChunkTaskQueue::lockFeed()
+{
+    return std::unique_lock(feed_mutex_);
+}
+
 std::vector<ChunkTaskQueue::ChunkTask> ChunkTaskQueue::pollTasks()
 {
     std::vector<ChunkTask> tasks;

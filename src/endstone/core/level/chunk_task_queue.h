@@ -47,6 +47,7 @@ public:
     static void launchQueuedTasks();
 
     void queueTask(const ChunkTask &task);
+    [[nodiscard]] std::unique_lock<std::mutex> lockFeed();
     [[nodiscard]] std::vector<ChunkTask> pollTasks();
 
 private:
@@ -61,6 +62,7 @@ private:
     std::atomic<::ChunkSource *> source_ = nullptr;
     std::atomic<::LevelChunkBuilderData *> data_ = nullptr;
     std::mutex mutex_;
+    std::mutex feed_mutex_;
     PrioritisedTaskQueue queue_;
     std::unordered_map<ChunkTask, std::shared_ptr<PrioritisedTaskQueue::PrioritisedQueuedTask>, ChunkTaskHash> tasks_;
 };
