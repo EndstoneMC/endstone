@@ -31,6 +31,16 @@ ChunkSource &Dimension::getChunkSource() const
     return *chunk_source_;
 }
 
+ChunkBuildOrderPolicyBase &Dimension::getChunkBuildOrderPolicy()
+{
+    return *chunk_build_order_policy_;
+}
+
+LevelChunkBuilderData *Dimension::getLevelChunkBuilderData()
+{
+    return level_chunk_builder_data_.get();
+}
+
 // BlockSource &Dimension::getBlockSourceFromMainChunkSource() const
 // {
 //     return *block_source_;

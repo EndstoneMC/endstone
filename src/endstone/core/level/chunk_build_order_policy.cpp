@@ -285,8 +285,8 @@ std::int32_t EndstoneChunkBuildOrderPolicy::InfluenceGrid::getIndexedPriority(co
     return priority;
 }
 
-EndstoneChunkBuildOrderPolicy::EndstoneChunkBuildOrderPolicy(const ::Dimension &dimension)
-    : task_queue_(dimension, *this)
+EndstoneChunkBuildOrderPolicy::EndstoneChunkBuildOrderPolicy(::Dimension &dimension)
+    : scheduler_(ChunkTaskScheduler::create(dimension, *this))
 {
     std::scoped_lock lock(policies_mutex);
     policies.push_back(this);
@@ -343,6 +343,11 @@ void EndstoneChunkBuildOrderPolicy::updateInfluences()
 {
     std::scoped_lock lock(position_map_mutex_);
     influences_updated_ = true;
+}
+
+ChunkTaskScheduler *EndstoneChunkBuildOrderPolicy::getScheduler() const
+{
+    return scheduler_.get();
 }
 
 void EndstoneChunkBuildOrderPolicy::publishInfluences()
