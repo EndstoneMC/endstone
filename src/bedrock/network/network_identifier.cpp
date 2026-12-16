@@ -21,6 +21,8 @@
 #include <cstring>
 #include <string>
 
+#include "bedrock/symbol.h"
+
 std::string NetworkIdentifier::getAddress() const
 {
     char buffer[INET6_ADDRSTRLEN + 1] = {};
@@ -79,4 +81,9 @@ bool NetworkIdentifier::equalsTypeData(const NetworkIdentifier &other) const
     default:
         return false;
     }
+}
+
+std::size_t NetworkIdentifier::getHash() const
+{
+    return BEDROCK_CALL(&NetworkIdentifier::getHash, this);
 }

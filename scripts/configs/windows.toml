@@ -221,6 +221,42 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 4D ? 44 89 C7 41 89 D6"
 
 [[signatures]]
+name = "?sendQueuedChunks@NetworkChunkPublisher@@QEAAXXZ"
+relative = false
+extra = 0
+# 1. find bytes "28 00 00 00 14 00 00 00 08 00 00 00" = the u32 table {40, 20, 8}, the per-tick chunk budget by
+#    NetworkPeer::NetworkLoad (one copy in .rdata at RVA 0xb865fd8 on 1.26.70, one rip xref at RVA 0xd229ca); the
+#    function holding the xref is sendQueuedChunks
+# 2. confirm the body: indexes the table by the peer's getNetworkStatus load, divides by ILevel::getActivePlayerCount
+#    (vtable +0x6e8) with a floor of 1, then calls _sendQueuedChunk in two loops
+# 3. its one caller is ServerPlayer::preReplicationTick (RVA 0x1843520 on 1.26.70)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 83 B9 ? ? ? ? ? 0F 84 ? ? ? ? 48 89 CF 48 8B 49"
+
+[[signatures]]
+name = "?_sendQueuedChunk@NetworkChunkPublisher@@AEAA_NAEBUChunkPositionAndDimension@@PEAVTransferBuilder@Server@ClientBlobCache@@@Z"
+relative = false
+extra = 0
+# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); it makes two direct calls to this function, one
+#    per loop, with the transfer builder or null in r8 (RVA 0xd22a76 and 0xd22acc on 1.26.70)
+# 2. confirm the body: source_->getExistingChunk, then the ticking-started byte == 1 and the state byte == 11
+#    (ChunkState::Loaded) before it serializes the chunk
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 85 ? ? ? ? 48 89 CE 48 8B 89"
+
+[[signatures]]
+name = "?getHash@NetworkIdentifier@@QEBA_KXZ"
+relative = false
+extra = 0
+# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); its inlined ActiveTransfersManager lookup hashes
+#    the owner's NetworkIdentifier through one direct call (RVA 0xd221d1 on 1.26.70) before probing the buckets
+# 2. confirm the body: a 4-way jump table on the type at +0xa8 (RakNet folds the guid, Address and Address6 FNV-1a
+#    the port and address bytes and combine with 0x9e3779b9, NetherNet visits the id variant)
+# 3. ClientBlobCache::Server::ActiveTransfersManager::tryStartTransfer (RVA 0x18510b0) calls it first as well
+# function prologue
+pattern = "56 48 83 EC ? 8B 81 ? ? ? ? 48 83 F8 ? 0F 87"
+
+[[signatures]]
 name = "?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z"
 relative = false
 extra = 0

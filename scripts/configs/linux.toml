@@ -139,6 +139,48 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 94 24 ? ? ? ? 48 89 34 24 80 7F"
 
 [[signatures]]
+name = "_ZN21NetworkChunkPublisher16sendQueuedChunksEv"
+relative = false
+extra = 0
+# 1. find bytes "28 00 00 00 14 00 00 00 08 00 00 00" = the u32 table {40, 20, 8}, the per-tick chunk budget by
+#    NetworkPeer::NetworkLoad (one copy in .rodata at 0x10a9ab8 on 1.26.70, one rip xref at 0x9bf1980); the function
+#    holding the xref is sendQueuedChunks
+# 2. confirm the body: indexes the table by the peer's getNetworkStatus load (peer vtable +0x18), divides by
+#    ILevel::getActivePlayerCount (vtable +0x6f0) with a floor of 1, then calls _sendQueuedChunk in two loops
+# 3. its one caller is ServerPlayer::preReplicationTick, right after the _updateChunkPublisherView call through
+#    ServerPlayer vtable +0x7c0
+# 4. identity: 1.26.60 inlines it into ServerPlayer::preReplicationTick (0xa14a7e0), whose
+#    `__introsort<..., NetworkChunkPublisher::sendQueuedChunks()::$_0 ...>` (0xa156980) keeps the name; 1.26.70 calls
+#    the same body out of line
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 83 BF ? ? ? ? ? 0F 84 ? ? ? ? 49 89 FE 48 8B 7F ? 48 8B 07"
+
+[[signatures]]
+name = "_ZN21NetworkChunkPublisher16_sendQueuedChunkERK25ChunkPositionAndDimensionPN15ClientBlobCache6Server15TransferBuilderE"
+relative = false
+extra = 0
+# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); it makes two direct calls to this function, one
+#    per loop, with the transfer builder or null in rdx (0x9bf1a86 and 0x9bf1b2c on 1.26.70)
+# 2. confirm the body: source_->getExistingChunk (vtable +0x20), then the ticking-started byte == 1 and the state byte
+#    == 11 (ChunkState::Loaded) before it serializes the chunk
+# 3. identity: the 1.26.60 named database has `NetworkChunkPublisher::_sendQueuedChunk` at 0xa11bcd0 with the same
+#    two byte tests
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F7 48 8B B7 ? ? ? ? 48 85 F6"
+
+[[signatures]]
+name = "_ZNK17NetworkIdentifier7getHashEv"
+relative = false
+extra = 0
+# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); its inlined ActiveTransfersManager lookup calls an
+#    unordered_map find (0x9bea470 on 1.26.70) that hashes the NetworkIdentifier through one direct call
+# 2. confirm the body: a 4-way jump table on the type at +0xa8 (RakNet folds the guid, Address and Address6
+#    hash-combine the port and address with 0x9e3779b9, NetherNet visits the id variant), 0 for Invalid
+# 3. identity: the 1.26.60 named database has `NetworkIdentifier::getHash` with the same jump table
+# function prologue
+pattern = "48 83 EC ? 8B 87 ? ? ? ? 48 83 F8 ? 0F 87"
+
+[[signatures]]
 name = "_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE"
 relative = false
 extra = 0
