@@ -23,10 +23,10 @@
 class ChunkBuildOrderPolicyBase {
 public:
     static const std::uint32_t INVALID_HANDLE = 4294967295;
-    ChunkBuildOrderPolicyBase() = default;           // Endstone: defined inline
-    virtual ~ChunkBuildOrderPolicyBase() = default;  // Endstone: defined inline
+    ChunkBuildOrderPolicyBase() = default;
+    virtual ~ChunkBuildOrderPolicyBase() = default;
     [[nodiscard]] virtual std::int32_t getChunkRebuildPriority(const ChunkPos &) const = 0;
-    virtual std::uint32_t registerForUpdates() = 0;  // Endstone: pure
+    virtual std::uint32_t registerForUpdates() = 0;
     virtual void unregisterForUpdates(std::uint32_t) = 0;
     virtual void setPlayerInfluence(std::uint32_t, const ChunkPos &, const Vec3 &) = 0;
     virtual void setTickingAreaInfluence(std::uint32_t, const ChunkPos &, int, int, bool, bool) = 0;
