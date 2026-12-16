@@ -16,11 +16,9 @@
 
 #include <atomic>
 #include <cstddef>
-#include <cstdint>
+#include <memory>
 #include <mutex>
-#include <set>
 #include <unordered_map>
-#include <utility>
 #include <vector>
 
 #include "bedrock/core/math/vec3.h"
@@ -29,12 +27,13 @@
 #include "bedrock/world/level/chunk/chunk_state.h"
 #include "bedrock/world/level/chunk_pos.h"
 #include "bedrock/world/level/dimension/chunk_build_order_policy_base.h"
+#include "endstone/core/level/prioritised_task_queue.h"
 
 namespace endstone::core {
 
 class ChunkTaskQueue {
 public:
-    using Task = std::pair<ChunkPos, ChunkState>;
+    using ChunkTask = PrioritisedTaskQueue::ChunkTask;
 
     ChunkTaskQueue(const ::Dimension &dimension, const ::ChunkBuildOrderPolicyBase &policy);
     ChunkTaskQueue(const ChunkTaskQueue &) = delete;
@@ -47,32 +46,23 @@ public:
     static void setWorkerPool(const ::WorkerPool &pool);
     static void launchQueuedTasks();
 
-    void queueTask(const Task &task);
-    [[nodiscard]] std::vector<Task> pollTasks();
+    void queueTask(const ChunkTask &task);
+    [[nodiscard]] std::vector<ChunkTask> pollTasks();
 
 private:
-    struct Holder {
-        std::int32_t priority;
-        std::uint64_t sub_order;
-        Task task;
-        bool operator<(const Holder &other) const;
-    };
-
-    struct TaskHash {
-        std::size_t operator()(const Task &task) const noexcept;
+    struct ChunkTaskHash {
+        std::size_t operator()(const ChunkTask &task) const noexcept;
     };
 
     [[nodiscard]] std::size_t getLaunchBudget() const;
-    void queueTask(const Task &task, std::int32_t priority);
 
     const ::Dimension &dimension_;
     const ::ChunkBuildOrderPolicyBase &policy_;
     std::atomic<::ChunkSource *> source_ = nullptr;
     std::atomic<::LevelChunkBuilderData *> data_ = nullptr;
     std::mutex mutex_;
-    std::set<Holder> tasks_;
-    std::unordered_map<Task, std::set<Holder>::iterator, TaskHash> holders_;
-    std::uint64_t next_sub_order_ = 0;
+    PrioritisedTaskQueue queue_;
+    std::unordered_map<ChunkTask, std::shared_ptr<PrioritisedTaskQueue::PrioritisedQueuedTask>, ChunkTaskHash> tasks_;
 };
 
 }  // namespace endstone::core

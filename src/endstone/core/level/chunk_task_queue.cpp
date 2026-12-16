@@ -15,8 +15,6 @@
 #include "endstone/core/level/chunk_task_queue.h"
 
 #include <algorithm>
-#include <optional>
-#include <tuple>
 
 #include "bedrock/core/threading/worker_pool.h"
 #include "bedrock/world/level/chunk/chunk_source.h"
@@ -30,12 +28,7 @@ std::vector<ChunkTaskQueue *> queues;
 std::atomic<const WorkerPool *> worker_pool{nullptr};
 }  // namespace
 
-bool ChunkTaskQueue::Holder::operator<(const Holder &other) const
-{
-    return std::tie(priority, sub_order) < std::tie(other.priority, other.sub_order);
-}
-
-std::size_t ChunkTaskQueue::TaskHash::operator()(const Task &task) const noexcept
+std::size_t ChunkTaskQueue::ChunkTaskHash::operator()(const ChunkTask &task) const noexcept
 {
     return std::hash<std::int64_t>{}(task.first.packed) ^ static_cast<std::size_t>(task.second);
 }
@@ -97,46 +90,33 @@ void ChunkTaskQueue::launchQueuedTasks()
     }
 }
 
-void ChunkTaskQueue::queueTask(const Task &task)
+void ChunkTaskQueue::queueTask(const ChunkTask &task)
 {
     const auto priority = policy_.getChunkRebuildPriority(task.first);
     std::scoped_lock lock(mutex_);
-    queueTask(task, priority);
-}
-
-void ChunkTaskQueue::queueTask(const Task &task, std::int32_t priority)
-{
-    auto [it, inserted] = holders_.try_emplace(task);
-    if (!inserted) {
-        if (it->second->priority <= priority) {
-            return;
-        }
-        tasks_.erase(it->second);
+    if (const auto it = tasks_.find(task); it != tasks_.end()) {
+        it->second->raisePriority(priority);
+        return;
     }
-    it->second = tasks_.insert({priority, next_sub_order_++, task}).first;
+    tasks_.emplace(task, queue_.queueTask(task, priority));
 }
 
-std::vector<ChunkTaskQueue::Task> ChunkTaskQueue::pollTasks()
+std::vector<ChunkTaskQueue::ChunkTask> ChunkTaskQueue::pollTasks()
 {
-    std::vector<Task> tasks;
+    std::vector<ChunkTask> tasks;
     const auto budget = getLaunchBudget();
     while (tasks.size() < budget) {
-        std::optional<Holder> holder;
-        {
-            std::scoped_lock lock(mutex_);
-            if (tasks_.empty()) {
-                break;
-            }
-            holder = tasks_.extract(tasks_.begin()).value();
-            holders_.erase(holder->task);
+        const auto task = queue_.peekFirst();
+        if (task == nullptr) {
+            break;
         }
-        const auto priority = policy_.getChunkRebuildPriority(holder->task.first);
-        if (priority > holder->priority) {
-            std::scoped_lock lock(mutex_);
-            queueTask(holder->task, priority);
+        const auto priority = policy_.getChunkRebuildPriority(task->getExecute().first);
+        std::scoped_lock lock(mutex_);
+        if (task->lowerPriority(priority) || !task->cancel()) {
             continue;
         }
-        tasks.push_back(holder->task);
+        tasks_.erase(task->getExecute());
+        tasks.push_back(task->getExecute());
     }
     return tasks;
 }
