@@ -29,6 +29,25 @@ std::shared_ptr<PrioritisedTaskQueue::PrioritisedQueuedTask> PrioritisedTaskQueu
     return tasks_.empty() ? nullptr : tasks_.begin()->task;
 }
 
+std::optional<PrioritisedTaskQueue::ChunkTask> PrioritisedTaskQueue::pollTask()
+{
+    for (;;) {
+        std::shared_ptr<PrioritisedQueuedTask> task;
+        {
+            std::scoped_lock lock(mutex_);
+            if (tasks_.empty()) {
+                return std::nullopt;
+            }
+            task = tasks_.extract(tasks_.begin()).value().task;
+            task->holder_.reset();
+        }
+        if (!task->cancel()) {
+            continue;
+        }
+        return task->execute_;
+    }
+}
+
 std::shared_ptr<PrioritisedTaskQueue::PrioritisedQueuedTask> PrioritisedTaskQueue::createTask(const ChunkTask &task,
                                                                                               std::int32_t priority)
 {

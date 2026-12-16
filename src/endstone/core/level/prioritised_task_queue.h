@@ -54,6 +54,8 @@ public:
         bool lowerPriority(std::int32_t priority);
 
     private:
+        friend class PrioritisedTaskQueue;
+
         void updateHolder(std::int32_t priority, std::uint64_t sub_order);
 
         PrioritisedTaskQueue &executor_;
@@ -65,6 +67,7 @@ public:
 
     std::uint64_t generateNextSubOrder();
     [[nodiscard]] std::shared_ptr<PrioritisedQueuedTask> peekFirst();
+    [[nodiscard]] std::optional<ChunkTask> pollTask();
     [[nodiscard]] std::shared_ptr<PrioritisedQueuedTask> createTask(const ChunkTask &task, std::int32_t priority);
     std::shared_ptr<PrioritisedQueuedTask> queueTask(const ChunkTask &task, std::int32_t priority);
 

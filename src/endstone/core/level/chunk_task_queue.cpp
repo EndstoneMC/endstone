@@ -106,17 +106,20 @@ std::vector<ChunkTaskQueue::ChunkTask> ChunkTaskQueue::pollTasks()
     std::vector<ChunkTask> tasks;
     const auto budget = getLaunchBudget();
     while (tasks.size() < budget) {
-        const auto task = queue_.peekFirst();
-        if (task == nullptr) {
+        const auto first = queue_.peekFirst();
+        if (first == nullptr) {
             break;
         }
-        const auto priority = policy_.getChunkRebuildPriority(task->getExecute().first);
-        std::scoped_lock lock(mutex_);
-        if (task->lowerPriority(priority) || !task->cancel()) {
+        if (first->lowerPriority(policy_.getChunkRebuildPriority(first->getExecute().first))) {
             continue;
         }
-        tasks_.erase(task->getExecute());
-        tasks.push_back(task->getExecute());
+        std::scoped_lock lock(mutex_);
+        const auto task = queue_.pollTask();
+        if (!task) {
+            break;
+        }
+        tasks_.erase(*task);
+        tasks.push_back(*task);
     }
     return tasks;
 }
