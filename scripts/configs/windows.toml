@@ -1,4 +1,4 @@
-version = "1.26.70"
+version = "1.26.71"
 platform = "windows"
 executable = "bedrock_server.exe"
 filename = "bedrock_server"
@@ -53,6 +53,31 @@ extra = 0
 #    `?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z` is at RVA 0x1e56d70
 # function prologue
 pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 89 ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15 ? ? ? ? 48 8B 18 4C 8B 60 ? 4C 39 E3 74 ? 4C 8D 74 24 ? EB ? 0F 1F 40 ? 48 83 C3 18 4C 39 E3 74 ? 4C 89 F1 48 89 DA E8 ? ? ? ? 80 7C 24 ? 00 74 ? 4C 89 F1 31 D2"
+
+[[signatures]]
+name = "?checkAndLaunchChunkGenerationTasks@ChunkSource@@QEAAX_N@Z"
+relative = false
+extra = 0
+# 1. find bytes "43 68 75 6E 6B 20 53 74 72 75 63 74 75 72 65 20 50 50 00" = "Chunk Structure PP\0"; the function that leas it
+#    together with "Chunk Gen", "Chunk PP", "Chunk CFRD" and "Chunk Relight" (the five inlined launch steps) is this one
+# 2. confirm the body: it returns at once when bit 0 of the byte at this+0x48 is set, reads the in-flight count at
+#    +0xf8 of the LevelChunkBuilderData at this+0x40, takes the ready-set SpinLock at +0x88 and the spawn SpinLock at
+#    +0x100
+# 3. identity: 1.26.70 RVA 0x1c2f670
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC 38 03 00 00 48 8D AC 24 80 00 00 00 44 0F 29 8D A0 02 00 00 44 0F 29 85 90 02 00 00 66 0F 7F BD 80 02 00 00 0F 29 B5 70 02 00 00 48 C7 85 68 02 00 00 FE FF FF FF 88 95 67 02 00 00 0F B6 41 48 A8 01"
+
+[[signatures]]
+name = "?enqueueChunkForProcessing@LevelChunkBuilderData@@QEAAXAEBVChunkPos@@W4ChunkState@@@Z"
+relative = false
+extra = 0
+# 1. start from checkAndLaunchChunkGenerationTasks (entry above): it drains the 16-byte (ChunkPos, ChunkState) vector at
+#    +0x70 of the LevelChunkBuilderData under the SpinLock at +0x58
+# 2. this is the only function that appends to that vector: it takes the SpinLock at +0x58, pushes the pair, then
+#    `lock inc dword [rsi+0xfc]`
+# 3. identity: 1.26.70 RVA 0x1c34360
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 48 48 8D 6C 24 40 48 C7 45 00 FE FF FF FF 45 89 C5 49 89 D4 48 89 CE E8 ? ? ? ? 89 C1 44 0F B6 C0"
 
 [[signatures]]
 name = "EnchantmentRegistry::instanceMutable::me"

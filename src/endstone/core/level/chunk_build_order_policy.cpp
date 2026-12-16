@@ -278,7 +278,8 @@ std::int32_t EndstoneChunkBuildOrderPolicy::InfluenceGrid::getIndexedPriority(co
     return priority;
 }
 
-EndstoneChunkBuildOrderPolicy::EndstoneChunkBuildOrderPolicy()
+EndstoneChunkBuildOrderPolicy::EndstoneChunkBuildOrderPolicy(const ::Dimension &dimension)
+    : task_queue_(dimension, *this)
 {
     std::scoped_lock lock(policies_mutex);
     policies.push_back(this);

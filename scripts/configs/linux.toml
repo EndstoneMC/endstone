@@ -1,4 +1,4 @@
-version = "1.26.70"
+version = "1.26.71"
 platform = "linux"
 executable = "bedrock_server"
 filename = "bedrock_server"
@@ -55,6 +55,33 @@ extra = -331
 #    0xcc4ccd0 (st_size 0x299)
 # tryGetFromEntity call and DimensionTypeComponent lookup, 0x14b bytes in
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
+
+[[signatures]]
+name = "_ZN11ChunkSource34checkAndLaunchChunkGenerationTasksEb"
+relative = false
+extra = 0
+# 1. find bytes "43 68 75 6E 6B 20 53 74 72 75 63 74 75 72 65 20 50 50 00" = "Chunk Structure PP\0"; the function that leas it
+#    together with "Chunk Gen", "Chunk PP", "Chunk CFRD" and "Chunk Relight" (the five inlined launch steps) is this one
+# 2. confirm the body: it returns at once when the byte at this+0x48 is set, reads the in-flight count at +0xc8 of the
+#    LevelChunkBuilderData at this+0x40 against twice the async pool's worker count, scores the ready set through the
+#    dimension's build order policy (vtable +0x10) and calls the ChunkReadyForProcessingElement introsort
+# 3. identity: 1.26.70 0xcd0b180 (1.26.60 named database: 0xcfdc9f0); callers are Dimension::tick, the five task
+#    lambdas and the createEmptyView generate callback
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC E8 02 00 00 89 74 24 24 0F B6 47 48 84 C0 0F 85 ? ? ? ? 49 89 FD 48 8B 47 28"
+
+[[signatures]]
+name = "_ZN21LevelChunkBuilderData25enqueueChunkForProcessingERK8ChunkPos10ChunkState"
+relative = false
+extra = 0
+# 1. start from checkAndLaunchChunkGenerationTasks (entry above): it drains the 16-byte (ChunkPos, ChunkState) vector at
+#    +0x58 of the LevelChunkBuilderData under the SpinLock at +0x40
+# 2. this is the only function that appends to that vector: it takes the SpinLock at +0x40, pushes the pair, then
+#    `lock inc dword [rbx+0xcc]`; its callers are ChunkSource::getOrLoadChunk, ChunkSource::_checkForUnblockingChunks
+#    and four of the task lambdas
+# 3. identity: 1.26.70 0xcd0eb00 (1.26.60 named database: 0xcfe03c0)
+# function prologue
+pattern = "55 41 57 41 56 53 48 83 EC 38 89 D5 49 89 F7 48 89 FB 40 88 6C 24 0F E8 ? ? ? ? 49 89 C6 48 8B 43 40 F0 4C 0F B1 73 50"
 
 [[signatures]]
 name = "EnchantmentRegistry::instanceMutable::me"

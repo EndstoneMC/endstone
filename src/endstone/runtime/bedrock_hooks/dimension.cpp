@@ -90,5 +90,5 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
 
 std::unique_ptr<ChunkBuildOrderPolicyBase> Dimension::_createChunkBuildOrderPolicy()
 {
-    return std::make_unique<endstone::core::EndstoneChunkBuildOrderPolicy>();
+    return std::make_unique<endstone::core::EndstoneChunkBuildOrderPolicy>(*this);
 }

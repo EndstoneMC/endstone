@@ -65,6 +65,8 @@ int clampAttributeToInt(float value)
 }
 }  // namespace
 
+Actor::~Actor() = default;
+
 bool Actor::getStatusFlag(ActorFlags flag) const
 {
     return SynchedActorDataAccess::getActorFlag(entity_context_, flag);
