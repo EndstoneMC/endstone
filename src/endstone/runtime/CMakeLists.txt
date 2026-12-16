@@ -35,6 +35,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/minecraft_service_key_manager.cpp
         bedrock_hooks/mob.cpp
         bedrock_hooks/nethernet_transport.cpp
+        bedrock_hooks/network_chunk_publisher.cpp
         bedrock_hooks/network_system.cpp
         bedrock_hooks/p2p_transport_channel.cpp
         bedrock_hooks/packet.cpp

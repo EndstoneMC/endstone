@@ -20,6 +20,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <limits>
+#include <mutex>
 #include <utility>
 
 namespace endstone::core {
@@ -28,6 +29,8 @@ namespace {
 constexpr auto NoPriority = std::numeric_limits<std::int32_t>::max();
 constexpr auto MinLookLengthSquared = std::numeric_limits<float>::epsilon() * std::numeric_limits<float>::epsilon();
 constexpr auto MinNormalizeLength = 0.0001F;
+constexpr auto MinFacingFactor = 0.25F;
+constexpr auto UnbeatableDistanceScale = static_cast<std::int64_t>(1.0F / (MinFacingFactor * MinFacingFactor)) + 1;
 constexpr int CellShift = 4;
 constexpr std::size_t MinIndexedPlayers = 64;
 constexpr std::int64_t MaxIndexedCells = 1 << 16;
@@ -60,51 +63,39 @@ std::int64_t unbeatableDistanceSquared(std::int32_t priority)
         return std::numeric_limits<std::int64_t>::max();
     }
     const auto bound = std::max<std::int64_t>(std::int64_t{priority} + 1, 0);
-    return 17 * bound * bound;
+    return UnbeatableDistanceScale * bound * bound;
 }
 
 }  // namespace
 
 std::int32_t EndstoneChunkBuildOrderPolicy::Influence::getPriority(const ChunkPos &cp) const
 {
-    switch (type) {
-    case HintType::Player: {
-        const PlayerInfluence player(*this);
-        return getPlayersPriority({&player, 1}, cp);
+    const auto dx = wrappingSubtract(cp.x, position.x);
+    if (dx < 0 || static_cast<float>(dx) > parameter.x) {
+        return NoPriority;
     }
-    case HintType::TickingAreaBox:
-    case HintType::TickingAreaCircle: {
-        const auto dx = wrappingSubtract(cp.x, position.x);
-        if (dx < 0 || static_cast<float>(dx) > parameter.x) {
-            return NoPriority;
-        }
-        const auto dz = wrappingSubtract(cp.z, position.z);
-        if (dz < 0 || static_cast<float>(dz) > parameter.z) {
-            return NoPriority;
-        }
-        const auto priority = static_cast<std::int32_t>(-parameter.y);
-        if (type == HintType::TickingAreaBox) {
-            return priority;
-        }
-        const auto radius = parameter.x * 0.5F;
-        const auto from_center_x = static_cast<float>(dx) - radius;
-        const auto from_center_z = static_cast<float>(dz) - radius;
-        const auto outside = from_center_x * from_center_x + from_center_z * from_center_z > radius * radius;
-        return priority + (outside ? 1 : 0);
+    const auto dz = wrappingSubtract(cp.z, position.z);
+    if (dz < 0 || static_cast<float>(dz) > parameter.z) {
+        return NoPriority;
     }
-    default:
-        return 0;
+    const auto priority = static_cast<std::int32_t>(-parameter.y);
+    if (type == HintType::TickingAreaBox) {
+        return priority;
     }
+    const auto radius = parameter.x * 0.5F;
+    const auto from_center_x = static_cast<float>(dx) - radius;
+    const auto from_center_z = static_cast<float>(dz) - radius;
+    const auto outside = from_center_x * from_center_x + from_center_z * from_center_z > radius * radius;
+    return priority + (outside ? 1 : 0);
 }
 
 EndstoneChunkBuildOrderPolicy::PlayerInfluence::PlayerInfluence(const Influence &influence)
     : position(influence.position), has_look(influence.parameter.lengthSquared() > MinLookLengthSquared)
 {
-    const auto &look = influence.parameter;
-    const auto look_length = std::sqrt(look.x * look.x + look.z * look.z);
-    look_x = look_length < MinNormalizeLength ? 0.0F : look.x / look_length;
-    look_z = look_length < MinNormalizeLength ? 0.0F : look.z / look_length;
-    look_y_abs = std::fabs(look.y);
+    const auto look = Vec3(influence.parameter.x, 0.0F, influence.parameter.z).normalized();
+    look_x = look.x;
+    look_z = look.z;
+    look_y_abs = std::fabs(influence.parameter.y);
 }
 
 std::int32_t EndstoneChunkBuildOrderPolicy::getPlayersPriority(std::span<const PlayerInfluence> players,
@@ -136,7 +127,9 @@ std::int32_t EndstoneChunkBuildOrderPolicy::getPlayersPriority(std::span<const P
         const auto facing = _mm_add_ps(_mm_mul_ps(to_chunk_x, look_x), _mm_mul_ps(to_chunk_z, look_z));
         const auto horizontal_factor =
             blend(_mm_cmplt_ps(_mm_setzero_ps(), facing),
-                  _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, facing), _mm_set1_ps(0.75F)), _mm_set1_ps(0.25F)), one);
+                  _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, facing), _mm_set1_ps(1.0F - MinFacingFactor)),
+                             _mm_set1_ps(MinFacingFactor)),
+                  one);
         const auto factor = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, horizontal_factor), look_y_abs), horizontal_factor);
         const auto has_look = _mm_castsi128_ps(_mm_setr_epi32(-std::int32_t{p0.has_look}, -std::int32_t{p1.has_look},
                                                               -std::int32_t{p2.has_look}, -std::int32_t{p3.has_look}));
@@ -308,32 +301,23 @@ std::int32_t EndstoneChunkBuildOrderPolicy::getChunkRebuildPriority(const ChunkP
 
 std::uint32_t EndstoneChunkBuildOrderPolicy::registerForUpdates()
 {
-    std::scoped_lock lock(position_map_mutex_);
     return ++last_handle_;
 }
 
 void EndstoneChunkBuildOrderPolicy::unregisterForUpdates(std::uint32_t handle)
 {
-    std::scoped_lock lock(position_map_mutex_);
     position_map_.erase(handle);
 }
 
 void EndstoneChunkBuildOrderPolicy::setPlayerInfluence(std::uint32_t handle, const ChunkPos &player_position,
                                                        const Vec3 &player_movement_direction)
 {
-    std::scoped_lock lock(position_map_mutex_);
-    const auto &direction = player_movement_direction;
-    const auto length = std::sqrt(direction.lengthSquared());
-    const auto parameter = length < MinNormalizeLength
-                             ? Vec3(0.0F, 0.0F, 0.0F)
-                             : Vec3(direction.x / length, direction.y / length, direction.z / length);
-    position_map_[handle] = {player_position, parameter, HintType::Player};
+    position_map_[handle] = {player_position, player_movement_direction.normalized(), HintType::Player};
 }
 
 void EndstoneChunkBuildOrderPolicy::setTickingAreaInfluence(std::uint32_t handle, const ChunkPos &ticking_area_position,
                                                             int size_x, int size_z, bool is_circle, bool preload)
 {
-    std::scoped_lock lock(position_map_mutex_);
     const auto parameter = Vec3(static_cast<float>(size_x), preload ? 1.0F : 0.0F, static_cast<float>(size_z));
     position_map_[handle] = {ticking_area_position, parameter,
                              is_circle ? HintType::TickingAreaCircle : HintType::TickingAreaBox};
@@ -341,7 +325,6 @@ void EndstoneChunkBuildOrderPolicy::setTickingAreaInfluence(std::uint32_t handle
 
 void EndstoneChunkBuildOrderPolicy::updateInfluences()
 {
-    std::scoped_lock lock(position_map_mutex_);
     influences_updated_ = true;
 }
 
@@ -355,7 +338,6 @@ void EndstoneChunkBuildOrderPolicy::publishInfluences()
 
 void EndstoneChunkBuildOrderPolicy::publish()
 {
-    std::scoped_lock lock(position_map_mutex_);
     if (!influences_updated_) {
         return;
     }

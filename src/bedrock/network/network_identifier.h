@@ -22,7 +22,9 @@
 #include <sys/socket.h>
 #endif
 
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <string>
 
 #include "bedrock/bedrock.h"
@@ -31,6 +33,7 @@
 
 namespace RakNet {
 struct RakNetGUID {
+    static unsigned long ToUint32(const RakNetGUID &g);
     std::uint64_t g;
     std::uint16_t system_index;
 };
@@ -62,8 +65,14 @@ public:
     bool operator==(const NetworkIdentifier &other) const;
     bool operator!=(const NetworkIdentifier &other) const;
     [[nodiscard]] bool equalsTypeData(const NetworkIdentifier &other) const;
+    [[nodiscard]] std::size_t getHash() const;
 };
 static_assert(sizeof(NetworkIdentifier) == 176);
+
+template <>
+struct std::hash<NetworkIdentifier> {
+    std::size_t operator()(const NetworkIdentifier &id) const noexcept { return id.getHash(); }
+};
 
 struct NetworkIdentifierWithSubId {
     NetworkIdentifier id;

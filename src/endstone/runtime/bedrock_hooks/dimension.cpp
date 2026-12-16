@@ -36,9 +36,7 @@ std::vector<ActivePlayer> active_players;
 std::vector<ActivePlayer> &getActivePlayers(const Level &level)
 {
     const auto &users = level.getActiveUsers();
-    if (std::ranges::equal(users, active_players, [](const WeakEntityRef &user, const ActivePlayer &active) {
-            return user.weak_entity == active.user.weak_entity;
-        })) {
+    if (std::ranges::equal(users, active_players, {}, {}, &ActivePlayer::user)) {
         return active_players;
     }
     active_players.clear();

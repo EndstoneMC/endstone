@@ -389,8 +389,11 @@ class StorageAreaState;
 }  // namespace Core
 namespace ClientBlobCache {
 namespace Server {
+class ActiveTransfer;
 class ActiveTransfersManager;
-}
+class Blob {};
+class TransferBuilder;
+}  // namespace Server
 }  // namespace ClientBlobCache
 namespace SpawnCategory {
 enum Type : int32_t;

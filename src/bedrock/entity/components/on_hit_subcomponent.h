@@ -19,7 +19,7 @@
 
 class OnHitSubcomponent {
 public:
-    virtual ~OnHitSubcomponent() = 0;
+    virtual ~OnHitSubcomponent();
     virtual void initFromDefinition(const SharedTypes::Comprehensive::ProjectileOnHitSubcomponent &) = 0;
     virtual void writetoJSON(Json::Value &) const = 0;
     virtual void doOnHitEffect(Actor &, ProjectileComponent &) = 0;

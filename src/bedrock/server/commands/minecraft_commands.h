@@ -17,6 +17,9 @@
 #include <functional>
 #include <memory>
 #include <unordered_map>
+#include <utility>
+
+#include <gsl/util>
 
 #include "bedrock/bedrock.h"
 #include "bedrock/core/string/string_hash.h"
@@ -29,11 +32,6 @@
 class ILevel;
 class Minecraft;
 struct MinecraftCommandsArguments;
-
-namespace endstone::core {
-class EndstoneCommandMap;
-class MinecraftCommandWrapper;
-}  // namespace endstone::core
 
 class ICommandsContextProvider {
 public:
@@ -64,15 +62,29 @@ public:
     ENDSTONE_HOOK MCRESULT executeCommand(CommandContext &ctx, bool suppress_output) const;
     Command *compileCommand(HashedString const &command_str, CommandOrigin &origin, CurrentCmdVersion command_version,
                             std::function<void(const std::string &)> on_parser_error);
+    // Endstone begins
+    std::unique_ptr<Command> parseCommand(HashedString const &command_str, CommandOrigin &origin,
+                                          CurrentCmdVersion command_version,
+                                          std::function<void(const std::string &)> on_parser_error)
+    {
+        auto cached = compiled_command_map_.extract(command_str);
+        const auto restore = gsl::finally([&] {
+            if (cached) {
+                compiled_command_map_.insert(std::move(cached));
+            }
+        });
+        compileCommand(command_str, origin, command_version, std::move(on_parser_error));
+        auto compiled = compiled_command_map_.extract(command_str);
+        if (!compiled) {
+            return nullptr;
+        }
+        return std::move(compiled.mapped());
+    }
+    // Endstone ends
 
     static CommandOutputType getOutputType(const CommandOrigin &origin);
 
 private:
-    // Endstone begins
-    friend class endstone::core::EndstoneCommandMap;
-    friend class endstone::core::MinecraftCommandWrapper;
-    // Endstone ends
-
     ICommandsContextProvider &context_provider_;
     std::unique_ptr<CommandRegistry> registry_;
     std::unique_ptr<CommandOutputSender> output_sender_;
