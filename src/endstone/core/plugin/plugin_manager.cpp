@@ -549,8 +549,8 @@ void EndstonePluginManager::callEvent(Event &event)
     lock.unlock();
 
     for (const auto &handler : *handlers) {
-        auto &plugin = handler->getPlugin();
-        if (!plugin.isEnabled()) {
+        const auto plugin = handler->plugin_.get();
+        if (!plugin || !plugin->isEnabled()) {
             continue;
         }
 
@@ -559,17 +559,17 @@ void EndstonePluginManager::callEvent(Event &event)
         }
         catch (std::exception &e) {
             server_.getLogger().error("Could not pass event {} to plugin {}. {}", event.getEventName(),
-                                      plugin.getDescription().getFullName(), e.what());
+                                      plugin->getDescription().getFullName(), e.what());
         }
     }
 }
 
 void EndstonePluginManager::registerEvent(std::string event, std::function<void(Event &)> executor,
-                                          EventPriority priority, Plugin &plugin, bool ignore_cancelled)
+                                          EventPriority priority, const NotNull<Plugin> &plugin, bool ignore_cancelled)
 {
-    if (!plugin.isEnabled()) {
+    if (!plugin->isEnabled()) {
         server_.getLogger().error("Plugin {} attempted to register listener for event {} while not enabled.",
-                                  plugin.getDescription().getFullName(), event);
+                                  plugin->getDescription().getFullName(), event);
         return;
     }
 
@@ -581,7 +581,7 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
     }
     if (!registered) {
         server_.getLogger().error("Plugin {} failed to register listener for event {}: Handler type mismatch",
-                                  plugin.getDescription().getFullName(), event);
+                                  plugin->getDescription().getFullName(), event);
         return;
     }
 }

@@ -157,7 +157,7 @@ public:
      *     cancelled
      */
     virtual void registerEvent(std::string event, std::function<void(Event &)> executor, EventPriority priority,
-                               Plugin &plugin, bool ignore_cancelled) = 0;
+                               const NotNull<Plugin> &plugin, bool ignore_cancelled) = 0;
 
     /**
      * Gets a Permission from its fully qualified name

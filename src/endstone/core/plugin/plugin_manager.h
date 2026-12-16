@@ -64,8 +64,8 @@ public:
 
     /** Event system */
     void callEvent(Event &event) override;
-    void registerEvent(std::string event, std::function<void(Event &)> executor, EventPriority priority, Plugin &plugin,
-                       bool ignore_cancelled) override;
+    void registerEvent(std::string event, std::function<void(Event &)> executor, EventPriority priority,
+                       const NotNull<Plugin> &plugin, bool ignore_cancelled) override;
     [[nodiscard]] bool isEventRegistered(std::string_view event) const;
 
     template <typename EventType>

@@ -40,7 +40,8 @@ protected:
     }
 
     testing::NiceMock<MockServer> server_;
-    MockPlugin plugin_;
+    std::shared_ptr<MockPlugin> plugin_owner_ = std::make_shared<MockPlugin>();
+    MockPlugin &plugin_ = *plugin_owner_;
     EndstonePluginManager manager_{server_};
 };
 
