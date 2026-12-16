@@ -14,14 +14,23 @@
 
 #include "bedrock/core/threading/minecraft_worker_pool.h"
 
-#include "bedrock/symbol.h"
+#include "endstone/core/logger_factory.h"
 #include "endstone/runtime/hook.h"
 
-void MinecraftWorkerPool::createSingletons()
+Bedrock::NonOwnerPointer<WorkerPool> createWorkerPool(std::string_view name, Core::Profile::ThreadFrameType frame_type,
+                                                      const WorkerConfiguration &config,
+                                                      std::shared_ptr<Bedrock::WorkerPoolHandleInterface> &dest_handle)
 {
-    ENDSTONE_HOOK_CALL_ORIGINAL(&MinecraftWorkerPool::createSingletons);
-    auto &async = *BEDROCK_VAR(Bedrock::NonOwnerPointer<WorkerPool> *, "MinecraftWorkerPool::ASYNC");
-    if (async) {
-        async->min_backlog_duration_seconds_ = 0.0F;
+    auto pool = ENDSTONE_HOOK_CALL_ORIGINAL(&createWorkerPool, name, frame_type, config, dest_handle);
+    if (name != "Streaming Pool" || !pool) {
+        return pool;
     }
+    // Let any queued task wake an idle chunk generation worker, not only 50 ms of backlog per busy worker.
+    if (pool->min_backlog_duration_seconds_ != 0.05F) {
+        endstone::core::LoggerFactory::getLogger("Endstone")
+            .warning("Unexpected async worker pool, leaving its wake threshold unchanged.");
+        return pool;
+    }
+    pool->min_backlog_duration_seconds_ = 0.0F;
+    return pool;
 }

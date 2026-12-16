@@ -76,33 +76,18 @@ rip_relative = true
 rip_offset = 13
 
 [[signatures]]
-name = "?createSingletons@MinecraftWorkerPool@@SAXXZ"
+name = "?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z"
 relative = false
 extra = 0
-# 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0" (unique); of its two xrefs, the
-#    one stored beside the name's length 0xe and followed by `mov r8b, 1` and a call that builds the async pool is in
-#    this function
-# 2. the function starts at the .pdata entry holding that xref (RVA 0xd18710 in 1.26.70), with a once-flag test,
-#    `cmp byte [rip+X], 1`, right after the prologue, as on Linux
-# 3. confirm vs the Linux twin: the same once-flag test, the same ten pool builds and the same "Streaming Pool" call
-# function prologue (grown to unique)
-pattern = "41 56 56 57 53 48 81 EC 08 01 00 00 0F 29 B4 24 F0 00 00 00 80 3D ? ? ? ? 01 0F 85 ? ? ? ? E8"
-
-[[signatures]]
-name = "MinecraftWorkerPool::ASYNC"
-relative = false
-extra = 0
-# 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0" (unique); its xref in
-#    MinecraftWorkerPool::createSingletons builds the async pool: the name's length 0xe stored beside it, `mov r8b, 1`,
-#    call
-# 2. the call's result replaces the pool global: `xorps xmm6, xmm6`, `mov rsi, [global+8]`, `movaps [global], xmm6`;
-#    the entry is that rip-relative store (unique in the 1.26.70 exe)
-# 3. confirm vs the Linux twin: the same release of the old pool's control block, then the result moved into the global;
-#    the key is a plain `Class::member` data key
-# rip-relative store in MinecraftWorkerPool::createSingletons
-pattern = "48 C7 84 24 ? ? ? ? 0E 00 00 00 48 8D 05 ? ? ? ? 48 89 44 24 20 4C 8D 0D ? ? ? ? 48 8D 4C 24 ? 48 8D 94 24 ? ? ? ? 41 B0 01 E8 ? ? ? ? 0F 57 F6 48 8B 35 ? ? ? ? 0F 29 35 ? ? ? ?"
-rip_relative = true
-rip_offset = 65
+# 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0"; of its two xrefs, the one in
+#    MinecraftWorkerPool::createSingletons is followed by the call that builds the async pool (the name's length 0xe
+#    stored beside it, `mov r8b, 1`, then `call`); its target is this function, which has 10 direct callers, all in
+#    createSingletons
+# 2. confirm the body: it returns a null NonOwnerPointer through the hidden return pointer in rcx when the
+#    configuration's worker count at +0x20 is 0, else calls the WorkerPoolManager's createWorkerPool through vtable
+#    +0x10, moves the handle into the fifth argument and returns the handle's get() (vtable +0x8)
+# function prologue
+pattern = "41 57 41 56 56 57 53 48 81 EC 80 00 00 00 48 89 CE 41 83 79 20 00 0F 84 ? ? ? ? 44 89 C3 4C 8B B4 24 D0 00 00 00"
 
 [[signatures]]
 name = "?getI18n@@YAAEAVI18n@@XZ"

@@ -11,12 +11,12 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbols = {{
+    {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13730144},
     {"?getI18n@@YAAEAVI18n@@XZ", 8888080},
     {"BlockState::StateListNode::mHead", 234668800},
     {"EnchantmentRegistry::instanceMutable::me", 234698344},
     {"LevelChunkConstants::RANDVALUE", 234015328},
-    {"MinecraftWorkerPool::ASYNC", 234462080},
     // Actor
     {"?teleportTo@Actor@@UEAAXAEBVVec3@@_NHH1@Z", 24564352},
     // ActorFactory
@@ -91,8 +91,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 76> symbol
     {"?createPacket@MinecraftPackets@@SA?AV?$shared_ptr@VPacket@@@std@@W4MinecraftPacketIds@@@Z", 19673584},
     // MinecraftServiceKeyManager
     {"?tryGetKey@MinecraftServiceKeyManager@@QEBA?AV?$optional@VWebKey@@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z", 29915984},
-    // MinecraftWorkerPool
-    {"?createSingletons@MinecraftWorkerPool@@SAXXZ", 13731600},
     // Mob
     {"?knockback@Mob@@UEAAXPEAVActor@@MMMAEBUKnockbackParameters@@@Z", 42638544},
     // NetherNet::LanThreadManager
