@@ -192,7 +192,7 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
                     continue;
                 }
                 if (!isValidStunServer(uri)) {
-                    getLogger().error("Ignoring STUN server '{}': expected [stun:]host[:port].", uri);
+                    EndstoneServer::getLogger().error("Ignoring STUN server '{}': expected [stun:]host[:port].", uri);
                     continue;
                 }
                 stun_servers_.push_back(std::move(uri));
