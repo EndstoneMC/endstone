@@ -48,7 +48,6 @@ consteval std::size_t get_symbol(const std::string_view symbol)
     throw "symbol not found";
 }
 
-namespace mangling {
 constexpr std::vector<std::string_view> split_qualified_name(std::string_view name)
 {
     std::vector<std::string_view> parts;
@@ -124,16 +123,15 @@ constexpr bool msvc_matches(std::string_view key, std::string_view fragment)
 {
     return key.starts_with(fragment);
 }
-}  // namespace mangling
 
 consteval std::string_view find_symbol(const std::string_view name)
 {
 #ifdef _WIN32
-    const auto fragment = mangling::msvc_fragment(name);
-    constexpr auto matches = mangling::msvc_matches;
+    const auto fragment = msvc_fragment(name);
+    constexpr auto matches = msvc_matches;
 #else
-    const auto fragment = mangling::itanium_fragment(name);
-    constexpr auto matches = mangling::itanium_matches;
+    const auto fragment = itanium_fragment(name);
+    constexpr auto matches = itanium_matches;
 #endif
     std::string_view found;
     for (const auto &[key, value] : symbols) {
