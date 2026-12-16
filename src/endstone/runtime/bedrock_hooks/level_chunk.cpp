@@ -125,8 +125,11 @@ void warmRandomTicks(const LevelChunk &chunk)
     }
 
     for (std::size_t k = 0; k < n; ++k) {
-        if (samples[k].sub_chunk) {
+        if (samples[k].sub_chunk && samples[k].sub_chunk->blocks_read_ptr_[0]) {
             _mm_prefetch(reinterpret_cast<const char *>(samples[k].sub_chunk->blocks_read_ptr_[0]), _MM_HINT_T0);
+        }
+        else {
+            samples[k].sub_chunk = nullptr;
         }
     }
 
