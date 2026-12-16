@@ -493,13 +493,12 @@ void EndstonePluginManager::disablePlugin(Plugin &plugin)
         plugin.getPluginLoader().disablePlugin(plugin);
         server_.getScheduler().cancelTasks(plugin);
         server_.getServiceManager().unregisterAll(plugin);
-        std::vector<EventHandler> removed;
+        std::vector<std::shared_ptr<EventHandler>> removed;
         {
             std::shared_lock lock(event_handlers_mtx_);
             for (auto &[name, handler] : event_handlers_) {
                 auto handlers = handler.unregister(plugin);
-                removed.insert(removed.end(), std::make_move_iterator(handlers.begin()),
-                               std::make_move_iterator(handlers.end()));
+                removed.insert(removed.end(), handlers.begin(), handlers.end());
             }
         }
     }
@@ -557,13 +556,13 @@ void EndstonePluginManager::callEvent(Event &event)
     lock.unlock();
 
     for (const auto &handler : *handlers) {
-        auto &plugin = handler.getPlugin();
+        auto &plugin = handler->getPlugin();
         if (!plugin.isEnabled()) {
             continue;
         }
 
         try {
-            handler.callEvent(event);
+            handler->callEvent(event);
         }
         catch (std::exception &e) {
             server_.getLogger().error("Could not pass event {} to plugin {}. {}", event.getEventName(),
@@ -581,11 +580,11 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
         return;
     }
 
-    EventHandler handler{event, std::move(executor), priority, plugin, ignore_cancelled};
+    const auto handler = std::make_shared<EventHandler>(event, std::move(executor), priority, plugin, ignore_cancelled);
     bool registered;
     {
         std::unique_lock lock(event_handlers_mtx_);
-        registered = event_handlers_.emplace(event, event).first->second.registerHandler(std::move(handler));
+        registered = event_handlers_.emplace(event, event).first->second.registerHandler(handler);
     }
     if (!registered) {
         server_.getLogger().error("Plugin {} failed to register listener for event {}: Handler type mismatch",

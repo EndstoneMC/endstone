@@ -30,6 +30,7 @@
 #include "bedrock/world/waypoint_group.h"
 
 class ServerWaypointGroup : public WaypointGroup {
+public:  // Endstone: private -> public
     enum class Action : std::uint8_t {
         None = 0,
         Add = 1,

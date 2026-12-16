@@ -18,10 +18,11 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <cstdlib>
 #include <functional>
-#include <variant>
+#include <span>
 
 #include "bedrock/symbol.h"
 #include "bedrock/world/level/block/bedrock_block_names.h"
@@ -31,90 +32,112 @@
 #include "endstone/runtime/hook.h"
 
 namespace {
-constexpr std::uint32_t MaxWarmedSamples = 256;
+constexpr std::size_t MaxWarmedSamples = 256;
 
-const Block *getAir(const ILevel &level)
+struct RandomTickSample {
+    const SubChunk *sub_chunk;
+    std::uint16_t index;
+};
+
+std::uint32_t nextRandomTickValue(std::uint32_t value)
 {
-    static const Block *air = [&level] {
-        const Block *result = nullptr;
-        level.getBlockTypeRegistry()->forEachBlockType([&result](const BlockType &block_type) {
-            if (block_type.getName() == BedrockBlockNames::Air) {
-                result = &block_type.getDefaultState();
-            }
-            return result == nullptr;
-        });
-        return result;
-    }();
+    return value * 3 + 0x3C6EF35F;
+}
+
+ChunkBlockPos getRandomTickPos(std::uint32_t value, std::int16_t height)
+{
+    const auto shifted = std::abs(static_cast<long>(value) >> 2);  // NOLINT(*-runtime-int)
+    return {
+        static_cast<std::uint8_t>(shifted & 15),
+        static_cast<std::uint8_t>((shifted >> 8) & 15),
+        static_cast<std::uint16_t>(static_cast<std::int16_t>(shifted >> 16) % height),
+    };
+}
+
+std::uint32_t predictRandomTickSamples(const LevelChunk &chunk, std::uint32_t value, int speed, const Block &air,
+                                       std::span<RandomTickSample> out)
+{
+    const auto sub_chunks = chunk.getAllSubChunks();
+    auto top = static_cast<std::int16_t>(sub_chunks.size() - 1);
+    for (; top >= 0; --top) {
+        if (!sub_chunks[top].isPaletteUniform(air)) {
+            break;
+        }
+    }
+    const auto count = static_cast<int>(static_cast<float>(top + 1) * 2.5F) * speed;
+    if (count <= 0) {
+        return 0;
+    }
+    const auto height = static_cast<std::int16_t>(16 * (top + 1));
+    const auto n = std::min(static_cast<std::size_t>(count), out.size());
+    for (std::size_t i = 0; i < n; ++i) {
+        value = nextRandomTickValue(value);
+        const auto pos = getRandomTickPos(value, height);
+        const auto sub_chunk = static_cast<std::size_t>(pos.y >> 4);
+        out[i].sub_chunk = sub_chunk < sub_chunks.size() ? &sub_chunks[sub_chunk] : nullptr;
+        out[i].index = static_cast<std::uint16_t>((pos.x << 8) | (pos.z << 4) | (pos.y & 15));
+    }
+    return static_cast<std::uint32_t>(count);
+}
+
+std::atomic<std::uint32_t> &getRandValue()
+{
+    static auto *value = BEDROCK_VAR(std::atomic<std::uint32_t> *, "LevelChunkConstants::RANDVALUE");
+    return *value;
+}
+
+const Block *findAir(const BlockTypeRegistry &registry)
+{
+    const Block *result = nullptr;
+    registry.forEachBlockType([&result](const BlockType &block_type) {
+        if (block_type.getName() == BedrockBlockNames::Air) {
+            result = &block_type.getDefaultState();
+        }
+        return result == nullptr;
+    });
+    return result;
+}
+
+const Block *getAir(const BlockTypeRegistry &registry)
+{
+    static const Block *air = findAir(registry);
     return air;
 }
 
 void warmRandomTicks(const LevelChunk &chunk)
 {
-    static const auto *seed_global = BEDROCK_VAR(const std::uint32_t *, "LevelChunkConstants::RANDVALUE");
-
     auto &level = chunk.getLevel();
-    const auto *rule = level.getGameRules().getRule(GameRuleId(GameRules::RANDOM_TICK_SPEED));
-    const auto *speed = rule ? std::get_if<int>(&rule->getValue()) : nullptr;
-    const auto *air = getAir(level);
-    if (!speed || *speed <= 0 || !air) {
+    const auto speed = level.getGameRules().getInt(GameRuleId(GameRules::RANDOM_TICK_SPEED));
+    const auto *air = getAir(*level.getBlockTypeRegistry());
+    if (!air) {
         return;
     }
 
-    const auto sub_chunks = chunk.getAllSubChunks();
-    int top = -1;
-    for (auto i = static_cast<int>(sub_chunks.size()) - 1; i >= 0; --i) {
-        const auto *standard = sub_chunks[i].blocks_read_ptr_[0];
-        if (!standard) {
-            return;
-        }
-        const auto *extra = sub_chunks[i].blocks_read_ptr_[1];
-        if (!standard->isPaletteUniform(*air) || (extra && !extra->isPaletteUniform(*air))) {
-            top = i;
-            break;
+    const auto value = getRandValue().load(std::memory_order_relaxed);
+    std::array<RandomTickSample, MaxWarmedSamples> samples;
+    const auto n = std::min<std::size_t>(predictRandomTickSamples(chunk, value, speed, *air, samples), samples.size());
+
+    for (std::size_t k = 0; k < n; ++k) {
+        if (samples[k].sub_chunk) {
+            _mm_prefetch(reinterpret_cast<const char *>(&samples[k].sub_chunk->blocks_read_ptr_[0]), _MM_HINT_T0);
         }
     }
-    if (top < 0) {
-        return;
-    }
 
-    const auto count = static_cast<std::uint32_t>(static_cast<int>(static_cast<float>(top + 1) * 2.5F));
-    const auto total = std::min(count * static_cast<std::uint32_t>(*speed), MaxWarmedSamples);
-    const auto height = (top + 1) * 16;
-
-    std::array<const SubChunk *, MaxWarmedSamples> records;
-    std::array<std::uint16_t, MaxWarmedSamples> indices;
-    std::uint32_t n = 0;
-    auto seed = *seed_global;
-    for (std::uint32_t i = 0; i < total; ++i) {
-        seed = seed * 3 + 0x3C6EF35F;
-        // long is 32-bit on Windows, 64-bit on Linux
-        const auto value = std::abs(static_cast<long>(seed) >> 2);  // NOLINT(*-runtime-int)
-        const auto x = value & 15;
-        const auto z = (value >> 8) & 15;
-        const auto y = static_cast<std::uint32_t>(static_cast<int>((value >> 16) & 0xFFFF) % height);
-        if ((y >> 4) >= sub_chunks.size()) {
-            continue;
+    for (std::size_t k = 0; k < n; ++k) {
+        if (samples[k].sub_chunk && samples[k].sub_chunk->blocks_read_ptr_[0]) {
+            _mm_prefetch(reinterpret_cast<const char *>(samples[k].sub_chunk->blocks_read_ptr_[0]), _MM_HINT_T0);
         }
-        records[n] = &sub_chunks[y >> 4];
-        indices[n] = static_cast<std::uint16_t>((x << 8) | (z << 4) | (y & 15));
-        _mm_prefetch(reinterpret_cast<const char *>(&records[n]->blocks_read_ptr_[0]), _MM_HINT_T0);
-        ++n;
-    }
-
-    std::array<const SubChunkBlockStorage *, MaxWarmedSamples> storages;
-    for (std::uint32_t k = 0; k < n; ++k) {
-        storages[k] = records[k]->blocks_read_ptr_[0];
-        if (storages[k]) {
-            _mm_prefetch(reinterpret_cast<const char *>(storages[k]), _MM_HINT_T0);
+        else {
+            samples[k].sub_chunk = nullptr;
         }
     }
 
     std::array<const Block *, MaxWarmedSamples> blocks;
-    for (std::uint32_t k = 0; k < n; ++k) {
-        blocks[k] = storages[k] ? &storages[k]->getElement(indices[k]) : nullptr;
+    for (std::size_t k = 0; k < n; ++k) {
+        blocks[k] = samples[k].sub_chunk ? &samples[k].sub_chunk->getBlock(samples[k].index) : nullptr;
     }
 
-    for (std::uint32_t k = 0; k < n; ++k) {
+    for (std::size_t k = 0; k < n; ++k) {
         if (blocks[k]) {
             _mm_prefetch(reinterpret_cast<const char *>(&blocks[k]->getBlockType().getEventManager()), _MM_HINT_T0);
         }
@@ -124,7 +147,6 @@ void warmRandomTicks(const LevelChunk &chunk)
 
 void LevelChunk::tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback)
 {
-    // Vanilla runs the random-tick loop shortly after the spawner, so warm the lines it is about to read.
     ENDSTONE_HOOK_CALL_ORIGINAL(&LevelChunk::tickImpl, this, tick_region, tick,
                                 std::function<void()>([this, &spawner_callback] {
                                     if (spawner_callback) {

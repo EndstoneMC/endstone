@@ -1,4 +1,4 @@
-version = "1.26.70"
+version = "1.26.71"
 platform = "linux"
 executable = "bedrock_server"
 filename = "bedrock_server"
@@ -19,22 +19,22 @@ rip_relative = true
 rip_offset = 3
 
 [[signatures]]
-name = "_ZN21ChunkBuildOrderPolicy16updateInfluencesEv"
+name = "_ZN9Dimension28_createChunkBuildOrderPolicyEv"
 relative = false
 extra = 0
 # 1. find bytes "41 20 74 61 73 6B 20 67 72 6F 75 70 20 66 6F 72 20 4C 65 76 65 6C 43 68 75 6E 6B 20 67 65 6E 65 72
-#    61 74 69 6F 6E 00" = "A task group for LevelChunk generation\0" (one copy, one xref by a whole-.text rip-ref scan)
-# 2. the function holding that xref (~0x146f bytes on 1.26.70) leas exactly one 8-slot vtable address point, from the
-#    inlined ChunkBuildOrderPolicy ctor; 1.26.70 has no RTTI, so its header is a zero offset_to_top and a null typeinfo
-# 3. updateInfluences is slot 7 (+0x38): D1, D0, getChunkRebuildPriority, registerForUpdates,
-#    unregisterForUpdates, setPlayerInfluence, setTickingAreaInfluence, updateInfluences
-# 4. confirm the body: copies the influence map (singly-linked list from this+0x18) into a fresh vector of
-#    24-byte entries, then swaps it in under a SpinLock that yields after 3000 spins
-# 5. confirm vs 1.26.65: the same vtable is reached from the RTTI name "21ChunkBuildOrderPolicy\0"
-# 6. identity: the 1.26.70 .symtab symbol `_ZN21ChunkBuildOrderPolicy16updateInfluencesEv` is at 0xcc440b0 (st_size
-#    0x1ff)
-# function prologue
-pattern = "41 57 41 56 41 55 41 54 53 48 83 EC 40 48 89 FB 0F 57 C0 0F 29 04 24 48 C7 44 24 10 00 00 00 00 4C 8B 7F 18"
+#    61 74 69 6F 6E 00" = "A task group for LevelChunk generation\0" (one copy, one xref by a whole-.text rip-ref scan);
+#    the function holding it is Dimension::Dimension
+# 2. Dimension::Dimension leas the 8-slot ChunkBuildOrderPolicy vtable address point from the inlined policy ctor: D1,
+#    D0, getChunkRebuildPriority, registerForUpdates, unregisterForUpdates, setPlayerInfluence,
+#    setTickingAreaInfluence, updateInfluences
+# 3. four functions lea that address point on 1.26.70: Dimension::Dimension, D1, D0 and this factory, which allocates
+#    0x68 bytes through the allocator vtable +0x10, stores the vtable, zeroes the map (max_load_factor 1.0f at +0x28),
+#    the SpinLock at +0x30 and the vector at +0x48, and returns the policy through the hidden return pointer
+# 4. confirm: it is slot 49 (+0x188) of five Dimension vtables (the R_X86_64_RELATIVE relocs whose addend is it) and
+#    has no direct caller
+# function prologue (grown to unique)
+pattern = "41 56 53 50 48 89 FB 48 8B 05 ? ? ? ? 48 8D 3D ? ? ? ? BE 68 00 00 00 FF 50 10 48 85 C0 74 ? 48 8D 0D ? ? ? ? 48 89 08 0F 57 C0 0F 11 40 08 0F 11 40 18 C7 40 28 00 00 80 3F"
 
 [[signatures]]
 name = "_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE"
@@ -55,6 +55,33 @@ extra = -331
 #    0xcc4ccd0 (st_size 0x299)
 # tryGetFromEntity call and DimensionTypeComponent lookup, 0x14b bytes in
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
+
+[[signatures]]
+name = "_ZN11ChunkSource34checkAndLaunchChunkGenerationTasksEb"
+relative = false
+extra = 0
+# 1. find bytes "43 68 75 6E 6B 20 53 74 72 75 63 74 75 72 65 20 50 50 00" = "Chunk Structure PP\0"; the function that leas it
+#    together with "Chunk Gen", "Chunk PP", "Chunk CFRD" and "Chunk Relight" (the five inlined launch steps) is this one
+# 2. confirm the body: it returns at once when the byte at this+0x48 is set, reads the in-flight count at +0xc8 of the
+#    LevelChunkBuilderData at this+0x40 against twice the async pool's worker count, scores the ready set through the
+#    dimension's build order policy (vtable +0x10) and calls the ChunkReadyForProcessingElement introsort
+# 3. identity: 1.26.70 0xcd0b180 (1.26.60 named database: 0xcfdc9f0); callers are Dimension::tick, the five task
+#    lambdas and the createEmptyView generate callback
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC E8 02 00 00 89 74 24 24 0F B6 47 48 84 C0 0F 85 ? ? ? ? 49 89 FD 48 8B 47 28"
+
+[[signatures]]
+name = "_ZN21LevelChunkBuilderData25enqueueChunkForProcessingERK8ChunkPos10ChunkState"
+relative = false
+extra = 0
+# 1. start from checkAndLaunchChunkGenerationTasks (entry above): it drains the 16-byte (ChunkPos, ChunkState) vector at
+#    +0x58 of the LevelChunkBuilderData under the SpinLock at +0x40
+# 2. this is the only function that appends to that vector: it takes the SpinLock at +0x40, pushes the pair, then
+#    `lock inc dword [rbx+0xcc]`; its callers are ChunkSource::getOrLoadChunk, ChunkSource::_checkForUnblockingChunks
+#    and four of the task lambdas
+# 3. identity: 1.26.70 0xcd0eb00 (1.26.60 named database: 0xcfe03c0)
+# function prologue
+pattern = "55 41 57 41 56 53 48 83 EC 38 89 D5 49 89 F7 48 89 FB 40 88 6C 24 0F E8 ? ? ? ? 49 89 C6 48 8B 43 40 F0 4C 0F B1 73 50"
 
 [[signatures]]
 name = "EnchantmentRegistry::instanceMutable::me"
@@ -112,6 +139,36 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 94 24 ? ? ? ? 48 89 34 24 80 7F"
 
 [[signatures]]
+name = "_ZN21NetworkChunkPublisher16sendQueuedChunksEv"
+relative = false
+extra = 0
+# 1. find bytes "28 00 00 00 14 00 00 00 08 00 00 00" = the u32 table {40, 20, 8}, the per-tick chunk budget by
+#    NetworkPeer::NetworkLoad (one copy in .rodata at 0x10a9ab8 on 1.26.70, one rip xref at 0x9bf1980); the function
+#    holding the xref is sendQueuedChunks
+# 2. confirm the body: indexes the table by the peer's getNetworkStatus load (peer vtable +0x18), divides by
+#    ILevel::getActivePlayerCount (vtable +0x6f0) with a floor of 1, then calls _sendQueuedChunk in two loops
+# 3. its one caller is ServerPlayer::preReplicationTick, right after the _updateChunkPublisherView call through
+#    ServerPlayer vtable +0x7c0
+# 4. identity: 1.26.60 inlines it into ServerPlayer::preReplicationTick (0xa14a7e0), whose
+#    `__introsort<..., NetworkChunkPublisher::sendQueuedChunks()::$_0 ...>` (0xa156980) keeps the name; 1.26.70 calls
+#    the same body out of line
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 83 BF ? ? ? ? ? 0F 84 ? ? ? ? 49 89 FE 48 8B 7F ? 48 8B 07"
+
+[[signatures]]
+name = "_ZN21NetworkChunkPublisher16_sendQueuedChunkERK25ChunkPositionAndDimensionPN15ClientBlobCache6Server15TransferBuilderE"
+relative = false
+extra = 0
+# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); it makes two direct calls to this function, one
+#    per loop, with the transfer builder or null in rdx (0x9bf1a86 and 0x9bf1b2c on 1.26.70)
+# 2. confirm the body: source_->getExistingChunk (vtable +0x20), then the ticking-started byte == 1 and the state byte
+#    == 11 (ChunkState::Loaded) before it serializes the chunk
+# 3. identity: the 1.26.60 named database has `NetworkChunkPublisher::_sendQueuedChunk` at 0xa11bcd0 with the same
+#    two byte tests
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F7 48 8B B7 ? ? ? ? 48 85 F6"
+
+[[signatures]]
 name = "_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE"
 relative = false
 extra = 0
@@ -133,18 +190,6 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 68 48 89 54 24 ? 4C 8B 26"
 
 [[signatures]]
-name = "_ZN17PlayerTickManager23processPlayerNetworkingERK4Tick"
-relative = false
-extra = 0
-# 1. NonOwnerPointer assert strings are gone in 1.26.60; the wrapper is inlined into Level::_subTick ("Level -
-#    subtick"): the else-branch `mov rdi,r12; mov rsi,rax; call` is this function
-# 2. confirm: four calls alternating two helpers of 218/512 B
-# 3. identity: the 1.26.70 .symtab symbol `_ZN17PlayerTickManager23processPlayerNetworkingERK4Tick` is at 0xcae6d00
-#    (st_size 0x2dc)
-# function prologue
-pattern = "41 57 41 56 53 48 81 EC ? ? ? ? 48 89 F3 49 89 FE 48 8B 07 48 85 C0"
-
-[[signatures]]
 name = "_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f"
 relative = false
 extra = 0
@@ -163,24 +208,6 @@ extra = 0
 pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
 
 [[signatures]]
-name = "_ZN14ServerWaypoint6updateERK6Player"
-relative = false
-extra = 0
-# 1. find bytes "74 65 78 74 75 72 65 73 2F 75 69 2F 6C 6F 63 61 74 6F 72 5F 62 61 72 5F 64 6F 74 5F 30 00" =
-#    "textures/ui/locator_bar_dot_0\0" (one copy, two xrefs by a whole-.text rip-ref scan); the
-#    ~0x10e8-byte function holding one is VanillaWaypointManager::update
-# 2. it leas three 12-slot vtable address points in turn (the inlined player waypoint ctor); no RTTI in 1.26.70
-# 3. update is slot 9 (+0x48) of the first; slot 9 of the other two is a ~0xa74-byte override whose tail jump to this
-#    function is its only direct caller
-# 4. confirm the body: it walks the texture vector at this+0x60 in 0x30-byte steps comparing cvtsi2ss bounds with
-#    the viewer distance, then calls the virtual at +0x58 (calculateIsVisible)
-# 5. confirm vs 1.26.65: the three vtables carry the RTTI names "14ServerWaypoint", "20ServerEntityWaypoint" and
-#    "20ServerPlayerWaypoint"
-# 6. identity: the 1.26.70 .symtab symbol `_ZN14ServerWaypoint6updateERK6Player` is at 0xaed6460 (st_size 0x30e)
-# function prologue
-pattern = "55 41 57 41 56 41 54 53 48 83 EC 60 49 89 F6 48 89 FB 4C 8B 67 60 48 8B 47 68"
-
-[[signatures]]
 name = "_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb"
 relative = false
 extra = 0
@@ -197,6 +224,19 @@ extra = 0
 #    0xbd5e580 (st_size 0x10e8)
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F5 48 89 FD 38 4F ?"
+
+[[signatures]]
+name = "_Z16createWorkerPoolNSt3__117basic_string_viewIcNS_11char_traitsIcEEEEN4Core7Profile15ThreadFrameTypeERK19WorkerConfigurationRNS_10shared_ptrIN7Bedrock25WorkerPoolHandleInterfaceEEE"
+relative = false
+extra = 0
+# 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0"; of its two xrefs, the one in
+#    MinecraftWorkerPool::createSingletons is followed by the call that builds the async pool (`mov edx, 0xe`,
+#    `mov ecx, 1`, then `call`); its target is this function, which has 10 direct callers, all in createSingletons
+# 2. confirm the body: it returns a null NonOwnerPointer through the hidden return pointer when the configuration's
+#    worker count at +0x1c is 0, else calls the WorkerPoolManager's createWorkerPool through vtable +0x18, moves the
+#    handle into the last argument and returns the handle's get() (vtable +0x10)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 48 48 89 FB 41 83 78 1C 00 0F 84 ? ? ? ? 4D 89 CE 49 89 D7 49 89 F4"
 
 [[signatures]]
 name = "_Z7getI18nv"
@@ -834,22 +874,6 @@ extra = 0
 #    (st_size 0xc80)
 # function prologue
 pattern = "53 48 89 FB 81 FE ? ? ? ? 77 ?"
-
-[[signatures]]
-name = "MinecraftWorkerPool::ASYNC"
-relative = false
-extra = -16
-# 1. find "Streaming Pool\0"; its xref is in MinecraftWorkerPool::createSingletons, which moves the first
-#    createWorkerPool result into this global (a Bedrock::NonOwnerPointer<WorkerPool>; the raw WorkerPool* sits
-#    at +0x10)
-# 2. take the read of that pointer in ChunkSource::checkAndLaunchChunkGenerationTasks, where the async pool's
-#    worker count (end - begin of the workers vector at +0x20/+0x28) sets the 2n / 6n task caps
-# 3. resolve the rip-relative load and subtract 16 to reach the NonOwnerPointer itself
-# 4. identity: the 1.26.70 .symtab symbol `_ZN19MinecraftWorkerPool5ASYNCE` is at 0xffef6b0, st_size 0x18, the
-#    resolved entry after the -16; the key is a plain `Class::member` data key
-pattern = "48 8B 05 ? ? ? ? 48 8B 48 28 48 2B 48 20 48 C1 E9 03 01 C9"
-rip_relative = true
-rip_offset = 3
 
 [[signatures]]
 name = "_ZN3Mob9knockbackEP5ActorfffRK19KnockbackParameters"

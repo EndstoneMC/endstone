@@ -39,15 +39,15 @@ using AttributeMessageType = int64_t;
 
 // Classes
 class _TickPtr;  // NOLINT
-class ActionQueue;
+class ActionQueue {};
 class Actor;
 class ActorAnimationControllerGroup;
 class ActorAnimationGroup;
 struct ActorBlockSyncMessage;
 struct ActorChunkTransferEntry;
 class ActorDefinition;
-class ActorDefinitionDescriptor;
-class ActorDefinitionDiffList;
+class ActorDefinitionDescriptor {};
+class ActorDefinitionDiffList {};
 class ActorDefinitionGroup;
 class ActorDimensionTransferManager;
 class ActorEventBroadcaster;
@@ -97,6 +97,7 @@ class ChangeDimensionPacket;
 class ChestBlockActor;
 class ChunkGenerationManager;
 class ChunkKey;
+class ChunkSource;
 class ChunkTickOffsetManager;
 class ChunkTickRangeManager;
 class ChunkViewSource;
@@ -114,6 +115,7 @@ class CraftingContainer;
 class CraftingContext;
 class DataLoadHelper;
 struct DeathTickingComponent;
+class Dimension;
 class DimensionBrightnessRamp;
 class DimensionConversionData;
 class DisplayActorManager;
@@ -205,7 +207,7 @@ struct MobAnimationComponent;
 struct MobHurtTimeComponent;
 struct MobWalkAnimationComponent;
 class MolangPackSettingsCache;
-class MolangVariable;
+class MolangVariable {};
 struct MoveInputComponent;
 class NavigationComponent;
 class NetworkChunkPublisher;
@@ -340,6 +342,7 @@ enum class ItemTransformType : unsigned int;
 enum class LevelChunkFormat : char;
 enum class NewInteractionModel : int;
 enum class PlatformType : int;
+enum class PotionType : int;
 enum class RedstoneLogicExecutionFlags : std::uint8_t;
 enum class ShowStoreOfferRedirectType : unsigned char;
 
@@ -356,6 +359,7 @@ class AutomationClient;
 }
 namespace Bedrock {
 class ActivationArguments;
+class WorkerPoolHandleInterface;
 namespace LevelDb {
 class ProfilingStatistics;
 }
@@ -383,8 +387,11 @@ class StorageAreaState;
 }  // namespace Core
 namespace ClientBlobCache {
 namespace Server {
+class ActiveTransfer;
 class ActiveTransfersManager;
-}
+class Blob {};
+class TransferBuilder;
+}  // namespace Server
 }  // namespace ClientBlobCache
 namespace SpawnCategory {
 enum Type : int32_t;
@@ -480,6 +487,8 @@ public:
 // Template Classes
 template <typename Type, typename... Args>
 class Factory;
+template <typename T>
+class LevelChunkGridAreaElement;
 template <typename Type, typename... Args>
 class OwnerPtrFactory;
 template <typename T>

@@ -1,4 +1,4 @@
-version = "1.26.70"
+version = "1.26.71"
 platform = "windows"
 executable = "bedrock_server.exe"
 filename = "bedrock_server"
@@ -23,18 +23,21 @@ rip_relative = true
 rip_offset = 3
 
 [[signatures]]
-name = "?updateInfluences@ChunkBuildOrderPolicy@@UEAAXXZ"
+name = "?_createChunkBuildOrderPolicy@Dimension@@EEAA?AV?$unique_ptr@VChunkBuildOrderPolicyBase@@U?$default_delete@VChunkBuildOrderPolicyBase@@@std@@@std@@XZ"
 relative = false
 extra = 0
-# 1. _updateChunkPublisherView@ServerPlayer calls vtable +0x20 then +0x30 on the policy at
-#    [[ChunkViewSource+0x28]+0x3b0]. Its vtable is the one lea'd by exactly three functions: the Dimension ctor,
-#    Dimension::_createChunkBuildOrderPolicy and ~ChunkBuildOrderPolicy. updateInfluences is slot 6 (+0x30)
-# 2. confirm the body: copies the influence map into a fresh vector of 24-byte entries, then swaps it in under
-#    a SpinLock (`mov ecx, 0xbb8` spins, then _Thrd_yield) and frees the old vector
-# 3. identity: the 1.26.70 PDB has no public for it (a public in the 1.26.60 PDB); its function symbol
-#    `ChunkBuildOrderPolicy::updateInfluences` is at RVA 0x1e4bb70 with the parameter list of the name
+# 1. find bytes "41 20 74 61 73 6B 20 67 72 6F 75 70 20 66 6F 72 20 4C 65 76 65 6C 43 68 75 6E 6B 20 67 65 6E 65 72
+#    61 74 69 6F 6E 00" = "A task group for LevelChunk generation\0" (one copy, one xref); the function holding it is
+#    Dimension::Dimension
+# 2. Dimension::Dimension leas the 7-slot ChunkBuildOrderPolicy vftable from the inlined policy ctor: the scalar
+#    deleting destructor, getChunkRebuildPriority, registerForUpdates, unregisterForUpdates, setPlayerInfluence,
+#    setTickingAreaInfluence, updateInfluences
+# 3. three functions lea that vftable on 1.26.70: Dimension::Dimension, the scalar deleting destructor and this
+#    factory, which allocates 0x80 bytes through the allocator vtable +0x8, stores the vftable, builds the map, the
+#    SpinLock at +0x48 and the vector at +0x60, and returns the policy through the hidden return pointer in rdx
+# 4. confirm: it is slot 42 (+0x150) of four Dimension vftables and slot 46 (+0x170) of one, and has no direct caller
 # function prologue
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 68 48 8D 6C 24 60 48 C7 45 00 FE FF FF FF 48 89 CE 0F 57 C0 0F 29 45 E0 48 C7 45 F0 00 00 00 00"
+pattern = "55 56 57 48 83 EC 40 48 8D 6C 24 40 48 C7 45 F8 FE FF FF FF 48 89 D6 48 8B 0D ? ? ? ? 48 8B 01 48 8B 40 08 BA 80 00 00 00"
 
 [[signatures]]
 name = "?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z"
@@ -50,6 +53,31 @@ extra = 0
 #    `?forEachPlayer@Dimension@@UEBAXV?$function_ref@$$A6A_NAEAVPlayer@@@Z$$A6A_N0@Z@brstd@@@Z` is at RVA 0x1e56d70
 # function prologue
 pattern = "41 57 41 56 41 54 56 57 53 48 83 EC 48 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 89 ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15 ? ? ? ? 48 8B 18 4C 8B 60 ? 4C 39 E3 74 ? 4C 8D 74 24 ? EB ? 0F 1F 40 ? 48 83 C3 18 4C 39 E3 74 ? 4C 89 F1 48 89 DA E8 ? ? ? ? 80 7C 24 ? 00 74 ? 4C 89 F1 31 D2"
+
+[[signatures]]
+name = "?checkAndLaunchChunkGenerationTasks@ChunkSource@@QEAAX_N@Z"
+relative = false
+extra = 0
+# 1. find bytes "43 68 75 6E 6B 20 53 74 72 75 63 74 75 72 65 20 50 50 00" = "Chunk Structure PP\0"; the function that leas it
+#    together with "Chunk Gen", "Chunk PP", "Chunk CFRD" and "Chunk Relight" (the five inlined launch steps) is this one
+# 2. confirm the body: it returns at once when bit 0 of the byte at this+0x48 is set, reads the in-flight count at
+#    +0xf8 of the LevelChunkBuilderData at this+0x40, takes the ready-set SpinLock at +0x88 and the spawn SpinLock at
+#    +0x100
+# 3. identity: 1.26.70 RVA 0x1c2f670
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC 38 03 00 00 48 8D AC 24 80 00 00 00 44 0F 29 8D A0 02 00 00 44 0F 29 85 90 02 00 00 66 0F 7F BD 80 02 00 00 0F 29 B5 70 02 00 00 48 C7 85 68 02 00 00 FE FF FF FF 88 95 67 02 00 00 0F B6 41 48 A8 01"
+
+[[signatures]]
+name = "?enqueueChunkForProcessing@LevelChunkBuilderData@@QEAAXAEBVChunkPos@@W4ChunkState@@@Z"
+relative = false
+extra = 0
+# 1. start from checkAndLaunchChunkGenerationTasks (entry above): it drains the 16-byte (ChunkPos, ChunkState) vector at
+#    +0x70 of the LevelChunkBuilderData under the SpinLock at +0x58
+# 2. this is the only function that appends to that vector: it takes the SpinLock at +0x58, pushes the pair, then
+#    `lock inc dword [rsi+0xfc]`
+# 3. identity: 1.26.70 RVA 0x1c34360
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 48 48 8D 6C 24 40 48 C7 45 00 FE FF FF FF 45 89 C5 49 89 D4 48 89 CE E8 ? ? ? ? 89 C1 44 0F B6 C0"
 
 [[signatures]]
 name = "EnchantmentRegistry::instanceMutable::me"
@@ -71,6 +99,20 @@ extra = 0
 pattern = "0F B6 01 48 8B 15 ? ? ? ? 48 8B 0D ? ? ? ? 48 29 CA"
 rip_relative = true
 rip_offset = 13
+
+[[signatures]]
+name = "?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z"
+relative = false
+extra = 0
+# 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0"; of its two xrefs, the one in
+#    MinecraftWorkerPool::createSingletons is followed by the call that builds the async pool (the name's length 0xe
+#    stored beside it, `mov r8b, 1`, then `call`); its target is this function, which has 10 direct callers, all in
+#    createSingletons
+# 2. confirm the body: it returns a null NonOwnerPointer through the hidden return pointer in rcx when the
+#    configuration's worker count at +0x20 is 0, else calls the WorkerPoolManager's createWorkerPool through vtable
+#    +0x10, moves the handle into the fifth argument and returns the handle's get() (vtable +0x8)
+# function prologue
+pattern = "41 57 41 56 56 57 53 48 81 EC 80 00 00 00 48 89 CE 41 83 79 20 00 0F 84 ? ? ? ? 44 89 C3 4C 8B B4 24 D0 00 00 00"
 
 [[signatures]]
 name = "?getI18n@@YAAEAVI18n@@XZ"
@@ -179,6 +221,30 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 4D ? 44 89 C7 41 89 D6"
 
 [[signatures]]
+name = "?sendQueuedChunks@NetworkChunkPublisher@@QEAAXXZ"
+relative = false
+extra = 0
+# 1. find bytes "28 00 00 00 14 00 00 00 08 00 00 00" = the u32 table {40, 20, 8}, the per-tick chunk budget by
+#    NetworkPeer::NetworkLoad (one copy in .rdata at RVA 0xb865fd8 on 1.26.70, one rip xref at RVA 0xd229ca); the
+#    function holding the xref is sendQueuedChunks
+# 2. confirm the body: indexes the table by the peer's getNetworkStatus load, divides by ILevel::getActivePlayerCount
+#    (vtable +0x6e8) with a floor of 1, then calls _sendQueuedChunk in two loops
+# 3. its one caller is ServerPlayer::preReplicationTick (RVA 0x1843520 on 1.26.70)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 83 B9 ? ? ? ? ? 0F 84 ? ? ? ? 48 89 CF 48 8B 49"
+
+[[signatures]]
+name = "?_sendQueuedChunk@NetworkChunkPublisher@@AEAA_NAEBUChunkPositionAndDimension@@PEAVTransferBuilder@Server@ClientBlobCache@@@Z"
+relative = false
+extra = 0
+# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); it makes two direct calls to this function, one
+#    per loop, with the transfer builder or null in r8 (RVA 0xd22a76 and 0xd22acc on 1.26.70)
+# 2. confirm the body: source_->getExistingChunk, then the ticking-started byte == 1 and the state byte == 11
+#    (ChunkState::Loaded) before it serializes the chunk
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 85 ? ? ? ? 48 89 CE 48 8B 89"
+
+[[signatures]]
 name = "?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z"
 relative = false
 extra = 0
@@ -193,18 +259,6 @@ extra = 0
 #    `?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z`
 #    is at RVA 0x2faada0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 4C 89 45 ? 48 8B 3A"
-
-[[signatures]]
-name = "?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z"
-relative = false
-extra = 0
-# 1. NonOwnerPointer assert strings are gone in 1.26.60; take Level::_subTick ("Level - subtick"), its call after the
-#    second _forEachClientPlayerPair to a ~115 B wrapper that tail-calls this
-# 2. confirm: four calls alternating two helpers
-# 3. identity: the 1.26.70 PDB public `?processPlayerNetworking@PlayerTickManager@@QEAAXAEBUTick@@@Z` is at RVA
-#    0x2fac600
-# function prologue
-pattern = "56 57 48 81 EC ? ? ? ? 48 89 D6 48 89 CF 48 8B 01"
 
 [[signatures]]
 name = "?resolve@ResolveHelper@BlockDescriptor@@QEAAX_N@Z"
@@ -764,24 +818,6 @@ extra = 0
 pattern = "56 48 83 EC ? 48 89 CE 81 FA ? ? ? ? 77 ? 89 D0 48 8D 0D ? ? ? ? 48 63 04 81 48 01 C8 FF E0 0F 57 C0 0F 11 06 48 89 F0 48 83 C4 ? 5E C3 48 89 F1 E8 ? ? ? ? EB ? 48 89 F1 E8"
 
 [[signatures]]
-name = "MinecraftWorkerPool::ASYNC"
-relative = false
-extra = -16
-# 1. find bytes "53 74 72 65 61 6D 69 6E 67 20 50 6F 6F 6C 00" = "Streaming Pool\0"; its xref is in
-#    MinecraftWorkerPool::createSingletons, which moves the first createWorkerPool result into this global
-#    (a Bedrock::NonOwnerPointer<WorkerPool>; the raw WorkerPool* sits at +0x10)
-# 2. take the read of that pointer in ChunkSource::checkAndLaunchChunkGenerationTasks (12 callers, each passing
-#    dl = 0/1), where the async pool's worker count (end - begin of the workers vector at +0x20/+0x28) sets the
-#    2n / 6n task caps (`add ecx,ecx`, then `lea eax,[rcx+rcx*2]`); another reader has the same load and shr, so
-#    keep the `add ecx,ecx` (unique in the 1.26.70 exe)
-# 3. resolve the rip-relative load and subtract 16 to reach the NonOwnerPointer itself
-# 4. identity: the 1.26.70 PDB data public `?ASYNC@MinecraftWorkerPool@@2V?$NonOwnerPointer@VWorkerPool@@@Bedrock@@A`
-#    (size 0x18) is at RVA 0xdf99b80, the resolved entry after the -16; the key is a plain `Class::member` data key
-pattern = "48 8B 05 ? ? ? ? 48 8B 48 ? 48 2B 48 ? 48 C1 E9 ? 01 C9 48 89 8D"
-rip_relative = true
-rip_offset = 3
-
-[[signatures]]
 name = "?knockback@Mob@@UEAAXPEAVActor@@MMMAEBUKnockbackParameters@@@Z"
 relative = false
 extra = 0
@@ -1157,22 +1193,6 @@ extra = 0
 #    at RVA 0x1839970 with the parameter list of the name
 # function prologue
 pattern = "56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 0F 28 F2"
-
-[[signatures]]
-name = "?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z"
-relative = false
-extra = 0
-# 1. VanillaWaypointManager::update (see below) builds each player waypoint inline and stores three vtables in
-#    turn: ServerWaypoint, ServerEntityWaypoint, ServerPlayerWaypoint. update is slot 8 (+0x40) of the first
-# 2. cross-check: slot 8 of the second vtable (ServerEntityWaypoint::update) ends with a `jmp` to it
-# 3. confirm the body: it walks the texture vector at this+0x70 in 0x38-byte steps comparing cvtsi2ss bounds with
-#    the viewer distance, calls setTexturePath, then the virtual at +0x50 (calculateIsVisible) and
-#    `or byte ptr [rsi+0x88], 2`
-# 4. slot 8 in 1.26.65 and 1.26.70; the 1.26.65 prologue matched three functions in 1.26.70, so it now runs to the
-#    first member loads (0x444 bytes in both)
-# 5. identity: the 1.26.70 PDB public `?update@ServerWaypoint@@UEAAXAEBVPlayer@@@Z` is at RVA 0x9e2720
-# function prologue (grown to unique)
-pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 49 89 D4 48 89 CE 4C 8B 69 ? 48 8B 41"
 
 [[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"

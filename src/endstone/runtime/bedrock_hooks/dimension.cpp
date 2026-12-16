@@ -15,12 +15,14 @@
 #include "bedrock/world/level/dimension/dimension.h"
 
 #include <algorithm>
+#include <memory>
 #include <optional>
 #include <vector>
 
 #include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/level.h"
+#include "endstone/core/level/chunk_build_order_policy.h"
 #include "endstone/runtime/hook.h"
 
 namespace {
@@ -73,4 +75,9 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
             break;
         }
     }
+}
+
+std::unique_ptr<ChunkBuildOrderPolicyBase> Dimension::_createChunkBuildOrderPolicy()
+{
+    return std::make_unique<endstone::core::EndstoneChunkBuildOrderPolicy>(*this);
 }

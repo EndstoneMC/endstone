@@ -33,7 +33,7 @@ class EventHandler {
 public:
     EventHandler(std::string event, std::function<void(Event &)> executor, EventPriority priority, Plugin &plugin,
                  bool ignore_cancelled)
-        : event_(std::move(event)), executor_(std::move(executor)), priority_(priority), plugin_(&plugin),
+        : event_(std::move(event)), executor_(std::move(executor)), priority_(priority), plugin_(plugin),
           ignore_cancelled_(ignore_cancelled)
     {
     }
@@ -43,7 +43,7 @@ public:
      *
      * @return Registered Plugin
      */
-    [[nodiscard]] Plugin &getPlugin() const { return *plugin_; }
+    [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
     /**
      * Gets the priority for this registration
      *
@@ -82,7 +82,7 @@ private:
     std::string event_;
     std::function<void(Event &)> executor_;
     EventPriority priority_;
-    Plugin *plugin_;
+    Plugin &plugin_;
     bool ignore_cancelled_;
 };
 

@@ -57,6 +57,9 @@ add_library(bedrock STATIC
         resources/resource_pack_manager.cpp
         resources/resource_pack_stack.cpp
         server/allow_list.cpp
+        server/blob_cache/active_transfers_manager.cpp
+        server/blob_cache/transfer_builder.cpp
+        server/network_chunk_publisher.cpp
         server/server_instance.cpp
         server/commands/command.cpp
         server/commands/command_origin.cpp
@@ -98,6 +101,7 @@ add_library(bedrock STATIC
         world/item/item_stack.cpp
         world/item/item_stack_base.cpp
         world/item/vanilla_item_tags.cpp
+        world/item/components/wearable_item_component.cpp
         world/item/crafting/recipes.cpp
         world/item/enchanting/enchant.cpp
         world/item/registry/creative_group_info.cpp
@@ -108,7 +112,6 @@ add_library(bedrock STATIC
         world/level/block_source.cpp
         world/level/explosion.cpp
         world/level/level.cpp
-        world/level/player_location_sender.cpp
         world/level/portal_forcer.cpp
         world/level/weather.cpp
         world/level/biome/registry/biome_registry.cpp
@@ -126,7 +129,9 @@ add_library(bedrock STATIC
         world/level/block/registry/block_type_registry.cpp
         world/level/block/states/block_state.cpp
         world/level/block/states/vanilla_block_states.cpp
+        world/level/chunk/chunk_source.cpp
         world/level/chunk/level_chunk.cpp
+        world/level/chunk/sub_chunk.cpp
         world/level/dimension/dimension.cpp
         world/level/saveddata/maps/map_decoration.cpp
         world/level/saveddata/maps/map_item_tracked_actor.cpp
@@ -136,6 +141,7 @@ add_library(bedrock STATIC
         world/scores/scoreboard_id.cpp
         world/scores/scoreboard_identity_ref.cpp
         world/scores/server_scoreboard.cpp
+        world/waypoint_group.cpp
 )
 add_library(bedrock::bedrock ALIAS bedrock)
 set_target_properties(bedrock PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)

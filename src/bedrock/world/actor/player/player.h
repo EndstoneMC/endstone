@@ -186,6 +186,7 @@ public:
     [[nodiscard]] LayeredAbilities const &getAbilities() const;
     [[nodiscard]] bool isEmoting() const;
     [[nodiscard]] bool isFlying() const;
+    [[nodiscard]] bool isEquipmentHidden() const;
     // Attributes
     [[nodiscard]] int getPlayerLevel() const;
     [[nodiscard]] float getLevelProgress() const;

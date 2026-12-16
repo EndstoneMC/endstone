@@ -77,8 +77,11 @@ add_library(endstone_core
         inventory/player_inventory.cpp
         lang/language.cpp
         level/chunk.cpp
+        level/chunk_build_order_policy.cpp
+        level/chunk_task_queue.cpp
         level/dimension.cpp
         level/level.cpp
+        level/prioritised_task_queue.cpp
         map/map_canvas.cpp
         map/map_renderer.cpp
         map/map_view.cpp
@@ -89,6 +92,7 @@ add_library(endstone_core
         network/http_signaling_server.cpp
         network/intervalled_counter.cpp
         network/nethernet_address_cache.cpp
+        network/stun_client.cpp
         permissions/default_permissions.cpp
         permissions/permissible_base.cpp
         plugin/cpp_plugin_loader.cpp
@@ -111,8 +115,12 @@ add_library(endstone_core
         spdlog/spdlog_adapter.cpp
         spdlog/text_formatter.cpp
         spdlog/thread_formatter.cpp
+        util/allocating_rate_limiter.cpp
         util/socket_address.cpp
+        util/staggered_rate_limiter.cpp
         util/uuid.cpp
+        waypoints/server_waypoint_manager.cpp
+        waypoints/waypoint_transmitter.cpp
 )
 add_library(endstone::core ALIAS endstone_core)
 set_target_properties(endstone_core PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)

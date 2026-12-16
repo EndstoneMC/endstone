@@ -192,3 +192,18 @@ TEST_F(HandlerOrderTest, DispatchKeepsTheListItStartedWith)
     EXPECT_THAT(dispatch(), testing::ElementsAre("first-lowest", "first-normal"));
     EXPECT_THAT(dispatch(), testing::ElementsAre("first-lowest", "first-normal", "second-highest"));
 }
+
+TEST_F(HandlerOrderTest, StatefulCallbackSurvivesRebake)
+{
+    std::vector<int> counts;
+    manager_.registerEvent(
+        PacketSendEvent::NAME, [&counts, count = 0](Event &) mutable { counts.push_back(++count); },
+        EventPriority::Normal, first_, false);
+    dispatch();
+    dispatch();
+    listen("second-normal", EventPriority::Normal, second_);
+    dispatch();
+    dispatch();
+
+    EXPECT_THAT(counts, testing::ElementsAre(1, 2, 3, 4));
+}
