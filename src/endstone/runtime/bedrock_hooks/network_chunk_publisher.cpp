@@ -119,15 +119,25 @@ public:
         return std::nullopt;
     }
 
-    void moveView(ChunkSource &source, const ChunkPos &center, std::uint32_t radius)
+    void offerLoaded(LevelChunk &loaded)
     {
+        if (const auto source = source_.lock()) {
+            if (auto chunk = source->getExistingChunk(loaded.getPosition()); chunk.get() == &loaded) {
+                offer(brstd::span<std::shared_ptr<LevelChunk>>(&chunk, 1));
+            }
+        }
+    }
+
+    void moveView(const std::shared_ptr<ChunkViewSource> &source, const ChunkPos &center, std::uint32_t radius)
+    {
+        source_ = source;
         if (center.packed == center_.packed && radius == radius_) {
             return;
         }
         center_ = center;
         radius_ = radius;
         std::erase_if(heap_, [&](const Entry &entry) {
-            if (findSendable(source, entry.key.pos, entry.chunk)) {
+            if (findSendable(*source, entry.key.pos, entry.chunk)) {
                 return false;
             }
             pending_.erase(entry.key);
@@ -160,6 +170,7 @@ private:
     }
 
     AddCallback add_to_queue_;
+    std::weak_ptr<ChunkViewSource> source_;
     ChunkPos center_;
     std::uint32_t radius_ = 0;
     std::vector<Entry> heap_;
@@ -178,6 +189,8 @@ private:
     std::shared_ptr<ChunkSendQueue> send_queue_;
 };
 
+std::vector<std::weak_ptr<ChunkSendQueue>> send_queues;
+
 std::shared_ptr<ChunkSendQueue> getSendQueue(NetworkChunkPublisher &publisher)
 {
     if (const auto *offer = publisher.add_callback_.target<ChunkSendQueueOffer>()) {
@@ -185,6 +198,7 @@ std::shared_ptr<ChunkSendQueue> getSendQueue(NetworkChunkPublisher &publisher)
     }
     auto send_queue = std::make_shared<ChunkSendQueue>(std::move(publisher.add_callback_));
     publisher.add_callback_ = ChunkSendQueueOffer(send_queue);
+    send_queues.push_back(send_queue);
     return send_queue;
 }
 }  // namespace
@@ -217,18 +231,13 @@ void NetworkChunkPublisher::sendQueuedChunks()
         return;
     }
     static const auto on_chunk_loaded = level_.getLevelChunkEventManager()->getOnChunkLoadedConnector().connect(
-        [&level = level_](ChunkSource &, LevelChunk &lc, int) {
-            level.forEachPlayer([&](Player &player) {
-                const auto &view = static_cast<ServerPlayer &>(player).chunk_publisher_view_;
-                if (!view || !view->source_) {
-                    return true;
+        [](ChunkSource &, LevelChunk &lc, int) {
+            std::erase_if(send_queues, [&](const auto &weak) {
+                const auto send_queue = weak.lock();
+                if (send_queue) {
+                    send_queue->offerLoaded(lc);
                 }
-                if (const auto *offer = view->add_callback_.target<ChunkSendQueueOffer>()) {
-                    if (auto chunk = view->source_->getExistingChunk(lc.getPosition()); chunk.get() == &lc) {
-                        offer->sendQueue()->offer(brstd::span<std::shared_ptr<LevelChunk>>(&chunk, 1));
-                    }
-                }
-                return true;
+                return !send_queue;
             });
         },
         Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
@@ -240,7 +249,7 @@ void NetworkChunkPublisher::sendQueuedChunks()
         }
     }
     queued_chunks_.clear();
-    send_queue->moveView(*source_, ChunkPos(last_chunk_update_position_), last_chunk_update_radius_);
+    send_queue->moveView(source_, ChunkPos(last_chunk_update_position_), last_chunk_update_radius_);
 
     const auto time =
         std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
