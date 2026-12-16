@@ -14,7 +14,9 @@
 
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <string>
 
 #include "bedrock/bedrock.h"
@@ -37,3 +39,8 @@ public:
 };
 BEDROCK_STATIC_ASSERT_SIZE(UUID, 16, 16);
 }  // namespace mce
+
+template <>
+struct std::hash<mce::UUID> {
+    std::size_t operator()(const mce::UUID &key) const noexcept { return key.data[0] ^ (key.data[1] * 0x1f1f1f1f); }
+};

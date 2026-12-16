@@ -26,6 +26,7 @@
 #include "bedrock/world/level/tick.h"
 
 class Item;
+class ItemComponent;
 
 class CompoundTag;
 
@@ -67,6 +68,8 @@ public:
     [[nodiscard]] std::int16_t getId() const;
     [[nodiscard]] int getIdAux() const;
     [[nodiscard]] bool isBlock() const;
+    [[nodiscard]] ItemComponent *getComponent(const HashedString &id) const;
+    [[nodiscard]] const BlockType *getBlockType() const;
     [[nodiscard]] bool isValid_DeprecatedSeeComment() const;
     [[nodiscard]] std::uint8_t getMaxStackSize() const;
     [[nodiscard]] std::int16_t getDamageValue() const;

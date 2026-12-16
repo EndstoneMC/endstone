@@ -41,7 +41,7 @@ void *get_original()
 }  // namespace endstone::runtime::hook
 
 #define ENDSTONE_HOOK_CALL_ORIGINAL(fp, ...) ENDSTONE_HOOK_CALL_ORIGINAL_NAME(fp, __FUNCDNAME__, ##__VA_ARGS__)
-#define ENDSTONE_HOOK_CALL_ORIGINAL_NAME(fp, name, ...)                                                              \
-    std::invoke(                                                                                                     \
-        endstone::detail::fp_cast(fp, endstone::runtime::hook::get_original<endstone::runtime::get_symbol(name)>()), \
-        ##__VA_ARGS__)
+#define ENDSTONE_HOOK_CALL_ORIGINAL_NAME(fp, name, ...)                                                            \
+    std::invoke(endstone::detail::fp_cast(fp, endstone::runtime::hook::get_original<endstone::runtime::get_symbol( \
+                                                  endstone::runtime::find_symbol(name))>()),                       \
+                ##__VA_ARGS__)

@@ -14,7 +14,6 @@
 
 #pragma once
 
-#include "bedrock/bedrock.h"
 #include "bedrock/world/level/dimension/chunk_build_order_policy_base.h"
 
 class ChunkBuildOrderPolicy : public ChunkBuildOrderPolicyBase {
@@ -28,5 +27,5 @@ public:
                             const Vec3 &player_movement_direction) override;
     void setTickingAreaInfluence(std::uint32_t handle, const ChunkPos &ticking_area_position, int size_x, int size_z,
                                  bool is_circle, bool preload) override;
-    ENDSTONE_HOOK void updateInfluences() override;
+    void updateInfluences() override;
 };

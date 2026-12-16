@@ -159,14 +159,14 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
             sender.sendErrorMessage("Unsupported sender type!");
             return false;
         }
-        const auto *compiled = getHandle().compileCommand(  //
-            command_line, *command_origin, CurrentCmdVersion::Latest,
+        const auto compiled = getHandle().parseCommand(  //
+            HashedString{command_line}, *command_origin, CurrentCmdVersion::Latest,
             [&sender](auto const &err) { sender.sendErrorMessage(err); });
         if (!compiled) {
             return false;
         }
         try {
-            return command->execute(sender, static_cast<const MinecraftCommandAdapter *>(compiled)->args_);
+            return command->execute(sender, static_cast<const MinecraftCommandAdapter &>(*compiled).args_);
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());

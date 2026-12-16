@@ -14,6 +14,8 @@
 
 #include "bedrock/deps/nethernet/nethernet_transport.h"
 
+#include <chrono>
+#include <cstdint>
 #include <cstdlib>
 #include <format>
 #include <memory>
@@ -30,9 +32,37 @@
 #include "bedrock/shared_constants.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/network/http_signaling_server.h"
+#include "endstone/core/network/stun_client.h"
 #include "endstone/core/server.h"
 #include "endstone/event/server/server_list_ping_event.h"
 #include "endstone/runtime/hook.h"
+
+namespace {
+
+constexpr auto StunTimeout = std::chrono::seconds(2);
+
+// The transport reads the mapped addresses once, when it is built, so the STUN answer has to be here first.
+void addStunAddress(NetherNet::TransportConfiguration &config)
+{
+    if (config.default_external_address.has_value()) {
+        return;
+    }
+    auto &server = endstone::core::EndstoneServer::getInstance();
+    const auto &uris = server.getStunServers();
+    if (uris.empty()) {
+        return;
+    }
+
+    const auto address = endstone::core::queryPublicAddress(uris, StunTimeout);
+    if (!address) {
+        server.getLogger().warning("Could not discover the public address for NetherNet from the STUN servers.");
+        return;
+    }
+    config.default_external_address = *address;
+    server.getLogger().info("Discovered {} as the public address for NetherNet.", *address);
+}
+
+}  // namespace
 
 NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::createTransportInterface(
     const NetworkID &local_id, const TransportConfiguration &configuration,
@@ -57,6 +87,7 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
         config.max_udp_port = port;
         config.global_udp_port = true;
     }
+    addStunAddress(config);
 
     auto *transport = ENDSTONE_HOOK_CALL_ORIGINAL(&TransportFactoryImpl::createTransportInterface, this, local_id,
                                                   configuration, callbacks);

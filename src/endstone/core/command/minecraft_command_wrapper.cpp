@@ -69,8 +69,8 @@ bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string 
     }
 
     // compile command
-    auto *command = minecraft_commands_.compileCommand(  //
-        command_line, *command_origin, CurrentCmdVersion::Latest,
+    const auto command = minecraft_commands_.parseCommand(  //
+        HashedString{command_line}, *command_origin, CurrentCmdVersion::Latest,
         [&sender](auto const &err) { sender.sendErrorMessage(err); });
 
     if (!command) {

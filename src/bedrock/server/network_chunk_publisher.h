@@ -79,6 +79,11 @@ class NetworkChunkPublisher {
 public:
     NetworkChunkPublisher(ILevel &level, const NetworkIdentifier &owner, SubClientId sub_client_id);
     virtual ~NetworkChunkPublisher();
+    ENDSTONE_HOOK void sendQueuedChunks();
+
+private:
+    bool _sendQueuedChunk(const ChunkPositionAndDimension &queued_chunk,
+                          ClientBlobCache::Server::TransferBuilder *cached_transfer);
 
 public:  // Endstone: private -> public
     ILevel &level_;

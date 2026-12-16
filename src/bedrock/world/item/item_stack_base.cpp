@@ -393,6 +393,20 @@ bool ItemStackBase::isBlock() const
     return !item_.isNull() && item_->getBlockType() != nullptr;
 }
 
+ItemComponent *ItemStackBase::getComponent(const HashedString &id) const
+{
+    const auto *item = getItem();
+    if (!item || !item->isComponentBased()) {
+        return nullptr;
+    }
+    return item->getComponent(id);
+}
+
+const BlockType *ItemStackBase::getBlockType() const
+{
+    return getItem()->getBlockType();
+}
+
 bool ItemStackBase::isValid_DeprecatedSeeComment() const
 {
     return valid_deprecated_see_comment_;

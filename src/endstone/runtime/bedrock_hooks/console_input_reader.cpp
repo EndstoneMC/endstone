@@ -15,6 +15,7 @@
 #include "bedrock/server/console_input_reader.h"
 
 #include "endstone/core/console/console.h"
+#include "endstone/runtime/hook.h"
 
 using endstone::core::EndstoneConsole;
 
@@ -42,5 +43,5 @@ void *ConsoleInputReader::run(void *arg)
             }
         }
     }
-    return nullptr;
+    return ENDSTONE_HOOK_CALL_ORIGINAL(&ConsoleInputReader::run, arg);
 }

@@ -39,15 +39,15 @@ using AttributeMessageType = int64_t;
 
 // Classes
 class _TickPtr;  // NOLINT
-class ActionQueue;
+class ActionQueue {};
 class Actor;
 class ActorAnimationControllerGroup;
 class ActorAnimationGroup;
 struct ActorBlockSyncMessage;
 struct ActorChunkTransferEntry;
 class ActorDefinition;
-class ActorDefinitionDescriptor;
-class ActorDefinitionDiffList;
+class ActorDefinitionDescriptor {};
+class ActorDefinitionDiffList {};
 class ActorDefinitionGroup;
 class ActorDimensionTransferManager;
 class ActorEventBroadcaster;
@@ -97,6 +97,7 @@ class ChangeDimensionPacket;
 class ChestBlockActor;
 class ChunkGenerationManager;
 class ChunkKey;
+class ChunkSource;
 class ChunkTickOffsetManager;
 class ChunkTickRangeManager;
 class ChunkViewSource;
@@ -114,6 +115,7 @@ class CraftingContainer;
 class CraftingContext;
 class DataLoadHelper;
 struct DeathTickingComponent;
+class Dimension;
 class DimensionBrightnessRamp;
 class DimensionConversionData;
 class DisplayActorManager;
@@ -205,13 +207,14 @@ struct MobAnimationComponent;
 struct MobHurtTimeComponent;
 struct MobWalkAnimationComponent;
 class MolangPackSettingsCache;
-class MolangVariable;
+class MolangVariable {};
 struct MoveInputComponent;
 class NavigationComponent;
 class NetworkChunkPublisher;
 class NetworkSessionOwner;
 class NetworkStatistics {};
 class OfflineMusicPackManager;
+class OnHitSubcomponent;
 class OptionRegistry;
 struct PackedItemUseLegacyInventoryTransaction {};
 class PacketSender;
@@ -244,6 +247,7 @@ struct PlaySoundOptions;
 class PortalForcer;
 class PostprocessingManager;
 class PrivateKeyManager;
+class ProjectileComponent;
 class ProjectileFactory;
 class PropertyGroupManager;
 class RandomizableContainerBlockActorComponent {};
@@ -338,6 +342,7 @@ enum class ItemTransformType : unsigned int;
 enum class LevelChunkFormat : char;
 enum class NewInteractionModel : int;
 enum class PlatformType : int;
+enum class PotionType : int;
 enum class RedstoneLogicExecutionFlags : std::uint8_t;
 enum class ShowStoreOfferRedirectType : unsigned char;
 
@@ -354,6 +359,7 @@ class AutomationClient;
 }
 namespace Bedrock {
 class ActivationArguments;
+class WorkerPoolHandleInterface;
 namespace LevelDb {
 class ProfilingStatistics;
 }
@@ -381,8 +387,11 @@ class StorageAreaState;
 }  // namespace Core
 namespace ClientBlobCache {
 namespace Server {
+class ActiveTransfer;
 class ActiveTransfersManager;
-}
+class Blob {};
+class TransferBuilder;
+}  // namespace Server
 }  // namespace ClientBlobCache
 namespace SpawnCategory {
 enum Type : int32_t;
@@ -458,7 +467,8 @@ enum class NoteBlockInstrument : std::uint8_t;
 }
 namespace SharedTypes::v1_26_50 {
 struct CameraPreset;
-}
+struct ProjectileOnHitSubcomponent;
+}  // namespace SharedTypes::v1_26_50
 namespace SharedTypes::v1_26_70 {
 struct ItemDocument;
 }
@@ -466,6 +476,7 @@ namespace SharedTypes::Comprehensive {
 using CameraPreset = v1_26_50::CameraPreset;
 using ItemDocument = v1_26_70::ItemDocument;
 using NoteBlockInstrument = v1_26_20::NoteBlockInstrument;
+using ProjectileOnHitSubcomponent = v1_26_50::ProjectileOnHitSubcomponent;
 }  // namespace SharedTypes::Comprehensive
 
 class PacketGroupDefinition {
@@ -476,6 +487,8 @@ public:
 // Template Classes
 template <typename Type, typename... Args>
 class Factory;
+template <typename T>
+class LevelChunkGridAreaElement;
 template <typename Type, typename... Args>
 class OwnerPtrFactory;
 template <typename T>

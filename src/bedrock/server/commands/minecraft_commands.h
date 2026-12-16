@@ -14,8 +14,17 @@
 
 #pragma once
 
+#include <functional>
+#include <memory>
+#include <unordered_map>
+#include <utility>
+
+#include <gsl/util>
+
 #include "bedrock/bedrock.h"
+#include "bedrock/core/string/string_hash.h"
 #include "bedrock/core/utility/mc_result.h"
+#include "bedrock/server/commands/command.h"
 #include "bedrock/server/commands/command_context.h"
 #include "bedrock/server/commands/command_output.h"
 #include "bedrock/server/commands/command_registry.h"
@@ -53,6 +62,25 @@ public:
     ENDSTONE_HOOK MCRESULT executeCommand(CommandContext &ctx, bool suppress_output) const;
     Command *compileCommand(HashedString const &command_str, CommandOrigin &origin, CurrentCmdVersion command_version,
                             std::function<void(const std::string &)> on_parser_error);
+    // Endstone begins
+    std::unique_ptr<Command> parseCommand(HashedString const &command_str, CommandOrigin &origin,
+                                          CurrentCmdVersion command_version,
+                                          std::function<void(const std::string &)> on_parser_error)
+    {
+        auto cached = compiled_command_map_.extract(command_str);
+        const auto restore = gsl::finally([&] {
+            if (cached) {
+                compiled_command_map_.insert(std::move(cached));
+            }
+        });
+        compileCommand(command_str, origin, command_version, std::move(on_parser_error));
+        auto compiled = compiled_command_map_.extract(command_str);
+        if (!compiled) {
+            return nullptr;
+        }
+        return std::move(compiled.mapped());
+    }
+    // Endstone ends
 
     static CommandOutputType getOutputType(const CommandOrigin &origin);
 
@@ -61,5 +89,7 @@ private:
     std::unique_ptr<CommandRegistry> registry_;
     std::unique_ptr<CommandOutputSender> output_sender_;
     CommandPermissionLevel op_permission_level_{CommandPermissionLevel::Admin};
+    std::function<bool()> chat_permissions_callback_;
+    std::unordered_map<HashedString, std::unique_ptr<Command>> compiled_command_map_;
     // ...
 };

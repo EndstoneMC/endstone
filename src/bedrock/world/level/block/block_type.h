@@ -441,7 +441,7 @@ public:
 
 private:
     std::vector<std::shared_ptr<AlteredStateCollection>> altered_state_collections_;  // +800
-    BlockEvents::BlockEventManager event_manager_;                                    // +824
+    BlockEvents::BlockEventManager event_manager_;
     std::shared_ptr<BlockComponentEventSubscriber> block_component_event_subscriber_;
     std::shared_ptr<VoxelShapes::VoxelShapeRegistry> shape_registry_;
 };
