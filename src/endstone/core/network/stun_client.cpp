@@ -236,16 +236,21 @@ std::optional<std::string> queryPublicAddress(std::vector<std::string> uris, con
     auto future = promise->get_future();
     try {
         std::thread([uris = std::move(uris), promise, deadline]() mutable {
-            asio::io_context io;
             std::optional<std::string> result;
-            asio::co_spawn(io, query(std::move(uris)),
-                           [&](const std::exception_ptr &error, std::optional<std::string> address) {
-                               if (!error) {
-                                   result = std::move(address);
-                               }
-                               io.stop();
-                           });
-            io.run_until(deadline);
+            try {
+                asio::io_context io;
+                asio::co_spawn(io, query(std::move(uris)),
+                               [&](const std::exception_ptr &error, std::optional<std::string> address) {
+                                   if (!error) {
+                                       result = std::move(address);
+                                   }
+                                   io.stop();
+                               });
+                io.run_until(deadline);
+            }
+            catch (...) {
+                result.reset();
+            }
             promise->set_value(std::move(result));
         }).detach();
     }
