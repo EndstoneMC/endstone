@@ -95,7 +95,6 @@ _Represents a server implementation._
 | virtual [**PluginCommand**](classendstone_1_1PluginCommand.md) \* | [**getPluginCommand**](#function-getplugincommand) (std::string name) const = 0<br>_Gets a_ [_**PluginCommand**_](classendstone_1_1PluginCommand.md) _with the given name or alias._ |
 | virtual [**PluginManager**](classendstone_1_1PluginManager.md) & | [**getPluginManager**](#function-getpluginmanager) () const = 0<br>_Gets the plugin manager for interfacing with plugins._  |
 | virtual int | [**getPort**](#function-getport) () const = 0<br>_Get the game port that the server runs on._  |
-| virtual int | [**getPortV6**](#function-getportv6) () const = 0<br>_Get the game port (IPv6) that the server runs on._  |
 | virtual int | [**getProtocolVersion**](#function-getprotocolversion) () const = 0<br>_Gets the network protocol version that this server supports._  |
 |  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Registry**](classendstone_1_1Registry.md)&lt; T &gt; &gt; | [**getRegistry**](#function-getregistry) () const<br>_Returns the registry for the given element type._  |
 | virtual [**Scheduler**](classendstone_1_1Scheduler.md) & | [**getScheduler**](#function-getscheduler) () const = 0<br>_Gets the scheduler for managing scheduled events._  |
@@ -1182,31 +1181,6 @@ a plugin manager for this [**Server**](classendstone_1_1Server.md) instance
 _Get the game port that the server runs on._ 
 ```C++
 virtual int endstone::Server::getPort () const = 0
-```
-
-
-
-
-
-**Returns:**
-
-the port number of this server 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function getPortV6 
-
-_Get the game port (IPv6) that the server runs on._ 
-```C++
-virtual int endstone::Server::getPortV6 () const = 0
 ```
 
 

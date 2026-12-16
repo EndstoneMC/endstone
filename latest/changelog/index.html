@@ -2619,6 +2619,8 @@ For latest updates join the chat on
             
                 
             
+                
+            
         </ul>
     </nav>
     
@@ -4259,6 +4261,8 @@ For latest updates join the chat on
     
     <nav class="md-nav" aria-label="Unreleased">
         <ul class="md-nav__list">
+            
+                
             
                 
             
@@ -5908,6 +5912,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li>Autosave no longer causes periodic lag spikes when many chunks are loaded.</li>
 </ul>
+<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>BREAKING</strong>: <code>Server.port_v6</code> and <code>ServerListPingEvent.local_port_v6</code>. NetherNet shares one port across IPv4 and IPv6. Use <code>Server.port</code> and <code>ServerListPingEvent.local_port</code>.</li>
+</ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fixed memory growing with every distinct command a player, the console or a plugin runs (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/581" title="GitHub Issue: squidfunk/mkdocs-material #581">#581</a>).</li>
@@ -5931,7 +5939,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>The server no longer stops when its standard input ends.</li>
 <li><strong>BREAKING</strong>: C++ <code>Scheduler::getPendingTasks()</code> returns <code>NotNull&lt;Task&gt;</code> handles instead of raw pointers.</li>
 </ul>
-<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
+<h3 id="removed_1">Removed<a class="headerlink" href="#removed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The devtools window and <code>/devtools</code> command, superseded by <a href="https://github.com/EndstoneMC/bedrock-data">bedrock-data</a>.</li>
 <li>The <code>network.stun-servers</code> setting in <code>endstone.toml</code>. NetherNet servers now advertise the address players connect to.</li>
@@ -6068,7 +6076,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>New servers now default to a <code>view-distance</code> of 10 in <code>server.properties</code>.</li>
 <li>New servers now keep the vanilla default <code>client-side-chunk-generation-enabled=true</code>.</li>
 </ul>
-<h3 id="removed_1">Removed<a class="headerlink" href="#removed_1" title="Permanent link">&para;</a></h3>
+<h3 id="removed_2">Removed<a class="headerlink" href="#removed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>BREAKING</strong>: Dropped support for Python 3.10.</li>
 </ul>
