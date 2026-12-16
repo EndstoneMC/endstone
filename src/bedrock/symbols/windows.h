@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -103,6 +103,9 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbol
     {"?ReceiveFromSignalingChannel@SimpleNetworkInterfaceImpl@NetherNet@@AEAAXUNetworkID@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4SignalingChannelId@2@@Z", 23734256},
     // NetherNet::TransportFactoryImpl
     {"?createTransportInterface@TransportFactoryImpl@NetherNet@@QEAAPEAVINetherNetTransportInterface@2@AEBUNetworkID@2@AEBUTransportConfiguration@2@PEAVINetherNetTransportInterfaceCallbacks@2@@Z", 116483920},
+    // NetworkChunkPublisher
+    {"?_sendQueuedChunk@NetworkChunkPublisher@@AEAA_NAEBUChunkPositionAndDimension@@PEAVTransferBuilder@Server@ClientBlobCache@@@Z", 13926912},
+    {"?sendQueuedChunks@NetworkChunkPublisher@@QEAAXXZ", 13922064},
     // NetworkSystem
     {"?onNewIncomingConnection@NetworkSystem@@EEAA_NAEBVNetworkIdentifier@@$$QEAV?$shared_ptr@VNetworkPeer@@@std@@V?$optional@VWebKey@@@4@@Z", 19873072},
     // PistonBlockActor

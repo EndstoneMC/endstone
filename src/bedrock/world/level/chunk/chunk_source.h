@@ -82,6 +82,7 @@ public:
     virtual bool chunkPosNeedsBlending(const ChunkPos &) = 0;
 
     ENDSTONE_HOOK void checkAndLaunchChunkGenerationTasks(bool called_from_task);
+    [[nodiscard]] Dimension &getDimension() const;
 
 private:
     int chunk_side_;

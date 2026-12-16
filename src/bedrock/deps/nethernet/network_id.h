@@ -15,7 +15,9 @@
 #pragma once
 
 #include <compare>
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <variant>
 
@@ -47,6 +49,12 @@ struct NetworkID : private std::variant<std::monostate, P2P::NetworkID, Realms::
     NetworkID(const P2P::NetworkID &id) : variant(id) {}
     std::strong_ordering operator<=>(const NetworkID &) const = default;
     [[nodiscard]] std::string toString() const;
+    [[nodiscard]] std::size_t getHash() const;
 };
 static_assert(sizeof(NetworkID) == 24);
 }  // namespace NetherNet
+
+template <>
+struct std::hash<NetherNet::NetworkID> {
+    std::size_t operator()(const NetherNet::NetworkID &k) const noexcept { return k.getHash(); }
+};

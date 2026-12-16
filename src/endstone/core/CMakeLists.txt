@@ -115,7 +115,9 @@ add_library(endstone_core
         spdlog/spdlog_adapter.cpp
         spdlog/text_formatter.cpp
         spdlog/thread_formatter.cpp
+        util/allocating_rate_limiter.cpp
         util/socket_address.cpp
+        util/staggered_rate_limiter.cpp
         util/uuid.cpp
         waypoints/server_waypoint_manager.cpp
         waypoints/waypoint_transmitter.cpp
