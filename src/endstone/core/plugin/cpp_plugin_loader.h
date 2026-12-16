@@ -25,12 +25,11 @@ namespace endstone::core {
 class CppPluginLoader : public PluginLoader {
 public:
     explicit CppPluginLoader(Server &server);
-    [[nodiscard]] Plugin *loadPlugin(std::string file) override;
+    [[nodiscard]] Nullable<Plugin> loadPlugin(std::string file) override;
     [[nodiscard]] std::vector<std::string> getPluginFileFilters() const override;
 
 private:
     std::filesystem::path prefix_;
-    std::vector<std::unique_ptr<Plugin, std::function<void(Plugin *)>>> plugins_;
 };
 
 }  // namespace endstone::core

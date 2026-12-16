@@ -18,7 +18,8 @@ namespace py = pybind11;
 
 namespace endstone::python {
 
-void init_actor(py::module_ &m, py::class_<Actor, CommandSender> &actor, py::class_<Mob, Actor> &mob)
+void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holder> &actor,
+                py::class_<Mob, Actor, py::smart_holder> &mob)
 {
     actor.def_property_readonly("type", &Actor::getType, "Gets the type of the actor.")
         .def_property_readonly("runtime_id", &Actor::getRuntimeId, "Returns the runtime id for this actor.")
@@ -30,11 +31,18 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender> &actor, py::cla
         .def_property_readonly("is_in_lava", &Actor::isInLava, "Returns true if the actor is in lava.")
         .def_property_readonly("level", &Actor::getLevel, "Gets the current Level this actor resides in.",
                                py::return_value_policy::reference)
-        .def_property_readonly("dimension", &Actor::getDimension, "Gets the current Dimension this actor resides in.",
-                               py::return_value_policy::reference)
+        .def_property_readonly("dimension", &Actor::getDimension, "Gets the current Dimension this actor resides in.")
         .def("set_rotation", &Actor::setRotation, "Sets the actor's rotation.", py::arg("yaw"), py::arg("pitch"))
-        .def("teleport", py::overload_cast<const Location &>(&Actor::teleport),
-             "Teleports this actor to the given location.", py::arg("location"))
+        .def("teleport", py::overload_cast<const Location &>(&Actor::teleport), py::arg("location"),
+             R"doc(
+    Teleports this actor to the given location.
+
+    Args:
+        location: New location to teleport this actor to.
+
+    Raises:
+        ValueError: If the location has no dimension.
+)doc")
         .def("teleport", py::overload_cast<const Actor &>(&Actor::teleport),
              "Teleports this actor to the target Actor.", py::arg("target"))
         .def_property_readonly("id", &Actor::getId, "Returns a unique id for this actor.")
@@ -65,7 +73,7 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender> &actor, py::cla
         .def_property("max_health", &Mob::getMaxHealth, &Mob::setMaxHealth,
                       "Gets or sets the maximum health this entity has.");
 
-    py::class_<Item, Actor>(m, "Item", "Represents a base actor in the level.")
+    py::class_<Item, Actor, py::smart_holder>(m, "Item", "Represents a base actor in the level.")
         .def_property("item_stack", &Item::getItemStack, &Item::setItemStack,
                       "Gets or sets the item stack associated with this item drop.")
         .def_property("pickup_delay", &Item::getPickupDelay, &Item::setPickupDelay,

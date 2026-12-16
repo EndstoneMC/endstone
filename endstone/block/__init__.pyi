@@ -126,7 +126,7 @@ class BlockType:
         """
 
     @staticmethod
-    def get(name: str) -> BlockType:
+    def get(name: str) -> BlockType | None:
         """
         Attempts to get the BlockType with the given name.
         """

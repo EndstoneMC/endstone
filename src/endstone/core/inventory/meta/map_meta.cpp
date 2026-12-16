@@ -59,7 +59,7 @@ bool EndstoneMapMeta::hasMapView() const
     return hasMapId();
 }
 
-MapView *EndstoneMapMeta::getMapView() const
+Nullable<MapView> EndstoneMapMeta::getMapView() const
 {
     if (!hasMapView()) {
         return nullptr;
@@ -67,7 +67,7 @@ MapView *EndstoneMapMeta::getMapView() const
     return EndstoneServer::getInstance().getMap(getMapId());
 }
 
-void EndstoneMapMeta::setMapView(const MapView *map)
+void EndstoneMapMeta::setMapView(const Nullable<MapView> &map)
 {
     map_id_ = map ? map->getId() : InvalidMapId;
 }

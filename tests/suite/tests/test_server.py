@@ -37,7 +37,6 @@ def test_server_matches_its_server_properties(server):
         doc = properties.load(f)
     assert server.online_mode == doc.get_bool("online-mode")
     assert server.port == int(doc["server-port"])
-    assert server.port_v6 == int(doc["server-portv6"])
 
 
 def test_get_player_finds_the_joined_bot_by_name_and_not_an_unknown_name(server, bot):
@@ -45,3 +44,8 @@ def test_get_player_finds_the_joined_bot_by_name_and_not_an_unknown_name(server,
     assert player is not None
     assert player.name == bot.name
     assert server.get_player("nobody_by_this_name") is None
+
+
+def test_level_lists_the_vanilla_dimensions(server):
+    names = {dimension.name.lower() for dimension in server.level.dimensions}
+    assert {"overworld", "nether", "theend"} <= names

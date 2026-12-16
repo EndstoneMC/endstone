@@ -36,6 +36,7 @@ public:
 
     bool teleport(const Location &location) override
     {
+        Preconditions::checkArgument(location.getDimension() != nullptr, "Target dimension cannot be null.");
         if (getHealth() == 0) {
             return false;
         }

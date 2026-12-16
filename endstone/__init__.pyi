@@ -164,7 +164,7 @@ class Server:
         """
 
     @property
-    def level(self) -> Level:
+    def level(self) -> Level | None:
         """
         Gets the server level.
         """
@@ -245,7 +245,7 @@ class Server:
         """
 
     @property
-    def scoreboard(self) -> Scoreboard:
+    def scoreboard(self) -> Scoreboard | None:
         """
         Gets the primary Scoreboard controlled by the server.
         """
@@ -323,7 +323,7 @@ class Server:
         Gets the IP ban list.
         """
 
-    def get_map(self, id: int) -> MapView:
+    def get_map(self, id: int) -> MapView | None:
         """
         Gets the map from the given map ID.
         """

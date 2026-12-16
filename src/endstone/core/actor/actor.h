@@ -23,6 +23,7 @@
 #include "bedrock/world/level/actor_dimension_transfer_request.h"
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "endstone/actor/actor.h"
+#include "endstone/check.h"
 #include "endstone/core/level/dimension.h"
 #include "endstone/core/permissions/permissible_base.h"
 #include "endstone/core/server.h"
@@ -79,19 +80,19 @@ public:
         return ActorPermissibleBase::get().hasPermission(perm);
     }
 
-    PermissionAttachment *addAttachment(Plugin &plugin, const std::string &name, bool value) override
+    NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override
     {
         return ActorPermissibleBase::get().addAttachment(plugin, name, value);
     }
 
-    PermissionAttachment *addAttachment(Plugin &plugin) override
+    NotNull<PermissionAttachment> addAttachment(Plugin &plugin) override
     {
         return ActorPermissibleBase::get().addAttachment(plugin);
     }
 
-    bool removeAttachment(PermissionAttachment &attachment) override
+    void removeAttachment(const NotNull<PermissionAttachment> &attachment) override
     {
-        return ActorPermissibleBase::get().removeAttachment(attachment);
+        ActorPermissibleBase::get().removeAttachment(attachment);
     }
 
     void recalculatePermissions() override { ActorPermissibleBase::get().recalculatePermissions(); }
@@ -164,25 +165,26 @@ public:
         }
     }
 
-    [[nodiscard]] Dimension &getDimension() const override
+    [[nodiscard]] NotNull<Dimension> getDimension() const override
     {
-        return getHandle().getDimension().getEndstoneDimension();
+        return server_.getEndstoneLevel()->getDimension(getHandle().getDimension().getDimensionId().value).value();
     }
 
     void setRotation(float yaw, float pitch) override { getHandle().setRotationWrapped({pitch, yaw}); }
 
     bool teleport(const Location &location) override
     {
+        const auto to_dimension = location.getDimension();
+        Preconditions::checkArgument(to_dimension != nullptr, "Target dimension cannot be null.");
         if (getHandle().isRemoved()) {
             return false;
         }
 
         setRotation(location.getYaw(), location.getPitch());
         Vec3 to_location{location.getX(), location.getY(), location.getZ()};
-        if (&location.getDimension() != &getDimension()) {
-            const auto to_dimension =
-                static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
-            const ActorDimensionTransferRequest request{getHandle().getDimensionId(), to_dimension, to_location,
+        if (getDimension() != to_dimension) {
+            const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
+            const ActorDimensionTransferRequest request{getHandle().getDimensionId(), to_dimension_id, to_location,
                                                         ActorDimensionTransferRequest::TargetPolicy::LegacyAuto};
             getHandle().getLevel().entityChangeDimension(getHandle(), request);
         }

@@ -75,7 +75,7 @@ class Permissible:
         Adds a new PermissionAttachment.
         """
 
-    def remove_attachment(self, attachment: PermissionAttachment) -> bool:
+    def remove_attachment(self, attachment: PermissionAttachment) -> None:
         """
         Removes a given PermissionAttachment.
         """
@@ -144,7 +144,11 @@ class Permission:
         """
 
     @typing.overload
-    def add_parent(self, name: str, value: bool) -> Permission: ...
+    def add_parent(self, name: str, value: bool) -> Permission:
+        """
+        Adds this permission to the specified parent permission, creating and registering the parent if it does not exist.
+        """
+
     @typing.overload
     def add_parent(self, perm: Permission, value: bool) -> None:
         """
@@ -217,7 +221,7 @@ class PermissionAttachmentInfo:
     Holds information on a permission and which PermissionAttachment provides it
     """
     def __init__(
-        self, permissible: Permissible, permission: str, attachment: PermissionAttachment, value: bool
+        self, permissible: Permissible, permission: str, attachment: PermissionAttachment | None, value: bool
     ) -> None: ...
     @property
     def permissible(self) -> Permissible:
@@ -232,7 +236,7 @@ class PermissionAttachmentInfo:
         """
 
     @property
-    def attachment(self) -> PermissionAttachment:
+    def attachment(self) -> PermissionAttachment | None:
         """
         Gets the attachment providing this permission.
         """

@@ -40,7 +40,7 @@ class Level:
         Gets a list of all dimensions within this level.
         """
 
-    def get_dimension(self, name: str) -> Dimension:
+    def get_dimension(self, name: str) -> Dimension | None:
         """
         Gets the dimension with the given name.
         """
@@ -143,16 +143,22 @@ class Location:
     Represents a 3-dimensional location in a dimension within a level.
     """
     def __init__(
-        self, dimension: Dimension, x: float, y: float, z: float, pitch: float = 0.0, yaw: float = 0.0
+        self, dimension: Dimension | None, x: float, y: float, z: float, pitch: float = 0.0, yaw: float = 0.0
     ) -> None: ...
     @property
-    def dimension(self) -> Dimension:
+    def dimension(self) -> Dimension | None:
         """
-        The Dimension that contains this position
+        The Dimension that contains this position, or None if it is not set
         """
 
     @dimension.setter
-    def dimension(self, arg1: Dimension) -> None: ...
+    def dimension(self, arg1: Dimension | None) -> None: ...
+    @property
+    def is_dimension_loaded(self) -> bool:
+        """
+        Checks if the dimension in this location is present and loaded
+        """
+
     @property
     def block(self) -> Block:
         """

@@ -19,15 +19,18 @@ add_executable(endstone_test
         bedrock/test_uuid.cpp
         test_identifier.cpp
         test_nbt.cpp
+        test_object.cpp
         test_base64.cpp
         test_command_lexer.cpp
         test_command_usage_parser.cpp
         test_cpp_plugin_loader.cpp
         test_http_signaling_server.cpp
         test_intervalled_counter.cpp
+        test_location.cpp
         test_logger_factory.cpp
         test_os.cpp
         test_player_ban_list.cpp
+        test_pointers.cpp
         test_plugin_manager.cpp
         test_scheduler.cpp
         test_service_manager.cpp

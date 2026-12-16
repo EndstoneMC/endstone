@@ -28,17 +28,17 @@ namespace endstone::core {
  */
 class RegisteredServiceProvider {
 public:
-    RegisteredServiceProvider(const std::string &name, const std::shared_ptr<Service> &provider,
-                              ServicePriority priority, Plugin &plugin)
+    RegisteredServiceProvider(const std::string &name, const NotNull<Service> &provider, ServicePriority priority,
+                              const NotNull<Plugin> &plugin)
         : name_(name), plugin_(plugin), provider_(provider), priority_(priority)
     {
     }
 
     [[nodiscard]] std::string getName() const { return name_; }
 
-    [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
+    [[nodiscard]] const WeakReference<Plugin> &getPlugin() const { return plugin_; }
 
-    [[nodiscard]] std::shared_ptr<Service> getProvider() const { return provider_; }
+    [[nodiscard]] const NotNull<Service> &getProvider() const { return provider_; }
 
     [[nodiscard]] ServicePriority getPriority() const { return priority_; }
 
@@ -59,19 +59,19 @@ public:
 
 private:
     std::string name_;
-    std::reference_wrapper<Plugin> plugin_;
-    std::shared_ptr<Service> provider_;
+    WeakReference<Plugin> plugin_;
+    NotNull<Service> provider_;
     ServicePriority priority_;
 };
 
 class EndstoneServiceManager : public ServiceManager {
 public:
-    void registerService(std::string name, std::shared_ptr<Service> provider, const Plugin &plugin,
+    void registerService(std::string name, const NotNull<Service> &provider, const NotNull<Plugin> &plugin,
                          ServicePriority priority) override;
-    void unregisterAll(const Plugin &plugin) override;
-    void unregister(std::string name, const Service &provider) override;
-    void unregister(const Service &provider) override;
-    std::shared_ptr<Service> get(std::string name) const override;
+    void unregisterAll(const NotNull<Plugin> &plugin) override;
+    void unregister(std::string name, const NotNull<Service> &provider) override;
+    void unregister(const NotNull<Service> &provider) override;
+    [[nodiscard]] Nullable<Service> get(std::string name) const override;
 
 private:
     std::unordered_map<std::string, std::vector<RegisteredServiceProvider>> providers_;

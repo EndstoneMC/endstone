@@ -24,6 +24,7 @@
 #include "bedrock/world/level/saveddata/maps/map_decoration.h"
 #include "bedrock/world/level/saveddata/maps/map_item_tracked_actor.h"
 #include "bedrock/world/level/storage/level_storage.h"
+#include "endstone/util/pointers.h"
 
 struct ClientTerrainPixel {
     std::uint32_t pixel;
@@ -109,7 +110,7 @@ public:
     [[nodiscard]] bool needsResampling() const;
     void checkNeedsResampling();
 
-    endstone::core::EndstoneMapView &getMapView() const;  // Endstone
+    endstone::NotNull<endstone::core::EndstoneMapView> getMapView() const;  // Endstone
 
 private:
     friend class endstone::core::EndstoneMapView;

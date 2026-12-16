@@ -32,17 +32,17 @@ public:
     MOCK_METHOD(bool, dispatchCommand, (endstone::CommandSender &, std::string), (const, override));
     MOCK_METHOD(endstone::Scheduler &, getScheduler, (), (const, override));
     MOCK_METHOD(endstone::ServiceManager &, getServiceManager, (), (const, override));
-    MOCK_METHOD(endstone::IRegistry *, _getRegistry, (const std::string &), (const, override));
-    MOCK_METHOD(endstone::MapView *, getMap, (std::int64_t), (const, override));
-    MOCK_METHOD(endstone::MapView &, createMap, (const endstone::Dimension &), (const, override));
-    MOCK_METHOD(endstone::Level *, getLevel, (), (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::IRegistry>, _getRegistry, (const std::string &), (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::MapView>, getMap, (std::int64_t), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::MapView>, createMap, (const endstone::NotNull<endstone::Dimension> &),
+                (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::Level>, getLevel, (), (const, override));
     MOCK_METHOD(std::vector<endstone::Player *>, getOnlinePlayers, (), (const, override));
     MOCK_METHOD(int, getMaxPlayers, (), (const, override));
     MOCK_METHOD(void, setMaxPlayers, (int), (override));
     MOCK_METHOD(endstone::Player *, getPlayer, (endstone::UUID), (const, override));
     MOCK_METHOD(endstone::Player *, getPlayer, (std::string), (const, override));
     MOCK_METHOD(int, getPort, (), (const, override));
-    MOCK_METHOD(int, getPortV6, (), (const, override));
     MOCK_METHOD(bool, getOnlineMode, (), (const, override));
     MOCK_METHOD(void, shutdown, (), (override));
     MOCK_METHOD(void, reload, (), (override));
@@ -51,8 +51,8 @@ public:
     MOCK_METHOD(void, broadcastMessage, (const endstone::Message &), (const, override));
     MOCK_METHOD(bool, isPrimaryThread, (), (const, override));
     MOCK_METHOD(endstone::ItemFactory &, getItemFactory, (), (const, override));
-    MOCK_METHOD(endstone::Scoreboard *, getScoreboard, (), (const, override));
-    MOCK_METHOD(std::shared_ptr<endstone::Scoreboard>, createScoreboard, (), (override));
+    MOCK_METHOD(endstone::Nullable<endstone::Scoreboard>, getScoreboard, (), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::Scoreboard>, createScoreboard, (), (override));
     MOCK_METHOD(float, getCurrentMillisecondsPerTick, (), (override));
     MOCK_METHOD(float, getAverageMillisecondsPerTick, (), (override));
     MOCK_METHOD(float, getCurrentTicksPerSecond, (), (override));

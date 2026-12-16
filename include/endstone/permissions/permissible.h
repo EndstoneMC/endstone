@@ -18,8 +18,10 @@
 #include <string>
 #include <unordered_set>
 
+#include "endstone/object.h"
 #include "endstone/permissions/permission_attachment_info.h"
 #include "endstone/permissions/permission_level.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -32,7 +34,7 @@ class PermissionAttachment;
 /**
  * @brief Represents an object that may become a server operator and can be assigned permissions.
  */
-class Permissible {
+class Permissible : public Object {
 public:
     virtual ~Permissible() = default;
 
@@ -80,28 +82,30 @@ public:
     /**
      * @brief Adds a new PermissionAttachment with a single permission by name and value
      *
-     * @param plugin Plugin responsible for this attachment, may not be null or disabled
+     * @param plugin Plugin responsible for this attachment, may not be disabled
      * @param name Name of the permission to attach
      * @param value Value of the permission
      * @return The PermissionAttachment that was just created
+     * @throws std::invalid_argument if the plugin is disabled
      */
-    virtual PermissionAttachment *addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
+    virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) = 0;
 
     /**
      * @brief Adds a new empty PermissionAttachment to this object
      *
-     * @param plugin Plugin responsible for this attachment, may not be null or disabled
+     * @param plugin Plugin responsible for this attachment, may not be disabled
      * @return The PermissionAttachment that was just created
+     * @throws std::invalid_argument if the plugin is disabled
      */
-    virtual PermissionAttachment *addAttachment(Plugin &plugin) = 0;
+    virtual NotNull<PermissionAttachment> addAttachment(Plugin &plugin) = 0;
 
     /**
      * @brief Removes the given PermissionAttachment from this object
      *
      * @param attachment Attachment to remove
-     * @return true if the specified attachment was removed successfully, false when it isn't part of this object
+     * @throws std::invalid_argument if the attachment is not part of this object
      */
-    virtual bool removeAttachment(PermissionAttachment &attachment) = 0;
+    virtual void removeAttachment(const NotNull<PermissionAttachment> &attachment) = 0;
 
     /**
      * @brief Recalculates the permissions for this object, if the attachments have changed values.

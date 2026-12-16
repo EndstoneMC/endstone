@@ -24,13 +24,13 @@ namespace endstone::core {
 class EndstoneBlockState : public BlockState {
 public:
     explicit EndstoneBlockState(const EndstoneBlock &block);
-    explicit EndstoneBlockState(Dimension &dimension, BlockPos block_pos, const ::Block &block);
+    explicit EndstoneBlockState(const NotNull<Dimension> &dimension, BlockPos block_pos, const ::Block &block);
     [[nodiscard]] std::unique_ptr<Block> getBlock() const override;
     [[nodiscard]] std::string getType() const override;
     void setType(std::string type) override;
     [[nodiscard]] std::unique_ptr<BlockData> getData() const override;
     void setData(const BlockData &data) override;
-    [[nodiscard]] Dimension &getDimension() const override;
+    [[nodiscard]] NotNull<Dimension> getDimension() const override;
     [[nodiscard]] int getX() const override;
     [[nodiscard]] int getY() const override;
     [[nodiscard]] int getZ() const override;
@@ -40,7 +40,7 @@ public:
     bool update(bool force, bool apply_physics) override;
 
 private:
-    EndstoneDimension &dimension_;
+    NotNull<EndstoneDimension> dimension_;
     BlockSource &block_source_;
     BlockPos block_pos_;
     ::Block *block_;

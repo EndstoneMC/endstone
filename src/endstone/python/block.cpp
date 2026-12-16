@@ -32,7 +32,7 @@ void init_block(py::module_ &m, py::class_<Block> &block)
         .finalize();
 
     // register class handles up front so cross-references render as Python names in the stubs
-    auto block_type = py::class_<BlockType>(m, "BlockType", "Represents a block type.");
+    auto block_type = py::class_<BlockType, py::smart_holder>(m, "BlockType", "Represents a block type.");
     auto block_data = py::class_<BlockData>(m, "BlockData", "Represents the data related to a live block");
     auto block_state = py::class_<BlockState>(
         m, "BlockState", "Represents a captured state of a block, which will not update automatically.");
@@ -44,8 +44,7 @@ void init_block(py::module_ &m, py::class_<Block> &block)
                                "Returns true if this BlockType has a corresponding ItemType.")
         .def("create_block_data", &BlockType::createBlockData,
              "Creates a new BlockData instance for this block type, with all properties initialized to defaults.")
-        .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.",
-                    py::return_value_policy::reference)
+        .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.")
         .def("__str__", &BlockType::getId)
         .def("__repr__", [](const BlockType &self) { return std::format("BlockType({})", self.getId()); })
         .def("__hash__", [](const BlockType &self) { return py::hash(py::str(std::string(self.getId()))); })
@@ -62,7 +61,7 @@ void init_block(py::module_ &m, py::class_<Block> &block)
     block_state.def_property_readonly("block", &BlockState::getBlock, "Gets the block represented by this block state.")
         .def_property("type", &BlockState::getType, &BlockState::setType, "Gets or sets the type of this block state.")
         .def_property("data", &BlockState::getData, &BlockState::setData, "Gets or sets the data for this block state.")
-        .def_property_readonly("dimension", &BlockState::getDimension, py::return_value_policy::reference,
+        .def_property_readonly("dimension", &BlockState::getDimension,
                                "Gets the dimension which contains the block represented by this block state.")
         .def_property_readonly("x", &BlockState::getX, "Gets the x-coordinate of this block state.")
         .def_property_readonly("y", &BlockState::getY, "Gets the y-coordinate of this block state.")
@@ -82,8 +81,7 @@ void init_block(py::module_ &m, py::class_<Block> &block)
              py::arg("offset_y"), py::arg("offset_z"), "Gets the block at the given offsets")
         .def("get_relative", py::overload_cast<BlockFace, int>(&Block::getRelative), py::arg("face"),
              py::arg("distance") = 1, "Gets the block at the given distance of the given face")
-        .def_property_readonly("dimension", &Block::getDimension, "Gets the dimension which contains this Block",
-                               py::return_value_policy::reference)
+        .def_property_readonly("dimension", &Block::getDimension, "Gets the dimension which contains this Block")
         .def_property_readonly("x", &Block::getX, "Gets the x-coordinate of this block")
         .def_property_readonly("y", &Block::getY, "Gets the y-coordinate of this block")
         .def_property_readonly("z", &Block::getZ, "Gets the z-coordinate of this block")

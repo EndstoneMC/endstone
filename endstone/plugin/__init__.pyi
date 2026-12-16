@@ -37,7 +37,7 @@ class PluginLoader:
     Represents a plugin loader, which handles direct access to specific types of plugins
     """
     def __init__(self, server: Server) -> None: ...
-    def load_plugin(self, file: str) -> Plugin:
+    def load_plugin(self, file: str) -> Plugin | None:
         """
         Loads the plugin contained in the specified file
         """
@@ -363,7 +363,7 @@ class PluginManager:
     """
     Represents a plugin manager that handles all plugins from the Server
     """
-    def get_plugin(self, name: str) -> Plugin:
+    def get_plugin(self, name: str) -> Plugin | None:
         """
         Checks if the given plugin is loaded and returns it when applicable.
         """
@@ -377,12 +377,12 @@ class PluginManager:
     @typing.overload
     def is_plugin_enabled(self, plugin: str) -> bool: ...
     @typing.overload
-    def is_plugin_enabled(self, plugin: Plugin) -> bool:
+    def is_plugin_enabled(self, plugin: Plugin | None) -> bool:
         """
         Checks if the given plugin is enabled or not
         """
 
-    def load_plugin(self, file: str) -> Plugin:
+    def load_plugin(self, file: str) -> Plugin | None:
         """
         Loads the plugin in the specified file
         """
@@ -441,7 +441,7 @@ class PluginManager:
         Registers the given event
         """
 
-    def get_permission(self, name: str) -> Permission:
+    def get_permission(self, name: str) -> Permission | None:
         """
         Gets a Permission from its fully qualified name.
         """
@@ -547,4 +547,4 @@ class ServiceManager:
         Unregister a particular provider.
         """
 
-    def load(self, name: str) -> Service: ...
+    def load(self, name: str) -> Service | None: ...

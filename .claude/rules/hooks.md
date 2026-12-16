@@ -16,7 +16,7 @@ paths:
   2. Locate the BDS routine that applies Y by something it provably touches: a sound, particle, stat, loot or spawn call, `setBlock`, `remove` or `add`, a unique format string.
   3. Walk `xrefs_to` callers up until every path funnels through one function that both platforms keep out of line, with validation above and the mutation below.
   4. Confirm the non-player paths reach it.
-- Reach a BDS function by the first of these that works, and say in the commit message why the ones above it fail:
+- Reach a BDS function by the first of these that works, and say on the Linear issue why the ones above it fail:
   1. a BDS gameplay event;
   2. an already resolved anchor, a member read of a reconstructed struct, or the caller Endstone already hooks;
   3. a faithful reimplementation of a readable non-virtual body in `src/bedrock` (`rules/bedrock.md`);
@@ -24,7 +24,7 @@ paths:
   5. a new symbol config entry or a vtable hook, each re-cut on both platforms every bump; an over-generic pattern can bind the wrong function with no warning.
 - A read-only accessor, a convenience wrapper over an existing reconstruction, or a value an existing hook already sees stops at options 1 to 4.
 - Back a performance hook with a measured server-thread cost, and delete it when a cheaper mechanism covers it.
-- Hook a gameplay-handler virtual through `vhook::create<Ordinal>`. Hook every other function through a symbol config entry; when no stable pattern can be cut, use a vtable hook and say why in the commit message. A wrong ordinal calls another function with no error, while a stale pattern fails at the dumper.
+- Hook a gameplay-handler virtual through `vhook::create<Ordinal>`. Hook every other function through a symbol config entry; when no stable pattern can be cut, use a vtable hook and say why on the Linear issue. A wrong ordinal calls another function with no error, while a stale pattern fails at the dumper.
 
 ## Declaring and binding a hook
 
@@ -60,12 +60,12 @@ paths:
 
 ## Platform splits
 
-- Hook the same function on both platforms. When one platform inlines or reshapes it, or BDS formats differently per platform, hook another function there under `#ifdef _WIN32` / `#elif __linux__`, and say why in the commit message.
+- Hook the same function on both platforms. When one platform inlines or reshapes it, or BDS formats differently per platform, hook another function there under `#ifdef _WIN32` / `#elif __linux__`, and say why on the Linear issue.
 - On Linux, resolve the executable base from `/proc/self/exe`: named anonymous mappings such as `[anon:mimalloc]` parse as modules in `/proc/self/maps`.
 
 ## Packet hooks
 
-- Add a packet hook as an `EndstonePacketHandler::handle(<Packet> &)` specialization in `bedrock_hooks/packet.cpp`, registered with `EndstonePacketHandlerDispatcher<XPacket>::set(&packet->handler_)` in the `MinecraftPackets::createPacket` hook. Call `handle()` to forward to the vanilla dispatcher. To drop the packet, return without calling it and say in the commit message whether the drop desyncs the client.
+- Add a packet hook as an `EndstonePacketHandler::handle(<Packet> &)` specialization in `bedrock_hooks/packet.cpp`, registered with `EndstonePacketHandlerDispatcher<XPacket>::set(&packet->handler_)` in the `MinecraftPackets::createPacket` hook. Call `handle()` to forward to the vanilla dispatcher. To drop the packet, return without calling it and say on the Linear issue whether the drop desyncs the client.
 - Add the real packet type under `src/bedrock/network/packet/` before keying a dispatcher on it, in place of a raw `Packet&`.
 - Write packet handling in the packet handler, modelled on Paper's `PlayerConnection`: resolve the sender lazily, fire the events, then forward or drop.
 

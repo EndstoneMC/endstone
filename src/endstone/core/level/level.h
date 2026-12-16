@@ -37,9 +37,9 @@ public:
     [[nodiscard]] std::vector<Actor *> getActors() const override;
     [[nodiscard]] int getTime() const override;
     void setTime(int time) override;
-    [[nodiscard]] std::vector<Dimension *> getDimensions() const override;
-    [[nodiscard]] Dimension *getDimension(std::string name) const override;
-    [[nodiscard]] Dimension *getDimension(int id) const;  // TODO(fixme): make it virtual
+    [[nodiscard]] std::vector<NotNull<Dimension>> getDimensions() const override;
+    [[nodiscard]] Nullable<Dimension> getDimension(std::string name) const override;
+    [[nodiscard]] Nullable<Dimension> getDimension(int id) const;  // TODO(fixme): make it virtual
     [[nodiscard]] std::int64_t getSeed() const override;
 
     [[nodiscard]] EndstoneServer &getServer() const;
@@ -51,7 +51,7 @@ private:
 
     EndstoneServer &server_;
     ::Level &level_;
-    std::map<int, std::unique_ptr<Dimension>> dimensions_;
+    std::map<int, std::shared_ptr<Dimension>> dimensions_;
     ServerWaypointManager waypoint_manager_;
 };
 

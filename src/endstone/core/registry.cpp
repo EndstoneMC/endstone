@@ -45,10 +45,10 @@ const Enchant *EndstoneRegistry<Enchantment, Enchant>::getMinecraft(Identifier<E
 }
 
 template <>
-std::unique_ptr<Registry<Enchantment>> EndstoneRegistry<Enchantment, Enchant>::create()
+NotNull<Registry<Enchantment>> EndstoneRegistry<Enchantment, Enchant>::create()
 {
-    return std::make_unique<EndstoneRegistry>(
-        [](const auto &key, const auto &handle) { return std::make_unique<EndstoneEnchantment>(key, handle); });
+    return std::make_shared<EndstoneRegistry>(
+        [](const auto &key, const auto &handle) { return std::make_shared<EndstoneEnchantment>(key, handle); });
 }
 
 template <>
@@ -69,10 +69,10 @@ const ::Item *EndstoneRegistry<ItemType, ::Item>::getMinecraft(Identifier<ItemTy
 }
 
 template <>
-std::unique_ptr<Registry<ItemType>> EndstoneRegistry<ItemType, ::Item>::create()
+NotNull<Registry<ItemType>> EndstoneRegistry<ItemType, ::Item>::create()
 {
-    return std::make_unique<EndstoneRegistry>(
-        [](auto _, const auto &handle) { return std::make_unique<EndstoneItemType>(handle); });
+    return std::make_shared<EndstoneRegistry>(
+        [](auto _, const auto &handle) { return std::make_shared<EndstoneItemType>(handle); });
 }
 
 template <>
@@ -95,15 +95,15 @@ const ::BlockType *EndstoneRegistry<BlockType, ::BlockType>::getMinecraft(Identi
 }
 
 template <>
-std::unique_ptr<Registry<BlockType>> EndstoneRegistry<BlockType, ::BlockType>::create()
+NotNull<Registry<BlockType>> EndstoneRegistry<BlockType, ::BlockType>::create()
 {
-    auto registry = std::make_unique<EndstoneRegistry>(
-        [](auto _, const auto &handle) { return std::make_unique<EndstoneBlockType>(handle); });
+    auto registry = std::make_shared<EndstoneRegistry>(
+        [](auto _, const auto &handle) { return std::make_shared<EndstoneBlockType>(handle); });
     const auto &server = EndstoneServer::getInstance();
     const auto &level = server.getEndstoneLevel()->getHandle();
     level.getBlockTypeRegistry()->forEachBlockType([&](const ::BlockType &block_type) {
         std::string id = std::string(block_type.getName().getStringView());
-        registry->cache_.emplace(id, std::make_unique<EndstoneBlockType>(block_type));
+        registry->cache_.emplace(id, std::make_shared<EndstoneBlockType>(block_type));
         return true;
     });
     return registry;

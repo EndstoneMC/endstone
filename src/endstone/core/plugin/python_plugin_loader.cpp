@@ -42,12 +42,12 @@ PythonPluginLoader::~PythonPluginLoader()
     obj_.release();
 }
 
-Plugin *PythonPluginLoader::loadPlugin(std::string file)
+Nullable<Plugin> PythonPluginLoader::loadPlugin(std::string file)
 {
     return pimpl()->loadPlugin(file);
 }
 
-std::vector<Plugin *> PythonPluginLoader::loadPlugins(std::string directory)
+std::vector<NotNull<Plugin>> PythonPluginLoader::loadPlugins(std::string directory)
 {
     return pimpl()->loadPlugins(directory);
 }

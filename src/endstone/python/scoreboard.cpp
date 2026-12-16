@@ -38,7 +38,7 @@ void init_scoreboard(py::module_ &m)
         .value("DESCENDING", ObjectiveSortOrder::Descending, "Sorts the objectives in the descending order")
         .finalize();
 
-    auto scoreboard = py::class_<Scoreboard, std::shared_ptr<Scoreboard>>(m, "Scoreboard", "Represents a scoreboard");
+    auto scoreboard = py::class_<Scoreboard, py::smart_holder>(m, "Scoreboard", "Represents a scoreboard");
     auto objective = py::class_<Objective>(
         m, "Objective", "Represents an objective on a scoreboard that can show scores specific to entries.");
 
@@ -61,8 +61,8 @@ void init_scoreboard(py::module_ &m)
                                "Shows if this score has been set at any point in time.")
         .def_property_readonly("objective", &Score::getObjective, "Gets the Objective being tracked by this Score.",
                                py::return_value_policy::reference_internal)
-        .def_property_readonly("scoreboard", &Score::getScoreboard, "Gets the scoreboard for the associated objective.",
-                               py::return_value_policy::reference);
+        .def_property_readonly("scoreboard", &Score::getScoreboard,
+                               "Gets the scoreboard for the associated objective.");
 
     objective.def_property_readonly("name", &Objective::getName, "Gets the name of this Objective")
         .def_property("display_name", &Objective::getDisplayName, &Objective::setDisplayName,
@@ -71,8 +71,7 @@ void init_scoreboard(py::module_ &m)
         .def_property_readonly("is_modifiable", &Objective::isModifiable,
                                "Gets if the objective's scores can be modified directly by a plugin")
         .def_property_readonly("scoreboard", &Objective::getScoreboard,
-                               "Gets the scoreboard to which this objective is attached",
-                               py::return_value_policy::reference)
+                               "Gets the scoreboard to which this objective is attached")
         .def("unregister", &Objective::unregister, "Unregisters this objective from the associated Scoreboard.")
         .def_property_readonly("is_displayed", &Objective::isDisplayed,
                                "Gets if the objective is currently displayed in a slot.")

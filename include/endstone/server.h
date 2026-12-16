@@ -28,6 +28,7 @@
 #include "endstone/ban/player_ban_list.h"
 #include "endstone/block/block_data.h"
 #include "endstone/boss/boss_bar.h"
+#include "endstone/check.h"
 #include "endstone/lang/language.h"
 #include "endstone/level/level.h"
 #include "endstone/logger.h"
@@ -148,7 +149,7 @@ public:
      *
      * @return the server level
      */
-    [[nodiscard]] virtual Level *getLevel() const = 0;
+    [[nodiscard]] virtual Nullable<Level> getLevel() const = 0;
 
     /**
      * @brief Gets a list of all currently online players.
@@ -185,13 +186,6 @@ public:
      * @return the port number of this server
      */
     [[nodiscard]] virtual int getPort() const = 0;
-
-    /**
-     * @brief Get the game port (IPv6) that the server runs on.
-     *
-     * @return the port number of this server
-     */
-    [[nodiscard]] virtual int getPortV6() const = 0;
 
     /**
      * @brief Gets whether the Server is in online mode or not.
@@ -274,7 +268,7 @@ public:
      *
      * @return the default server scoreboard
      */
-    [[nodiscard]] virtual Scoreboard *getScoreboard() const = 0;
+    [[nodiscard]] virtual Nullable<Scoreboard> getScoreboard() const = 0;
 
     /**
      * @brief Creates a new Scoreboard to be tracked by the server.
@@ -283,48 +277,48 @@ public:
      *
      * @return the newly created Scoreboard
      */
-    [[nodiscard]] virtual std::shared_ptr<Scoreboard> createScoreboard() = 0;
+    [[nodiscard]] virtual NotNull<Scoreboard> createScoreboard() = 0;
 
     /**
      * @brief Gets the current milliseconds per tick (MSPT).
      *
      * @return The average current of milliseconds per tick.
      */
-    virtual float getCurrentMillisecondsPerTick() = 0;
+    [[nodiscard]] virtual float getCurrentMillisecondsPerTick() = 0;
 
     /**
      * @brief Gets the average milliseconds per tick (MSPT).
      *
      * @return The average number of milliseconds per tick.
      */
-    virtual float getAverageMillisecondsPerTick() = 0;
+    [[nodiscard]] virtual float getAverageMillisecondsPerTick() = 0;
 
     /**
      * @brief Gets the current ticks per second (TPS).
      *
      * @return The current ticks per second
      */
-    virtual float getCurrentTicksPerSecond() = 0;
+    [[nodiscard]] virtual float getCurrentTicksPerSecond() = 0;
     /**
      * @brief Gets the average ticks per second (TPS).
      *
      * @return The average ticks per second
      */
-    virtual float getAverageTicksPerSecond() = 0;
+    [[nodiscard]] virtual float getAverageTicksPerSecond() = 0;
 
     /**
      * @brief Gets the current tick usage of the server.
      *
      * @return The current tick usage in percentage.
      */
-    virtual float getCurrentTickUsage() = 0;
+    [[nodiscard]] virtual float getCurrentTickUsage() = 0;
 
     /**
      * @brief Gets the average tick usage of the server.
      *
      * @return The average tick usage in percentage.
      */
-    virtual float getAverageTickUsage() = 0;
+    [[nodiscard]] virtual float getAverageTickUsage() = 0;
 
     /**
      * @brief Gets the start time of the server.
@@ -398,20 +392,31 @@ public:
     [[nodiscard]] virtual ServiceManager &getServiceManager() const = 0;
 
     /**
-     * @brief Returns the registry for the given type.
+     * @brief Returns the registry for the given type name.
      *
-     * If no registry is present for the given type null will be returned.
+     * If no registry is present for the given type name, an empty handle will be returned.
      *
      * @param type of the registry to get
      *
-     * @return the corresponding registry or null if not present
+     * @return the corresponding registry, or an empty handle if not present
      */
-    [[nodiscard]] virtual IRegistry *_getRegistry(const std::string &type) const = 0;
+    [[nodiscard]] virtual Nullable<IRegistry> _getRegistry(const std::string &type) const = 0;
 
+    /**
+     * @brief Returns the registry for the given element type.
+     *
+     * @tparam T The element type whose registry to retrieve, which declares ENDSTONE_REGISTRY_TYPE.
+     * @return the corresponding registry.
+     * @throws std::invalid_argument if the registry is not available yet, which is the case until the world is loaded.
+     */
     template <typename T>
-    [[nodiscard]] const Registry<T> &getRegistry() const
+        requires requires { T::RegistryType; }
+    [[nodiscard]] NotNull<Registry<T>> getRegistry() const
     {
-        return *static_cast<Registry<T> *>(_getRegistry(T::RegistryType));
+        const auto registry = _getRegistry(T::RegistryType);
+        Preconditions::checkArgument(static_cast<bool>(registry), "{} points to a registry that is not available yet",
+                                     T::RegistryType);
+        return registry.template cast<Registry<T>>().value();
     }
 
     /**
@@ -419,9 +424,9 @@ public:
      *
      * @param id the id of the map to get
      *
-     * @return a map view if it exists, or null otherwise
+     * @return a map view if it exists, or an empty handle otherwise
      */
-    [[nodiscard]] virtual MapView *getMap(std::int64_t id) const = 0;
+    [[nodiscard]] virtual Nullable<MapView> getMap(std::int64_t id) const = 0;
 
     /**
      * @brief Create a new map with an automatically assigned ID.
@@ -430,7 +435,7 @@ public:
      *
      * @return a newly created map view
      */
-    [[nodiscard]] virtual MapView &createMap(const Dimension &dimension) const = 0;
+    [[nodiscard]] virtual NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const = 0;
 
     /**
      * @brief Used for all administrative messages, such as an operator using a command.

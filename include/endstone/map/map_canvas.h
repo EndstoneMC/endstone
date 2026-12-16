@@ -20,6 +20,7 @@
 #include "endstone/map/map_cursor.h"
 #include "endstone/util/color.h"
 #include "endstone/util/image.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -39,7 +40,7 @@ public:
      *
      * @return The MapView this canvas is attached to.
      */
-    [[nodiscard]] virtual MapView &getMapView() const = 0;
+    [[nodiscard]] virtual NotNull<MapView> getMapView() const = 0;
 
     /**
      * @brief Get the cursors associated with this canvas.

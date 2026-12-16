@@ -44,10 +44,10 @@ class PyPluginLoader : public PluginLoader {
 public:
     using PluginLoader::PluginLoader;
 
-    [[nodiscard]] Plugin *loadPlugin(std::string file) override
+    [[nodiscard]] Nullable<Plugin> loadPlugin(std::string file) override
     {
         try {
-            PYBIND11_OVERRIDE_PURE_NAME(Plugin *, PluginLoader, "load_plugin", loadPlugin, file);
+            PYBIND11_OVERRIDE_PURE_NAME(Nullable<Plugin>, PluginLoader, "load_plugin", loadPlugin, file);
         }
         catch (std::exception &e) {
             server_.getLogger().error("Error occurred when trying to load plugins in '{}': {}", file, e.what());
@@ -55,10 +55,11 @@ public:
         }
     }
 
-    std::vector<Plugin *> loadPlugins(std::string directory) override
+    std::vector<NotNull<Plugin>> loadPlugins(std::string directory) override
     {
         try {
-            PYBIND11_OVERRIDE_PURE_NAME(std::vector<Plugin *>, PluginLoader, "load_plugins", loadPlugins, directory);
+            PYBIND11_OVERRIDE_PURE_NAME(std::vector<NotNull<Plugin>>, PluginLoader, "load_plugins", loadPlugins,
+                                        directory);
         }
         catch (std::exception &e) {
             server_.getLogger().error("Error occurred when trying to load plugins in '{}': {}", directory, e.what());
@@ -186,10 +187,10 @@ void init_plugin(py::module &m)
 
     plugin_loader  //
         .def(py::init<Server &>(), py::arg("server"))
-        .def("load_plugin", &PluginLoader::loadPlugin, py::arg("file"), py::return_value_policy::reference,
+        .def("load_plugin", &PluginLoader::loadPlugin, py::arg("file"),
              "Loads the plugin contained in the specified file")
         .def("load_plugins", &PluginLoader::loadPlugins, py::arg("directory"),
-             py::return_value_policy::reference_internal, "Loads the plugin contained within the specified directory")
+             "Loads the plugin contained within the specified directory")
         .def("enable_plugin", &PluginLoader::enablePlugin, py::arg("plugin"), "Enables the specified plugin")
         .def("disable_plugin", &PluginLoader::disablePlugin, py::arg("plugin"), "Disables the specified plugin")
         .def_property_readonly("plugin_file_filters", &PluginLoader::getPluginFileFilters,
@@ -199,19 +200,19 @@ void init_plugin(py::module &m)
 
     py::class_<PluginManager>(m, "PluginManager",
                               "Represents a plugin manager that handles all plugins from the Server")
-        .def("get_plugin", &PluginManager::getPlugin, py::arg("name"), py::return_value_policy::reference,
+        .def("get_plugin", &PluginManager::getPlugin, py::arg("name"),
              "Checks if the given plugin is loaded and returns it when applicable.")
         .def_property_readonly("plugins", &PluginManager::getPlugins, "Gets a list of all currently loaded plugins")
         .def("is_plugin_enabled", py::overload_cast<const std::string &>(&PluginManager::isPluginEnabled, py::const_),
              py::arg("plugin"), "Checks if the given plugin is enabled or not")
-        .def("is_plugin_enabled", py::overload_cast<Plugin *>(&PluginManager::isPluginEnabled, py::const_),
+        .def("is_plugin_enabled",
+             py::overload_cast<const Nullable<Plugin> &>(&PluginManager::isPluginEnabled, py::const_),
              py::arg("plugin"), "Checks if the given plugin is enabled or not")
-        .def("load_plugin", &PluginManager::loadPlugin, py::arg("file"), py::return_value_policy::reference,
-             "Loads the plugin in the specified file")
+        .def("load_plugin", &PluginManager::loadPlugin, py::arg("file"), "Loads the plugin in the specified file")
         .def("load_plugins", py::overload_cast<std::string>(&PluginManager::loadPlugins), py::arg("directory"),
-             py::return_value_policy::reference_internal, "Loads the plugin contained within the specified directory")
+             "Loads the plugin contained within the specified directory")
         .def("load_plugins", py::overload_cast<std::vector<std::string>>(&PluginManager::loadPlugins), py::arg("files"),
-             py::return_value_policy::reference_internal, "Loads the plugins in the list of the files")
+             "Loads the plugins in the list of the files")
         .def("enable_plugin", &PluginManager::enablePlugin, py::arg("plugin"), "Enables the specified plugin")
         .def("enable_plugins", &PluginManager::enablePlugins, "Enable all the loaded plugins")
         .def("disable_plugin", &PluginManager::disablePlugin, py::arg("plugin"), "Disables the specified plugin")
@@ -222,20 +223,19 @@ void init_plugin(py::module &m)
         .def(
             "register_event",
             [](PluginManager &self, std::string event, const std::function<void(Event *)> &executor,
-               EventPriority priority, Plugin &plugin, bool ignore_cancelled) {
+               EventPriority priority, const NotNull<Plugin> &plugin, bool ignore_cancelled) {
                 self.registerEvent(
                     std::move(event), [executor](Event &e) { executor(&e); }, priority, plugin, ignore_cancelled);
             },
             py::arg("name"), py::arg("executor"), py::arg("priority"), py::arg("plugin"), py::arg("ignore_cancelled"),
             "Registers the given event")
-        .def("get_permission", &PluginManager::getPermission, py::arg("name"), py::return_value_policy::reference,
+        .def("get_permission", &PluginManager::getPermission, py::arg("name"),
              "Gets a Permission from its fully qualified name.")
-        .def("remove_permission", py::overload_cast<Permission &>(&PluginManager::removePermission), py::arg("perm"),
-             "Removes a Permission registration from this plugin manager by permission object.")
+        .def("remove_permission", py::overload_cast<const NotNull<Permission> &>(&PluginManager::removePermission),
+             py::arg("perm"), "Removes a Permission registration from this plugin manager by permission object.")
         .def("remove_permission", py::overload_cast<std::string>(&PluginManager::removePermission), py::arg("name"),
              "Removes a Permission registration from this plugin manager by name.")
         .def("get_default_permissions", &PluginManager::getDefaultPermissions, py::arg("level"),
-             py::return_value_policy::reference_internal,
              "Gets the default permissions for the given permission level.")
         .def("recalculate_permission_defaults", &PluginManager::recalculatePermissionDefaults, py::arg("perm"),
              "Recalculates the defaults for the given Permission.")
@@ -280,10 +280,10 @@ void init_plugin(py::module &m)
              py::arg("priority"), "Register a provider of a service.", py::keep_alive<1, 3>())
         .def("unregister_all", &ServiceManager::unregisterAll, py::arg("plugin"),
              "Unregister all the services registered by a particular plugin.")
-        .def("unregister", py::overload_cast<std::string, const Service &>(&ServiceManager::unregister),
+        .def("unregister", py::overload_cast<std::string, const NotNull<Service> &>(&ServiceManager::unregister),
              py::arg("name"), py::arg("provider"), "Unregister a particular provider for a particular service.")
-        .def("unregister", py::overload_cast<const Service &>(&ServiceManager::unregister), py::arg("provider"),
-             "Unregister a particular provider.")
+        .def("unregister", py::overload_cast<const NotNull<Service> &>(&ServiceManager::unregister),
+             py::arg("provider"), "Unregister a particular provider.")
         .def("load", &ServiceManager::get, py::arg("name"));
 }
 

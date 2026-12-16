@@ -123,7 +123,7 @@ public:
     [[nodiscard]] const std::string &getName() const;
     [[nodiscard]] const std::string &getTypeId() const;
     WeakRef<Dimension> getWeakRef();
-    [[nodiscard]] endstone::Dimension &getEndstoneDimension() const;  // Endstone
+    [[nodiscard]] endstone::NotNull<endstone::Dimension> getEndstoneDimension() const;  // Endstone
 
 private:
     std::vector<ActorChunkTransferEntry> actor_chunk_transfer_queue_;  // +104

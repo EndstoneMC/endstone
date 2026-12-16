@@ -26,7 +26,9 @@
 namespace endstone::core {
 EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id)
 {
-    EndstoneMapView::addRenderer(std::make_unique<EndstoneMapRenderer>());
+    const auto renderer = std::make_shared<EndstoneMapRenderer>();
+    renderers_.emplace_back(renderer);
+    canvases_[renderer] = std::unordered_map<std::uint64_t, std::shared_ptr<EndstoneMapCanvas>>();
 }
 
 std::int64_t EndstoneMapView::getId() const
@@ -77,9 +79,9 @@ void EndstoneMapView::setCenterZ(const int z)
     }
 }
 
-Dimension *EndstoneMapView::getDimension() const
+Nullable<Dimension> EndstoneMapView::getDimension() const
 {
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     const auto dimension = level->getHandle().getDimension(getHandle().getDimensionId());
     if (!dimension.isSet()) {
         return nullptr;
@@ -87,9 +89,9 @@ Dimension *EndstoneMapView::getDimension() const
     return level->getDimension(dimension.unwrap()->getDimensionId().value);
 }
 
-void EndstoneMapView::setDimension(const Dimension &dimension)
+void EndstoneMapView::setDimension(const NotNull<Dimension> &dimension)
 {
-    getHandle().setDimensionId({std::to_underlying(dimension.getType())});
+    getHandle().setDimensionId({std::to_underlying(dimension->getType())});
 }
 
 std::vector<std::shared_ptr<MapRenderer>> EndstoneMapView::getRenderers() const

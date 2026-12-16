@@ -21,6 +21,7 @@
 
 #include "endstone/command/command_sender.h"
 #include "endstone/level/location.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 class Item;
@@ -108,7 +109,7 @@ public:
      *
      * @return The current Dimension this actor resides in
      */
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 
     /**
      * @return Sets the actor's rotation.
@@ -124,6 +125,7 @@ public:
      * @return Teleports this actor to the given location.
      *
      * @param location New location to teleport this actor to
+     * @throws std::invalid_argument if the location has no dimension
      */
     virtual bool teleport(const Location &location) = 0;
 

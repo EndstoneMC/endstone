@@ -23,6 +23,7 @@
 #include "detail.h"
 #include "identifier.h"
 #include "server.h"
+#include "util/pointers.h"
 
 namespace endstone {
 class IRegistry {
@@ -70,9 +71,10 @@ public:
          * @brief Look up a registry entry by identifier.
          *
          * @param id Identifier to look up.
-         * @return Pointer to the entry, or nullptr if not found.
+         * @return The entry, or an empty handle if not found.
+         * @throws std::invalid_argument if the registry is not available yet.
          */
-        static const T *get(Id id) { return detail::getServer().getRegistry<T>().get(id); }
+        static Nullable<T> get(Id id) { return detail::getServer().getRegistry<T>()->get(id); }
 
         bool operator==(const Id &other) const { return getId() == other; }
         bool operator!=(const Id &other) const { return !(*this == other); }
@@ -84,51 +86,24 @@ public:
     /**
      * @brief Get the object by its identifier.
      *
-     * Returns a raw pointer to the object, or nullptr if not found.
-     *
      * @param id Identifier to look up.
-     * @return T* Pointer to the object, or nullptr if it does not exist.
+     * @return The object, or an empty handle if it does not exist.
      */
-    virtual T *get(Identifier<T> id) noexcept = 0;
-
-    /**
-     * @brief Get the object by its identifier.
-     *
-     * Returns a raw pointer to the object, or nullptr if not found.
-     *
-     * @param id Non-null identifier to look up.
-     * @return const T* Pointer to the object, or nullptr if it does not exist.
-     */
-    virtual const T *get(Identifier<T> id) const noexcept = 0;
+    [[nodiscard]] virtual Nullable<T> get(Identifier<T> id) const noexcept = 0;
 
     /**
      * @brief Get the object by its identifier or throw if missing.
      *
      * @param id identifier of the object to retrieve.
-     * @return T& Reference to the object with the given identifier.
-     * @throws std::invalid_argument if no object with the given identifier exists.
+     * @return The object with the given identifier.
+     * @throws std::out_of_range if no object with the given identifier exists.
      */
-    virtual T &getOrThrow(Identifier<T> id)
+    [[nodiscard]] virtual NotNull<T> getOrThrow(Identifier<T> id) const
     {
-        if (auto *p = get(id)) {
-            return *p;
+        if (const auto entry = get(id)) {
+            return entry.value();
         }
-        throw std::invalid_argument(std::format("No registry entry found for identifier: {}", id));
-    }
-
-    /**
-     * @brief Get the object by its identifier or throw if missing.
-     *
-     * @param id identifier of the object to retrieve.
-     * @return const T& Const reference to the object with the given identifier.
-     * @throws std::invalid_argument if no object with the given identifier exists.
-     */
-    virtual const T &getOrThrow(Identifier<T> id) const
-    {
-        if (auto *p = get(id)) {
-            return *p;
-        }
-        throw std::invalid_argument(std::format("No registry entry found for identifier: {}", id));
+        throw std::out_of_range(std::format("No value for {} in {}", id, T::RegistryType));
     }
 
     /**

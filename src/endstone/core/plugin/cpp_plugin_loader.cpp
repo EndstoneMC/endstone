@@ -53,7 +53,7 @@ CppPluginLoader::CppPluginLoader(Server &server) : PluginLoader(server)
     }
 }
 
-Plugin *CppPluginLoader::loadPlugin(std::string file)
+Nullable<Plugin> CppPluginLoader::loadPlugin(std::string file)
 {
     auto &logger = server_.getLogger();
     auto path = absolute(fs::path(file));
@@ -130,13 +130,10 @@ Plugin *CppPluginLoader::loadPlugin(std::string file)
         return nullptr;
     }
 
-    return plugins_
-        .emplace_back(plugin,
-                      [close](const Plugin *plugin) {
-                          delete plugin;
-                          close();
-                      })
-        .get();
+    return std::shared_ptr<Plugin>(plugin, [close](const Plugin *plugin) {
+        delete plugin;
+        close();
+    });
 }
 
 std::vector<std::string> CppPluginLoader::getPluginFileFilters() const

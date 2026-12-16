@@ -26,13 +26,14 @@
 namespace py = pybind11;
 
 namespace endstone::python {
-void init_actor(py::module_ &, py::class_<Actor, CommandSender> &actor, py::class_<Mob, Actor> &mob);
+void init_actor(py::module_ &, py::class_<Actor, CommandSender, py::smart_holder> &actor,
+                py::class_<Mob, Actor, py::smart_holder> &mob);
 void init_attribute(py::module_ &);
 void init_ban(py::module_ &);
 void init_block(py::module_ &, py::class_<Block> &block);
 void init_boss(py::module_ &);
 void init_color_format(py::module_ &);
-void init_command(py::module &, py::class_<CommandSender, Permissible> &command_sender);
+void init_command(py::module &, py::class_<CommandSender, Permissible, py::smart_holder> &command_sender);
 void init_damage(py::module_ &);
 void init_effect(py::module_ &);
 void init_enchantments(py::module_ &);
@@ -41,14 +42,15 @@ void init_form(py::module_ &);
 void init_game_mode(py::module_ &);
 void init_inventory(py::module_ &, py::class_<ItemStack> &item_stack);
 void init_lang(py::module_ &);
-void init_level(py::module_ &, py::class_<Level> &level, py::class_<Dimension> &dimension,
-                py::class_<Location> &location);
+void init_level(py::module_ &, py::class_<Level, py::smart_holder> &level,
+                py::class_<Dimension, py::smart_holder> &dimension, py::class_<Location> &location);
 void init_logger(py::module_ &);
 void init_map(py::module_ &);
 void init_nbt(py::module_ &);
-void init_permissions(py::module_ &, py::class_<Permissible> &permissible, py::class_<Permission> &permission);
-void init_player(py::module_ &, py::class_<OfflinePlayer> &offline_player,
-                 py::class_<Player, Mob, OfflinePlayer> &player);
+void init_permissions(py::module_ &, py::class_<Permissible, py::smart_holder> &permissible,
+                      py::class_<Permission, py::smart_holder> &permission);
+void init_player(py::module_ &, py::class_<OfflinePlayer, py::smart_holder> &offline_player,
+                 py::class_<Player, Mob, OfflinePlayer, py::smart_holder> &player);
 void init_plugin(py::module_ &);
 void init_potion(py::module_ &);
 void init_registry(py::module_ &);
@@ -129,26 +131,28 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
     // Forward declaration, see:
     // https://pybind11.readthedocs.io/en/stable/advanced/misc.html#avoiding-c-types-in-docstrings
     auto event = py::class_<Event>(m_event, "Event", "Represents an event.");
-    auto permissible = py::class_<Permissible>(
+    auto permissible = py::class_<Permissible, py::smart_holder>(
         m_permissions, "Permissible",
         "Represents an object that may become a server operator and can be assigned permissions.");
-    auto permission = py::class_<Permission>(m_permissions, "Permission",
-                                             "Represents a unique permission that may be attached to a Permissible");
+    auto permission = py::class_<Permission, py::smart_holder>(
+        m_permissions, "Permission", "Represents a unique permission that may be attached to a Permissible");
     auto server = py::class_<Server>(m, "Server", "Represents a server implementation.");
     auto block = py::class_<Block>(m_block, "Block", "Represents a block.");
-    auto command_sender =
-        py::class_<CommandSender, Permissible>(m_command, "CommandSender", "Represents a command sender.");
-    auto actor = py::class_<Actor, CommandSender>(m_actor, "Actor", "Represents a base actor in the level.");
-    auto mob = py::class_<Mob, Actor>(m_actor, "Mob",
-                                      "Represents a mobile entity (i.e. living entity), such as a monster or player.");
-    auto offline_player = py::class_<OfflinePlayer>(
+    auto command_sender = py::class_<CommandSender, Permissible, py::smart_holder>(m_command, "CommandSender",
+                                                                                   "Represents a command sender.");
+    auto actor =
+        py::class_<Actor, CommandSender, py::smart_holder>(m_actor, "Actor", "Represents a base actor in the level.");
+    auto mob = py::class_<Mob, Actor, py::smart_holder>(
+        m_actor, "Mob", "Represents a mobile entity (i.e. living entity), such as a monster or player.");
+    auto offline_player = py::class_<OfflinePlayer, py::smart_holder>(
         m, "OfflinePlayer",
         "Represents a reference to a player identity and the data belonging to a player that is stored on the disk and "
         "can, thus, be retrieved without the player needing to be online.");
-    auto player = py::class_<Player, Mob, OfflinePlayer>(m, "Player", "Represents a player.");
+    auto player = py::class_<Player, Mob, OfflinePlayer, py::smart_holder>(m, "Player", "Represents a player.");
     auto item_stack = py::class_<ItemStack>(m_inventory, "ItemStack", "Represents a stack of items.");
-    auto level = py::class_<Level>(m_level, "Level");
-    auto dimension = py::class_<Dimension>(m_level, "Dimension", "Represents a dimension within a Level.");
+    auto level = py::class_<Level, py::smart_holder>(m_level, "Level");
+    auto dimension =
+        py::class_<Dimension, py::smart_holder>(m_level, "Dimension", "Represents a dimension within a Level.");
     auto vector = py::class_<Vector>(m_util, "Vector", "Represents a 3-dimensional vector.");
     auto location =
         py::class_<Location>(m_level, "Location", "Represents a 3-dimensional location in a dimension within a level.");
@@ -309,9 +313,8 @@ void init_server(py::class_<Server> &server)
         .def(
             "get_registry",
             [](const Server &self, const py::type &t) -> py::object { return get_registry(self, t, RegistryTypes{}); },
-            py::arg("type"), py::return_value_policy::reference, "Returns the registry for all the enchantments.")
-        .def_property_readonly("level", &Server::getLevel, py::return_value_policy::reference_internal,
-                               "Gets the server level.")
+            py::arg("type"), "Returns the registry for all the enchantments.")
+        .def_property_readonly("level", &Server::getLevel, "Gets the server level.")
         .def_property_readonly("online_players", &Server::getOnlinePlayers, py::return_value_policy::reference_internal,
                                "Gets a list of all currently online players.")
         .def_property("max_players", &Server::getMaxPlayers, &Server::setMaxPlayers,
@@ -323,7 +326,6 @@ void init_server(py::class_<Server> &server)
         .def_property_readonly("online_mode", &Server::getOnlineMode,
                                "Gets whether the Server is in online mode or not.")
         .def_property_readonly("port", &Server::getPort, "Get the game port that the server runs on.")
-        .def_property_readonly("port_v6", &Server::getPortV6, "Get the game port (IPv6) that the server runs on.")
         .def("shutdown", &Server::shutdown, "Shutdowns the server, stopping everything.")
         .def("reload", &Server::reload, "Reloads the server configuration, functions, scripts and plugins.")
         .def("reload_data", &Server::reloadData, "Reload only the Minecraft data for the server.")
@@ -337,10 +339,8 @@ void init_server(py::class_<Server> &server)
                                "Gets the instance of the item factory (for ItemMeta).",
                                py::return_value_policy::reference)
         .def_property_readonly("scoreboard", &Server::getScoreboard,
-                               "Gets the primary Scoreboard controlled by the server.",
-                               py::return_value_policy::reference)
-        .def("create_scoreboard", &Server::createScoreboard, "Creates a new Scoreboard to be tracked by the server.",
-             py::return_value_policy::reference)
+                               "Gets the primary Scoreboard controlled by the server.")
+        .def("create_scoreboard", &Server::createScoreboard, "Creates a new Scoreboard to be tracked by the server.")
         .def_property_readonly("current_mspt", &Server::getCurrentMillisecondsPerTick,
                                "Gets the current milliseconds per tick (MSPT).")
         .def_property_readonly("average_mspt", &Server::getAverageMillisecondsPerTick,
@@ -374,14 +374,13 @@ void init_server(py::class_<Server> &server)
                                py::return_value_policy::reference)
         .def_property_readonly("ip_ban_list", &Server::getIpBanList, "Gets the IP ban list.",
                                py::return_value_policy::reference)
-        .def("get_map", &Server::getMap, "Gets the map from the given map ID.", py::arg("id"),
-             py::return_value_policy::reference)
+        .def("get_map", &Server::getMap, "Gets the map from the given map ID.", py::arg("id"))
         .def("create_map", &Server::createMap, "Create a new map with an automatically assigned ID.",
-             py::arg("dimension"), py::return_value_policy::reference);
+             py::arg("dimension"));
 }
 
-void init_player(py::module_ &m, py::class_<OfflinePlayer> &offline_player,
-                 py::class_<Player, Mob, OfflinePlayer> &player)
+void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &offline_player,
+                 py::class_<Player, Mob, OfflinePlayer, py::smart_holder> &player)
 {
     py::class_<Skin>(m, "Skin", "Represents a player skin.")
         .def(py::init<std::string, Image, std::optional<std::string>, std::optional<Image>>(), py::arg("id"),
@@ -435,7 +434,7 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer> &offline_player,
         .def_property("walk_speed", &Player::getWalkSpeed, &Player::setWalkSpeed,
                       "Gets or sets the current allowed speed that a client can walk.")
         .def_property("scoreboard", &Player::getScoreboard, &Player::setScoreboard,
-                      "Gets or sets the player's visible Scoreboard.", py::return_value_policy::reference)
+                      "Gets or sets the player's visible Scoreboard.")
         .def("send_title", py::overload_cast<std::string, std::string, int, int, int>(&Player::sendTitle, py::const_),
              "Sends a title and a subtitle message to the player. If they are empty strings, the display will be "
              "updated as such.",

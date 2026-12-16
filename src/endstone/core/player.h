@@ -29,6 +29,7 @@
 #include "endstone/core/inventory/player_inventory.h"
 #include "endstone/core/util/uuid.h"
 #include "endstone/player.h"
+#include "endstone/util/pointers.h"
 #include "permissions/permissible_base.h"
 
 class Packet;
@@ -47,9 +48,9 @@ public:
     [[nodiscard]] bool isPermissionSet(const Permission &perm) const override;
     [[nodiscard]] bool hasPermission(std::string name) const override;
     [[nodiscard]] bool hasPermission(const Permission &perm) const override;
-    PermissionAttachment *addAttachment(Plugin &plugin, const std::string &name, bool value) override;
-    PermissionAttachment *addAttachment(Plugin &plugin) override;
-    bool removeAttachment(PermissionAttachment &attachment) override;
+    NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override;
+    NotNull<PermissionAttachment> addAttachment(Plugin &plugin) override;
+    void removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
     void recalculatePermissions() override;
     [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override;
 
@@ -96,8 +97,8 @@ public:
     void setFlySpeed(float value) const override;
     [[nodiscard]] float getWalkSpeed() const override;
     void setWalkSpeed(float value) const override;
-    [[nodiscard]] Scoreboard &getScoreboard() const override;
-    void setScoreboard(Scoreboard &scoreboard) override;
+    [[nodiscard]] NotNull<Scoreboard> getScoreboard() const override;
+    void setScoreboard(const NotNull<Scoreboard> &scoreboard) override;
     void sendPopup(std::string message) const override;
     void sendTip(std::string message) const override;
     void sendToast(std::string title, std::string content) const override;
@@ -148,8 +149,8 @@ private:
     std::string xuid_;
     SocketAddress address_;  // Cached, the connection is gone by the time we disconnect
     std::shared_ptr<PermissibleBase> perm_;
-    std::unique_ptr<EndstonePlayerInventory> inventory_;
-    std::unique_ptr<EndstoneInventory> ender_chest_;
+    NotNull<EndstonePlayerInventory> inventory_;
+    NotNull<EndstoneInventory> ender_chest_;
     std::string locale_ = "en_US";
     std::string device_os_ = "Unknown";
     std::string device_id_;

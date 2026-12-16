@@ -25,6 +25,7 @@
 #include "endstone/core/enchantments/enchantment.h"
 #include "endstone/core/inventory/item_metas.h"
 #include "endstone/core/nbt.h"
+#include "endstone/core/server.h"
 #include "endstone/inventory/item_type.h"
 #include "endstone/inventory/meta/item_meta.h"
 
@@ -124,12 +125,14 @@ public:
         return it != enchantments_.end() ? it->second : 0;
     }
 
-    [[nodiscard]] std::unordered_map<const Enchantment *, int> getEnchants() const override
+    [[nodiscard]] std::unordered_map<NotNull<Enchantment>, int> getEnchants() const override
     {
         if (hasEnchants()) {
-            std::unordered_map<const Enchantment *, int> enchants;
+            std::unordered_map<NotNull<Enchantment>, int> enchants;
             for (const auto &[id, lvl] : enchantments_) {
-                enchants.emplace(Enchantment::get(EnchantmentId(id)), lvl);
+                if (const auto enchantment = Enchantment::get(EnchantmentId(id))) {
+                    enchants.emplace(enchantment.value(), lvl);
+                }
             }
             return enchants;
         }
@@ -138,7 +141,7 @@ public:
 
     bool addEnchant(EnchantmentId id, int level, bool force) override
     {
-        const auto *ench = Enchantment::get(id);
+        const auto ench = Enchantment::get(id);
         if (!ench) {
             return false;
         }
@@ -156,12 +159,15 @@ public:
 
     [[nodiscard]] bool hasConflictingEnchant(EnchantmentId id) const override
     {
-        const auto *ench = Enchantment::get(id);
+        const auto ench = Enchantment::get(id);
         if (!ench || enchantments_.empty()) {
             return false;
         }
         for (const auto &key : enchantments_ | std::views::keys) {
-            const auto *enchant = Enchantment::get(EnchantmentId(key));
+            const auto enchant = Enchantment::get(EnchantmentId(key));
+            if (!enchant) {
+                continue;
+            }
             if (enchant->conflictsWith(*ench)) {
                 return true;
             }
@@ -277,10 +283,17 @@ private:
             auto lvl = enchant_tag.getShort("lvl") & 0xffff;
             const auto *enchant = Enchant::getEnchant(static_cast<EnchantmentType>(type));
             if (!enchant) {
+                EndstoneServer::getInstance().getLogger().warning(
+                    "Unknown enchantment type {} on an item, it will be dropped when the item meta is applied.", type);
                 return;
             }
-            if (const auto *ench = Enchantment::get(EnchantmentId::minecraft(enchant->getStringId().getStringView()))) {
+            const auto id = EnchantmentId::minecraft(enchant->getStringId().getStringView());
+            if (const auto ench = Enchantment::get(id)) {
                 enchantments[std::string(ench->getId())] = lvl;
+            }
+            else {
+                EndstoneServer::getInstance().getLogger().warning(
+                    "Unknown enchantment {} on an item, it will be dropped when the item meta is applied.", id);
             }
         });
         return enchantments;
@@ -295,7 +308,7 @@ private:
 
         auto list = std::make_unique<::ListTag>();
         for (const auto &[id, lvl] : enchantments) {
-            const auto *ench = Enchantment::get(EnchantmentId(id));
+            const auto ench = Enchantment::get(EnchantmentId(id));
             if (!ench) {
                 continue;
             }

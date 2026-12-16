@@ -106,7 +106,7 @@ void LeavesBlock::_die(BlockSource &region, const BlockPos &pos) /*const*/
     const auto &block = region.getBlock(pos);
     block.spawnResources(region, pos, random, ResourceDropsContext::fromOtherCause(region, pos), nullptr);
     const auto &air = static_cast<const endstone::core::EndstoneBlockType &>(
-                          server.getRegistry<endstone::BlockType>().getOrThrow(endstone::BlockType::Air))
+                          *server.getRegistry<endstone::BlockType>()->getOrThrow(endstone::BlockType::Air))
                           .getHandle()
                           .getDefaultState();
     region.setBlock(pos, air, UPDATE_ALL, nullptr, {});

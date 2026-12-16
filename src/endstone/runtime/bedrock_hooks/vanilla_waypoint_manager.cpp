@@ -24,7 +24,7 @@
 
 void VanillaWaypointManager::update(Player &self, ServerLocatorBar &server_locator_bar, bool is_locator_bar_enabled)
 {
-    if (auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel()) {
+    if (const auto level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel()) {
         level->getWaypointManager().tick(self, is_locator_bar_enabled);
     }
 }
@@ -33,7 +33,7 @@ void PlayerLocationSender::_forEachClientPlayerPair(
     const std::vector<WeakEntityRef> &gameplay_users,
     std::function<void(const UserEntityIdentifierComponent &, const Player &, const Player &)> action)
 {
-    auto *level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = endstone::core::EndstoneServer::getInstance().getEndstoneLevel();
     if (!level || static_cast<VanillaPlayerWaypointMode>(level->getHandle().getGameRules().getInt(
                       GameRuleId(GameRules::PLAYER_WAYPOINTS))) != VanillaPlayerWaypointMode::Everyone) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&PlayerLocationSender::_forEachClientPlayerPair, this, gameplay_users,

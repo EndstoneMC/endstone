@@ -105,14 +105,14 @@ public:
      * @param plugin plugin to remove
      * @return the handlers this list no longer holds, for the caller to release once it holds no lock
      */
-    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const Plugin &plugin)
+    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const NotNull<Plugin> &plugin)
     {
         std::vector<std::shared_ptr<EventHandler>> removed;
         std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
         for (auto &[priority, list] : handlerslots_) {
             for (auto i = list.begin(); i != list.end();) {
-                if (&(*i)->getPlugin() == &plugin) {
+                if ((*i)->plugin_.get() == plugin) {
                     removed.push_back(std::move(*i));
                     i = list.erase(i);
                 }

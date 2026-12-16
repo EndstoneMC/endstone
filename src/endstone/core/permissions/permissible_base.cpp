@@ -72,7 +72,7 @@ bool PermissibleBase::hasPermission(std::string name) const
         }
     }
 
-    if (auto *perm = getPluginManager()->getPermission(name); perm != nullptr) {
+    if (const auto perm = getPluginManager()->getPermission(name)) {
         return hasPermission(perm->getDefault(), getCurrentPermissionLevel());
     }
     return hasPermission(Permission::DefaultPermission, getCurrentPermissionLevel());
@@ -118,56 +118,43 @@ bool PermissibleBase::hasPermission(PermissionDefault default_value, PermissionL
     }
 }
 
-PermissionAttachment *PermissibleBase::addAttachment(Plugin &plugin, const std::string &name, bool value)
+NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin, const std::string &name, bool value)
 {
-    if (name.empty()) {
-        plugin.getLogger().error("Could not add PermissionAttachment: Permission name cannot be empty");
-        return nullptr;
-    }
-
-    auto *result = addAttachment(plugin);
-    if (result) {
-        result->setPermission(name, value);
-        recalculatePermissions();
-    }
-
+    const auto result = addAttachment(plugin);
+    result->setPermission(name, value);
+    recalculatePermissions();
     return result;
 }
 
-PermissionAttachment *PermissibleBase::addAttachment(Plugin &plugin)
+NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin)
 {
-    if (!plugin.isEnabled()) {
-        plugin.getLogger().error("Could not add PermissionAttachment: Plugin is disabled");
-        return nullptr;
-    }
+    Preconditions::checkArgument(plugin.isEnabled(), "Plugin {} is disabled", plugin.getDescription().getFullName());
 
-    PermissionAttachment *result = nullptr;
+    const auto result = std::make_shared<PermissionAttachment>(plugin, parent_);
     {
         std::unique_lock lock(permissions_mtx_);
-        result = attachments_.emplace_back(std::make_unique<PermissionAttachment>(plugin, parent_)).get();
+        attachments_.emplace_back(result);
     }
     recalculatePermissions();
     return result;
 }
 
-bool PermissibleBase::removeAttachment(PermissionAttachment &attachment)
+void PermissibleBase::removeAttachment(const NotNull<PermissionAttachment> &attachment)
 {
-    std::unique_ptr<PermissionAttachment> removed;
     {
         std::unique_lock lock(permissions_mtx_);
-        const auto it =
-            std::ranges::find_if(attachments_, [&attachment](const auto &item) { return item.get() == &attachment; });
+        const auto it = std::ranges::find(attachments_, attachment);
         if (it == attachments_.end()) {
-            return false;
+            const auto *sender = parent_.asCommandSender();
+            Preconditions::checkArgument(false, "Given attachment is not part of Permissible object {}",
+                                         sender ? sender->getName() : std::string("unknown"));
         }
-        removed = std::move(*it);
         attachments_.erase(it);
     }
-    if (const auto callback = removed->getRemovalCallback()) {
-        callback(attachment);
+    if (const auto callback = attachment->getRemovalCallback()) {
+        callback(*attachment);
     }
     recalculatePermissions();
-    return true;
 }
 
 void PermissibleBase::recalculatePermissions()
@@ -180,7 +167,7 @@ void PermissibleBase::recalculatePermissions()
     const auto defaults = getPluginManager()->getDefaultPermissions(recalculated_level_);
     getPluginManager()->subscribeToDefaultPerms(recalculated_level_, parent_);
 
-    for (auto *perm : defaults) {
+    for (const auto &perm : defaults) {
         auto name = perm->getName();
         std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
         permissions_[name] = std::make_unique<PermissionAttachmentInfo>(parent_, name, nullptr, true);
@@ -189,18 +176,18 @@ void PermissibleBase::recalculatePermissions()
     }
 
     for (const auto &attachment : attachments_) {
-        calculateChildPermissions(attachment->getPermissions(), false, attachment.get());
+        calculateChildPermissions(attachment->getPermissions(), false, attachment);
     }
 }
 
 // NOLINTNEXTLINE(*-no-recursion)
 void PermissibleBase::calculateChildPermissions(const std::unordered_map<std::string, bool> &children, bool invert,
-                                                PermissionAttachment *attachment)
+                                                const Nullable<PermissionAttachment> &attachment)
 {
     for (const auto &entry : children) {
         auto name = entry.first;
 
-        auto *perm = getPluginManager()->getPermission(name);
+        const auto perm = getPluginManager()->getPermission(name);
         std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
         bool value = entry.second ^ invert;
 

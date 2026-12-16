@@ -29,14 +29,15 @@ class EndstoneScoreboard;
 
 class EndstoneObjective : public Objective {
 public:
-    explicit EndstoneObjective(EndstoneScoreboard &scoreboard, Bedrock::NonOwnerPointer<::Objective> objective);
+    explicit EndstoneObjective(const NotNull<EndstoneScoreboard> &scoreboard,
+                               Bedrock::NonOwnerPointer<::Objective> objective);
 
     [[nodiscard]] std::string getName() const override;
     [[nodiscard]] std::string getDisplayName() const override;
     void setDisplayName(std::string display_name) override;
     [[nodiscard]] const Criteria &getCriteria() const override;
     [[nodiscard]] bool isModifiable() const override;
-    [[nodiscard]] Scoreboard &getScoreboard() const override;
+    [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
     void unregister() const override;
     [[nodiscard]] bool isDisplayed() const override;
     [[nodiscard]] std::optional<DisplaySlot> getDisplaySlot() const override;
@@ -55,7 +56,7 @@ public:
 
 private:
     friend class EndstoneScore;
-    EndstoneScoreboard &scoreboard_;
+    NotNull<EndstoneScoreboard> scoreboard_;
     Bedrock::NonOwnerPointer<::Objective> objective_;
     EndstoneCriteria criteria_;
 };

@@ -15,6 +15,8 @@
 #pragma once
 
 #include "bedrock/network/packet_sender.h"
+#include "endstone/scoreboard/scoreboard.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone::core {
 
@@ -23,7 +25,7 @@ class EndstoneServer;
 
 class ScoreboardPacketSender : public PacketSender {
 public:
-    ScoreboardPacketSender(EndstoneServer &server, EndstoneScoreboard &scoreboard, PacketSender &sender);
+    ScoreboardPacketSender(EndstoneServer &server, WeakReference<Scoreboard> scoreboard, PacketSender &sender);
     ~ScoreboardPacketSender() override = default;
     [[nodiscard]] bool isInitialized() const override;
     void send(::Packet &) override;
@@ -38,7 +40,7 @@ public:
 
 private:
     EndstoneServer &server_;
-    EndstoneScoreboard &scoreboard_;
+    WeakReference<Scoreboard> scoreboard_;
     PacketSender &sender_;
 };
 

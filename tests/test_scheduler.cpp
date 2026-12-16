@@ -44,7 +44,8 @@ protected:
     }
 
     MockServer server_;
-    MockPlugin plugin_;
+    std::shared_ptr<MockPlugin> plugin_owner_ = std::make_shared<MockPlugin>();
+    MockPlugin &plugin_ = *plugin_owner_;
     std::unique_ptr<endstone::core::EndstoneScheduler> scheduler_;
     std::uint64_t tick_count_;
 };
@@ -54,7 +55,6 @@ TEST_F(SchedulerTest, RunTask)
 {
     bool executed = false;
     auto task = scheduler_->runTask(plugin_, [&]() { executed = true; });
-    ASSERT_TRUE(task != nullptr);
     EXPECT_FALSE(executed);
     scheduler_->mainThreadHeartbeat(++tick_count_);
     EXPECT_TRUE(executed);
@@ -64,9 +64,7 @@ TEST_F(SchedulerTest, RunTaskAsync)
 {
     std::promise<void> executed;
     auto future = executed.get_future();
-    auto task = scheduler_->runTaskAsync(plugin_, [&]() { executed.set_value(); });
-    ASSERT_TRUE(task != nullptr);
-    task.reset();
+    scheduler_->runTaskAsync(plugin_, [&]() { executed.set_value(); });
 
     scheduler_->mainThreadHeartbeat(++tick_count_);
 
@@ -82,7 +80,6 @@ TEST_F(SchedulerTest, RunTaskLater)
 {
     bool executed = false;
     auto task = scheduler_->runTaskLater(plugin_, [&]() { executed = true; }, 5);
-    ASSERT_TRUE(task != nullptr);
     for (int i = 0; i < 4; ++i) {
         scheduler_->mainThreadHeartbeat(++tick_count_);
         EXPECT_FALSE(executed);
@@ -113,7 +110,6 @@ TEST_F(SchedulerTest, RunTaskLaterWhenFirstTickIsLarge)
 {
     bool executed = false;
     auto task = scheduler_->runTaskLater(plugin_, [&]() { executed = true; }, 5);
-    ASSERT_TRUE(task != nullptr);
 
     // Simulate a played-in world: the level's first server tick is already far past the delay.
     constexpr std::uint64_t big = 5'000'000;
@@ -168,7 +164,6 @@ TEST_F(SchedulerTest, CancelTasksKeepsInternalTasks)
     auto internal_task = scheduler_->runTask([&]() { internal_executed = true; });
     auto plugin_task = scheduler_->runTask(plugin_, [&]() { plugin_executed = true; });
     ASSERT_TRUE(internal_task != nullptr);
-    ASSERT_TRUE(plugin_task != nullptr);
 
     scheduler_->cancelTasks(plugin_);
 
@@ -186,16 +181,9 @@ TEST_F(SchedulerTest, CancelTaskReleasesQueuedCallback)
     auto sentinel = std::make_shared<bool>(false);
     std::weak_ptr<bool> sentinel_ref = sentinel;
     bool other_executed = false;
-    auto cancelled = scheduler_->runTaskLater(plugin_, [sentinel]() { *sentinel = true; }, 3);
-    auto kept = scheduler_->runTaskLater(plugin_, [&]() { other_executed = true; }, 3);
-    ASSERT_TRUE(cancelled != nullptr);
-    ASSERT_TRUE(kept != nullptr);
+    const auto cancelled_id = scheduler_->runTaskLater(plugin_, [sentinel]() { *sentinel = true; }, 3)->getTaskId();
+    const auto kept_id = scheduler_->runTaskLater(plugin_, [&]() { other_executed = true; }, 3)->getTaskId();
     sentinel.reset();
-    const auto cancelled_id = cancelled->getTaskId();
-    const auto kept_id = kept->getTaskId();
-    // Drop our task handles: the callback must be released by the scheduler alone.
-    cancelled.reset();
-    kept.reset();
 
     scheduler_->mainThreadHeartbeat(++tick_count_);  // move both into the scheduled queue
     scheduler_->cancelTask(cancelled_id);
@@ -216,8 +204,6 @@ TEST_F(SchedulerTest, CancelAsyncTasksDoesNotDeadlock)
 {
     auto task1 = scheduler_->runTaskLaterAsync(plugin_, []() {}, 100000000);
     auto task2 = scheduler_->runTaskTimerAsync(plugin_, []() {}, 1, 1);
-    ASSERT_TRUE(task1 != nullptr);
-    ASSERT_TRUE(task2 != nullptr);
     scheduler_->cancelTasks(plugin_);
     EXPECT_FALSE(scheduler_->isQueued(task1->getTaskId()));
     EXPECT_FALSE(scheduler_->isQueued(task2->getTaskId()));
@@ -238,7 +224,6 @@ TEST_F(SchedulerTest, CancelRunningAsyncTask)
         release_future.wait();
         finished.set_value();
     });
-    ASSERT_TRUE(task != nullptr);
 
     scheduler_->mainThreadHeartbeat(++tick_count_);
     if (started_future.wait_for(std::chrono::seconds(5)) != std::future_status::ready) {
@@ -267,7 +252,7 @@ TEST_F(SchedulerTest, CancelRunningAsyncTask)
 TEST_F(SchedulerTest, TaskIsRunning)
 {
     bool executed = false;
-    std::shared_ptr<endstone::Task> task;
+    endstone::Nullable<endstone::Task> task;
     task = scheduler_->runTask(plugin_, [&]() {
         executed = true;
         EXPECT_TRUE(scheduler_->isRunning(task->getTaskId()));
@@ -291,7 +276,6 @@ TEST_F(SchedulerTest, AsyncTaskIsRunning)
         release_future.wait();
         finished.set_value();
     });
-    ASSERT_TRUE(task != nullptr);
 
     scheduler_->mainThreadHeartbeat(++tick_count_);
 
@@ -346,4 +330,76 @@ TEST_F(SchedulerTest, GetPendingTasks)
     EXPECT_NE(std::find(task_ids.begin(), task_ids.end(), task1->getTaskId()), task_ids.end());
     EXPECT_NE(std::find(task_ids.begin(), task_ids.end(), task2->getTaskId()), task_ids.end());
     EXPECT_NE(std::find(task_ids.begin(), task_ids.end(), task3->getTaskId()), task_ids.end());
+}
+
+TEST_F(SchedulerTest, PendingTaskOutlivesItsRun)
+{
+    bool executed = false;
+    {
+        auto task = scheduler_->runTask(plugin_, [&]() { executed = true; });
+    }
+    auto pending = scheduler_->getPendingTasks();
+    ASSERT_EQ(pending.size(), 1);
+    auto kept = pending.front();
+    pending.clear();
+    const auto id = kept->getTaskId();
+
+    scheduler_->mainThreadHeartbeat(++tick_count_);
+    scheduler_->mainThreadHeartbeat(++tick_count_);
+
+    EXPECT_TRUE(executed);
+    EXPECT_FALSE(scheduler_->isQueued(id));
+    EXPECT_EQ(kept.get().use_count(), 1);
+    EXPECT_EQ(kept->getTaskId(), id);
+    EXPECT_TRUE(kept->isSync());
+}
+
+TEST_F(SchedulerTest, DisabledPluginThrowsWhenSchedulingATask)
+{
+    plugin_.setEnabled(false);
+    EXPECT_THROW(scheduler_->runTask(plugin_, []() {}), std::runtime_error);
+    EXPECT_THROW(scheduler_->runTaskAsync(plugin_, []() {}), std::runtime_error);
+    try {
+        scheduler_->runTaskTimer(plugin_, []() {}, 1, 1);
+        FAIL() << "Expected the scheduling to throw";
+    }
+    catch (const std::runtime_error &e) {
+        EXPECT_STREQ(e.what(), "Plugin attempted to register task while disabled");
+    }
+    EXPECT_TRUE(scheduler_->getPendingTasks().empty());
+}
+
+TEST_F(SchedulerTest, EmptyTaskThrowsWhenScheduling)
+{
+    try {
+        scheduler_->runTask(plugin_, nullptr);
+        FAIL() << "Expected the scheduling to throw";
+    }
+    catch (const std::invalid_argument &e) {
+        EXPECT_STREQ(e.what(), "Task cannot be empty");
+    }
+    EXPECT_THROW(scheduler_->runTaskLaterAsync(plugin_, nullptr, 1), std::invalid_argument);
+    EXPECT_TRUE(scheduler_->getPendingTasks().empty());
+}
+
+TEST_F(SchedulerTest, TaskReportsItsOwner)
+{
+    auto task = scheduler_->runTask(plugin_, []() {});
+    EXPECT_TRUE(task->getOwner() == plugin_owner_);
+}
+
+TEST_F(SchedulerTest, GetOwnerThrowsOncePluginIsGone)
+{
+    auto other = std::make_shared<MockPlugin>();
+    other->setEnabled(true);
+    auto task = scheduler_->runTask(*other, []() {});
+    other->setEnabled(false);
+    other.reset();
+    EXPECT_THROW(task->getOwner(), std::runtime_error);
+}
+
+TEST_F(SchedulerTest, InternalTasksAreNotPending)
+{
+    scheduler_->runTask([]() {});
+    EXPECT_TRUE(scheduler_->getPendingTasks().empty());
 }

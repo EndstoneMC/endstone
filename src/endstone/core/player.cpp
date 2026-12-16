@@ -63,8 +63,8 @@ namespace endstone::core {
 
 EndstonePlayer::EndstonePlayer(EndstoneServer &server, ::Player &player)
     : EndstoneMobBase(server, player), perm_(std::make_shared<PermissibleBase>(static_cast<Player *>(this))),
-      inventory_(std::make_unique<EndstonePlayerInventory>(player)),
-      ender_chest_(std::make_unique<EndstoneInventory>(*player.getEnderChestContainer()))
+      inventory_(std::make_shared<EndstonePlayerInventory>(player)),
+      ender_chest_(std::make_shared<EndstoneInventory>(*player.getEnderChestContainer()))
 {
     const auto component = player.getPersistentComponent<UserEntityIdentifierComponent>();
     uuid_ = EndstoneUUID::fromMinecraft(component->getClientUUID());
@@ -98,19 +98,19 @@ bool EndstonePlayer::hasPermission(const Permission &perm) const
     return perm_->hasPermission(perm);
 }
 
-PermissionAttachment *EndstonePlayer::addAttachment(Plugin &plugin, const std::string &name, bool value)
+NotNull<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin, const std::string &name, bool value)
 {
     return perm_->addAttachment(plugin, name, value);
 }
 
-PermissionAttachment *EndstonePlayer::addAttachment(Plugin &plugin)
+NotNull<PermissionAttachment> EndstonePlayer::addAttachment(Plugin &plugin)
 {
     return perm_->addAttachment(plugin);
 }
 
-bool EndstonePlayer::removeAttachment(PermissionAttachment &attachment)
+void EndstonePlayer::removeAttachment(const NotNull<PermissionAttachment> &attachment)
 {
-    return perm_->removeAttachment(attachment);
+    perm_->removeAttachment(attachment);
 }
 
 void EndstonePlayer::recalculatePermissions()
@@ -182,20 +182,21 @@ void EndstonePlayer::remove()
 
 bool EndstonePlayer::teleport(const Location &location)
 {
+    const auto to_dimension = location.getDimension();
+    Preconditions::checkArgument(to_dimension != nullptr, "Target dimension cannot be null.");
     if (getHealth() == 0 || getHandle().isRemoved()) {
         return false;
     }
 
     setRotation(location.getYaw(), location.getPitch());
     Vec3 to_location{location.getX(), location.getY(), location.getZ()};
-    if (&location.getDimension() != &getDimension()) {
+    if (getDimension() != to_dimension) {
+        const auto from_dimension = getHandle().getDimensionId();
+        const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
         auto current_location = getLocation();
         Vec3 from_location{current_location.getX(), current_location.getY(), current_location.getZ()};
-        const auto from_dimension = static_cast<EndstoneDimension &>(getDimension()).getHandle().getDimensionId();
-        const auto to_dimension =
-            static_cast<EndstoneDimension &>(location.getDimension()).getHandle().getDimensionId();
         getHandle().getLevel().requestPlayerChangeDimension(
-            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension, from_location, to_location, false, false,
+            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension_id, from_location, to_location, false, false,
                                                 DimensionChangeSource::TeleportCommand});
     }
     else {
@@ -409,12 +410,12 @@ void EndstonePlayer::setWalkSpeed(float value) const
     mutable_attr->setDefaultValue(getWalkSpeed(), std::to_underlying(AttributeOperands::OPERAND_CURRENT));
 }
 
-Scoreboard &EndstonePlayer::getScoreboard() const
+NotNull<Scoreboard> EndstonePlayer::getScoreboard() const
 {
     return server_.getPlayerBoard(*this);
 }
 
-void EndstonePlayer::setScoreboard(Scoreboard &scoreboard)
+void EndstonePlayer::setScoreboard(const NotNull<Scoreboard> &scoreboard)
 {
     server_.setPlayerBoard(*this, scoreboard);
 }
@@ -506,7 +507,7 @@ void EndstonePlayer::spawnParticle(std::string name, float x, float y, float z,
         return;
     }
     BinaryStream stream;
-    stream.writeByte(std::to_underlying(getDimension().getType()), "Dimension Id", nullptr);
+    stream.writeByte(std::to_underlying(getDimension()->getType()), "Dimension Id", nullptr);
     stream.writeVarInt64(-1, "Actor Unique ID", nullptr);  // -1 = self
     stream.writeFloat(x, "X", nullptr);
     stream.writeFloat(y, "Y", nullptr);
@@ -672,7 +673,7 @@ void EndstonePlayer::sendPacket(int packet_id, std::string_view payload) const
 void EndstonePlayer::sendMap(MapView &map)
 {
     if (deferToServerThread([id = map.getId()](EndstonePlayer &player) {
-            if (auto *view = player.server_.getMap(id)) {
+            if (const auto view = player.server_.getMap(id)) {
                 player.sendMap(*view);
             }
         })) {

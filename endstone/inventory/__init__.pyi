@@ -141,7 +141,7 @@ class ItemType:
         """
 
     @staticmethod
-    def get(name: str) -> ItemType:
+    def get(name: str) -> ItemType | None:
         """
         Attempts to get the ItemType with the given name.
         """
@@ -293,13 +293,13 @@ class MapMeta(ItemMeta):
         """
 
     @property
-    def map_view(self) -> MapView:
+    def map_view(self) -> MapView | None:
         """
         Gets or sets the map view that is associated with this map item.
         """
 
     @map_view.setter
-    def map_view(self, arg1: MapView) -> None: ...
+    def map_view(self, arg1: MapView | None) -> None: ...
 
 class ItemFactory:
     def get_item_meta(self, type: str) -> ItemMeta:

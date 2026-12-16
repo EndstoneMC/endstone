@@ -22,7 +22,7 @@ paths:
 
 ## Wording
 
-- Write one short sentence per entry stating what changed; the why and how go in the commit body.
+- Write one short sentence per entry stating what changed; the why and how go on the Linear issue.
 - Start an `### Added` entry with `Added` and a `### Fixed` entry with `Fixed`. A `### Changed` or `### Security` entry states the new behaviour in the present tense: "The server now limits how fast a client may send packets."
 - When a fix closes an issue, append `(#NNN)`, as `(#579)`, or `(#460, #461)` for two.
 - Prefix a breaking change, as `rules/git.md` defines it, with `**BREAKING**:` under Changed or Removed.

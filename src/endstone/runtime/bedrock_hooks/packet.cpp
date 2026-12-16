@@ -227,7 +227,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         const auto &action = *it;
         if (action.player_action_type == PlayerActionType::StartDestroyBlock) {
             const auto item = endstone_player.getInventory().getItemInMainHand();
-            const auto block = endstone_player.getDimension().getBlockAt(action.pos.x, action.pos.y, action.pos.z);
+            const auto block = endstone_player.getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             PlayerInteractEvent e{
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item,
                 block.get(),     static_cast<BlockFace>(action.facing),       std::nullopt,
@@ -262,7 +262,9 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         plugin_manager.callEvent(e);
         if (e.isCancelled()) {
             player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-            endstone_player.teleport(e.getFrom());
+            auto destination = e.getFrom();
+            destination.setDimension(endstone_player.getDimension());
+            endstone_player.teleport(destination);
             return;
         }
     }
@@ -271,7 +273,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     if (delta.lengthSquared() > 1.0F / 256 || delta_angle.lengthSquared() > 10.0F) {
         PlayerMoveEvent e{endstone_player, from, to};
         plugin_manager.callEvent(e);
-        if (e.isCancelled()) {
+        if (e.isCancelled() || !e.getTo().isDimensionLoaded()) {
             if (delta_angle.lengthSquared() > 0.0F) {
                 player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
                 endstone_player.teleport(from);

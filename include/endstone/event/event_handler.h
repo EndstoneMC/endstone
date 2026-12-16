@@ -23,16 +23,19 @@
 #include "endstone/event/event.h"
 #include "endstone/event/event_priority.h"
 #include "endstone/plugin/plugin.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
+
+class HandlerList;
 
 /**
  * @brief Represents a registered EventHandler which associates with a Plugin
  */
 class EventHandler {
 public:
-    EventHandler(std::string event, std::function<void(Event &)> executor, EventPriority priority, Plugin &plugin,
-                 bool ignore_cancelled)
+    EventHandler(std::string event, std::function<void(Event &)> executor, EventPriority priority,
+                 const NotNull<Plugin> &plugin, bool ignore_cancelled)
         : event_(std::move(event)), executor_(std::move(executor)), priority_(priority), plugin_(plugin),
           ignore_cancelled_(ignore_cancelled)
     {
@@ -42,8 +45,9 @@ public:
      * Gets the plugin for this registration
      *
      * @return Registered Plugin
+     * @throws std::runtime_error if the registered plugin no longer exists
      */
-    [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
+    [[nodiscard]] NotNull<Plugin> getPlugin() const { return plugin_.get().value(); }
     /**
      * Gets the priority for this registration
      *
@@ -79,10 +83,13 @@ public:
     [[nodiscard]] std::string getEventType() const { return event_; }
 
 private:
+    friend class HandlerList;
+    friend class core::EndstonePluginManager;
+
     std::string event_;
     std::function<void(Event &)> executor_;
     EventPriority priority_;
-    Plugin &plugin_;
+    WeakReference<Plugin> plugin_;
     bool ignore_cancelled_;
 };
 

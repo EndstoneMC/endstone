@@ -63,3 +63,8 @@ def test_highest_block_is_the_topmost_placed_block(env, server):
     for block in (dimension.get_highest_block_at(x, z), dimension.get_highest_block_at(Location(dimension, x, y, z))):
         assert block.type == "minecraft:diamond_block"
         assert (block.x, block.y, block.z) == (x, y, z)
+
+
+def test_block_belongs_to_its_dimension(server):
+    dimension = server.level.get_dimension("overworld")
+    assert dimension.get_block_at(0, 0, 0).dimension.type == dimension.type

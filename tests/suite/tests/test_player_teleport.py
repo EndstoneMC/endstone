@@ -1,6 +1,8 @@
+import pytest
 from endstone_test import listen
 
 from endstone.event import PlayerTeleportEvent
+from endstone.level import Location
 
 TARGET = (8, 1, 8)
 OTHER_TARGET = (4, 1, 8)
@@ -72,3 +74,11 @@ async def test_changed_teleport_destination_sends_the_bot_there(env, server, bot
         await env.idle(20)
     assert _near(bot.position, other)
     assert not _near(bot.position, target)
+
+
+async def test_teleport_to_a_location_without_a_dimension_raises(env, server, bot):
+    start = bot.position
+    with pytest.raises(ValueError):
+        server.get_player(bot.name).teleport(Location(None, 0, 64, 0))
+    await env.idle(5)
+    assert _near(bot.position, start)

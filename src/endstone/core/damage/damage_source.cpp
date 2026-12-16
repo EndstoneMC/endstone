@@ -21,9 +21,10 @@
 
 namespace endstone::core {
 
-EndstoneDamageSource::EndstoneDamageSource(const ActorDamageSource &damage_source) : damage_source_(damage_source)
+EndstoneDamageSource::EndstoneDamageSource(const ActorDamageSource &damage_source)
+    : type_(toEndstone(damage_source.getCause())), actor_id_(damage_source.getEntityUniqueID()),
+      damaging_actor_id_(damage_source.getDamagingEntityUniqueID())
 {
-    type_ = toEndstone(damage_source.getCause());
 }
 
 std::string_view EndstoneDamageSource::getType() const
@@ -33,8 +34,8 @@ std::string_view EndstoneDamageSource::getType() const
 
 Actor *EndstoneDamageSource::getActor() const
 {
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
-    if (const auto *actor = level->getHandle().fetchEntity(damage_source_.getEntityUniqueID(), false); actor) {
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
+    if (const auto *actor = level->getHandle().fetchEntity(actor_id_, false); actor) {
         return &actor->getEndstoneActor();
     }
     return nullptr;
@@ -42,8 +43,8 @@ Actor *EndstoneDamageSource::getActor() const
 
 Actor *EndstoneDamageSource::getDamagingActor() const
 {
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
-    if (const auto *actor = level->getHandle().fetchEntity(damage_source_.getDamagingEntityUniqueID(), false); actor) {
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
+    if (const auto *actor = level->getHandle().fetchEntity(damaging_actor_id_, false); actor) {
         return &actor->getEndstoneActor();
     }
     return nullptr;

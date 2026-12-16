@@ -82,10 +82,9 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                                                 "Called when an Actor is damaged.")
         .def_property("damage", &ActorDamageEvent::getDamage, &ActorDamageEvent::setDamage,
                       "Gets or sets the amount of damage caused by the event")
-        .def_property_readonly("damage_source", &ActorDamageEvent::getDamageSource, py::return_value_policy::reference,
-                               "Gets the source of damage.");
+        .def_property_readonly("damage_source", &ActorDamageEvent::getDamageSource, "Gets the source of damage.");
     bind_event<ActorDeathEvent, ActorEvent<Mob>>(m, "ActorDeathEvent", "Called when an Actor dies.")
-        .def_property_readonly("damage_source", &ActorDeathEvent::getDamageSource, py::return_value_policy::reference,
+        .def_property_readonly("damage_source", &ActorDeathEvent::getDamageSource,
                                "Gets the source of damage which caused the death.");
     bind_event<PlayerDeathEvent, ActorDeathEvent>(m, "PlayerDeathEvent", "Called when a player dies")
         .def_property_readonly("player", &PlayerDeathEvent::getPlayer, py::return_value_policy::reference,
@@ -213,13 +212,12 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("level", &LevelEvent::getLevel, py::return_value_policy::reference,
                                "Gets the level primarily involved with this event");
     bind_event<DimensionEvent, LevelEvent>(m, "DimensionEvent", "Represents events within a dimension")
-        .def_property_readonly("dimension", &DimensionEvent::getDimension, py::return_value_policy::reference,
+        .def_property_readonly("dimension", &DimensionEvent::getDimension,
                                "Gets the dimension primarily involved with this event");
 
     // Chunk events
     bind_event<ChunkEvent, DimensionEvent>(m, "ChunkEvent", "Represents a Chunk related event")
-        .def_property_readonly("chunk", &ChunkEvent::getChunk, py::return_value_policy::reference,
-                               "Gets the chunk being loaded/unloaded");
+        .def_property_readonly("chunk", &ChunkEvent::getChunk, "Gets the chunk being loaded/unloaded");
     bind_event<ChunkLoadEvent, ChunkEvent>(m, "ChunkLoadEvent", "Called when a chunk is loaded");
     bind_event<ChunkUnloadEvent, ChunkEvent>(m, "ChunkUnloadEvent", "Called when a chunk is unloaded");
 
@@ -255,8 +253,8 @@ void init_event(py::module_ &m, py::class_<Event> &event)
     bind_event<PlayerDimensionChangeEvent, PlayerEvent>(m, "PlayerDimensionChangeEvent",
                                                         "Called when a player switches to another dimension.")
         .def_property_readonly("from_dimension", &PlayerDimensionChangeEvent::getFrom,
-                               py::return_value_policy::reference, "Gets the dimension the player is switching from.")
-        .def_property_readonly("to_dimension", &PlayerDimensionChangeEvent::getTo, py::return_value_policy::reference,
+                               "Gets the dimension the player is switching from.")
+        .def_property_readonly("to_dimension", &PlayerDimensionChangeEvent::getTo,
                                "Gets the dimension the player is switching to.");
     bind_event<PlayerDropItemEvent, PlayerEvent, ICancellable>(
         m, "PlayerDropItemEvent", "Called when a player drops an item from their inventory")
@@ -322,9 +320,19 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                       "Gets or sets kick message to display if event is cancelled");
     bind_event<PlayerMoveEvent, PlayerEvent, ICancellable>(m, "PlayerMoveEvent", "Called when a player moves.")
         .def_property("from_location", &PlayerMoveEvent::getFrom, &PlayerMoveEvent::setFrom,
-                      "Gets or sets the location that this player moved from.")
+                      R"doc(
+    Gets or sets the location that this player moved from.
+
+    Raises:
+        ValueError: If the location assigned has no dimension.
+)doc")
         .def_property("to_location", &PlayerMoveEvent::getTo, &PlayerMoveEvent::setTo,
-                      "Gets or sets the location that this player moved to.");
+                      R"doc(
+    Gets or sets the location that this player moved to.
+
+    Raises:
+        ValueError: If the location assigned has no dimension.
+)doc");
     bind_event<PlayerJumpEvent, PlayerMoveEvent>(m, "PlayerJumpEvent", "Called when a player jumps.");
     bind_event<PlayerQuitEvent, PlayerEvent>(m, "PlayerQuitEvent", "Called when a player leaves a server.")
         .def_property("quit_message", &PlayerQuitEvent::getQuitMessage, &PlayerQuitEvent::setQuitMessage,
@@ -361,8 +369,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                py::return_value_policy::reference_internal,
                                "Gets a set of recipients that this broadcast message will be displayed to.");
     bind_event<MapInitializeEvent, ServerEvent>(m, "MapInitializeEvent", "Called when a map is initialized.")
-        .def_property_readonly("map", &MapInitializeEvent::getMap, py::return_value_policy::reference,
-                               "Gets the map initialized in this event.");
+        .def_property_readonly("map", &MapInitializeEvent::getMap, "Gets the map initialized in this event.");
     bind_event<PacketReceiveEvent, ServerEvent, ICancellable>(
         m, "PacketReceiveEvent", "Called when the server receives a packet from a connected client.")
         .def_property_readonly("packet_id", &PacketReceiveEvent::getPacketId, "Gets the ID of the packet.")
@@ -421,8 +428,6 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                       "Get or set the unique identifier of the server.")
         .def_property("local_port", &ServerListPingEvent::getLocalPort, &ServerListPingEvent::setLocalPort,
                       "Get or set the local port of the server.")
-        .def_property("local_port_v6", &ServerListPingEvent::getLocalPortV6, &ServerListPingEvent::setLocalPortV6,
-                      "Get or set the local port of the server for IPv6 support")
         .def_property("motd", &ServerListPingEvent::getMotd, &ServerListPingEvent::setMotd,
                       "Gets or sets the message of the day message.")
         .def_property_readonly("network_protocol_version", &ServerListPingEvent::getNetworkProtocolVersion,

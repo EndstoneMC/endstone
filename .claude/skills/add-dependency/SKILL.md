@@ -23,7 +23,7 @@ Read `rules/build.md` first.
 
    The marker is the line the `test_package` prints on success. Delete `.linux-home` afterwards.
 5. Commit only when the user asked, as `build: add <name> conan recipe` (`rules/git.md`). Stage `recipes/<name>/` and the consuming changes only: `.conan2/remotes.json` if a remote was added, `conanfile.py`, the `CMakeLists.txt` changes, any deleted `third_party/` files, and README badge or CONTRIBUTING edits. `recipes/.gitignore` already excludes `**/test_package/build/` and `**/test_package/CMakeUserPresets.json`; leave pre-existing untracked files alone.
-6. Write the commit body as one short paragraph on what the recipe wraps and which platforms passed, then the quirks: bundled dependencies, patches, a non-default `cpp_info`.
+6. Write on the recipe's Linear issue one short paragraph on what the recipe wraps and which platforms passed, then the quirks: bundled dependencies, patches, a non-default `cpp_info`.
 7. Export from the committed tree with LF line endings: `git -c core.autocrlf=false archive HEAD recipes/<name>/all | tar -x -C <scratch>`, then `conan export <scratch>/recipes/<name>/all --version=<v>`. The export reads `HEAD`, so when the recipe is still uncommitted, ask the user to approve the commit first.
 8. Stop and confirm the upload scope with the user, and have the user run `conan remote login endstone <username>` in their own shell. Upload auth is HTTP Basic with a personal Cloudsmith API key; entitlement tokens are read-only. Never ask for the key in chat, where it would stay in the transcript.
 9. Upload recipe-only to the `endstone` remote named in the tracked `.conan2/remotes.json`: `conan upload "<name>/<v>" --only-recipe -r=endstone -c`. Consumers and CI build the binaries from source.

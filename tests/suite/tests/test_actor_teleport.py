@@ -1,3 +1,4 @@
+import pytest
 from endstone_test import listen
 
 from endstone.event import ActorTeleportEvent
@@ -69,3 +70,10 @@ def test_changed_destination_moves_the_mob_there(env, server):
         teleport_pig(env, server, TARGET)
     env.assert_entity_present(PIG, OTHER_TARGET)
     env.assert_entity_present(PIG, TARGET, is_present=False)
+
+
+def test_teleport_to_a_location_without_a_dimension_raises(env):
+    pig = spawn_tagged_pig(env)
+    with pytest.raises(ValueError):
+        pig.teleport(Location(None, 0, 0, 0))
+    env.assert_entity_present(PIG, ORIGIN)

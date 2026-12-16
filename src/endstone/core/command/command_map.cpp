@@ -159,21 +159,14 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
             sender.sendErrorMessage("Unsupported sender type!");
             return false;
         }
-        const HashedString command_str{command_line};
-        auto &compiled_commands = getHandle().compiled_command_map_;
-        const auto cached = compiled_commands.contains(command_str);
-        const auto *compiled = getHandle().compileCommand(  //
-            command_str, *command_origin, CurrentCmdVersion::Latest,
+        const auto compiled = getHandle().parseCommand(  //
+            HashedString{command_line}, *command_origin, CurrentCmdVersion::Latest,
             [&sender](auto const &err) { sender.sendErrorMessage(err); });
         if (!compiled) {
             return false;
         }
-        std::unique_ptr<::Command> owned_command;
-        if (!cached) {
-            owned_command = std::move(compiled_commands.extract(command_str).mapped());
-        }
         try {
-            return command->execute(sender, static_cast<const MinecraftCommandAdapter *>(compiled)->args_);
+            return command->execute(sender, static_cast<const MinecraftCommandAdapter &>(*compiled).args_);
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
@@ -243,7 +236,7 @@ void EndstoneCommandMap::setPluginNames()
 {
     const auto plugins = server_.getPluginManager().getPlugins();
     std::vector<std::string> plugin_names;
-    for (auto *plugin : plugins) {
+    for (const auto &plugin : plugins) {
         auto name = plugin->getName();
         std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
         plugin_names.emplace_back(name);

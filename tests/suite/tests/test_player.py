@@ -4,6 +4,7 @@ import numpy
 from endstone_test.bot.login import SKIN_ID, SKIN_PIXEL, SKIN_SIZE
 
 from endstone import GameMode
+from endstone.level import Dimension
 from endstone.scoreboard import Criteria
 
 TAG = "suite_tag"
@@ -72,3 +73,7 @@ def test_vanilla_score_is_read_back_for_the_player(server, bot):
         assert score.value == 3
     finally:
         server.dispatch_command(server.command_sender, f"scoreboard objectives remove {name}")
+
+
+def test_player_is_in_the_overworld(server, bot):
+    assert server.get_player(bot.name).dimension.type == Dimension.Type.OVERWORLD

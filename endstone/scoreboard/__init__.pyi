@@ -151,7 +151,7 @@ class Objective:
         """
 
     @property
-    def scoreboard(self) -> Scoreboard:
+    def scoreboard(self) -> Scoreboard | None:
         """
         Gets the scoreboard to which this objective is attached
         """
@@ -259,7 +259,7 @@ class Score:
         """
 
     @property
-    def scoreboard(self) -> Scoreboard:
+    def scoreboard(self) -> Scoreboard | None:
         """
         Gets the scoreboard for the associated objective.
         """

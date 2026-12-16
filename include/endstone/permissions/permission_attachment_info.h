@@ -17,6 +17,8 @@
 #include <string>
 #include <utility>
 
+#include "endstone/util/pointers.h"
+
 namespace endstone {
 
 class Permissible;
@@ -28,8 +30,8 @@ class PermissionAttachment;
 class PermissionAttachmentInfo {
 
 public:
-    PermissionAttachmentInfo(Permissible &permissible, std::string permission, PermissionAttachment *attachment,
-                             bool value)
+    PermissionAttachmentInfo(Permissible &permissible, std::string permission,
+                             const Nullable<PermissionAttachment> &attachment, bool value)
         : permissible_(permissible), permission_(std::move(permission)), attachment_(attachment), value_(value)
     {
     }
@@ -54,7 +56,7 @@ public:
      *
      * @return Attachment
      */
-    [[nodiscard]] PermissionAttachment *getAttachment() const { return attachment_; }
+    [[nodiscard]] Nullable<PermissionAttachment> getAttachment() const { return attachment_; }
 
     /**
      * Gets the value of this permission
@@ -66,7 +68,7 @@ public:
 private:
     Permissible &permissible_;
     std::string permission_;
-    PermissionAttachment *attachment_;
+    Nullable<PermissionAttachment> attachment_;
     bool value_;
 };
 

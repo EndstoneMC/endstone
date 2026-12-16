@@ -15,6 +15,7 @@
 #pragma once
 
 #include "endstone/scoreboard/score_entry.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -68,9 +69,9 @@ public:
     /**
      * @brief Gets the scoreboard for the associated objective.
      *
-     * @return the owning objective's scoreboard
+     * @return the owning objective's scoreboard, or null if it has been unregistered
      */
-    [[nodiscard]] virtual Scoreboard &getScoreboard() const = 0;
+    [[nodiscard]] virtual Nullable<Scoreboard> getScoreboard() const = 0;
 };
 
 }  // namespace endstone

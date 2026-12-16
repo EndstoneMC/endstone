@@ -79,8 +79,12 @@ EndstonePluginManager::~EndstonePluginManager()
             handlers.swap(event_handlers_);
         }
     }
+    lookup_names_.clear();
     while (!plugin_loaders_.empty()) {
         plugin_loaders_.pop_back();
+    }
+    while (!plugins_.empty()) {
+        plugins_.pop_back();
     }
 }
 
@@ -89,7 +93,7 @@ void EndstonePluginManager::registerLoader(std::unique_ptr<PluginLoader> loader)
     plugin_loaders_.push_back(std::move(loader));
 }
 
-Plugin *EndstonePluginManager::getPlugin(const std::string &name) const
+Nullable<Plugin> EndstonePluginManager::getPlugin(const std::string &name) const
 {
     auto it = lookup_names_.find(name);
     if (it != lookup_names_.end()) {
@@ -98,14 +102,9 @@ Plugin *EndstonePluginManager::getPlugin(const std::string &name) const
     return nullptr;
 }
 
-std::vector<Plugin *> EndstonePluginManager::getPlugins() const
+std::vector<NotNull<Plugin>> EndstonePluginManager::getPlugins() const
 {
-    std::vector<Plugin *> plugins;
-    plugins.reserve(plugins_.size());
-    for (const auto &plugin : plugins_) {
-        plugins.push_back(plugin);
-    }
-    return plugins;
+    return plugins_;
 }
 
 bool EndstonePluginManager::isPluginEnabled(const std::string &name) const
@@ -113,13 +112,13 @@ bool EndstonePluginManager::isPluginEnabled(const std::string &name) const
     return isPluginEnabled(getPlugin(name));
 }
 
-bool EndstonePluginManager::isPluginEnabled(Plugin *plugin) const
+bool EndstonePluginManager::isPluginEnabled(const Nullable<Plugin> &plugin) const
 {
     if (!plugin) {
         return false;
     }
 
-    const auto it = std::ranges::find_if(plugins_, [plugin](const auto &p) { return p == plugin; });
+    const auto it = std::ranges::find_if(plugins_, [&plugin](const auto &p) { return p == plugin; });
     return it != plugins_.end() && plugin->isEnabled();
 }
 
@@ -149,83 +148,83 @@ void EndstonePluginManager::initPlugin(Plugin &plugin, PluginLoader &loader, con
     plugin.data_folder_ = base_folder / plugin_name;
 }
 
-Plugin *EndstonePluginManager::loadPlugin(std::string file)
+Nullable<Plugin> EndstonePluginManager::loadPlugin(std::string file)
 {
     auto *loader = resolvePluginLoader(file);
     if (!loader) {
         return nullptr;
     }
-    auto *plugin = loader->loadPlugin(file);
+    const auto plugin = loader->loadPlugin(file);
     if (!plugin) {
         return nullptr;
     }
     initPlugin(*plugin, *loader, fs::path(file).parent_path());  // dependency injection
-    if (!loadPlugin(*plugin)) {
+    if (!loadPlugin(NotNull<Plugin>(plugin))) {
         return nullptr;
     }
     return plugin;
 }
 
-Plugin *EndstonePluginManager::loadPlugin(Plugin &plugin)
+bool EndstonePluginManager::loadPlugin(const NotNull<Plugin> &plugin)
 {
-    const auto &description = plugin.getDescription();
+    const auto &description = plugin->getDescription();
     auto plugin_name = description.getName();
     const static std::regex valid_name{"^[a-z0-9_]+$"};
     if (!std::regex_match(plugin_name, valid_name)) {
         server_.getLogger().error("Could not load plugin '{}': Plugin name contains invalid characters.", plugin_name);
         server_.getLogger().error(
             "A valid plugin name should only contain lowercase letters, numbers and underscores.");
-        return nullptr;
+        return false;
     }
 
     if (plugin_name.starts_with("endstone")) {
         server_.getLogger().error("Could not load plugin '{}': Plugin name must not start with 'endstone'.",
                                   plugin_name);
-        return nullptr;
+        return false;
     }
 
     if (boost::iequals(plugin_name, "endstone") || boost::iequals(plugin_name, "minecraft") ||
         boost::iequals(plugin_name, "mojang")) {
         server_.getLogger().error("Could not load plugin '{}': Restricted name.", plugin_name);
-        return nullptr;
+        return false;
     }
 
     // Check for duplicate names.
     if (lookup_names_.contains(plugin_name)) {
         server_.getLogger().error("Could not load plugin '{}': Another plugin with the same name has been loaded.",
                                   plugin_name);
-        return nullptr;
+        return false;
     }
 
     for (const auto &depend : description.getDepend()) {
-        if (const auto *dependency = server_.getPluginManager().getPlugin(depend); !dependency) {
+        if (const auto dependency = server_.getPluginManager().getPlugin(depend); !dependency) {
             server_.getLogger().error("Could not load plugin '{}': Unknown dependency '{}'. Please download and "
                                       "install it to run this plugin.",
                                       plugin_name, depend);
-            return nullptr;
+            return false;
         }
     }
 
-    plugin.getLogger().info("Loading {}", plugin.getDescription().getFullName());
+    plugin->getLogger().info("Loading {}", plugin->getDescription().getFullName());
     try {
-        plugin.onLoad();
+        plugin->onLoad();
     }
     catch (std::exception &e) {
-        plugin.getLogger().error("Error occurred when loading {}", plugin.getDescription().getFullName());
-        plugin.getLogger().error(e.what());
-        return nullptr;
+        plugin->getLogger().error("Error occurred when loading {}", plugin->getDescription().getFullName());
+        plugin->getLogger().error(e.what());
+        return false;
     }
 
     // All checks passed, add to the plugin list and lookup map
-    plugins_.push_back(&plugin);
-    lookup_names_[plugin.getDescription().getName()] = &plugin;
-    for (const auto &provide : plugin.getDescription().getProvides()) {
-        lookup_names_.emplace(provide, &plugin);
+    plugins_.push_back(plugin);
+    lookup_names_.insert_or_assign(plugin->getDescription().getName(), plugin);
+    for (const auto &provide : plugin->getDescription().getProvides()) {
+        lookup_names_.emplace(provide, plugin);
     }
-    return &plugin;
+    return true;
 }
 
-std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::string directory)
+std::vector<NotNull<Plugin>> EndstonePluginManager::loadPlugins(std::string directory)
 {
     // Create a copy of the current plugin loaders.
     // This is necessary because some plugins might register new loaders during their `onLoad` phase,
@@ -235,13 +234,10 @@ std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::string directory)
         loaders.emplace_back(plugin_loader.get());
     }
 
-    std::vector<Plugin *> plugins;
+    std::vector<NotNull<Plugin>> plugins;
     for (const auto &loader : loaders) {
         auto result = loader->loadPlugins(directory);
-        for (auto *plugin : result) {
-            if (!plugin) {
-                continue;
-            }
+        for (const auto &plugin : result) {
             initPlugin(*plugin, *loader, directory);  // dependency injection
             plugins.push_back(plugin);
         }
@@ -249,38 +245,34 @@ std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::string directory)
     return loadPlugins(plugins);
 }
 
-std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::vector<std::string> files)
+std::vector<NotNull<Plugin>> EndstonePluginManager::loadPlugins(std::vector<std::string> files)
 {
-    std::vector<Plugin *> plugins;
+    std::vector<NotNull<Plugin>> plugins;
     for (const auto &file : files) {
         auto *loader = resolvePluginLoader(file);
         if (!loader) {
             continue;
         }
-        auto *plugin = loader->loadPlugin(file);
+        const auto plugin = loader->loadPlugin(file);
         if (!plugin) {
             continue;
         }
         initPlugin(*plugin, *loader, fs::path(file).parent_path());  // dependency injection
-        plugins.push_back(plugin);
+        plugins.emplace_back(plugin);
     }
     return loadPlugins(plugins);
 }
 
-std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::vector<Plugin *> candidates)
+std::vector<NotNull<Plugin>> EndstonePluginManager::loadPlugins(std::vector<NotNull<Plugin>> candidates)
 {
-    std::vector<Plugin *> result;
-    std::unordered_map<std::string, Plugin *> plugins;
+    std::vector<NotNull<Plugin>> result;
+    std::unordered_map<std::string, NotNull<Plugin>> plugins;
     std::vector<std::string> loaded_plugins;
     std::unordered_map<std::string, std::string> plugins_provided;
     std::unordered_map<std::string, std::vector<std::string>> dependencies;
     std::unordered_map<std::string, std::vector<std::string>> soft_dependencies;
 
-    for (auto *candidate : candidates) {
-        if (!candidate) {
-            continue;
-        }
-
+    for (const auto &candidate : candidates) {
         const auto &description = candidate->getDescription();
 
         // Check if two plugins have the same name
@@ -288,7 +280,7 @@ std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::vector<Plugin *> c
             server_.getLogger().error("Ambiguous plugin name '{}', which is the name of another plugin.",
                                       description.getName());
         }
-        plugins[description.getName()] = candidate;
+        plugins.insert_or_assign(description.getName(), candidate);
 
         // Check if the plugin's name is one of the provides of another plugin
         if (auto it = plugins_provided.find(description.getName()); it != plugins_provided.end()) {
@@ -357,7 +349,7 @@ std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::vector<Plugin *> c
         // Iterate over the current plugins.
         for (auto it = plugins.begin(); it != plugins.end();) {
             const auto &plugin_name = it->first;
-            auto *plugin = it->second;
+            const auto &plugin = it->second;
 
             // Check hard dependencies: remove those already loaded.
             bool unknown_dependency = false;
@@ -413,10 +405,10 @@ std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::vector<Plugin *> c
                 plugins.contains(plugin_name)) {
                 missing_dependency = false;
                 // we are clear to load!
-                if (auto *loaded_plugin = loadPlugin(*plugin)) {
-                    result.push_back(loaded_plugin);
+                if (loadPlugin(plugin)) {
+                    result.push_back(plugin);
                     loaded_plugins.push_back(plugin_name);
-                    auto provides = loaded_plugin->getDescription().getProvides();
+                    auto provides = plugin->getDescription().getProvides();
                     loaded_plugins.insert(loaded_plugins.end(), provides.begin(), provides.end());
                 }
                 it = plugins.erase(it);
@@ -430,17 +422,16 @@ std::vector<Plugin *> EndstonePluginManager::loadPlugins(std::vector<Plugin *> c
             // Try a second pass: load plugins that have no hard dependencies (ignoring soft dependencies).
             for (auto it = plugins.begin(); it != plugins.end();) {
                 const auto &plugin_name = it->first;
-                auto *plugin = it->second;
+                const auto plugin = it->second;
 
                 if (!dependencies.contains(plugin_name)) {
                     soft_dependencies.erase(plugin_name);
                     missing_dependency = false;
 
-                    auto *loaded_plugin = loadPlugin(*plugin);
-                    if (loaded_plugin != nullptr) {
-                        result.push_back(loaded_plugin);
+                    if (loadPlugin(plugin)) {
+                        result.push_back(plugin);
                         loaded_plugins.push_back(plugin_name);
-                        auto provides = loaded_plugin->getDescription().getProvides();
+                        auto provides = plugin->getDescription().getProvides();
                         loaded_plugins.insert(loaded_plugins.end(), provides.begin(), provides.end());
                     }
                     it = plugins.erase(it);
@@ -514,7 +505,6 @@ void EndstonePluginManager::disablePlugins()
 void EndstonePluginManager::clearPlugins()
 {
     disablePlugins();
-    plugins_.clear();
     lookup_names_.clear();
     // TODO: recreate dependency graph
     {
@@ -527,6 +517,9 @@ void EndstonePluginManager::clearPlugins()
 
     while (!plugin_loaders_.empty()) {
         plugin_loaders_.pop_back();
+    }
+    while (!plugins_.empty()) {
+        plugins_.pop_back();
     }
 
     permissions_.clear();
@@ -556,8 +549,8 @@ void EndstonePluginManager::callEvent(Event &event)
     lock.unlock();
 
     for (const auto &handler : *handlers) {
-        auto &plugin = handler->getPlugin();
-        if (!plugin.isEnabled()) {
+        const auto plugin = handler->plugin_.get();
+        if (!plugin || !plugin->isEnabled()) {
             continue;
         }
 
@@ -566,17 +559,17 @@ void EndstonePluginManager::callEvent(Event &event)
         }
         catch (std::exception &e) {
             server_.getLogger().error("Could not pass event {} to plugin {}. {}", event.getEventName(),
-                                      plugin.getDescription().getFullName(), e.what());
+                                      plugin->getDescription().getFullName(), e.what());
         }
     }
 }
 
 void EndstonePluginManager::registerEvent(std::string event, std::function<void(Event &)> executor,
-                                          EventPriority priority, Plugin &plugin, bool ignore_cancelled)
+                                          EventPriority priority, const NotNull<Plugin> &plugin, bool ignore_cancelled)
 {
-    if (!plugin.isEnabled()) {
+    if (!plugin->isEnabled()) {
         server_.getLogger().error("Plugin {} attempted to register listener for event {} while not enabled.",
-                                  plugin.getDescription().getFullName(), event);
+                                  plugin->getDescription().getFullName(), event);
         return;
     }
 
@@ -588,7 +581,7 @@ void EndstonePluginManager::registerEvent(std::string event, std::function<void(
     }
     if (!registered) {
         server_.getLogger().error("Plugin {} failed to register listener for event {}: Handler type mismatch",
-                                  plugin.getDescription().getFullName(), event);
+                                  plugin->getDescription().getFullName(), event);
         return;
     }
 }
@@ -600,33 +593,29 @@ bool EndstonePluginManager::isEventRegistered(const std::string_view event) cons
     return it != event_handlers_.end() && it->second.hasListeners();
 }
 
-Permission *EndstonePluginManager::getPermission(std::string name) const
+Nullable<Permission> EndstonePluginManager::getPermission(std::string name) const
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     const auto it = permissions_.find(name);
     if (it == permissions_.end()) {
         return nullptr;
     }
-    return it->second.get();
+    return it->second;
 }
 
-Permission &EndstonePluginManager::addPermission(std::unique_ptr<Permission> perm)
+void EndstonePluginManager::addPermission(NotNull<Permission> perm)
 {
     auto name = perm->getName();
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    if (permissions_.contains(name)) {
-        throw std::runtime_error("The permission '" + name + "' is already defined.");
-    }
+    Preconditions::checkArgument(!permissions_.contains(name), "The permission {} is already defined!", name);
 
-    perm->init(*this);
-    const auto it = permissions_.emplace(name, std::move(perm)).first;
-    calculatePermissionDefault(*it->second);
-    return *it->second.get();
+    permissions_.emplace(name, perm);
+    calculatePermissionDefault(perm);
 }
 
-void EndstonePluginManager::removePermission(Permission &perm)
+void EndstonePluginManager::removePermission(const NotNull<Permission> &perm)
 {
-    removePermission(perm.getName());
+    removePermission(perm->getName());
 }
 
 void EndstonePluginManager::removePermission(std::string name)
@@ -636,53 +625,53 @@ void EndstonePluginManager::removePermission(std::string name)
     if (it == permissions_.end()) {
         return;
     }
-    auto *perm = it->second.get();
+    const auto perm = it->second;
     default_perms_.at(PermissionLevel::Default).get<1>().erase(perm);
     default_perms_.at(PermissionLevel::Operator).get<1>().erase(perm);
     default_perms_.at(PermissionLevel::Console).get<1>().erase(perm);
     permissions_.erase(it);
 }
 
-std::vector<Permission *> EndstonePluginManager::getDefaultPermissions(PermissionLevel level) const
+std::vector<NotNull<Permission>> EndstonePluginManager::getDefaultPermissions(PermissionLevel level) const
 {
-    std::vector<Permission *> permissions;
+    std::vector<NotNull<Permission>> permissions;
     for (const auto &perm : default_perms_.at(level).get<0>()) {
         permissions.emplace_back(perm);
     }
     return permissions;
 }
 
-void EndstonePluginManager::recalculatePermissionDefaults(Permission &perm)
+void EndstonePluginManager::recalculatePermissionDefaults(const NotNull<Permission> &perm)
 {
-    if (getPermission(perm.getName()) != nullptr) {
-        default_perms_.at(PermissionLevel::Default).get<1>().erase(&perm);
-        default_perms_.at(PermissionLevel::Operator).get<1>().erase(&perm);
-        default_perms_.at(PermissionLevel::Console).get<1>().erase(&perm);
+    if (getPermission(perm->getName()) != nullptr) {
+        default_perms_.at(PermissionLevel::Default).get<1>().erase(perm);
+        default_perms_.at(PermissionLevel::Operator).get<1>().erase(perm);
+        default_perms_.at(PermissionLevel::Console).get<1>().erase(perm);
         calculatePermissionDefault(perm);
     }
 }
 
-void EndstonePluginManager::calculatePermissionDefault(Permission &perm)
+void EndstonePluginManager::calculatePermissionDefault(const NotNull<Permission> &perm)
 {
-    switch (perm.getDefault()) {
+    switch (perm->getDefault()) {
     case PermissionDefault::Console:
-        default_perms_.at(PermissionLevel::Console).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Console).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Console);
         break;
     case PermissionDefault::Operator:
-        default_perms_.at(PermissionLevel::Operator).emplace_back(&perm);
-        default_perms_.at(PermissionLevel::Console).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Operator).emplace_back(perm);
+        default_perms_.at(PermissionLevel::Console).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Operator);
         dirtyPermissibles(PermissionLevel::Console);
         break;
     case PermissionDefault::NotOperator:
-        default_perms_.at(PermissionLevel::Default).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Default).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Default);
         break;
     case PermissionDefault::True:
-        default_perms_.at(PermissionLevel::Default).emplace_back(&perm);
-        default_perms_.at(PermissionLevel::Operator).emplace_back(&perm);
-        default_perms_.at(PermissionLevel::Console).emplace_back(&perm);
+        default_perms_.at(PermissionLevel::Default).emplace_back(perm);
+        default_perms_.at(PermissionLevel::Operator).emplace_back(perm);
+        default_perms_.at(PermissionLevel::Console).emplace_back(perm);
         dirtyPermissibles(PermissionLevel::Default);
         dirtyPermissibles(PermissionLevel::Operator);
         dirtyPermissibles(PermissionLevel::Console);
@@ -773,11 +762,11 @@ std::unordered_set<Permissible *> EndstonePluginManager::getDefaultPermSubscript
     return {};
 }
 
-std::unordered_set<Permission *> EndstonePluginManager::getPermissions() const
+std::unordered_set<NotNull<Permission>> EndstonePluginManager::getPermissions() const
 {
-    std::unordered_set<Permission *> perms;
+    std::unordered_set<NotNull<Permission>> perms;
     for (const auto &entry : permissions_) {
-        perms.insert(entry.second.get());
+        perms.insert(entry.second);
     }
     return perms;
 }

@@ -12,8 +12,8 @@ MapItemSavedData *MapDataManager::_publishMapData(const ActorUniqueID &uuid,
     if (map_data) {
         auto &server = endstone::core::EndstoneServer::getInstance();
         server.getEndstoneScheduler().runTask([&server, id = uuid.raw_id]() {
-            if (auto *map = server.getMap(id)) {
-                endstone::MapInitializeEvent e{*map};
+            if (const auto map = server.getMap(id)) {
+                endstone::MapInitializeEvent e{map.value()};
                 server.getPluginManager().callEvent(e);
             }
         });

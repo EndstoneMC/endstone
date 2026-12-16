@@ -23,7 +23,7 @@ EndstoneMapCanvas::EndstoneMapCanvas(EndstoneMapView &map_view)
 {
 }
 
-MapView &EndstoneMapCanvas::getMapView() const
+NotNull<MapView> EndstoneMapCanvas::getMapView() const
 {
     return map_view_;
 }

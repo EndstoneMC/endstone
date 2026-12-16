@@ -45,7 +45,7 @@ namespace {
 void patchPacket(const StartGamePacket &packet)
 {
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    if (const auto *level = server.getEndstoneLevel(); level && !level->getHandle().isClientSideGenerationEnabled()) {
+    if (const auto level = server.getEndstoneLevel(); level && !level->getHandle().isClientSideGenerationEnabled()) {
         auto &pk = const_cast<StartGamePacket &>(packet);
         pk.payload.settings.setRandomSeed(0);
     }
@@ -84,7 +84,7 @@ MapItemTrackedActor::UniqueId decorationKey(std::size_t slot)
 void patchPacket(const ClientboundMapItemDataPacket &packet, endstone::core::EndstonePlayer &player)
 {
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto *map = static_cast<endstone::core::EndstoneMapView *>(server.getMap(packet.payload.getMapId().raw_id));
+    const auto map = server.getMap(packet.payload.getMapId().raw_id).cast<endstone::core::EndstoneMapView>();
     if (!map || map->isVanilla()) {
         return;  // Nothing renders on top, so BDS already filled in the pixels and the decorations
     }

@@ -42,8 +42,8 @@ public:
     [[nodiscard]] int getCenterZ() const override;
     void setCenterX(int x) override;
     void setCenterZ(int z) override;
-    [[nodiscard]] Dimension *getDimension() const override;
-    void setDimension(const Dimension &dimension) override;
+    [[nodiscard]] Nullable<Dimension> getDimension() const override;
+    void setDimension(const NotNull<Dimension> &dimension) override;
     [[nodiscard]] std::vector<std::shared_ptr<MapRenderer>> getRenderers() const override;
     void addRenderer(std::shared_ptr<MapRenderer> renderer) override;
     bool removeRenderer(const std::shared_ptr<MapRenderer> &renderer) override;

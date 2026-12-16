@@ -40,7 +40,8 @@ protected:
     }
 
     testing::NiceMock<MockServer> server_;
-    MockPlugin plugin_;
+    std::shared_ptr<MockPlugin> plugin_owner_ = std::make_shared<MockPlugin>();
+    MockPlugin &plugin_ = *plugin_owner_;
     EndstonePluginManager manager_{server_};
 };
 
@@ -62,44 +63,46 @@ TEST_F(PluginManagerTest, IsEventRegisteredAfterCallWithoutHandlers)
 
 class MockScheduler : public Scheduler {
 public:
-    MOCK_METHOD(std::shared_ptr<Task>, runTask, (Plugin &, std::function<void()>), (override));
-    MOCK_METHOD(std::shared_ptr<Task>, runTaskLater, (Plugin &, std::function<void()>, std::uint64_t), (override));
-    MOCK_METHOD(std::shared_ptr<Task>, runTaskTimer, (Plugin &, std::function<void()>, std::uint64_t, std::uint64_t),
+    MOCK_METHOD(NotNull<Task>, runTask, (const NotNull<Plugin> &, std::function<void()>), (override));
+    MOCK_METHOD(NotNull<Task>, runTaskLater, (const NotNull<Plugin> &, std::function<void()>, std::uint64_t),
                 (override));
-    MOCK_METHOD(std::shared_ptr<Task>, runTaskAsync, (Plugin &, std::function<void()>), (override));
-    MOCK_METHOD(std::shared_ptr<Task>, runTaskLaterAsync, (Plugin &, std::function<void()>, std::uint64_t), (override));
-    MOCK_METHOD(std::shared_ptr<Task>, runTaskTimerAsync,
-                (Plugin &, std::function<void()>, std::uint64_t, std::uint64_t), (override));
+    MOCK_METHOD(NotNull<Task>, runTaskTimer,
+                (const NotNull<Plugin> &, std::function<void()>, std::uint64_t, std::uint64_t), (override));
+    MOCK_METHOD(NotNull<Task>, runTaskAsync, (const NotNull<Plugin> &, std::function<void()>), (override));
+    MOCK_METHOD(NotNull<Task>, runTaskLaterAsync, (const NotNull<Plugin> &, std::function<void()>, std::uint64_t),
+                (override));
+    MOCK_METHOD(NotNull<Task>, runTaskTimerAsync,
+                (const NotNull<Plugin> &, std::function<void()>, std::uint64_t, std::uint64_t), (override));
     MOCK_METHOD(void, cancelTask, (TaskId), (override));
-    MOCK_METHOD(void, cancelTasks, (Plugin &), (override));
+    MOCK_METHOD(void, cancelTasks, (const NotNull<Plugin> &), (override));
     MOCK_METHOD(bool, isRunning, (TaskId), (override));
     MOCK_METHOD(bool, isQueued, (TaskId), (override));
-    MOCK_METHOD(std::vector<Task *>, getPendingTasks, (), (override));
+    MOCK_METHOD(std::vector<NotNull<Task>>, getPendingTasks, (), (override));
 };
 
 class MockServiceManager : public ServiceManager {
 public:
-    MOCK_METHOD(void, registerService, (std::string, std::shared_ptr<Service>, const Plugin &, ServicePriority),
-                (override));
-    MOCK_METHOD(void, unregisterAll, (const Plugin &), (override));
-    MOCK_METHOD(void, unregister, (std::string, const Service &), (override));
-    MOCK_METHOD(void, unregister, (const Service &), (override));
-    MOCK_METHOD(std::shared_ptr<Service>, get, (std::string), (const, override));
+    MOCK_METHOD(void, registerService,
+                (std::string, const NotNull<Service> &, const NotNull<Plugin> &, ServicePriority), (override));
+    MOCK_METHOD(void, unregisterAll, (const NotNull<Plugin> &), (override));
+    MOCK_METHOD(void, unregister, (std::string, const NotNull<Service> &), (override));
+    MOCK_METHOD(void, unregister, (const NotNull<Service> &), (override));
+    MOCK_METHOD(Nullable<Service>, get, (std::string), (const, override));
 };
 
 class TestPluginLoader : public PluginLoader {
 public:
-    TestPluginLoader(Server &server, std::map<std::string, MockPlugin *> plugins)
+    TestPluginLoader(Server &server, std::map<std::string, std::shared_ptr<MockPlugin>> plugins)
         : PluginLoader(server), plugins_(std::move(plugins))
     {
     }
 
-    Plugin *loadPlugin(std::string file) override { return plugins_.at(file); }
+    Nullable<Plugin> loadPlugin(std::string file) override { return plugins_.at(file); }
     [[nodiscard]] std::vector<std::string> getPluginFileFilters() const override { return {"\\.test$"}; }
     void disablePlugin(Plugin &plugin) const override { static_cast<MockPlugin &>(plugin).setEnabled(false); }
 
 private:
-    std::map<std::string, MockPlugin *> plugins_;
+    std::map<std::string, std::shared_ptr<MockPlugin>> plugins_;
 };
 
 class HandlerOrderTest : public ::testing::Test {
@@ -112,9 +115,10 @@ protected:
         ON_CALL(first_, getDescription()).WillByDefault(testing::ReturnRef(first_description_));
         ON_CALL(second_, getDescription()).WillByDefault(testing::ReturnRef(second_description_));
         manager_.registerLoader(std::make_unique<TestPluginLoader>(
-            server_, std::map<std::string, MockPlugin *>{{"first.test", &first_}, {"second.test", &second_}}));
-        ASSERT_EQ(manager_.loadPlugin("first.test"), &first_);
-        ASSERT_EQ(manager_.loadPlugin("second.test"), &second_);
+            server_, std::map<std::string, std::shared_ptr<MockPlugin>>{{"first.test", first_owner_},
+                                                                        {"second.test", second_owner_}}));
+        ASSERT_TRUE(manager_.loadPlugin("first.test"));
+        ASSERT_TRUE(manager_.loadPlugin("second.test"));
         first_.setEnabled(true);
         second_.setEnabled(true);
     }
@@ -138,8 +142,10 @@ protected:
     testing::NiceMock<MockServiceManager> services_;
     PluginDescription first_description_{"first", "1.0.0"};
     PluginDescription second_description_{"second", "1.0.0"};
-    testing::NiceMock<MockPlugin> first_;
-    testing::NiceMock<MockPlugin> second_;
+    std::shared_ptr<MockPlugin> first_owner_ = std::make_shared<testing::NiceMock<MockPlugin>>();
+    std::shared_ptr<MockPlugin> second_owner_ = std::make_shared<testing::NiceMock<MockPlugin>>();
+    MockPlugin &first_ = *first_owner_;
+    MockPlugin &second_ = *second_owner_;
     EndstonePluginManager manager_{server_};
     std::vector<std::string> calls_;
 };

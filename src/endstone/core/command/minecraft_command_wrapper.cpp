@@ -69,19 +69,12 @@ bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string 
     }
 
     // compile command
-    const HashedString command_str{command_line};
-    auto &compiled_commands = minecraft_commands_.compiled_command_map_;
-    const auto cached = compiled_commands.contains(command_str);
-    auto *command = minecraft_commands_.compileCommand(  //
-        command_str, *command_origin, CurrentCmdVersion::Latest,
+    const auto command = minecraft_commands_.parseCommand(  //
+        HashedString{command_line}, *command_origin, CurrentCmdVersion::Latest,
         [&sender](auto const &err) { sender.sendErrorMessage(err); });
 
     if (!command) {
         return false;
-    }
-    std::unique_ptr<::Command> owned_command;
-    if (!cached) {
-        owned_command = std::move(compiled_commands.extract(command_str).mapped());
     }
 
     // we've already done a stricter permission check above, we can safely bypass the vanilla check
@@ -115,7 +108,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
         return origin_wrapper->getOrigin().clone();
     }
 
-    const auto *level = EndstoneServer::getInstance().getEndstoneLevel();
+    const auto level = EndstoneServer::getInstance().getEndstoneLevel();
     if (const auto *console = sender.asConsole(); console) {
         ::CompoundTag tag;
         {

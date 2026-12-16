@@ -314,8 +314,8 @@ void EndstoneServer::setLevel(::Level &level)
     if (level_) {
         throw std::runtime_error("Level already initialized.");
     }
-    level_ = std::make_unique<EndstoneLevel>(level);
-    scoreboard_ = std::make_unique<EndstoneScoreboard>(level.getScoreboard());
+    level_ = std::make_shared<EndstoneLevel>(level);
+    scoreboard_ = EndstoneScoreboard::create(level.getScoreboard());
     command_map_->attach();
     metrics_ = std::make_unique<EndstoneMetrics>(*this);  // start metrics
     loadResourcePacks();
@@ -351,8 +351,7 @@ void EndstoneServer::setLevel(::Level &level)
     on_chunk_load_ = level.getLevelChunkEventManager()->getOnChunkLoadedConnector().connect(
         [&](ChunkSource & /*chunk_source*/, LevelChunk &lc, int /*closest_player_distance_squared*/) -> void {
             if (lc.getState() >= ChunkState::Loaded) {
-                const auto chunk = std::make_unique<EndstoneChunk>(lc);
-                ChunkLoadEvent e(*chunk);
+                ChunkLoadEvent e(std::make_shared<EndstoneChunk>(lc));
                 getPluginManager().callEvent(e);
             }
         },
@@ -360,8 +359,7 @@ void EndstoneServer::setLevel(::Level &level)
 
     on_chunk_unload_ = level.getLevelChunkEventManager()->getOnChunkDiscardedConnector().connect(
         [&](LevelChunk &lc) -> void {
-            const auto chunk = std::make_unique<EndstoneChunk>(lc);
-            ChunkUnloadEvent e(*chunk);
+            ChunkUnloadEvent e(std::make_shared<EndstoneChunk>(lc));
             getPluginManager().callEvent(e);
         },
         Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
@@ -373,8 +371,8 @@ void EndstoneServer::setLevel(::Level &level)
                                   // The map origin isn't initialized yet at this point.
                                   // Defer the event to the next tick to ensure all data is fully set.
                                   getEndstoneScheduler().runTask([this, id = map_data.getMapId().raw_id]() {
-                                      if (auto *map = getMap(id)) {
-                                          MapInitializeEvent e{*map};
+                                      if (const auto map = getMap(id)) {
+                                          MapInitializeEvent e{map.value()};
                                           getPluginManager().callEvent(e);
                                       }
                                   });
@@ -388,9 +386,9 @@ void EndstoneServer::setLevel(::Level &level)
 
 void EndstoneServer::initRegistries()
 {
-    registries_["BlockType"] = EndstoneRegistry<BlockType, ::BlockType>::create();
-    registries_["Enchantment"] = EndstoneRegistry<Enchantment, ::Enchant>::create();
-    registries_["ItemType"] = EndstoneRegistry<ItemType, ::Item>::create();
+    registries_.insert_or_assign("BlockType", EndstoneRegistry<BlockType, ::BlockType>::create());
+    registries_.insert_or_assign("Enchantment", EndstoneRegistry<Enchantment, ::Enchant>::create());
+    registries_.insert_or_assign("ItemType", EndstoneRegistry<ItemType, ::Item>::create());
     BlockStateRegistry::get().unregisterBlockStates();
     ::BlockState::forEachState([](const auto &state) {
         BlockStateRegistry::get().registerBlockState(state);
@@ -602,7 +600,7 @@ void EndstoneServer::enablePlugins(PluginLoadOrder type)
     }
 
     auto plugins = plugin_manager_->getPlugins();
-    for (auto *plugin : plugins) {
+    for (const auto &plugin : plugins) {
         if (!plugin->isEnabled() && plugin->getDescription().getLoad() == type) {
             enablePlugin(*plugin);
         }
@@ -614,7 +612,7 @@ void EndstoneServer::enablePlugin(Plugin &plugin)
     auto perms = plugin.getDescription().getPermissions();
     for (const auto &perm : perms) {
         if (plugin_manager_->getPermission(perm.getName()) == nullptr) {
-            plugin_manager_->addPermission(std::make_unique<Permission>(perm));
+            plugin_manager_->addPermission(std::make_shared<Permission>(perm));
         }
         else {
             getLogger().error("Plugin {} tried to register permission '{}' that was already registered.",
@@ -642,14 +640,14 @@ EndstoneScheduler &EndstoneServer::getEndstoneScheduler() const
     return *scheduler_;
 }
 
-Level *EndstoneServer::getLevel() const
+Nullable<Level> EndstoneServer::getLevel() const
 {
-    return level_.get();
+    return level_;
 }
 
-EndstoneLevel *EndstoneServer::getEndstoneLevel() const
+Nullable<EndstoneLevel> EndstoneServer::getEndstoneLevel() const
 {
-    return level_.get();
+    return level_;
 }
 
 std::vector<Player *> EndstoneServer::getOnlinePlayers() const
@@ -698,11 +696,6 @@ Player *EndstoneServer::getPlayer(std::string name) const
 }
 
 int EndstoneServer::getPort() const
-{
-    return getSignalingPort();
-}
-
-int EndstoneServer::getPortV6() const
 {
     return getSignalingPort();
 }
@@ -822,12 +815,12 @@ ItemFactory &EndstoneServer::getItemFactory() const
     return EndstoneItemFactory::instance();
 }
 
-Scoreboard *EndstoneServer::getScoreboard() const
+Nullable<Scoreboard> EndstoneServer::getScoreboard() const
 {
-    return scoreboard_.get();
+    return scoreboard_;
 }
 
-std::shared_ptr<Scoreboard> EndstoneServer::createScoreboard()
+NotNull<Scoreboard> EndstoneServer::createScoreboard()
 {
     if (!level_) {
         throw std::runtime_error("Level has not been loaded yet.");
@@ -835,8 +828,7 @@ std::shared_ptr<Scoreboard> EndstoneServer::createScoreboard()
     auto registry = CommandSoftEnumRegistry();
     auto board = std::make_unique<ServerScoreboard>(registry, nullptr, level_->getHandle().getGameplayUserManager());
     board->setPacketSender(level_->getHandle().getPacketSender());
-    auto result = std::make_shared<EndstoneScoreboard>(std::move(board));
-    return result;
+    return EndstoneScoreboard::create(std::move(board));
 }
 
 float EndstoneServer::getCurrentMillisecondsPerTick()
@@ -930,16 +922,16 @@ ServiceManager &EndstoneServer::getServiceManager() const
     return *service_manager_;
 }
 
-IRegistry *EndstoneServer::_getRegistry(const std::string &type) const
+Nullable<IRegistry> EndstoneServer::_getRegistry(const std::string &type) const
 {
     const auto it = registries_.find(type);
     if (registries_.end() == it) {
         return nullptr;
     }
-    return it->second.get();
+    return it->second;
 }
 
-MapView *EndstoneServer::getMap(std::int64_t id) const
+Nullable<MapView> EndstoneServer::getMap(std::int64_t id) const
 {
     if (!level_) {
         return nullptr;
@@ -948,12 +940,12 @@ MapView *EndstoneServer::getMap(std::int64_t id) const
     if (!saved_data) {
         return nullptr;
     }
-    return &saved_data->getMapView();
+    return saved_data->getMapView();
 }
 
-MapView &EndstoneServer::createMap(const Dimension &dimension) const
+NotNull<MapView> EndstoneServer::createMap(const NotNull<Dimension> &dimension) const
 {
-    auto &dim = static_cast<const EndstoneDimension &>(dimension).getHandle();
+    auto &dim = static_cast<const EndstoneDimension &>(*dimension).getHandle();
     auto &level = dim.getLevel();
     // TODO: should we use dimension spawn point instead of BlockPos::ZERO?
     // creates a new map at world spawn with the scale of 3, without tracking position and unlimited tracking
@@ -961,26 +953,26 @@ MapView &EndstoneServer::createMap(const Dimension &dimension) const
     return map.getMapView();
 }
 
-EndstoneScoreboard &EndstoneServer::getPlayerBoard(const EndstonePlayer &player) const
+NotNull<EndstoneScoreboard> EndstoneServer::getPlayerBoard(const EndstonePlayer &player) const
 {
     auto it = player_boards_.find(player.getUniqueId());
     if (it == player_boards_.end()) {
-        return *scoreboard_;
+        return scoreboard_.value();
     }
-    return *it->second;
+    return it->second;
 }
 
-void EndstoneServer::setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboard)
+void EndstoneServer::setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreboard> &scoreboard)
 {
-    auto &old_board = getPlayerBoard(player).getHandle();
-    auto &new_board = static_cast<EndstoneScoreboard &>(scoreboard).getHandle();
+    auto &old_board = getPlayerBoard(player)->getHandle();
+    auto &new_board = static_cast<EndstoneScoreboard &>(*scoreboard).getHandle();
 
     if (&old_board == &new_board) {
         return;
     }
 
     // remove player from the old board
-    getPlayerBoard(player).resetScores(&player);
+    getPlayerBoard(player)->resetScores(&player);
 
     std::unordered_set<const ::Objective *> removed;
     for (const auto &slot : old_board.getDisplayObjectiveSlotNames()) {
@@ -995,12 +987,11 @@ void EndstoneServer::setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboa
     }
 
     // update tracking records
-    if (&scoreboard == scoreboard_.get()) {
+    if (scoreboard == scoreboard_) {
         player_boards_.erase(player.getUniqueId());
     }
     else {
-        player_boards_[player.getUniqueId()] =
-            std::static_pointer_cast<EndstoneScoreboard>(scoreboard.shared_from_this());
+        player_boards_.insert_or_assign(player.getUniqueId(), scoreboard.cast<EndstoneScoreboard>());
     }
 
     // add player to the new board

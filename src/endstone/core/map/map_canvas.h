@@ -21,7 +21,7 @@ class EndstoneMapView;
 class EndstoneMapCanvas : public MapCanvas {
 public:
     EndstoneMapCanvas(EndstoneMapView &map_view);
-    [[nodiscard]] MapView &getMapView() const override;
+    [[nodiscard]] NotNull<MapView> getMapView() const override;
     [[nodiscard]] std::vector<MapCursor> getCursors() const override;
     void setCursors(const std::vector<MapCursor> &cursors) override;
     void setPixelColor(int x, int y, Color color) override;

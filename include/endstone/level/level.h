@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "endstone/actor/actor.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -63,16 +64,16 @@ public:
      *
      * @return a list of dimensions
      */
-    [[nodiscard]] virtual std::vector<Dimension *> getDimensions() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Dimension>> getDimensions() const = 0;
 
     /**
      * @brief Gets the dimension with the given name.
      *
      * @param name the name of the dimension to retrieve. For example, "overworld", "nether" or "the_end".
      *
-     * @return The Dimension with the given name, or nullptr if none exists
+     * @return The Dimension with the given name, or an empty handle if none exists
      */
-    [[nodiscard]] virtual Dimension *getDimension(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Dimension> getDimension(std::string name) const = 0;
 
     /**
      * @brief Gets the Seed for this level.

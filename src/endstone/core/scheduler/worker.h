@@ -23,7 +23,7 @@ namespace endstone::core {
 struct EndstoneWorker {
     std::thread::id thread_id;
     TaskId task_id;
-    Plugin *owner_;
+    NotNull<Plugin> owner_;
 };
 
 }  // namespace endstone::core

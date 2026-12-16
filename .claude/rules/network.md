@@ -33,7 +33,7 @@ paths:
   pk.payload = { /* typed fields */ };
   getHandle().sendNetworkPacket(*packet);
   ```
-- Hand-write wire bytes only where a faithful payload means reconstructing a whole subsystem, and name that subsystem in the commit message.
+- Hand-write wire bytes only where a faithful payload means reconstructing a whole subsystem, and name that subsystem on the Linear issue.
 - Every packet a plugin or proxy synthesises passes the virtual `Packet::isValid()`; a client that decodes one that fails raises BadPacket with no Disconnect. Read the `isValid` overrides before the wire format.
 - Hold plugin-originated sends until PlayStatus(LoginSuccess) at the earliest.
 - Copy the `data` string before firing `PacketSendEvent`: it aliases `NetworkSystem::send_stream_`, and a nested send overwrites it.

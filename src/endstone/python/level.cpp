@@ -18,22 +18,21 @@ namespace py = pybind11;
 
 namespace endstone::python {
 namespace {
-Location create_location(Dimension &dimension, float x, float y, float z, float pitch, float yaw)
+Location create_location(const Nullable<Dimension> &dimension, float x, float y, float z, float pitch, float yaw)
 {
     return {dimension, x, y, z, pitch, yaw};
 }
 }  // namespace
 
-void init_level(py::module_ &m, py::class_<Level> &level, py::class_<Dimension> &dimension,
-                py::class_<Location> &location)
+void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
+                py::class_<Dimension, py::smart_holder> &dimension, py::class_<Location> &location)
 {
-    py::class_<Chunk>(m, "Chunk", "Represents a chunk of blocks.")
+    py::class_<Chunk, py::smart_holder>(m, "Chunk", "Represents a chunk of blocks.")
         .def_property_readonly("x", &Chunk::getX, "Gets the X-coordinate of this chunk")
         .def_property_readonly("z", &Chunk::getZ, "Gets the Z-coordinate of this chunk")
         .def_property_readonly("level", &Chunk::getLevel, "Gets the level containing this chunk",
                                py::return_value_policy::reference)
-        .def_property_readonly("dimension", &Chunk::getDimension, "Gets the dimension containing this chunk",
-                               py::return_value_policy::reference)
+        .def_property_readonly("dimension", &Chunk::getDimension, "Gets the dimension containing this chunk")
         .def("__repr__", [](const Chunk &self) { return std::format("{}", self); })
         .def("__str__", [](const Chunk &self) { return std::format("{}", self); });
 
@@ -71,17 +70,17 @@ void init_level(py::module_ &m, py::class_<Level> &level, py::class_<Dimension> 
         .def_property_readonly("actors", &Level::getActors, "Get a list of all actors in this level",
                                py::return_value_policy::reference_internal)
         .def_property("time", &Level::getTime, &Level::setTime, "Gets and sets the relative in-game time on the server")
-        .def_property_readonly("dimensions", &Level::getDimensions, "Gets a list of all dimensions within this level.",
-                               py::return_value_policy::reference_internal)
-        .def("get_dimension", &Level::getDimension, py::arg("name"), "Gets the dimension with the given name.",
-             py::return_value_policy::reference)
+        .def_property_readonly("dimensions", &Level::getDimensions, "Gets a list of all dimensions within this level.")
+        .def("get_dimension", &Level::getDimension, py::arg("name"), "Gets the dimension with the given name.")
         .def_property_readonly("seed", &Level::getSeed, "Gets the Seed for this level.");
 
     location
         .def(py::init(&create_location), py::arg("dimension"), py::arg("x"), py::arg("y"), py::arg("z"),
              py::arg("pitch") = 0.0, py::arg("yaw") = 0.0)
-        .def_property("dimension", &Location::getDimension, &Location::setDimension, py::return_value_policy::reference,
-                      "The Dimension that contains this position")
+        .def_property("dimension", &Location::getDimension, &Location::setDimension,
+                      "The Dimension that contains this position, or None if it is not set")
+        .def_property_readonly("is_dimension_loaded", &Location::isDimensionLoaded,
+                               "Checks if the dimension in this location is present and loaded")
         .def_property_readonly("block", &Location::getBlock, "Gets the block at the represented location")
         .def_property("pitch", &Location::getPitch, &Location::setPitch,
                       "The pitch of this location, measured in degrees.")

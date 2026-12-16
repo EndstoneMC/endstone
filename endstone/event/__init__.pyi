@@ -1362,6 +1362,9 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
     def from_location(self) -> Location:
         """
         Gets or sets the location that this player moved from.
+
+        Raises:
+            ValueError: If the location assigned has no dimension.
         """
 
     @from_location.setter
@@ -1370,6 +1373,9 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
     def to_location(self) -> Location:
         """
         Gets or sets the location that this player moved to.
+
+        Raises:
+            ValueError: If the location assigned has no dimension.
         """
 
     @to_location.setter

@@ -20,6 +20,7 @@
 
 #include "endstone/scoreboard/objective_sort_order.h"
 #include "endstone/scoreboard/score.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -71,9 +72,9 @@ public:
     /**
      * @brief Gets the scoreboard to which this objective is attached.
      *
-     * @return Owning scoreboard
+     * @return Owning scoreboard, or null if it has been unregistered
      */
-    [[nodiscard]] virtual Scoreboard &getScoreboard() const = 0;
+    [[nodiscard]] virtual Nullable<Scoreboard> getScoreboard() const = 0;
 
     /**
      * @brief Unregisters this objective from the associated Scoreboard.

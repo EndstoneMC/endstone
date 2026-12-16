@@ -17,6 +17,7 @@
 #include <format>
 
 #include "endstone/actor/actor.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -53,7 +54,7 @@ public:
      *
      * @return Parent Dimension
      */
-    [[nodiscard]] virtual Dimension &getDimension() const = 0;
+    [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 };
 
 }  // namespace endstone

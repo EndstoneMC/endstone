@@ -97,8 +97,8 @@ public:
     [[nodiscard]] Scheduler &getScheduler() const override;
     [[nodiscard]] EndstoneScheduler &getEndstoneScheduler() const;
 
-    [[nodiscard]] Level *getLevel() const override;
-    [[nodiscard]] EndstoneLevel *getEndstoneLevel() const;
+    [[nodiscard]] Nullable<Level> getLevel() const override;
+    [[nodiscard]] Nullable<EndstoneLevel> getEndstoneLevel() const;
 
     [[nodiscard]] std::vector<Player *> getOnlinePlayers() const override;
     [[nodiscard]] int getMaxPlayers() const override;
@@ -107,7 +107,6 @@ public:
     [[nodiscard]] Player *getPlayer(std::string name) const override;
 
     [[nodiscard]] int getPort() const override;
-    [[nodiscard]] int getPortV6() const override;
     [[nodiscard]] bool getOnlineMode() const override;
     void shutdown() override;
     void reload() override;
@@ -120,8 +119,8 @@ public:
     bool deferToServerThread(std::function<void()> task) const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
-    [[nodiscard]] Scoreboard *getScoreboard() const override;
-    [[nodiscard]] std::shared_ptr<Scoreboard> createScoreboard() override;
+    [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
+    [[nodiscard]] NotNull<Scoreboard> createScoreboard() override;
     float getCurrentMillisecondsPerTick() override;
     float getAverageMillisecondsPerTick() override;
     float getCurrentTicksPerSecond() override;
@@ -138,12 +137,12 @@ public:
     [[nodiscard]] PlayerBanList &getBanList() const override;
     [[nodiscard]] IpBanList &getIpBanList() const override;
     [[nodiscard]] ServiceManager &getServiceManager() const override;
-    [[nodiscard]] IRegistry *_getRegistry(const std::string &type) const override;
-    [[nodiscard]] MapView *getMap(std::int64_t id) const override;
-    [[nodiscard]] MapView &createMap(const Dimension &dimension) const override;
+    [[nodiscard]] Nullable<IRegistry> _getRegistry(const std::string &type) const override;
+    [[nodiscard]] Nullable<MapView> getMap(std::int64_t id) const override;
+    [[nodiscard]] NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const override;
 
-    [[nodiscard]] EndstoneScoreboard &getPlayerBoard(const EndstonePlayer &player) const;
-    void setPlayerBoard(EndstonePlayer &player, Scoreboard &scoreboard);
+    [[nodiscard]] NotNull<EndstoneScoreboard> getPlayerBoard(const EndstonePlayer &player) const;
+    void setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreboard> &scoreboard);
     void removePlayerBoard(EndstonePlayer &player);
 
     void startTick();
@@ -210,11 +209,11 @@ private:
     std::shared_ptr<EndstoneConsoleCommandSender> command_sender_;
     std::unique_ptr<EndstoneScheduler> scheduler_;
     std::unique_ptr<EndstoneCommandMap> command_map_;
-    std::unique_ptr<EndstoneLevel> level_;
-    std::unordered_map<std::string, std::unique_ptr<IRegistry>> registries_;
-    std::shared_ptr<EndstoneScoreboard> scoreboard_;
+    Nullable<EndstoneLevel> level_;
+    std::unordered_map<std::string, NotNull<IRegistry>> registries_;
+    Nullable<EndstoneScoreboard> scoreboard_;
     std::unique_ptr<EndstoneMetrics> metrics_;
-    std::unordered_map<UUID, std::shared_ptr<EndstoneScoreboard>> player_boards_;
+    std::unordered_map<UUID, NotNull<EndstoneScoreboard>> player_boards_;
     std::chrono::system_clock::time_point start_time_;
     IResourcePackRepository *resource_pack_repository_ = nullptr;
     std::unordered_map<PackIdVersion, std::string> content_keys_;

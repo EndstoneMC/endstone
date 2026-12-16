@@ -30,21 +30,31 @@
 
 namespace endstone::core {
 
-EndstoneScoreboard::EndstoneScoreboard(::Scoreboard &board) : board_(board)
-{
-    init();
-}
+EndstoneScoreboard::EndstoneScoreboard(::Scoreboard &board) : board_(board) {}
 
 EndstoneScoreboard::EndstoneScoreboard(std::unique_ptr<::Scoreboard> board) : board_(*board)
 {
     holder_ = std::move(board);
-    init();
+}
+
+NotNull<EndstoneScoreboard> EndstoneScoreboard::create(::Scoreboard &board)
+{
+    std::shared_ptr<EndstoneScoreboard> result(new EndstoneScoreboard(board));
+    result->init();
+    return result;
+}
+
+NotNull<EndstoneScoreboard> EndstoneScoreboard::create(std::unique_ptr<::Scoreboard> board)
+{
+    std::shared_ptr<EndstoneScoreboard> result(new EndstoneScoreboard(std::move(board)));
+    result->init();
+    return result;
 }
 
 void EndstoneScoreboard::init()
 {
     auto &server = EndstoneServer::getInstance();
-    const auto *level = server.getEndstoneLevel();
+    const auto level = server.getEndstoneLevel();
     packet_sender_ = std::make_unique<ScoreboardPacketSender>(server, *this, *level->getHandle().getPacketSender());
     board_.setPacketSender(packet_sender_.get());
 }
