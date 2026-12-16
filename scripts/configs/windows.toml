@@ -245,18 +245,6 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 85 ? ? ? ? 48 89 CE 48 8B 89"
 
 [[signatures]]
-name = "?getHash@NetworkIdentifier@@QEBA_KXZ"
-relative = false
-extra = 0
-# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); its inlined ActiveTransfersManager lookup hashes
-#    the owner's NetworkIdentifier through one direct call (RVA 0xd221d1 on 1.26.70) before probing the buckets
-# 2. confirm the body: a 4-way jump table on the type at +0xa8 (RakNet folds the guid, Address and Address6 FNV-1a
-#    the port and address bytes and combine with 0x9e3779b9, NetherNet visits the id variant)
-# 3. ClientBlobCache::Server::ActiveTransfersManager::tryStartTransfer (RVA 0x18510b0) calls it first as well
-# function prologue
-pattern = "56 48 83 EC ? 8B 81 ? ? ? ? 48 83 F8 ? 0F 87"
-
-[[signatures]]
 name = "?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z"
 relative = false
 extra = 0

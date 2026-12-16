@@ -19,9 +19,13 @@
 #endif
 
 #include <cstring>
+#include <functional>
 #include <string>
 
-#include "bedrock/symbol.h"
+unsigned long RakNet::RakNetGUID::ToUint32(const RakNetGUID &g)
+{
+    return static_cast<unsigned long>(g.g >> 32) ^ static_cast<unsigned long>(g.g & 0xFFFFFFFF);
+}
 
 std::string NetworkIdentifier::getAddress() const
 {
@@ -85,5 +89,28 @@ bool NetworkIdentifier::equalsTypeData(const NetworkIdentifier &other) const
 
 std::size_t NetworkIdentifier::getHash() const
 {
-    return BEDROCK_CALL(&NetworkIdentifier::getHash, this);
+    switch (type) {
+    case Type::RakNet:
+        return RakNet::RakNetGUID::ToUint32(guid);
+    case Type::Address: {
+        std::size_t seed = 0;
+        seed ^= std::hash<std::uint16_t>{}(sock.addr4.sin_port) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        seed ^= std::hash<std::uint32_t>{}(sock.addr4.sin_addr.s_addr) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        return seed;
+    }
+    case Type::Address6: {
+        std::uint32_t words[4];
+        std::memcpy(words, sock.addr6.sin6_addr.s6_addr, sizeof(words));
+        std::size_t seed = 0;
+        seed ^= std::hash<std::uint16_t>{}(sock.addr6.sin6_port) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        for (const auto word : words) {
+            seed ^= std::hash<std::uint32_t>{}(word) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        }
+        return seed;
+    }
+    case Type::NetherNet:
+        return std::hash<NetherNet::NetworkID>{}(nether_net_id);
+    default:
+        return 0;
+    }
 }

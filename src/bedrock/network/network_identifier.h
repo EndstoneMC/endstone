@@ -33,6 +33,7 @@
 
 namespace RakNet {
 struct RakNetGUID {
+    static unsigned long ToUint32(const RakNetGUID &g);
     std::uint64_t g;
     std::uint16_t system_index;
 };

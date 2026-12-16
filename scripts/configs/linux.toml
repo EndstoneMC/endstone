@@ -169,18 +169,6 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F7 48 8B B7 ? ? ? ? 48 85 F6"
 
 [[signatures]]
-name = "_ZNK17NetworkIdentifier7getHashEv"
-relative = false
-extra = 0
-# 1. locate NetworkChunkPublisher::sendQueuedChunks (entry above); its inlined ActiveTransfersManager lookup calls an
-#    unordered_map find (0x9bea470 on 1.26.70) that hashes the NetworkIdentifier through one direct call
-# 2. confirm the body: a 4-way jump table on the type at +0xa8 (RakNet folds the guid, Address and Address6
-#    hash-combine the port and address with 0x9e3779b9, NetherNet visits the id variant), 0 for Invalid
-# 3. identity: the 1.26.60 named database has `NetworkIdentifier::getHash` with the same jump table
-# function prologue
-pattern = "48 83 EC ? 8B 87 ? ? ? ? 48 83 F8 ? 0F 87"
-
-[[signatures]]
 name = "_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE"
 relative = false
 extra = 0

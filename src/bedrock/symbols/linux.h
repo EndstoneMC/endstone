@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -106,8 +106,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     // NetworkChunkPublisher
     {"_ZN21NetworkChunkPublisher16_sendQueuedChunkERK25ChunkPositionAndDimensionPN15ClientBlobCache6Server15TransferBuilderE", 163687488},
     {"_ZN21NetworkChunkPublisher16sendQueuedChunksEv", 163684592},
-    // NetworkIdentifier
-    {"_ZNK17NetworkIdentifier7getHashEv", 141731312},
     // NetworkSystem
     {"_ZN13NetworkSystem23onNewIncomingConnectionERK17NetworkIdentifierONSt3__110shared_ptrI11NetworkPeerEENS3_8optionalI6WebKeyEE", 141773584},
     // PistonBlockActor
