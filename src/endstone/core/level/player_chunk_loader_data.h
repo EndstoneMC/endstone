@@ -38,12 +38,13 @@ public:
     };
     using SendChunk = std::function<SendResult(const ::ChunkPositionAndDimension &)>;
 
-    PlayerChunkLoaderData();
+    explicit PlayerChunkLoaderData(::GridArea<std::shared_ptr<::LevelChunk>>::AddCallback add_to_queue);
     PlayerChunkLoaderData(const PlayerChunkLoaderData &) = delete;
     PlayerChunkLoaderData &operator=(const PlayerChunkLoaderData &) = delete;
 
-    void offer(brstd::span<std::shared_ptr<::LevelChunk>> chunks);
-    void offerLoaded(::LevelChunk &loaded);
+    void addToQueue(brstd::span<std::shared_ptr<::LevelChunk>> chunks) const;
+    void offerQueued(const ::ChunkPositionAndDimension &key, const std::weak_ptr<::LevelChunk> &chunk);
+    void offerLoaded(::LevelChunk &loaded) const;
     void update(const std::shared_ptr<::ChunkViewSource> &source, const ::ChunkPos &center, std::uint32_t radius);
     void updateQueues(std::int64_t time, const SendChunk &send_chunk);
 
@@ -59,6 +60,7 @@ private:
     std::optional<Entry> pollSendable();
     void enqueue(Entry entry);
 
+    ::GridArea<std::shared_ptr<::LevelChunk>>::AddCallback add_to_queue_;
     std::weak_ptr<::ChunkViewSource> source_;
     ::ChunkPos last_chunk_;
     std::uint32_t last_send_distance_ = 0;

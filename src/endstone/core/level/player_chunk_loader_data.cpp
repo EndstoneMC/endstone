@@ -45,26 +45,30 @@ double getMaxChunkSendRate()
 }
 }  // namespace
 
-PlayerChunkLoaderData::PlayerChunkLoaderData() : chunk_send_limiter_(createChunkLimiter()) {}
-
-void PlayerChunkLoaderData::offer(brstd::span<std::shared_ptr<::LevelChunk>> chunks)
+PlayerChunkLoaderData::PlayerChunkLoaderData(::GridArea<std::shared_ptr<::LevelChunk>>::AddCallback add_to_queue)
+    : add_to_queue_(std::move(add_to_queue)), chunk_send_limiter_(createChunkLimiter())
 {
-    for (const auto &chunk : chunks) {
-        if (!chunk || chunk->getState() != ChunkState::Loaded) {
-            continue;
-        }
-        const ChunkPositionAndDimension key{chunk->getPosition(), chunk->getDimension().getDimensionId(), false};
-        if (queued_.insert(key).second) {
-            enqueue({key, chunk});
-        }
+}
+
+void PlayerChunkLoaderData::addToQueue(brstd::span<std::shared_ptr<::LevelChunk>> chunks) const
+{
+    add_to_queue_(chunks);
+}
+
+void PlayerChunkLoaderData::offerQueued(const ::ChunkPositionAndDimension &key,
+                                        const std::weak_ptr<::LevelChunk> &chunk)
+{
+    Entry entry{key, chunk};
+    if (findSendable(entry) && queued_.insert(key).second) {
+        enqueue(std::move(entry));
     }
 }
 
-void PlayerChunkLoaderData::offerLoaded(::LevelChunk &loaded)
+void PlayerChunkLoaderData::offerLoaded(::LevelChunk &loaded) const
 {
     if (const auto source = source_.lock()) {
         if (auto chunk = source->getExistingChunk(loaded.getPosition()); chunk.get() == &loaded) {
-            offer(brstd::span<std::shared_ptr<::LevelChunk>>(&chunk, 1));
+            add_to_queue_(brstd::span<std::shared_ptr<::LevelChunk>>(&chunk, 1));
         }
     }
 }

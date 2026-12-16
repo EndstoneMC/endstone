@@ -40,7 +40,7 @@ class ChunkSendQueueOffer {
 public:
     explicit ChunkSendQueueOffer(std::shared_ptr<PlayerChunkLoaderData> data) : data_(std::move(data)) {}
 
-    void operator()(brstd::span<std::shared_ptr<LevelChunk>> chunks) const { data_->offer(chunks); }
+    void operator()(brstd::span<std::shared_ptr<LevelChunk>> chunks) const { data_->addToQueue(chunks); }
 
     [[nodiscard]] const std::shared_ptr<PlayerChunkLoaderData> &data() const { return data_; }
 
@@ -55,7 +55,7 @@ std::shared_ptr<PlayerChunkLoaderData> getLoaderData(NetworkChunkPublisher &publ
     if (const auto *offer = publisher.add_callback_.target<ChunkSendQueueOffer>()) {
         return offer->data();
     }
-    auto data = std::make_shared<PlayerChunkLoaderData>();
+    auto data = std::make_shared<PlayerChunkLoaderData>(std::move(publisher.add_callback_));
     publisher.add_callback_ = ChunkSendQueueOffer(data);
     loader_data_list.push_back(data);
     return data;
@@ -97,13 +97,11 @@ void NetworkChunkPublisher::sendQueuedChunks()
     const bool use_cache = client_cache_->isCacheEnabledFor(owner_);
 
     const auto data = getLoaderData(*this);
-    for (auto &entry : queued_chunks_) {
-        if (auto chunk = entry.second.lock()) {
-            data->offer(brstd::span<std::shared_ptr<LevelChunk>>(&chunk, 1));
-        }
+    data->update(source_, ChunkPos(last_chunk_update_position_), last_chunk_update_radius_);
+    for (const auto &[key, chunk] : queued_chunks_) {
+        data->offerQueued(key, chunk);
     }
     queued_chunks_.clear();
-    data->update(source_, ChunkPos(last_chunk_update_position_), last_chunk_update_radius_);
 
     const auto time =
         std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
