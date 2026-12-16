@@ -40,7 +40,7 @@ using namespace std::chrono_literals;
 
 constexpr std::int64_t MAX_RATE = 10'000L;
 constexpr double INITIAL_ALLOCATION_FACTOR = 0.0;
-constexpr double PLAYER_MAX_CHUNK_SEND_RATE = 40.0;
+constexpr double PLAYER_MAX_CHUNK_SEND_RATE = 80.0;
 
 StaggeredRateLimiter createChunkLimiter()
 {
