@@ -799,13 +799,15 @@
     <member refid="classendstone_1_1Event_1a262e0232aa1ac5f2db91298dc404c9ec" kind="function"><name>isCancellable</name></member>
   </compound>
   <compound refid="classendstone_1_1EventHandler" kind="class"><name>endstone::EventHandler</name>
+    <member refid="classendstone_1_1EventHandler_1ab1eb8221bee5c5c377a94e134f4bea7d" kind="friend"><name>HandlerList</name></member>
+    <member refid="classendstone_1_1EventHandler_1af89a58b391c1b932c5d3580fc2ccb764" kind="friend"><name>core::EndstonePluginManager</name></member>
     <member refid="classendstone_1_1EventHandler_1adb860867df4a0ec561d94c5861fd0546" kind="variable"><name>event_</name></member>
     <member refid="classendstone_1_1EventHandler_1aee627e677f1e854f937fe83caadcb9a0" kind="variable"><name>executor_</name></member>
     <member refid="classendstone_1_1EventHandler_1aa51d9e8a5d83b0c09c44b260d1704182" kind="variable"><name>priority_</name></member>
-    <member refid="classendstone_1_1EventHandler_1a707a2b365914fd03317191be88eb5412" kind="variable"><name>plugin_</name></member>
+    <member refid="classendstone_1_1EventHandler_1ae83fa80bc677bd14b2b093662071a3ef" kind="variable"><name>plugin_</name></member>
     <member refid="classendstone_1_1EventHandler_1ad05de4cbc4c308cfd4a88b26a1fa28ca" kind="variable"><name>ignore_cancelled_</name></member>
-    <member refid="classendstone_1_1EventHandler_1a3b68b55031268b92cbbf29b9fb3695c7" kind="function"><name>EventHandler</name></member>
-    <member refid="classendstone_1_1EventHandler_1a6347792cee5b002974bdf1f612d015aa" kind="function"><name>getPlugin</name></member>
+    <member refid="classendstone_1_1EventHandler_1a4c7ff9869e2f1d95cae66d40f310b64b" kind="function"><name>EventHandler</name></member>
+    <member refid="classendstone_1_1EventHandler_1a22a6b3eeb7c7cd76c6d12fad13584b01" kind="function"><name>getPlugin</name></member>
     <member refid="classendstone_1_1EventHandler_1ae71bf36fa904b1810f5560cdc149b474" kind="function"><name>getPriority</name></member>
     <member refid="classendstone_1_1EventHandler_1a09736eece61298b452a850f687b9a8ff" kind="function"><name>isIgnoreCancelled</name></member>
     <member refid="classendstone_1_1EventHandler_1a9f180123779aa67ed32f51753a40290c" kind="function"><name>callEvent</name></member>
@@ -932,7 +934,7 @@
     <member refid="classendstone_1_1HandlerList_1a50d2d7c76f9ba242911830509e66b79b" kind="function"><name>registerHandler</name></member>
     <member refid="classendstone_1_1HandlerList_1a41c7bad6eba1637ed6a51869b35f99d7" kind="function"><name>registerAll</name></member>
     <member refid="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1HandlerList_1a970b56b807ab61c7828f169dea50482e" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1HandlerList_1a0add2cae51ad5d7fc1da5277c97f2838" kind="function"><name>unregister</name></member>
     <member refid="classendstone_1_1HandlerList_1a60ca2f071683e43f5d601d886cc3a622" kind="function"><name>bake</name></member>
     <member refid="classendstone_1_1HandlerList_1a063d80b8d00235a8bda812049966b75c" kind="function"><name>getRegisteredListeners</name></member>
     <member refid="classendstone_1_1HandlerList_1a9e77a274a58ca44f9a1db70e6de9dd15" kind="function"><name>hasListeners</name></member>
@@ -2057,7 +2059,7 @@
     <member refid="classendstone_1_1PluginManager_1ab56ff89a7ecf2d6b912f95c77c1508d9" kind="function"><name>disablePlugins</name></member>
     <member refid="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" kind="function"><name>clearPlugins</name></member>
     <member refid="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" kind="function"><name>callEvent</name></member>
-    <member refid="classendstone_1_1PluginManager_1a3f7b1b0a5e838c7b299a93e12a816ea6" kind="function"><name>registerEvent</name></member>
+    <member refid="classendstone_1_1PluginManager_1ae6b9889a3924fb77c7306741e39d0af6" kind="function"><name>registerEvent</name></member>
     <member refid="classendstone_1_1PluginManager_1a9385adab1c50ebe9d50eade00567dfd0" kind="function"><name>getPermission</name></member>
     <member refid="classendstone_1_1PluginManager_1ae128d01a9ed33e36fad3469c29164b14" kind="function"><name>addPermission</name></member>
     <member refid="classendstone_1_1PluginManager_1ae0f8b291014eda1ad4776c13932a9629" kind="function"><name>removePermission</name></member>

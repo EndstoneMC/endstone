@@ -78,7 +78,7 @@ public:
     virtual void callEvent(Event &event) = 0;
 
     virtual void registerEvent(std::string event, std::function<void(Event &)> executor, EventPriority priority,
-                               Plugin &plugin, bool ignore_cancelled) = 0;
+                               const NotNull<Plugin> &plugin, bool ignore_cancelled) = 0;
 
     [[nodiscard]] virtual Nullable<Permission> getPermission(std::string name) const = 0;
 

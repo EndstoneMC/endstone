@@ -182,14 +182,14 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="85" column="18" bodyfile="include/endstone/event/handler_list.h" bodystart="85" bodyend="100"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1HandlerList_1a970b56b807ab61c7828f169dea50482e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1HandlerList_1a0add2cae51ad5d7fc1da5277c97f2838" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt;</type>
         <definition>std::vector&lt; std::shared_ptr&lt; EventHandler &gt; &gt; endstone::HandlerList::unregister</definition>
-        <argsstring>(const Plugin &amp;plugin)</argsstring>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin)</argsstring>
         <name>unregister</name>
         <qualifiedname>endstone::HandlerList::unregister</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -300,7 +300,7 @@
       <member refid="classendstone_1_1HandlerList_1a41c7bad6eba1637ed6a51869b35f99d7" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>registerAll</name></member>
       <member refid="classendstone_1_1HandlerList_1a50d2d7c76f9ba242911830509e66b79b" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>registerHandler</name></member>
       <member refid="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
-      <member refid="classendstone_1_1HandlerList_1a970b56b807ab61c7828f169dea50482e" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
+      <member refid="classendstone_1_1HandlerList_1a0add2cae51ad5d7fc1da5277c97f2838" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

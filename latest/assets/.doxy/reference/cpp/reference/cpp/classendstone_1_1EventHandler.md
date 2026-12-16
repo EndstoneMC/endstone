@@ -52,10 +52,10 @@ _Represents a registered_ [_**EventHandler**_](classendstone_1_1EventHandler.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**EventHandler**](#function-eventhandler) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, [**Plugin**](classendstone_1_1Plugin.md) & plugin, bool ignore\_cancelled) <br> |
+|   | [**EventHandler**](#function-eventhandler) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, bool ignore\_cancelled) <br> |
 |  void | [**callEvent**](#function-callevent) ([**Event**](classendstone_1_1Event.md) & event) const<br> |
 |  std::string | [**getEventType**](#function-geteventtype) () const<br> |
-|  [**Plugin**](classendstone_1_1Plugin.md) & | [**getPlugin**](#function-getplugin) () const<br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getPlugin**](#function-getplugin) () const<br> |
 |  [**EventPriority**](namespaceendstone.md#enum-eventpriority) | [**getPriority**](#function-getpriority) () const<br> |
 |  bool | [**isIgnoreCancelled**](#function-isignorecancelled) () const<br> |
 
@@ -98,7 +98,7 @@ inline endstone::EventHandler::EventHandler (
     std::string event,
     std::function< void( Event &)> executor,
     EventPriority priority,
-    Plugin & plugin,
+    const NotNull < Plugin > & plugin,
     bool ignore_cancelled
 ) 
 ```
@@ -169,7 +169,7 @@ Registered event type
 ### function getPlugin 
 
 ```C++
-inline Plugin & endstone::EventHandler::getPlugin () const
+inline NotNull < Plugin > endstone::EventHandler::getPlugin () const
 ```
 
 
@@ -183,6 +183,13 @@ Gets the plugin for this registration
 
 Registered [**Plugin**](classendstone_1_1Plugin.md) 
 
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if the registered plugin no longer exists 
 
 
 
@@ -242,6 +249,23 @@ True when ignoring cancelled events
 
 
         
+
+<hr>## Friends Documentation
+
+
+
+
+
+### friend EndstonePluginManager 
+
+```C++
+class endstone::EventHandler::EndstonePluginManager (
+    core::EndstonePluginManager
+) 
+```
+
+
+
 
 <hr>
 

@@ -59,7 +59,7 @@ _A list of event handlers. Should be instantiated on a per-event basis._
 |  void | [**registerAll**](#function-registerall) (const std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; & handlers) <br> |
 |  bool | [**registerHandler**](#function-registerhandler) (const std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; & handler) <br> |
 |  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-12) (const [**EventHandler**](classendstone_1_1EventHandler.md) & handler) <br> |
-|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-22) (const [**Plugin**](classendstone_1_1Plugin.md) & plugin) <br> |
+|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) <br> |
 
 
 
@@ -298,7 +298,7 @@ the handlers this list no longer holds, for the caller to release once it holds 
 
 ```C++
 inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
-    const Plugin & plugin
+    const NotNull < Plugin > & plugin
 ) 
 ```
 

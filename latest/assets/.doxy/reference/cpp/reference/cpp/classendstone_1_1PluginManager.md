@@ -75,7 +75,7 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; &gt; | [**loadPlugins**](#function-loadplugins-22) (std::vector&lt; std::string &gt; files) = 0<br> |
 |  PluginManager & | [**operator=**](#function-operator) (PluginManager const &) = delete<br> |
 | virtual void | [**recalculatePermissionDefaults**](#function-recalculatepermissiondefaults) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br> |
-| virtual void | [**registerEvent**](#function-registerevent) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, [**Plugin**](classendstone_1_1Plugin.md) & plugin, bool ignore\_cancelled) = 0<br> |
+| virtual void | [**registerEvent**](#function-registerevent) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, bool ignore\_cancelled) = 0<br> |
 | virtual void | [**registerLoader**](#function-registerloader) (std::unique\_ptr&lt; [**PluginLoader**](classendstone_1_1PluginLoader.md) &gt; loader) = 0<br> |
 | virtual void | [**removePermission**](#function-removepermission-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br> |
 | virtual void | [**removePermission**](#function-removepermission-22) (std::string name) = 0<br> |
@@ -793,7 +793,7 @@ virtual void endstone::PluginManager::registerEvent (
     std::string event,
     std::function< void( Event &)> executor,
     EventPriority priority,
-    Plugin & plugin,
+    const NotNull < Plugin > & plugin,
     bool ignore_cancelled
 ) = 0
 ```
