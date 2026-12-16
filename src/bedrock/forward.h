@@ -97,6 +97,7 @@ class ChangeDimensionPacket;
 class ChestBlockActor;
 class ChunkGenerationManager;
 class ChunkKey;
+class ChunkSource;
 class ChunkTickOffsetManager;
 class ChunkTickRangeManager;
 class ChunkViewSource;
@@ -114,6 +115,7 @@ class CraftingContainer;
 class CraftingContext;
 class DataLoadHelper;
 struct DeathTickingComponent;
+class Dimension;
 class DimensionBrightnessRamp;
 class DimensionConversionData;
 class DisplayActorManager;
@@ -482,6 +484,8 @@ public:
 // Template Classes
 template <typename Type, typename... Args>
 class Factory;
+template <typename T>
+class LevelChunkGridAreaElement;
 template <typename Type, typename... Args>
 class OwnerPtrFactory;
 template <typename T>

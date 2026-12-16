@@ -18,6 +18,7 @@
 #include "bedrock/world/level/chunk/level_chunk.h"
 #include "endstone/core/level/chunk.h"
 #include "endstone/core/level/chunk_build_order_policy.h"
+#include "endstone/core/level/chunk_task_queue.h"
 #include "endstone/core/scheduler/scheduler.h"
 #include "endstone/core/server.h"
 #include "endstone/event/chunk/chunk_load_event.h"
@@ -29,11 +30,11 @@ using endstone::core::EndstoneServer;
 
 void Level::tick()
 {
-    constexpr auto symbol = __FUNCDNAME__;
     auto &server = EndstoneServer::getInstance();
     server.tick(getCurrentServerTick().tick_id,
-                [&]() { ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, symbol, this); });
+                [&]() { ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, "Level::tick", this); });
     endstone::core::EndstoneChunkBuildOrderPolicy::publishInfluences();
+    endstone::core::ChunkTaskQueue::launchQueuedTasks();
 }
 
 // void Level::onChunkDiscarded(LevelChunk &lc)

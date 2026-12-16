@@ -78,8 +78,10 @@ add_library(endstone_core
         lang/language.cpp
         level/chunk.cpp
         level/chunk_build_order_policy.cpp
+        level/chunk_task_queue.cpp
         level/dimension.cpp
         level/level.cpp
+        level/prioritised_task_queue.cpp
         map/map_canvas.cpp
         map/map_renderer.cpp
         map/map_view.cpp

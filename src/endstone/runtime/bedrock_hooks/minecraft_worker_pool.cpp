@@ -14,6 +14,7 @@
 
 #include "bedrock/core/threading/minecraft_worker_pool.h"
 
+#include "endstone/core/level/chunk_task_queue.h"
 #include "endstone/core/logger_factory.h"
 #include "endstone/runtime/hook.h"
 
@@ -25,6 +26,7 @@ Bedrock::NonOwnerPointer<WorkerPool> createWorkerPool(std::string_view name, Cor
     if (name != "Streaming Pool" || !pool) {
         return pool;
     }
+    endstone::core::ChunkTaskQueue::setWorkerPool(*pool);
     // Let any queued task wake an idle chunk generation worker, not only 50 ms of backlog per busy worker.
     if (pool->min_backlog_duration_seconds_ != 0.05F) {
         endstone::core::LoggerFactory::getLogger("Endstone")
