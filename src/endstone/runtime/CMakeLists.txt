@@ -11,6 +11,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/actor.cpp
         bedrock_hooks/bedrock_event_logger.cpp
         bedrock_hooks/campfire_block_actor.cpp
+        bedrock_hooks/chunk_source.cpp
         bedrock_hooks/circuit_scene_graph.cpp
         bedrock_hooks/complex_inventory_transaction.cpp
         bedrock_hooks/console_input_reader.cpp
@@ -25,6 +26,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/leaves_block.cpp
         bedrock_hooks/level.cpp
         bedrock_hooks/level_chunk.cpp
+        bedrock_hooks/level_chunk_builder_data.cpp
         bedrock_hooks/liquid_block.cpp
         bedrock_hooks/main_chunk_source.cpp
         bedrock_hooks/map_data_manager.cpp

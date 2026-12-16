@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 77> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -30,6 +30,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbol
     {"_ZNK9BlockType25tryGetStateFromLegacyDataEt", 210699936},
     // CampfireBlockActor
     {"_ZN18CampfireBlockActor14_finishCookingER11BlockSourcei", 219574192},
+    // ChunkSource
+    {"_ZN11ChunkSource34checkAndLaunchChunkGenerationTasksEb", 215170752},
     // CircuitSceneGraph
     {"_ZN17CircuitSceneGraph6updateEP11BlockSource", 221845520},
     // Command
@@ -76,6 +78,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 75> symbol
     {"_ZN5Level4tickEv", 213453840},
     // LevelChunk
     {"_ZN10LevelChunk8tickImplER11BlockSourceRK4TickNSt3__18functionIFvvEEE", 214898192},
+    // LevelChunkBuilderData
+    {"_ZN21LevelChunkBuilderData25enqueueChunkForProcessingERK8ChunkPos10ChunkState", 215185472},
     // LiquidBlock
     {"_ZNK11LiquidBlock12_trySpreadToER11BlockSourceRK8BlockPosiS4_h", 209932784},
     // LiquidBlockBase

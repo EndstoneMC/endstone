@@ -33,7 +33,11 @@ public:
 
 protected:
     const bool async_;
+
+public:  // Endstone: protected -> public
     std::vector<std::unique_ptr<BackgroundWorker>> workers_;
+
+protected:
     std::string name_;
     BackgroundWorkerPerfInfo perf_info_;
     std::chrono::steady_clock::time_point last_perf_info_update_;
