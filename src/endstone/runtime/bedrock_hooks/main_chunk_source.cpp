@@ -15,11 +15,17 @@
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <iterator>
+#include <memory>
 #include <tuple>
 #include <unordered_map>
 
+#include <boost/unordered/unordered_flat_map.hpp>
+
 #include "bedrock/util/random.h"
+#include "bedrock/world/level/dimension/dimension.h"
+#include "endstone/runtime/hook.h"
 
 namespace {
 constexpr int MaxEmptyBucketsPerPick = 20;
@@ -29,7 +35,32 @@ struct BucketCursor {
     std::size_t offset = 0;
 };
 std::unordered_map<const MainChunkSource *, BucketCursor> cursors;
+boost::unordered_flat_map<const MainChunkSource *, boost::unordered_flat_map<std::int64_t, std::weak_ptr<LevelChunk>>>
+    full_chunks;
 }  // namespace
+
+std::shared_ptr<LevelChunk> MainChunkSource::getExistingChunk(const ChunkPos &cp)
+{
+    auto &chunks = full_chunks[this];
+    if (const auto it = chunks.find(cp.packed); it != chunks.end()) {
+        if (auto chunk = it->second.lock()) {
+            return chunk;
+        }
+    }
+    auto chunk = ENDSTONE_HOOK_CALL_ORIGINAL(&MainChunkSource::getExistingChunk, this, cp);
+    if (chunk) {
+        chunks.insert_or_assign(cp.packed, chunk);
+    }
+    return chunk;
+}
+
+void MainChunkSource::onChunkDiscarded(LevelChunk &lc)
+{
+    auto &chunks = full_chunks[static_cast<MainChunkSource *>(&lc.getDimension().getChunkSource())];
+    if (const auto it = chunks.find(lc.getPosition().packed); it != chunks.end() && it->second.expired()) {
+        chunks.erase(it);
+    }
+}
 
 std::shared_ptr<LevelChunk> MainChunkSource::getRandomChunk(Random &random)
 {
