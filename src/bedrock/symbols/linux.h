@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -138,7 +138,6 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     {"_ZN20ServerNetworkHandler27disconnectClientWithMessageERK17NetworkIdentifier11SubClientIdN10Connection20DisconnectFailReasonERKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS6_8optionalISC_EE", 142342624},
     // ServerPlayer
     {"_ZN12ServerPlayer15changeDimensionE13DimensionType", 163476992},
-    {"_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f", 163444016},
     // ServerScoreboard
     {"_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE", 221108944},
     // VanillaWaypointManager

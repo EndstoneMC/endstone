@@ -190,24 +190,6 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 68 48 89 54 24 ? 4C 8B 26"
 
 [[signatures]]
-name = "_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f"
-relative = false
-extra = 0
-# 1. find bytes "50 6C 61 79 65 72 20 53 70 61 77 6E 65 64 3A 20 7B 7D 20 78 75 69 64 3A 20 7B 7D 2C 20 70 66 69 64
-#    3A 20 7B 7D 00" = "Player Spawned: {} xuid: {}, pfid: {}\0" (unique); its lone xref is ServerPlayer::_logInitialSpawn
-# 2. 1.26.70 has no RTTI type names; _logInitialSpawn's only .data.rel.ro reference is the last slot (249) of
-#    ServerPlayer's 250-slot vtable, and _updateChunkPublisherView is the slot just before it (248, +0x7c0)
-# 3. the derived SimulatedPlayer vtable differs from it at slots 3, 8, 9, 22 and in the tail, and stubs slot 248
-#    with a bare `ret`
-# 4. confirm the body: spills the float arg, floors the Vec3 in rsi into a BlockPos, calls vtable +0x688 on this,
-#    then hands off to the chunk publisher at this+0x7c8 with the float
-# 5. preReplicationTick calls it through the vtable
-# 6. identity: the 1.26.70 .symtab symbol `_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f` is at 0x9bb6980
-#    (st_size 0x141)
-# function prologue
-pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
-
-[[signatures]]
 name = "_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb"
 relative = false
 extra = 0
