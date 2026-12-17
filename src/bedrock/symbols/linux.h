@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -88,6 +88,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbol
     {"_ZNK15LiquidBlockBase9_solidifyER11BlockSourceRK8BlockPosS4_", 209944304},
     // MainChunkSource
     {"_ZN15MainChunkSource14getRandomChunkER6Random", 214610352},
+    {"_ZN15MainChunkSource16getExistingChunkERK8ChunkPos", 214610112},
     // MapDataManager
     {"_ZN14MapDataManager15_publishMapDataERK13ActorUniqueIDNSt3__110unique_ptrI16MapItemSavedDataNS3_14default_deleteIS5_EEEE", 213155056},
     // MinecraftCommands

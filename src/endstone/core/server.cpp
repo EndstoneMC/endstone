@@ -52,6 +52,7 @@
 #include "bedrock/shared_constants.h"
 #include "bedrock/world/item/enchanting/enchant.h"
 #include "bedrock/world/level/block/block_descriptor.h"
+#include "bedrock/world/level/chunk/main_chunk_source.h"
 #include "bedrock/world/scores/server_scoreboard.h"
 #include "endstone/color_format.h"
 #include "endstone/command/plugin_command.h"
@@ -389,6 +390,7 @@ void EndstoneServer::setLevel(::Level &level)
 
     on_chunk_unload_ = level.getLevelChunkEventManager()->getOnChunkDiscardedConnector().connect(
         [&](LevelChunk &lc) -> void {
+            MainChunkSource::onChunkDiscarded(lc);
             const auto chunk = std::make_unique<EndstoneChunk>(lc);
             ChunkUnloadEvent e(*chunk);
             getPluginManager().callEvent(e);

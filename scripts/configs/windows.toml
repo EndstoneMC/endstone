@@ -733,6 +733,21 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "?getExistingChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEBVChunkPos@@@Z"
+relative = false
+extra = 0
+# 1. locate MainChunkSource::getRandomChunk by its entry below; its VA appears once in .rdata, slot 4 (+0x20) of
+#    MainChunkSource's vtable; getExistingChunk is slot 3 (+0x18), the qword 8 bytes before
+# 2. confirm by its body (0x121 bytes, a .pdata start): it hashes the ChunkPos at r8 with FNV-1a over each int and
+#    a 0x9e3779b9 combine, masks with [this+0xa0], walks the chunk map's list (end at this+0x78, buckets at
+#    this+0x88), compares the packed key at node+0x10 and locks the weak_ptr at node+0x18/+0x20; no direct callers
+# 3. the prologue and inlined hash are unique in the 1.26.71 exe
+# 4. replay: unique in the 1.26.70 exe too, landing on its vtable slot 3 (RVA 0x37ba6a0), next to the 1.26.70 PDB
+#    public `?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z` at RVA 0x37ba890
+# function prologue
+pattern = "56 45 0F B6 08 49 BB 25 23 22 84 E4 9C F2 CB 4D 31 D9 48 B8 B3 01 00 00 00 01 00 00 4C 0F AF C8 45 0F B6 50 01"
+
+[[signatures]]
 name = "?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z"
 relative = false
 extra = 0

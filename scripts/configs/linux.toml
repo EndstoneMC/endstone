@@ -768,6 +768,22 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 49 89 CF 48 89 D3 49 89 F6 49 89 FC 48 8B 06 48 89 F7"
 
 [[signatures]]
+name = "_ZN15MainChunkSource16getExistingChunkERK8ChunkPos"
+relative = false
+extra = 0
+# 1. locate MainChunkSource::getRandomChunk by its entry below; its address is the addend of exactly one relocation,
+#    slot 5 (+0x28) of MainChunkSource's vtable; getExistingChunk is slot 4 (+0x20), the relocation 8 bytes before
+# 2. confirm by its body (0x52 bytes): sret in rdi, this in rsi; it calls the chunk map's find on this+0x70 with the
+#    ChunkPos in rdx, then locks the weak_ptr at node+0x18/+0x20; no direct callers, only the vtable
+# 3. another ChunkSource's getExistingChunk (slot 4 of the vtable whose slot 5 is a stub) is byte-identical but for
+#    rel32s, so the pattern runs on through the int3 padding into the next function, MainChunkSource::isChunkKnown
+#    (vtable slot 6), which calls getExistingChunk through vtable +0x20; unique in the 1.26.71 binary
+# 4. replay: the pattern is unique in the 1.26.70 binary too and lands on its vtable slot 4 (0xcc82380), next to the
+#    1.26.70 .symtab symbol `_ZN15MainChunkSource14getRandomChunkER6Random` at 0xcc82470 in slot 5
+# function prologue (grown past the twin into isChunkKnown)
+pattern = "41 56 53 50 48 89 FB 48 8D 7E 70 48 89 D6 E8 ? ? ? ? 48 85 C0 74 29 49 89 C6 0F 57 C0 0F 11 03 48 8B 78 20 48 85 FF 74 1D E8 ? ? ? ? 48 89 43 08 48 85 C0 74 0F 49 8B 46 18 48 89 03 EB 06 0F 57 C0 0F 11 03 48 89 D8 48 83 C4 08 5B 41 5E C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC 41 57 41 56 41 54 53 48 83 EC 18 48 89 F3 49 89 FE 48 8B 07 48 8D 7C 24 08 4C 89 F6 48 89 DA FF 50 20"
+
+[[signatures]]
 name = "_ZN15MainChunkSource14getRandomChunkER6Random"
 relative = false
 extra = 0
