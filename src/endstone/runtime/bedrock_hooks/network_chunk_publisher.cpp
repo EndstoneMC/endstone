@@ -36,16 +36,6 @@
 namespace {
 using endstone::core::PlayerChunkLoaderData;
 
-class ChunkSendQueueOffer {
-public:
-    explicit ChunkSendQueueOffer(std::shared_ptr<PlayerChunkLoaderData> data) : data_(std::move(data)) {}
-
-    void operator()(brstd::span<std::shared_ptr<LevelChunk>> chunks) const { data_->addToQueue(chunks); }
-
-private:
-    std::shared_ptr<PlayerChunkLoaderData> data_;
-};
-
 std::unordered_map<const NetworkChunkPublisher *, std::weak_ptr<PlayerChunkLoaderData>> loader_data_map;
 
 std::shared_ptr<PlayerChunkLoaderData> getLoaderData(NetworkChunkPublisher &publisher)
@@ -55,7 +45,9 @@ std::shared_ptr<PlayerChunkLoaderData> getLoaderData(NetworkChunkPublisher &publ
         return data;
     }
     auto data = std::make_shared<PlayerChunkLoaderData>(std::move(publisher.add_callback_));
-    publisher.add_callback_ = ChunkSendQueueOffer(data);
+    publisher.add_callback_ = [data](brstd::span<std::shared_ptr<LevelChunk>> chunks) {
+        data->addToQueue(chunks);
+    };
     weak = data;
     return data;
 }
