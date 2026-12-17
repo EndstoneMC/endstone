@@ -192,6 +192,7 @@ ServerInitialization::ServerInitResult ServerInstance::initializeServer(ServerIn
 {
     auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&ServerInstance::initializeServer, this,
                                               std::forward<ServerInstanceInitArguments>(args));
+    // Per-packet network statistics only feed the script debugger and cost a string lookup per packet.
     getNetwork().network_statistics_.reset();
     auto &server = endstone::core::EndstoneServer::getInstance();
     server.init(*this);
