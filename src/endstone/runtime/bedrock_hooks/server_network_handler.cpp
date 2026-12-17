@@ -14,15 +14,20 @@
 
 #include "bedrock/network/server_network_handler.h"
 
+#include <algorithm>
+#include <array>
 #include <format>
+#include <unordered_map>
+#include <utility>
 
 #include <magic_enum/magic_enum.hpp>
 
+#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/locale/i18n.h"
 #include "bedrock/network/packet/disconnect_packet.h"
 #include "bedrock/server/server_instance.h"
+#include "bedrock/shared_constants.h"
 #include "endstone/core/entity/components/flag_components.h"
-#include "endstone/core/network/server_player_lookup.h"
 #include "endstone/core/player.h"
 #include "endstone/core/proxy/endgate.h"
 #include "endstone/core/server.h"
@@ -112,17 +117,23 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
 // }
 
 namespace {
-endstone::core::ServerPlayerLookup server_player_lookup;
+std::unordered_map<NetworkIdentifier, std::array<WeakEntityRef, SharedConstants::NetworkMaxSubClients>> server_players;
 }  // namespace
 
 ServerPlayer *ServerNetworkHandler::_getServerPlayer(const NetworkIdentifier &id, const SubClientId sub_id)
 {
-    if (auto *player = server_player_lookup.find(id, sub_id)) {
-        return player;
+    if (const auto it = server_players.find(id); it != server_players.end()) {
+        if (auto *player = it->second[std::to_underlying(sub_id)].tryUnwrap<::Player>()) {
+            return static_cast<ServerPlayer *>(player);
+        }
     }
     auto *player = ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::_getServerPlayer, this, id, sub_id);
     if (player) {
-        server_player_lookup.store(id, sub_id, *player);
+        server_players[id][std::to_underlying(sub_id)] = player->getWeakEntity();
+        std::erase_if(server_players, [](const auto &entry) {
+            return std::ranges::none_of(entry.second,
+                                        [](const auto &ref) { return ref.template tryUnwrap<::Player>(); });
+        });
     }
     return player;
 }
