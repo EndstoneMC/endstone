@@ -1190,6 +1190,24 @@ extra = 0
 pattern = "55 56 57 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 89 D7 48 89 CE 48 8D 55 ? E8 ? ? ? ? 48 8B 86 ? ? ? ? 8B 48 ? 89 4D ? 48 8B 00 48 89 45 ? 8B 55 ? C7 45"
 
 [[signatures]]
+name = "?_broadcastMove@ServerPlayerBroadcastMoveSystem@@SAXAEAVActorOwnerComponent@@@Z"
+relative = false
+extra = 0
+# 1. the name is Endstone's own key: this entry hooks operator() of the `$_0` lambda of
+#    ServerPlayerBroadcastMoveSystem's `_tickServerPlayerBroadcastMoveSystem`, which takes the
+#    ActorOwnerComponent* in rcx
+# 2. find bytes "4D 6F 76 65 50 6C 61 79 65 72 50 61 63 6B 65 74 00" = "MovePlayerPacket\0"; the leaf function
+#    that loads it is getName, slot 2 of the MovePlayerPacket vtable (0x4271e20 and 0xb9c7450 on 1.26.71)
+# 3. of the functions that load that vtable, the lambda is the one that loads the Actor from [rcx], returns when
+#    its removed flag (`cmp byte ptr [rsi+0x299], 0`) is set, fires an actor event through the Level's vtable,
+#    builds the packet with r8d and r9d zero and sends it through the dimension; two call sites in
+#    `_tickServerPlayerBroadcastMoveSystem` reach it (0x695ea80 on 1.26.71, 0x6939720 on 1.26.70)
+# 4. identity: key-documented as step 1 says; no PDB for 1.26.71 here, so the body is matched against the Linux
+#    target: the same removed-flag return, actor event, MovePlayerPacket build and dimension send
+# function prologue (grown to unique)
+pattern = "55 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 48 8B 31 80 BE ? ? ? ? 00 0F 85 ? ? ? ? 48 8B 8E ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15"
+
+[[signatures]]
 name = "??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z"
 relative = false
 extra = 0
