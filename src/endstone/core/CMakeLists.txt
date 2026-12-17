@@ -81,6 +81,7 @@ add_library(endstone_core
         level/chunk_task_queue.cpp
         level/dimension.cpp
         level/level.cpp
+        level/player_chunk_loader_data.cpp
         level/prioritised_task_queue.cpp
         map/map_canvas.cpp
         map/map_renderer.cpp
