@@ -220,7 +220,6 @@ struct MoveInputComponent;
 class NavigationComponent;
 class NetworkChunkPublisher;
 class NetworkSessionOwner;
-class NetworkStatistics {};
 class OfflineMusicPackManager;
 class OnHitSubcomponent;
 class OptionRegistry;
