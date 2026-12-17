@@ -29,6 +29,7 @@
 #include "bedrock/world/level/block/block.h"
 #include "bedrock/world/level/block/registry/block_type_registry.h"
 #include "bedrock/world/level/level.h"
+#include "endstone/core/entity/activation_range.h"
 #include "endstone/runtime/hook.h"
 
 namespace {
@@ -155,4 +156,5 @@ void LevelChunk::tickImpl(BlockSource &tick_region, const Tick &tick, std::funct
                                     }
                                     warmRandomTicks(*this);
                                 }));
+    endstone::core::ActivationRange::tickChunkEntities(*this, entities_);
 }

@@ -31,6 +31,7 @@
 #include "bedrock/shared_constants.h"
 #include "endstone/core/command/command_map.h"
 #include "endstone/core/crash_handler.h"
+#include "endstone/core/entity/activation_range.h"
 #include "endstone/core/lang/language.h"
 #include "endstone/core/level/level.h"
 #include "endstone/core/plugin/plugin_manager.h"
@@ -174,6 +175,7 @@ public:
 
     [[nodiscard]] const PacketLimiter &getPacketLimiter() const;
     [[nodiscard]] int getConnectionThrottle() const;
+    [[nodiscard]] const ActivationRangeConfig &getActivationRangeConfig() const;
 
     struct ServerListPing {
         std::string motd;
@@ -235,6 +237,7 @@ private:
     bool config_invalid_ = false;
     bool endgate_enabled_ = false;
     int connection_throttle_ = 4000;
+    ActivationRangeConfig activation_range_config_;
     PacketLimiter packet_limiter_{"Kicked for exceeding packet rate limit",
                                   {7.0, 500.0, true},
                                   5242880.0,

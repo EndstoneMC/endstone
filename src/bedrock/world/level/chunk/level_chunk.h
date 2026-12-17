@@ -14,24 +14,32 @@
 
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/forward.h"
+#include "bedrock/platform/brstd/ext/small_vector.h"
 #include "bedrock/platform/brstd/span.h"
 #include "bedrock/platform/threading/mutex_details.h"
 #include "bedrock/platform/threading/spin_lock.h"
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/chunk/chunk_state.h"
+#include "bedrock/world/level/chunk/dirty_ticks_counter.h"
+#include "bedrock/world/level/chunk/level_chunk_biomes.h"
 #include "bedrock/world/level/chunk/level_chunk_block_actor_storage.h"
 #include "bedrock/world/level/chunk/neighbor_changed_queue.h"
 #include "bedrock/world/level/chunk/sub_chunk.h"
+#include "bedrock/world/level/chunk_local_height.h"
 #include "bedrock/world/level/chunk_pos.h"
+#include "bedrock/world/level/levelgen/chunk_gen_context.h"
 #include "bedrock/world/level/notifications/level_chunk_environment_attribute_notifications.h"
 #include "bedrock/world/level/tick.h"
 
@@ -49,12 +57,36 @@ enum class SubChunkInitMode : int {
     ReplaceWithAllAir = 4,
 };
 
+struct ColumnCachedData {
+    int grass_color;
+    int water_color;
+};
+BEDROCK_STATIC_ASSERT_SIZE(ColumnCachedData, 8, 8);
+
+struct BiomeChunkState {
+    std::uint8_t snow_level;
+};
+BEDROCK_STATIC_ASSERT_SIZE(BiomeChunkState, 1, 1);
+
 namespace LevelChunkTicking {
 enum class Entity : uint32_t;
 }  // namespace LevelChunkTicking
 
 class LevelChunk {
+    enum class Finalization : int {
+        NeedsInstaticking = 0,
+        NeedsPopulation = 1,
+        Done = 2,
+    };
+
 public:
+    struct Telemetry {
+        bool was_stored;
+        bool was_generated;
+        bool was_requested_inside_tick_range;
+        bool was_loaded_inside_tick_range;
+    };
+
     LevelChunk(Dimension &, const ChunkPos &, bool, SubChunkInitMode, bool, LevelChunkBlockActorStorage::TrackingMode);
 
     [[nodiscard]] ChunkState getState() const;
@@ -101,5 +133,27 @@ private:
         environment_attribute_notifications_;
     NeighborChangedQueue neighbor_changed_queue_;
     std::vector<SubChunk> sub_chunks_;
+    LevelChunkBiomes biomes_;
+    std::array<ColumnCachedData, 256> cached_data_;
+    std::array<ChunkLocalHeight, 256> heightmap_;
+    std::array<ChunkLocalHeight, 256> render_heightmap_;
+    std::unique_ptr<std::array<short, 256>> pre_world_gen_heightmap_;
+    Bedrock::small_vector<short, 16> preliminary_surface_levels_;
+    ChunkLocalHeight non_air_max_height_;
+    std::unordered_map<BiomeIdType, BiomeChunkState> biome_states_;
+    bool has_cached_temperature_noise_;
+    std::array<bool, 256> border_block_map_;
+    bool is_redstone_loaded_;
+    bool owned_by_ticking_thread_;
+    bool use_3d_biome_maps_;
+    bool level_chunk_has_3d_biome_tag_;
+    int current_instatick_;
+    Finalization finalized_;
+    Telemetry telemetry_;
+    ChunkGenContext chunk_gen_context_;
+    DirtyTicksCounter full_chunk_dirty_ticks_counters_[8];
+    DirtyTicksCounter chunk_actors_dirty_ticks_counter_;
+    std::array<ChunkLocalHeight, 256> rain_heights_;
+    std::vector<WeakEntityRef> entities_;
     // ...
 };

@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 80> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -54,6 +54,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     // DedicatedServer
     {"_ZN15DedicatedServer4stopEv", 67688080},
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 67689360},
+    // DespawnComponent
+    {"_ZN16DespawnComponent4tickER5Actor", 113487216},
     // Dimension
     {"_ZN9Dimension28_createChunkBuildOrderPolicyEv", 214375424},
     {"_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE", 214391312},

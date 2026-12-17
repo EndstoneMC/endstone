@@ -261,6 +261,11 @@ Actor *Actor::getVehicle() const
     return nullptr;
 }
 
+ActorUniqueID Actor::getTargetId() const
+{
+    return target_id_;
+}
+
 bool Actor::isRiding() const
 {
     return getVehicle() != nullptr;
