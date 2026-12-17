@@ -23,6 +23,7 @@
 #include "bedrock/network/net_event_callback.h"
 #include "bedrock/network/network_connection.h"
 #include "bedrock/network/network_enable_disable_listener.h"
+#include "bedrock/network/network_statistics.h"
 #include "bedrock/network/packet_observer_interface.h"
 #include "bedrock/network/packet_serialization_controller.h"
 #include "bedrock/network/remote_connector.h"
@@ -86,7 +87,11 @@ private:
     };
     std::unique_ptr<IncomingPacketQueue> incoming_packets_[4];
     bool is_lan_discovery_enabled_;
+
+public:  // Endstone: private -> public
     std::unique_ptr<NetworkStatistics> network_statistics_;
+
+private:
     bool websockets_enabled_;
     NetworkSettingOptions network_setting_options_;
     bool raw_recording_enabled_;
