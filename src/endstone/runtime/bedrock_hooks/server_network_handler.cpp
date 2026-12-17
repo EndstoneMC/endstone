@@ -122,14 +122,18 @@ std::unordered_map<NetworkIdentifier, std::array<WeakEntityRef, SharedConstants:
 
 ServerPlayer *ServerNetworkHandler::_getServerPlayer(const NetworkIdentifier &id, const SubClientId sub_id)
 {
+    const auto index = std::to_underlying(sub_id);
+    if (index >= SharedConstants::NetworkMaxSubClients) {
+        return ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::_getServerPlayer, this, id, sub_id);
+    }
     if (const auto it = server_players.find(id); it != server_players.end()) {
-        if (auto *player = it->second[std::to_underlying(sub_id)].tryUnwrap<::Player>()) {
+        if (auto *player = it->second[index].tryUnwrap<::Player>()) {
             return static_cast<ServerPlayer *>(player);
         }
     }
     auto *player = ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::_getServerPlayer, this, id, sub_id);
     if (player) {
-        server_players[id][std::to_underlying(sub_id)] = player->getWeakEntity();
+        server_players[id][index] = player->getWeakEntity();
         std::erase_if(server_players, [](const auto &entry) {
             return std::ranges::none_of(entry.second,
                                         [](const auto &ref) { return ref.template tryUnwrap<::Player>(); });
