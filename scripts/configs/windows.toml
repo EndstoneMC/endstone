@@ -1050,6 +1050,20 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 48 89 55 ? 48 89 4D ? 4C 89 45"
 
 [[signatures]]
+name = "?_getServerPlayer@ServerNetworkHandler@@EEAAPEAVServerPlayer@@AEBVNetworkIdentifier@@W4SubClientId@@@Z"
+relative = false
+extra = 0
+# 1. locate ServerNetworkHandler::_validateLoginPacket as its entry below does ("realms\0")
+# 2. its lone .rdata qword reference is slot 3 of ServerNetworkHandler's primary vftable
+# 3. _getServerPlayer is slot 5 (+0x28) of that vftable; that slot is its only reference, no direct call
+# 4. confirm the body: walks the level's users, skips users without an actor or removed, matches the
+#    UserEntityIdentifierComponent's network id and sub-client id
+# 5. identity: the 1.26.70 named database names ServerNetworkHandler::_getServerPlayer at RVA 0x120f890, where
+#    this pattern also matches once
+# function prologue (grown to unique)
+pattern = "41 57 41 56 41 55 41 54 56 57 55 53 48 83 EC ? 44 89 C3 48 89 D6 48 8B 81 ? ? ? ? 48 85 C0"
+
+[[signatures]]
 name = "?_validateLoginPacket@ServerNetworkHandler@@EEAA?AV?$optional@UPlayerAuthenticationInfo@@@std@@AEBVNetworkIdentifier@@AEBVLoginPacket@@@Z"
 relative = false
 extra = 0

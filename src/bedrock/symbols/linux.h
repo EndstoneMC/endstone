@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 78> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -131,6 +131,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 78> symbol
     {"_ZN14ServerInstance16initializeServerEO27ServerInstanceInitArguments", 163736048},
     // ServerNetworkHandler
     {"_ZN20ServerNetworkHandler15tryToLoadPlayerER12ServerPlayerRK17ConnectionRequestRK24PlayerAuthenticationInfo", 142496800},
+    {"_ZN20ServerNetworkHandler16_getServerPlayerERK17NetworkIdentifier11SubClientId", 142544432},
     {"_ZN20ServerNetworkHandler20_validateLoginPacketERK17NetworkIdentifierRK11LoginPacket", 142420464},
     {"_ZN20ServerNetworkHandler24updateServerAnnouncementEv", 142406192},
     {"_ZN20ServerNetworkHandler27disconnectClientWithMessageERK17NetworkIdentifier11SubClientIdN10Connection20DisconnectFailReasonERKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS6_8optionalISC_EE", 142342624},
