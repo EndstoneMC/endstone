@@ -1205,6 +1205,26 @@ extra = 0
 pattern = "53 48 83 EC ? 89 F2 48 89 FB 48 8B 4F"
 
 [[signatures]]
+name = "_ZN31ServerPlayerBroadcastMoveSystem14_broadcastMoveER5Actor"
+relative = false
+extra = 0
+# 1. the name is Endstone's own key: this entry hooks operator() of the `$_0` lambda of
+#    ServerPlayerBroadcastMoveSystem's `_tickServerPlayerBroadcastMoveSystem`, which clang reduced to take the
+#    owned Actor* in rdi
+# 2. find bytes "4D 6F 76 65 50 6C 61 79 65 72 50 61 63 6B 65 74 00" = "MovePlayerPacket\0"; its getName is slot 2
+#    of the MovePlayerPacket vtable, which the out-of-line constructor MovePlayerPacket(Player const&,
+#    PositionMode, int, int) stores (0x7de0630 on 1.26.71)
+# 3. the lambda is the caller of that constructor that first returns when the actor's removed flag
+#    (`cmp byte ptr [rdi+0x279], 0`) is set, then fires an actor event through the Level's vtable, then calls
+#    the constructor with edx, ecx and r8d zero, and sends the packet through the dimension; four call sites in
+#    `_tickServerPlayerBroadcastMoveSystem` reach it (0x7040c30 on 1.26.71, 0x7018a50 on 1.26.70)
+# 4. identity: key-documented as step 1 says; the pattern matches once in 1.26.60, at the .symtab symbol
+#    `_ZZN12_GLOBAL__N_135ServerPlayerBroadcastMoveSystemAnon36_tickServerPlayerBroadcastMoveSystemERK5ViewTI19StrictEntityContextJ19ActorOwnerComponentK15PlayerComponent7IncludeIJK32ActorMovementTickNeededComponentK36ServerPlayerCurrentMovementComponentEEEEENK3$_0clERS2_RS3_RS5_`
+#    at 0x7727e70 (st_size 0x19d)
+# function prologue (grown to unique)
+pattern = "41 57 41 56 53 48 81 EC ? ? ? ? 80 BF ? ? ? ? 00 0F 85 ? ? ? ? 48 89 FB 48 8B BF ? ? ? ? 48 8B 07 FF 90"
+
+[[signatures]]
 name = "_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE"
 relative = false
 extra = 0

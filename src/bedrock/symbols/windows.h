@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -140,6 +140,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 81> symbol
     {"?updateServerAnnouncement@ServerNetworkHandler@@QEAAXXZ", 18930032},
     // ServerPlayer
     {"?changeDimension@ServerPlayer@@UEAAXUDimensionType@@@Z", 25587936},
+    // ServerPlayerBroadcastMoveSystem
+    {"?_broadcastMove@ServerPlayerBroadcastMoveSystem@@SAXAEAVActorOwnerComponent@@@Z", 110488192},
     // ServerScoreboard
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9384112},
     // VanillaWaypointManager
