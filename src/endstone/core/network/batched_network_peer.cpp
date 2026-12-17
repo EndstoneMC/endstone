@@ -601,22 +601,9 @@ void EndstoneBatchedNetworkPeer::disconnect(const std::string &message)
 
 EndstonePlayer *EndstoneBatchedNetworkPeer::getPlayer(SubClientId sub_id)
 {
-    const auto index = static_cast<std::size_t>(sub_id);
-    if (index < players_.size()) {
-        if (auto *player = players_[index].tryUnwrap<::Player>()) {
-            return &player->getEndstoneActor<EndstonePlayer>();
-        }
-    }
-
     const auto &server = EndstoneServer::getInstance();
     auto *player = server.getServer().getMinecraft()->getServerNetworkHandler()->getServerPlayer(id_, sub_id);
-    if (!player) {
-        return nullptr;
-    }
-    if (index < players_.size()) {
-        players_[index] = player->getWeakEntity();
-    }
-    return &player->getEndstoneActor<EndstonePlayer>();
+    return player ? &player->getEndstoneActor<EndstonePlayer>() : nullptr;
 }
 
 }  // namespace endstone::core

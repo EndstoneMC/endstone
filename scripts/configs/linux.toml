@@ -1119,6 +1119,20 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 CB 49 89 D7 49 89 F6 49 89 FC 48 8B 06 48 89 F7 48"
 
 [[signatures]]
+name = "_ZN20ServerNetworkHandler16_getServerPlayerERK17NetworkIdentifier11SubClientId"
+relative = false
+extra = 0
+# 1. locate ServerNetworkHandler::_validateLoginPacket as its entry above does ("realms\0")
+# 2. its lone .data.rel.ro reference is slot 112 of ServerNetworkHandler's 115-slot primary vtable
+# 3. _getServerPlayer is the last slot (114, +0x390); that slot is its only reference
+# 4. confirm the body: walks the level's users, skips users without an actor or removed, matches the
+#    UserEntityIdentifierComponent's network id and sub-client id
+# 5. identity: the 1.26.60 named database has `_ZN20ServerNetworkHandler16_getServerPlayerERK17NetworkIdentifier11SubClientId`
+#    at 0x8ce2920 (function size 0x361), where this pattern also matches once
+# function prologue (grown to unique)
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 89 D3 49 89 F6 48 8B 87 ? ? ? ? 48 85 C0"
+
+[[signatures]]
 name = "_ZN20ServerNetworkHandler24updateServerAnnouncementEv"
 relative = false
 extra = 0

@@ -14,6 +14,8 @@
 
 #include "endstone/core/scoreboard/scoreboard_packet_sender.h"
 
+#include "bedrock/network/server_network_handler.h"
+#include "bedrock/server/server_instance.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/core/util/uuid.h"
@@ -64,21 +66,17 @@ void ScoreboardPacketSender::sendToClient(const UserEntityIdentifierComponent *u
 void ScoreboardPacketSender::sendToClient(const NetworkIdentifier &network_identifier, const ::Packet &packet,
                                           SubClientId sub_id)
 {
-    for (const auto &p : server_.getOnlinePlayers()) {
-        auto *player = static_cast<EndstonePlayer *>(p);
-
-        if (&player->getScoreboard() != &scoreboard_) {
-            continue;
-        }
-
-        auto user_identifier = player->getHandle().getPersistentComponent<UserEntityIdentifierComponent>();
-        if (user_identifier->getNetworkId() != network_identifier || user_identifier->getSubClientId() != sub_id) {
-            continue;
-        }
-
-        sender_.sendToClient(network_identifier, packet, sub_id);
-        break;
+    auto *player =
+        server_.getServer().getMinecraft()->getServerNetworkHandler()->getServerPlayer(network_identifier, sub_id);
+    if (!player) {
+        return;
     }
+
+    if (&player->getEndstoneActor<EndstonePlayer>().getScoreboard() != &scoreboard_) {
+        return;
+    }
+
+    sender_.sendToClient(network_identifier, packet, sub_id);
 }
 
 void ScoreboardPacketSender::sendToClients(
