@@ -57,3 +57,32 @@ decompressed-bytes-per-second = 5242880
 115 = { interval = 4.0, max-packet-rate = 5.0, action = "DROP" }
 # ResourcePackChunkRequest: allows a large pack to download.
 84 = { interval = 100.0, max-packet-rate = 100.0, action = "KICK" }
+
+[entity-activation-range]
+# Mobs of each kind farther than this many blocks horizontally from every player stop ticking, apart from
+# despawning and ageing. A value of 0 or less keeps that kind always active.
+animals = 0
+monsters = 0
+raiders = 0
+water = 0
+villagers = 0
+flying-monsters = 0
+# Whether villagers keep ticking with no player in range.
+tick-inactive-villagers = true
+# Whether players in spectator mode keep the mobs around them inactive.
+ignore-spectators = false
+
+# Each tick, wakes up to <kind>-max-per-tick mobs inactive for more than <kind>-every ticks, for <kind>-for ticks.
+[entity-activation-range.wake-up-inactive]
+animals-max-per-tick = 4
+animals-every = 1200
+animals-for = 100
+monsters-max-per-tick = 8
+monsters-every = 400
+monsters-for = 100
+villagers-max-per-tick = 4
+villagers-every = 600
+villagers-for = 100
+flying-monsters-max-per-tick = 8
+flying-monsters-every = 200
+flying-monsters-for = 100

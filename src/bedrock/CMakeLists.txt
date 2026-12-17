@@ -26,6 +26,7 @@ add_library(bedrock STATIC
         diagnostics/log_fmt.cpp
         deps/json/value.cpp
         deps/nethernet/network_id.cpp
+        entity/components_json_legacy/despawn_component.cpp
         entity/gamerefs_entity/entity_context.cpp
         entity/gamerefs_entity/entity_registry.cpp
         entity/gamerefs_entity/stack_result_storage_entity.cpp

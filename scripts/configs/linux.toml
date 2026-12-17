@@ -1331,3 +1331,18 @@ extra = 0
 #    `_ZN9NetherNet12_GLOBAL__N_120TransportFactoryImpl24createTransportInterfaceERKNS_9NetworkIDERKNS_22TransportConfigurationEPNS_37INetherNetTransportInterfaceCallbacksE`,
 #    whose anonymous-namespace scope the key lacks
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 58 48 89 4C 24 50 48 89"
+
+[[signatures]]
+name = "_ZN16DespawnComponent4tickER5Actor"
+relative = false
+extra = 0
+# 1. find the DespawnComponent EnTT type id 44 70 45 B1 (FNV-1a of "DespawnComponent") as an immediate; of the five
+#    functions holding it, DespawnSystem::tick is the one (size ~0x269) whose view lambda, the only E9 jump into the
+#    target, skips an actor with Actor::mRemoved set (cmp byte [rax+0x279], 0) and tail-jumps here
+# 2. confirm: it reads the definition descriptor at actor+0x98, looks up DespawnDefinition by its Bedrock::type_id
+#    in the descriptor's map (+0x178/+0x180/+0x190), calls DespawnComponent::_canDespawn with a WorldAccessor on the
+#    stack and calls Actor::despawn (vtable +0x238) when it returns true; the pattern is unique on 1.26.70 by a
+#    whole-.text scan at the FDE start
+# 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
+# function prologue
+pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"

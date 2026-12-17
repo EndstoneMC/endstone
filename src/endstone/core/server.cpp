@@ -220,6 +220,35 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
             return PacketLimit{*interval, *rate, action == "KICK"};
         };
 
+        auto &activation = activation_range_config_;
+        for (const auto &[key, field] :
+             std::initializer_list<std::pair<std::string_view, int ActivationRangeConfig::*>>{
+                 {"animals", &ActivationRangeConfig::animal_activation_range},
+                 {"monsters", &ActivationRangeConfig::monster_activation_range},
+                 {"raiders", &ActivationRangeConfig::raider_activation_range},
+                 {"water", &ActivationRangeConfig::water_activation_range},
+                 {"villagers", &ActivationRangeConfig::villager_activation_range},
+                 {"flying-monsters", &ActivationRangeConfig::flying_monster_activation_range},
+                 {"wake-up-inactive.animals-max-per-tick", &ActivationRangeConfig::wake_up_inactive_animals},
+                 {"wake-up-inactive.animals-every", &ActivationRangeConfig::wake_up_inactive_animals_every},
+                 {"wake-up-inactive.animals-for", &ActivationRangeConfig::wake_up_inactive_animals_for},
+                 {"wake-up-inactive.monsters-max-per-tick", &ActivationRangeConfig::wake_up_inactive_monsters},
+                 {"wake-up-inactive.monsters-every", &ActivationRangeConfig::wake_up_inactive_monsters_every},
+                 {"wake-up-inactive.monsters-for", &ActivationRangeConfig::wake_up_inactive_monsters_for},
+                 {"wake-up-inactive.villagers-max-per-tick", &ActivationRangeConfig::wake_up_inactive_villagers},
+                 {"wake-up-inactive.villagers-every", &ActivationRangeConfig::wake_up_inactive_villagers_every},
+                 {"wake-up-inactive.villagers-for", &ActivationRangeConfig::wake_up_inactive_villagers_for},
+                 {"wake-up-inactive.flying-monsters-max-per-tick", &ActivationRangeConfig::wake_up_inactive_flying},
+                 {"wake-up-inactive.flying-monsters-every", &ActivationRangeConfig::wake_up_inactive_flying_every},
+                 {"wake-up-inactive.flying-monsters-for", &ActivationRangeConfig::wake_up_inactive_flying_for},
+             }) {
+            activation.*field = tbl.at_path("entity-activation-range." + std::string(key)).value_or(activation.*field);
+        }
+        activation.tick_inactive_villagers =
+            tbl.at_path("entity-activation-range.tick-inactive-villagers").value_or(activation.tick_inactive_villagers);
+        activation.ignore_spectator_activation =
+            tbl.at_path("entity-activation-range.ignore-spectators").value_or(activation.ignore_spectator_activation);
+
         if (const auto *limiter = tbl["packet-limiter"].as_table()) {
             packet_limiter_.kick_message = (*limiter)["kick-message"].value_or(packet_limiter_.kick_message);
             if (const auto *all = (*limiter)["all-packets"].as_table()) {
@@ -450,6 +479,11 @@ const PacketLimiter &EndstoneServer::getPacketLimiter() const
 int EndstoneServer::getConnectionThrottle() const
 {
     return endgate_enabled_ ? 0 : connection_throttle_;
+}
+
+const ActivationRangeConfig &EndstoneServer::getActivationRangeConfig() const
+{
+    return activation_range_config_;
 }
 
 std::optional<EndstoneServer::ServerListPing> EndstoneServer::getServerListPing() const
@@ -901,7 +935,10 @@ std::unique_ptr<BlockData> EndstoneServer::createBlockData(std::string type, Blo
 {
     std::unordered_map<std::string, std::variant<int, std::string, bool>> states;
     for (const auto &state : block_states) {
-        std::visit(overloaded{[&](auto &&arg) { states.emplace(state.first, arg); }}, state.second);
+        std::visit(overloaded{[&](auto &&arg) {
+                       states.emplace(state.first, arg);
+                   }},
+                   state.second);
     }
     const auto block_descriptor = ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(type, states);
     const auto *block = block_descriptor.tryGetBlockNoLogging();

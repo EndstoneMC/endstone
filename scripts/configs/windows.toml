@@ -1327,3 +1327,20 @@ extra = 0
 #    (size 0x2e4) is `NetherNet::`anonymous namespace'::TransportFactoryImpl::createTransportInterface`, whose mangled
 #    form carries a `?A0x<hash>` scope that the key lacks
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 4C 89 CB 4D 89 C7 48 89 D6"
+
+[[signatures]]
+name = "?tick@DespawnComponent@@QEAAXAEAVActor@@@Z"
+relative = false
+extra = 0
+# 1. find the DespawnComponent EnTT type id 44 70 45 B1 (FNV-1a of "DespawnComponent") as an immediate; of the five
+#    functions holding it, DespawnSystem::tick is the one (size ~0x201) that stores its view lambda's address
+#    (lea rax, [rip]; mov [rsp+0x30], rax) before dispatching the view
+# 2. the lambda skips an actor with Actor::mRemoved set (cmp byte [rax+0x299], 0) and tail-jumps here, the only
+#    E9 jump into the target
+# 3. confirm: it reads the definition descriptor at actor+0xa0, looks up DespawnDefinition by its Bedrock::type_id
+#    in the descriptor's map (+0x1d0/+0x1d8/+0x1f0), calls DespawnComponent::_canDespawn with a WorldAccessor on
+#    the stack and calls Actor::despawn when it returns true; the pattern is unique on 1.26.70 by a whole-.text
+#    scan at the .pdata start
+# 4. identity: the same body and caller chain as the Linux entry
+# function prologue
+pattern = "56 57 48 83 EC 38 48 89 D6 48 8D 05 ? ? ? ? 48 89 44 24 28 48 89 54 24 30 48 8B BA A0 00 00 00"
