@@ -22,6 +22,7 @@
 #include "bedrock/network/packet/disconnect_packet.h"
 #include "bedrock/server/server_instance.h"
 #include "endstone/core/entity/components/flag_components.h"
+#include "endstone/core/network/server_player_lookup.h"
 #include "endstone/core/player.h"
 #include "endstone/core/proxy/endgate.h"
 #include "endstone/core/server.h"
@@ -110,23 +111,25 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
 //     return server_player;
 // }
 
-ServerPlayer *ServerNetworkHandler::getServerPlayer(const NetworkIdentifier &source, SubClientId sub_id)
-{
-    for (const auto &entity_context : level_->getUsers()) {
-        if (!entity_context.hasValue()) {
-            continue;
-        }
-        auto &player = entity_context.value();
-        const auto *component = player.tryGetComponent<UserEntityIdentifierComponent>();
-        if (!component) {
-            continue;
-        }
+namespace {
+endstone::core::ServerPlayerLookup server_player_lookup;
+}  // namespace
 
-        if (component->getNetworkId() == source && component->getSubClientId() == sub_id) {
-            return static_cast<ServerPlayer *>(Actor::tryGetFromEntity(player));
-        }
+ServerPlayer *ServerNetworkHandler::_getServerPlayer(const NetworkIdentifier &id, const SubClientId sub_id)
+{
+    if (auto *player = server_player_lookup.find(id, sub_id)) {
+        return player;
     }
-    return nullptr;
+    auto *player = ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::_getServerPlayer, this, id, sub_id);
+    if (player) {
+        server_player_lookup.store(id, sub_id, *player);
+    }
+    return player;
+}
+
+ServerPlayer *ServerNetworkHandler::getServerPlayer(const NetworkIdentifier &id, const SubClientId sub_id)
+{
+    return ServerNetworkHandler::_getServerPlayer(id, sub_id);
 }
 
 void ServerNetworkHandler::disconnect(NetworkIdentifier const &network_id, SubClientId sub_client_id,

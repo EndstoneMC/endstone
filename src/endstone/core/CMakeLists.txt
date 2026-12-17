@@ -93,6 +93,7 @@ add_library(endstone_core
         network/http_signaling_server.cpp
         network/intervalled_counter.cpp
         network/nethernet_address_cache.cpp
+        network/server_player_lookup.cpp
         network/stun_client.cpp
         permissions/default_permissions.cpp
         permissions/permissible_base.cpp
