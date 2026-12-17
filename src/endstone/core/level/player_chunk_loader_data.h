@@ -43,29 +43,25 @@ public:
     PlayerChunkLoaderData &operator=(const PlayerChunkLoaderData &) = delete;
 
     void addToQueue(brstd::span<std::shared_ptr<::LevelChunk>> chunks) const;
-    void offerQueued(const ::ChunkPositionAndDimension &key, const std::weak_ptr<::LevelChunk> &chunk);
+    void offerQueued(const ::ChunkPositionAndDimension &key);
     void offerLoaded(::LevelChunk &loaded) const;
     void update(const std::shared_ptr<::ChunkViewSource> &source, const ::ChunkPos &center, std::uint32_t radius);
     void updateQueues(std::int64_t time, const SendChunk &send_chunk);
 
 private:
-    struct Entry {
-        ::ChunkPositionAndDimension key;
-        std::weak_ptr<::LevelChunk> chunk;
-    };
-
     [[nodiscard]] std::int64_t squaredDistance(const ::ChunkPos &pos) const;
-    [[nodiscard]] bool queueComparator(const Entry &lhs, const Entry &rhs) const;
-    [[nodiscard]] std::shared_ptr<::LevelChunk> findSendable(const Entry &entry) const;
-    std::optional<Entry> pollSendable();
-    void enqueue(Entry entry);
+    [[nodiscard]] bool queueComparator(const ::ChunkPositionAndDimension &lhs,
+                                       const ::ChunkPositionAndDimension &rhs) const;
+    [[nodiscard]] bool isSendable(const ::ChunkPositionAndDimension &key) const;
+    std::optional<::ChunkPositionAndDimension> pollSendable();
+    void enqueue(const ::ChunkPositionAndDimension &key);
 
     ::GridArea<std::shared_ptr<::LevelChunk>>::AddCallback add_to_queue_;
     std::weak_ptr<::ChunkViewSource> source_;
     ::ChunkPos last_chunk_;
     std::uint32_t last_send_distance_ = 0;
     StaggeredRateLimiter chunk_send_limiter_;
-    std::vector<Entry> send_queue_;
+    std::vector<::ChunkPositionAndDimension> send_queue_;
     std::unordered_set<::ChunkPositionAndDimension> queued_;
 };
 

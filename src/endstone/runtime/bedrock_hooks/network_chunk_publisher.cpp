@@ -97,8 +97,8 @@ void NetworkChunkPublisher::sendQueuedChunks()
 
     const auto data = getLoaderData(*this);
     data->update(source_, ChunkPos(last_chunk_update_position_), last_chunk_update_radius_);
-    for (const auto &[key, chunk] : queued_chunks_) {
-        data->offerQueued(key, chunk);
+    for (const auto &entry : queued_chunks_) {
+        data->offerQueued(entry.first);
     }
     queued_chunks_.clear();
 
