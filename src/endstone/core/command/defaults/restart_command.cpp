@@ -48,7 +48,7 @@ bool RestartCommand::execute(CommandSender &sender, const std::vector<std::strin
         marker << epoch;
     }
 
-    for (const auto *player : server.getOnlinePlayers()) {
+    for (const auto &player : server.getOnlinePlayers()) {
         player->kick("Server is restarting");
     }
 

@@ -97,7 +97,7 @@ std::vector<std::unique_ptr<Chunk>> EndstoneDimension::getLoadedChunks()
     return chunks;
 }
 
-Item &EndstoneDimension::dropItem(const Location location, const ItemStack &item)
+NotNull<Item> EndstoneDimension::dropItem(const Location location, const ItemStack &item)
 {
     auto item_stack = EndstoneItemStack::toMinecraft(item);
     auto *actor = getHandle().getLevel().getSpawner().spawnItem(
@@ -106,7 +106,7 @@ Item &EndstoneDimension::dropItem(const Location location, const ItemStack &item
     return actor->getEndstoneActor<EndstoneItem>();
 }
 
-Actor *EndstoneDimension::spawnActor(Location location, std::string type)
+Nullable<Actor> EndstoneDimension::spawnActor(Location location, std::string type)
 {
     auto &actor_factory = level_.getHandle().getActorFactory();
     const auto id = ActorDefinitionIdentifier(type);
@@ -117,17 +117,14 @@ Actor *EndstoneDimension::spawnActor(Location location, std::string type)
     if (!actor) {
         return nullptr;
     }
-    return &actor->getEndstoneActor();
+    return actor->getEndstoneActor();
 }
 
-std::vector<Actor *> EndstoneDimension::getActors() const
+std::vector<NotNull<Actor>> EndstoneDimension::getActors() const
 {
-    std::vector<Actor *> result;
+    std::vector<NotNull<Actor>> result;
     const auto self = level_.getDimension(getHandle().getDimensionId().value);
     for (const auto &actor : level_.getActors()) {
-        if (!actor) {
-            continue;
-        }
         if (actor->getDimension() != self) {
             continue;
         }

@@ -49,11 +49,11 @@ bool handleEvent(const PlayerDamageEvent &event)
 {
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
         auto &server = endstone::core::EndstoneServer::getInstance();
-        auto &endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
+        const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
 
         if (!player->isAlive()) {
             // Close any open form on player death
-            endstone_player.closeForm();
+            endstone_player->closeForm();
 
             // Fire player death event
             auto death_cause_message = event.damage_source->getDeathMessage(player->getName(), player);
@@ -88,14 +88,14 @@ bool handleEvent(const PlayerDisconnectEvent &event)
 {
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
         const auto &server = endstone::core::EndstoneServer::getInstance();
-        auto &endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
-        endstone_player.disconnect();
+        const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
+        endstone_player->disconnect();
         if (player->hasComponent<endstone::core::InternalLoginCancelledFlagComponent>()) {
             return true;
         }
 
         endstone::Message quit_message = endstone::Translatable{
-            endstone::ColorFormat::Yellow + "%multiplayer.player.left", {endstone_player.getName()}};
+            endstone::ColorFormat::Yellow + "%multiplayer.player.left", {endstone_player->getName()}};
         endstone::PlayerQuitEvent e{endstone_player, quit_message};
         server.getPluginManager().callEvent(e);
 
@@ -111,7 +111,7 @@ bool handleEvent(const PlayerDisconnectEvent &event)
 bool handleEvent(const PlayerFormResponseEvent &event)
 {
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
-        player->getEndstoneActor<endstone::core::EndstonePlayer>().onFormResponse(event.form_id, event.form_response);
+        player->getEndstoneActor<endstone::core::EndstonePlayer>()->onFormResponse(event.form_id, event.form_response);
     }
     return true;
 }
@@ -119,7 +119,7 @@ bool handleEvent(const PlayerFormResponseEvent &event)
 bool handleEvent(const PlayerFormCloseEvent &event)
 {
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
-        player->getEndstoneActor<endstone::core::EndstonePlayer>().onFormClose(event.form_id, event.form_close_reason);
+        player->getEndstoneActor<endstone::core::EndstonePlayer>()->onFormClose(event.form_id, event.form_close_reason);
     }
     return true;
 }

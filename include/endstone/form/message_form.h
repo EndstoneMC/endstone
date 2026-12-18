@@ -26,7 +26,7 @@ namespace endstone {
  */
 class MessageForm : public Form<MessageForm> {
 public:
-    using OnSubmitCallback = std::function<void(Player *, int)>;
+    using OnSubmitCallback = std::function<void(NotNull<Player>, int)>;
 
     /**
      * @brief Get the content of the form.

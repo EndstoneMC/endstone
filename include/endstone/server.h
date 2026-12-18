@@ -156,7 +156,7 @@ public:
      *
      * @return a list of currently online players.
      */
-    [[nodiscard]] virtual std::vector<Player *> getOnlinePlayers() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Player>> getOnlinePlayers() const = 0;
 
     /**
      * @brief Get the maximum amount of players which can login to this server.
@@ -178,7 +178,7 @@ public:
      * @param id UUID of the player to retrieve
      * @return a player object if one was found, null otherwise
      */
-    [[nodiscard]] virtual Player *getPlayer(endstone::UUID id) const = 0;
+    [[nodiscard]] virtual Nullable<Player> getPlayer(endstone::UUID id) const = 0;
 
     /**
      * @brief Get the game port that the server runs on.
@@ -200,7 +200,7 @@ public:
      * @param name Exact name of the player to retrieve
      * @return a player object if one was found, null otherwise
      */
-    [[nodiscard]] virtual Player *getPlayer(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Player> getPlayer(std::string name) const = 0;
 
     /**
      * @brief Shutdowns the server, stopping everything.

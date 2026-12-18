@@ -60,7 +60,7 @@ bool handleEvent(::ActorBeforeHurtEvent &event)
 {
     const auto &source = event.source;
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto &mob = event.entity.getEndstoneActor<endstone::core::EndstoneMob>();
+    const auto mob = event.entity.getEndstoneActor<endstone::core::EndstoneMob>();
     endstone::ActorDamageEvent e{mob, std::make_unique<endstone::core::EndstoneDamageSource>(source), event.damage};
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {

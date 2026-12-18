@@ -47,10 +47,10 @@ public:
     void setProgress(float progress) override;
     [[nodiscard]] bool isVisible() const override;
     void setVisible(bool visible) override;
-    void addPlayer(Player &player) override;
-    void removePlayer(Player &player) override;
+    void addPlayer(const NotNull<Player> &player) override;
+    void removePlayer(const NotNull<Player> &player) override;
     void removeAll() override;
-    [[nodiscard]] std::vector<Player *> getPlayers() const override;
+    [[nodiscard]] std::vector<NotNull<Player>> getPlayers() const override;
 
     static void resend(Player &player, ActorUniqueID boss_id);
 

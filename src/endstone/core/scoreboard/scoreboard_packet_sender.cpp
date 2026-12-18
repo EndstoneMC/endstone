@@ -51,7 +51,7 @@ void ScoreboardPacketSender::sendToServer(::Packet &packet)
 void ScoreboardPacketSender::sendToClient(const UserEntityIdentifierComponent *user_identifider, const ::Packet &packet)
 {
     auto uuid = EndstoneUUID::fromMinecraft(user_identifider->getClientUUID());
-    auto *player = server_.getPlayer(uuid);
+    const auto player = server_.getPlayer(uuid);
     if (!player) {
         return;
     }
@@ -72,7 +72,7 @@ void ScoreboardPacketSender::sendToClient(const NetworkIdentifier &network_ident
         return;
     }
 
-    if (player->getEndstoneActor<EndstonePlayer>().getScoreboard() != scoreboard_.get()) {
+    if (player->getEndstoneActor<EndstonePlayer>()->getScoreboard() != scoreboard_.get()) {
         return;
     }
 
@@ -88,7 +88,7 @@ void ScoreboardPacketSender::sendToClients(
 void ScoreboardPacketSender::sendBroadcast(const ::Packet &packet)
 {
     for (const auto &p : server_.getOnlinePlayers()) {
-        auto *player = static_cast<EndstonePlayer *>(p);
+        auto *player = static_cast<EndstonePlayer *>(&*p);
 
         if (player->getScoreboard() != scoreboard_.get()) {
             continue;

@@ -20,6 +20,7 @@
 #include "endstone/boss/bar_color.h"
 #include "endstone/boss/bar_flag.h"
 #include "endstone/boss/bar_style.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 class Player;
@@ -113,13 +114,13 @@ public:
      * @brief Adds the player to this boss bar causing it to display on their screen
      * @param player the player to add
      */
-    virtual void addPlayer(Player &player) = 0;
+    virtual void addPlayer(const NotNull<Player> &player) = 0;
 
     /**
      * @brief Removes the player from this boss bar causing it to be removed from their screen
      * @param player the player to remove
      */
-    virtual void removePlayer(Player &player) = 0;
+    virtual void removePlayer(const NotNull<Player> &player) = 0;
 
     /**
      * @brief Removes all players from this boss bar
@@ -130,7 +131,7 @@ public:
      * @brief Returns all players viewing this boss bar
      * @return a list of players
      */
-    [[nodiscard]] virtual std::vector<Player *> getPlayers() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Player>> getPlayers() const = 0;
 };
 
 }  // namespace endstone

@@ -101,11 +101,11 @@ public:
     [[nodiscard]] Nullable<Level> getLevel() const override;
     [[nodiscard]] Nullable<EndstoneLevel> getEndstoneLevel() const;
 
-    [[nodiscard]] std::vector<Player *> getOnlinePlayers() const override;
+    [[nodiscard]] std::vector<NotNull<Player>> getOnlinePlayers() const override;
     [[nodiscard]] int getMaxPlayers() const override;
     void setMaxPlayers(int max_players) override;
-    [[nodiscard]] Player *getPlayer(UUID id) const override;
-    [[nodiscard]] Player *getPlayer(std::string name) const override;
+    [[nodiscard]] Nullable<Player> getPlayer(UUID id) const override;
+    [[nodiscard]] Nullable<Player> getPlayer(std::string name) const override;
 
     [[nodiscard]] int getPort() const override;
     [[nodiscard]] bool getOnlineMode() const override;

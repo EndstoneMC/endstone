@@ -22,6 +22,7 @@
 #include "endstone/block/block.h"
 #include "endstone/inventory/item_stack.h"
 #include "endstone/level/chunk.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -123,7 +124,7 @@ public:
      *
      * @return Item entity created as a result of this method
      */
-    [[nodiscard]] virtual Item &dropItem(Location location, const ItemStack &item) = 0;
+    [[nodiscard]] virtual NotNull<Item> dropItem(Location location, const ItemStack &item) = 0;
 
     /**
      * @brief Creates an actor at the given Location
@@ -132,14 +133,14 @@ public:
      * @param type The actor to spawn
      * @return Resulting Actor of this method
      */
-    [[nodiscard]] virtual Actor *spawnActor(Location location, std::string type) = 0;
+    [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, std::string type) = 0;
 
     /**
      * @brief Get a list of all actors in this dimension
      *
      * @return A List of all actors currently residing in this dimension
      */
-    [[nodiscard]] virtual std::vector<Actor *> getActors() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Actor>> getActors() const = 0;
 };
 
 inline std::unique_ptr<Block> Location::getBlock() const

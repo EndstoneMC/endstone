@@ -126,7 +126,7 @@ void patchPacket(const ClientboundMapItemDataPacket &packet, endstone::core::End
     }
 }
 
-void patchPacket(Packet &packet, endstone::Player *player)
+void patchPacket(Packet &packet, const endstone::Nullable<endstone::Player> &player)
 {
     switch (packet.getId()) {
     case MinecraftPacketIds::StartGame:
@@ -237,7 +237,7 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
         }
     }
 
-    endstone::Player *player = getPlayer(header.getRecipientSubId());
+    const auto player = getPlayer(header.getRecipientSubId());
 
     // Create packet send event
     auto payload = stream.getView().substr(stream.getReadPointer());
@@ -351,7 +351,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::_receivePacket(std::string &
         }
 
         const auto header = PacketHeader::fromRaw(result.value());
-        auto *player = getPlayer(header.getSenderSubId());
+        const auto player = getPlayer(header.getSenderSubId());
 
         const auto payload = stream.getView().substr(stream.getReadPointer());
         const auto address = player ? player->getAddress() : EndstoneSocketAddress::fromNetworkIdentifier(id_);
@@ -416,7 +416,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                 decompressed_bytes_->updateAndAdd(static_cast<std::int64_t>(incoming_data_buffer_.size()));
                 const auto &server = EndstoneServer::getInstance();
                 if (decompressed_bytes_->getRate() >= server.getPacketLimiter().decompressed_bytes_per_second) {
-                    const auto *player = getPlayer(SubClientId::PrimaryClient);
+                    const auto player = getPlayer(SubClientId::PrimaryClient);
                     server.getLogger().warning(
                         "{} kicked for exceeding the decompressed bytes limit",
                         player ? player->getName()
@@ -489,7 +489,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
             if (raw_header && initialized_ &&
                 PacketHeader::fromRaw(raw_header.value()).getPacketId() ==
                     MinecraftPacketIds::ResourcePackChunkRequest) {
-                const auto *player = getPlayer(PacketHeader::fromRaw(raw_header.value()).getSenderSubId());
+                const auto player = getPlayer(PacketHeader::fromRaw(raw_header.value()).getSenderSubId());
                 EndstoneServer::getInstance().getLogger().warning(
                     "{} kicked for a resource pack chunk request after spawning",
                     player ? player->getName() : std::format("{}", EndstoneSocketAddress::fromNetworkIdentifier(id_)));
@@ -507,7 +507,7 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::readPacket(std::string &out_
                     auto pack = stream.getString(256).discardError();
                     const auto chunk = stream.getSignedInt().discardError();
                     if (pack && chunk && !requested_chunks_.emplace(std::move(pack.value()), chunk.value()).second) {
-                        const auto *player = getPlayer(header.getSenderSubId());
+                        const auto player = getPlayer(header.getSenderSubId());
                         EndstoneServer::getInstance().getLogger().warning(
                             "{} kicked for a duplicate resource pack chunk request",
                             player ? player->getName()
@@ -567,7 +567,7 @@ bool EndstoneBatchedNetworkPeer::isAllowed(const std::optional<std::uint32_t> ra
 void EndstoneBatchedNetworkPeer::killForPacketSpam(const std::string &packet, const SubClientId sub_id)
 {
     const auto &server = EndstoneServer::getInstance();
-    const auto *player = getPlayer(sub_id);
+    const auto player = getPlayer(sub_id);
     server.getLogger().warning(
         "{} kicked for packet spamming: {}",
         player ? player->getName() : std::format("{}", EndstoneSocketAddress::fromNetworkIdentifier(id_)), packet);
@@ -599,11 +599,14 @@ void EndstoneBatchedNetworkPeer::disconnect(const std::string &message)
     return *async_peer_;
 }
 
-EndstonePlayer *EndstoneBatchedNetworkPeer::getPlayer(SubClientId sub_id)
+Nullable<EndstonePlayer> EndstoneBatchedNetworkPeer::getPlayer(SubClientId sub_id)
 {
     const auto &server = EndstoneServer::getInstance();
     auto *player = server.getServer().getMinecraft()->getServerNetworkHandler()->getServerPlayer(id_, sub_id);
-    return player ? &player->getEndstoneActor<EndstonePlayer>() : nullptr;
+    if (!player) {
+        return nullptr;
+    }
+    return player->getEndstoneActor<EndstonePlayer>();
 }
 
 }  // namespace endstone::core

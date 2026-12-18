@@ -77,13 +77,13 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
     const auto new_player = ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::tryToLoadPlayer, this, server_player,
                                                         connection_request, player_info);
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto &endstone_player = server_player.getEndstoneActor<endstone::core::EndstonePlayer>();
+    const auto endstone_player = server_player.getEndstoneActor<endstone::core::EndstonePlayer>();
     if (server.isEndgateEnabled()) {
         if (const auto player_info = endstone::core::EndgateProxy::readPlayerInfo(connection_request)) {
-            endstone_player.setForwardedAddress(endstone::core::EndgateProxy::readAddress(*player_info));
+            endstone_player->setForwardedAddress(endstone::core::EndgateProxy::readAddress(*player_info));
         }
     }
-    endstone_player.initFromConnectionRequest(connection_request);
+    endstone_player->initFromConnectionRequest(connection_request);
 
     endstone::PlayerLoginEvent e{endstone_player};
     server.getPluginManager().callEvent(e);

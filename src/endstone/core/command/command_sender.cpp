@@ -39,7 +39,7 @@ std::shared_ptr<endstone::CommandSender> CommandOrigin::getEndstoneSender(std::w
         if (!entity) {
             throw std::runtime_error("Trying to access an actor that is no longer valid.");
         }
-        return entity->getEndstoneActorPtr();
+        return entity->getEndstoneActor();
     }
     case CommandOriginType::CommandBlock: {
         return std::make_shared<endstone::core::EndstoneBlockCommandSender>(*this, std::move(output));

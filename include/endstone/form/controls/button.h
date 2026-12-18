@@ -20,6 +20,7 @@
 #include <utility>
 
 #include "endstone/message.h"
+#include "endstone/util/pointers.h"
 
 /**
  * @brief Represents a button with text and an optional icon.
@@ -33,7 +34,7 @@ class Player;
  */
 class Button {
 public:
-    using OnClickCallback = std::function<void(Player *)>;
+    using OnClickCallback = std::function<void(NotNull<Player>)>;
 
     Button() = default;
     explicit Button(Message text, std::optional<std::string> icon = std::nullopt, OnClickCallback on_click = {})

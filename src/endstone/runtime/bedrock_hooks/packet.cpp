@@ -91,17 +91,17 @@ void EndstonePacketHandler::handle(MobEquipmentPacket &packet)
     if (player == nullptr) {
         return;
     }
-    auto &endstone_player = player->getEndstoneActor<EndstonePlayer>();
-    const auto from_slot = endstone_player.getInventory().getHeldItemSlot();
+    const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
+    const auto from_slot = endstone_player->getInventory().getHeldItemSlot();
     const auto to_slot = packet.payload.selected_slot;
     if (from_slot == to_slot) {
         handle();
         return;
     }
     PlayerItemHeldEvent e(endstone_player, from_slot, to_slot);
-    endstone_player.getServer().getPluginManager().callEvent(e);
+    endstone_player->getServer().getPluginManager().callEvent(e);
     if (e.isCancelled()) {
-        endstone_player.getInventory().setHeldItemSlot(from_slot);
+        endstone_player->getInventory().setHeldItemSlot(from_slot);
         return;
     }
     handle();
@@ -115,12 +115,12 @@ void EndstonePacketHandler::handle(PlayerSkinPacket &packet)
         return;
     }
     if (player->getPersistentComponent<UserEntityIdentifierComponent>()->getClientUUID() == packet.payload.uuid) {
-        auto &endstone_player = player->getEndstoneActor<EndstonePlayer>();
-        auto &server = static_cast<EndstoneServer &>(endstone_player.getServer());
+        const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
+        auto &server = static_cast<EndstoneServer &>(endstone_player->getServer());
         Message skin_change_message = Translatable(ColorFormat::Yellow + (packet.payload.skin.getIsPersona()
                                                                               ? "%multiplayer.player.changeToPersona"
                                                                               : "%multiplayer.player.changeToSkin"),
-                                                   {endstone_player.getName()});
+                                                   {endstone_player->getName()});
         PlayerSkinChangeEvent e{endstone_player, EndstoneSkin::fromMinecraft(packet.payload.skin), skin_change_message};
         server.getPluginManager().callEvent(e);
         if (e.isCancelled()) {
@@ -154,7 +154,7 @@ void EndstonePacketHandler::handle(SetLocalPlayerAsInitializedPacket & /*packet*
     if (player == nullptr) {
         return;
     }
-    player->getEndstoneActor<EndstonePlayer>().doFirstSpawn();
+    player->getEndstoneActor<EndstonePlayer>()->doFirstSpawn();
     handle();
 }
 
@@ -166,7 +166,7 @@ void EndstonePacketHandler::handle(BossEventPacket &packet)
         return;
     }
     if (packet.payload.event_type == BossEventUpdateType::Query) {
-        EndstoneBossBar::resend(player->getEndstoneActor<EndstonePlayer>(), packet.payload.boss_id);
+        EndstoneBossBar::resend(*player->getEndstoneActor<EndstonePlayer>(), packet.payload.boss_id);
     }
     handle();
 }
@@ -182,9 +182,9 @@ void EndstonePacketHandler::handle(EmotePacket &packet)
         handle();
         return;
     }
-    auto &endstone_player = player->getEndstoneActor<EndstonePlayer>();
+    const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
     PlayerEmoteEvent e(endstone_player, packet.payload.piece_id, packet.isEmoteChatMuted());
-    endstone_player.getServer().getPluginManager().callEvent(e);
+    endstone_player->getServer().getPluginManager().callEvent(e);
     if (e.isCancelled()) {
         return;
     }
@@ -204,14 +204,14 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     if (player == nullptr) {
         return;
     }
-    auto &endstone_player = player->getEndstoneActor<EndstonePlayer>();
-    auto &plugin_manager = endstone_player.getServer().getPluginManager();
+    const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
+    auto &plugin_manager = endstone_player->getServer().getPluginManager();
 
     if (packet.getInput(PlayerAuthInputPacket::InputData::MissedSwing)) {
         PlayerInteractEvent e{
             endstone_player,
             PlayerInteractEvent::Action::LeftClickAir,
-            endstone_player.getInventory().getItemInMainHand(),
+            endstone_player->getInventory().getItemInMainHand(),
             nullptr,
             BlockFace::South,
             std::nullopt,
@@ -226,8 +226,8 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     for (auto it = actions.begin(); it != actions.end();) {
         const auto &action = *it;
         if (action.player_action_type == PlayerActionType::StartDestroyBlock) {
-            const auto item = endstone_player.getInventory().getItemInMainHand();
-            const auto block = endstone_player.getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
+            const auto item = endstone_player->getInventory().getItemInMainHand();
+            const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             PlayerInteractEvent e{
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item,
                 block.get(),     static_cast<BlockFace>(action.facing),       std::nullopt,
@@ -248,9 +248,9 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     const auto delta_angle = input.rot - rot;
     const auto on_ground = player->isOnGround();
 
-    const Location from = endstone_player.getLocation();
+    const Location from = endstone_player->getLocation();
     const auto height_offset = ActorOffset::getHeightOffset(player->getEntity());
-    const Location to{endstone_player.getDimension(),
+    const Location to{endstone_player->getDimension(),
                       input.pos.x,
                       input.pos.y - height_offset,
                       input.pos.z,
@@ -263,8 +263,8 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         if (e.isCancelled()) {
             player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
             auto destination = e.getFrom();
-            destination.setDimension(endstone_player.getDimension());
-            endstone_player.teleport(destination);
+            destination.setDimension(endstone_player->getDimension());
+            endstone_player->teleport(destination);
             return;
         }
     }
@@ -276,7 +276,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         if (e.isCancelled() || !e.getTo().isDimensionLoaded()) {
             if (delta_angle.lengthSquared() > 0.0F) {
                 player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-                endstone_player.teleport(from);
+                endstone_player->teleport(from);
             }
             else {
                 auto correction = MinecraftPackets::createPacket(MinecraftPacketIds::CorrectPlayerMovePredictionPacket);
@@ -294,7 +294,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         }
         if (to != e.getTo()) {
             player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
-            endstone_player.teleport(e.getTo());
+            endstone_player->teleport(e.getTo());
             return;
         }
     }

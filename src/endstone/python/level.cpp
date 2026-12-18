@@ -60,15 +60,13 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
              py::arg("x"), py::arg("z"), "Gets the highest non-empty (impassable) block at the given coordinates.")
         .def_property_readonly("loaded_chunks", &Dimension::getLoadedChunks, "Gets a list of all loaded Chunks")
         .def("drop_item", &Dimension::dropItem, py::arg("location"), py::arg("item"),
-             py::return_value_policy::reference, "Drops an item at the specified Location")
+             "Drops an item at the specified Location")
         .def("spawn_actor", &Dimension::spawnActor, py::arg("location"), py::arg("type"),
-             py::return_value_policy::reference, "Creates an actor at the given Location")
-        .def_property_readonly("actors", &Dimension::getActors, py::return_value_policy::reference_internal,
-                               "Get a list of all actors in this dimension");
+             "Creates an actor at the given Location")
+        .def_property_readonly("actors", &Dimension::getActors, "Get a list of all actors in this dimension");
 
     level.def_property_readonly("name", &Level::getName, "Gets the unique name of this level")
-        .def_property_readonly("actors", &Level::getActors, "Get a list of all actors in this level",
-                               py::return_value_policy::reference_internal)
+        .def_property_readonly("actors", &Level::getActors, "Get a list of all actors in this level")
         .def_property("time", &Level::getTime, &Level::setTime, "Gets and sets the relative in-game time on the server")
         .def_property_readonly("dimensions", &Level::getDimensions, "Gets a list of all dimensions within this level.")
         .def("get_dimension", &Level::getDimension, py::arg("name"), "Gets the dimension with the given name.")

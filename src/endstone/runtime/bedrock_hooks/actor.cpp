@@ -36,9 +36,9 @@ void Actor::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int 
     Vec3 position = pos;
     if (!isPlayer()) {
         auto &server = EndstoneServer::getInstance();
-        auto &actor = getEndstoneActor();
-        endstone::Location to{actor.getDimension(), pos.x, pos.y, pos.z, getRotation().x, getRotation().y};
-        endstone::ActorTeleportEvent e{actor, actor.getLocation(), to};
+        const auto actor = getEndstoneActor();
+        endstone::Location to{actor->getDimension(), pos.x, pos.y, pos.z, getRotation().x, getRotation().y};
+        endstone::ActorTeleportEvent e{actor, actor->getLocation(), to};
         server.getPluginManager().callEvent(e);
 
         if (e.isCancelled()) {

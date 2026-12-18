@@ -37,11 +37,11 @@ public:
     MOCK_METHOD(endstone::NotNull<endstone::MapView>, createMap, (const endstone::NotNull<endstone::Dimension> &),
                 (const, override));
     MOCK_METHOD(endstone::Nullable<endstone::Level>, getLevel, (), (const, override));
-    MOCK_METHOD(std::vector<endstone::Player *>, getOnlinePlayers, (), (const, override));
+    MOCK_METHOD(std::vector<endstone::NotNull<endstone::Player>>, getOnlinePlayers, (), (const, override));
     MOCK_METHOD(int, getMaxPlayers, (), (const, override));
     MOCK_METHOD(void, setMaxPlayers, (int), (override));
-    MOCK_METHOD(endstone::Player *, getPlayer, (endstone::UUID), (const, override));
-    MOCK_METHOD(endstone::Player *, getPlayer, (std::string), (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::Player>, getPlayer, (endstone::UUID), (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::Player>, getPlayer, (std::string), (const, override));
     MOCK_METHOD(int, getPort, (), (const, override));
     MOCK_METHOD(bool, getOnlineMode, (), (const, override));
     MOCK_METHOD(void, shutdown, (), (override));
@@ -76,8 +76,5 @@ class MockPlugin : public endstone::Plugin {
 public:
     MOCK_METHOD(const endstone::PluginDescription &, getDescription, (), (const, override));
 
-    void setEnabled(const bool enabled)
-    {
-        Plugin::setEnabled(enabled);
-    }
+    void setEnabled(const bool enabled) { Plugin::setEnabled(enabled); }
 };

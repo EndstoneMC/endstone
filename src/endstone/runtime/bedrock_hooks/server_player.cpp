@@ -34,7 +34,7 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     }
 
     auto &server = endstone::core::EndstoneServer::getInstance();
-    auto &player = getEndstoneActor<endstone::core::EndstonePlayer>();
+    const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
     ChangeDimensionRequest request(getDimensionId(), to_id, getPosition(), Vec3::ZERO, true, false,
                                    DimensionChangeSource::Portal);
     static_cast<IPlayerDimensionTransferer &>(
@@ -62,14 +62,13 @@ void ServerPlayer::changeDimension(DimensionType to_id)
         return;
     }
 
-    const auto target_id =
-        to.getDimension().cast<endstone::core::EndstoneDimension>()->getHandle().getDimensionId();
+    const auto target_id = to.getDimension().cast<endstone::core::EndstoneDimension>()->getHandle().getDimensionId();
     const Vec3 target{to.getX(), to.getY(), to.getZ()};
     if (!finds_exit_portal) {
         if (target_id == request.from_dimension_id) {
             addOrRemoveComponent<endstone::core::InternalTeleportFlagComponent>(true);
         }
-        player.teleport(to);
+        player->teleport(to);
         return;
     }
 

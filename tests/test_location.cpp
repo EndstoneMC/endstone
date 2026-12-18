@@ -40,9 +40,9 @@ public:
     MOCK_METHOD(std::unique_ptr<endstone::Block>, getHighestBlockAt, (int, int), (const, override));
     MOCK_METHOD(std::unique_ptr<endstone::Block>, getHighestBlockAt, (Location), (const, override));
     MOCK_METHOD(std::vector<std::unique_ptr<endstone::Chunk>>, getLoadedChunks, (), (override));
-    MOCK_METHOD(endstone::Item &, dropItem, (Location, const endstone::ItemStack &), (override));
-    MOCK_METHOD(endstone::Actor *, spawnActor, (Location, std::string), (override));
-    MOCK_METHOD(std::vector<endstone::Actor *>, getActors, (), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::Item>, dropItem, (Location, const endstone::ItemStack &), (override));
+    MOCK_METHOD(endstone::Nullable<endstone::Actor>, spawnActor, (Location, std::string), (override));
+    MOCK_METHOD(std::vector<endstone::NotNull<endstone::Actor>>, getActors, (), (const, override));
 };
 
 std::shared_ptr<TestDimension> makeDimension(const std::string &name)

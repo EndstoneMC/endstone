@@ -29,6 +29,7 @@
 #include "bedrock/network/batched_network_peer.h"
 #include "bedrock/network/network_identifier.h"
 #include "endstone/core/network/intervalled_counter.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone::core {
 
@@ -54,7 +55,7 @@ private:
     void writePacket(std::string_view data, Compressibility compressible);
     [[nodiscard]] DataStatus readPacket(std::string &out_data, const PacketRecvTimepointPtr &timepoint_ptr);
     [[nodiscard]] ::BatchedNetworkPeer &batchingPeer();
-    [[nodiscard]] EndstonePlayer *getPlayer(SubClientId sub_id);
+    [[nodiscard]] Nullable<EndstonePlayer> getPlayer(SubClientId sub_id);
     [[nodiscard]] bool isAllowed(std::optional<std::uint32_t> raw_header);
     void killForPacketSpam(const std::string &packet, SubClientId sub_id);
     void disconnect(const std::string &message);

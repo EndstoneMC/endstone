@@ -194,7 +194,7 @@ public:
         return true;
     }
 
-    bool teleport(const Actor &target) override { return teleport(target.getLocation()); }
+    bool teleport(const NotNull<Actor> &target) override { return teleport(target->getLocation()); }
 
     [[nodiscard]] std::int64_t getId() const override { return getHandle().getOrCreateUniqueID().raw_id; }
 

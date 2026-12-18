@@ -718,7 +718,7 @@ void EndstonePlayer::onFormClose(std::uint32_t form_id, PlayerFormCloseReason /*
             std::visit(overloaded{[this](auto &&form) {
                            auto callback = form.getOnClose();
                            if (callback) {
-                               callback(this);
+                               callback(*this);
                            }
                        }},
                        form_variant);
@@ -750,7 +750,7 @@ void EndstonePlayer::onFormResponse(std::uint32_t form_id, const nlohmann::json 
                            const int selection = json.get<bool>() ? 0 : 1;
                            submit = [&form, this, selection] {
                                if (const auto callback = form.getOnSubmit()) {
-                                   callback(this, selection);
+                                   callback(*this, selection);
                                }
                            };
                        },
@@ -758,14 +758,14 @@ void EndstonePlayer::onFormResponse(std::uint32_t form_id, const nlohmann::json 
                            const int selection = json.get<int>();
                            submit = [&form, this, selection] {
                                if (const auto callback = form.getOnSubmit()) {
-                                   callback(this, selection);
+                                   callback(*this, selection);
                                }
                                int index = 0;
                                for (const auto &controls = form.getControls(); const auto &control : controls) {
                                    if (std::holds_alternative<Button>(control)) {
                                        if (index == selection) {
                                            if (const auto on_click = std::get<Button>(control).getOnClick()) {
-                                               on_click(this);
+                                               on_click(*this);
                                            }
                                            break;
                                        }
@@ -778,7 +778,7 @@ void EndstonePlayer::onFormResponse(std::uint32_t form_id, const nlohmann::json 
                            auto values = nlohmann::json(json.get<std::vector<nlohmann::json>>()).dump();
                            submit = [&form, this, values = std::move(values)] {
                                if (auto callback = form.getOnSubmit()) {
-                                   callback(this, values);
+                                   callback(*this, values);
                                }
                            };
                        },
@@ -791,7 +791,7 @@ void EndstonePlayer::onFormResponse(std::uint32_t form_id, const nlohmann::json 
         try {
             std::visit(overloaded{[this](auto &&form) {
                            if (const auto callback = form.getOnClose()) {
-                               callback(this);
+                               callback(*this);
                            }
                        }},
                        form_variant);
@@ -905,7 +905,7 @@ bool EndstonePlayer::deferToServerThread(std::function<void(EndstonePlayer &)> d
 {
     return server_.deferToServerThread([handle = handle_, deliver = std::move(deliver)] {
         if (auto *player = handle.tryUnwrap<::Player>()) {
-            deliver(player->getEndstoneActor<EndstonePlayer>());
+            deliver(*player->getEndstoneActor<EndstonePlayer>());
         }
     });
 }

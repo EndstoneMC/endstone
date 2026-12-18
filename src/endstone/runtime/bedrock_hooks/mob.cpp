@@ -36,9 +36,12 @@ void Mob::knockback(Actor *source, float damage, float dx, float dz, const Knock
     auto diff = after - before;
 
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    endstone::ActorKnockbackEvent e{getEndstoneActor<endstone::core::EndstoneMob>(),
-                                    source == nullptr ? nullptr : &source->getEndstoneActor(),
-                                    {diff.x, diff.y, diff.z}};
+    endstone::Nullable<endstone::core::EndstoneActor> source_actor;
+    if (source != nullptr) {
+        source_actor = source->getEndstoneActor();
+    }
+    endstone::ActorKnockbackEvent e{
+        getEndstoneActor<endstone::core::EndstoneMob>(), source_actor, {diff.x, diff.y, diff.z}};
     server.getPluginManager().callEvent(e);
 
     const auto knockback = e.getKnockback();

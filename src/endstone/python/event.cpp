@@ -73,11 +73,9 @@ void init_event(py::module_ &m, py::class_<Event> &event)
 
     // Actor events
     bind_event<ActorEvent<Actor>, Event>(m, "ActorEvent", "Represents an Actor-related event.")
-        .def_property_readonly("actor", &ActorEvent<Actor>::getActor, py::return_value_policy::reference,
-                               "Returns the Actor involved in this event");
+        .def_property_readonly("actor", &ActorEvent<Actor>::getActor, "Returns the Actor involved in this event");
     bind_event<ActorEvent<Mob>, Event>(m, "MobEvent", "Represents an Mob-related event.")
-        .def_property_readonly("actor", &ActorEvent<Mob>::getActor, py::return_value_policy::reference,
-                               "Returns the Mob involved in this event");
+        .def_property_readonly("actor", &ActorEvent<Mob>::getActor, "Returns the Mob involved in this event");
     bind_event<ActorDamageEvent, ActorEvent<Mob>, ICancellable>(m, "ActorDamageEvent",
                                                                 "Called when an Actor is damaged.")
         .def_property("damage", &ActorDamageEvent::getDamage, &ActorDamageEvent::setDamage,
@@ -87,7 +85,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("damage_source", &ActorDeathEvent::getDamageSource,
                                "Gets the source of damage which caused the death.");
     bind_event<PlayerDeathEvent, ActorDeathEvent>(m, "PlayerDeathEvent", "Called when a player dies")
-        .def_property_readonly("player", &PlayerDeathEvent::getPlayer, py::return_value_policy::reference,
+        .def_property_readonly("player", &PlayerDeathEvent::getPlayer,
                                "Gets the Player that is breaking the block involved in this event.")
         .def_property("death_message", &PlayerDeathEvent::getDeathMessage, &PlayerDeathEvent::setDeathMessage,
                       "Gets or sets the death message that will appear to everyone on the server.");
@@ -118,7 +116,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
             "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
     bind_event<ActorKnockbackEvent, ActorEvent<Mob>, ICancellable>(m, "ActorKnockbackEvent",
                                                                    "Called when a living entity receives knockback.")
-        .def_property_readonly("source", &ActorKnockbackEvent::getSource, py::return_value_policy::reference,
+        .def_property_readonly("source", &ActorKnockbackEvent::getSource,
                                "Get the source actor that has caused knockback to the defender, if exists.")
         .def_property("knockback", &ActorKnockbackEvent::getKnockback, &ActorKnockbackEvent::setKnockback,
                       "Gets or sets the knockback that will be applied to the entity.");
@@ -139,7 +137,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
             "Gets the block involved in this event.");
     bind_event<BlockBreakEvent, BlockEvent, ICancellable>(m, "BlockBreakEvent",
                                                           "Called when a block is broken by a player.")
-        .def_property_readonly("player", &BlockBreakEvent::getPlayer, py::return_value_policy::reference,
+        .def_property_readonly("player", &BlockBreakEvent::getPlayer,
                                "Gets the Player that is breaking the block involved in this event.");
     bind_event<BlockExplodeEvent, BlockEvent, ICancellable>(m, "BlockExplodeEvent", "Called when a block explodes.")
         .def_property(
@@ -194,7 +192,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                                           "Called when a piston retracts.");
     bind_event<BlockPlaceEvent, BlockEvent, ICancellable>(m, "BlockPlaceEvent",
                                                           "Called when a block is placed by a player.")
-        .def_property_readonly("player", &BlockPlaceEvent::getPlayer, py::return_value_policy::reference,
+        .def_property_readonly("player", &BlockPlaceEvent::getPlayer,
                                "Gets the player who placed the block involved in this event.")
         .def_property_readonly("block_placed_state", &BlockPlaceEvent::getBlockPlacedState,
                                py::return_value_policy::reference,
@@ -223,8 +221,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
 
     // Player events
     bind_event<PlayerEvent, Event>(m, "PlayerEvent", "Represents a player related event")
-        .def_property_readonly("player", &PlayerEvent::getPlayer, py::return_value_policy::reference,
-                               "Returns the player involved in this event.");
+        .def_property_readonly("player", &PlayerEvent::getPlayer, "Returns the player involved in this event.");
     auto player_bed_enter_event = bind_event<PlayerBedEnterEvent, PlayerEvent, ICancellable>(
         m, "PlayerBedEnterEvent", "Called when a player is almost about to enter the bed.");
     player_bed_enter_event.def_property_readonly(
@@ -240,11 +237,10 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property("message", &PlayerChatEvent::getMessage, &PlayerChatEvent::setMessage,
                       "Gets or sets the message that the player will send.")
         .def_property("player", &PlayerChatEvent::getPlayer, &PlayerChatEvent::setPlayer,
-                      py::return_value_policy::reference, "Gets or sets the player that this message will display as")
+                      "Gets or sets the player that this message will display as")
         .def_property("format", &PlayerChatEvent::getFormat, &PlayerChatEvent::setFormat,
                       "Sets the format to use to display this chat message")
         .def_property_readonly("recipients", &PlayerChatEvent::getRecipients,
-                               py::return_value_policy::reference_internal,
                                "Gets a set of recipients that this chat message will be displayed to");
     bind_event<PlayerCommandEvent, PlayerEvent, ICancellable>(m, "PlayerCommandEvent",
                                                               "Called whenever a player runs a command.")
@@ -296,7 +292,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                "Gets the exact position on the block the player interacted with.");
     bind_event<PlayerInteractActorEvent, PlayerEvent, ICancellable>(
         m, "PlayerInteractActorEvent", "Represents an event that is called when a player right-clicks an actor.")
-        .def_property_readonly("actor", &PlayerInteractActorEvent::getActor, py::return_value_policy::reference,
+        .def_property_readonly("actor", &PlayerInteractActorEvent::getActor,
                                "Gets the actor that was right-clicked by the player.");
     bind_event<PlayerItemConsumeEvent, PlayerEvent, ICancellable>(
         m, "PlayerItemConsumeEvent", "Called when a player is finishing consuming an item (food, potion, milk bucket).")
@@ -356,8 +352,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
 )doc");
     bind_event<PlayerPickupItemEvent, PlayerEvent, ICancellable>(
         m, "PlayerPickupItemEvent", "Called when a player picks an item up from the ground.")
-        .def_property_readonly("item", &PlayerPickupItemEvent::getItem, py::return_value_policy::reference,
-                               "Gets the Item picked up by the entity.");
+        .def_property_readonly("item", &PlayerPickupItemEvent::getItem, "Gets the Item picked up by the entity.");
 
     // Server events
     bind_event<ServerEvent, Event>(m, "ServerEvent", "Represents a server-related event");
@@ -378,7 +373,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
             [](PacketReceiveEvent &self, const py::bytes &payload) { self.setPayload(payload); },
             "Gets or sets the raw packet data **excluding** the header.")
         .def_property_readonly(
-            "player", &PacketReceiveEvent::getPlayer, py::return_value_policy::reference,
+            "player", &PacketReceiveEvent::getPlayer,
             "Gets the player involved in this event\n"
             "NOTE: This may return None if the packet is sent before the player completes the login process.")
         .def_property_readonly("address", &PacketReceiveEvent::getAddress,
@@ -394,7 +389,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
             [](PacketSendEvent &self, const py::bytes &payload) { self.setPayload(payload); },
             "Gets or sets the raw packet data **excluding** the header.")
         .def_property_readonly(
-            "player", &PacketSendEvent::getPlayer, py::return_value_policy::reference,
+            "player", &PacketSendEvent::getPlayer,
             "Gets the player involved in this event\n"
             "NOTE: This may return None if the packet is sent before the player completes the login process.")
         .def_property_readonly("address", &PacketSendEvent::getAddress,

@@ -315,14 +315,14 @@ void init_server(py::class_<Server> &server)
             [](const Server &self, const py::type &t) -> py::object { return get_registry(self, t, RegistryTypes{}); },
             py::arg("type"), "Returns the registry for all the enchantments.")
         .def_property_readonly("level", &Server::getLevel, "Gets the server level.")
-        .def_property_readonly("online_players", &Server::getOnlinePlayers, py::return_value_policy::reference_internal,
+        .def_property_readonly("online_players", &Server::getOnlinePlayers,
                                "Gets a list of all currently online players.")
         .def_property("max_players", &Server::getMaxPlayers, &Server::setMaxPlayers,
                       "The maximum amount of players which can login to this server.")
         .def("get_player", py::overload_cast<std::string>(&Server::getPlayer, py::const_), py::arg("name").noconvert(),
-             py::return_value_policy::reference, "Gets the player with the exact given name, case insensitive.")
+             "Gets the player with the exact given name, case insensitive.")
         .def("get_player", py::overload_cast<UUID>(&Server::getPlayer, py::const_), py::arg("unique_id").noconvert(),
-             py::return_value_policy::reference, "Gets the player with the given UUID.")
+             "Gets the player with the given UUID.")
         .def_property_readonly("online_mode", &Server::getOnlineMode,
                                "Gets whether the Server is in online mode or not.")
         .def_property_readonly("port", &Server::getPort, "Get the game port that the server runs on.")

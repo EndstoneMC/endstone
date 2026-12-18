@@ -686,14 +686,14 @@ Nullable<EndstoneLevel> EndstoneServer::getEndstoneLevel() const
     return level_;
 }
 
-std::vector<Player *> EndstoneServer::getOnlinePlayers() const
+std::vector<NotNull<Player>> EndstoneServer::getOnlinePlayers() const
 {
-    std::vector<Player *> result;
+    std::vector<NotNull<Player>> result;
     if (!level_) {
         return result;
     }
     level_->getHandle().forEachPlayer([&](const ::Player &player) {
-        result.emplace_back(&player.getEndstoneActor<EndstonePlayer>());
+        result.emplace_back(player.getEndstoneActor<EndstonePlayer>());
         return true;
     });
     return result;
@@ -710,18 +710,18 @@ void EndstoneServer::setMaxPlayers(int max_players)
     getServer().getMinecraft()->getServerNetworkHandler()->setMaxNumPlayers(max_players);
 }
 
-Player *EndstoneServer::getPlayer(UUID id) const
+Nullable<Player> EndstoneServer::getPlayer(UUID id) const
 {
     if (!level_) {
         return nullptr;
     }
     if (auto *player = level_->getHandle().getPlayer(EndstoneUUID::toMinecraft(id))) {
-        return &player->getEndstoneActor<EndstonePlayer>();
+        return player->getEndstoneActor<EndstonePlayer>();
     }
     return nullptr;
 }
 
-Player *EndstoneServer::getPlayer(std::string name) const
+Nullable<Player> EndstoneServer::getPlayer(std::string name) const
 {
     for (const auto &player : getOnlinePlayers()) {
         if (boost::iequals(player->getName(), name)) {
@@ -1011,7 +1011,7 @@ void EndstoneServer::setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreb
     }
 
     // remove player from the old board
-    getPlayerBoard(player)->resetScores(&player);
+    getPlayerBoard(player)->resetScores(NotNull<Player>(player));
 
     std::unordered_set<const ::Objective *> removed;
     for (const auto &slot : old_board.getDisplayObjectiveSlotNames()) {
@@ -1058,8 +1058,7 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
     scheduler_->mainThreadHeartbeat(current_tick);
     tick_function();
     for (const auto &p : getOnlinePlayers()) {
-        auto *player = static_cast<EndstonePlayer *>(p);
-        player->checkOpStatus();
+        static_cast<EndstonePlayer &>(*p).checkOpStatus();
     }
     if (current_tick % SharedConstants::TicksPerSecond == 0) {
         ServerListPing ping{getServer().server_name_, level_->getName(),

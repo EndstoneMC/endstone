@@ -218,35 +218,35 @@ void EndstoneBossBar::setVisible(bool visible)
     }
 }
 
-void EndstoneBossBar::addPlayer(Player &player)
+void EndstoneBossBar::addPlayer(const NotNull<Player> &player)
 {
-    players_.emplace(player.getUniqueId());
+    players_.emplace(player->getUniqueId());
     if (visible_) {
-        send(BossEventUpdateType::Add, player);
+        send(BossEventUpdateType::Add, *player);
     }
 }
 
-void EndstoneBossBar::removePlayer(Player &player)
+void EndstoneBossBar::removePlayer(const NotNull<Player> &player)
 {
-    if (players_.erase(player.getUniqueId()) > 0 && visible_) {
-        send(BossEventUpdateType::Remove, player);
+    if (players_.erase(player->getUniqueId()) > 0 && visible_) {
+        send(BossEventUpdateType::Remove, *player);
     }
 }
 
 void EndstoneBossBar::removeAll()
 {
     for (const auto &player : getPlayers()) {
-        removePlayer(*player);
+        removePlayer(player);
     }
 }
 
-std::vector<Player *> EndstoneBossBar::getPlayers() const
+std::vector<NotNull<Player>> EndstoneBossBar::getPlayers() const
 {
-    std::vector<Player *> players;
+    std::vector<NotNull<Player>> players;
     const auto &server = EndstoneServer::getInstance();
     for (auto it = players_.begin(); it != players_.end();) {
-        if (auto *player = server.getPlayer(*it); player) {
-            players.emplace_back(player);
+        if (const auto player = server.getPlayer(*it)) {
+            players.emplace_back(player.value());
             ++it;
         }
         else {

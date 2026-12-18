@@ -22,7 +22,7 @@ namespace endstone::core {
 class EndstoneMapRenderer : public MapRenderer {
 public:
     EndstoneMapRenderer();
-    void render(NotNull<MapView> map, MapCanvas &canvas, Player &player) override;
+    void render(NotNull<MapView> map, MapCanvas &canvas, NotNull<Player> player) override;
 
 private:
     [[nodiscard]] bool isEndstoneMapRenderer() const override { return true; }

@@ -35,7 +35,7 @@ namespace endstone {
 class ActionForm : public Form<ActionForm> {
 public:
     using Control = std::variant<Button, Divider, Header, Label>;
-    using OnSubmitCallback = std::function<void(Player *, int)>;
+    using OnSubmitCallback = std::function<void(NotNull<Player>, int)>;
 
     explicit ActionForm() = default;
 

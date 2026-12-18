@@ -21,6 +21,7 @@
 #include "endstone/event/block/block_event.h"
 #include "endstone/event/cancellable.h"
 #include "endstone/player.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -33,7 +34,7 @@ class BlockPlaceEvent : public Cancellable<BlockEvent> {
 public:
     ENDSTONE_EVENT(BlockPlaceEvent);
     explicit BlockPlaceEvent(std::unique_ptr<BlockState> placed_block, std::unique_ptr<Block> replaced_block,
-                             std::unique_ptr<Block> placed_against, Player &player)
+                             std::unique_ptr<Block> placed_against, const NotNull<Player> &player)
         : Cancellable(std::move(replaced_block)), placed_block_(std::move(placed_block)),
           placed_against_(std::move(placed_against)), player_(player)
     {
@@ -45,7 +46,7 @@ public:
      *
      * @return The Player who placed the block involved in this event
      */
-    [[nodiscard]] Player &getPlayer() const { return player_; }
+    [[nodiscard]] const NotNull<Player> &getPlayer() const { return player_; }
 
     /**
      * @brief Gets the BlockState for the block which was placed.
@@ -71,7 +72,7 @@ public:
 private:
     std::unique_ptr<BlockState> placed_block_;
     std::unique_ptr<Block> placed_against_;
-    Player &player_;
+    NotNull<Player> player_;
     // TODO(event): add ItemStack item
     // TODO(event): add BlockState placedBlockState
 };

@@ -60,8 +60,7 @@ void init_boss(py::module_ &m)
         .def("remove_player", &BossBar::removePlayer, py::arg("player"),
              "Removes the player from this boss bar causing it to be removed from their screen.")
         .def("remove_all", &BossBar::removeAll, "Removes all players from this boss bar.")
-        .def_property_readonly("players", &BossBar::getPlayers, "Returns all players viewing this boss bar.",
-                               py::return_value_policy::reference_internal);
+        .def_property_readonly("players", &BossBar::getPlayers, "Returns all players viewing this boss bar.");
 }
 
 }  // namespace endstone::python

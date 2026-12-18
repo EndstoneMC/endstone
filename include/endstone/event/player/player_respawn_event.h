@@ -24,7 +24,7 @@ namespace endstone {
 class PlayerRespawnEvent : public PlayerEvent {
 public:
     ENDSTONE_EVENT(PlayerRespawnEvent);
-    explicit PlayerRespawnEvent(Player &player) : PlayerEvent(player) {}
+    explicit PlayerRespawnEvent(const NotNull<Player> &player) : PlayerEvent(player) {}
     ~PlayerRespawnEvent() override = default;
 };
 

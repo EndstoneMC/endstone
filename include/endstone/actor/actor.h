@@ -134,7 +134,7 @@ public:
      *
      * @param target Actor to teleport this actor to
      */
-    virtual bool teleport(const Actor &target) = 0;
+    virtual bool teleport(const NotNull<Actor> &target) = 0;
 
     /**
      * @brief Returns a unique id for this actor

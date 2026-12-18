@@ -43,7 +43,7 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holde
     Raises:
         ValueError: If the location has no dimension.
 )doc")
-        .def("teleport", py::overload_cast<const Actor &>(&Actor::teleport),
+        .def("teleport", py::overload_cast<const NotNull<Actor> &>(&Actor::teleport),
              "Teleports this actor to the target Actor.", py::arg("target"))
         .def_property_readonly("id", &Actor::getId, "Returns a unique id for this actor.")
         .def("remove", &Actor::remove, "Remove this actor from the level.")

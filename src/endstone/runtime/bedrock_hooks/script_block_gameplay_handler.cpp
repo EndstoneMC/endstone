@@ -49,8 +49,8 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
     }
 
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto &endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
-    const auto dimension = endstone_player.getDimension();
+    const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
+    const auto dimension = endstone_player->getDimension();
     auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
     const auto block_face = static_cast<endstone::BlockFace>(event.face);
     auto block_placed =
@@ -80,8 +80,8 @@ bool handleEvent(ExplosionStartedEvent &event)
     }
 
     if (source) {
-        auto &actor = source->getEndstoneActor<>();
-        endstone::ActorExplodeEvent e{actor, actor.getLocation(), std::move(block_list)};
+        const auto actor = source->getEndstoneActor<>();
+        endstone::ActorExplodeEvent e{actor, actor->getLocation(), std::move(block_list)};
         server.getPluginManager().callEvent(e);
         if (e.isCancelled()) {
             return false;

@@ -19,6 +19,7 @@
 #include <string_view>
 
 #include "endstone/actor/actor.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -45,7 +46,7 @@ public:
      *
      * @return an Actor or null
      */
-    [[nodiscard]] virtual Actor *getActor() const = 0;
+    [[nodiscard]] virtual Nullable<Actor> getActor() const = 0;
 
     /**
      * @brief Get the actor that directly caused the damage.
@@ -55,7 +56,7 @@ public:
      *
      * @return an Actor or null
      */
-    [[nodiscard]] virtual Actor *getDamagingActor() const = 0;
+    [[nodiscard]] virtual Nullable<Actor> getDamagingActor() const = 0;
 
     /**
      * @brief Get if this damage is indirect.
@@ -79,13 +80,13 @@ struct std::formatter<endstone::DamageSource> : std::formatter<std::string_view>
     {
         auto it = ctx.out();
         it = std::format_to(it, "DamageSource(type={}", val.getType());
-        if (auto *actor = val.getActor()) {
+        if (const auto actor = val.getActor()) {
             it = std::format_to(it, ", actor={}", *actor);
         }
         else {
             it = std::format_to(it, ", actor=None");
         }
-        if (auto *damaging_actor = val.getDamagingActor()) {
+        if (const auto damaging_actor = val.getDamagingActor()) {
             it = std::format_to(it, ", damaging_actor={}", *damaging_actor);
         }
         else {

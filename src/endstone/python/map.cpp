@@ -24,9 +24,9 @@ public:
 
     void initialize(NotNull<MapView> map) override { PYBIND11_OVERRIDE(void, MapRenderer, initialize, map); }
 
-    void render(NotNull<MapView> map, MapCanvas &canvas, Player &player) override
+    void render(NotNull<MapView> map, MapCanvas &canvas, NotNull<Player> player) override
     {
-        PYBIND11_OVERRIDE_PURE(void, MapRenderer, render, map, std::ref(canvas), std::ref(player));
+        PYBIND11_OVERRIDE_PURE(void, MapRenderer, render, map, std::ref(canvas), player);
     }
 };
 
