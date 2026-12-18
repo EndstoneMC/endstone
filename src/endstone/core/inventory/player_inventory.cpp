@@ -14,11 +14,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <stdexcept>
+
 #include "bedrock/network/packet/inventory_slot_packet.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/inventory/player_inventory.h"
 
 namespace endstone::core {
+
+::Container &EndstonePlayerInventory::getHandle() const
+{
+    return getPlayer().getInventory();
+}
+
+::Player &EndstonePlayerInventory::getPlayer() const
+{
+    auto *player = player_.tryUnwrap<::Player>(/*include_removed*/ true);
+    if (!player) {
+        throw std::runtime_error("Trying to access an inventory that is no longer valid.");
+    }
+    return *player;
+}
 
 int EndstonePlayerInventory::getSize() const
 {
@@ -177,17 +193,17 @@ void EndstonePlayerInventory::setBoots(std::optional<ItemStack> boots)
 
 std::optional<ItemStack> EndstonePlayerInventory::getItemInMainHand() const
 {
-    return getItem(holder_.getSelectedItemSlot());
+    return getItem(getPlayer().getSelectedItemSlot());
 }
 
 void EndstonePlayerInventory::setItemInMainHand(std::optional<ItemStack> item)
 {
-    setItem(holder_.getSelectedItemSlot(), std::move(item));
+    setItem(getPlayer().getSelectedItemSlot(), std::move(item));
 }
 
 std::optional<ItemStack> EndstonePlayerInventory::getItemInOffHand() const
 {
-    const auto &item = holder_.getOffhandSlot();
+    const auto &item = getPlayer().getOffhandSlot();
     if (item.isNull()) {
         return std::nullopt;
     }
@@ -197,12 +213,12 @@ std::optional<ItemStack> EndstonePlayerInventory::getItemInOffHand() const
 void EndstonePlayerInventory::setItemInOffHand(std::optional<ItemStack> item)
 {
     const auto item_stack = item.has_value() ? EndstoneItemStack::toMinecraft(*item) : ::ItemStack::EMPTY_ITEM;
-    holder_.setOffhandSlot(item_stack);
+    getPlayer().setOffhandSlot(item_stack);
 }
 
 int EndstonePlayerInventory::getHeldItemSlot() const
 {
-    return holder_.getSelectedItemSlot();
+    return getPlayer().getSelectedItemSlot();
 }
 
 void EndstonePlayerInventory::setHeldItemSlot(int slot)
@@ -210,12 +226,12 @@ void EndstonePlayerInventory::setHeldItemSlot(int slot)
     Preconditions::checkArgument(slot >= 0 && slot < FillingContainer::HOTBAR_SIZE,
                                  "Slot ({}) is not between 0 and {} inclusive", slot,
                                  FillingContainer::HOTBAR_SIZE - 1);
-    holder_.setSelectedSlot(slot);
+    getPlayer().setSelectedSlot(slot);
 }
 
 std::optional<ItemStack> EndstonePlayerInventory::getArmor(ArmorSlot slot) const
 {
-    auto item = holder_.getArmor(slot);
+    auto item = getPlayer().getArmor(slot);
     if (item.isNull()) {
         return std::nullopt;
     }
@@ -225,7 +241,7 @@ std::optional<ItemStack> EndstonePlayerInventory::getArmor(ArmorSlot slot) const
 void EndstonePlayerInventory::setArmor(ArmorSlot slot, std::optional<ItemStack> armor)
 {
     const auto item_stack = armor.has_value() ? EndstoneItemStack::toMinecraft(armor.value()) : ::ItemStack::EMPTY_ITEM;
-    holder_.setArmor(slot, item_stack);
+    getPlayer().setArmor(slot, item_stack);
 }
 
 }  // namespace endstone::core

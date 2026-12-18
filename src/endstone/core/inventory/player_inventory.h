@@ -24,7 +24,7 @@ namespace endstone::core {
 
 class EndstonePlayerInventory : public EndstoneInventory, public PlayerInventory {
 public:
-    explicit EndstonePlayerInventory(::Player &holder) : EndstoneInventory(holder.getInventory()), holder_(holder) {};
+    explicit EndstonePlayerInventory(::Player &player) : player_(player.getWeakEntity()) {}
 
     [[nodiscard]] int getSize() const override;
     [[nodiscard]] int getMaxStackSize() const override;
@@ -65,11 +65,15 @@ public:
     [[nodiscard]] int getHeldItemSlot() const override;
     void setHeldItemSlot(int slot) override;
 
+protected:
+    [[nodiscard]] ::Container &getHandle() const override;
+
 private:
+    [[nodiscard]] ::Player &getPlayer() const;
     [[nodiscard]] std::optional<ItemStack> getArmor(ArmorSlot slot) const;
     void setArmor(ArmorSlot slot, std::optional<ItemStack> armor);
 
-    ::Player &holder_;
+    WeakEntityRef player_;
 };
 
 }  // namespace endstone::core

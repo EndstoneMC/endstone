@@ -64,7 +64,7 @@ namespace endstone::core {
 EndstonePlayer::EndstonePlayer(EndstoneServer &server, ::Player &player)
     : EndstoneMobBase(server, player), perm_(std::make_shared<PermissibleBase>(static_cast<Player *>(this))),
       inventory_(std::make_shared<EndstonePlayerInventory>(player)),
-      ender_chest_(std::make_shared<EndstoneInventory>(*player.getEnderChestContainer()))
+      ender_chest_(std::make_shared<EndstoneEnderChest>(player))
 {
     const auto component = player.getPersistentComponent<UserEntityIdentifierComponent>();
     uuid_ = EndstoneUUID::fromMinecraft(component->getClientUUID());

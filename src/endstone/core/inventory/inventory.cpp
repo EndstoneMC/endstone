@@ -14,26 +14,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <stdexcept>
+
+#include "bedrock/world/actor/player/player.h"
 #include "endstone/core/inventory/inventory.h"
 #include "endstone/core/inventory/item_stack.h"
 
 namespace endstone::core {
 
-EndstoneInventory::EndstoneInventory(Container &container) : container_(container) {}
-
 int EndstoneInventory::getSize() const
 {
-    return container_.getContainerSize();
+    return getHandle().getContainerSize();
 }
 
 int EndstoneInventory::getMaxStackSize() const
 {
-    return container_.getMaxStackSize();
+    return getHandle().getMaxStackSize();
 }
 
 std::optional<ItemStack> EndstoneInventory::getItem(int index) const
 {
-    const auto &item = container_.getItem(index);
+    const auto &item = getHandle().getItem(index);
     if (item.isNull()) {
         return std::nullopt;
     }
@@ -43,7 +44,7 @@ std::optional<ItemStack> EndstoneInventory::getItem(int index) const
 void EndstoneInventory::setItem(int index, std::optional<ItemStack> item)
 {
     const auto item_stack = item.has_value() ? EndstoneItemStack::toMinecraft(item.value()) : ::ItemStack::EMPTY_ITEM;
-    container_.setItemWithForceBalance(index, item_stack, true);
+    getHandle().setItemWithForceBalance(index, item_stack, true);
 }
 
 std::unordered_map<int, ItemStack> EndstoneInventory::addItem(std::vector<ItemStack> items)
@@ -133,7 +134,7 @@ std::unordered_map<int, ItemStack> EndstoneInventory::removeItem(std::vector<Ite
 
 std::vector<std::optional<ItemStack>> EndstoneInventory::getContents() const
 {
-    const auto slots = container_.getSlots();
+    const auto slots = getHandle().getSlots();
     std::vector<std::optional<ItemStack>> contents;
     for (const auto &slot : slots) {
         if (slot->isNull()) {
@@ -280,7 +281,7 @@ int EndstoneInventory::firstEmpty() const
 
 bool EndstoneInventory::isEmpty() const
 {
-    return container_.isEmpty();
+    return getHandle().isEmpty();
 }
 
 void EndstoneInventory::remove(const std::string &type)
@@ -343,6 +344,22 @@ int EndstoneInventory::firstPartial(const ItemStack &item) const
         }
     }
     return -1;
+}
+
+EndstoneEnderChest::EndstoneEnderChest(::Player &player) : player_(player.getWeakEntity()) {}
+
+::Container &EndstoneEnderChest::getHandle() const
+{
+    return *getPlayer().getEnderChestContainer();
+}
+
+::Player &EndstoneEnderChest::getPlayer() const
+{
+    auto *player = player_.tryUnwrap<::Player>(/*include_removed*/ true);
+    if (!player) {
+        throw std::runtime_error("Trying to access an inventory that is no longer valid.");
+    }
+    return *player;
 }
 
 }  // namespace endstone::core

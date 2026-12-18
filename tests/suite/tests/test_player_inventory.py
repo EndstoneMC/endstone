@@ -104,3 +104,14 @@ async def test_vanilla_off_hand_item_shows_in_item_in_off_hand(server, bot):
         _run(server, f"replaceitem entity {bot.name} slot.weapon.offhand 0 shield 1")
         item = inventory.item_in_off_hand
         assert (item.type, item.amount) == ("minecraft:shield", 1)
+
+
+async def test_inventories_kept_after_the_player_left_raise(env, server, bot):
+    player = server.get_player(bot.name)
+    inventory = player.inventory
+    ender_chest = player.ender_chest
+    await env.leave_bot(bot)
+    with pytest.raises(RuntimeError, match="no longer valid"):
+        inventory.get_item(0)
+    with pytest.raises(RuntimeError, match="no longer valid"):
+        ender_chest.get_item(0)

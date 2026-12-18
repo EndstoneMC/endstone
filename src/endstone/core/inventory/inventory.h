@@ -16,14 +16,16 @@
 
 #include <unordered_map>
 
+#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/world/container.h"
 #include "endstone/inventory/inventory.h"
+
+class Player;
 
 namespace endstone::core {
 
 class EndstoneInventory : public Inventory {
 public:
-    explicit EndstoneInventory(::Container &container);
     [[nodiscard]] int getSize() const override;
     [[nodiscard]] int getMaxStackSize() const override;
     [[nodiscard]] std::optional<ItemStack> getItem(int index) const override;
@@ -48,11 +50,25 @@ public:
     void clear(int index) override;
     void clear() override;
 
+protected:
+    [[nodiscard]] virtual ::Container &getHandle() const = 0;
+
 private:
     [[nodiscard]] int first(const ItemStack &item, bool with_amount) const;
     [[nodiscard]] int firstPartial(const ItemStack &item) const;
+};
 
-    ::Container &container_;
+class EndstoneEnderChest : public EndstoneInventory {
+public:
+    explicit EndstoneEnderChest(::Player &player);
+
+protected:
+    [[nodiscard]] ::Container &getHandle() const override;
+
+private:
+    [[nodiscard]] ::Player &getPlayer() const;
+
+    WeakEntityRef player_;
 };
 
 }  // namespace endstone::core
