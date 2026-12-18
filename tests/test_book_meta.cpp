@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <optional>
 #include <string>
 
 #include <gtest/gtest.h>
@@ -63,5 +64,23 @@ TEST(BookMetaTest, TitleAtLimitIsSetAndNulloptClearsIt)
     EXPECT_EQ(meta.getTitle(), std::string(16, 'a'));
     EXPECT_TRUE(meta.setTitle(std::nullopt));
     EXPECT_FALSE(meta.hasTitle());
+}
+
+TEST(BookMetaTest, UntitledBookReadsNoTitleAndNoAuthor)
+{
+    EndstoneBookMeta meta{nullptr};
+    EXPECT_FALSE(meta.hasTitle());
+    EXPECT_FALSE(meta.hasAuthor());
+    EXPECT_EQ(meta.getTitle(), std::nullopt);
+    EXPECT_EQ(meta.getAuthor(), std::nullopt);
+}
+
+TEST(BookMetaTest, TitleAndAuthorReadBack)
+{
+    EndstoneBookMeta meta{nullptr};
+    EXPECT_TRUE(meta.setTitle("Title"));
+    meta.setAuthor("Author");
+    EXPECT_EQ(meta.getTitle(), "Title");
+    EXPECT_EQ(meta.getAuthor(), "Author");
 }
 }  // namespace endstone::core

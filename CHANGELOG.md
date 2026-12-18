@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `BlockPlaceEvent.block` is now the placed block, and `block_placed_state` and `block_replaced` become `block_placed` and `block_replaced_state`.
 - **BREAKING**: `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` are live lists that edit the event in place and can no longer be assigned.
 - **BREAKING**: `PlayerJumpEvent` no longer extends `PlayerMoveEvent`, and its `to_location` is read-only; code that sets `to_location` or handles a jump as a `PlayerMoveEvent` must change.
+- **BREAKING**: `BookMeta::getTitle()` and `getAuthor()` return `std::optional<std::string>`, empty when the book has none.
 - **BREAKING**: `CrossbowMeta` holds one charged projectile, read and set with `getChargedProjectile()` and `setChargedProjectile()` in place of the list methods.
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
 
