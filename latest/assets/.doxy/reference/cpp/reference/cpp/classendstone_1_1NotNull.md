@@ -69,14 +69,14 @@
 |   | [**NotNull**](#function-notnull-88) (std::nullptr\_t) = delete<br> |
 |  NotNull&lt; U &gt; | [**cast**](#function-cast) () const<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
-|  T & | [**operator\***](#function-operator) () noexcept const<br> |
+|  T & | [**operator\***](#function-operator) () const<br> |
 |  NotNull & | [**operator++**](#function-operator_1) () = delete<br> |
 |  NotNull | [**operator++**](#function-operator_2) (int) = delete<br> |
 |  NotNull & | [**operator+=**](#function-operator_3) (std::ptrdiff\_t) = delete<br> |
 |  NotNull & | [**operator--**](#function-operator-) () = delete<br> |
 |  NotNull | [**operator--**](#function-operator-_1) (int) = delete<br> |
 |  NotNull & | [**operator-=**](#function-operator-) (std::ptrdiff\_t) = delete<br> |
-|  T \* | [**operator-&gt;**](#function-operator-_1) () noexcept const<br> |
+|  T \* | [**operator-&gt;**](#function-operator-_1) () const<br> |
 |  NotNull & | [**operator=**](#function-operator_4) (const NotNull & other) = default<br> |
 |  NotNull & | [**operator=**](#function-operator_5) (std::nullptr\_t) = delete<br> |
 |  void | [**operator[]**](#function-operator_6) (std::ptrdiff\_t) const<br> |
@@ -326,7 +326,7 @@ inline const pointer_type & endstone::NotNull::get () noexcept const
 ### function operator\* 
 
 ```C++
-inline T & endstone::NotNull::operator* () noexcept const
+inline T & endstone::NotNull::operator* () const
 ```
 
 
@@ -425,7 +425,7 @@ NotNull & endstone::NotNull::operator-= (
 ### function operator-&gt; 
 
 ```C++
-inline T * endstone::NotNull::operator-> () noexcept const
+inline T * endstone::NotNull::operator-> () const
 ```
 
 

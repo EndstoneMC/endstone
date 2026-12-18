@@ -46,10 +46,7 @@ public:
     using element_type = T;
 
     NotNull() = delete;
-    NotNull(std::shared_ptr<T> ptr) : ptr_(std::move(ptr))
-    {
-        Preconditions::checkArgument(ptr_ != nullptr, "pointer must not be null.");
-    }
+    NotNull(std::shared_ptr<T> ptr) : ptr_(std::move(ptr)) {}
 
     template <class U>
         requires std::derived_from<U, T> && std::derived_from<U, Object> && std::is_convertible_v<U *, T *>
@@ -78,8 +75,13 @@ public:
     explicit NotNull(const Nullable<T> &other);
 
     const pointer_type &get() const noexcept { return ptr_; }
-    T *operator->() const noexcept { return ptr_.get(); }
-    T &operator*() const noexcept { return *get(); }
+    T *operator->() const
+    {
+        Preconditions::checkState(ptr_ != nullptr, "NotNull holds no value.");
+        return ptr_.get();
+    }
+
+    T &operator*() const { return *operator->(); }
 
     template <class U>
     [[nodiscard]] NotNull<U> cast() const
@@ -141,8 +143,13 @@ public:
     }
 
     const pointer_type &get() const noexcept { return ptr_; }
-    T *operator->() const noexcept { return ptr_.get(); }
-    T &operator*() const noexcept { return *get(); }
+    T *operator->() const
+    {
+        Preconditions::checkState(ptr_ != nullptr, "Nullable holds no value.");
+        return ptr_.get();
+    }
+
+    T &operator*() const { return *operator->(); }
     explicit operator bool() const noexcept { return ptr_ != nullptr; }
 
     template <class U>

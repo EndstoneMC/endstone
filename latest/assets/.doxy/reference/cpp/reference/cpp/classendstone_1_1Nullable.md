@@ -70,8 +70,8 @@
 |  Nullable&lt; U &gt; | [**cast**](#function-cast) () const<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
 |   | [**operator bool**](#function-operator-bool) () noexcept const<br> |
-|  T & | [**operator\***](#function-operator) () noexcept const<br> |
-|  T \* | [**operator-&gt;**](#function-operator-) () noexcept const<br> |
+|  T & | [**operator\***](#function-operator) () const<br> |
+|  T \* | [**operator-&gt;**](#function-operator-) () const<br> |
 |  bool | [**operator==**](#function-operator_1) (std::nullptr\_t) noexcept const<br> |
 |  [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; | [**value**](#function-value) () const<br> |
 
@@ -333,7 +333,7 @@ inline explicit endstone::Nullable::operator bool () noexcept const
 ### function operator\* 
 
 ```C++
-inline T & endstone::Nullable::operator* () noexcept const
+inline T & endstone::Nullable::operator* () const
 ```
 
 
@@ -346,7 +346,7 @@ inline T & endstone::Nullable::operator* () noexcept const
 ### function operator-&gt; 
 
 ```C++
-inline T * endstone::Nullable::operator-> () noexcept const
+inline T * endstone::Nullable::operator-> () const
 ```
 
 

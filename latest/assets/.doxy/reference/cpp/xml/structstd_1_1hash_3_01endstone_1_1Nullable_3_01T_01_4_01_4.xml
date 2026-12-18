@@ -24,14 +24,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="320" column="17" bodyfile="include/endstone/util/pointers.h" bodystart="320" bodyend="323"/>
+        <location file="include/endstone/util/pointers.h" line="327" column="17" bodyfile="include/endstone/util/pointers.h" bodystart="327" bodyend="330"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/util/pointers.h" line="319" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="319" bodyend="324"/>
+    <location file="include/endstone/util/pointers.h" line="326" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="326" bodyend="331"/>
     <listofallmembers>
       <member refid="structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4_1a5025746436a52bef683a409b783be90b" prot="public" virt="non-virtual"><scope>std::hash&lt; endstone::Nullable&lt; T &gt; &gt;</scope><name>operator()</name></member>
     </listofallmembers>

@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="190" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="190" bodyend="-1"/>
+        <location file="include/endstone/util/pointers.h" line="197" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="197" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="246" column="19" bodyfile="include/endstone/util/pointers.h" bodystart="246" bodyend="-1"/>
+        <location file="include/endstone/util/pointers.h" line="253" column="19" bodyfile="include/endstone/util/pointers.h" bodystart="253" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -53,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="192" column="5"/>
+        <location file="include/endstone/util/pointers.h" line="199" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1af4cefddaa451eca8f1f9e1f72441ebc8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -97,7 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="202" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="202" bodyend="207"/>
+        <location file="include/endstone/util/pointers.h" line="209" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="209" bodyend="214"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1a339b05d7af6005e22fe71c04be6e463f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -122,7 +122,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="212" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="212" bodyend="214"/>
+        <location file="include/endstone/util/pointers.h" line="219" column="5" bodyfile="include/endstone/util/pointers.h" bodystart="219" bodyend="221"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1ad2f09d4bb605f5176abd388452febf53" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -147,7 +147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="219" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="219" bodyend="222"/>
+        <location file="include/endstone/util/pointers.h" line="226" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="226" bodyend="229"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1a9f1ee02e763e06463c9904c596031f2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -165,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="224" column="5"/>
+        <location file="include/endstone/util/pointers.h" line="231" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1a1d0908b3c35680a1ca99c05644fbb0bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>WeakReference &amp;</type>
@@ -183,7 +183,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="225" column="19"/>
+        <location file="include/endstone/util/pointers.h" line="232" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1a7c5450abdea1b77b9661fb3056222bcb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; T &gt;</type>
@@ -201,7 +201,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="233" column="15" bodyfile="include/endstone/util/pointers.h" bodystart="233" bodyend="233"/>
+        <location file="include/endstone/util/pointers.h" line="240" column="15" bodyfile="include/endstone/util/pointers.h" bodystart="240" bodyend="240"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1a2cf59958cb260d1ae5452bdef75488cc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -219,7 +219,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="240" column="11" bodyfile="include/endstone/util/pointers.h" bodystart="240" bodyend="240"/>
+        <location file="include/endstone/util/pointers.h" line="247" column="11" bodyfile="include/endstone/util/pointers.h" bodystart="247" bodyend="247"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1a4d30d3af0d6ab5ee22cfdc9a934f4f88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -236,7 +236,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="242" column="5"/>
+        <location file="include/endstone/util/pointers.h" line="249" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1WeakReference_1ad34186f748b97e2054a6436daf61337c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>WeakReference &amp;</type>
@@ -253,7 +253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="243" column="19"/>
+        <location file="include/endstone/util/pointers.h" line="250" column="19"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -262,7 +262,7 @@
     <detaileddescription>
 <para>A <ref refid="classendstone_1_1WeakReference" kindref="compound">WeakReference</ref> is never empty when it is created, and it does not share ownership of the object it refers to. </para>
     </detaileddescription>
-    <location file="include/endstone/util/pointers.h" line="188" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="188" bodyend="247"/>
+    <location file="include/endstone/util/pointers.h" line="195" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="195" bodyend="254"/>
     <listofallmembers>
       <member refid="classendstone_1_1WeakReference_1ab05bcf220a9d08f39d8478e242a53457" prot="public" virt="non-virtual"><scope>endstone::WeakReference</scope><name>element_type</name></member>
       <member refid="classendstone_1_1WeakReference_1a2cf59958cb260d1ae5452bdef75488cc" prot="public" virt="non-virtual"><scope>endstone::WeakReference</scope><name>expired</name></member>
