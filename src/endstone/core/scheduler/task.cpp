@@ -34,7 +34,7 @@ TaskId EndstoneTask::getTaskId() const
 NotNull<Plugin> EndstoneTask::getOwner() const
 {
     const auto owner = plugin_.get();
-    Preconditions::checkState(owner != nullptr, "The plugin that owns this task no longer exists.");
+    Preconditions::checkState(owner != nullptr, "Plugin no longer present.");
     return owner.value();
 }
 

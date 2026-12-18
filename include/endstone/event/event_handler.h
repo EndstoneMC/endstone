@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "endstone/check.h"
 #include "endstone/event/event.h"
 #include "endstone/event/event_priority.h"
 #include "endstone/plugin/plugin.h"
@@ -47,7 +48,12 @@ public:
      * @return Registered Plugin
      * @throws std::runtime_error if the registered plugin no longer exists
      */
-    [[nodiscard]] NotNull<Plugin> getPlugin() const { return plugin_.get().value(); }
+    [[nodiscard]] NotNull<Plugin> getPlugin() const
+    {
+        const auto plugin = plugin_.get();
+        Preconditions::checkState(plugin != nullptr, "Plugin no longer present.");
+        return plugin.value();
+    }
     /**
      * Gets the priority for this registration
      *
