@@ -43,7 +43,7 @@ bool handleEvent(const LevelAddedActorEvent &event)
 bool handleEvent(LevelWeatherChangedEvent &event)
 {
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto &level = *server.getLevel();
+    const auto level = server.getLevel().value();
     if (event.is_raining != event.will_be_raining) {
         endstone::WeatherChangeEvent e(level, event.will_be_raining);
         server.getPluginManager().callEvent(e);

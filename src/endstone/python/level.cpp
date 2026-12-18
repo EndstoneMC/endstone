@@ -30,8 +30,7 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
     py::class_<Chunk, py::smart_holder>(m, "Chunk", "Represents a chunk of blocks.")
         .def_property_readonly("x", &Chunk::getX, "Gets the X-coordinate of this chunk")
         .def_property_readonly("z", &Chunk::getZ, "Gets the Z-coordinate of this chunk")
-        .def_property_readonly("level", &Chunk::getLevel, "Gets the level containing this chunk",
-                               py::return_value_policy::reference)
+        .def_property_readonly("level", &Chunk::getLevel, "Gets the level containing this chunk")
         .def_property_readonly("dimension", &Chunk::getDimension, "Gets the dimension containing this chunk")
         .def("__repr__", [](const Chunk &self) { return std::format("{}", self); })
         .def("__str__", [](const Chunk &self) { return std::format("{}", self); });
@@ -46,8 +45,7 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
 
     dimension.def_property_readonly("name", &Dimension::getName, "Gets the name of this dimension")
         .def_property_readonly("type", &Dimension::getType, "Gets the type of this dimension")
-        .def_property_readonly("level", &Dimension::getLevel, "Gets the level to which this dimension belongs",
-                               py::return_value_policy::reference)
+        .def_property_readonly("level", &Dimension::getLevel, "Gets the level to which this dimension belongs")
         .def("get_block_at", py::overload_cast<Location>(&Dimension::getBlockAt, py::const_),
              py::arg("location").noconvert(), "Gets the Block at the given Location")
         .def("get_block_at", py::overload_cast<int, int, int>(&Dimension::getBlockAt, py::const_), py::arg("x"),

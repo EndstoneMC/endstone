@@ -102,7 +102,7 @@ public:
      *
      * @return The current Level this actor resides in
      */
-    [[nodiscard]] virtual Level &getLevel() const = 0;
+    [[nodiscard]] virtual NotNull<Level> getLevel() const = 0;
 
     /**
      * Gets the current Dimension this actor resides in

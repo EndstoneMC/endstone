@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "endstone/actor/actor.h"
+#include "endstone/object.h"
 #include "endstone/util/pointers.h"
 
 namespace endstone {
@@ -27,7 +28,7 @@ namespace endstone {
 /**
  * @brief Represents a level, which may contain actors, chunks and blocks
  */
-class Level {
+class Level : public Object {
 public:
     virtual ~Level() = default;
 

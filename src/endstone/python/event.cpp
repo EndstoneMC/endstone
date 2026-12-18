@@ -167,8 +167,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
 
     // Level events
     bind_event<LevelEvent, Event>(m, "LevelEvent", "Represents events within a level")
-        .def_property_readonly("level", &LevelEvent::getLevel, py::return_value_policy::reference,
-                               "Gets the level primarily involved with this event");
+        .def_property_readonly("level", &LevelEvent::getLevel, "Gets the level primarily involved with this event");
     bind_event<DimensionEvent, LevelEvent>(m, "DimensionEvent", "Represents events within a dimension")
         .def_property_readonly("dimension", &DimensionEvent::getDimension,
                                "Gets the dimension primarily involved with this event");
@@ -401,7 +400,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
     server_load_event.def_property_readonly("type", &ServerLoadEvent::getType);
 
     bind_event<WeatherEvent, Event>(m, "WeatherEvent", "Represents a weather-related event")
-        .def_property_readonly("level", &WeatherChangeEvent::getLevel, py::return_value_policy::reference,
+        .def_property_readonly("level", &WeatherChangeEvent::getLevel,
                                "Returns the Level where this event is occurring");
     bind_event<ThunderChangeEvent, WeatherEvent, ICancellable>(m, "ThunderChangeEvent",
                                                                "Called when the thunder state in a world is changing.")

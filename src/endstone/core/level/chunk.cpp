@@ -35,7 +35,7 @@ int EndstoneChunk::getZ() const
     return z_;
 }
 
-Level &EndstoneChunk::getLevel() const
+NotNull<Level> EndstoneChunk::getLevel() const
 {
     return getDimension()->getLevel();
 }

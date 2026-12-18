@@ -24,7 +24,7 @@ public:
     explicit EndstoneChunk(const LevelChunk &chunk);
     [[nodiscard]] int getX() const override;
     [[nodiscard]] int getZ() const override;
-    [[nodiscard]] Level &getLevel() const override;
+    [[nodiscard]] NotNull<Level> getLevel() const override;
     [[nodiscard]] NotNull<Dimension> getDimension() const override;
 
 private:

@@ -51,7 +51,7 @@ Dimension::Type EndstoneDimension::getType() const
     }
 }
 
-Level &EndstoneDimension::getLevel() const
+NotNull<Level> EndstoneDimension::getLevel() const
 {
     return level_;
 }

@@ -47,7 +47,7 @@ public:
      *
      * @return Parent Level
      */
-    [[nodiscard]] virtual Level &getLevel() const = 0;
+    [[nodiscard]] virtual NotNull<Level> getLevel() const = 0;
 
     /**
      * @brief Gets the dimension containing this chunk

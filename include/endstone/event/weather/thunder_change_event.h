@@ -27,7 +27,7 @@ namespace endstone {
 class ThunderChangeEvent : public Cancellable<WeatherEvent> {
 public:
     ENDSTONE_EVENT(ThunderChangeEvent);
-    ThunderChangeEvent(Level &level, bool to) : Cancellable(level), to_(to) {}
+    ThunderChangeEvent(const NotNull<Level> &level, bool to) : Cancellable(level), to_(to) {}
     ~ThunderChangeEvent() override = default;
 
     /**

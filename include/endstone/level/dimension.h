@@ -63,7 +63,7 @@ public:
      *
      * @return Level containing this dimension.
      */
-    [[nodiscard]] virtual Level &getLevel() const = 0;
+    [[nodiscard]] virtual NotNull<Level> getLevel() const = 0;
 
     /**
      * @brief Gets the Block at the given coordinates

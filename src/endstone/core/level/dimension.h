@@ -26,7 +26,7 @@ public:
     ~EndstoneDimension() override = default;
     [[nodiscard]] std::string getName() const override;
     [[nodiscard]] Type getType() const override;
-    [[nodiscard]] Level &getLevel() const override;
+    [[nodiscard]] NotNull<Level> getLevel() const override;
     [[nodiscard]] NotNull<Block> getBlockAt(int x, int y, int z) const override;
     [[nodiscard]] NotNull<Block> getBlockAt(Location location) const override;
     [[nodiscard]] int getHighestBlockYAt(int x, int z) const override;

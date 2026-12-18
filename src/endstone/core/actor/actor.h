@@ -159,12 +159,7 @@ public:
 
     [[nodiscard]] bool isInLava() const override { return getHandle().isInLava(); }
 
-    [[nodiscard]] Level &getLevel() const override
-    {
-        {
-            return *server_.getLevel();
-        }
-    }
+    [[nodiscard]] NotNull<Level> getLevel() const override { return server_.getLevel().value(); }
 
     [[nodiscard]] NotNull<Dimension> getDimension() const override
     {
