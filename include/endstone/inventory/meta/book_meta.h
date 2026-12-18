@@ -105,7 +105,7 @@ public:
      *
      * @note Plugins should check that hasGeneration() returns true before calling this method.
      *
-     * @return the generation of the book
+     * @return the generation of the book, which is Generation::Original when it has none
      */
     [[nodiscard]] virtual std::optional<Generation> getGeneration() const = 0;
 

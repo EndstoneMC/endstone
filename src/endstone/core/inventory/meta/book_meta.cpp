@@ -15,6 +15,7 @@
 #include "endstone/core/inventory/meta/book_meta.h"
 
 #include "bedrock/world/item/written_book_item.h"
+#include "endstone/core/inventory/meta/writable_book_meta.h"
 
 namespace endstone::core {
 EndstoneBookMeta::EndstoneBookMeta(const Nullable<ItemMeta> &meta) : Base(meta)
@@ -29,8 +30,8 @@ EndstoneBookMeta::EndstoneBookMeta(const Nullable<ItemMeta> &meta) : Base(meta)
         author_ = m->author_;
         generation_ = m->generation_;
     }
-    else if (const auto *writable = meta->as<WritableBookMeta>()) {
-        pages_ = writable->getPages();
+    else if (meta->as<WritableBookMeta>()) {
+        pages_ = meta.cast<EndstoneWritableBookMeta>()->getPageList();
     }
 }
 
@@ -43,7 +44,7 @@ EndstoneBookMeta::EndstoneBookMeta(const ::CompoundTag &tag) : Base(tag)
         author_ = tag.getString(WrittenBookItem::TAG_AUTHOR);
     }
     if (tag.contains(WrittenBookItem::TAG_GENERATION)) {
-        generation_ = static_cast<BookMeta::Generation>(tag.getInt(WrittenBookItem::TAG_GENERATION));
+        generation_ = tag.getInt(WrittenBookItem::TAG_GENERATION);
     }
 }
 
@@ -87,17 +88,17 @@ void EndstoneBookMeta::setAuthor(std::optional<std::string> author)
 
 bool EndstoneBookMeta::hasGeneration() const
 {
-    return generation_.has_value();
+    return generation_ != 0;
 }
 
 std::optional<BookMeta::Generation> EndstoneBookMeta::getGeneration() const
 {
-    return generation_;
+    return static_cast<BookMeta::Generation>(generation_);
 }
 
 void EndstoneBookMeta::setGeneration(std::optional<BookMeta::Generation> generation)
 {
-    generation_ = generation;
+    generation_ = generation.has_value() ? static_cast<int>(*generation) : 0;
 }
 
 void EndstoneBookMeta::applyToItem(::CompoundTag &tag) const
@@ -107,10 +108,7 @@ void EndstoneBookMeta::applyToItem(::CompoundTag &tag) const
     tag.putString(WrittenBookItem::TAG_TITLE, title_.value_or(""));
     tag.putString(WrittenBookItem::TAG_AUTHOR, author_.value_or(""));
 
-    tag.remove(WrittenBookItem::TAG_GENERATION);
-    if (hasGeneration()) {
-        tag.putInt(WrittenBookItem::TAG_GENERATION, static_cast<int>(*generation_));
-    }
+    tag.putInt(WrittenBookItem::TAG_GENERATION, generation_);
 }
 
 bool EndstoneBookMeta::isEmpty() const
@@ -125,13 +123,8 @@ bool EndstoneBookMeta::equalsCommon(const ItemMeta &meta) const
     }
     if (meta.as<BookMeta>()) {
         auto &that = static_cast<const EndstoneBookMeta &>(meta);
-        return (hasPages() ? that.hasPages() && pages_ == that.pages_ : !that.hasPages()) &&
-               (hasTitle() ? that.hasTitle() && title_ == that.title_ : !that.hasTitle()) &&
-               (hasAuthor() ? that.hasAuthor() && author_ == that.author_ : !that.hasAuthor()) &&
-               (hasGeneration() ? that.hasGeneration() && generation_ == that.generation_ : !that.hasGeneration());
-    }
-    if (const auto *writable = meta.as<WritableBookMeta>()) {
-        return hasPages() ? writable->hasPages() && pages_ == writable->getPages() : !writable->hasPages();
+        return title_ == that.title_ && author_ == that.author_ && pages_ == that.pages_ &&
+               generation_ == that.generation_;
     }
     return true;
 }
@@ -143,6 +136,6 @@ bool EndstoneBookMeta::notUncommon(const ItemMeta &meta) const
 
 bool EndstoneBookMeta::isBookEmpty() const
 {
-    return isPagesEmpty() && !hasTitle() && !hasAuthor() && !hasGeneration();
+    return !pages_.has_value() && !hasTitle() && !hasAuthor() && !hasGeneration();
 }
 }  // namespace endstone::core

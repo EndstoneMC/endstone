@@ -48,6 +48,6 @@ private:
 
     std::optional<std::string> title_;
     std::optional<std::string> author_;
-    std::optional<BookMeta::Generation> generation_;
+    int generation_ = 0;
 };
 }  // namespace endstone::core

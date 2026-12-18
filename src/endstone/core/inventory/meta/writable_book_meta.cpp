@@ -14,13 +14,21 @@
 
 #include "endstone/core/inventory/meta/writable_book_meta.h"
 
+#include "endstone/core/inventory/meta/book_meta.h"
+#include "endstone/inventory/meta/book_meta.h"
+
 namespace endstone::core {
 EndstoneWritableBookMeta::EndstoneWritableBookMeta(const Nullable<ItemMeta> &meta) : Base(meta)
 {
-    if (!meta || !meta->as<WritableBookMeta>()) {
+    if (!meta) {
         return;
     }
-    pages_ = meta->as<WritableBookMeta>()->getPages();
+    if (meta->as<BookMeta>()) {
+        pages_ = meta.cast<EndstoneBookMeta>()->getPageList();
+    }
+    else if (meta->as<WritableBookMeta>()) {
+        pages_ = meta.cast<EndstoneWritableBookMeta>()->getPageList();
+    }
 }
 
 EndstoneWritableBookMeta::EndstoneWritableBookMeta(const ::CompoundTag &tag) : Base(tag) {}
@@ -30,14 +38,20 @@ bool EndstoneWritableBookMeta::equalsCommon(const ItemMeta &meta) const
     if (!EndstoneItemMetaBase<WritableBookMeta>::equalsCommon(meta)) {
         return false;
     }
-    if (const auto *that = meta.as<WritableBookMeta>()) {
-        return hasPages() ? that->hasPages() && pages_ == that->getPages() : !that->hasPages();
+    if (meta.as<WritableBookMeta>() && !meta.as<BookMeta>()) {
+        return pages_ == static_cast<const EndstoneWritableBookMeta &>(meta).pages_;
     }
     return true;
 }
 
 bool EndstoneWritableBookMeta::notUncommon(const ItemMeta &meta) const
 {
-    return EndstoneItemMetaBase::notUncommon(meta) && (meta.as<WritableBookMeta>() || isPagesEmpty());
+    return EndstoneItemMetaBase::notUncommon(meta) &&
+           ((meta.as<WritableBookMeta>() && !meta.as<BookMeta>()) || isBookEmpty());
+}
+
+bool EndstoneWritableBookMeta::isBookEmpty() const
+{
+    return !pages_.has_value();
 }
 }  // namespace endstone::core

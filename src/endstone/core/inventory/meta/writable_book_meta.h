@@ -27,5 +27,8 @@ public:
 
     [[nodiscard]] bool equalsCommon(const ItemMeta &meta) const override;
     [[nodiscard]] bool notUncommon(const ItemMeta &meta) const override;
+
+private:
+    [[nodiscard]] bool isBookEmpty() const;
 };
 }  // namespace endstone::core

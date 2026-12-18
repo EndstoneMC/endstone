@@ -15,14 +15,18 @@
 #pragma once
 
 #include <cstddef>
+#include <format>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 #include "bedrock/world/item/written_book_item.h"
 #include "endstone/core/inventory/meta/item_meta.h"
+#include "endstone/inventory/meta/book_meta.h"
 
 namespace endstone::core {
 template <typename Derived, typename Interface>
@@ -35,57 +39,77 @@ public:
     explicit EndstoneBookMetaBase(const ::CompoundTag &tag) : Base(tag)
     {
         if (const auto *pages_list = tag.getList(WrittenBookItem::TAG_PAGES)) {
+            pages_.emplace();
             pages_list->forEachCompoundTag([&](const ::CompoundTag &page_tag) {
-                pages_.emplace_back(page_tag.getString(WrittenBookItem::TAG_PAGE_TEXT));
+                if constexpr (IsWrittenBook) {
+                    pages_->emplace_back(page_tag.getString(WrittenBookItem::TAG_PAGE_TEXT));
+                }
+                else if (static_cast<int>(pages_->size()) < WrittenBookItem::MAX_PAGES) {
+                    pages_->emplace_back(validatePage(page_tag.getString(WrittenBookItem::TAG_PAGE_TEXT)));
+                }
             });
         }
     }
 
-    [[nodiscard]] bool hasPages() const override { return !pages_.empty(); }
+    [[nodiscard]] bool hasPages() const override { return pages_.has_value() && !pages_->empty(); }
 
     [[nodiscard]] std::string getPage(int page) const override
     {
-        if (page < 1 || page > static_cast<int>(pages_.size())) {
-            throw std::out_of_range("Page index out of range");
+        if (!isValidPage(page)) {
+            throw std::invalid_argument(std::format("Invalid page number ({})", page));
         }
-        return pages_[page - 1];
+        return (*pages_)[page - 1];
     }
 
     void setPage(int page, std::string data) override
     {
-        if (page < 1 || page > static_cast<int>(pages_.size())) {
-            throw std::out_of_range("Page index out of range");
+        if (!isValidPage(page)) {
+            throw std::invalid_argument(std::format("Invalid page number ({}/{})", page, getPageCount()));
         }
-        pages_[page - 1] = validatePage(std::move(data));
+        (*pages_)[page - 1] = validatePage(std::move(data));
     }
 
-    [[nodiscard]] std::vector<std::string> getPages() const override { return pages_; }
+    [[nodiscard]] std::vector<std::string> getPages() const override
+    {
+        return pages_.value_or(std::vector<std::string>{});
+    }
 
     void setPages(std::vector<std::string> pages) override
     {
-        pages_.clear();
+        if (pages.empty()) {
+            pages_.reset();
+            return;
+        }
+        pages_.emplace();
         addPage(std::move(pages));
     }
 
     void addPage(std::vector<std::string> pages) override
     {
         for (auto &page : pages) {
-            if (static_cast<int>(pages_.size()) >= WrittenBookItem::MAX_PAGES) {
+            page = validatePage(std::move(page));
+            if (!pages_.has_value()) {
+                pages_.emplace();
+            }
+            else if (static_cast<int>(pages_->size()) >= WrittenBookItem::MAX_PAGES) {
                 return;
             }
-            pages_.push_back(validatePage(std::move(page)));
+            pages_->push_back(std::move(page));
         }
     }
 
-    [[nodiscard]] int getPageCount() const override { return static_cast<int>(pages_.size()); }
+    [[nodiscard]] int getPageCount() const override
+    {
+        return pages_.has_value() ? static_cast<int>(pages_->size()) : 0;
+    }
 
     void applyToItem(::CompoundTag &tag) const override
     {
         Base::applyToItem(tag);
         tag.remove(WrittenBookItem::TAG_PAGES);
-        if (hasPages()) {
+        if (IsWrittenBook || pages_.has_value()) {
             auto list = std::make_unique<::ListTag>();
-            for (const auto &page : pages_) {
+            for (const auto &page : pages_.value_or(std::vector<std::string>{})) {
                 auto page_tag = std::make_unique<::CompoundTag>();
                 page_tag->putString(WrittenBookItem::TAG_PAGE_TEXT, page);
                 page_tag->putString(WrittenBookItem::TAG_PAGE_PHOTO_NAME, "");
@@ -95,7 +119,9 @@ public:
         }
     }
 
-    [[nodiscard]] bool isEmpty() const override { return Base::isEmpty() && isPagesEmpty(); }
+    [[nodiscard]] bool isEmpty() const override { return Base::isEmpty() && !pages_.has_value(); }
+
+    [[nodiscard]] const std::optional<std::vector<std::string>> &getPageList() const { return pages_; }
 
     [[nodiscard]] NotNull<ItemMeta> clone() const override
     {
@@ -115,8 +141,10 @@ protected:
         return page;
     }
 
-    [[nodiscard]] bool isPagesEmpty() const { return !hasPages(); }
+    [[nodiscard]] bool isValidPage(int page) const { return page > 0 && page <= getPageCount(); }
 
-    std::vector<std::string> pages_;
+    static constexpr bool IsWrittenBook = std::is_same_v<Interface, BookMeta>;
+
+    std::optional<std::vector<std::string>> pages_;
 };
 }  // namespace endstone::core

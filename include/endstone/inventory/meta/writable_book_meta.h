@@ -41,6 +41,7 @@ public:
      *
      * @param page the page number to get, in range [1, getPageCount()]
      * @return the page from the book
+     * @throws std::invalid_argument if the page number is not in range [1, getPageCount()]
      */
     [[nodiscard]] virtual std::string getPage(int page) const = 0;
 
@@ -53,6 +54,7 @@ public:
      *
      * @param page the page number to set, in range [1, getPageCount()]
      * @param data the data to set for that page
+     * @throws std::invalid_argument if the page number is not in range [1, getPageCount()]
      */
     virtual void setPage(int page, std::string data) = 0;
 
