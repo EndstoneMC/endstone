@@ -42,8 +42,10 @@
 #include "endstone/core/command/defaults/version_command.h"
 #include "endstone/core/command/minecraft_command_adapter.h"
 #include "endstone/core/command/minecraft_command_wrapper.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/permissions/default_permissions.h"
 #include "endstone/core/server.h"
+#include "endstone/event/command/unknown_command_event.h"
 
 namespace endstone::core {
 
@@ -125,7 +127,11 @@ bool EndstoneCommandMap::dispatch(const NotNull<CommandSender> &sender, std::str
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     const auto command = getCommand(name);
     if (!command) {
-        sender->sendErrorMessage(Translatable("commands.generic.unknown", {args[0]}));
+        const auto event = EndstoneEventFactory::call<UnknownCommandEvent>(
+            sender, command_line, Message{Translatable("commands.generic.unknown", {args[0]})});
+        if (const auto message = event->getMessage()) {
+            sender->sendErrorMessage(*message);
+        }
         return false;
     }
 

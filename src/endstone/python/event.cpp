@@ -177,6 +177,13 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
     bind_event<ChunkLoadEvent, ChunkEvent>(m, "ChunkLoadEvent", "Called when a chunk is loaded");
     bind_event<ChunkUnloadEvent, ChunkEvent>(m, "ChunkUnloadEvent", "Called when a chunk is unloaded");
 
+    bind_event<UnknownCommandEvent, Event>(m, "UnknownCommandEvent",
+                                           "Called when a command sender executes a command that is not defined.")
+        .def_property_readonly("sender", &UnknownCommandEvent::getSender, "The command sender.")
+        .def_property_readonly("command_line", &UnknownCommandEvent::getCommandLine, "The command that was sent.")
+        .def_property("message", &UnknownCommandEvent::getMessage, &UnknownCommandEvent::setMessage,
+                      "Gets or sets the message that will be returned, or `None` if no message will be sent.");
+
     // Player events
     bind_event<PlayerEvent, Event>(m, "PlayerEvent", "Represents a player related event")
         .def_property_readonly("player", &PlayerEvent::getPlayer, "Returns the player involved in this event.");
