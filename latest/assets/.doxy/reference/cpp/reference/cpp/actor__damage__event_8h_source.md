@@ -37,8 +37,8 @@ namespace endstone {
 class ActorDamageEvent : public Cancellable<ActorEvent<Mob>> {
 public:
     ENDSTONE_EVENT(ActorDamageEvent);
-    ActorDamageEvent(const NotNull<Mob> &actor, std::unique_ptr<DamageSource> damage_source, const float damage)
-        : Cancellable(actor), damage_source_(std::move(damage_source)), damage_(damage)
+    ActorDamageEvent(const NotNull<Mob> &actor, const NotNull<DamageSource> &damage_source, const float damage)
+        : Cancellable(actor), damage_source_(damage_source), damage_(damage)
     {
     }
 
