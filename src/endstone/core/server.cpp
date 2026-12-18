@@ -65,6 +65,7 @@
 #include "endstone/core/command/command_map.h"
 #include "endstone/core/command/console_command_sender.h"
 #include "endstone/core/enchantments/enchantment.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_factory.h"
 #include "endstone/core/inventory/item_type.h"
@@ -382,8 +383,7 @@ void EndstoneServer::setLevel(::Level &level)
     on_chunk_load_ = level.getLevelChunkEventManager()->getOnChunkLoadedConnector().connect(
         [&](ChunkSource & /*chunk_source*/, LevelChunk &lc, int /*closest_player_distance_squared*/) -> void {
             if (lc.getState() >= ChunkState::Loaded) {
-                ChunkLoadEvent e(std::make_shared<EndstoneChunk>(lc));
-                getPluginManager().callEvent(e);
+                EndstoneEventFactory::call<ChunkLoadEvent>(std::make_shared<EndstoneChunk>(lc));
             }
         },
         Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
@@ -391,8 +391,7 @@ void EndstoneServer::setLevel(::Level &level)
     on_chunk_unload_ = level.getLevelChunkEventManager()->getOnChunkDiscardedConnector().connect(
         [&](LevelChunk &lc) -> void {
             MainChunkSource::onChunkDiscarded(lc);
-            ChunkUnloadEvent e(std::make_shared<EndstoneChunk>(lc));
-            getPluginManager().callEvent(e);
+            EndstoneEventFactory::call<ChunkUnloadEvent>(std::make_shared<EndstoneChunk>(lc));
         },
         Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
 
@@ -404,16 +403,14 @@ void EndstoneServer::setLevel(::Level &level)
                                   // Defer the event to the next tick to ensure all data is fully set.
                                   process_queue_.enqueue([this, id = map_data.getMapId().raw_id]() {
                                       if (const auto map = getMap(id)) {
-                                          MapInitializeEvent e{map.value()};
-                                          getPluginManager().callEvent(e);
+                                          EndstoneEventFactory::call<MapInitializeEvent>(map.value());
                                       }
                                   });
                               },
                               Bedrock::PubSub::ConnectPosition::AtBack, nullptr);
 
     enablePlugins(PluginLoadOrder::PostWorld);
-    ServerLoadEvent event{ServerLoadEvent::LoadType::Startup};
-    getPluginManager().callEvent(event);
+    EndstoneEventFactory::call<ServerLoadEvent>(ServerLoadEvent::LoadType::Startup);
 }
 
 void EndstoneServer::initRegistries()
@@ -766,8 +763,7 @@ void EndstoneServer::reload()
     loadPlugins();
     enablePlugins(PluginLoadOrder::Startup);
     enablePlugins(PluginLoadOrder::PostWorld);
-    ServerLoadEvent event{ServerLoadEvent::LoadType::Reload};
-    getPluginManager().callEvent(event);
+    EndstoneEventFactory::call<ServerLoadEvent>(ServerLoadEvent::LoadType::Reload);
 
     // sync commands
     for (const auto &player : getOnlinePlayers()) {
@@ -793,15 +789,14 @@ void EndstoneServer::broadcast(const Message &message, const std::string &permis
         }
     }
 
-    BroadcastMessageEvent event{!isPrimaryThread(), message, recipients};
-    getPluginManager().callEvent(event);
+    auto event = EndstoneEventFactory::call<BroadcastMessageEvent>(!isPrimaryThread(), message, recipients);
 
-    if (event.isCancelled()) {
+    if (event->isCancelled()) {
         return;
     }
 
     for (const auto &recipient : recipients) {
-        recipient->sendMessage(event.getMessage());
+        recipient->sendMessage(event->getMessage());
     }
 }
 

@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <format>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
@@ -31,6 +32,7 @@
 #include "bedrock/network/packet/start_game_packet.h"
 #include "bedrock/network/server_network_system.h"
 #include "bedrock/server/server_instance.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/level/level.h"
 #include "endstone/core/map/map_view.h"
 #include "endstone/core/network/compressed_network_peer.h"
@@ -242,8 +244,8 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
     // Create packet send event
     auto payload = stream.getView().substr(stream.getReadPointer());
     const auto address = player ? player->getAddress() : EndstoneSocketAddress::fromNetworkIdentifier(id_);
-    PacketSendEvent e{player, std::to_underlying(header.getPacketId()), payload, address,
-                      static_cast<int>(header.getRecipientSubId())};
+    auto e = std::make_shared<PacketSendEvent>(player, std::to_underlying(header.getPacketId()), payload, address,
+                                               static_cast<int>(header.getRecipientSubId()));
 
     // Patch specific outbound packets (deserialize -> modify -> re-serialize)
     switch (header.getPacketId()) {
@@ -269,22 +271,22 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
         BinaryStream out;
         packet->writeWithSerializationMode(out, network.getPacketReflectionCtx(),
                                            network.getPacketOverrides().getOverrideModeForPacket(packet->getId()));
-        e.setPayload(out.getBuffer());
+        e->setPayload(out.getBuffer());
         break;
     }
     default:
         break;
     }
 
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    server.getPluginManager().callEvent(*e);
+    if (e->isCancelled()) {
         return;
     }
 
-    if (e.getPayload().data() != payload.data()) {
+    if (e->getPayload().data() != payload.data()) {
         BinaryStream out;
         header.write(out);
-        const auto new_payload = e.getPayload();
+        const auto new_payload = e->getPayload();
         const auto *bytes = reinterpret_cast<const unsigned char *>(new_payload.data());
         out.writeRawBytes({bytes, bytes + new_payload.size()}, nullptr, nullptr);
         writePacket(out.getBuffer(), compressible);
@@ -355,20 +357,20 @@ NetworkPeer::DataStatus EndstoneBatchedNetworkPeer::_receivePacket(std::string &
 
         const auto payload = stream.getView().substr(stream.getReadPointer());
         const auto address = player ? player->getAddress() : EndstoneSocketAddress::fromNetworkIdentifier(id_);
-        PacketReceiveEvent e{player, std::to_underlying(header.getPacketId()), payload, address,
-                             static_cast<int>(header.getSenderSubId())};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e =
+            EndstoneEventFactory::call<PacketReceiveEvent>(player, std::to_underlying(header.getPacketId()), payload,
+                                                           address, static_cast<int>(header.getSenderSubId()));
+        if (e->isCancelled()) {
             continue;
         }
 
-        if (e.getPayload().data() == payload.data()) {
+        if (e->getPayload().data() == payload.data()) {
             return status;  // Nothing to do, the packet is the same, return immediately
         }
 
         // Plugins have changed the payload, keep header and replace the rest
         out_data.resize(stream.getReadPointer());
-        out_data.append(e.getPayload().data(), e.getPayload().size());
+        out_data.append(e->getPayload().data(), e->getPayload().size());
         return status;
     }
 }

@@ -14,10 +14,13 @@
 
 #include "bedrock/world/level/weather_manager.h"
 
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/server.h"
 #include "endstone/event/weather/thunder_change_event.h"
 #include "endstone/event/weather/weather_change_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void WeatherManager::updateWeather(float rain_level, int rain_time, float lightning_level, int lightning_time)
 {
@@ -26,9 +29,8 @@ void WeatherManager::updateWeather(float rain_level, int rain_time, float lightn
         auto is_raining = weather_manager_proxy_->getRainLevel() > 0;
         auto will_be_raining = rain_level > 0;
         if (is_raining != will_be_raining) {
-            endstone::WeatherChangeEvent e(level.value(), will_be_raining);
-            server.getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
+            auto e = EndstoneEventFactory::call<endstone::WeatherChangeEvent>(level.value(), will_be_raining);
+            if (e->isCancelled()) {
                 rain_level = weather_manager_proxy_->getRainLevel();
             }
         }
@@ -36,9 +38,8 @@ void WeatherManager::updateWeather(float rain_level, int rain_time, float lightn
         auto is_lightning = weather_manager_proxy_->getLightningLevel() > 0;
         auto will_be_lightning = lightning_level > 0;
         if (is_lightning != will_be_lightning) {
-            endstone::ThunderChangeEvent e(level.value(), will_be_lightning);
-            server.getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
+            auto e = EndstoneEventFactory::call<endstone::ThunderChangeEvent>(level.value(), will_be_lightning);
+            if (e->isCancelled()) {
                 lightning_level = weather_manager_proxy_->getLightningLevel();
             }
         }

@@ -18,20 +18,21 @@
 #include "endstone/core/actor/actor.h"
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/damage/damage_source.h"
-#include "endstone/core/server.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_death_event.h"
 #include "endstone/event/actor/actor_remove_event.h"
 #include "endstone/runtime/vtable_hook.h"
 
+using endstone::core::EndstoneEventFactory;
+
 namespace {
 bool handleEvent(const ActorDiedEvent &event)
 {
     if (const auto *mob = event.entity.tryUnwrap<::Mob>(); mob && !mob->isPlayer()) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
-        endstone::ActorDeathEvent e{mob->getEndstoneActor<endstone::core::EndstoneMob>(),
-                                    std::make_shared<endstone::core::EndstoneDamageSource>(*event.source)};
-        server.getPluginManager().callEvent(e);
+        EndstoneEventFactory::call<endstone::ActorDeathEvent>(
+            mob->getEndstoneActor<endstone::core::EndstoneMob>(),
+            std::make_shared<endstone::core::EndstoneDamageSource>(*event.source));
     }
     return true;
 }
@@ -52,8 +53,7 @@ bool handleEvent(const ActorRemovedEvent &event)
             return true;
         }
 
-        endstone::ActorRemoveEvent e{endstone_actor};
-        endstone::core::EndstoneServer::getInstance().getPluginManager().callEvent(e);
+        EndstoneEventFactory::call<endstone::ActorRemoveEvent>(endstone_actor);
     }
     return true;
 }
@@ -61,15 +61,14 @@ bool handleEvent(const ActorRemovedEvent &event)
 bool handleEvent(::ActorBeforeHurtEvent &event)
 {
     const auto &source = event.source;
-    const auto &server = endstone::core::EndstoneServer::getInstance();
     const auto mob = event.entity.getEndstoneActor<endstone::core::EndstoneMob>();
-    endstone::ActorDamageEvent e{mob, std::make_shared<endstone::core::EndstoneDamageSource>(source), event.damage};
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<endstone::ActorDamageEvent>(
+        mob, std::make_shared<endstone::core::EndstoneDamageSource>(source), event.damage);
+    if (e->isCancelled()) {
         return false;
     }
-    if (e.getDamage() != event.damage) {
-        event.damage = e.getDamage();
+    if (e->getDamage() != event.damage) {
+        event.damage = e->getDamage();
         event.was_modified = true;
     }
     return true;

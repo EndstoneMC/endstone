@@ -5,10 +5,12 @@
 #include "bedrock/world/level/dimension/dimension.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/block/block_face.h"
-#include "endstone/core/server.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/event/block/block_piston_extend_event.h"
 #include "endstone/event/block/block_piston_retract_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 enum class PistonStateEx : char {
     // PistonState uses 0-3
@@ -51,7 +53,6 @@ void PistonBlockActor::tick(BlockSource &region)
     }
 
     if (extending || retracting) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         auto block = endstone::core::EndstoneBlock::at(region, position_);
         auto face = endstone::BlockFace::Down;
         switch (block->getMinecraftBlock().getState<FacingID>(VanillaStateIds::FacingDirection)) {
@@ -75,9 +76,8 @@ void PistonBlockActor::tick(BlockSource &region)
         }
 
         if (extending) {
-            endstone::BlockPistonExtendEvent e(std::move(block), face);
-            server.getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
+            auto e = EndstoneEventFactory::call<endstone::BlockPistonExtendEvent>(std::move(block), face);
+            if (e->isCancelled()) {
                 // We mark the new state with a value that the original function does not recognise.
                 // The vanilla logic sees an unknown state and simply does nothing (i.e., no block‐moving).
                 // Yes, this can be pretty hacky, I know.
@@ -85,9 +85,9 @@ void PistonBlockActor::tick(BlockSource &region)
             }
         }
         else {
-            endstone::BlockPistonRetractEvent e(std::move(block), endstone::core::EndstoneBlockFace::getOpposite(face));
-            server.getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
+            auto e = EndstoneEventFactory::call<endstone::BlockPistonRetractEvent>(
+                std::move(block), endstone::core::EndstoneBlockFace::getOpposite(face));
+            if (e->isCancelled()) {
                 new_state_ = static_cast<PistonState>(PistonStateEx::RetractingCancelled);
             }
         }

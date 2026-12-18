@@ -17,12 +17,14 @@
 #include "bedrock/world/actor/actor.h"
 #include "bedrock/world/actor/player/player.h"
 #include "endstone/core/command/console_command_sender.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/event/player/player_command_event.h"
 #include "endstone/event/server/server_command_event.h"
 #include "endstone/runtime/hook.h"
 
+using endstone::core::EndstoneEventFactory;
 using endstone::core::EndstoneServer;
 
 MCRESULT MinecraftCommands::executeCommand(CommandContext &ctx, bool suppress_output) const
@@ -33,13 +35,12 @@ MCRESULT MinecraftCommands::executeCommand(CommandContext &ctx, bool suppress_ou
         auto command_line = ctx.getCommand();
         const auto player = ctx.getCommandOrigin().getEntity()->getEndstoneActor<endstone::core::EndstonePlayer>();
 
-        endstone::PlayerCommandEvent e(player, command_line);
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::PlayerCommandEvent>(player, command_line);
+        if (e->isCancelled()) {
             return MCRESULT_CommandsDisabled;
         }
 
-        command_line = e.getCommand();
+        command_line = e->getCommand();
         if (server.logCommands()) {
             server.getLogger().info("{} issued server command: {}", player->getName(), command_line);
         }
@@ -52,13 +53,12 @@ MCRESULT MinecraftCommands::executeCommand(CommandContext &ctx, bool suppress_ou
         auto command_line = ctx.getCommand();
         const auto console = server.getCommandSender();
 
-        endstone::ServerCommandEvent e(console, command_line);
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::ServerCommandEvent>(console, command_line);
+        if (e->isCancelled()) {
             return MCRESULT_CommandsDisabled;
         }
 
-        command_line = e.getCommand();
+        command_line = e->getCommand();
         if (server.dispatchCommand(console, command_line)) {
             return MCRESULT_Success;
         }

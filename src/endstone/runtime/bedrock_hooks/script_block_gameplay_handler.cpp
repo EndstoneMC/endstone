@@ -23,6 +23,7 @@
 #include "endstone/core/block/block_face.h"
 #include "endstone/core/block/block_state.h"
 #include "endstone/core/block/block_to_place.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
 #include "endstone/event/actor/actor_explode_event.h"
 #include "endstone/event/block/block_break_event.h"
@@ -30,6 +31,8 @@
 #include "endstone/event/block/block_piston_event.h"
 #include "endstone/event/block/block_place_event.h"
 #include "endstone/runtime/vtable_hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 namespace endstone::runtime {
 const std::optional<Vec3> &getLastExplosionPos();
@@ -50,7 +53,6 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
         return true;
     }
 
-    const auto &server = endstone::core::EndstoneServer::getInstance();
     const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
     player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().block_place_override.reset();
     const auto dimension = endstone_player->getDimension();
@@ -65,9 +67,9 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
     const auto opposite = endstone::core::EndstoneBlockFace::getOpposite(block_face);
     const auto block_against = block_at_pos->getRelative(opposite);
 
-    endstone::BlockPlaceEvent e{block_placed, replaced_state, block_against, endstone_player};
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<endstone::BlockPlaceEvent>(block_placed, replaced_state, block_against,
+                                                                   endstone_player);
+    if (e->isCancelled()) {
         return false;
     }
     // Bedrock places its own copy of the block, so the item-used-on handler swaps in the listener's block afterwards.
@@ -92,13 +94,13 @@ bool handleEvent(ExplosionStartedEvent &event)
 
     if (source) {
         const auto actor = source->getEndstoneActor<>();
-        endstone::ActorExplodeEvent e{actor, actor->getLocation(), std::move(block_list)};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e =
+            EndstoneEventFactory::call<endstone::ActorExplodeEvent>(actor, actor->getLocation(), std::move(block_list));
+        if (e->isCancelled()) {
             return false;
         }
         event.blocks.clear();
-        for (const auto &block : e.getBlockList()) {
+        for (const auto &block : e->getBlockList()) {
             event.blocks.emplace(block->getX(), block->getY(), block->getZ());
         }
     }
@@ -109,14 +111,13 @@ bool handleEvent(ExplosionStartedEvent &event)
             server.getLogger().critical("BlockExplodeEvent: invalid explosion position");
             return true;
         }
-        endstone::BlockExplodeEvent e{endstone::core::EndstoneBlock::at(block_source, BlockPos(pos.value())),
-                                      std::move(block_list)};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::BlockExplodeEvent>(
+            endstone::core::EndstoneBlock::at(block_source, BlockPos(pos.value())), std::move(block_list));
+        if (e->isCancelled()) {
             return false;
         }
         event.blocks.clear();
-        for (const auto &block : e.getBlockList()) {
+        for (const auto &block : e->getBlockList()) {
             event.blocks.emplace(block->getX(), block->getY(), block->getZ());
         }
     }
@@ -126,7 +127,6 @@ bool handleEvent(ExplosionStartedEvent &event)
 bool handleEvent(BlockTryDestroyByPlayerEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
         if (player->getPlayerGameType() == GameType::Creative) {
             if (!event.item_used.isNull() && !event.item_used.getItem()->canDestroyInCreative()) {
@@ -134,10 +134,10 @@ bool handleEvent(BlockTryDestroyByPlayerEvent &event)
             }
         }
 
-        endstone::BlockBreakEvent e{endstone::core::EndstoneBlock::at(block_source, event.pos),
-                                    player->getEndstoneActor<endstone::core::EndstonePlayer>()};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::BlockBreakEvent>(
+            endstone::core::EndstoneBlock::at(block_source, event.pos),
+            player->getEndstoneActor<endstone::core::EndstonePlayer>());
+        if (e->isCancelled()) {
             return false;
         }
         // update here as plugins may change the player inventory during the event handling

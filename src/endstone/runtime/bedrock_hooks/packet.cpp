@@ -40,6 +40,7 @@
 #include "endstone/block/block.h"
 #include "endstone/color_format.h"
 #include "endstone/core/boss/boss_bar.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/core/skin.h"
@@ -97,9 +98,8 @@ void EndstonePacketHandler::handle(MobEquipmentPacket &packet)
         handle();
         return;
     }
-    PlayerItemHeldEvent e(endstone_player, from_slot, to_slot);
-    endstone_player->getServer().getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<PlayerItemHeldEvent>(endstone_player, from_slot, to_slot);
+    if (e->isCancelled()) {
         endstone_player->getInventory().setHeldItemSlot(from_slot);
         return;
     }
@@ -120,9 +120,9 @@ void EndstonePacketHandler::handle(PlayerSkinPacket &packet)
                                                                               ? "%multiplayer.player.changeToPersona"
                                                                               : "%multiplayer.player.changeToSkin"),
                                                    {endstone_player->getName()});
-        PlayerSkinChangeEvent e{endstone_player, EndstoneSkin::fromMinecraft(packet.payload.skin), skin_change_message};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<PlayerSkinChangeEvent>(
+            endstone_player, EndstoneSkin::fromMinecraft(packet.payload.skin), skin_change_message);
+        if (e->isCancelled()) {
             auto new_packet = MinecraftPackets::createPacket(MinecraftPacketIds::PlayerSkin);
             auto &new_pk = static_cast<PlayerSkinPacket &>(*new_packet);
             new_pk.payload.uuid = packet.payload.uuid;
@@ -136,7 +136,7 @@ void EndstonePacketHandler::handle(PlayerSkinPacket &packet)
             return;
         }
 
-        skin_change_message = e.getSkinChangeMessage().value_or("");
+        skin_change_message = e->getSkinChangeMessage().value_or("");
         if (server.isServerTextEnabled(ServerTextEvent::PlayerChangedSkin) &&
             (!std::holds_alternative<std::string>(skin_change_message) ||
              !std::get<std::string>(skin_change_message).empty())) {
@@ -182,12 +182,12 @@ void EndstonePacketHandler::handle(EmotePacket &packet)
         return;
     }
     const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
-    PlayerEmoteEvent e(endstone_player, packet.payload.piece_id, packet.isEmoteChatMuted());
-    endstone_player->getServer().getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<PlayerEmoteEvent>(endstone_player, packet.payload.piece_id,
+                                                          packet.isEmoteChatMuted());
+    if (e->isCancelled()) {
         return;
     }
-    if (e.isMuted()) {
+    if (e->isMuted()) {
         packet.payload.flags |= std::to_underlying(EmotePacket::Flags::MUTE_EMOTE_CHAT);
     }
     else {
@@ -204,19 +204,12 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         return;
     }
     const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
-    auto &plugin_manager = endstone_player->getServer().getPluginManager();
 
     if (packet.getInput(PlayerAuthInputPacket::InputData::MissedSwing)) {
-        PlayerInteractEvent e{
-            endstone_player,
-            PlayerInteractEvent::Action::LeftClickAir,
-            endstone_player->getInventory().getItemInMainHand(),
-            nullptr,
-            BlockFace::South,
-            std::nullopt,
-        };
-        plugin_manager.callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<PlayerInteractEvent>(
+            endstone_player, PlayerInteractEvent::Action::LeftClickAir,
+            endstone_player->getInventory().getItemInMainHand(), nullptr, BlockFace::South, std::nullopt);
+        if (e->isCancelled()) {
             packet.setInput(PlayerAuthInputPacket::InputData::MissedSwing, false);
         }
     }
@@ -227,12 +220,10 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         if (action.player_action_type == PlayerActionType::StartDestroyBlock) {
             const auto item = endstone_player->getInventory().getItemInMainHand();
             const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
-            PlayerInteractEvent e{
-                endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item,
-                block,           static_cast<BlockFace>(action.facing),       std::nullopt,
-            };
-            plugin_manager.callEvent(e);
-            if (e.isCancelled()) {
+            auto e = EndstoneEventFactory::call<PlayerInteractEvent>(
+                endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item, block,
+                static_cast<BlockFace>(action.facing), std::nullopt);
+            if (e->isCancelled()) {
                 it = actions.erase(it);
                 continue;
             }
@@ -257,11 +248,10 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
                       input.rot.y};
 
     if (packet.getInput(PlayerAuthInputPacket::InputData::Jumping) && on_ground && delta.y > 0.0F) {
-        PlayerJumpEvent e{endstone_player, from, to};
-        plugin_manager.callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<PlayerJumpEvent>(endstone_player, from, to);
+        if (e->isCancelled()) {
             player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
-            auto destination = e.getFrom();
+            auto destination = e->getFrom();
             destination.setDimension(endstone_player->getDimension());
             endstone_player->teleport(destination);
             return;
@@ -270,9 +260,8 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
 
     // Prevent intensive event calls on tiny movement using the thresholds from Spigot
     if (delta.lengthSquared() > 1.0F / 256 || delta_angle.lengthSquared() > 10.0F) {
-        PlayerMoveEvent e{endstone_player, from, to};
-        plugin_manager.callEvent(e);
-        if (e.isCancelled() || !e.getTo().isDimensionLoaded()) {
+        auto e = EndstoneEventFactory::call<PlayerMoveEvent>(endstone_player, from, to);
+        if (e->isCancelled() || !e->getTo().isDimensionLoaded()) {
             if (delta_angle.lengthSquared() > 0.0F) {
                 player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport =
                     true;
@@ -292,9 +281,9 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
             }
             return;
         }
-        if (to != e.getTo()) {
+        if (to != e->getTo()) {
             player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
-            endstone_player->teleport(e.getTo());
+            endstone_player->teleport(e->getTo());
             return;
         }
     }

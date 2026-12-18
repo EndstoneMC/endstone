@@ -6,9 +6,11 @@
 #include "bedrock/world/level/block_source.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/core/block/block.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_stack.h"
-#include "endstone/core/server.h"
 #include "endstone/event/block/block_cook_event.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void CampfireBlockActor::_finishCooking(::BlockSource &region, int slot)
 {
@@ -26,15 +28,14 @@ void CampfireBlockActor::_finishCooking(::BlockSource &region, int slot)
         }
 
         // Endstone start
-        const auto &server = endstone::core::EndstoneServer::getInstance();
-        endstone::BlockCookEvent event{endstone::core::EndstoneBlock::at(region, position_),
-                                       endstone::core::EndstoneItemStack::fromMinecraft(source),
-                                       endstone::core::EndstoneItemStack::fromMinecraft(result)};
-        server.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
+        auto event = EndstoneEventFactory::call<endstone::BlockCookEvent>(
+            endstone::core::EndstoneBlock::at(region, position_),
+            endstone::core::EndstoneItemStack::fromMinecraft(source),
+            endstone::core::EndstoneItemStack::fromMinecraft(result));
+        if (event->isCancelled()) {
             return;
         }
-        result = endstone::core::EndstoneItemStack::toMinecraft(event.getResult());
+        result = endstone::core::EndstoneItemStack::toMinecraft(event->getResult());
         // Endstone end
 
         region.getLevel().getSpawner().spawnItem(region, result, nullptr, Vec3(position_) + 0.5, 10);

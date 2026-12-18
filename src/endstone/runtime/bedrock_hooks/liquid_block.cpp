@@ -14,11 +14,14 @@
 #include "endstone/core/block/block.h"
 #include "endstone/core/block/block_data.h"
 #include "endstone/core/block/block_state.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/event/block/block_form_event.h"
 #include "endstone/event/block/block_from_to_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockPos const &changed_neighbor) const
 {
@@ -52,14 +55,14 @@ void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockP
     const auto &server = endstone::core::EndstoneServer::getInstance();
     if (server.getEndstonePluginManager().isEventRegistered<endstone::BlockFormEvent>() &&
         !region.isInstaticking(pos)) {
-        endstone::BlockFormEvent event{endstone::core::EndstoneBlock::at(region, pos),
-                                       std::make_shared<endstone::core::EndstoneBlockState>(
-                                           region.getDimension().getEndstoneDimension(), pos, *placed)};
-        server.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
+        auto event = EndstoneEventFactory::call<endstone::BlockFormEvent>(
+            endstone::core::EndstoneBlock::at(region, pos),
+            std::make_shared<endstone::core::EndstoneBlockState>(region.getDimension().getEndstoneDimension(), pos,
+                                                                 *placed));
+        if (event->isCancelled()) {
             return;
         }
-        const auto data = event.getNewState()->getData();
+        const auto data = event->getNewState()->getData();
         placed = &static_cast<const endstone::core::EndstoneBlockData &>(*data).getHandle();
     }
     // Endstone ends
@@ -77,10 +80,10 @@ void LiquidBlock::_trySpreadTo(BlockSource &region, BlockPos const &pos, int nei
         const auto &server = endstone::core::EndstoneServer::getInstance();
         if (server.getEndstonePluginManager().isEventRegistered<endstone::BlockFromToEvent>() &&
             _canSpreadTo(region, pos, flow_from_pos, flow_from_direction)) {
-            endstone::BlockFromToEvent event(endstone::core::EndstoneBlock::at(region, flow_from_pos),
-                                             endstone::core::EndstoneBlock::at(region, pos));
-            server.getPluginManager().callEvent(event);
-            if (event.isCancelled()) {
+            auto event = EndstoneEventFactory::call<endstone::BlockFromToEvent>(
+                endstone::core::EndstoneBlock::at(region, flow_from_pos),
+                endstone::core::EndstoneBlock::at(region, pos));
+            if (event->isCancelled()) {
                 return;
             }
         }

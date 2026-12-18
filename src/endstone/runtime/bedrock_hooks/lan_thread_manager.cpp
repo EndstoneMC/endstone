@@ -22,11 +22,14 @@
 
 #include "bedrock/core/utility/binary_stream.h"
 #include "bedrock/network/nethernet_server_locator.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/server.h"
 #include "endstone/core/util/socket_address.h"
 #include "endstone/event/server/server_list_ping_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 namespace {
 constexpr std::size_t MAX_APPLICATION_DATA_LENGTH = 1148;
@@ -94,22 +97,21 @@ void NetherNet::LanThreadManager::SendLanBroadcastResponse(const webrtc::SocketA
 
     auto &server = endstone::core::EndstoneServer::getInstance();
     const auto game_mode = endstone::core::EndstoneGameMode::fromMinecraft(server_data.game_type);
-    endstone::ServerListPingEvent event(
+    auto event = EndstoneEventFactory::call<endstone::ServerListPingEvent>(
         endstone::core::EndstoneSocketAddress::fromWebRtcSocketAddress(destination), server_data.server_name,
         server_data.protocol_version, server_data.getAppVersion(), server_data.num_players, server_data.max_num_players,
         from.toString(), server_data.level_name, game_mode, 0);
-    server.getPluginManager().callEvent(event);
-    if (event.isCancelled()) {
+    if (event->isCancelled()) {
         return;
     }
 
-    server_data.server_name = event.getMotd();
-    server_data.setAppVersion(event.getMinecraftVersionNetwork());
-    server_data.level_name = event.getLevelName();
-    server_data.num_players = event.getNumPlayers();
-    server_data.max_num_players = event.getMaxPlayers();
-    if (event.getGameMode() != game_mode) {
-        server_data.game_type = endstone::core::EndstoneGameMode::toMinecraft(event.getGameMode());
+    server_data.server_name = event->getMotd();
+    server_data.setAppVersion(event->getMinecraftVersionNetwork());
+    server_data.level_name = event->getLevelName();
+    server_data.num_players = event->getNumPlayers();
+    server_data.max_num_players = event->getMaxPlayers();
+    if (event->getGameMode() != game_mode) {
+        server_data.game_type = endstone::core::EndstoneGameMode::toMinecraft(event->getGameMode());
     }
 
     BinaryStream output;

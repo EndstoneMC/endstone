@@ -18,12 +18,15 @@
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "bedrock/world/level/portal_forcer.h"
 #include "endstone/core/actor/actor.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/level/dimension.h"
 #include "endstone/core/level/location.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/event/player/player_portal_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void ServerPlayer::changeDimension(DimensionType to_id)
 {
@@ -32,7 +35,6 @@ void ServerPlayer::changeDimension(DimensionType to_id)
         return;
     }
 
-    auto &server = endstone::core::EndstoneServer::getInstance();
     const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
     ChangeDimensionRequest request(getDimensionId(), to_id, getPosition(), Vec3::ZERO, true, false,
                                    DimensionChangeSource::Portal);
@@ -49,13 +51,12 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     const auto from_location =
         endstone::core::EndstoneLocation::toEndstone(request.from_location, request.from_dimension_id);
     const auto to_location = endstone::core::EndstoneLocation::toEndstone(search_start, request.to_dimension_id);
-    endstone::PlayerPortalEvent e(player, from_location, to_location);
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled() || !e.getTo().isDimensionLoaded() || !isAlive()) {
+    auto e = EndstoneEventFactory::call<endstone::PlayerPortalEvent>(player, from_location, to_location);
+    if (e->isCancelled() || !e->getTo().isDimensionLoaded() || !isAlive()) {
         return;
     }
 
-    const auto &to = e.getTo();
+    const auto &to = e->getTo();
     if (to == to_location) {
         ENDSTONE_HOOK_CALL_ORIGINAL(&ServerPlayer::changeDimension, this, to_id);
         return;

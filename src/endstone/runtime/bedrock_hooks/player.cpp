@@ -21,6 +21,7 @@
 #include "bedrock/world/level/block/bed_block.h"
 #include "endstone/core/actor/item.h"
 #include "endstone/core/block/block.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
@@ -31,6 +32,8 @@
 #include "endstone/event/player/player_pickup_item_event.h"
 #include "endstone/event/player/player_teleport_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void Player::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int entity_type, bool keep_velocity)
 {
@@ -45,29 +48,26 @@ void Player::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int
         return;
     }
 
-    const auto &server = endstone::core::EndstoneServer::getInstance();
     const endstone::Location to{player->getDimension(), pos.x, pos.y, pos.z, getRotation().x, getRotation().y};
-    endstone::PlayerTeleportEvent e{player, player->getLocation(), to};
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<endstone::PlayerTeleportEvent>(player, player->getLocation(), to);
+    if (e->isCancelled()) {
         return;
     }
 
-    auto final_pos = Vec3(e.getTo().getX(), e.getTo().getY(), e.getTo().getZ());
+    auto final_pos = Vec3(e->getTo().getX(), e->getTo().getY(), e->getTo().getZ());
     ENDSTONE_HOOK_CALL_ORIGINAL(&Player::teleportTo, this, final_pos, should_stop_riding, cause, entity_type,
                                 keep_velocity);
 }
 
 void Player::completeUsingItem()
 {
-    const auto &server = endstone::core::EndstoneServer::getInstance();
     const auto item = endstone::core::EndstoneItemStack::fromMinecraft(item_in_use_.getItemInUse());
     const auto hand = inventory_->getSelectedSlot().container_id == CONTAINER_ID_INVENTORY
                         ? endstone::EquipmentSlot::Hand
                         : endstone::EquipmentSlot::OffHand;
-    endstone::PlayerItemConsumeEvent e{getEndstoneActor<endstone::core::EndstonePlayer>(), std::move(item), hand};
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<endstone::PlayerItemConsumeEvent>(
+        getEndstoneActor<endstone::core::EndstonePlayer>(), std::move(item), hand);
+    if (e->isCancelled()) {
         setStatusFlag(ActorFlags::USINGITEM, false);
         item_in_use_.clearItemInUse(getEntity());
         return;
@@ -78,13 +78,11 @@ void Player::completeUsingItem()
 
 bool Player::drop(const ItemStack &item, bool randomly)
 {
-    const auto &server = endstone::core::EndstoneServer::getInstance();
     const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
     if (isAlive() && isPlayerInitialized()) {
         const auto drop = endstone::core::EndstoneItemStack::fromMinecraft(item);
-        endstone::PlayerDropItemEvent e(player, drop);
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::PlayerDropItemEvent>(player, drop);
+        if (e->isCancelled()) {
             return false;
         }
     }
@@ -99,12 +97,10 @@ bool Player::take(Actor &actor, int unknown, int favored_slot)
 
     // TODO(refactor): replace with SAPI's ActorBeforeAcquireItemEvent?
     if (actor.hasCategory(ActorCategory::Item)) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
         const auto item = actor.getEndstoneActor<endstone::core::EndstoneItem>();
-        endstone::PlayerPickupItemEvent e(player, item);
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::PlayerPickupItemEvent>(player, item);
+        if (e->isCancelled()) {
             return false;
         }
     }
@@ -156,13 +152,11 @@ BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool se
 {
     auto bed_result = getBedResult(bed_block_pos);
     if (bed_result == BedSleepingResult::OK) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
         const auto block = endstone::core::EndstoneBlock::at(getDimensionBlockSource(), bed_block_pos);
 
-        endstone::PlayerBedEnterEvent e(player, block);
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::PlayerBedEnterEvent>(player, block);
+        if (e->isCancelled()) {
             return BedSleepingResult::OTHER_PROBLEM;
         }
     }
@@ -173,7 +167,6 @@ BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool se
 void Player::stopSleepInBed(bool forceful_wake_up, bool update_level_list)
 {
     if (isSleeping()) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
         const auto bed_position_id = static_cast<SynchedActorData::ID>(ActorDataIDs::BED_POSITION);
         BlockPos bed_position;
@@ -186,8 +179,7 @@ void Player::stopSleepInBed(bool forceful_wake_up, bool update_level_list)
         }
         const auto block = endstone::core::EndstoneBlock::at(getDimensionBlockSource(), bed_position);
 
-        endstone::PlayerBedLeaveEvent e(player, block);
-        server.getPluginManager().callEvent(e);
+        EndstoneEventFactory::call<endstone::PlayerBedLeaveEvent>(player, block);
     }
 
     ENDSTONE_HOOK_CALL_ORIGINAL(&Player::stopSleepInBed, this, forceful_wake_up, update_level_list);

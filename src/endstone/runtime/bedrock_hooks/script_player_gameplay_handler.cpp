@@ -26,6 +26,7 @@
 #include "endstone/color_format.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/damage/damage_source.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/json.h"
@@ -43,6 +44,8 @@
 #include "endstone/event/player/player_respawn_event.h"
 #include "endstone/runtime/vtable_hook.h"
 
+using endstone::core::EndstoneEventFactory;
+
 namespace {
 bool handleEvent(const PlayerDamageEvent &event)
 {
@@ -58,11 +61,10 @@ bool handleEvent(const PlayerDamageEvent &event)
             auto death_cause_message = event.damage_source->getDeathMessage(player->getName(), player);
             endstone::Message death_message =
                 endstone::Translatable(death_cause_message.first, death_cause_message.second);
-            endstone::PlayerDeathEvent e{endstone_player,
-                                         std::make_shared<endstone::core::EndstoneDamageSource>(*event.damage_source),
-                                         death_message};
-            server.getPluginManager().callEvent(e);
-            death_message = e.getDeathMessage().value_or("");
+            auto e = EndstoneEventFactory::call<endstone::PlayerDeathEvent>(
+                endstone_player, std::make_shared<endstone::core::EndstoneDamageSource>(*event.damage_source),
+                death_message);
+            death_message = e->getDeathMessage().value_or("");
 
             // Send death info
             // TODO(refactor): use ActorDamageSource::setDeathMessageOverride
@@ -91,10 +93,9 @@ bool handleEvent(const PlayerDisconnectEvent &event)
         if (endstone_player->isOnline()) {
             endstone::Message quit_message = endstone::Translatable{
                 endstone::ColorFormat::Yellow + "%multiplayer.player.left", {endstone_player->getName()}};
-            endstone::PlayerQuitEvent e{endstone_player, quit_message};
-            server.getPluginManager().callEvent(e);
+            auto e = EndstoneEventFactory::call<endstone::PlayerQuitEvent>(endstone_player, quit_message);
 
-            quit_message = e.getQuitMessage().value_or("");
+            quit_message = e->getQuitMessage().value_or("");
             if (server.isServerTextEnabled(ServerTextEvent::PlayerConnection) &&
                 (!std::holds_alternative<std::string>(quit_message) || !std::get<std::string>(quit_message).empty())) {
                 server.broadcastMessage(quit_message);
@@ -124,9 +125,8 @@ bool handleEvent(const PlayerFormCloseEvent &event)
 bool handleEvent(const ::PlayerRespawnEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
-        endstone::PlayerRespawnEvent e{player->getEndstoneActor<endstone::core::EndstonePlayer>()};
-        server.getPluginManager().callEvent(e);
+        EndstoneEventFactory::call<endstone::PlayerRespawnEvent>(
+            player->getEndstoneActor<endstone::core::EndstonePlayer>());
     }
     return true;
 }
@@ -135,12 +135,10 @@ bool handleEvent(const PlayerDimensionChangeAfterEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
         const auto &server = endstone::core::EndstoneServer::getInstance();
-        endstone::PlayerDimensionChangeEvent e{
+        EndstoneEventFactory::call<endstone::PlayerDimensionChangeEvent>(
             player->getEndstoneActor<endstone::core::EndstonePlayer>(),
             server.getEndstoneLevel()->getDimension(event.from_dimension.value).value(),
-            server.getEndstoneLevel()->getDimension(event.to_dimension.value).value(),
-        };
-        server.getPluginManager().callEvent(e);
+            server.getEndstoneLevel()->getDimension(event.to_dimension.value).value());
     }
     return true;
 }
@@ -148,27 +146,22 @@ bool handleEvent(const PlayerDimensionChangeAfterEvent &event)
 bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
         const auto block = endstone::core::EndstoneBlock::at(block_source, BlockPos(event.block_location));
         std::optional<endstone::ItemStack> item_stack;
         if (!event.item.isNull()) {
             item_stack = endstone::core::EndstoneItemStack::fromMinecraft(event.item);
         }
-        endstone::PlayerInteractEvent e{
+        auto e = EndstoneEventFactory::call<endstone::PlayerInteractEvent>(
             player->getEndstoneActor<endstone::core::EndstonePlayer>(),
-            endstone::PlayerInteractEvent::Action::RightClickBlock,
-            std::move(item_stack),
-            block,
+            endstone::PlayerInteractEvent::Action::RightClickBlock, std::move(item_stack), block,
             static_cast<endstone::BlockFace>(event.block_face),
             endstone::Vector{
                 event.face_location.x - event.block_location.x,
                 event.face_location.y - event.block_location.y,
                 event.face_location.z - event.block_location.z,
-            },
-        };
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+            });
+        if (e->isCancelled()) {
             return false;
         }
     }
@@ -181,11 +174,9 @@ bool handleEvent(const PlayerInteractWithEntityBeforeEvent &event)
     const auto *target = WeakEntityRef(event.target_entity).tryUnwrap<::Actor>();
 
     if (player && target) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
-        endstone::PlayerInteractActorEvent e{player->getEndstoneActor<endstone::core::EndstonePlayer>(),
-                                             target->getEndstoneActor()};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::PlayerInteractActorEvent>(
+            player->getEndstoneActor<endstone::core::EndstonePlayer>(), target->getEndstoneActor());
+        if (e->isCancelled()) {
             return false;
         }
     }
@@ -196,10 +187,10 @@ bool handleEvent(::PlayerGameModeChangeEvent &event)
 {
     if (auto *player = event.player.tryUnwrap<::Player>(); player) {
         const auto &server = endstone::core::EndstoneServer::getInstance();
-        endstone::PlayerGameModeChangeEvent e{player->getEndstoneActor<endstone::core::EndstonePlayer>(),
-                                              endstone::core::EndstoneGameMode::fromMinecraft(event.to_game_mode)};
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+        auto e = EndstoneEventFactory::call<endstone::PlayerGameModeChangeEvent>(
+            player->getEndstoneActor<endstone::core::EndstonePlayer>(),
+            endstone::core::EndstoneGameMode::fromMinecraft(event.to_game_mode));
+        if (e->isCancelled()) {
             const auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::UpdatePlayerGameType);
             const auto pk = std::static_pointer_cast<UpdatePlayerGameTypePacket>(packet);
             pk->payload.player_game_type = event.from_game_mode;

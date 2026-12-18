@@ -16,27 +16,24 @@
 
 #include <iostream>
 
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/event/player/player_interact_event.h"
 #include "endstone/runtime/vtable_hook.h"
 
+using endstone::core::EndstoneEventFactory;
+
 bool handleEvent(ItemUseEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.actor).tryUnwrap<::Player>(); player) {
-        const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto item = ItemStack(event.item_instance);
-        endstone::PlayerInteractEvent e{
+        auto e = EndstoneEventFactory::call<endstone::PlayerInteractEvent>(
             player->getEndstoneActor<endstone::core::EndstonePlayer>(),
             endstone::PlayerInteractEvent::Action::RightClickAir,
-            endstone::core::EndstoneItemStack::fromMinecraft(item),
-            nullptr,
-            endstone::BlockFace::South,
-            std::nullopt,
-        };
-        server.getPluginManager().callEvent(e);
-        if (e.isCancelled()) {
+            endstone::core::EndstoneItemStack::fromMinecraft(item), nullptr, endstone::BlockFace::South, std::nullopt);
+        if (e->isCancelled()) {
             return false;
         }
     }

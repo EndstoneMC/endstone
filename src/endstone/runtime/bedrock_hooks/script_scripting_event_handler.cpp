@@ -18,10 +18,13 @@
 #include "bedrock/world/events/event_variant.h"
 #include "bedrock/world/events/scripting_events.h"
 #include "endstone/core/command/console_command_sender.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/event/server/script_message_event.h"
 #include "endstone/runtime/vtable_hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 namespace {
 bool handleEvent(const ScriptCommandMessageEvent &event)
@@ -35,9 +38,8 @@ bool handleEvent(const ScriptCommandMessageEvent &event)
     }
     // TODO(command): add support for BlockCommandSender
 
-    endstone::ScriptMessageEvent e{event.message_id, event.message_value, sender};
-    server.getPluginManager().callEvent(e);
-    return !e.isCancelled();
+    auto e = EndstoneEventFactory::call<endstone::ScriptMessageEvent>(event.message_id, event.message_value, sender);
+    return !e->isCancelled();
 }
 
 }  // namespace

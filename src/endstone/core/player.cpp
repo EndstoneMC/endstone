@@ -44,6 +44,7 @@
 #include "bedrock/world/level/level.h"
 #include "endstone/color_format.h"
 #include "endstone/core/base64.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/form/form_codec.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_stack.h"
@@ -823,9 +824,8 @@ void EndstonePlayer::doFirstSpawn()
 
     const auto &server = static_cast<EndstoneServer &>(getServer());
     Message join_message = Translatable(ColorFormat::Yellow + "%multiplayer.player.joined", {getName()});
-    PlayerJoinEvent e{*this, join_message};
-    server.getPluginManager().callEvent(e);
-    join_message = e.getJoinMessage().value_or("");
+    auto e = EndstoneEventFactory::call<PlayerJoinEvent>(*this, join_message);
+    join_message = e->getJoinMessage().value_or("");
     if (server.isServerTextEnabled(ServerTextEvent::PlayerConnection) &&
         (!std::holds_alternative<std::string>(join_message) || !std::get<std::string>(join_message).empty())) {
         server.broadcastMessage(join_message);

@@ -44,7 +44,8 @@ paths:
 ## Inside a detour
 
 - Carry hook context in a field of `EndstoneActorComponent`, or of `EndstoneServerPlayerComponent` for player-only state, or in the hook file's anonymous namespace beside its only user. Both are attached with the actor's Endstone wrapper: take the wrapper before reading one with `getComponent`. Name every entt component Endstone defines with the `Endstone` prefix.
-- Build an event after `server.getEndstonePluginManager().isEventRegistered<EventType>()` returns true, and otherwise call the original at once. Place the check before building the event (handle lookups, `Block` allocations, address formatting) and after any work the hook needs regardless (patching an outbound packet, refreshing a cached value). Construct the event on the stack and dispatch it with `server.getPluginManager().callEvent(event)`, `server` being `endstone::core::EndstoneServer::getInstance()`.
+- Build an event after `server.getEndstonePluginManager().isEventRegistered<EventType>()` returns true, `server` being `endstone::core::EndstoneServer::getInstance()`, and otherwise call the original at once. Place the check before building the event (handle lookups, `Block` allocations, address formatting) and after any work the hook needs regardless (patching an outbound packet, refreshing a cached value).
+- Construct and dispatch the event with `EndstoneEventFactory::call<EventType>(args...)`, named through `using endstone::core::EndstoneEventFactory;`, which builds it on the heap, fires it and returns its handle.
 - Fire where Paper fires, after BDS validates and before it mutates, so a cancel prevents the effect. For an interaction, wrap its callback and fire when it runs.
 - Fire once per action the server accepts, on the transition of a held flag. Return the state after BDS's checks from the getters.
 - After the event returns, handle a cancel, re-read every field a listener can change and build the BDS request from the event.

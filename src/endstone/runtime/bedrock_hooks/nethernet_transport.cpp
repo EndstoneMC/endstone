@@ -30,12 +30,15 @@
 
 #include "bedrock/deps/nethernet/simple_network_interface_impl.h"
 #include "bedrock/shared_constants.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/network/http_signaling_server.h"
 #include "endstone/core/network/stun_client.h"
 #include "endstone/core/server.h"
 #include "endstone/event/server/server_list_ping_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 namespace {
 
@@ -104,23 +107,22 @@ NetherNet::INetherNetTransportInterface *NetherNet::TransportFactoryImpl::create
             if (!ping) {
                 return "";
             }
-            endstone::ServerListPingEvent event(
+            auto event = EndstoneEventFactory::call<endstone::ServerListPingEvent>(
                 endstone::SocketAddress{request.remote_address, 0}, ping->motd, server.getProtocolVersion(),
                 std::format("{}.{}.{}", SharedConstants::MajorVersion, SharedConstants::MinorVersion,
                             SharedConstants::PatchVersion),
                 ping->num_players, ping->max_players, "", ping->level_name, ping->game_mode, 0);
-            server.getPluginManager().callEvent(event);
-            if (event.isCancelled()) {
+            if (event->isCancelled()) {
                 return std::nullopt;
             }
             return nlohmann::ordered_json{
-                {"name", event.getMotd()},
-                {"protocol", event.getNetworkProtocolVersion()},
-                {"version", event.getMinecraftVersionNetwork()},
-                {"level", event.getLevelName()},
-                {"players", event.getNumPlayers()},
-                {"maxPlayers", event.getMaxPlayers()},
-                {"gameType", std::to_underlying(endstone::core::EndstoneGameMode::toMinecraft(event.getGameMode()))},
+                {"name", event->getMotd()},
+                {"protocol", event->getNetworkProtocolVersion()},
+                {"version", event->getMinecraftVersionNetwork()},
+                {"level", event->getLevelName()},
+                {"players", event->getNumPlayers()},
+                {"maxPlayers", event->getMaxPlayers()},
+                {"gameType", std::to_underlying(endstone::core::EndstoneGameMode::toMinecraft(event->getGameMode()))},
             }
                 .dump();
         });

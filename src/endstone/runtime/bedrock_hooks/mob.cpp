@@ -22,10 +22,12 @@
 #include "endstone/actor/mob.h"
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/damage/damage_source.h"
-#include "endstone/core/server.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_knockback_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void Mob::knockback(Actor *source, float damage, float dx, float dz, const KnockbackParameters &parameters)
 {
@@ -34,17 +36,15 @@ void Mob::knockback(Actor *source, float damage, float dx, float dz, const Knock
     const auto after = getPosDelta();
     auto diff = after - before;
 
-    const auto &server = endstone::core::EndstoneServer::getInstance();
     endstone::Nullable<endstone::core::EndstoneActor> source_actor;
     if (source != nullptr) {
         source_actor = source->getEndstoneActor();
     }
-    endstone::ActorKnockbackEvent e{
-        getEndstoneActor<endstone::core::EndstoneMob>(), source_actor, {diff.x, diff.y, diff.z}};
-    server.getPluginManager().callEvent(e);
+    auto e = EndstoneEventFactory::call<endstone::ActorKnockbackEvent>(
+        getEndstoneActor<endstone::core::EndstoneMob>(), source_actor, endstone::Vector{diff.x, diff.y, diff.z});
 
-    const auto knockback = e.getKnockback();
-    diff = e.isCancelled() ? Vec3::ZERO : Vec3{knockback.getX(), knockback.getY(), knockback.getZ()};
+    const auto knockback = e->getKnockback();
+    diff = e->isCancelled() ? Vec3::ZERO : Vec3{knockback.getX(), knockback.getY(), knockback.getZ()};
     setPosDelta(before + diff);
 }
 

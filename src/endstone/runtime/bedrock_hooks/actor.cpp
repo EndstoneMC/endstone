@@ -19,32 +19,30 @@
 #include "bedrock/world/actor/player/player.h"
 #include "endstone/core/actor/actor.h"
 #include "endstone/core/actor/mob.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
-#include "endstone/core/server.h"
 #include "endstone/event/actor/actor_remove_event.h"
 #include "endstone/event/actor/actor_teleport_event.h"
 #include "endstone/runtime/hook.h"
 
 using endstone::core::EndstoneActor;
 using endstone::core::EndstoneActorComponent;
+using endstone::core::EndstoneEventFactory;
 using endstone::core::EndstoneMob;
 using endstone::core::EndstonePlayer;
-using endstone::core::EndstoneServer;
 
 void Actor::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int entity_type, bool keep_velocity)
 {
     Vec3 position = pos;
     if (!isPlayer()) {
-        auto &server = EndstoneServer::getInstance();
         const auto actor = getEndstoneActor();
         endstone::Location to{actor->getDimension(), pos.x, pos.y, pos.z, getRotation().x, getRotation().y};
-        endstone::ActorTeleportEvent e{actor, actor->getLocation(), to};
-        server.getPluginManager().callEvent(e);
+        auto e = EndstoneEventFactory::call<endstone::ActorTeleportEvent>(actor, actor->getLocation(), to);
 
-        if (e.isCancelled()) {
+        if (e->isCancelled()) {
             return;
         }
-        position = {e.getTo().getX(), e.getTo().getY(), e.getTo().getZ()};
+        position = {e->getTo().getX(), e->getTo().getY(), e->getTo().getZ()};
     }
     ENDSTONE_HOOK_CALL_ORIGINAL(&Actor::teleportTo, this, position, should_stop_riding, cause, entity_type,
                                 keep_velocity);

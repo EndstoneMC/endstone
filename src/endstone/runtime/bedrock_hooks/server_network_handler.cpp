@@ -27,6 +27,7 @@
 #include "bedrock/network/packet/disconnect_packet.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/shared_constants.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
 #include "endstone/core/proxy/endgate.h"
 #include "endstone/core/server.h"
@@ -34,6 +35,8 @@
 #include "endstone/event/player/player_kick_event.h"
 #include "endstone/event/player/player_login_event.h"
 #include "endstone/runtime/hook.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void ServerNetworkHandler::disconnectClientWithMessage(const NetworkIdentifier &id, const SubClientId sub_id,
                                                        const Connection::DisconnectFailReason reason,
@@ -50,13 +53,12 @@ void ServerNetworkHandler::disconnectClientWithMessage(const NetworkIdentifier &
         }
         else {
             auto kick_message = getI18n().get(message, nullptr);
-            endstone::PlayerKickEvent e{endstone_player, kick_message};
-            server.getPluginManager().callEvent(e);
-            if (e.isCancelled()) {
+            auto e = EndstoneEventFactory::call<endstone::PlayerKickEvent>(endstone_player, kick_message);
+            if (e->isCancelled()) {
                 return;
             }
-            if (e.getReason() != disconnect_message) {
-                disconnect_message = e.getReason();
+            if (e->getReason() != disconnect_message) {
+                disconnect_message = e->getReason();
             }
         }
     }
@@ -86,11 +88,10 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
     }
     endstone_player->initFromConnectionRequest(connection_request);
 
-    endstone::PlayerLoginEvent e{endstone_player};
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    auto e = EndstoneEventFactory::call<endstone::PlayerLoginEvent>(endstone_player);
+    if (e->isCancelled()) {
         const auto identifier = server_player.getPersistentComponent<UserEntityIdentifierComponent>();
-        disconnect(identifier->getNetworkId(), identifier->getSubClientId(), e.getKickMessage());
+        disconnect(identifier->getNetworkId(), identifier->getSubClientId(), e->getKickMessage());
     }
     return new_player;
 }

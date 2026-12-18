@@ -15,6 +15,7 @@
 #include "bedrock/scripting/event_handlers/script_server_network_event_handler.h"
 
 #include <format>
+#include <memory>
 
 #include "bedrock/network/packet/text_packet.h"
 #include "endstone/core/player.h"
@@ -61,20 +62,20 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
     // call endstone's chat event before the script api
     const auto original_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
     const auto original_message = event.message;
-    endstone::PlayerChatEvent e{original_player, event.message, recipients};
-    auto original_format = e.getFormat();
+    auto e = std::make_shared<endstone::PlayerChatEvent>(original_player, event.message, recipients);
+    auto original_format = e->getFormat();
 
-    server.getPluginManager().callEvent(e);
-    if (e.isCancelled()) {
+    server.getPluginManager().callEvent(*e);
+    if (e->isCancelled()) {
         return CANCEL;
     }
 
     // check if the format is valid
     std::string message;
     try {
-        const auto name = e.getPlayer()->getName();
-        const auto content = e.getMessage();
-        message = std::vformat(e.getFormat(), std::make_format_args(name, content));
+        const auto name = e->getPlayer()->getName();
+        const auto content = e->getMessage();
+        message = std::vformat(e->getFormat(), std::make_format_args(name, content));
     }
     catch (const std::exception & /*e*/) {
         server.getLogger().error("Invalid format string encountered in PlayerChatEvent.");
@@ -82,15 +83,15 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
     }
 
     // call scripting api chat events
-    event.message = e.getMessage();
+    event.message = e->getMessage();
     auto result = original();
     if (result.return_value != CoordinatorResult::Continue) {
         return result;
     }
 
     // Format has been changed, send formatted messages as raw and cancel the original event to avoid double sending
-    if (e.getFormat() != original_format) {
-        for (const auto &recipient : e.getRecipients()) {
+    if (e->getFormat() != original_format) {
+        for (const auto &recipient : e->getRecipients()) {
             recipient->sendMessage(message);
         }
         server.getLogger().info(message);
@@ -98,9 +99,9 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
     }
 
     // Message or sender has been changed, send new text messages and cancel the original event to avoid double sending
-    if (e.getMessage() != original_message || e.getPlayer() != original_player) {
-        player = &static_cast<endstone::core::EndstonePlayer &>(*e.getPlayer()).getHandle();
-        for (const auto &recipient : e.getRecipients()) {
+    if (e->getMessage() != original_message || e->getPlayer() != original_player) {
+        player = &static_cast<endstone::core::EndstonePlayer &>(*e->getPlayer()).getHandle();
+        for (const auto &recipient : e->getRecipients()) {
             auto *recipient_handle = static_cast<endstone::core::EndstonePlayer &>(*recipient).tryGetHandle();
             if (!recipient_handle) {
                 continue;
@@ -110,7 +111,7 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
             pk.payload = {
                 .xuid = player->getXuid(),
                 .platform_id = player->getPlatformOnlineId(),
-                .body = TextPacketPayload::AuthorAndMessage{TextPacketType::Chat, player->getName(), e.getMessage()}};
+                .body = TextPacketPayload::AuthorAndMessage{TextPacketType::Chat, player->getName(), e->getMessage()}};
             recipient_handle->sendNetworkPacket(*packet);
         }
         server.getLogger().info(message);

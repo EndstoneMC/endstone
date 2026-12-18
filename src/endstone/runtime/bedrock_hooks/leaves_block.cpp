@@ -8,8 +8,11 @@
 #include "bedrock/world/phys/aabb.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/block/block_type.h"
+#include "endstone/core/event/event_factory.h"
 #include "endstone/core/server.h"
 #include "endstone/event/block/leaves_decay_event.h"
+
+using endstone::core::EndstoneEventFactory;
 
 void LeavesBlock::randomTick(BlockEvents::BlockRandomTickEvent &event_data) const
 {
@@ -95,9 +98,8 @@ void LeavesBlock::_die(BlockSource &region, const BlockPos &pos) /*const*/
 {
     // Endstone begins
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    endstone::LeavesDecayEvent event(endstone::core::EndstoneBlock::at(region, pos));
-    server.getPluginManager().callEvent(event);
-    if (event.isCancelled()) {
+    auto event = EndstoneEventFactory::call<endstone::LeavesDecayEvent>(endstone::core::EndstoneBlock::at(region, pos));
+    if (event->isCancelled()) {
         return;
     }
     // Endstone ends
