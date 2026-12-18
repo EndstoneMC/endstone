@@ -5969,6 +5969,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li>Fixed a <code>Task</code> from <code>Scheduler.get_pending_tasks()</code> reading freed memory once the task had run.</li>
 <li>Fixed a block or block state kept by a plugin reading freed memory once its dimension unloaded.</li>
+<li>Fixed the server crashing on a broadcast after a plugin kept a <code>Player</code> past their quit.</li>
 <li>Fixed <code>PlayerQuitEvent</code> firing for a player who left before <code>PlayerJoinEvent</code>.</li>
 <li>Fixed <code>Player.scoreboard</code> returning the main scoreboard during <code>PlayerQuitEvent</code> for a player given their own.</li>
 </ul>

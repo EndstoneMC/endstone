@@ -11,6 +11,7 @@
 
 
 * `#include <filesystem>`
+* `#include <memory>`
 * `#include <regex>`
 * `#include <string>`
 * `#include <vector>`
