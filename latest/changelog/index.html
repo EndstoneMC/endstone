@@ -5968,7 +5968,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fixed a <code>Task</code> from <code>Scheduler.get_pending_tasks()</code> reading freed memory once the task had run.</li>
+<li>Fixed a block or block state kept by a plugin reading freed memory once its dimension unloaded.</li>
 <li>Fixed <code>PlayerQuitEvent</code> firing for a player who left before <code>PlayerJoinEvent</code>.</li>
+<li>Fixed <code>Player.scoreboard</code> returning the main scoreboard during <code>PlayerQuitEvent</code> for a player given their own.</li>
 </ul>
 <h2 id="01118-2026-12-16"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.17...v0.11.18">0.11.18</a> - 2026-12-16<a class="headerlink" href="#01118-2026-12-16" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
