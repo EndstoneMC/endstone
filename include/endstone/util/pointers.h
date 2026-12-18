@@ -36,10 +36,7 @@ public:
     using element_type = T;
 
     NotNull() = delete;
-    NotNull(std::shared_ptr<T> ptr) : ptr_(std::move(ptr))
-    {
-        Preconditions::checkArgument(ptr_ != nullptr, "pointer must not be null.");
-    }
+    NotNull(std::shared_ptr<T> ptr) : ptr_(std::move(ptr)) {}
 
     /**
      * Shares ownership of an Object already owned by a std::shared_ptr.
@@ -77,8 +74,13 @@ public:
     explicit NotNull(const Nullable<T> &other);
 
     const pointer_type &get() const noexcept { return ptr_; }
-    T *operator->() const noexcept { return ptr_.get(); }
-    T &operator*() const noexcept { return *get(); }
+    T *operator->() const
+    {
+        Preconditions::checkState(ptr_ != nullptr, "NotNull holds no value.");
+        return ptr_.get();
+    }
+
+    T &operator*() const { return *operator->(); }
 
     /** @internal Statically downcasts to a related type, keeping the shared ownership. */
     template <class U>
@@ -150,8 +152,13 @@ public:
     }
 
     const pointer_type &get() const noexcept { return ptr_; }
-    T *operator->() const noexcept { return ptr_.get(); }
-    T &operator*() const noexcept { return *get(); }
+    T *operator->() const
+    {
+        Preconditions::checkState(ptr_ != nullptr, "Nullable holds no value.");
+        return ptr_.get();
+    }
+
+    T &operator*() const { return *operator->(); }
     explicit operator bool() const noexcept { return ptr_ != nullptr; }
 
     /** @internal Statically downcasts to a related type, keeping the shared ownership. */

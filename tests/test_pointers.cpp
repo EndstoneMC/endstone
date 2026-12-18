@@ -102,9 +102,9 @@ TEST(NotNullTest, ReferenceConversionRequiresObjectOfConvertibleType)
     static_assert(!std::is_constructible_v<NotNull<Shape>, Square &&>);
 }
 
-TEST(NotNullTest, SharedPtrConstructionRejectsNull)
+TEST(NotNullTest, SharedPtrConstructionAcceptsNull)
 {
-    EXPECT_ANY_THROW(NotNull<Shape>{std::shared_ptr<Shape>{}});
+    EXPECT_NO_THROW(NotNull<Shape>{std::shared_ptr<Shape>{}});
 }
 
 TEST(NotNullTest, ConvertsFromDerivedSharedPtrAndNotNull)
@@ -117,12 +117,12 @@ TEST(NotNullTest, ConvertsFromDerivedSharedPtrAndNotNull)
     EXPECT_EQ(from_notnull.get(), derived);
 }
 
-TEST(NotNullTest, CovariantConstructionRejectsNull)
+TEST(NotNullTest, CovariantConstructionAcceptsNull)
 {
-    EXPECT_THROW(NotNull<Base>{std::shared_ptr<Derived>{}}, std::invalid_argument);
+    EXPECT_NO_THROW(NotNull<Base>{std::shared_ptr<Derived>{}});
 }
 
-TEST(NotNullTest, ConstructionFromNullableSharesItsValueAndRejectsNull)
+TEST(NotNullTest, ConstructionFromNullableSharesItsValueAndAcceptsNull)
 {
     auto ptr = std::make_shared<Base>();
     const Nullable<Base> filled(ptr);
@@ -130,7 +130,7 @@ TEST(NotNullTest, ConstructionFromNullableSharesItsValueAndRejectsNull)
     EXPECT_EQ(handle.get(), ptr);
 
     const Nullable<Base> empty;
-    EXPECT_THROW(NotNull<Base>{empty}, std::invalid_argument);
+    EXPECT_NO_THROW(NotNull<Base>{empty});
 }
 
 TEST(NotNullTest, ConstructionFromNullableIsExplicit)
@@ -495,4 +495,19 @@ TEST(WeakReferenceTest, ConstReferenceGivesConstReference)
     const WeakReference<const Shape> shape = ref;
     EXPECT_EQ(shape.get().get(), square);
     static_assert(!std::is_constructible_v<WeakReference<Shape>, const Square &>);
+}
+
+TEST(NullableTest, EmptyHandleThrowsOnDereference)
+{
+    const Nullable<Shape> empty;
+    EXPECT_THROW(static_cast<void>(empty.operator->()), std::runtime_error);
+    EXPECT_THROW(static_cast<void>(*empty), std::runtime_error);
+}
+
+TEST(NotNullTest, MovedFromHandleThrowsOnDereference)
+{
+    NotNull<Shape> shape = std::make_shared<Square>();
+    const NotNull<Shape> taken = std::move(shape);
+    EXPECT_THROW(static_cast<void>(shape.operator->()), std::runtime_error);
+    EXPECT_NO_THROW(static_cast<void>(taken.operator->()));
 }
