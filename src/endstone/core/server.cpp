@@ -174,7 +174,7 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
         for (const auto &command : plugin->getDescription().getCommands()) {
             if (const auto existing = command_map_->getCommand(command.getName());
                 existing && existing->getName() == command.getName() && existing->asPluginCommand() &&
-                plugin == &existing->asPluginCommand()->getPlugin()) {
+                plugin == existing->asPluginCommand()->getPlugin()) {
                 continue;
             }
             command_map_->registerCommand<PluginCommand>(command, plugin);

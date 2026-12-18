@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+#include "endstone/check.h"
 #include "endstone/command/command.h"
 #include "endstone/command/command_executor.h"
 #include "endstone/plugin/plugin.h"
@@ -30,13 +31,14 @@ namespace endstone {
  */
 class PluginCommand : public Command {
 public:
-    PluginCommand(const Command &command, Plugin &owner) : Command(command), owner_(owner) {}
+    PluginCommand(const Command &command, const NotNull<Plugin> &owner) : Command(command), owner_(owner) {}
 
     bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override
     {
-        if (!owner_.isEnabled()) {
+        const auto plugin = getPlugin();
+        if (!plugin->isEnabled()) {
             sender->sendMessage("Cannot execute command '{}' in plugin {}. Plugin is disabled.", getName(),
-                                getPlugin().getDescription().getFullName());
+                                plugin->getDescription().getFullName());
             return false;
         }
 
@@ -48,9 +50,9 @@ public:
             return getExecutor().onCommand(sender, *this, args);
         }
         catch (std::exception &e) {
-            getPlugin().getLogger().error("Unhandled exception executing command '{}' in plugin {}", getName(),
-                                          owner_.getDescription().getFullName());
-            getPlugin().getLogger().error(e.what());
+            plugin->getLogger().error("Unhandled exception executing command '{}' in plugin {}", getName(),
+                                      plugin->getDescription().getFullName());
+            plugin->getLogger().error(e.what());
             sender->sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
@@ -73,20 +75,26 @@ public:
         if (executor_) {
             return *executor_;
         }
-        return owner_;
+        return *getPlugin();
     }
 
     /**
      * Gets the owner of this PluginCommand
      *
      * @return Plugin that owns this command
+     * @throws std::runtime_error if the plugin that owns this command no longer exists
      */
-    [[maybe_unused]] [[nodiscard]] Plugin &getPlugin() const { return owner_; }
+    [[maybe_unused]] [[nodiscard]] NotNull<Plugin> getPlugin() const
+    {
+        const auto owner = owner_.get();
+        Preconditions::checkState(owner != nullptr, "Plugin no longer present.");
+        return owner.value();
+    }
 
     [[nodiscard]] PluginCommand *asPluginCommand() const override { return const_cast<PluginCommand *>(this); }
 
 private:
-    Plugin &owner_;
+    WeakReference<Plugin> owner_;
     Nullable<CommandExecutor> executor_;
 };
 }  // namespace endstone

@@ -58,8 +58,8 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
 
     py::class_<PermissionAttachment, py::smart_holder>(
         m, "PermissionAttachment", "Holds information about a permission attachment on a Permissible object")
-        .def(py::init<Plugin &, Permissible &>(), py::arg("plugin"), py::arg("permissible"))
-        .def_property_readonly("plugin", &PermissionAttachment::getPlugin, py::return_value_policy::reference,
+        .def(py::init<const NotNull<Plugin> &, Permissible &>(), py::arg("plugin"), py::arg("permissible"))
+        .def_property_readonly("plugin", &PermissionAttachment::getPlugin,
                                "Gets the plugin responsible for this attachment.")
         .def("remove", &PermissionAttachment::remove, "Removes this attachment from its registered Permissible.")
         .def_property_readonly("permissible", &PermissionAttachment::getPermissible, py::return_value_policy::reference,

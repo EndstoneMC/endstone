@@ -21,9 +21,11 @@
 #include <unordered_map>
 #include <utility>
 
+#include "endstone/check.h"
 #include "endstone/object.h"
 #include "endstone/permissions/permissible.h"
 #include "endstone/permissions/permission.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -34,14 +36,23 @@ using PermissionRemovedExecutor = std::function<void(const PermissionAttachment 
  */
 class PermissionAttachment : public Object {
 public:
-    PermissionAttachment(Plugin &plugin, Permissible &permissible) : permissible_(permissible), plugin_(plugin) {}
+    PermissionAttachment(const NotNull<Plugin> &plugin, Permissible &permissible)
+        : permissible_(permissible), plugin_(plugin)
+    {
+    }
 
     /**
      * Gets the plugin responsible for this attachment
      *
      * @return Plugin responsible for this permission attachment
+     * @throws std::runtime_error if the plugin responsible for this attachment no longer exists
      */
-    [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
+    [[nodiscard]] NotNull<Plugin> getPlugin() const
+    {
+        const auto plugin = plugin_.get();
+        Preconditions::checkState(plugin != nullptr, "Plugin no longer present.");
+        return plugin.value();
+    }
 
     /**
      * Sets an executor to be called for when this attachment is removed from a Permissible. May be empty.
@@ -135,7 +146,7 @@ private:
     PermissionRemovedExecutor removed_;
     std::unordered_map<std::string, bool> permissions_;
     Permissible &permissible_;
-    Plugin &plugin_;
+    WeakReference<Plugin> plugin_;
 };
 
 }  // namespace endstone
