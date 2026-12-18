@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_type.h" line="42" column="19"/>
+        <location file="include/endstone/block/block_type.h" line="40" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockType_1afa188d5b8bbfed200a7108a4a003e1b5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &gt;</type>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_type.h" line="50" column="22"/>
+        <location file="include/endstone/block/block_type.h" line="48" column="22"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -86,7 +86,7 @@
         <link refid="classendstone_1_1Registry_1_1Type"/>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/block/block_type.h" line="31" column="1" bodyfile="include/endstone/block/block_type.h" bodystart="31" bodyend="51"/>
+    <location file="include/endstone/block/block_type.h" line="31" column="1" bodyfile="include/endstone/block/block_type.h" bodystart="31" bodyend="49"/>
     <listofallmembers>
       <member refid="classendstone_1_1BlockType_1a2cb69ea07c232f97dba3eac1ad09a9d1" prot="public" virt="non-virtual"><scope>endstone::BlockType</scope><name>Air</name></member>
       <member refid="classendstone_1_1BlockType_1afa188d5b8bbfed200a7108a4a003e1b5" prot="public" virt="pure-virtual"><scope>endstone::BlockType</scope><name>createBlockData</name></member>

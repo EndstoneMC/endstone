@@ -39,9 +39,6 @@ class BlockType : public Registry<BlockType>::Type {
 public:
     static inline const auto Air = BlockTypeId::minecraft("air");
 
-    ENDSTONE_REGISTRY_TYPE(BlockType)
-
-    
     [[nodiscard]] virtual bool hasItemType() const = 0;
 
     [[nodiscard]] virtual NotNull<BlockData> createBlockData() const = 0;

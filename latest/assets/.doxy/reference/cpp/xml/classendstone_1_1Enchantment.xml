@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="28" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="28" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="27" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="27" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a0df8bcef6e28a5701f4d95e2f7194b4a" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="33" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="33" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="32" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="32" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a6c8606bb932aff799d28934823c58f66" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="38" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="38" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="37" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a29e66d7e32991d28bf66ee2d7c7ca9d0" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -66,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="43" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="43" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="42" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a96e6627c33122fd547aac3d09b3ba91d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -82,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="48" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="48" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="47" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1aa02538d6d8c3c9ec11285db5270f8e6c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -98,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="53" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="53" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="52" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="52" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1afa3c02f50bb0ade9d0bd1d3fe22479b0" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -114,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="58" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="58" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="57" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a95bdfebddec825b1da4aa7a12ee266b5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -130,7 +130,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="63" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="63" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="62" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a088fb76b61376d81874f39fbb3502937" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -146,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="68" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="68" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="67" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1aad5781354b94473090030b48f7232d02" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -162,7 +162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="73" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="73" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="72" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a58173c971105a18a9291d06f22536550" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -178,7 +178,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="78" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="78" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="77" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1ab17628112bf4094f7fcc57a51781cc9b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -194,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="83" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="83" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="82" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a19190bda606b9ef6f437011ce701b2fb" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -210,7 +210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="88" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="88" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="87" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1aaa79c88bd13c6aec5c4c99a6e6fc99c0" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -226,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="93" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="93" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="92" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a584c9412d2193638eab121ec31911590" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -242,7 +242,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="98" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="98" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="97" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a5aec8f6a1c67a00d1e623f446074f528" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -258,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="103" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="103" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="102" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1adff7f9acd063725837b1b2631390e1ee" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -274,7 +274,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="108" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="108" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="107" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="107" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a479a501432941c7120c8ee6bf4302b76" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -290,7 +290,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="113" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="113" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="112" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="112" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a1793fb9dc3655c9e5d626235f18ea27f" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -306,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="118" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="118" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="117" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1ab51be569b402d6b0fb0c459573cd57e3" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -322,7 +322,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="123" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="123" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="122" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="122" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1afddf761785ea08061cab310d2129e40d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -338,7 +338,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="128" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="128" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="127" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="127" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a32cdfda4cabde83a4f2e53e5654cb415" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -354,7 +354,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="133" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="133" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="132" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1af00df800e8b7fd7b1ece1a0cff57ff9b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -370,7 +370,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="138" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="138" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="137" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="137" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1aba0bb8140a037673973353793d7225f3" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -386,7 +386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="143" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="143" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="142" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="142" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a13b01d19e9ab9a5b6ecbb8862baae86b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -402,7 +402,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="148" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="148" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="147" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="147" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1af6741a533995d435ff2e94df56a53652" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -418,7 +418,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="153" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="153" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="152" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="152" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1abc5112c41cd8aa747175a68860899887" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -434,7 +434,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="158" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="158" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="157" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="157" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a53f846029e8e70c97c8097ddc0ed0728" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -450,7 +450,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="163" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="163" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="162" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="162" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1acf58f25e113015882448f07002b3876f" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -466,7 +466,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="168" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="168" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="167" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="167" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a97ae6de8ed69d97e0313b702a348ed2a" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -482,7 +482,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="173" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="173" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="172" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="172" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a07b1387b14b210cadbfe6acec4598c1a" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -498,7 +498,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="178" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="178" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="177" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="177" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a4c750964f7812c96b77d427bc5523fde" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -514,7 +514,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="183" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="183" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="182" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="182" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a7b95b2a25c80a0a9e0de6f537b8d06a1" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -530,7 +530,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="188" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="188" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="187" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1ae5af0f2237ac0b1f8b2c8b1dc46de5f3" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -546,7 +546,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="193" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="193" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="192" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="192" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1aade47c67dacd6563d6e9a8940275a820" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -562,7 +562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="198" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="198" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="197" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="197" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a6fc9f2fcee3d1680b6b949efece92308" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -578,7 +578,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="203" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="203" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="202" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="202" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1aeab3103da8327d849737ecd5f1f2a3e8" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -594,7 +594,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="208" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="208" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="207" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="207" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a76d7ef3fec643c6a7340c7e38c41019b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -610,7 +610,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="213" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="213" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="212" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="212" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a7eab9376ac83cc9a8b9bfd64c9ced1e7" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -626,7 +626,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="218" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="218" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="217" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="217" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a0977db7f88a9f98d8f0e411049a3f4d0" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -642,7 +642,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="223" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="223" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="222" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="222" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a8c94ee312fa4648f6b91ab573caf33b2" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -658,7 +658,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="228" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="228" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="227" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="227" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Enchantment_1a8216acce60b7a7ea2ce80c70ef5fc3ab" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -674,7 +674,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="233" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="233" bodyend="-1"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="232" column="30" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="232" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -694,7 +694,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="240" column="18"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="239" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Enchantment_1acbc90855ee54a401ea5e8e3e45e80d09" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -712,7 +712,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="247" column="18"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="246" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Enchantment_1a5062aae5aeb4f7dec2eebd0114b2d971" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -743,7 +743,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="255" column="19"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="254" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Enchantment_1a2cf0c30780f0ccb58f1ac2576c35ab35" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -775,7 +775,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/enchantments/enchantment.h" line="265" column="19"/>
+        <location file="include/endstone/enchantments/enchantment.h" line="264" column="19"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -806,7 +806,7 @@
         <link refid="classendstone_1_1Registry_1_1Type"/>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/enchantments/enchantment.h" line="22" column="1" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="22" bodyend="266"/>
+    <location file="include/endstone/enchantments/enchantment.h" line="22" column="1" bodyfile="include/endstone/enchantments/enchantment.h" bodystart="22" bodyend="265"/>
     <listofallmembers>
       <member refid="classendstone_1_1Enchantment_1a088fb76b61376d81874f39fbb3502937" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>AquaAffinity</name></member>
       <member refid="classendstone_1_1Enchantment_1ab17628112bf4094f7fcc57a51781cc9b" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>BaneOfArthropods</name></member>

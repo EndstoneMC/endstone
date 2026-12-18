@@ -168,15 +168,14 @@ public:
 
     [[nodiscard]] virtual ServiceManager &getServiceManager() const = 0;
 
-    [[nodiscard]] virtual Nullable<IRegistry> _getRegistry(const std::string &type) const = 0;
+    [[nodiscard]] virtual Nullable<IRegistry> _getRegistry(ClassInfo type) const = 0;
 
     template <typename T>
-        requires requires { T::RegistryType; }
     [[nodiscard]] NotNull<Registry<T>> getRegistry() const
     {
-        const auto registry = _getRegistry(T::RegistryType);
-        Preconditions::checkArgument(static_cast<bool>(registry), "{} points to a registry that is not available yet",
-                                     T::RegistryType);
+        const auto registry = _getRegistry(typeid(T));
+        Preconditions::checkArgument(static_cast<bool>(registry),
+                                     "The registry of the requested type is not available yet");
         return registry.template cast<Registry<T>>().value();
     }
 

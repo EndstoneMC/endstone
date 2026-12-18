@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="443" column="37" bodyfile="include/endstone/server.h" bodystart="443" bodyend="-1"/>
+        <location file="include/endstone/server.h" line="442" column="37" bodyfile="include/endstone/server.h" bodystart="442" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Server_1ac3e6fddabfcbb3075d2539b673d04ed2" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="448" column="37" bodyfile="include/endstone/server.h" bodystart="448" bodyend="-1"/>
+        <location file="include/endstone/server.h" line="447" column="37" bodyfile="include/endstone/server.h" bodystart="447" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1114,27 +1114,27 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="392" column="29"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1ae16c450a5fc1dd5811e954def0a8549d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a1d8fde13aa0e148ca9adda669b3bfbc5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1IRegistry" kindref="compound">IRegistry</ref> &gt;</type>
         <definition>virtual Nullable&lt; IRegistry &gt; endstone::Server::_getRegistry</definition>
-        <argsstring>(const std::string &amp;type) const =0</argsstring>
+        <argsstring>(ClassInfo type) const =0</argsstring>
         <name>_getRegistry</name>
         <qualifiedname>endstone::Server::_getRegistry</qualifiedname>
         <param>
-          <type>const std::string &amp;</type>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
           <declname>type</declname>
         </param>
         <briefdescription>
-<para>Returns the registry for the given type name. </para>
+<para>Returns the registry for the given element type. </para>
         </briefdescription>
         <detaileddescription>
-<para>If no registry is present for the given type name, an empty handle will be returned.</para>
+<para>If no registry is present for the given type, an empty handle will be returned.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>type</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>of the registry to get</para>
+<para>the element type of the registry to get</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1146,7 +1146,7 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="403" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a5afd27cac570725b6a4ada9cdde6e3f5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Server_1a49f3d21d8975be35ca8726b7980c79c5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -1157,7 +1157,6 @@
         <argsstring>() const</argsstring>
         <name>getRegistry</name>
         <qualifiedname>endstone::Server::getRegistry</qualifiedname>
-    <requiresclause>requires { T::RegistryType; }    </requiresclause>
         <briefdescription>
 <para>Returns the registry for the given element type. </para>
         </briefdescription>
@@ -1167,7 +1166,7 @@
 <parametername>T</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The element type whose registry to retrieve, which declares ENDSTONE_REGISTRY_TYPE. </para>
+<para>The element type whose registry to retrieve. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1186,7 +1185,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="414" column="14" bodyfile="include/endstone/server.h" bodystart="414" bodyend="420"/>
+        <location file="include/endstone/server.h" line="413" column="14" bodyfile="include/endstone/server.h" bodystart="413" bodyend="419"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a72a03111c8b66f63f7e6dd179f4eee7a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &gt;</type>
@@ -1217,7 +1216,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="429" column="23"/>
+        <location file="include/endstone/server.h" line="428" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &gt;</type>
@@ -1248,7 +1247,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="438" column="22"/>
+        <location file="include/endstone/server.h" line="437" column="22"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1256,9 +1255,9 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/server.h" line="60" column="1" bodyfile="include/endstone/server.h" bodystart="60" bodyend="449"/>
+    <location file="include/endstone/server.h" line="60" column="1" bodyfile="include/endstone/server.h" bodystart="60" bodyend="448"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Server_1ae16c450a5fc1dd5811e954def0a8549d" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>_getRegistry</name></member>
+      <member refid="classendstone_1_1Server_1a1d8fde13aa0e148ca9adda669b3bfbc5" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>_getRegistry</name></member>
       <member refid="classendstone_1_1Server_1aad0acb0f58d11256a696ecdc04287331" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>broadcast</name></member>
       <member refid="classendstone_1_1Server_1a7be1e023a703bcc57e49e341c9987397" prot="public" virt="non-virtual"><scope>endstone::Server</scope><name>BroadcastChannelAdmin</name></member>
       <member refid="classendstone_1_1Server_1ac3e6fddabfcbb3075d2539b673d04ed2" prot="public" virt="non-virtual"><scope>endstone::Server</scope><name>BroadcastChannelUser</name></member>
@@ -1296,7 +1295,7 @@
       <member refid="classendstone_1_1Server_1afd16655cd119fe34c52f3658245093d1" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPluginManager</name></member>
       <member refid="classendstone_1_1Server_1a02ad5f608bf57e66d60959ace598c492" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPort</name></member>
       <member refid="classendstone_1_1Server_1a18c9bcc8cd31afdf4e5294c64135d2f4" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getProtocolVersion</name></member>
-      <member refid="classendstone_1_1Server_1a5afd27cac570725b6a4ada9cdde6e3f5" prot="public" virt="non-virtual"><scope>endstone::Server</scope><name>getRegistry</name></member>
+      <member refid="classendstone_1_1Server_1a49f3d21d8975be35ca8726b7980c79c5" prot="public" virt="non-virtual"><scope>endstone::Server</scope><name>getRegistry</name></member>
       <member refid="classendstone_1_1Server_1a5c2d347170670b60809ea7ca42e8f045" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getScheduler</name></member>
       <member refid="classendstone_1_1Server_1a3326599925a9f42da3edc28a9df6601b" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getScoreboard</name></member>
       <member refid="classendstone_1_1Server_1a846007f57bf27a84e78f49b218c2fa7c" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getServiceManager</name></member>

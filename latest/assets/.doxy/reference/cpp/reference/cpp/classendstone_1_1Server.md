@@ -60,7 +60,7 @@ _Represents a server implementation._
 | ---: | :--- |
 |   | [**Server**](#function-server-12) () = default<br> |
 |   | [**Server**](#function-server-22) (const Server &) = delete<br> |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**IRegistry**](classendstone_1_1IRegistry.md) &gt; | [**\_getRegistry**](#function-_getregistry) (const std::string & type) const = 0<br>_Returns the registry for the given type name._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**IRegistry**](classendstone_1_1IRegistry.md) &gt; | [**\_getRegistry**](#function-_getregistry) ([**ClassInfo**](classendstone_1_1ClassInfo.md) type) const = 0<br>_Returns the registry for the given element type._  |
 | virtual void | [**broadcast**](#function-broadcast) (const Message & message, const std::string & permission) const = 0<br>_Broadcasts the specified message to every user with the given permission name._  |
 | virtual void | [**broadcastMessage**](#function-broadcastmessage-12) (const Message & message) const = 0<br>_Broadcasts the specified message to every user with permission endstone.broadcast.user._  |
 |  void | [**broadcastMessage**](#function-broadcastmessage-22) (const std::format\_string&lt; Args... &gt; format, Args &&... args) const<br> |
@@ -202,16 +202,16 @@ endstone::Server::Server (
 
 ### function \_getRegistry 
 
-_Returns the registry for the given type name._ 
+_Returns the registry for the given element type._ 
 ```C++
 virtual Nullable < IRegistry > endstone::Server::_getRegistry (
-    const std::string & type
+    ClassInfo type
 ) const = 0
 ```
 
 
 
-If no registry is present for the given type name, an empty handle will be returned.
+If no registry is present for the given type, an empty handle will be returned.
 
 
 
@@ -219,7 +219,7 @@ If no registry is present for the given type name, an empty handle will be retur
 **Parameters:**
 
 
-* `type` of the registry to get
+* `type` the element type of the registry to get
 
 
 
@@ -1241,7 +1241,7 @@ inline NotNull < Registry < T > > endstone::Server::getRegistry () const
 **Template parameters:**
 
 
-* `T` The element type whose registry to retrieve, which declares ENDSTONE\_REGISTRY\_TYPE. 
+* `T` The element type whose registry to retrieve. 
 
 
 

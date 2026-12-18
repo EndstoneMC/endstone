@@ -2257,8 +2257,8 @@
     <member refid="classendstone_1_1Server_1a6aabbee05ed99ba41702ae926c6374b2" kind="function"><name>getBanList</name></member>
     <member refid="classendstone_1_1Server_1a8ab4971ec939f666bf3b98d1a80c7af3" kind="function"><name>getIpBanList</name></member>
     <member refid="classendstone_1_1Server_1a846007f57bf27a84e78f49b218c2fa7c" kind="function"><name>getServiceManager</name></member>
-    <member refid="classendstone_1_1Server_1ae16c450a5fc1dd5811e954def0a8549d" kind="function"><name>_getRegistry</name></member>
-    <member refid="classendstone_1_1Server_1a5afd27cac570725b6a4ada9cdde6e3f5" kind="function"><name>getRegistry</name></member>
+    <member refid="classendstone_1_1Server_1a1d8fde13aa0e148ca9adda669b3bfbc5" kind="function"><name>_getRegistry</name></member>
+    <member refid="classendstone_1_1Server_1a49f3d21d8975be35ca8726b7980c79c5" kind="function"><name>getRegistry</name></member>
     <member refid="classendstone_1_1Server_1a72a03111c8b66f63f7e6dd179f4eee7a" kind="function"><name>getMap</name></member>
     <member refid="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" kind="function"><name>createMap</name></member>
   </compound>
@@ -3101,7 +3101,6 @@
   <compound refid="potion__type_8h" kind="file"><name>potion_type.h</name>
   </compound>
   <compound refid="registry_8h" kind="file"><name>registry.h</name>
-    <member refid="registry_8h_1afdb56fce672f84a423d8c9d0501a34e1" kind="define"><name>ENDSTONE_REGISTRY_TYPE</name></member>
   </compound>
   <compound refid="scheduler_8h" kind="file"><name>scheduler.h</name>
   </compound>
