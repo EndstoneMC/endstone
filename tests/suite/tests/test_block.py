@@ -67,7 +67,7 @@ def test_highest_block_is_the_topmost_placed_block(env, server):
 
 def test_block_belongs_to_its_dimension(server):
     dimension = server.level.get_dimension("overworld")
-    assert dimension.get_block_at(0, 0, 0).dimension.type == dimension.type
+    assert dimension.get_block_at(0, 0, 0).dimension.id == dimension.id
 
 
 def test_block_and_state_kept_after_the_block_is_removed_read_the_world(env, server):

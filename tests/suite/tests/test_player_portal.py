@@ -39,9 +39,9 @@ def make_cancelling_listener(env, bot):
     fired = []
 
     def listener(event):
-        fired.append((event.player.name, event.from_location.dimension.type, event.to_location.dimension.type))
+        fired.append((event.player.name, event.from_location.dimension.id, event.to_location.dimension.id))
         event.cancel()
-        env.assert_in_dimension(bot.name, Dimension.Type.OVERWORLD)
+        env.assert_in_dimension(bot.name, Dimension.OVERWORLD)
 
     listener.fired = fired
     return listener
@@ -60,7 +60,7 @@ async def test_standing_in_a_portal_fires_the_event_before_the_survival_wait_in_
                 await env.idle(1)
                 waited += 1
         assert listener.fired
-        assert listener.fired[0] == (bot.name, Dimension.Type.OVERWORLD, Dimension.Type.NETHER)
+        assert listener.fired[0] == (bot.name, Dimension.OVERWORLD, Dimension.NETHER)
     finally:
         await remove_portal(env)
 
@@ -78,7 +78,7 @@ async def test_standing_in_a_portal_fires_the_event_only_after_the_survival_wait
             await env.idle(SURVIVAL_PORTAL_WAIT - 1)
             assert not listener.fired
             await env.until(lambda: listener.fired)
-        assert listener.fired[0] == (bot.name, Dimension.Type.OVERWORLD, Dimension.Type.NETHER)
+        assert listener.fired[0] == (bot.name, Dimension.OVERWORLD, Dimension.NETHER)
     finally:
         await remove_portal(env)
         server.dispatch_command(server.command_sender, f"gamemode creative {bot.name}")
@@ -93,7 +93,7 @@ async def test_cancelled_portal_keeps_the_bot_in_the_overworld(env, server, bot)
             stand_in_portal(env, server, bot)
             await env.until(lambda: listener.fired)
             await env.idle(20)
-        env.assert_in_dimension(bot.name, Dimension.Type.OVERWORLD)
+        env.assert_in_dimension(bot.name, Dimension.OVERWORLD)
     finally:
         await remove_portal(env)
 
@@ -103,11 +103,11 @@ async def test_teleport_to_another_dimension_fires_no_portal_event(env, server, 
     home = env.world_block_location((0, 1, 0))
     with listen(PlayerPortalEvent, lambda event: portals.append(event.player.name)):
         assert server.dispatch_command(server.command_sender, f"execute in nether run teleport {bot.name} 0 64 0")
-        await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.Type.NETHER))
+        await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.NETHER))
         await env.idle(10)
     try:
         assert portals == []
     finally:
         x, y, z = home
         server.dispatch_command(server.command_sender, f"execute in overworld run teleport {bot.name} {x} {y} {z}")
-        await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.Type.OVERWORLD))
+        await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.OVERWORLD))

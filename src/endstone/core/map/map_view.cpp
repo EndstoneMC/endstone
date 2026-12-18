@@ -19,6 +19,7 @@
 #include <utility>
 
 #include "bedrock/world/item/map_constants.h"
+#include "endstone/core/level/dimension.h"
 #include "endstone/core/map/map_canvas.h"
 #include "endstone/core/map/map_renderer.h"
 #include "endstone/core/player.h"
@@ -92,7 +93,7 @@ Nullable<Dimension> EndstoneMapView::getDimension() const
 
 void EndstoneMapView::setDimension(const NotNull<Dimension> &dimension)
 {
-    getHandle().setDimensionId({std::to_underlying(dimension->getType())});
+    getHandle().setDimensionId(dimension.cast<EndstoneDimension>()->getHandle().getDimensionId());
 }
 
 std::vector<NotNull<MapRenderer>> EndstoneMapView::getRenderers() const

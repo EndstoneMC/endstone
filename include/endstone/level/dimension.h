@@ -22,6 +22,7 @@
 #include "endstone/actor/actor.h"
 #include "endstone/actor/item.h"
 #include "endstone/block/block.h"
+#include "endstone/identifier.h"
 #include "endstone/inventory/item_stack.h"
 #include "endstone/level/chunk.h"
 #include "endstone/util/pointers.h"
@@ -29,20 +30,27 @@
 
 namespace endstone {
 
+using DimensionId = Identifier<class Dimension>;
+
 /**
  * @brief Represents a dimension within a Level.
  */
 class Dimension {
 public:
     /**
-     * @brief Represents various dimension types.
+     * @brief The overworld dimension.
      */
-    enum class Type {
-        Overworld = 0,
-        Nether = 1,
-        TheEnd = 2,
-        Custom = 999
-    };
+    static inline const auto Overworld = DimensionId::minecraft("overworld");
+
+    /**
+     * @brief The nether dimension.
+     */
+    static inline const auto Nether = DimensionId::minecraft("nether");
+
+    /**
+     * @brief The end dimension.
+     */
+    static inline const auto TheEnd = DimensionId::minecraft("the_end");
 
     virtual ~Dimension() = default;
 
@@ -54,11 +62,11 @@ public:
     [[nodiscard]] virtual std::string getName() const = 0;
 
     /**
-     * @brief Gets the type of this dimension
+     * @brief Gets the identifier of this dimension
      *
-     * @return Type of this dimension
+     * @return Identifier of this dimension
      */
-    [[nodiscard]] virtual Type getType() const = 0;
+    [[nodiscard]] virtual DimensionId getId() const = 0;
 
     /**
      * @brief Gets the level to which this dimension belongs

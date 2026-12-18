@@ -512,7 +512,8 @@ void EndstonePlayer::spawnParticle(std::string name, float x, float y, float z,
         return;
     }
     BinaryStream stream;
-    stream.writeByte(std::to_underlying(getDimension()->getType()), "Dimension Id", nullptr);
+    const auto dimension_id = getDimension().cast<EndstoneDimension>()->getHandle().getDimensionId();
+    stream.writeByte(dimension_id.value, "Dimension Id", nullptr);
     stream.writeVarInt64(-1, "Actor Unique ID", nullptr);  // -1 = self
     stream.writeFloat(x, "X", nullptr);
     stream.writeFloat(y, "Y", nullptr);

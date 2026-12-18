@@ -218,9 +218,9 @@ class Environment:
 
     def assert_in_dimension(self, name, dimension):
         volume = "x=-1000000,y=-1000,z=-1000000,dx=2000000,dy=3000,dz=2000000"
-        command = f'execute in {dimension.name.lower()} run testfor @a[name="{name}",{volume}]'
+        command = f'execute in {dimension.removeprefix("minecraft:")} run testfor @a[name="{name}",{volume}]'
         if not run_command(command):
-            raise AssertionError(f"expected {name} in dimension {dimension.name}")
+            raise AssertionError(f"expected {name} in dimension {dimension}")
 
 
 def _dispatch(name, event):

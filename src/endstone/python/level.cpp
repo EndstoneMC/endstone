@@ -35,16 +35,15 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
         .def("__repr__", [](const Chunk &self) { return std::format("{}", self); })
         .def("__str__", [](const Chunk &self) { return std::format("{}", self); });
 
-    py::native_enum<Dimension::Type>(dimension, "Type", "enum.Enum", "Represents various dimension types.")
-        .value("OVERWORLD", Dimension::Type::Overworld)
-        .value("NETHER", Dimension::Type::Nether)
-        .value("THE_END", Dimension::Type::TheEnd)
-        .value("CUSTOM", Dimension::Type::Custom)
-        .export_values()
-        .finalize();
-
-    dimension.def_property_readonly("name", &Dimension::getName, "Gets the name of this dimension")
-        .def_property_readonly("type", &Dimension::getType, "Gets the type of this dimension")
+    dimension
+        .def_property_readonly_static(
+            "OVERWORLD", [](const py::object &) { return Dimension::Overworld; }, "The overworld dimension.")
+        .def_property_readonly_static(
+            "NETHER", [](const py::object &) { return Dimension::Nether; }, "The nether dimension.")
+        .def_property_readonly_static(
+            "THE_END", [](const py::object &) { return Dimension::TheEnd; }, "The end dimension.")
+        .def_property_readonly("name", &Dimension::getName, "Gets the name of this dimension")
+        .def_property_readonly("id", &Dimension::getId, "Gets the identifier of this dimension")
         .def_property_readonly("level", &Dimension::getLevel, "Gets the level to which this dimension belongs")
         .def("get_block_at", py::overload_cast<Location>(&Dimension::getBlockAt, py::const_),
              py::arg("location").noconvert(), "Gets the Block at the given Location")

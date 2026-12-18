@@ -15,7 +15,7 @@ from endstone.level import Dimension
 def test_vanilla_dimension_is_found_by_name(server, name, dimension_type):
     dimension = server.level.get_dimension(name)
     assert dimension is not None
-    assert dimension.type == dimension_type
+    assert dimension.id == dimension_type
 
 
 def test_unknown_dimension_is_none(server):

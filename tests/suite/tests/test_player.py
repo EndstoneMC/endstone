@@ -77,7 +77,7 @@ def test_vanilla_score_is_read_back_for_the_player(server, bot):
 
 
 def test_player_is_in_the_overworld(server, bot):
-    assert server.get_player(bot.name).dimension.type == Dimension.Type.OVERWORLD
+    assert server.get_player(bot.name).dimension.id == Dimension.OVERWORLD
 
 
 def test_close_form_runs_the_close_callback(server, bot):
