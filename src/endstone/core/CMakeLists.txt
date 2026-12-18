@@ -70,8 +70,10 @@ add_library(endstone_core
         enchantments/enchantment.cpp
         entity/activation_range.cpp
         form/form_codec.cpp
+        inventory/meta/book_meta.cpp
         inventory/meta/item_meta.cpp
         inventory/meta/map_meta.cpp
+        inventory/meta/writable_book_meta.cpp
         inventory/inventory.cpp
         inventory/item_factory.cpp
         inventory/item_metas.cpp

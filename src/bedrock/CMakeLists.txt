@@ -102,6 +102,7 @@ add_library(bedrock STATIC
         world/item/item_stack.cpp
         world/item/item_stack_base.cpp
         world/item/vanilla_item_tags.cpp
+        world/item/written_book_item.cpp
         world/item/components/wearable_item_component.cpp
         world/item/crafting/recipes.cpp
         world/item/enchanting/enchant.cpp

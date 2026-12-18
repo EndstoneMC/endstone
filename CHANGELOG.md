@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `PlayerToggleSneakEvent` and `PlayerToggleSprintEvent`, fired when a player starts or stops sneaking or sprinting, with the new state in `is_sneaking` and `is_sprinting` (#452).
 - Added `UnknownCommandEvent`, called when a player or the console runs a command that does not exist, to change or clear the message the sender gets (#507).
 - Added `PlayerToggleFlightEvent`, `PlayerToggleCrawlEvent`, `ActorToggleSwimEvent` and `ActorToggleGlideEvent`, called when a player starts or stops flying or crawling and when an actor starts or stops swimming or gliding, plus `Player.is_crawling` and `Mob.is_swimming` (#481).
+- Added `BookMeta` and `WritableBookMeta`, so a plugin can read and write a book's pages, title, author and generation.
 
 ### Changed
 

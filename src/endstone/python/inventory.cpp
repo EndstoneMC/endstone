@@ -88,6 +88,50 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def_property("map_view", &MapMeta::getMapView, &MapMeta::setMapView,
                       "Gets or sets the map view that is associated with this map item.");
 
+    py::class_<WritableBookMeta, ItemMeta, py::smart_holder>(m, "WritableBookMeta",
+                                                             "Represents the metadata for a writable book.")
+        .def_property_readonly("has_pages", &WritableBookMeta::hasPages,
+                               "Checks for the existence of pages in the book.")
+        .def("get_page", &WritableBookMeta::getPage, py::arg("page"), "Gets the specified page in the book.")
+        .def("set_page", &WritableBookMeta::setPage, py::arg("page"), py::arg("data"),
+             "Sets the specified page in the book.")
+        .def_property(
+            "pages", &WritableBookMeta::getPages,
+            [](WritableBookMeta &self, std::vector<std::string> pages) { self.setPages(std::move(pages)); },
+            "Gets or sets all the pages in the book.")
+        .def(
+            "add_page",
+            [](WritableBookMeta &self, const py::args &pages) {
+                std::vector<std::string> list;
+                list.reserve(pages.size());
+                for (const auto &page : pages) {
+                    list.push_back(page.cast<std::string>());
+                }
+                self.addPage(std::move(list));
+            },
+            "Adds new pages to the end of the book.")
+        .def_property_readonly("page_count", &WritableBookMeta::getPageCount, "Gets the number of pages in the book.");
+
+    auto book_meta = py::class_<BookMeta, WritableBookMeta, py::smart_holder>(
+        m, "BookMeta", "Represents the metadata for a written book.");
+
+    py::native_enum<BookMeta::Generation>(book_meta, "Generation", "enum.Enum",
+                                          "Represents the generation (or level of copying) of a written book.")
+        .value("ORIGINAL", BookMeta::Generation::Original, "Book written into a book-and-quill. Can be copied.")
+        .value("COPY_OF_ORIGINAL", BookMeta::Generation::CopyOfOriginal, "Book that was copied from an original.")
+        .value("COPY_OF_COPY", BookMeta::Generation::CopyOfCopy, "Book that was copied from a copy. Can't be copied.")
+        .finalize();
+
+    book_meta
+        .def_property_readonly("has_title", &BookMeta::hasTitle, "Checks for the existence of a title in the book.")
+        .def_property("title", &BookMeta::getTitle, &BookMeta::setTitle, "Gets or sets the title of the book.")
+        .def_property_readonly("has_author", &BookMeta::hasAuthor, "Checks for the existence of an author in the book.")
+        .def_property("author", &BookMeta::getAuthor, &BookMeta::setAuthor, "Gets or sets the author of the book.")
+        .def_property_readonly("has_generation", &BookMeta::hasGeneration,
+                               "Checks for the existence of generation level in the book.")
+        .def_property("generation", &BookMeta::getGeneration, &BookMeta::setGeneration,
+                      "Gets or sets the generation of the book.");
+
     py::class_<ItemFactory>(m, "ItemFactory")
         .def("get_item_meta", &ItemFactory::getItemMeta, py::arg("type"),
              "This creates a new item meta for the item type.")
