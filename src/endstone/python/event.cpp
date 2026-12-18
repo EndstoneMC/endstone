@@ -85,8 +85,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("damage_source", &ActorDeathEvent::getDamageSource,
                                "Gets the source of damage which caused the death.");
     bind_event<PlayerDeathEvent, ActorDeathEvent>(m, "PlayerDeathEvent", "Called when a player dies")
-        .def_property_readonly("player", &PlayerDeathEvent::getPlayer,
-                               "Gets the Player that is breaking the block involved in this event.")
+        .def_property_readonly("player", &PlayerDeathEvent::getPlayer, "Returns the player involved in this event.")
         .def_property("death_message", &PlayerDeathEvent::getDeathMessage, &PlayerDeathEvent::setDeathMessage,
                       "Gets or sets the death message that will appear to everyone on the server.");
     bind_event<ActorExplodeEvent, ActorEvent<Actor>, ICancellable>(m, "ActorExplodeEvent",
