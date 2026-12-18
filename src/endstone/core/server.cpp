@@ -401,7 +401,7 @@ void EndstoneServer::setLevel(::Level &level)
                               [&](const MapItemSavedData &map_data) {
                                   // The map origin isn't initialized yet at this point.
                                   // Defer the event to the next tick to ensure all data is fully set.
-                                  runNextTick([this, id = map_data.getMapId().raw_id]() {
+                                  process_queue_.enqueue([this, id = map_data.getMapId().raw_id]() {
                                       if (const auto map = getMap(id)) {
                                           MapInitializeEvent e{map.value()};
                                           getPluginManager().callEvent(e);
@@ -842,13 +842,13 @@ bool EndstoneServer::deferToServerThread(std::function<void()> task) const
     if (isPrimaryThread()) {
         return false;
     }
-    runNextTick(std::move(task));
+    process_queue_.enqueue(std::move(task));
     return true;
 }
 
-void EndstoneServer::runNextTick(std::function<void()> task) const
+moodycamel::ConcurrentQueue<std::function<void()>> &EndstoneServer::getProcessQueue() const
 {
-    process_queue_.enqueue(std::move(task));
+    return process_queue_;
 }
 
 ItemFactory &EndstoneServer::getItemFactory() const

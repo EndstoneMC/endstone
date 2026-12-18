@@ -120,7 +120,7 @@ public:
 
     [[nodiscard]] bool isPrimaryThread() const override;
     bool deferToServerThread(std::function<void()> task) const;
-    void runNextTick(std::function<void()> task) const;
+    [[nodiscard]] moodycamel::ConcurrentQueue<std::function<void()>> &getProcessQueue() const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
     [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
