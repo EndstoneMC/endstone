@@ -39,7 +39,11 @@ void Actor::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int 
         endstone::Location to{actor->getDimension(), pos.x, pos.y, pos.z, getRotation().x, getRotation().y};
         auto e = EndstoneEventFactory::call<endstone::ActorTeleportEvent>(actor, actor->getLocation(), to);
 
-        if (e->isCancelled()) {
+        if (e->isCancelled() || !e->getTo().isDimensionLoaded()) {
+            return;
+        }
+        if (e->getTo().getDimension() != actor->getDimension()) {
+            actor->teleport(e->getTo());
             return;
         }
         position = {e->getTo().getX(), e->getTo().getY(), e->getTo().getZ()};
