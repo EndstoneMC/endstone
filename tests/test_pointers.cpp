@@ -511,3 +511,21 @@ TEST(NotNullTest, MovedFromHandleThrowsOnDereference)
     EXPECT_THROW(static_cast<void>(shape.operator->()), std::runtime_error);
     EXPECT_NO_THROW(static_cast<void>(taken.operator->()));
 }
+
+TEST(NotNullTest, ComparesWithRawPointer)
+{
+    const auto square = std::make_shared<Square>();
+    const NotNull<Shape> shape = square;
+    const Square other;
+    EXPECT_TRUE(shape == square.get());
+    EXPECT_TRUE(shape != &other);
+}
+
+TEST(NullableTest, ComparesWithRawPointer)
+{
+    const auto square = std::make_shared<Square>();
+    const Nullable<Shape> shape = square;
+    const Nullable<Shape> empty;
+    EXPECT_TRUE(shape == square.get());
+    EXPECT_TRUE(empty != square.get());
+}
