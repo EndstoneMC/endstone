@@ -65,7 +65,7 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
     auto e = std::make_shared<endstone::PlayerChatEvent>(original_player, event.message, recipients);
     auto original_format = e->getFormat();
 
-    server.getPluginManager().callEvent(*e);
+    server.getPluginManager().callEvent(e);
     if (e->isCancelled()) {
         return CANCEL;
     }

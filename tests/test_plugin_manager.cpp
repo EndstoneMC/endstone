@@ -50,14 +50,14 @@ TEST_F(PluginManagerTest, IsEventRegistered)
 {
     EXPECT_FALSE(manager_.isEventRegistered<PacketSendEvent>());
 
-    manager_.registerEvent(PacketSendEvent::NAME, [](Event &) {}, EventPriority::Normal, plugin_, false);
+    manager_.registerEvent(PacketSendEvent::NAME, [](const NotNull<Event> &) {}, EventPriority::Normal, plugin_, false);
     EXPECT_TRUE(manager_.isEventRegistered<PacketSendEvent>());
     EXPECT_FALSE(manager_.isEventRegistered<PacketReceiveEvent>());
 }
 
 TEST_F(PluginManagerTest, IsEventRegisteredAfterCallWithoutHandlers)
 {
-    PacketReceiveEvent e{nullptr, 0, {}, SocketAddress{}, 0};
+    const auto e = std::make_shared<PacketReceiveEvent>(nullptr, 0, std::string_view{}, SocketAddress{}, 0);
     manager_.callEvent(e);
     EXPECT_FALSE(manager_.isEventRegistered<PacketReceiveEvent>());
 }
@@ -127,13 +127,14 @@ protected:
     void listen(const std::string &label, EventPriority priority, Plugin &plugin)
     {
         manager_.registerEvent(
-            PacketSendEvent::NAME, [this, label](Event &) { calls_.push_back(label); }, priority, plugin, false);
+            PacketSendEvent::NAME, [this, label](const NotNull<Event> &) { calls_.push_back(label); }, priority, plugin,
+            false);
     }
 
     std::vector<std::string> dispatch()
     {
         calls_.clear();
-        PacketSendEvent e{nullptr, 0, {}, SocketAddress{}, 0};
+        const auto e = std::make_shared<PacketSendEvent>(nullptr, 0, std::string_view{}, SocketAddress{}, 0);
         manager_.callEvent(e);
         return calls_;
     }
@@ -190,7 +191,7 @@ TEST_F(HandlerOrderTest, DispatchKeepsTheListItStartedWith)
     listen("first-normal", EventPriority::Normal, first_);
     manager_.registerEvent(
         PacketSendEvent::NAME,
-        [this](Event &) {
+        [this](const NotNull<Event> &) {
             calls_.push_back("first-lowest");
             listen("second-highest", EventPriority::Highest, second_);
         },
@@ -204,7 +205,7 @@ TEST_F(HandlerOrderTest, StatefulCallbackSurvivesRebake)
 {
     std::vector<int> counts;
     manager_.registerEvent(
-        PacketSendEvent::NAME, [&counts, count = 0](Event &) mutable { counts.push_back(++count); },
+        PacketSendEvent::NAME, [&counts, count = 0](const NotNull<Event> &) mutable { counts.push_back(++count); },
         EventPriority::Normal, first_, false);
     dispatch();
     dispatch();
@@ -219,8 +220,10 @@ TEST(HandlerListTest, UnregisterByHandleRemovesOnlyThatHandler)
 {
     const std::shared_ptr<MockPlugin> owner = std::make_shared<MockPlugin>();
     const NotNull<Plugin> plugin = owner;
-    const auto first = std::make_shared<EventHandler>("e", [](Event &) {}, EventPriority::Normal, plugin, false);
-    const auto second = std::make_shared<EventHandler>("e", [](Event &) {}, EventPriority::Normal, plugin, false);
+    const auto first =
+        std::make_shared<EventHandler>("e", [](const NotNull<Event> &) {}, EventPriority::Normal, plugin, false);
+    const auto second =
+        std::make_shared<EventHandler>("e", [](const NotNull<Event> &) {}, EventPriority::Normal, plugin, false);
     HandlerList list{"e"};
     list.registerHandler(first);
     list.registerHandler(second);

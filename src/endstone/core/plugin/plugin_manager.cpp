@@ -528,20 +528,20 @@ void EndstonePluginManager::clearPlugins()
     default_perms_[PermissionLevel::Console].clear();
 }
 
-void EndstonePluginManager::callEvent(Event &event)
+void EndstonePluginManager::callEvent(const NotNull<Event> &event)
 {
-    if (event.isAsynchronous() && server_.isPrimaryThread()) {
-        server_.getLogger().error("{} cannot be triggered asynchronously from server thread.", event.getEventName());
+    if (event->isAsynchronous() && server_.isPrimaryThread()) {
+        server_.getLogger().error("{} cannot be triggered asynchronously from server thread.", event->getEventName());
         return;
     }
 
-    if (!event.isAsynchronous() && !server_.isPrimaryThread()) {
-        server_.getLogger().error("{} must be triggered synchronously from server thread.", event.getEventName());
+    if (!event->isAsynchronous() && !server_.isPrimaryThread()) {
+        server_.getLogger().error("{} must be triggered synchronously from server thread.", event->getEventName());
         return;
     }
 
     std::shared_lock lock(event_handlers_mtx_);
-    const auto it = event_handlers_.find(event.getEventName());
+    const auto it = event_handlers_.find(event->getEventName());
     if (it == event_handlers_.end()) {
         return;
     }
@@ -558,13 +558,13 @@ void EndstonePluginManager::callEvent(Event &event)
             handler->callEvent(event);
         }
         catch (std::exception &e) {
-            server_.getLogger().error("Could not pass event {} to plugin {}. {}", event.getEventName(),
+            server_.getLogger().error("Could not pass event {} to plugin {}. {}", event->getEventName(),
                                       plugin->getDescription().getFullName(), e.what());
         }
     }
 }
 
-void EndstonePluginManager::registerEvent(std::string event, std::function<void(Event &)> executor,
+void EndstonePluginManager::registerEvent(std::string event, std::function<void(const NotNull<Event> &)> executor,
                                           EventPriority priority, const NotNull<Plugin> &plugin, bool ignore_cancelled)
 {
     if (!plugin->isEnabled()) {

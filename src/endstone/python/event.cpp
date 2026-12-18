@@ -24,7 +24,7 @@ namespace endstone::python {
 template <typename T, typename... Bases, typename... Args>
 static auto bind_event(py::module_ &m, const char *name, Args &&...args)
 {
-    auto cls = py::class_<T, Bases...>(m, name, std::forward<Args>(args)...);
+    auto cls = py::class_<T, Bases..., py::smart_holder>(m, name, std::forward<Args>(args)...);
     if constexpr (std::is_base_of_v<ICancellable, T>) {
         cls.def_property(
                "cancelled",
@@ -58,7 +58,7 @@ static auto bind_event(py::module_ &m, const char *name, Args &&...args)
     return cls;
 }
 
-void init_event(py::module_ &m, py::class_<Event> &event)
+void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
 {
     py::native_enum<EventResult>(m, "EventResult", "enum.Enum")
         .value("DENY", EventResult::Deny)
@@ -126,7 +126,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                "explosion event.");
     bind_event<BlockCookEvent, BlockEvent, ICancellable>(m, "BlockCookEvent",
                                                          "Called when an ItemStack is successfully cooked in a block.")
-        .def_property_readonly("source", &BlockCookEvent::getSource, py::return_value_policy::reference,
+        .def_property_readonly("source", &BlockCookEvent::getSource, py::return_value_policy::reference_internal,
                                "Gets the smelted ItemStack for this event")
         .def_property("result", &BlockCookEvent::getResult, &BlockCookEvent::setResult,
                       "Gets or sets the resultant ItemStack for this event");
@@ -209,7 +209,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                "Gets the dimension the player is switching to.");
     bind_event<PlayerDropItemEvent, PlayerEvent, ICancellable>(
         m, "PlayerDropItemEvent", "Called when a player drops an item from their inventory")
-        .def_property_readonly("item", &PlayerDropItemEvent::getItem, py::return_value_policy::reference,
+        .def_property_readonly("item", &PlayerDropItemEvent::getItem, py::return_value_policy::reference_internal,
                                "Gets the ItemStack dropped by the player");
     bind_event<PlayerEmoteEvent, PlayerEvent, ICancellable>(m, "PlayerEmoteEvent",
                                                             "Called when a player uses and emote")

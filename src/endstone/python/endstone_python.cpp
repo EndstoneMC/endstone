@@ -37,7 +37,7 @@ void init_command(py::module &, py::class_<CommandSender, Permissible, py::smart
 void init_damage(py::module_ &);
 void init_effect(py::module_ &);
 void init_enchantments(py::module_ &);
-void init_event(py::module_ &, py::class_<Event> &event);
+void init_event(py::module_ &, py::class_<Event, py::smart_holder> &event);
 void init_form(py::module_ &);
 void init_game_mode(py::module_ &);
 void init_inventory(py::module_ &, py::class_<ItemStack> &item_stack);
@@ -130,7 +130,7 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
 
     // Forward declaration, see:
     // https://pybind11.readthedocs.io/en/stable/advanced/misc.html#avoiding-c-types-in-docstrings
-    auto event = py::class_<Event>(m_event, "Event", "Represents an event.");
+    auto event = py::class_<Event, py::smart_holder>(m_event, "Event", "Represents an event.");
     auto permissible = py::class_<Permissible, py::smart_holder>(
         m_permissions, "Permissible",
         "Represents an object that may become a server operator and can be assigned permissions.");

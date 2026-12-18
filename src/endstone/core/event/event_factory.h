@@ -27,7 +27,7 @@ public:
     static NotNull<EventType> call(Args &&...args)
     {
         auto event = std::make_shared<EventType>(std::forward<Args>(args)...);
-        EndstoneServer::getInstance().getPluginManager().callEvent(*event);
+        EndstoneServer::getInstance().getPluginManager().callEvent(event);
         return event;
     }
 };
