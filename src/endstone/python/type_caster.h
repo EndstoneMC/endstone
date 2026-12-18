@@ -419,16 +419,30 @@ public:
 };
 }  // namespace pybind11::detail
 
-#define ENDSTONE_PYTHON_MAKE_OPAQUE(...)                                                        \
-    PYBIND11_NAMESPACE_BEGIN(PYBIND11_NAMESPACE)                                                \
-    namespace detail {                                                                          \
-    template <>                                                                                 \
-    class type_caster<__VA_ARGS__> : public type_caster_base<__VA_ARGS__> {                     \
-    public:                                                                                     \
-        static constexpr auto name =                                                            \
-            const_name("list[") + make_caster<__VA_ARGS__::value_type>::name + const_name("]"); \
-    };                                                                                          \
-    }                                                                                           \
+namespace pybind11::detail {
+template <typename Container>
+constexpr auto opaque_container_name()
+{
+    if constexpr (requires { typename Container::mapped_type; }) {
+        return const_name("dict[") + make_caster<typename Container::key_type>::name + const_name(", ") +
+               make_caster<typename Container::mapped_type>::name + const_name("]");
+    }
+    else {
+        return const_name("list[") + make_caster<typename Container::value_type>::name + const_name("]");
+    }
+}
+}  // namespace pybind11::detail
+
+#define ENDSTONE_PYTHON_MAKE_OPAQUE(...)                                    \
+    PYBIND11_NAMESPACE_BEGIN(PYBIND11_NAMESPACE)                            \
+    namespace detail {                                                      \
+    template <>                                                             \
+    class type_caster<__VA_ARGS__> : public type_caster_base<__VA_ARGS__> { \
+    public:                                                                 \
+        static constexpr auto name = opaque_container_name<__VA_ARGS__>();  \
+    };                                                                      \
+    }                                                                       \
     PYBIND11_NAMESPACE_END(PYBIND11_NAMESPACE)
 
 ENDSTONE_PYTHON_MAKE_OPAQUE(std::vector<endstone::NotNull<endstone::Block>>)
+ENDSTONE_PYTHON_MAKE_OPAQUE(std::unordered_map<std::string, bool>)

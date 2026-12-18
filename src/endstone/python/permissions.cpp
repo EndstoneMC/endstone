@@ -14,7 +14,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <pybind11/typing.h>
+
 #include "endstone_python.h"
+#include "stl_bind.h"
 
 namespace py = pybind11;
 
@@ -34,12 +37,18 @@ Permission createPermission(std::string name, const std::optional<std::string> &
 void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> &permissible,
                       py::class_<Permission, py::smart_holder> &permission)
 {
+    python::bind_map<std::unordered_map<std::string, bool>>(m, "PermissionMap",
+                                                            "A mapping of permission names to their values.");
     permission  //
         .def(py::init(&createPermission), py::arg("name"), py::arg("description") = py::none(),
              py::arg("default") = py::none(), py::arg("children") = py::none())
         .def_property_readonly("name", &Permission::getName, "Gets the unique fully qualified name of this Permission.")
         .def_property_readonly("children", &Permission::getChildren, py::return_value_policy::reference_internal,
-                               "Gets the children of this permission.")
+                               R"doc(
+    Gets the children of this permission.
+
+    If you change this map in any form, you must call `recalculate_permissibles()` to recalculate all `Permissibles`.
+)doc")
         .def_property("default", &Permission::getDefault, &Permission::setDefault,
                       "The default value of this permission.")
         .def_property("description", &Permission::getDescription, &Permission::setDescription,
@@ -64,9 +73,16 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
         .def("remove", &PermissionAttachment::remove, "Removes this attachment from its registered Permissible.")
         .def_property_readonly("permissible", &PermissionAttachment::getPermissible,
                                "Gets the Permissible that this is attached to.")
-        .def_property_readonly("permissions", &PermissionAttachment::getPermissions,
-                               py::return_value_policy::reference_internal,
-                               "Gets a copy of all set permissions and values contained within this attachment.")
+        .def_property_readonly(
+            "permissions",
+            [](const PermissionAttachment &self) {
+                py::typing::Dict<std::string, bool> result;
+                for (const auto &[name, value] : self.getPermissions()) {
+                    result[py::str(name)] = value;
+                }
+                return result;
+            },
+            "Gets a copy of all set permissions and values contained within this attachment.")
         .def("set_permission", py::overload_cast<std::string, bool>(&PermissionAttachment::setPermission),
              py::arg("name"), py::arg("value"), "Sets a permission to the given value, by its fully qualified name.")
         .def("set_permission",
