@@ -143,7 +143,7 @@ See [endstone::WritableBookMeta](classendstone_1_1WritableBookMeta.md)
 | virtual bool | [**hasPages**](classendstone_1_1WritableBookMeta.md#function-haspages) () const = 0<br>_Checks for the existence of pages in the book._  |
 | virtual void | [**setPage**](classendstone_1_1WritableBookMeta.md#function-setpage) (int page, std::string data) = 0<br>_Sets the specified page in the book. Pages of the book must be contiguous._  |
 |  void | [**setPages**](classendstone_1_1WritableBookMeta.md#function-setpages-12) (Args &&... pages) <br>_Clears the existing book pages, and sets the book to use the provided pages._  |
-| virtual void | [**setPages**](classendstone_1_1WritableBookMeta.md#function-setpages-22) (std::vector&lt; std::string &gt; pages) = 0<br>_Maximum 50 pages with 798 characters per page._  |
+| virtual void | [**setPages**](classendstone_1_1WritableBookMeta.md#function-setpages-22) (std::vector&lt; std::string &gt; pages) = 0<br>_Maximum 50 pages with 256 characters per page._  |
 
 
 ## Public Functions inherited from endstone::ItemMeta
@@ -561,7 +561,7 @@ virtual void endstone::BookMeta::setTitle (
 
 **Note:**
 
-Limited to 32 characters. Removes title when given std::nullopt.
+Limited to 16 characters. Removes title when given std::nullopt.
 
 
 

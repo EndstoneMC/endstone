@@ -102,7 +102,7 @@ Inherited by the following classes: [endstone::BookMeta](classendstone_1_1BookMe
 | virtual bool | [**hasPages**](#function-haspages) () const = 0<br>_Checks for the existence of pages in the book._  |
 | virtual void | [**setPage**](#function-setpage) (int page, std::string data) = 0<br>_Sets the specified page in the book. Pages of the book must be contiguous._  |
 |  void | [**setPages**](#function-setpages-12) (Args &&... pages) <br>_Clears the existing book pages, and sets the book to use the provided pages._  |
-| virtual void | [**setPages**](#function-setpages-22) (std::vector&lt; std::string &gt; pages) = 0<br>_Maximum 50 pages with 798 characters per page._  |
+| virtual void | [**setPages**](#function-setpages-22) (std::vector&lt; std::string &gt; pages) = 0<br>_Maximum 50 pages with 256 characters per page._  |
 
 
 ## Public Functions inherited from endstone::ItemMeta
@@ -250,7 +250,7 @@ inline void endstone::WritableBookMeta::addPage (
 
 **Note:**
 
-Up to a maximum of 50 pages with 798 characters per page.
+Up to a maximum of 50 pages with 256 characters per page.
 
 
 
@@ -284,7 +284,7 @@ virtual void endstone::WritableBookMeta::addPage (
 
 **Note:**
 
-Up to a maximum of 50 pages with 798 characters per page.
+Up to a maximum of 50 pages with 256 characters per page.
 
 
 
@@ -435,7 +435,7 @@ virtual void endstone::WritableBookMeta::setPage (
 
 **Note:**
 
-The data can be up to 1024 characters in length, additional characters are truncated.
+The data can be up to 256 characters in length, additional characters are truncated.
 
 
 Pages are 1-indexed.
@@ -474,7 +474,7 @@ inline void endstone::WritableBookMeta::setPages (
 
 **Note:**
 
-Maximum 50 pages with 798 characters per page.
+Maximum 50 pages with 256 characters per page.
 
 
 
@@ -495,7 +495,7 @@ Maximum 50 pages with 798 characters per page.
 
 ### function setPages [2/2]
 
-_Maximum 50 pages with 798 characters per page._ 
+_Maximum 50 pages with 256 characters per page._ 
 ```C++
 virtual void endstone::WritableBookMeta::setPages (
     std::vector< std::string > pages
