@@ -45,7 +45,8 @@ EndstoneLevel::EndstoneLevel(::Level &level)
 
 void EndstoneLevel::addDimension(::Dimension &dimension)
 {
-    dimensions_[dimension.getDimensionId().value] = std::make_shared<EndstoneDimension>(dimension.getWeakRef(), *this);
+    dimensions_.insert_or_assign(dimension.getDimensionId().value,
+                                 std::make_shared<EndstoneDimension>(dimension.getWeakRef(), *this));
 }
 
 std::string EndstoneLevel::getName() const

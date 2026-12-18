@@ -51,7 +51,7 @@ private:
 
     EndstoneServer &server_;
     ::Level &level_;
-    std::map<int, std::shared_ptr<Dimension>> dimensions_;
+    std::map<int, NotNull<Dimension>> dimensions_;
     ServerWaypointManager waypoint_manager_;
 };
 
