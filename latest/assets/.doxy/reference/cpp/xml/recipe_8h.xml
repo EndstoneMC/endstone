@@ -445,6 +445,8 @@
         </childnode>
         <childnode refid="104" relation="include">
         </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
       </node>
       <node id="8">
         <label>endstone/inventory/item_type.h</label>
@@ -468,6 +470,8 @@
         <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
         </childnode>
       </node>
       <node id="86">

@@ -452,6 +452,8 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
       <node id="86">
         <label>endstone/inventory/player_inventory.h</label>

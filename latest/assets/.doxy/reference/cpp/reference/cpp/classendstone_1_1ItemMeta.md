@@ -61,7 +61,7 @@ Inherited by the following classes: [endstone::CrossbowMeta](classendstone_1_1Cr
 | virtual bool | [**addEnchant**](#function-addenchant) (EnchantmentId id, int level, bool force) = 0<br>_Adds the specified enchantment to this item meta._  |
 |  T \* | [**as**](#function-as-12) () <br> |
 |  const T \* | [**as**](#function-as-22) () const<br> |
-| virtual std::unique\_ptr&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a clone of the current metadata._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a clone of the current metadata._  |
 | virtual int | [**getDamage**](#function-getdamage) () const = 0<br>_Gets the damage._  |
 | virtual std::string | [**getDisplayName**](#function-getdisplayname) () const = 0<br>_Gets the display name that is set._  |
 | virtual int | [**getEnchantLevel**](#function-getenchantlevel) (EnchantmentId id) const = 0<br>_Checks for the level of the specified enchantment._  |
@@ -210,7 +210,7 @@ inline const T * endstone::ItemMeta::as () const
 
 _Creates a clone of the current metadata._ 
 ```C++
-virtual std::unique_ptr< ItemMeta > endstone::ItemMeta::clone () const = 0
+virtual NotNull < ItemMeta > endstone::ItemMeta::clone () const = 0
 ```
 
 

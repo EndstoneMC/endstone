@@ -32,6 +32,7 @@
 #include <vector>
 
 #include "endstone/enchantments/enchantment.h"
+#include "endstone/util/pointers.h"
 
 #define ENDSTONE_ITEM_META_TYPE(type) static constexpr auto MetaType = Type::type;
 
@@ -98,7 +99,7 @@ public:
 
     virtual void setRepairCost(int cost) = 0;
 
-    [[nodiscard]] virtual std::unique_ptr<ItemMeta> clone() const = 0;
+    [[nodiscard]] virtual NotNull<ItemMeta> clone() const = 0;
 
     [[nodiscard]] virtual const core::ItemMetaExtras &getExtras() const = 0;
 

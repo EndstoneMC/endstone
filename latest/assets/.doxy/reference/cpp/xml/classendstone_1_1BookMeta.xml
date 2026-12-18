@@ -298,7 +298,7 @@
       <member refid="classendstone_1_1WritableBookMeta_1a8c6bbef3da6c8cf8005b7d6c1ca9ac15" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>addPage</name></member>
       <member refid="classendstone_1_1ItemMeta_1af179bd7b745731e3d0f1e66828e45149" prot="public" virt="non-virtual"><scope>endstone::BookMeta</scope><name>as</name></member>
       <member refid="classendstone_1_1ItemMeta_1af5d8b132d9add8051466b9b19e3bfa61" prot="public" virt="non-virtual"><scope>endstone::BookMeta</scope><name>as</name></member>
-      <member refid="classendstone_1_1ItemMeta_1a6e2422771cf3c695b96dfbf279e17b4d" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>clone</name></member>
+      <member refid="classendstone_1_1ItemMeta_1a27dd5152563e8c36b309a66f1bcf9bb4" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>clone</name></member>
       <member refid="classendstone_1_1BookMeta_1a0575b8edcc2727899e4e44fcc941e737" prot="public" virt="non-virtual"><scope>endstone::BookMeta</scope><name>Generation</name></member>
       <member refid="classendstone_1_1BookMeta_1a04ea1998ed105347d0c6424104963835" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getAuthor</name></member>
       <member refid="classendstone_1_1ItemMeta_1a3892649cd822bf85b603d6a2b64b7ebd" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getDamage</name></member>

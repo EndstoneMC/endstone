@@ -51,9 +51,9 @@
 
 | Type | Name |
 | ---: | :--- |
-| virtual std::unique\_ptr&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**asMetaFor**](#function-asmetafor) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_Returns an appropriate item meta for the specified item type._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**asMetaFor**](#function-asmetafor) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_Returns an appropriate item meta for the specified item type._  |
 | virtual bool | [**equals**](#function-equals) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta1, const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta2) const = 0<br>_This method is used to compare two_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _objects._ |
-| virtual std::unique\_ptr&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**getItemMeta**](#function-getitemmeta) ([**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_This creates a new item meta for the item type._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**getItemMeta**](#function-getitemmeta) ([**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_This creates a new item meta for the item type._  |
 | virtual bool | [**isApplicable**](#function-isapplicable) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_This method checks the item meta to confirm that it is applicable (no data lost if applied) to the specified_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
 | virtual  | [**~ItemFactory**](#function-itemfactory) () = default<br> |
 
@@ -93,7 +93,7 @@
 
 _Returns an appropriate item meta for the specified item type._ 
 ```C++
-virtual std::unique_ptr< ItemMeta > endstone::ItemFactory::asMetaFor (
+virtual Nullable < ItemMeta > endstone::ItemFactory::asMetaFor (
     const ItemMeta * meta,
     ItemTypeId type
 ) const = 0
@@ -168,7 +168,7 @@ false if one of the meta has data the other does not, otherwise true
 
 _This creates a new item meta for the item type._ 
 ```C++
-virtual std::unique_ptr< ItemMeta > endstone::ItemFactory::getItemMeta (
+virtual Nullable < ItemMeta > endstone::ItemFactory::getItemMeta (
     ItemTypeId type
 ) const = 0
 ```
