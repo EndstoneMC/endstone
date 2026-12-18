@@ -35,52 +35,49 @@ class Identifier {
 public:
     static constexpr std::string_view Minecraft = "minecraft";
 
-    constexpr Identifier(const char *s) noexcept : Identifier(std::string_view{s}) {}
+    Identifier(const char *s) : Identifier(std::string_view{s}) {}
 
-    constexpr Identifier(const std::string &s) noexcept : Identifier(std::string_view{s}) {}
+    Identifier(const std::string &s) : Identifier(std::string_view{s}) {}
 
-    constexpr Identifier(const std::string_view &identifier) noexcept
+    Identifier(const std::string_view &identifier)
     {
-        const auto pos = identifier.rfind(':');
-        if (pos == std::string::npos) {
-            namespace_ = Minecraft;
-            key_ = identifier;
+        if (identifier.rfind(':') == std::string_view::npos) {
+            id_ = std::format("{}:{}", Minecraft, identifier);
         }
         else {
-            namespace_ = identifier.substr(0, pos);
-            key_ = identifier.substr(pos + 1);
+            id_ = identifier;
         }
     }
 
-    constexpr Identifier(const std::string_view &namespace_, const std::string_view &key) noexcept
-        : namespace_(namespace_), key_(key)
+    Identifier(const std::string_view &namespace_, const std::string_view &key)
+        : id_(std::format("{}:{}", namespace_, key))
     {
     }
 
-    [[nodiscard]] constexpr std::string_view getNamespace() const noexcept { return namespace_; }
-
-    [[nodiscard]] constexpr std::string_view getKey() const noexcept { return key_; }
-
-    constexpr bool operator==(const Identifier &other) const noexcept
+    [[nodiscard]] std::string_view getNamespace() const noexcept
     {
-        return namespace_ == other.namespace_ && key_ == other.key_;
+        return std::string_view{id_}.substr(0, id_.rfind(':'));
     }
 
-    constexpr bool operator!=(const Identifier &other) const noexcept { return !(*this == other); }
+    [[nodiscard]] std::string_view getKey() const noexcept { return std::string_view{id_}.substr(id_.rfind(':') + 1); }
+
+    bool operator==(const Identifier &other) const noexcept { return id_ == other.id_; }
+
+    bool operator!=(const Identifier &other) const noexcept { return !(*this == other); }
 
     operator std::string() const
     {
-        if (key_.empty()) {
+        if (getKey().empty()) {
             return "";
         }
-        return std::format("{}:{}", namespace_, key_);
+        return id_;
     }
 
-    static constexpr Identifier minecraft(const std::string_view key) noexcept { return {Minecraft, key}; }
+    static Identifier minecraft(const std::string_view key) { return {Minecraft, key}; }
 
 private:
-    std::string_view namespace_;
-    std::string_view key_;
+    friend struct std::hash<Identifier>;
+    std::string id_;
 };
 }  // namespace endstone
 
@@ -88,9 +85,7 @@ template <typename T>
 struct std::hash<endstone::Identifier<T>> {
     std::size_t operator()(const endstone::Identifier<T> &id) const noexcept
     {
-        auto seed = std::hash<std::string_view>{}(id.getNamespace());
-        seed ^= std::hash<std::string_view>{}(id.getKey()) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-        return seed;
+        return std::hash<std::string>{}(id.id_);
     }
 };
 

@@ -26,41 +26,46 @@
         <location file="include/endstone/identifier.h" line="32" column="39" bodyfile="include/endstone/identifier.h" bodystart="32" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1Identifier_1aaa50c36a2aa82726c6a14c15084e31de" prot="private" static="no" mutable="no">
-        <type>std::string_view</type>
-        <definition>std::string_view endstone::Identifier&lt; T &gt;::namespace_</definition>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classendstone_1_1Identifier_1aff02f5a2e0072e07184c8a4780afc724" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct</type>
+        <definition>friend struct std::hash&lt; Identifier &gt;</definition>
         <argsstring></argsstring>
-        <name>namespace_</name>
-        <qualifiedname>endstone::Identifier::namespace_</qualifiedname>
+        <name>std::hash&lt; Identifier &gt;</name>
+        <qualifiedname>endstone::Identifier::hash&lt; Identifier &gt;</qualifiedname>
+        <param>
+          <type>std::hash&lt; Identifier &gt;</type>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="78" column="22" bodyfile="include/endstone/identifier.h" bodystart="78" bodyend="-1"/>
+        <location file="include/endstone/identifier.h" line="72" column="23" bodyfile="include/endstone/identifier.h" bodystart="75" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1Identifier_1aef160f0e4f36db6cc3deded474484265" prot="private" static="no" mutable="no">
-        <type>std::string_view</type>
-        <definition>std::string_view endstone::Identifier&lt; T &gt;::key_</definition>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1Identifier_1ad3a0094c48fc5415341ffd0035d0e7d2" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string endstone::Identifier&lt; T &gt;::id_</definition>
         <argsstring></argsstring>
-        <name>key_</name>
-        <qualifiedname>endstone::Identifier::key_</qualifiedname>
+        <name>id_</name>
+        <qualifiedname>endstone::Identifier::id_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="79" column="22" bodyfile="include/endstone/identifier.h" bodystart="79" bodyend="-1"/>
+        <location file="include/endstone/identifier.h" line="76" column="17" bodyfile="include/endstone/identifier.h" bodystart="76" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1Identifier_1a8fb79d1d92931c86800559f3cb1dc442" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>constexpr</type>
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a50e53ab44563d3e7b4d9d52e76c4a50f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
         <definition>endstone::Identifier&lt; T &gt;::Identifier</definition>
-        <argsstring>(const char *s) noexcept</argsstring>
+        <argsstring>(const char *s)</argsstring>
         <name>Identifier</name>
         <qualifiedname>endstone::Identifier::Identifier</qualifiedname>
         <param>
@@ -73,12 +78,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="34" column="15" bodyfile="include/endstone/identifier.h" bodystart="34" bodyend="34"/>
+        <location file="include/endstone/identifier.h" line="34" column="5" bodyfile="include/endstone/identifier.h" bodystart="34" bodyend="34"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1a188a3d0cc50fa80ea6176183740fe007" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>constexpr</type>
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a52731eca132baf73cd2474cc2fd38932" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
         <definition>endstone::Identifier&lt; T &gt;::Identifier</definition>
-        <argsstring>(const std::string &amp;s) noexcept</argsstring>
+        <argsstring>(const std::string &amp;s)</argsstring>
         <name>Identifier</name>
         <qualifiedname>endstone::Identifier::Identifier</qualifiedname>
         <param>
@@ -91,12 +96,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="36" column="15" bodyfile="include/endstone/identifier.h" bodystart="36" bodyend="36"/>
+        <location file="include/endstone/identifier.h" line="36" column="5" bodyfile="include/endstone/identifier.h" bodystart="36" bodyend="36"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1a1433ff65a2a925be18f2537224160137" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>constexpr</type>
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a10703020be839b6a54ee3a27dba0f50c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
         <definition>endstone::Identifier&lt; T &gt;::Identifier</definition>
-        <argsstring>(const std::string_view &amp;identifier) noexcept</argsstring>
+        <argsstring>(const std::string_view &amp;identifier)</argsstring>
         <name>Identifier</name>
         <qualifiedname>endstone::Identifier::Identifier</qualifiedname>
         <param>
@@ -109,12 +114,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="38" column="15" bodyfile="include/endstone/identifier.h" bodystart="38" bodyend="49"/>
+        <location file="include/endstone/identifier.h" line="38" column="5" bodyfile="include/endstone/identifier.h" bodystart="38" bodyend="46"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1ad7a0a327a55eed2cae97237160b022a4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>constexpr</type>
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a59ee9c78b7a8eb89f7acb5cd3505ff3f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
         <definition>endstone::Identifier&lt; T &gt;::Identifier</definition>
-        <argsstring>(const std::string_view &amp;namespace_, const std::string_view &amp;key) noexcept</argsstring>
+        <argsstring>(const std::string_view &amp;namespace_, const std::string_view &amp;key)</argsstring>
         <name>Identifier</name>
         <qualifiedname>endstone::Identifier::Identifier</qualifiedname>
         <param>
@@ -131,9 +136,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="51" column="15" bodyfile="include/endstone/identifier.h" bodystart="51" bodyend="54"/>
+        <location file="include/endstone/identifier.h" line="48" column="5" bodyfile="include/endstone/identifier.h" bodystart="48" bodyend="51"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1af3574ba3a17f608f124f2d0315c3f21b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a3dc128db225f6be7f77b6924ca18d0b6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>std::string_view</type>
         <definition>std::string_view endstone::Identifier&lt; T &gt;::getNamespace</definition>
         <argsstring>() const noexcept</argsstring>
@@ -145,9 +150,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="56" column="33" bodyfile="include/endstone/identifier.h" bodystart="56" bodyend="56"/>
+        <location file="include/endstone/identifier.h" line="53" column="23" bodyfile="include/endstone/identifier.h" bodystart="53" bodyend="56"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1a43556ba00f67a5ff4e92555e86eda788" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Identifier_1ac327ccb08cc9ce367390bfb1b01eb5fe" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>std::string_view</type>
         <definition>std::string_view endstone::Identifier&lt; T &gt;::getKey</definition>
         <argsstring>() const noexcept</argsstring>
@@ -159,9 +164,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="58" column="33" bodyfile="include/endstone/identifier.h" bodystart="58" bodyend="58"/>
+        <location file="include/endstone/identifier.h" line="58" column="23" bodyfile="include/endstone/identifier.h" bodystart="58" bodyend="58"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1abf2ac66c2abfc0dcfcedd8fe17fefcca" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a9e9694c11445e662b9cad83374db5f4a" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool endstone::Identifier&lt; T &gt;::operator==</definition>
         <argsstring>(const Identifier &amp;other) const noexcept</argsstring>
@@ -177,9 +182,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="60" column="20" bodyfile="include/endstone/identifier.h" bodystart="60" bodyend="63"/>
+        <location file="include/endstone/identifier.h" line="60" column="10" bodyfile="include/endstone/identifier.h" bodystart="60" bodyend="60"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Identifier_1ae5dbb768ecac7d06848cde156e55f304" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Identifier_1ad02681a24b3978394422ae60a2b278ce" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool endstone::Identifier&lt; T &gt;::operator!=</definition>
         <argsstring>(const Identifier &amp;other) const noexcept</argsstring>
@@ -195,7 +200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="65" column="20" bodyfile="include/endstone/identifier.h" bodystart="65" bodyend="65"/>
+        <location file="include/endstone/identifier.h" line="62" column="10" bodyfile="include/endstone/identifier.h" bodystart="62" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Identifier_1af1a4a37a0a78e947b786cd6a39d7417a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -209,14 +214,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="67" column="5" bodyfile="include/endstone/identifier.h" bodystart="67" bodyend="73"/>
+        <location file="include/endstone/identifier.h" line="64" column="5" bodyfile="include/endstone/identifier.h" bodystart="64" bodyend="70"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Identifier_1a41104b294bb2d00ba234937306102982" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Identifier</type>
-        <definition>static constexpr Identifier endstone::Identifier&lt; T &gt;::minecraft</definition>
-        <argsstring>(const std::string_view key) noexcept</argsstring>
+        <definition>static Identifier endstone::Identifier&lt; T &gt;::minecraft</definition>
+        <argsstring>(const std::string_view key)</argsstring>
         <name>minecraft</name>
         <qualifiedname>endstone::Identifier::minecraft</qualifiedname>
         <param>
@@ -229,7 +234,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/identifier.h" line="75" column="33" bodyfile="include/endstone/identifier.h" bodystart="75" bodyend="75"/>
+        <location file="include/endstone/identifier.h" line="72" column="23" bodyfile="include/endstone/identifier.h" bodystart="72" bodyend="72"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -237,21 +242,21 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/identifier.h" line="27" column="1" bodyfile="include/endstone/identifier.h" bodystart="27" bodyend="80"/>
+    <location file="include/endstone/identifier.h" line="27" column="1" bodyfile="include/endstone/identifier.h" bodystart="27" bodyend="77"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Identifier_1a43556ba00f67a5ff4e92555e86eda788" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>getKey</name></member>
-      <member refid="classendstone_1_1Identifier_1af3574ba3a17f608f124f2d0315c3f21b" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>getNamespace</name></member>
-      <member refid="classendstone_1_1Identifier_1a8fb79d1d92931c86800559f3cb1dc442" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
-      <member refid="classendstone_1_1Identifier_1a188a3d0cc50fa80ea6176183740fe007" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
-      <member refid="classendstone_1_1Identifier_1a1433ff65a2a925be18f2537224160137" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
-      <member refid="classendstone_1_1Identifier_1ad7a0a327a55eed2cae97237160b022a4" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
-      <member refid="classendstone_1_1Identifier_1aef160f0e4f36db6cc3deded474484265" prot="private" virt="non-virtual"><scope>endstone::Identifier</scope><name>key_</name></member>
+      <member refid="classendstone_1_1Identifier_1ac327ccb08cc9ce367390bfb1b01eb5fe" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>getKey</name></member>
+      <member refid="classendstone_1_1Identifier_1a3dc128db225f6be7f77b6924ca18d0b6" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>getNamespace</name></member>
+      <member refid="classendstone_1_1Identifier_1ad3a0094c48fc5415341ffd0035d0e7d2" prot="private" virt="non-virtual"><scope>endstone::Identifier</scope><name>id_</name></member>
+      <member refid="classendstone_1_1Identifier_1a50e53ab44563d3e7b4d9d52e76c4a50f" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
+      <member refid="classendstone_1_1Identifier_1a52731eca132baf73cd2474cc2fd38932" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
+      <member refid="classendstone_1_1Identifier_1a10703020be839b6a54ee3a27dba0f50c" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
+      <member refid="classendstone_1_1Identifier_1a59ee9c78b7a8eb89f7acb5cd3505ff3f" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Identifier</name></member>
       <member refid="classendstone_1_1Identifier_1a1d08ebf05277cab89f84c39867903da5" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>Minecraft</name></member>
-      <member refid="classendstone_1_1Identifier_1aced1fc62bee261849335ffd6bb7fa591" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>minecraft</name></member>
-      <member refid="classendstone_1_1Identifier_1aaa50c36a2aa82726c6a14c15084e31de" prot="private" virt="non-virtual"><scope>endstone::Identifier</scope><name>namespace_</name></member>
+      <member refid="classendstone_1_1Identifier_1a41104b294bb2d00ba234937306102982" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>minecraft</name></member>
       <member refid="classendstone_1_1Identifier_1af1a4a37a0a78e947b786cd6a39d7417a" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>operator std::string</name></member>
-      <member refid="classendstone_1_1Identifier_1ae5dbb768ecac7d06848cde156e55f304" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>operator!=</name></member>
-      <member refid="classendstone_1_1Identifier_1abf2ac66c2abfc0dcfcedd8fe17fefcca" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>operator==</name></member>
+      <member refid="classendstone_1_1Identifier_1ad02681a24b3978394422ae60a2b278ce" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>operator!=</name></member>
+      <member refid="classendstone_1_1Identifier_1a9e9694c11445e662b9cad83374db5f4a" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>operator==</name></member>
+      <member refid="classendstone_1_1Identifier_1aff02f5a2e0072e07184c8a4780afc724" prot="public" virt="non-virtual"><scope>endstone::Identifier</scope><name>std::hash&lt; Identifier &gt;</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

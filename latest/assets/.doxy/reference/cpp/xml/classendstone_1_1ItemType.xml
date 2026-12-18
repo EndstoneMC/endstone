@@ -4,9 +4,9 @@
     <compoundname>endstone::ItemType</compoundname>
     <basecompoundref refid="classendstone_1_1Registry_1_1Type" prot="public" virt="non-virtual">endstone::Registry&lt; T &gt;::Type</basecompoundref>
     <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classendstone_1_1ItemType_1aee73c12bf0391b460432889b55496e59" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::ItemType::Air</definition>
+      <memberdef kind="variable" id="classendstone_1_1ItemType_1ae88ef8e5ee78d9743b8b2b9d79038203" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ItemType::Air</definition>
         <argsstring></argsstring>
         <name>Air</name>
         <qualifiedname>endstone::ItemType::Air</qualifiedname>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/item_type.h" line="27" column="27" bodyfile="include/endstone/inventory/item_type.h" bodystart="27" bodyend="-1"/>
+        <location file="include/endstone/inventory/item_type.h" line="27" column="30" bodyfile="include/endstone/inventory/item_type.h" bodystart="27" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -187,7 +187,7 @@
     </collaborationgraph>
     <location file="include/endstone/inventory/item_type.h" line="25" column="1" bodyfile="include/endstone/inventory/item_type.h" bodystart="25" bodyend="75"/>
     <listofallmembers>
-      <member refid="classendstone_1_1ItemType_1aee73c12bf0391b460432889b55496e59" prot="public" virt="non-virtual"><scope>endstone::ItemType</scope><name>Air</name></member>
+      <member refid="classendstone_1_1ItemType_1ae88ef8e5ee78d9743b8b2b9d79038203" prot="public" virt="non-virtual"><scope>endstone::ItemType</scope><name>Air</name></member>
       <member refid="classendstone_1_1ItemType_1afc38f163e45fb047c3f66d93131838eb" prot="public" virt="pure-virtual"><scope>endstone::ItemType</scope><name>createItemStack</name></member>
       <member refid="classendstone_1_1ItemType_1ae41d77467211c50202ccfc4b01e2a633" prot="public" virt="pure-virtual"><scope>endstone::ItemType</scope><name>createItemStack</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" prot="public" virt="non-virtual"><scope>endstone::ItemType</scope><name>get</name></member>

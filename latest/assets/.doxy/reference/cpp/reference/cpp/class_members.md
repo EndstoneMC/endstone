@@ -652,6 +652,7 @@
 * **ignore\_cancelled\_** ([**endstone::EventHandler**](classendstone_1_1EventHandler.md))
 * **isIgnoreCancelled** ([**endstone::EventHandler**](classendstone_1_1EventHandler.md))
 * **Identifier** ([**endstone::Identifier**](classendstone_1_1Identifier.md))
+* **id\_** ([**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::Skin**](classendstone_1_1Skin.md))
 * **Image** ([**endstone::Image**](classendstone_1_1Image.md))
 * **isEmpty** ([**endstone::Inventory**](classendstone_1_1Inventory.md))
 * **IpBanEntry** ([**endstone::IpBanEntry**](classendstone_1_1IpBanEntry.md))
@@ -687,7 +688,6 @@
 * **isRunning** ([**endstone::Scheduler**](classendstone_1_1Scheduler.md))
 * **isScoreSet** ([**endstone::Score**](classendstone_1_1Score.md))
 * **isPrimaryThread** ([**endstone::Server**](classendstone_1_1Server.md))
-* **id\_** ([**endstone::Skin**](classendstone_1_1Skin.md))
 * **image\_** ([**endstone::Skin**](classendstone_1_1Skin.md))
 * **isSync** ([**endstone::Task**](classendstone_1_1Task.md))
 * **isNil** ([**endstone::UUID**](classendstone_1_1UUID.md))
@@ -710,7 +710,6 @@
 * **KnockbackResistance** ([**endstone::Attribute**](classendstone_1_1Attribute.md))
 * **key\_type** ([**endstone::CompoundTag**](classendstone_1_1CompoundTag.md))
 * **Knockback** ([**endstone::Enchantment**](classendstone_1_1Enchantment.md))
-* **key\_** ([**endstone::Identifier**](classendstone_1_1Identifier.md))
 * **kick** ([**endstone::Player**](classendstone_1_1Player.md))
 
 
@@ -813,7 +812,6 @@
 * **name** ([**endstone::ClassInfo**](classendstone_1_1ClassInfo.md))
 * **Nausea** ([**endstone::EffectType**](classendstone_1_1EffectType.md))
 * **NightVision** ([**endstone::EffectType**](classendstone_1_1EffectType.md))
-* **namespace\_** ([**endstone::Identifier**](classendstone_1_1Identifier.md))
 * **normalizePitch** ([**endstone::Location**](classendstone_1_1Location.md))
 * **normalizeYaw** ([**endstone::Location**](classendstone_1_1Location.md))
 * **NotNull** ([**endstone::NotNull**](classendstone_1_1NotNull.md))

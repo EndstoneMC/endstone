@@ -32,81 +32,81 @@ namespace endstone {
 using EffectId = Identifier<class EffectType>;
 class EffectType {
 public:
-    static constexpr auto Speed = EffectId::minecraft("speed");
+    static inline const auto Speed = EffectId::minecraft("speed");
 
-    static constexpr auto Slowness = EffectId::minecraft("slowness");
+    static inline const auto Slowness = EffectId::minecraft("slowness");
 
-    static constexpr auto Haste = EffectId::minecraft("haste");
+    static inline const auto Haste = EffectId::minecraft("haste");
 
-    static constexpr auto MiningFatigue = EffectId::minecraft("mining_fatigue");
+    static inline const auto MiningFatigue = EffectId::minecraft("mining_fatigue");
 
-    static constexpr auto Strength = EffectId::minecraft("strength");
+    static inline const auto Strength = EffectId::minecraft("strength");
 
-    static constexpr auto InstantHealth = EffectId::minecraft("instant_health");
+    static inline const auto InstantHealth = EffectId::minecraft("instant_health");
 
-    static constexpr auto InstantDamage = EffectId::minecraft("instant_damage");
+    static inline const auto InstantDamage = EffectId::minecraft("instant_damage");
 
-    static constexpr auto JumpBoost = EffectId::minecraft("jump_boost");
+    static inline const auto JumpBoost = EffectId::minecraft("jump_boost");
 
-    static constexpr auto Nausea = EffectId::minecraft("nausea");
+    static inline const auto Nausea = EffectId::minecraft("nausea");
 
-    static constexpr auto Regeneration = EffectId::minecraft("regeneration");
+    static inline const auto Regeneration = EffectId::minecraft("regeneration");
 
-    static constexpr auto Resistance = EffectId::minecraft("resistance");
+    static inline const auto Resistance = EffectId::minecraft("resistance");
 
-    static constexpr auto FireResistance = EffectId::minecraft("fire_resistance");
+    static inline const auto FireResistance = EffectId::minecraft("fire_resistance");
 
-    static constexpr auto WaterBreathing = EffectId::minecraft("water_breathing");
+    static inline const auto WaterBreathing = EffectId::minecraft("water_breathing");
 
-    static constexpr auto Invisibility = EffectId::minecraft("invisibility");
+    static inline const auto Invisibility = EffectId::minecraft("invisibility");
 
-    static constexpr auto Blindness = EffectId::minecraft("blindness");
+    static inline const auto Blindness = EffectId::minecraft("blindness");
 
-    static constexpr auto NightVision = EffectId::minecraft("night_vision");
+    static inline const auto NightVision = EffectId::minecraft("night_vision");
 
-    static constexpr auto Hunger = EffectId::minecraft("hunger");
+    static inline const auto Hunger = EffectId::minecraft("hunger");
 
-    static constexpr auto Weakness = EffectId::minecraft("weakness");
+    static inline const auto Weakness = EffectId::minecraft("weakness");
 
-    static constexpr auto Poison = EffectId::minecraft("poison");
+    static inline const auto Poison = EffectId::minecraft("poison");
 
-    static constexpr auto Wither = EffectId::minecraft("wither");
+    static inline const auto Wither = EffectId::minecraft("wither");
 
-    static constexpr auto HealthBoost = EffectId::minecraft("health_boost");
+    static inline const auto HealthBoost = EffectId::minecraft("health_boost");
 
-    static constexpr auto Absorption = EffectId::minecraft("absorption");
+    static inline const auto Absorption = EffectId::minecraft("absorption");
 
-    static constexpr auto Saturation = EffectId::minecraft("saturation");
+    static inline const auto Saturation = EffectId::minecraft("saturation");
 
-    static constexpr auto Levitation = EffectId::minecraft("levitation");
+    static inline const auto Levitation = EffectId::minecraft("levitation");
 
-    static constexpr auto FatalPoison = EffectId::minecraft("fatal_poison");
+    static inline const auto FatalPoison = EffectId::minecraft("fatal_poison");
 
-    static constexpr auto ConduitPower = EffectId::minecraft("conduit_power");
+    static inline const auto ConduitPower = EffectId::minecraft("conduit_power");
 
-    static constexpr auto SlowFalling = EffectId::minecraft("slow_falling");
+    static inline const auto SlowFalling = EffectId::minecraft("slow_falling");
 
-    static constexpr auto BadOmen = EffectId::minecraft("bad_omen");
+    static inline const auto BadOmen = EffectId::minecraft("bad_omen");
 
-    static constexpr auto HeroOfTheVillage = EffectId::minecraft("village_hero");
+    static inline const auto HeroOfTheVillage = EffectId::minecraft("village_hero");
 
-    static constexpr auto Darkness = EffectId::minecraft("darkness");
+    static inline const auto Darkness = EffectId::minecraft("darkness");
 
-    static constexpr auto TrialOmen = EffectId::minecraft("trial_omen");
+    static inline const auto TrialOmen = EffectId::minecraft("trial_omen");
 
-    static constexpr auto WindCharged = EffectId::minecraft("wind_charged");
+    static inline const auto WindCharged = EffectId::minecraft("wind_charged");
 
-    static constexpr auto Weaving = EffectId::minecraft("weaving");
+    static inline const auto Weaving = EffectId::minecraft("weaving");
 
-    static constexpr auto Oozing = EffectId::minecraft("oozing");
+    static inline const auto Oozing = EffectId::minecraft("oozing");
 
-    static constexpr auto Infested = EffectId::minecraft("infested");
+    static inline const auto Infested = EffectId::minecraft("infested");
 
-    static constexpr auto RaidOmen = EffectId::minecraft("raid_omen");
+    static inline const auto RaidOmen = EffectId::minecraft("raid_omen");
 
-    static constexpr auto BreathOfTheNautilus = EffectId::minecraft("breath_of_the_nautilus");
+    static inline const auto BreathOfTheNautilus = EffectId::minecraft("breath_of_the_nautilus");
 
-    static constexpr auto Freezing = EffectId::minecraft("freezing");
+    static inline const auto Freezing = EffectId::minecraft("freezing");
 };
 }  // namespace endstone
 ```

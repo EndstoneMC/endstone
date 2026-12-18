@@ -38,22 +38,22 @@ _All attribute types._
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**Absorption**](#variable-absorption)   = `AttributeId::minecraft("absorption")`<br>_Absorption of an entity._  |
-|  auto | [**AttackDamage**](#variable-attackdamage)   = `AttributeId::minecraft("attack\_damage")`<br>_Attack damage of an entity._  |
-|  auto | [**FollowRange**](#variable-followrange)   = `AttributeId::minecraft("follow\_range")`<br>_Range at which an entity will follow others._  |
-|  auto | [**Health**](#variable-health)   = `AttributeId::minecraft("health")`<br>_Health of an entity._  |
-|  auto | [**JumpStrength**](#variable-jumpstrength)   = `AttributeId::minecraft("jump\_strength")`<br>_Strength with which an entity will jump._  |
-|  auto | [**KnockbackResistance**](#variable-knockbackresistance)   = `AttributeId::minecraft("knockback\_resistance")`<br>_Resistance of an entity to knockback._  |
-|  auto | [**LavaMovementSpeed**](#variable-lavamovementspeed)   = `AttributeId::minecraft("lava\_movement")`<br>_Movement speed of an entity in lava._  |
-|  auto | [**Luck**](#variable-luck)   = `AttributeId::minecraft("luck")`<br>_Luck bonus of an entity._  |
-|  auto | [**MovementSpeed**](#variable-movementspeed)   = `AttributeId::minecraft("movement")`<br>_Movement speed of an entity._  |
-|  auto | [**PlayerExhaustion**](#variable-playerexhaustion)   = `AttributeId::minecraft("player.exhaustion")`<br>_Exhaustion level of a player._  |
-|  auto | [**PlayerExperience**](#variable-playerexperience)   = `AttributeId::minecraft("player.experience")`<br>_Progress toward the next experience level of a player._  |
-|  auto | [**PlayerHunger**](#variable-playerhunger)   = `AttributeId::minecraft("player.hunger")`<br>_Hunger level of a player._  |
-|  auto | [**PlayerLevel**](#variable-playerlevel)   = `AttributeId::minecraft("player.level")`<br>_Experience level of a player._  |
-|  auto | [**PlayerSaturation**](#variable-playersaturation)   = `AttributeId::minecraft("player.saturation")`<br>_Saturation level of a player._  |
-|  auto | [**UnderwaterMovementSpeed**](#variable-underwatermovementspeed)   = `AttributeId::minecraft("underwater\_movement")`<br>_Movement speed of an entity underwater._  |
-|  auto | [**ZombieSpawnReinforcements**](#variable-zombiespawnreinforcements)   = `AttributeId::minecraft("zombie.spawn\_reinforcements")`<br>_Chance of a zombie to spawn reinforcements._  |
+|  const auto | [**Absorption**](#variable-absorption)   = `AttributeId::minecraft("absorption")`<br>_Absorption of an entity._  |
+|  const auto | [**AttackDamage**](#variable-attackdamage)   = `AttributeId::minecraft("attack\_damage")`<br>_Attack damage of an entity._  |
+|  const auto | [**FollowRange**](#variable-followrange)   = `AttributeId::minecraft("follow\_range")`<br>_Range at which an entity will follow others._  |
+|  const auto | [**Health**](#variable-health)   = `AttributeId::minecraft("health")`<br>_Health of an entity._  |
+|  const auto | [**JumpStrength**](#variable-jumpstrength)   = `AttributeId::minecraft("jump\_strength")`<br>_Strength with which an entity will jump._  |
+|  const auto | [**KnockbackResistance**](#variable-knockbackresistance)   = `AttributeId::minecraft("knockback\_resistance")`<br>_Resistance of an entity to knockback._  |
+|  const auto | [**LavaMovementSpeed**](#variable-lavamovementspeed)   = `AttributeId::minecraft("lava\_movement")`<br>_Movement speed of an entity in lava._  |
+|  const auto | [**Luck**](#variable-luck)   = `AttributeId::minecraft("luck")`<br>_Luck bonus of an entity._  |
+|  const auto | [**MovementSpeed**](#variable-movementspeed)   = `AttributeId::minecraft("movement")`<br>_Movement speed of an entity._  |
+|  const auto | [**PlayerExhaustion**](#variable-playerexhaustion)   = `AttributeId::minecraft("player.exhaustion")`<br>_Exhaustion level of a player._  |
+|  const auto | [**PlayerExperience**](#variable-playerexperience)   = `AttributeId::minecraft("player.experience")`<br>_Progress toward the next experience level of a player._  |
+|  const auto | [**PlayerHunger**](#variable-playerhunger)   = `AttributeId::minecraft("player.hunger")`<br>_Hunger level of a player._  |
+|  const auto | [**PlayerLevel**](#variable-playerlevel)   = `AttributeId::minecraft("player.level")`<br>_Experience level of a player._  |
+|  const auto | [**PlayerSaturation**](#variable-playersaturation)   = `AttributeId::minecraft("player.saturation")`<br>_Saturation level of a player._  |
+|  const auto | [**UnderwaterMovementSpeed**](#variable-underwatermovementspeed)   = `AttributeId::minecraft("underwater\_movement")`<br>_Movement speed of an entity underwater._  |
+|  const auto | [**ZombieSpawnReinforcements**](#variable-zombiespawnreinforcements)   = `AttributeId::minecraft("zombie.spawn\_reinforcements")`<br>_Chance of a zombie to spawn reinforcements._  |
 
 
 
@@ -105,7 +105,7 @@ _All attribute types._
 
 _Absorption of an entity._ 
 ```C++
-auto endstone::Attribute::Absorption;
+const auto endstone::Attribute::Absorption;
 ```
 
 
@@ -119,7 +119,7 @@ auto endstone::Attribute::Absorption;
 
 _Attack damage of an entity._ 
 ```C++
-auto endstone::Attribute::AttackDamage;
+const auto endstone::Attribute::AttackDamage;
 ```
 
 
@@ -133,7 +133,7 @@ auto endstone::Attribute::AttackDamage;
 
 _Range at which an entity will follow others._ 
 ```C++
-auto endstone::Attribute::FollowRange;
+const auto endstone::Attribute::FollowRange;
 ```
 
 
@@ -147,7 +147,7 @@ auto endstone::Attribute::FollowRange;
 
 _Health of an entity._ 
 ```C++
-auto endstone::Attribute::Health;
+const auto endstone::Attribute::Health;
 ```
 
 
@@ -161,7 +161,7 @@ auto endstone::Attribute::Health;
 
 _Strength with which an entity will jump._ 
 ```C++
-auto endstone::Attribute::JumpStrength;
+const auto endstone::Attribute::JumpStrength;
 ```
 
 
@@ -175,7 +175,7 @@ auto endstone::Attribute::JumpStrength;
 
 _Resistance of an entity to knockback._ 
 ```C++
-auto endstone::Attribute::KnockbackResistance;
+const auto endstone::Attribute::KnockbackResistance;
 ```
 
 
@@ -189,7 +189,7 @@ auto endstone::Attribute::KnockbackResistance;
 
 _Movement speed of an entity in lava._ 
 ```C++
-auto endstone::Attribute::LavaMovementSpeed;
+const auto endstone::Attribute::LavaMovementSpeed;
 ```
 
 
@@ -203,7 +203,7 @@ auto endstone::Attribute::LavaMovementSpeed;
 
 _Luck bonus of an entity._ 
 ```C++
-auto endstone::Attribute::Luck;
+const auto endstone::Attribute::Luck;
 ```
 
 
@@ -217,7 +217,7 @@ auto endstone::Attribute::Luck;
 
 _Movement speed of an entity._ 
 ```C++
-auto endstone::Attribute::MovementSpeed;
+const auto endstone::Attribute::MovementSpeed;
 ```
 
 
@@ -231,7 +231,7 @@ auto endstone::Attribute::MovementSpeed;
 
 _Exhaustion level of a player._ 
 ```C++
-auto endstone::Attribute::PlayerExhaustion;
+const auto endstone::Attribute::PlayerExhaustion;
 ```
 
 
@@ -245,7 +245,7 @@ auto endstone::Attribute::PlayerExhaustion;
 
 _Progress toward the next experience level of a player._ 
 ```C++
-auto endstone::Attribute::PlayerExperience;
+const auto endstone::Attribute::PlayerExperience;
 ```
 
 
@@ -259,7 +259,7 @@ auto endstone::Attribute::PlayerExperience;
 
 _Hunger level of a player._ 
 ```C++
-auto endstone::Attribute::PlayerHunger;
+const auto endstone::Attribute::PlayerHunger;
 ```
 
 
@@ -273,7 +273,7 @@ auto endstone::Attribute::PlayerHunger;
 
 _Experience level of a player._ 
 ```C++
-auto endstone::Attribute::PlayerLevel;
+const auto endstone::Attribute::PlayerLevel;
 ```
 
 
@@ -287,7 +287,7 @@ auto endstone::Attribute::PlayerLevel;
 
 _Saturation level of a player._ 
 ```C++
-auto endstone::Attribute::PlayerSaturation;
+const auto endstone::Attribute::PlayerSaturation;
 ```
 
 
@@ -301,7 +301,7 @@ auto endstone::Attribute::PlayerSaturation;
 
 _Movement speed of an entity underwater._ 
 ```C++
-auto endstone::Attribute::UnderwaterMovementSpeed;
+const auto endstone::Attribute::UnderwaterMovementSpeed;
 ```
 
 
@@ -315,7 +315,7 @@ auto endstone::Attribute::UnderwaterMovementSpeed;
 
 _Chance of a zombie to spawn reinforcements._ 
 ```C++
-auto endstone::Attribute::ZombieSpawnReinforcements;
+const auto endstone::Attribute::ZombieSpawnReinforcements;
 ```
 
 

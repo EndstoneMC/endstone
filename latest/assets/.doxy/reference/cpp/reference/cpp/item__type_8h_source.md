@@ -31,7 +31,7 @@ class ItemStack;
 using ItemTypeId = Identifier<ItemType>;
 class ItemType : public Registry<ItemType>::Type {
 public:
-    static constexpr auto Air = ItemTypeId::minecraft("air");
+    static inline const auto Air = ItemTypeId::minecraft("air");
 
     ENDSTONE_REGISTRY_TYPE(ItemType)
 

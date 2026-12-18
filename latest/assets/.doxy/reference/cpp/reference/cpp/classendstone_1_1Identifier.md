@@ -59,10 +59,10 @@ _Represents a identifier consisting of two components: a namespace and a key._
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr | [**Identifier**](#function-identifier-14) (const char \* s) noexcept<br> |
-|  constexpr | [**Identifier**](#function-identifier-24) (const std::string & s) noexcept<br> |
-|  constexpr | [**Identifier**](#function-identifier-34) (const std::string\_view & identifier) noexcept<br> |
-|  constexpr | [**Identifier**](#function-identifier-44) (const std::string\_view & namespace\_, const std::string\_view & key) noexcept<br> |
+|   | [**Identifier**](#function-identifier-14) (const char \* s) <br> |
+|   | [**Identifier**](#function-identifier-24) (const std::string & s) <br> |
+|   | [**Identifier**](#function-identifier-34) (const std::string\_view & identifier) <br> |
+|   | [**Identifier**](#function-identifier-44) (const std::string\_view & namespace\_, const std::string\_view & key) <br> |
 |  std::string\_view | [**getKey**](#function-getkey) () noexcept const<br> |
 |  std::string\_view | [**getNamespace**](#function-getnamespace) () noexcept const<br> |
 |   | [**string**](#function-string) () const<br> |
@@ -74,7 +74,7 @@ _Represents a identifier consisting of two components: a namespace and a key._
 
 | Type | Name |
 | ---: | :--- |
-|  Identifier | [**minecraft**](#function-minecraft) (const std::string\_view key) noexcept<br> |
+|  Identifier | [**minecraft**](#function-minecraft) (const std::string\_view key) <br> |
 
 
 
@@ -125,9 +125,9 @@ std::string_view endstone::Identifier< T >::Minecraft;
 ### function Identifier [1/4]
 
 ```C++
-inline constexpr endstone::Identifier::Identifier (
+inline endstone::Identifier::Identifier (
     const char * s
-) noexcept
+) 
 ```
 
 
@@ -140,9 +140,9 @@ inline constexpr endstone::Identifier::Identifier (
 ### function Identifier [2/4]
 
 ```C++
-inline constexpr endstone::Identifier::Identifier (
+inline endstone::Identifier::Identifier (
     const std::string & s
-) noexcept
+) 
 ```
 
 
@@ -155,9 +155,9 @@ inline constexpr endstone::Identifier::Identifier (
 ### function Identifier [3/4]
 
 ```C++
-inline constexpr endstone::Identifier::Identifier (
+inline endstone::Identifier::Identifier (
     const std::string_view & identifier
-) noexcept
+) 
 ```
 
 
@@ -170,10 +170,10 @@ inline constexpr endstone::Identifier::Identifier (
 ### function Identifier [4/4]
 
 ```C++
-inline constexpr endstone::Identifier::Identifier (
+inline endstone::Identifier::Identifier (
     const std::string_view & namespace_,
     const std::string_view & key
-) noexcept
+) 
 ```
 
 
@@ -259,7 +259,24 @@ inline bool endstone::Identifier::operator== (
 ```C++
 static inline Identifier endstone::Identifier::minecraft (
     const std::string_view key
-) noexcept
+) 
+```
+
+
+
+
+<hr>## Friends Documentation
+
+
+
+
+
+### friend hash&lt; Identifier &gt; 
+
+```C++
+struct endstone::Identifier::hash< Identifier > (
+    std::hash< Identifier >
+) 
 ```
 
 

@@ -38,55 +38,55 @@ _All potion types._
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**Awkward**](#variable-awkward)   = `PotionId(Minecraft, "awkward")`<br> |
-|  auto | [**FireResistance**](#variable-fireresistance)   = `PotionId(Minecraft, "fire\_resistance")`<br> |
-|  auto | [**Freezing**](#variable-freezing)   = `PotionId(Minecraft, "freezing")`<br> |
-|  auto | [**Harming**](#variable-harming)   = `PotionId(Minecraft, "harming")`<br> |
-|  auto | [**Healing**](#variable-healing)   = `PotionId(Minecraft, "healing")`<br> |
-|  auto | [**Infested**](#variable-infested)   = `PotionId(Minecraft, "infested")`<br> |
-|  auto | [**Invisibility**](#variable-invisibility)   = `PotionId(Minecraft, "invisibility")`<br> |
-|  auto | [**Leaping**](#variable-leaping)   = `PotionId(Minecraft, "leaping")`<br> |
-|  auto | [**LongFireResistance**](#variable-longfireresistance)   = `PotionId(Minecraft, "long\_fire\_resistance")`<br> |
-|  auto | [**LongFreezing**](#variable-longfreezing)   = `PotionId(Minecraft, "long\_freezing")`<br> |
-|  auto | [**LongInvisibility**](#variable-longinvisibility)   = `PotionId(Minecraft, "long\_invisibility")`<br> |
-|  auto | [**LongLeaping**](#variable-longleaping)   = `PotionId(Minecraft, "long\_leaping")`<br> |
-|  auto | [**LongMundane**](#variable-longmundane)   = `PotionId(Minecraft, "long\_mundane")`<br> |
-|  auto | [**LongNightvision**](#variable-longnightvision)   = `PotionId(Minecraft, "long\_nightvision")`<br> |
-|  auto | [**LongPoison**](#variable-longpoison)   = `PotionId(Minecraft, "long\_poison")`<br> |
-|  auto | [**LongRegeneration**](#variable-longregeneration)   = `PotionId(Minecraft, "long\_regeneration")`<br> |
-|  auto | [**LongSlowFalling**](#variable-longslowfalling)   = `PotionId(Minecraft, "long\_slow\_falling")`<br> |
-|  auto | [**LongSlowness**](#variable-longslowness)   = `PotionId(Minecraft, "long\_slowness")`<br> |
-|  auto | [**LongStrength**](#variable-longstrength)   = `PotionId(Minecraft, "long\_strength")`<br> |
-|  auto | [**LongSwiftness**](#variable-longswiftness)   = `PotionId(Minecraft, "long\_swiftness")`<br> |
-|  auto | [**LongTurtleMaster**](#variable-longturtlemaster)   = `PotionId(Minecraft, "long\_turtle\_master")`<br> |
-|  auto | [**LongWaterBreathing**](#variable-longwaterbreathing)   = `PotionId(Minecraft, "long\_water\_breathing")`<br> |
-|  auto | [**LongWeakness**](#variable-longweakness)   = `PotionId(Minecraft, "long\_weakness")`<br> |
-|  auto | [**Mundane**](#variable-mundane)   = `PotionId(Minecraft, "mundane")`<br> |
-|  auto | [**Nightvision**](#variable-nightvision)   = `PotionId(Minecraft, "nightvision")`<br> |
-|  auto | [**Oozing**](#variable-oozing)   = `PotionId(Minecraft, "oozing")`<br> |
-|  auto | [**Poison**](#variable-poison)   = `PotionId(Minecraft, "poison")`<br> |
-|  auto | [**Regeneration**](#variable-regeneration)   = `PotionId(Minecraft, "regeneration")`<br> |
-|  auto | [**SlowFalling**](#variable-slowfalling)   = `PotionId(Minecraft, "slow\_falling")`<br> |
-|  auto | [**Slowness**](#variable-slowness)   = `PotionId(Minecraft, "slowness")`<br> |
-|  auto | [**Strength**](#variable-strength)   = `PotionId(Minecraft, "strength")`<br> |
-|  auto | [**StrongHarming**](#variable-strongharming)   = `PotionId(Minecraft, "strong\_harming")`<br> |
-|  auto | [**StrongHealing**](#variable-stronghealing)   = `PotionId(Minecraft, "strong\_healing")`<br> |
-|  auto | [**StrongLeaping**](#variable-strongleaping)   = `PotionId(Minecraft, "strong\_leaping")`<br> |
-|  auto | [**StrongPoison**](#variable-strongpoison)   = `PotionId(Minecraft, "strong\_poison")`<br> |
-|  auto | [**StrongRegeneration**](#variable-strongregeneration)   = `PotionId(Minecraft, "strong\_regeneration")`<br> |
-|  auto | [**StrongSlowness**](#variable-strongslowness)   = `PotionId(Minecraft, "strong\_slowness")`<br> |
-|  auto | [**StrongStrength**](#variable-strongstrength)   = `PotionId(Minecraft, "strong\_strength")`<br> |
-|  auto | [**StrongSwiftness**](#variable-strongswiftness)   = `PotionId(Minecraft, "strong\_swiftness")`<br> |
-|  auto | [**StrongTurtleMaster**](#variable-strongturtlemaster)   = `PotionId(Minecraft, "strong\_turtle\_master")`<br> |
-|  auto | [**Swiftness**](#variable-swiftness)   = `PotionId(Minecraft, "swiftness")`<br> |
-|  auto | [**Thick**](#variable-thick)   = `PotionId(Minecraft, "thick")`<br> |
-|  auto | [**TurtleMaster**](#variable-turtlemaster)   = `PotionId(Minecraft, "turtle\_master")`<br> |
-|  auto | [**Water**](#variable-water)   = `PotionId(Minecraft, "water")`<br> |
-|  auto | [**WaterBreathing**](#variable-waterbreathing)   = `PotionId(Minecraft, "water\_breathing")`<br> |
-|  auto | [**Weakness**](#variable-weakness)   = `PotionId(Minecraft, "weakness")`<br> |
-|  auto | [**Weaving**](#variable-weaving)   = `PotionId(Minecraft, "weaving")`<br> |
-|  auto | [**WindCharged**](#variable-windcharged)   = `PotionId(Minecraft, "wind\_charged")`<br> |
-|  auto | [**Wither**](#variable-wither)   = `PotionId(Minecraft, "wither")`<br> |
+|  const auto | [**Awkward**](#variable-awkward)   = `PotionId(Minecraft, "awkward")`<br> |
+|  const auto | [**FireResistance**](#variable-fireresistance)   = `PotionId(Minecraft, "fire\_resistance")`<br> |
+|  const auto | [**Freezing**](#variable-freezing)   = `PotionId(Minecraft, "freezing")`<br> |
+|  const auto | [**Harming**](#variable-harming)   = `PotionId(Minecraft, "harming")`<br> |
+|  const auto | [**Healing**](#variable-healing)   = `PotionId(Minecraft, "healing")`<br> |
+|  const auto | [**Infested**](#variable-infested)   = `PotionId(Minecraft, "infested")`<br> |
+|  const auto | [**Invisibility**](#variable-invisibility)   = `PotionId(Minecraft, "invisibility")`<br> |
+|  const auto | [**Leaping**](#variable-leaping)   = `PotionId(Minecraft, "leaping")`<br> |
+|  const auto | [**LongFireResistance**](#variable-longfireresistance)   = `PotionId(Minecraft, "long\_fire\_resistance")`<br> |
+|  const auto | [**LongFreezing**](#variable-longfreezing)   = `PotionId(Minecraft, "long\_freezing")`<br> |
+|  const auto | [**LongInvisibility**](#variable-longinvisibility)   = `PotionId(Minecraft, "long\_invisibility")`<br> |
+|  const auto | [**LongLeaping**](#variable-longleaping)   = `PotionId(Minecraft, "long\_leaping")`<br> |
+|  const auto | [**LongMundane**](#variable-longmundane)   = `PotionId(Minecraft, "long\_mundane")`<br> |
+|  const auto | [**LongNightvision**](#variable-longnightvision)   = `PotionId(Minecraft, "long\_nightvision")`<br> |
+|  const auto | [**LongPoison**](#variable-longpoison)   = `PotionId(Minecraft, "long\_poison")`<br> |
+|  const auto | [**LongRegeneration**](#variable-longregeneration)   = `PotionId(Minecraft, "long\_regeneration")`<br> |
+|  const auto | [**LongSlowFalling**](#variable-longslowfalling)   = `PotionId(Minecraft, "long\_slow\_falling")`<br> |
+|  const auto | [**LongSlowness**](#variable-longslowness)   = `PotionId(Minecraft, "long\_slowness")`<br> |
+|  const auto | [**LongStrength**](#variable-longstrength)   = `PotionId(Minecraft, "long\_strength")`<br> |
+|  const auto | [**LongSwiftness**](#variable-longswiftness)   = `PotionId(Minecraft, "long\_swiftness")`<br> |
+|  const auto | [**LongTurtleMaster**](#variable-longturtlemaster)   = `PotionId(Minecraft, "long\_turtle\_master")`<br> |
+|  const auto | [**LongWaterBreathing**](#variable-longwaterbreathing)   = `PotionId(Minecraft, "long\_water\_breathing")`<br> |
+|  const auto | [**LongWeakness**](#variable-longweakness)   = `PotionId(Minecraft, "long\_weakness")`<br> |
+|  const auto | [**Mundane**](#variable-mundane)   = `PotionId(Minecraft, "mundane")`<br> |
+|  const auto | [**Nightvision**](#variable-nightvision)   = `PotionId(Minecraft, "nightvision")`<br> |
+|  const auto | [**Oozing**](#variable-oozing)   = `PotionId(Minecraft, "oozing")`<br> |
+|  const auto | [**Poison**](#variable-poison)   = `PotionId(Minecraft, "poison")`<br> |
+|  const auto | [**Regeneration**](#variable-regeneration)   = `PotionId(Minecraft, "regeneration")`<br> |
+|  const auto | [**SlowFalling**](#variable-slowfalling)   = `PotionId(Minecraft, "slow\_falling")`<br> |
+|  const auto | [**Slowness**](#variable-slowness)   = `PotionId(Minecraft, "slowness")`<br> |
+|  const auto | [**Strength**](#variable-strength)   = `PotionId(Minecraft, "strength")`<br> |
+|  const auto | [**StrongHarming**](#variable-strongharming)   = `PotionId(Minecraft, "strong\_harming")`<br> |
+|  const auto | [**StrongHealing**](#variable-stronghealing)   = `PotionId(Minecraft, "strong\_healing")`<br> |
+|  const auto | [**StrongLeaping**](#variable-strongleaping)   = `PotionId(Minecraft, "strong\_leaping")`<br> |
+|  const auto | [**StrongPoison**](#variable-strongpoison)   = `PotionId(Minecraft, "strong\_poison")`<br> |
+|  const auto | [**StrongRegeneration**](#variable-strongregeneration)   = `PotionId(Minecraft, "strong\_regeneration")`<br> |
+|  const auto | [**StrongSlowness**](#variable-strongslowness)   = `PotionId(Minecraft, "strong\_slowness")`<br> |
+|  const auto | [**StrongStrength**](#variable-strongstrength)   = `PotionId(Minecraft, "strong\_strength")`<br> |
+|  const auto | [**StrongSwiftness**](#variable-strongswiftness)   = `PotionId(Minecraft, "strong\_swiftness")`<br> |
+|  const auto | [**StrongTurtleMaster**](#variable-strongturtlemaster)   = `PotionId(Minecraft, "strong\_turtle\_master")`<br> |
+|  const auto | [**Swiftness**](#variable-swiftness)   = `PotionId(Minecraft, "swiftness")`<br> |
+|  const auto | [**Thick**](#variable-thick)   = `PotionId(Minecraft, "thick")`<br> |
+|  const auto | [**TurtleMaster**](#variable-turtlemaster)   = `PotionId(Minecraft, "turtle\_master")`<br> |
+|  const auto | [**Water**](#variable-water)   = `PotionId(Minecraft, "water")`<br> |
+|  const auto | [**WaterBreathing**](#variable-waterbreathing)   = `PotionId(Minecraft, "water\_breathing")`<br> |
+|  const auto | [**Weakness**](#variable-weakness)   = `PotionId(Minecraft, "weakness")`<br> |
+|  const auto | [**Weaving**](#variable-weaving)   = `PotionId(Minecraft, "weaving")`<br> |
+|  const auto | [**WindCharged**](#variable-windcharged)   = `PotionId(Minecraft, "wind\_charged")`<br> |
+|  const auto | [**Wither**](#variable-wither)   = `PotionId(Minecraft, "wither")`<br> |
 
 
 
@@ -137,7 +137,7 @@ _All potion types._
 ### variable Awkward 
 
 ```C++
-auto endstone::PotionType::Awkward;
+const auto endstone::PotionType::Awkward;
 ```
 
 
@@ -150,7 +150,7 @@ auto endstone::PotionType::Awkward;
 ### variable FireResistance 
 
 ```C++
-auto endstone::PotionType::FireResistance;
+const auto endstone::PotionType::FireResistance;
 ```
 
 
@@ -163,7 +163,7 @@ auto endstone::PotionType::FireResistance;
 ### variable Freezing 
 
 ```C++
-auto endstone::PotionType::Freezing;
+const auto endstone::PotionType::Freezing;
 ```
 
 
@@ -176,7 +176,7 @@ auto endstone::PotionType::Freezing;
 ### variable Harming 
 
 ```C++
-auto endstone::PotionType::Harming;
+const auto endstone::PotionType::Harming;
 ```
 
 
@@ -189,7 +189,7 @@ auto endstone::PotionType::Harming;
 ### variable Healing 
 
 ```C++
-auto endstone::PotionType::Healing;
+const auto endstone::PotionType::Healing;
 ```
 
 
@@ -202,7 +202,7 @@ auto endstone::PotionType::Healing;
 ### variable Infested 
 
 ```C++
-auto endstone::PotionType::Infested;
+const auto endstone::PotionType::Infested;
 ```
 
 
@@ -215,7 +215,7 @@ auto endstone::PotionType::Infested;
 ### variable Invisibility 
 
 ```C++
-auto endstone::PotionType::Invisibility;
+const auto endstone::PotionType::Invisibility;
 ```
 
 
@@ -228,7 +228,7 @@ auto endstone::PotionType::Invisibility;
 ### variable Leaping 
 
 ```C++
-auto endstone::PotionType::Leaping;
+const auto endstone::PotionType::Leaping;
 ```
 
 
@@ -241,7 +241,7 @@ auto endstone::PotionType::Leaping;
 ### variable LongFireResistance 
 
 ```C++
-auto endstone::PotionType::LongFireResistance;
+const auto endstone::PotionType::LongFireResistance;
 ```
 
 
@@ -254,7 +254,7 @@ auto endstone::PotionType::LongFireResistance;
 ### variable LongFreezing 
 
 ```C++
-auto endstone::PotionType::LongFreezing;
+const auto endstone::PotionType::LongFreezing;
 ```
 
 
@@ -267,7 +267,7 @@ auto endstone::PotionType::LongFreezing;
 ### variable LongInvisibility 
 
 ```C++
-auto endstone::PotionType::LongInvisibility;
+const auto endstone::PotionType::LongInvisibility;
 ```
 
 
@@ -280,7 +280,7 @@ auto endstone::PotionType::LongInvisibility;
 ### variable LongLeaping 
 
 ```C++
-auto endstone::PotionType::LongLeaping;
+const auto endstone::PotionType::LongLeaping;
 ```
 
 
@@ -293,7 +293,7 @@ auto endstone::PotionType::LongLeaping;
 ### variable LongMundane 
 
 ```C++
-auto endstone::PotionType::LongMundane;
+const auto endstone::PotionType::LongMundane;
 ```
 
 
@@ -306,7 +306,7 @@ auto endstone::PotionType::LongMundane;
 ### variable LongNightvision 
 
 ```C++
-auto endstone::PotionType::LongNightvision;
+const auto endstone::PotionType::LongNightvision;
 ```
 
 
@@ -319,7 +319,7 @@ auto endstone::PotionType::LongNightvision;
 ### variable LongPoison 
 
 ```C++
-auto endstone::PotionType::LongPoison;
+const auto endstone::PotionType::LongPoison;
 ```
 
 
@@ -332,7 +332,7 @@ auto endstone::PotionType::LongPoison;
 ### variable LongRegeneration 
 
 ```C++
-auto endstone::PotionType::LongRegeneration;
+const auto endstone::PotionType::LongRegeneration;
 ```
 
 
@@ -345,7 +345,7 @@ auto endstone::PotionType::LongRegeneration;
 ### variable LongSlowFalling 
 
 ```C++
-auto endstone::PotionType::LongSlowFalling;
+const auto endstone::PotionType::LongSlowFalling;
 ```
 
 
@@ -358,7 +358,7 @@ auto endstone::PotionType::LongSlowFalling;
 ### variable LongSlowness 
 
 ```C++
-auto endstone::PotionType::LongSlowness;
+const auto endstone::PotionType::LongSlowness;
 ```
 
 
@@ -371,7 +371,7 @@ auto endstone::PotionType::LongSlowness;
 ### variable LongStrength 
 
 ```C++
-auto endstone::PotionType::LongStrength;
+const auto endstone::PotionType::LongStrength;
 ```
 
 
@@ -384,7 +384,7 @@ auto endstone::PotionType::LongStrength;
 ### variable LongSwiftness 
 
 ```C++
-auto endstone::PotionType::LongSwiftness;
+const auto endstone::PotionType::LongSwiftness;
 ```
 
 
@@ -397,7 +397,7 @@ auto endstone::PotionType::LongSwiftness;
 ### variable LongTurtleMaster 
 
 ```C++
-auto endstone::PotionType::LongTurtleMaster;
+const auto endstone::PotionType::LongTurtleMaster;
 ```
 
 
@@ -410,7 +410,7 @@ auto endstone::PotionType::LongTurtleMaster;
 ### variable LongWaterBreathing 
 
 ```C++
-auto endstone::PotionType::LongWaterBreathing;
+const auto endstone::PotionType::LongWaterBreathing;
 ```
 
 
@@ -423,7 +423,7 @@ auto endstone::PotionType::LongWaterBreathing;
 ### variable LongWeakness 
 
 ```C++
-auto endstone::PotionType::LongWeakness;
+const auto endstone::PotionType::LongWeakness;
 ```
 
 
@@ -436,7 +436,7 @@ auto endstone::PotionType::LongWeakness;
 ### variable Mundane 
 
 ```C++
-auto endstone::PotionType::Mundane;
+const auto endstone::PotionType::Mundane;
 ```
 
 
@@ -449,7 +449,7 @@ auto endstone::PotionType::Mundane;
 ### variable Nightvision 
 
 ```C++
-auto endstone::PotionType::Nightvision;
+const auto endstone::PotionType::Nightvision;
 ```
 
 
@@ -462,7 +462,7 @@ auto endstone::PotionType::Nightvision;
 ### variable Oozing 
 
 ```C++
-auto endstone::PotionType::Oozing;
+const auto endstone::PotionType::Oozing;
 ```
 
 
@@ -475,7 +475,7 @@ auto endstone::PotionType::Oozing;
 ### variable Poison 
 
 ```C++
-auto endstone::PotionType::Poison;
+const auto endstone::PotionType::Poison;
 ```
 
 
@@ -488,7 +488,7 @@ auto endstone::PotionType::Poison;
 ### variable Regeneration 
 
 ```C++
-auto endstone::PotionType::Regeneration;
+const auto endstone::PotionType::Regeneration;
 ```
 
 
@@ -501,7 +501,7 @@ auto endstone::PotionType::Regeneration;
 ### variable SlowFalling 
 
 ```C++
-auto endstone::PotionType::SlowFalling;
+const auto endstone::PotionType::SlowFalling;
 ```
 
 
@@ -514,7 +514,7 @@ auto endstone::PotionType::SlowFalling;
 ### variable Slowness 
 
 ```C++
-auto endstone::PotionType::Slowness;
+const auto endstone::PotionType::Slowness;
 ```
 
 
@@ -527,7 +527,7 @@ auto endstone::PotionType::Slowness;
 ### variable Strength 
 
 ```C++
-auto endstone::PotionType::Strength;
+const auto endstone::PotionType::Strength;
 ```
 
 
@@ -540,7 +540,7 @@ auto endstone::PotionType::Strength;
 ### variable StrongHarming 
 
 ```C++
-auto endstone::PotionType::StrongHarming;
+const auto endstone::PotionType::StrongHarming;
 ```
 
 
@@ -553,7 +553,7 @@ auto endstone::PotionType::StrongHarming;
 ### variable StrongHealing 
 
 ```C++
-auto endstone::PotionType::StrongHealing;
+const auto endstone::PotionType::StrongHealing;
 ```
 
 
@@ -566,7 +566,7 @@ auto endstone::PotionType::StrongHealing;
 ### variable StrongLeaping 
 
 ```C++
-auto endstone::PotionType::StrongLeaping;
+const auto endstone::PotionType::StrongLeaping;
 ```
 
 
@@ -579,7 +579,7 @@ auto endstone::PotionType::StrongLeaping;
 ### variable StrongPoison 
 
 ```C++
-auto endstone::PotionType::StrongPoison;
+const auto endstone::PotionType::StrongPoison;
 ```
 
 
@@ -592,7 +592,7 @@ auto endstone::PotionType::StrongPoison;
 ### variable StrongRegeneration 
 
 ```C++
-auto endstone::PotionType::StrongRegeneration;
+const auto endstone::PotionType::StrongRegeneration;
 ```
 
 
@@ -605,7 +605,7 @@ auto endstone::PotionType::StrongRegeneration;
 ### variable StrongSlowness 
 
 ```C++
-auto endstone::PotionType::StrongSlowness;
+const auto endstone::PotionType::StrongSlowness;
 ```
 
 
@@ -618,7 +618,7 @@ auto endstone::PotionType::StrongSlowness;
 ### variable StrongStrength 
 
 ```C++
-auto endstone::PotionType::StrongStrength;
+const auto endstone::PotionType::StrongStrength;
 ```
 
 
@@ -631,7 +631,7 @@ auto endstone::PotionType::StrongStrength;
 ### variable StrongSwiftness 
 
 ```C++
-auto endstone::PotionType::StrongSwiftness;
+const auto endstone::PotionType::StrongSwiftness;
 ```
 
 
@@ -644,7 +644,7 @@ auto endstone::PotionType::StrongSwiftness;
 ### variable StrongTurtleMaster 
 
 ```C++
-auto endstone::PotionType::StrongTurtleMaster;
+const auto endstone::PotionType::StrongTurtleMaster;
 ```
 
 
@@ -657,7 +657,7 @@ auto endstone::PotionType::StrongTurtleMaster;
 ### variable Swiftness 
 
 ```C++
-auto endstone::PotionType::Swiftness;
+const auto endstone::PotionType::Swiftness;
 ```
 
 
@@ -670,7 +670,7 @@ auto endstone::PotionType::Swiftness;
 ### variable Thick 
 
 ```C++
-auto endstone::PotionType::Thick;
+const auto endstone::PotionType::Thick;
 ```
 
 
@@ -683,7 +683,7 @@ auto endstone::PotionType::Thick;
 ### variable TurtleMaster 
 
 ```C++
-auto endstone::PotionType::TurtleMaster;
+const auto endstone::PotionType::TurtleMaster;
 ```
 
 
@@ -696,7 +696,7 @@ auto endstone::PotionType::TurtleMaster;
 ### variable Water 
 
 ```C++
-auto endstone::PotionType::Water;
+const auto endstone::PotionType::Water;
 ```
 
 
@@ -709,7 +709,7 @@ auto endstone::PotionType::Water;
 ### variable WaterBreathing 
 
 ```C++
-auto endstone::PotionType::WaterBreathing;
+const auto endstone::PotionType::WaterBreathing;
 ```
 
 
@@ -722,7 +722,7 @@ auto endstone::PotionType::WaterBreathing;
 ### variable Weakness 
 
 ```C++
-auto endstone::PotionType::Weakness;
+const auto endstone::PotionType::Weakness;
 ```
 
 
@@ -735,7 +735,7 @@ auto endstone::PotionType::Weakness;
 ### variable Weaving 
 
 ```C++
-auto endstone::PotionType::Weaving;
+const auto endstone::PotionType::Weaving;
 ```
 
 
@@ -748,7 +748,7 @@ auto endstone::PotionType::Weaving;
 ### variable WindCharged 
 
 ```C++
-auto endstone::PotionType::WindCharged;
+const auto endstone::PotionType::WindCharged;
 ```
 
 
@@ -761,7 +761,7 @@ auto endstone::PotionType::WindCharged;
 ### variable Wither 
 
 ```C++
-auto endstone::PotionType::Wither;
+const auto endstone::PotionType::Wither;
 ```
 
 

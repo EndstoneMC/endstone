@@ -32,89 +32,89 @@ using EnchantmentId = Identifier<class Enchantment>;
 class Enchantment : public Registry<Enchantment>::Type {
 public:
     ENDSTONE_REGISTRY_TYPE(Enchantment)
-    static constexpr auto Protection = EnchantmentId::minecraft("protection");
+    static inline const auto Protection = EnchantmentId::minecraft("protection");
 
-    static constexpr auto FireProtection = EnchantmentId::minecraft("fire_protection");
+    static inline const auto FireProtection = EnchantmentId::minecraft("fire_protection");
 
-    static constexpr auto FeatherFalling = EnchantmentId::minecraft("feather_falling");
+    static inline const auto FeatherFalling = EnchantmentId::minecraft("feather_falling");
 
-    static constexpr auto BlastProtection = EnchantmentId::minecraft("blast_protection");
+    static inline const auto BlastProtection = EnchantmentId::minecraft("blast_protection");
 
-    static constexpr auto ProjectileProtection = EnchantmentId::minecraft("projectile_protection");
+    static inline const auto ProjectileProtection = EnchantmentId::minecraft("projectile_protection");
 
-    static constexpr auto Thorns = EnchantmentId::minecraft("thorns");
+    static inline const auto Thorns = EnchantmentId::minecraft("thorns");
 
-    static constexpr auto Respiration = EnchantmentId::minecraft("respiration");
+    static inline const auto Respiration = EnchantmentId::minecraft("respiration");
 
-    static constexpr auto DepthStrider = EnchantmentId::minecraft("depth_strider");
+    static inline const auto DepthStrider = EnchantmentId::minecraft("depth_strider");
 
-    static constexpr auto AquaAffinity = EnchantmentId::minecraft("aqua_affinity");
+    static inline const auto AquaAffinity = EnchantmentId::minecraft("aqua_affinity");
 
-    static constexpr auto Sharpness = EnchantmentId::minecraft("sharpness");
+    static inline const auto Sharpness = EnchantmentId::minecraft("sharpness");
 
-    static constexpr auto Smite = EnchantmentId::minecraft("smite");
+    static inline const auto Smite = EnchantmentId::minecraft("smite");
 
-    static constexpr auto BaneOfArthropods = EnchantmentId::minecraft("bane_of_arthropods");
+    static inline const auto BaneOfArthropods = EnchantmentId::minecraft("bane_of_arthropods");
 
-    static constexpr auto Knockback = EnchantmentId::minecraft("knockback");
+    static inline const auto Knockback = EnchantmentId::minecraft("knockback");
 
-    static constexpr auto FireAspect = EnchantmentId::minecraft("fire_aspect");
+    static inline const auto FireAspect = EnchantmentId::minecraft("fire_aspect");
 
-    static constexpr auto Looting = EnchantmentId::minecraft("looting");
+    static inline const auto Looting = EnchantmentId::minecraft("looting");
 
-    static constexpr auto Efficiency = EnchantmentId::minecraft("efficiency");
+    static inline const auto Efficiency = EnchantmentId::minecraft("efficiency");
 
-    static constexpr auto SilkTouch = EnchantmentId::minecraft("silk_touch");
+    static inline const auto SilkTouch = EnchantmentId::minecraft("silk_touch");
 
-    static constexpr auto Unbreaking = EnchantmentId::minecraft("unbreaking");
+    static inline const auto Unbreaking = EnchantmentId::minecraft("unbreaking");
 
-    static constexpr auto Fortune = EnchantmentId::minecraft("fortune");
+    static inline const auto Fortune = EnchantmentId::minecraft("fortune");
 
-    static constexpr auto Power = EnchantmentId::minecraft("power");
+    static inline const auto Power = EnchantmentId::minecraft("power");
 
-    static constexpr auto Punch = EnchantmentId::minecraft("punch");
+    static inline const auto Punch = EnchantmentId::minecraft("punch");
 
-    static constexpr auto Flame = EnchantmentId::minecraft("flame");
+    static inline const auto Flame = EnchantmentId::minecraft("flame");
 
-    static constexpr auto Infinity = EnchantmentId::minecraft("infinity");
+    static inline const auto Infinity = EnchantmentId::minecraft("infinity");
 
-    static constexpr auto LuckOfTheSea = EnchantmentId::minecraft("luck_of_the_sea");
+    static inline const auto LuckOfTheSea = EnchantmentId::minecraft("luck_of_the_sea");
 
-    static constexpr auto Lure = EnchantmentId::minecraft("lure");
+    static inline const auto Lure = EnchantmentId::minecraft("lure");
 
-    static constexpr auto FrostWalker = EnchantmentId::minecraft("frost_walker");
+    static inline const auto FrostWalker = EnchantmentId::minecraft("frost_walker");
 
-    static constexpr auto Mending = EnchantmentId::minecraft("mending");
+    static inline const auto Mending = EnchantmentId::minecraft("mending");
 
-    static constexpr auto CurseOfBinding = EnchantmentId::minecraft("binding");
+    static inline const auto CurseOfBinding = EnchantmentId::minecraft("binding");
 
-    static constexpr auto CurseOfVanishing = EnchantmentId::minecraft("vanishing");
+    static inline const auto CurseOfVanishing = EnchantmentId::minecraft("vanishing");
 
-    static constexpr auto Impaling = EnchantmentId::minecraft("impaling");
+    static inline const auto Impaling = EnchantmentId::minecraft("impaling");
 
-    static constexpr auto Riptide = EnchantmentId::minecraft("riptide");
+    static inline const auto Riptide = EnchantmentId::minecraft("riptide");
 
-    static constexpr auto Loyalty = EnchantmentId::minecraft("loyalty");
+    static inline const auto Loyalty = EnchantmentId::minecraft("loyalty");
 
-    static constexpr auto Channeling = EnchantmentId::minecraft("channeling");
+    static inline const auto Channeling = EnchantmentId::minecraft("channeling");
 
-    static constexpr auto Multishot = EnchantmentId::minecraft("multishot");
+    static inline const auto Multishot = EnchantmentId::minecraft("multishot");
 
-    static constexpr auto Piercing = EnchantmentId::minecraft("piercing");
+    static inline const auto Piercing = EnchantmentId::minecraft("piercing");
 
-    static constexpr auto QuickCharge = EnchantmentId::minecraft("quick_charge");
+    static inline const auto QuickCharge = EnchantmentId::minecraft("quick_charge");
 
-    static constexpr auto SoulSpeed = EnchantmentId::minecraft("soul_speed");
+    static inline const auto SoulSpeed = EnchantmentId::minecraft("soul_speed");
 
-    static constexpr auto SwiftSneak = EnchantmentId::minecraft("swift_sneak");
+    static inline const auto SwiftSneak = EnchantmentId::minecraft("swift_sneak");
 
-    static constexpr auto WindBurst = EnchantmentId::minecraft("wind_burst");
+    static inline const auto WindBurst = EnchantmentId::minecraft("wind_burst");
 
-    static constexpr auto Density = EnchantmentId::minecraft("density");
+    static inline const auto Density = EnchantmentId::minecraft("density");
 
-    static constexpr auto Breach = EnchantmentId::minecraft("breach");
+    static inline const auto Breach = EnchantmentId::minecraft("breach");
 
-    static constexpr auto Lunge = EnchantmentId::minecraft("lunge");
+    static inline const auto Lunge = EnchantmentId::minecraft("lunge");
 
     [[nodiscard]] virtual int getMaxLevel() const = 0;
 

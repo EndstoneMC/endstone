@@ -51,7 +51,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**Air**](#variable-air)   = `ItemTypeId::minecraft("air")`<br> |
+|  const auto | [**Air**](#variable-air)   = `ItemTypeId::minecraft("air")`<br> |
 
 
 
@@ -175,7 +175,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 ### variable Air 
 
 ```C++
-auto endstone::ItemType::Air;
+const auto endstone::ItemType::Air;
 ```
 
 

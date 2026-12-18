@@ -51,48 +51,48 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**AquaAffinity**](#variable-aquaaffinity)   = `EnchantmentId::minecraft("aqua\_affinity")`<br>_Increases the speed at which a player may mine underwater._  |
-|  auto | [**BaneOfArthropods**](#variable-baneofarthropods)   = `EnchantmentId::minecraft("bane\_of\_arthropods")`<br>_Increases damage against arthropod targets._  |
-|  auto | [**BlastProtection**](#variable-blastprotection)   = `EnchantmentId::minecraft("blast\_protection")`<br>_Provides protection against explosive damage._  |
-|  auto | [**Breach**](#variable-breach)   = `EnchantmentId::minecraft("breach")`<br>_Reduces armor effectiveness against maces._  |
-|  auto | [**Channeling**](#variable-channeling)   = `EnchantmentId::minecraft("channeling")`<br>_Strikes lightning when a mob is hit with a trident if conditions are stormy._  |
-|  auto | [**CurseOfBinding**](#variable-curseofbinding)   = `EnchantmentId::minecraft("binding")`<br>[_**Item**_](classendstone_1_1Item.md) _cannot be removed._ |
-|  auto | [**CurseOfVanishing**](#variable-curseofvanishing)   = `EnchantmentId::minecraft("vanishing")`<br>[_**Item**_](classendstone_1_1Item.md) _disappears instead of dropping._ |
-|  auto | [**Density**](#variable-density)   = `EnchantmentId::minecraft("density")`<br>_Increases fall damage of maces._  |
-|  auto | [**DepthStrider**](#variable-depthstrider)   = `EnchantmentId::minecraft("depth\_strider")`<br>_Increases walking speed while in water._  |
-|  auto | [**Efficiency**](#variable-efficiency)   = `EnchantmentId::minecraft("efficiency")`<br>_Increases the rate at which you mine/dig._  |
-|  auto | [**FeatherFalling**](#variable-featherfalling)   = `EnchantmentId::minecraft("feather\_falling")`<br>_Provides protection against fall damage._  |
-|  auto | [**FireAspect**](#variable-fireaspect)   = `EnchantmentId::minecraft("fire\_aspect")`<br>_When attacking a target, has a chance to set them on fire._  |
-|  auto | [**FireProtection**](#variable-fireprotection)   = `EnchantmentId::minecraft("fire\_protection")`<br>_Provides protection against fire damage._  |
-|  auto | [**Flame**](#variable-flame)   = `EnchantmentId::minecraft("flame")`<br>_Sets entities on fire when hit by arrows shot from a bow._  |
-|  auto | [**Fortune**](#variable-fortune)   = `EnchantmentId::minecraft("fortune")`<br>_Provides a chance of gaining extra loot when destroying blocks._  |
-|  auto | [**FrostWalker**](#variable-frostwalker)   = `EnchantmentId::minecraft("frost\_walker")`<br>_Freezes any still water adjacent to ice / frost which player is walking on._  |
-|  auto | [**Impaling**](#variable-impaling)   = `EnchantmentId::minecraft("impaling")`<br>_Deals more damage to mobs that live in the ocean._  |
-|  auto | [**Infinity**](#variable-infinity)   = `EnchantmentId::minecraft("infinity")`<br>_Provides infinite arrows when shooting a bow._  |
-|  auto | [**Knockback**](#variable-knockback)   = `EnchantmentId::minecraft("knockback")`<br>_All damage to other targets will knock them back when hit._  |
-|  auto | [**Looting**](#variable-looting)   = `EnchantmentId::minecraft("looting")`<br>_Provides a chance of gaining extra loot when killing monsters._  |
-|  auto | [**Loyalty**](#variable-loyalty)   = `EnchantmentId::minecraft("loyalty")`<br>_Causes a thrown trident to return to the player who threw it._  |
-|  auto | [**LuckOfTheSea**](#variable-luckofthesea)   = `EnchantmentId::minecraft("luck\_of\_the\_sea")`<br>_Decreases odds of catching worthless junk._  |
-|  auto | [**Lunge**](#variable-lunge)   = `EnchantmentId::minecraft("lunge")`<br>_Applied to spears, causes jab attacks to propel the wielder forward horizontally._  |
-|  auto | [**Lure**](#variable-lure)   = `EnchantmentId::minecraft("lure")`<br>_Increases rate of fish biting your hook._  |
-|  auto | [**Mending**](#variable-mending)   = `EnchantmentId::minecraft("mending")`<br>_Allows mending the item using experience orbs._  |
-|  auto | [**Multishot**](#variable-multishot)   = `EnchantmentId::minecraft("multishot")`<br>_Shoot multiple arrows from crossbows._  |
-|  auto | [**Piercing**](#variable-piercing)   = `EnchantmentId::minecraft("piercing")`<br>_Crossbow projectiles pierce entities._  |
-|  auto | [**Power**](#variable-power)   = `EnchantmentId::minecraft("power")`<br>_Provides extra damage when shooting arrows from bows._  |
-|  auto | [**ProjectileProtection**](#variable-projectileprotection)   = `EnchantmentId::minecraft("projectile\_protection")`<br>_Provides protection against projectile damage._  |
-|  auto | [**Protection**](#variable-protection)   = `EnchantmentId::minecraft("protection")`<br>_Provides protection against environmental damage._  |
-|  auto | [**Punch**](#variable-punch)   = `EnchantmentId::minecraft("punch")`<br>_Provides a knockback when an entity is hit by an arrow from a bow._  |
-|  auto | [**QuickCharge**](#variable-quickcharge)   = `EnchantmentId::minecraft("quick\_charge")`<br>_Charges crossbows quickly._  |
-|  auto | [**Respiration**](#variable-respiration)   = `EnchantmentId::minecraft("respiration")`<br>_Decreases the rate of air loss whilst underwater._  |
-|  auto | [**Riptide**](#variable-riptide)   = `EnchantmentId::minecraft("riptide")`<br>_When it is rainy, launches the player in the direction their trident is thrown._  |
-|  auto | [**Sharpness**](#variable-sharpness)   = `EnchantmentId::minecraft("sharpness")`<br>_Increases damage against all targets._  |
-|  auto | [**SilkTouch**](#variable-silktouch)   = `EnchantmentId::minecraft("silk\_touch")`<br>_Allows blocks to drop themselves instead of fragments (for example, stone instead of cobblestone)._  |
-|  auto | [**Smite**](#variable-smite)   = `EnchantmentId::minecraft("smite")`<br>_Increases damage against undead targets._  |
-|  auto | [**SoulSpeed**](#variable-soulspeed)   = `EnchantmentId::minecraft("soul\_speed")`<br>_Walk quicker on soul blocks._  |
-|  auto | [**SwiftSneak**](#variable-swiftsneak)   = `EnchantmentId::minecraft("swift\_sneak")`<br>_Walk quicker while sneaking._  |
-|  auto | [**Thorns**](#variable-thorns)   = `EnchantmentId::minecraft("thorns")`<br>_Damages the attacker._  |
-|  auto | [**Unbreaking**](#variable-unbreaking)   = `EnchantmentId::minecraft("unbreaking")`<br>_Decreases the rate at which a tool looses durability._  |
-|  auto | [**WindBurst**](#variable-windburst)   = `EnchantmentId::minecraft("wind\_burst")`<br>_Emits wind burst upon hitting enemy._  |
+|  const auto | [**AquaAffinity**](#variable-aquaaffinity)   = `EnchantmentId::minecraft("aqua\_affinity")`<br>_Increases the speed at which a player may mine underwater._  |
+|  const auto | [**BaneOfArthropods**](#variable-baneofarthropods)   = `EnchantmentId::minecraft("bane\_of\_arthropods")`<br>_Increases damage against arthropod targets._  |
+|  const auto | [**BlastProtection**](#variable-blastprotection)   = `EnchantmentId::minecraft("blast\_protection")`<br>_Provides protection against explosive damage._  |
+|  const auto | [**Breach**](#variable-breach)   = `EnchantmentId::minecraft("breach")`<br>_Reduces armor effectiveness against maces._  |
+|  const auto | [**Channeling**](#variable-channeling)   = `EnchantmentId::minecraft("channeling")`<br>_Strikes lightning when a mob is hit with a trident if conditions are stormy._  |
+|  const auto | [**CurseOfBinding**](#variable-curseofbinding)   = `EnchantmentId::minecraft("binding")`<br>[_**Item**_](classendstone_1_1Item.md) _cannot be removed._ |
+|  const auto | [**CurseOfVanishing**](#variable-curseofvanishing)   = `EnchantmentId::minecraft("vanishing")`<br>[_**Item**_](classendstone_1_1Item.md) _disappears instead of dropping._ |
+|  const auto | [**Density**](#variable-density)   = `EnchantmentId::minecraft("density")`<br>_Increases fall damage of maces._  |
+|  const auto | [**DepthStrider**](#variable-depthstrider)   = `EnchantmentId::minecraft("depth\_strider")`<br>_Increases walking speed while in water._  |
+|  const auto | [**Efficiency**](#variable-efficiency)   = `EnchantmentId::minecraft("efficiency")`<br>_Increases the rate at which you mine/dig._  |
+|  const auto | [**FeatherFalling**](#variable-featherfalling)   = `EnchantmentId::minecraft("feather\_falling")`<br>_Provides protection against fall damage._  |
+|  const auto | [**FireAspect**](#variable-fireaspect)   = `EnchantmentId::minecraft("fire\_aspect")`<br>_When attacking a target, has a chance to set them on fire._  |
+|  const auto | [**FireProtection**](#variable-fireprotection)   = `EnchantmentId::minecraft("fire\_protection")`<br>_Provides protection against fire damage._  |
+|  const auto | [**Flame**](#variable-flame)   = `EnchantmentId::minecraft("flame")`<br>_Sets entities on fire when hit by arrows shot from a bow._  |
+|  const auto | [**Fortune**](#variable-fortune)   = `EnchantmentId::minecraft("fortune")`<br>_Provides a chance of gaining extra loot when destroying blocks._  |
+|  const auto | [**FrostWalker**](#variable-frostwalker)   = `EnchantmentId::minecraft("frost\_walker")`<br>_Freezes any still water adjacent to ice / frost which player is walking on._  |
+|  const auto | [**Impaling**](#variable-impaling)   = `EnchantmentId::minecraft("impaling")`<br>_Deals more damage to mobs that live in the ocean._  |
+|  const auto | [**Infinity**](#variable-infinity)   = `EnchantmentId::minecraft("infinity")`<br>_Provides infinite arrows when shooting a bow._  |
+|  const auto | [**Knockback**](#variable-knockback)   = `EnchantmentId::minecraft("knockback")`<br>_All damage to other targets will knock them back when hit._  |
+|  const auto | [**Looting**](#variable-looting)   = `EnchantmentId::minecraft("looting")`<br>_Provides a chance of gaining extra loot when killing monsters._  |
+|  const auto | [**Loyalty**](#variable-loyalty)   = `EnchantmentId::minecraft("loyalty")`<br>_Causes a thrown trident to return to the player who threw it._  |
+|  const auto | [**LuckOfTheSea**](#variable-luckofthesea)   = `EnchantmentId::minecraft("luck\_of\_the\_sea")`<br>_Decreases odds of catching worthless junk._  |
+|  const auto | [**Lunge**](#variable-lunge)   = `EnchantmentId::minecraft("lunge")`<br>_Applied to spears, causes jab attacks to propel the wielder forward horizontally._  |
+|  const auto | [**Lure**](#variable-lure)   = `EnchantmentId::minecraft("lure")`<br>_Increases rate of fish biting your hook._  |
+|  const auto | [**Mending**](#variable-mending)   = `EnchantmentId::minecraft("mending")`<br>_Allows mending the item using experience orbs._  |
+|  const auto | [**Multishot**](#variable-multishot)   = `EnchantmentId::minecraft("multishot")`<br>_Shoot multiple arrows from crossbows._  |
+|  const auto | [**Piercing**](#variable-piercing)   = `EnchantmentId::minecraft("piercing")`<br>_Crossbow projectiles pierce entities._  |
+|  const auto | [**Power**](#variable-power)   = `EnchantmentId::minecraft("power")`<br>_Provides extra damage when shooting arrows from bows._  |
+|  const auto | [**ProjectileProtection**](#variable-projectileprotection)   = `EnchantmentId::minecraft("projectile\_protection")`<br>_Provides protection against projectile damage._  |
+|  const auto | [**Protection**](#variable-protection)   = `EnchantmentId::minecraft("protection")`<br>_Provides protection against environmental damage._  |
+|  const auto | [**Punch**](#variable-punch)   = `EnchantmentId::minecraft("punch")`<br>_Provides a knockback when an entity is hit by an arrow from a bow._  |
+|  const auto | [**QuickCharge**](#variable-quickcharge)   = `EnchantmentId::minecraft("quick\_charge")`<br>_Charges crossbows quickly._  |
+|  const auto | [**Respiration**](#variable-respiration)   = `EnchantmentId::minecraft("respiration")`<br>_Decreases the rate of air loss whilst underwater._  |
+|  const auto | [**Riptide**](#variable-riptide)   = `EnchantmentId::minecraft("riptide")`<br>_When it is rainy, launches the player in the direction their trident is thrown._  |
+|  const auto | [**Sharpness**](#variable-sharpness)   = `EnchantmentId::minecraft("sharpness")`<br>_Increases damage against all targets._  |
+|  const auto | [**SilkTouch**](#variable-silktouch)   = `EnchantmentId::minecraft("silk\_touch")`<br>_Allows blocks to drop themselves instead of fragments (for example, stone instead of cobblestone)._  |
+|  const auto | [**Smite**](#variable-smite)   = `EnchantmentId::minecraft("smite")`<br>_Increases damage against undead targets._  |
+|  const auto | [**SoulSpeed**](#variable-soulspeed)   = `EnchantmentId::minecraft("soul\_speed")`<br>_Walk quicker on soul blocks._  |
+|  const auto | [**SwiftSneak**](#variable-swiftsneak)   = `EnchantmentId::minecraft("swift\_sneak")`<br>_Walk quicker while sneaking._  |
+|  const auto | [**Thorns**](#variable-thorns)   = `EnchantmentId::minecraft("thorns")`<br>_Damages the attacker._  |
+|  const auto | [**Unbreaking**](#variable-unbreaking)   = `EnchantmentId::minecraft("unbreaking")`<br>_Decreases the rate at which a tool looses durability._  |
+|  const auto | [**WindBurst**](#variable-windburst)   = `EnchantmentId::minecraft("wind\_burst")`<br>_Emits wind burst upon hitting enemy._  |
 
 
 
@@ -215,7 +215,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 
 _Increases the speed at which a player may mine underwater._ 
 ```C++
-auto endstone::Enchantment::AquaAffinity;
+const auto endstone::Enchantment::AquaAffinity;
 ```
 
 
@@ -229,7 +229,7 @@ auto endstone::Enchantment::AquaAffinity;
 
 _Increases damage against arthropod targets._ 
 ```C++
-auto endstone::Enchantment::BaneOfArthropods;
+const auto endstone::Enchantment::BaneOfArthropods;
 ```
 
 
@@ -243,7 +243,7 @@ auto endstone::Enchantment::BaneOfArthropods;
 
 _Provides protection against explosive damage._ 
 ```C++
-auto endstone::Enchantment::BlastProtection;
+const auto endstone::Enchantment::BlastProtection;
 ```
 
 
@@ -257,7 +257,7 @@ auto endstone::Enchantment::BlastProtection;
 
 _Reduces armor effectiveness against maces._ 
 ```C++
-auto endstone::Enchantment::Breach;
+const auto endstone::Enchantment::Breach;
 ```
 
 
@@ -271,7 +271,7 @@ auto endstone::Enchantment::Breach;
 
 _Strikes lightning when a mob is hit with a trident if conditions are stormy._ 
 ```C++
-auto endstone::Enchantment::Channeling;
+const auto endstone::Enchantment::Channeling;
 ```
 
 
@@ -285,7 +285,7 @@ auto endstone::Enchantment::Channeling;
 
 [_**Item**_](classendstone_1_1Item.md) _cannot be removed._
 ```C++
-auto endstone::Enchantment::CurseOfBinding;
+const auto endstone::Enchantment::CurseOfBinding;
 ```
 
 
@@ -299,7 +299,7 @@ auto endstone::Enchantment::CurseOfBinding;
 
 [_**Item**_](classendstone_1_1Item.md) _disappears instead of dropping._
 ```C++
-auto endstone::Enchantment::CurseOfVanishing;
+const auto endstone::Enchantment::CurseOfVanishing;
 ```
 
 
@@ -313,7 +313,7 @@ auto endstone::Enchantment::CurseOfVanishing;
 
 _Increases fall damage of maces._ 
 ```C++
-auto endstone::Enchantment::Density;
+const auto endstone::Enchantment::Density;
 ```
 
 
@@ -327,7 +327,7 @@ auto endstone::Enchantment::Density;
 
 _Increases walking speed while in water._ 
 ```C++
-auto endstone::Enchantment::DepthStrider;
+const auto endstone::Enchantment::DepthStrider;
 ```
 
 
@@ -341,7 +341,7 @@ auto endstone::Enchantment::DepthStrider;
 
 _Increases the rate at which you mine/dig._ 
 ```C++
-auto endstone::Enchantment::Efficiency;
+const auto endstone::Enchantment::Efficiency;
 ```
 
 
@@ -355,7 +355,7 @@ auto endstone::Enchantment::Efficiency;
 
 _Provides protection against fall damage._ 
 ```C++
-auto endstone::Enchantment::FeatherFalling;
+const auto endstone::Enchantment::FeatherFalling;
 ```
 
 
@@ -369,7 +369,7 @@ auto endstone::Enchantment::FeatherFalling;
 
 _When attacking a target, has a chance to set them on fire._ 
 ```C++
-auto endstone::Enchantment::FireAspect;
+const auto endstone::Enchantment::FireAspect;
 ```
 
 
@@ -383,7 +383,7 @@ auto endstone::Enchantment::FireAspect;
 
 _Provides protection against fire damage._ 
 ```C++
-auto endstone::Enchantment::FireProtection;
+const auto endstone::Enchantment::FireProtection;
 ```
 
 
@@ -397,7 +397,7 @@ auto endstone::Enchantment::FireProtection;
 
 _Sets entities on fire when hit by arrows shot from a bow._ 
 ```C++
-auto endstone::Enchantment::Flame;
+const auto endstone::Enchantment::Flame;
 ```
 
 
@@ -411,7 +411,7 @@ auto endstone::Enchantment::Flame;
 
 _Provides a chance of gaining extra loot when destroying blocks._ 
 ```C++
-auto endstone::Enchantment::Fortune;
+const auto endstone::Enchantment::Fortune;
 ```
 
 
@@ -425,7 +425,7 @@ auto endstone::Enchantment::Fortune;
 
 _Freezes any still water adjacent to ice / frost which player is walking on._ 
 ```C++
-auto endstone::Enchantment::FrostWalker;
+const auto endstone::Enchantment::FrostWalker;
 ```
 
 
@@ -439,7 +439,7 @@ auto endstone::Enchantment::FrostWalker;
 
 _Deals more damage to mobs that live in the ocean._ 
 ```C++
-auto endstone::Enchantment::Impaling;
+const auto endstone::Enchantment::Impaling;
 ```
 
 
@@ -453,7 +453,7 @@ auto endstone::Enchantment::Impaling;
 
 _Provides infinite arrows when shooting a bow._ 
 ```C++
-auto endstone::Enchantment::Infinity;
+const auto endstone::Enchantment::Infinity;
 ```
 
 
@@ -467,7 +467,7 @@ auto endstone::Enchantment::Infinity;
 
 _All damage to other targets will knock them back when hit._ 
 ```C++
-auto endstone::Enchantment::Knockback;
+const auto endstone::Enchantment::Knockback;
 ```
 
 
@@ -481,7 +481,7 @@ auto endstone::Enchantment::Knockback;
 
 _Provides a chance of gaining extra loot when killing monsters._ 
 ```C++
-auto endstone::Enchantment::Looting;
+const auto endstone::Enchantment::Looting;
 ```
 
 
@@ -495,7 +495,7 @@ auto endstone::Enchantment::Looting;
 
 _Causes a thrown trident to return to the player who threw it._ 
 ```C++
-auto endstone::Enchantment::Loyalty;
+const auto endstone::Enchantment::Loyalty;
 ```
 
 
@@ -509,7 +509,7 @@ auto endstone::Enchantment::Loyalty;
 
 _Decreases odds of catching worthless junk._ 
 ```C++
-auto endstone::Enchantment::LuckOfTheSea;
+const auto endstone::Enchantment::LuckOfTheSea;
 ```
 
 
@@ -523,7 +523,7 @@ auto endstone::Enchantment::LuckOfTheSea;
 
 _Applied to spears, causes jab attacks to propel the wielder forward horizontally._ 
 ```C++
-auto endstone::Enchantment::Lunge;
+const auto endstone::Enchantment::Lunge;
 ```
 
 
@@ -537,7 +537,7 @@ auto endstone::Enchantment::Lunge;
 
 _Increases rate of fish biting your hook._ 
 ```C++
-auto endstone::Enchantment::Lure;
+const auto endstone::Enchantment::Lure;
 ```
 
 
@@ -551,7 +551,7 @@ auto endstone::Enchantment::Lure;
 
 _Allows mending the item using experience orbs._ 
 ```C++
-auto endstone::Enchantment::Mending;
+const auto endstone::Enchantment::Mending;
 ```
 
 
@@ -565,7 +565,7 @@ auto endstone::Enchantment::Mending;
 
 _Shoot multiple arrows from crossbows._ 
 ```C++
-auto endstone::Enchantment::Multishot;
+const auto endstone::Enchantment::Multishot;
 ```
 
 
@@ -579,7 +579,7 @@ auto endstone::Enchantment::Multishot;
 
 _Crossbow projectiles pierce entities._ 
 ```C++
-auto endstone::Enchantment::Piercing;
+const auto endstone::Enchantment::Piercing;
 ```
 
 
@@ -593,7 +593,7 @@ auto endstone::Enchantment::Piercing;
 
 _Provides extra damage when shooting arrows from bows._ 
 ```C++
-auto endstone::Enchantment::Power;
+const auto endstone::Enchantment::Power;
 ```
 
 
@@ -607,7 +607,7 @@ auto endstone::Enchantment::Power;
 
 _Provides protection against projectile damage._ 
 ```C++
-auto endstone::Enchantment::ProjectileProtection;
+const auto endstone::Enchantment::ProjectileProtection;
 ```
 
 
@@ -621,7 +621,7 @@ auto endstone::Enchantment::ProjectileProtection;
 
 _Provides protection against environmental damage._ 
 ```C++
-auto endstone::Enchantment::Protection;
+const auto endstone::Enchantment::Protection;
 ```
 
 
@@ -635,7 +635,7 @@ auto endstone::Enchantment::Protection;
 
 _Provides a knockback when an entity is hit by an arrow from a bow._ 
 ```C++
-auto endstone::Enchantment::Punch;
+const auto endstone::Enchantment::Punch;
 ```
 
 
@@ -649,7 +649,7 @@ auto endstone::Enchantment::Punch;
 
 _Charges crossbows quickly._ 
 ```C++
-auto endstone::Enchantment::QuickCharge;
+const auto endstone::Enchantment::QuickCharge;
 ```
 
 
@@ -663,7 +663,7 @@ auto endstone::Enchantment::QuickCharge;
 
 _Decreases the rate of air loss whilst underwater._ 
 ```C++
-auto endstone::Enchantment::Respiration;
+const auto endstone::Enchantment::Respiration;
 ```
 
 
@@ -677,7 +677,7 @@ auto endstone::Enchantment::Respiration;
 
 _When it is rainy, launches the player in the direction their trident is thrown._ 
 ```C++
-auto endstone::Enchantment::Riptide;
+const auto endstone::Enchantment::Riptide;
 ```
 
 
@@ -691,7 +691,7 @@ auto endstone::Enchantment::Riptide;
 
 _Increases damage against all targets._ 
 ```C++
-auto endstone::Enchantment::Sharpness;
+const auto endstone::Enchantment::Sharpness;
 ```
 
 
@@ -705,7 +705,7 @@ auto endstone::Enchantment::Sharpness;
 
 _Allows blocks to drop themselves instead of fragments (for example, stone instead of cobblestone)._ 
 ```C++
-auto endstone::Enchantment::SilkTouch;
+const auto endstone::Enchantment::SilkTouch;
 ```
 
 
@@ -719,7 +719,7 @@ auto endstone::Enchantment::SilkTouch;
 
 _Increases damage against undead targets._ 
 ```C++
-auto endstone::Enchantment::Smite;
+const auto endstone::Enchantment::Smite;
 ```
 
 
@@ -733,7 +733,7 @@ auto endstone::Enchantment::Smite;
 
 _Walk quicker on soul blocks._ 
 ```C++
-auto endstone::Enchantment::SoulSpeed;
+const auto endstone::Enchantment::SoulSpeed;
 ```
 
 
@@ -747,7 +747,7 @@ auto endstone::Enchantment::SoulSpeed;
 
 _Walk quicker while sneaking._ 
 ```C++
-auto endstone::Enchantment::SwiftSneak;
+const auto endstone::Enchantment::SwiftSneak;
 ```
 
 
@@ -761,7 +761,7 @@ auto endstone::Enchantment::SwiftSneak;
 
 _Damages the attacker._ 
 ```C++
-auto endstone::Enchantment::Thorns;
+const auto endstone::Enchantment::Thorns;
 ```
 
 
@@ -775,7 +775,7 @@ auto endstone::Enchantment::Thorns;
 
 _Decreases the rate at which a tool looses durability._ 
 ```C++
-auto endstone::Enchantment::Unbreaking;
+const auto endstone::Enchantment::Unbreaking;
 ```
 
 
@@ -789,7 +789,7 @@ auto endstone::Enchantment::Unbreaking;
 
 _Emits wind burst upon hitting enemy._ 
 ```C++
-auto endstone::Enchantment::WindBurst;
+const auto endstone::Enchantment::WindBurst;
 ```
 
 

@@ -38,44 +38,44 @@ _All effect types._
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**Absorption**](#variable-absorption)   = `EffectId::minecraft("absorption")`<br> |
-|  auto | [**BadOmen**](#variable-badomen)   = `EffectId::minecraft("bad\_omen")`<br> |
-|  auto | [**Blindness**](#variable-blindness)   = `EffectId::minecraft("blindness")`<br> |
-|  auto | [**BreathOfTheNautilus**](#variable-breathofthenautilus)   = `EffectId::minecraft("breath\_of\_the\_nautilus")`<br> |
-|  auto | [**ConduitPower**](#variable-conduitpower)   = `EffectId::minecraft("conduit\_power")`<br> |
-|  auto | [**Darkness**](#variable-darkness)   = `EffectId::minecraft("darkness")`<br> |
-|  auto | [**FatalPoison**](#variable-fatalpoison)   = `EffectId::minecraft("fatal\_poison")`<br> |
-|  auto | [**FireResistance**](#variable-fireresistance)   = `EffectId::minecraft("fire\_resistance")`<br> |
-|  auto | [**Freezing**](#variable-freezing)   = `EffectId::minecraft("freezing")`<br> |
-|  auto | [**Haste**](#variable-haste)   = `EffectId::minecraft("haste")`<br> |
-|  auto | [**HealthBoost**](#variable-healthboost)   = `EffectId::minecraft("health\_boost")`<br> |
-|  auto | [**HeroOfTheVillage**](#variable-heroofthevillage)   = `EffectId::minecraft("village\_hero")`<br> |
-|  auto | [**Hunger**](#variable-hunger)   = `EffectId::minecraft("hunger")`<br> |
-|  auto | [**Infested**](#variable-infested)   = `EffectId::minecraft("infested")`<br> |
-|  auto | [**InstantDamage**](#variable-instantdamage)   = `EffectId::minecraft("instant\_damage")`<br> |
-|  auto | [**InstantHealth**](#variable-instanthealth)   = `EffectId::minecraft("instant\_health")`<br> |
-|  auto | [**Invisibility**](#variable-invisibility)   = `EffectId::minecraft("invisibility")`<br> |
-|  auto | [**JumpBoost**](#variable-jumpboost)   = `EffectId::minecraft("jump\_boost")`<br> |
-|  auto | [**Levitation**](#variable-levitation)   = `EffectId::minecraft("levitation")`<br> |
-|  auto | [**MiningFatigue**](#variable-miningfatigue)   = `EffectId::minecraft("mining\_fatigue")`<br> |
-|  auto | [**Nausea**](#variable-nausea)   = `EffectId::minecraft("nausea")`<br> |
-|  auto | [**NightVision**](#variable-nightvision)   = `EffectId::minecraft("night\_vision")`<br> |
-|  auto | [**Oozing**](#variable-oozing)   = `EffectId::minecraft("oozing")`<br> |
-|  auto | [**Poison**](#variable-poison)   = `EffectId::minecraft("poison")`<br> |
-|  auto | [**RaidOmen**](#variable-raidomen)   = `EffectId::minecraft("raid\_omen")`<br> |
-|  auto | [**Regeneration**](#variable-regeneration)   = `EffectId::minecraft("regeneration")`<br> |
-|  auto | [**Resistance**](#variable-resistance)   = `EffectId::minecraft("resistance")`<br> |
-|  auto | [**Saturation**](#variable-saturation)   = `EffectId::minecraft("saturation")`<br> |
-|  auto | [**SlowFalling**](#variable-slowfalling)   = `EffectId::minecraft("slow\_falling")`<br> |
-|  auto | [**Slowness**](#variable-slowness)   = `EffectId::minecraft("slowness")`<br> |
-|  auto | [**Speed**](#variable-speed)   = `EffectId::minecraft("speed")`<br> |
-|  auto | [**Strength**](#variable-strength)   = `EffectId::minecraft("strength")`<br> |
-|  auto | [**TrialOmen**](#variable-trialomen)   = `EffectId::minecraft("trial\_omen")`<br> |
-|  auto | [**WaterBreathing**](#variable-waterbreathing)   = `EffectId::minecraft("water\_breathing")`<br> |
-|  auto | [**Weakness**](#variable-weakness)   = `EffectId::minecraft("weakness")`<br> |
-|  auto | [**Weaving**](#variable-weaving)   = `EffectId::minecraft("weaving")`<br> |
-|  auto | [**WindCharged**](#variable-windcharged)   = `EffectId::minecraft("wind\_charged")`<br> |
-|  auto | [**Wither**](#variable-wither)   = `EffectId::minecraft("wither")`<br> |
+|  const auto | [**Absorption**](#variable-absorption)   = `EffectId::minecraft("absorption")`<br> |
+|  const auto | [**BadOmen**](#variable-badomen)   = `EffectId::minecraft("bad\_omen")`<br> |
+|  const auto | [**Blindness**](#variable-blindness)   = `EffectId::minecraft("blindness")`<br> |
+|  const auto | [**BreathOfTheNautilus**](#variable-breathofthenautilus)   = `EffectId::minecraft("breath\_of\_the\_nautilus")`<br> |
+|  const auto | [**ConduitPower**](#variable-conduitpower)   = `EffectId::minecraft("conduit\_power")`<br> |
+|  const auto | [**Darkness**](#variable-darkness)   = `EffectId::minecraft("darkness")`<br> |
+|  const auto | [**FatalPoison**](#variable-fatalpoison)   = `EffectId::minecraft("fatal\_poison")`<br> |
+|  const auto | [**FireResistance**](#variable-fireresistance)   = `EffectId::minecraft("fire\_resistance")`<br> |
+|  const auto | [**Freezing**](#variable-freezing)   = `EffectId::minecraft("freezing")`<br> |
+|  const auto | [**Haste**](#variable-haste)   = `EffectId::minecraft("haste")`<br> |
+|  const auto | [**HealthBoost**](#variable-healthboost)   = `EffectId::minecraft("health\_boost")`<br> |
+|  const auto | [**HeroOfTheVillage**](#variable-heroofthevillage)   = `EffectId::minecraft("village\_hero")`<br> |
+|  const auto | [**Hunger**](#variable-hunger)   = `EffectId::minecraft("hunger")`<br> |
+|  const auto | [**Infested**](#variable-infested)   = `EffectId::minecraft("infested")`<br> |
+|  const auto | [**InstantDamage**](#variable-instantdamage)   = `EffectId::minecraft("instant\_damage")`<br> |
+|  const auto | [**InstantHealth**](#variable-instanthealth)   = `EffectId::minecraft("instant\_health")`<br> |
+|  const auto | [**Invisibility**](#variable-invisibility)   = `EffectId::minecraft("invisibility")`<br> |
+|  const auto | [**JumpBoost**](#variable-jumpboost)   = `EffectId::minecraft("jump\_boost")`<br> |
+|  const auto | [**Levitation**](#variable-levitation)   = `EffectId::minecraft("levitation")`<br> |
+|  const auto | [**MiningFatigue**](#variable-miningfatigue)   = `EffectId::minecraft("mining\_fatigue")`<br> |
+|  const auto | [**Nausea**](#variable-nausea)   = `EffectId::minecraft("nausea")`<br> |
+|  const auto | [**NightVision**](#variable-nightvision)   = `EffectId::minecraft("night\_vision")`<br> |
+|  const auto | [**Oozing**](#variable-oozing)   = `EffectId::minecraft("oozing")`<br> |
+|  const auto | [**Poison**](#variable-poison)   = `EffectId::minecraft("poison")`<br> |
+|  const auto | [**RaidOmen**](#variable-raidomen)   = `EffectId::minecraft("raid\_omen")`<br> |
+|  const auto | [**Regeneration**](#variable-regeneration)   = `EffectId::minecraft("regeneration")`<br> |
+|  const auto | [**Resistance**](#variable-resistance)   = `EffectId::minecraft("resistance")`<br> |
+|  const auto | [**Saturation**](#variable-saturation)   = `EffectId::minecraft("saturation")`<br> |
+|  const auto | [**SlowFalling**](#variable-slowfalling)   = `EffectId::minecraft("slow\_falling")`<br> |
+|  const auto | [**Slowness**](#variable-slowness)   = `EffectId::minecraft("slowness")`<br> |
+|  const auto | [**Speed**](#variable-speed)   = `EffectId::minecraft("speed")`<br> |
+|  const auto | [**Strength**](#variable-strength)   = `EffectId::minecraft("strength")`<br> |
+|  const auto | [**TrialOmen**](#variable-trialomen)   = `EffectId::minecraft("trial\_omen")`<br> |
+|  const auto | [**WaterBreathing**](#variable-waterbreathing)   = `EffectId::minecraft("water\_breathing")`<br> |
+|  const auto | [**Weakness**](#variable-weakness)   = `EffectId::minecraft("weakness")`<br> |
+|  const auto | [**Weaving**](#variable-weaving)   = `EffectId::minecraft("weaving")`<br> |
+|  const auto | [**WindCharged**](#variable-windcharged)   = `EffectId::minecraft("wind\_charged")`<br> |
+|  const auto | [**Wither**](#variable-wither)   = `EffectId::minecraft("wither")`<br> |
 
 
 
@@ -126,7 +126,7 @@ _All effect types._
 ### variable Absorption 
 
 ```C++
-auto endstone::EffectType::Absorption;
+const auto endstone::EffectType::Absorption;
 ```
 
 
@@ -143,7 +143,7 @@ Increases the maximum health of an entity with health that cannot be regenerated
 ### variable BadOmen 
 
 ```C++
-auto endstone::EffectType::BadOmen;
+const auto endstone::EffectType::BadOmen;
 ```
 
 
@@ -161,7 +161,7 @@ Triggers an ominous event when the player enters a village or trial chambers.
 ### variable Blindness 
 
 ```C++
-auto endstone::EffectType::Blindness;
+const auto endstone::EffectType::Blindness;
 ```
 
 
@@ -178,7 +178,7 @@ Blinds an entity.
 ### variable BreathOfTheNautilus 
 
 ```C++
-auto endstone::EffectType::BreathOfTheNautilus;
+const auto endstone::EffectType::BreathOfTheNautilus;
 ```
 
 
@@ -195,7 +195,7 @@ Prevents the rider's oxygen bar from depleting while riding a nautilus or zombie
 ### variable ConduitPower 
 
 ```C++
-auto endstone::EffectType::ConduitPower;
+const auto endstone::EffectType::ConduitPower;
 ```
 
 
@@ -212,7 +212,7 @@ Effects granted by a nearby conduit. Includes enhanced underwater abilities.
 ### variable Darkness 
 
 ```C++
-auto endstone::EffectType::Darkness;
+const auto endstone::EffectType::Darkness;
 ```
 
 
@@ -229,7 +229,7 @@ Causes the player's vision to dim occasionally.
 ### variable FatalPoison 
 
 ```C++
-auto endstone::EffectType::FatalPoison;
+const auto endstone::EffectType::FatalPoison;
 ```
 
 
@@ -246,7 +246,7 @@ Inflicts damage to the entity over time, and can kill both undead and non-undead
 ### variable FireResistance 
 
 ```C++
-auto endstone::EffectType::FireResistance;
+const auto endstone::EffectType::FireResistance;
 ```
 
 
@@ -263,7 +263,7 @@ Stops fire damage.
 ### variable Freezing 
 
 ```C++
-auto endstone::EffectType::Freezing;
+const auto endstone::EffectType::Freezing;
 ```
 
 
@@ -280,7 +280,7 @@ Gradually freezes the entity and lowers its jump height.
 ### variable Haste 
 
 ```C++
-auto endstone::EffectType::Haste;
+const auto endstone::EffectType::Haste;
 ```
 
 
@@ -297,7 +297,7 @@ Increases dig speed.
 ### variable HealthBoost 
 
 ```C++
-auto endstone::EffectType::HealthBoost;
+const auto endstone::EffectType::HealthBoost;
 ```
 
 
@@ -314,7 +314,7 @@ Increases the maximum health of an entity.
 ### variable HeroOfTheVillage 
 
 ```C++
-auto endstone::EffectType::HeroOfTheVillage;
+const auto endstone::EffectType::HeroOfTheVillage;
 ```
 
 
@@ -332,7 +332,7 @@ Reduces the cost of villager trades.
 ### variable Hunger 
 
 ```C++
-auto endstone::EffectType::Hunger;
+const auto endstone::EffectType::Hunger;
 ```
 
 
@@ -349,7 +349,7 @@ Increases hunger.
 ### variable Infested 
 
 ```C++
-auto endstone::EffectType::Infested;
+const auto endstone::EffectType::Infested;
 ```
 
 
@@ -366,7 +366,7 @@ Chance of spawning silverfish when hurt.
 ### variable InstantDamage 
 
 ```C++
-auto endstone::EffectType::InstantDamage;
+const auto endstone::EffectType::InstantDamage;
 ```
 
 
@@ -383,7 +383,7 @@ Hurts an entity.
 ### variable InstantHealth 
 
 ```C++
-auto endstone::EffectType::InstantHealth;
+const auto endstone::EffectType::InstantHealth;
 ```
 
 
@@ -400,7 +400,7 @@ Heals an entity.
 ### variable Invisibility 
 
 ```C++
-auto endstone::EffectType::Invisibility;
+const auto endstone::EffectType::Invisibility;
 ```
 
 
@@ -417,7 +417,7 @@ Grants invisibility.
 ### variable JumpBoost 
 
 ```C++
-auto endstone::EffectType::JumpBoost;
+const auto endstone::EffectType::JumpBoost;
 ```
 
 
@@ -434,7 +434,7 @@ Increases jump height.
 ### variable Levitation 
 
 ```C++
-auto endstone::EffectType::Levitation;
+const auto endstone::EffectType::Levitation;
 ```
 
 
@@ -451,7 +451,7 @@ Causes the entity to float into the air.
 ### variable MiningFatigue 
 
 ```C++
-auto endstone::EffectType::MiningFatigue;
+const auto endstone::EffectType::MiningFatigue;
 ```
 
 
@@ -468,7 +468,7 @@ Decreases dig speed.
 ### variable Nausea 
 
 ```C++
-auto endstone::EffectType::Nausea;
+const auto endstone::EffectType::Nausea;
 ```
 
 
@@ -485,7 +485,7 @@ Warps vision on the client.
 ### variable NightVision 
 
 ```C++
-auto endstone::EffectType::NightVision;
+const auto endstone::EffectType::NightVision;
 ```
 
 
@@ -502,7 +502,7 @@ Allows an entity to see in the dark.
 ### variable Oozing 
 
 ```C++
-auto endstone::EffectType::Oozing;
+const auto endstone::EffectType::Oozing;
 ```
 
 
@@ -519,7 +519,7 @@ Causes slimes to spawn upon death.
 ### variable Poison 
 
 ```C++
-auto endstone::EffectType::Poison;
+const auto endstone::EffectType::Poison;
 ```
 
 
@@ -536,7 +536,7 @@ Deals damage to an entity over time.
 ### variable RaidOmen 
 
 ```C++
-auto endstone::EffectType::RaidOmen;
+const auto endstone::EffectType::RaidOmen;
 ```
 
 
@@ -553,7 +553,7 @@ Triggers a raid when a player enters a village.
 ### variable Regeneration 
 
 ```C++
-auto endstone::EffectType::Regeneration;
+const auto endstone::EffectType::Regeneration;
 ```
 
 
@@ -570,7 +570,7 @@ Regenerates health.
 ### variable Resistance 
 
 ```C++
-auto endstone::EffectType::Resistance;
+const auto endstone::EffectType::Resistance;
 ```
 
 
@@ -587,7 +587,7 @@ Decreases damage dealt to an entity.
 ### variable Saturation 
 
 ```C++
-auto endstone::EffectType::Saturation;
+const auto endstone::EffectType::Saturation;
 ```
 
 
@@ -604,7 +604,7 @@ Increases the food level of an entity each tick.
 ### variable SlowFalling 
 
 ```C++
-auto endstone::EffectType::SlowFalling;
+const auto endstone::EffectType::SlowFalling;
 ```
 
 
@@ -621,7 +621,7 @@ Slows entity fall rate.
 ### variable Slowness 
 
 ```C++
-auto endstone::EffectType::Slowness;
+const auto endstone::EffectType::Slowness;
 ```
 
 
@@ -638,7 +638,7 @@ Decreases movement speed.
 ### variable Speed 
 
 ```C++
-auto endstone::EffectType::Speed;
+const auto endstone::EffectType::Speed;
 ```
 
 
@@ -655,7 +655,7 @@ Increases movement speed.
 ### variable Strength 
 
 ```C++
-auto endstone::EffectType::Strength;
+const auto endstone::EffectType::Strength;
 ```
 
 
@@ -672,7 +672,7 @@ Increases damage dealt.
 ### variable TrialOmen 
 
 ```C++
-auto endstone::EffectType::TrialOmen;
+const auto endstone::EffectType::TrialOmen;
 ```
 
 
@@ -689,7 +689,7 @@ Causes trial spawners to become ominous.
 ### variable WaterBreathing 
 
 ```C++
-auto endstone::EffectType::WaterBreathing;
+const auto endstone::EffectType::WaterBreathing;
 ```
 
 
@@ -706,7 +706,7 @@ Allows breathing underwater.
 ### variable Weakness 
 
 ```C++
-auto endstone::EffectType::Weakness;
+const auto endstone::EffectType::Weakness;
 ```
 
 
@@ -723,7 +723,7 @@ Decreases damage dealt by an entity.
 ### variable Weaving 
 
 ```C++
-auto endstone::EffectType::Weaving;
+const auto endstone::EffectType::Weaving;
 ```
 
 
@@ -740,7 +740,7 @@ Creates cobwebs upon death.
 ### variable WindCharged 
 
 ```C++
-auto endstone::EffectType::WindCharged;
+const auto endstone::EffectType::WindCharged;
 ```
 
 
@@ -757,7 +757,7 @@ Emits a wind burst upon death.
 ### variable Wither 
 
 ```C++
-auto endstone::EffectType::Wither;
+const auto endstone::EffectType::Wither;
 ```
 
 

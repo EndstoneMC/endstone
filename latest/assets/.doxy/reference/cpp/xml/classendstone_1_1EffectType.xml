@@ -4,9 +4,9 @@
     <compoundname>endstone::EffectType</compoundname>
     <includes refid="effect__type_8h" local="no">endstone/effect/effect_type.h</includes>
     <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a1bc785783704de4311b5dd145b80f0a1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Speed</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a0edb6c0ffc0d258c0bf73cc406fcf36d" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Speed</definition>
         <argsstring></argsstring>
         <name>Speed</name>
         <qualifiedname>endstone::EffectType::Speed</qualifiedname>
@@ -18,11 +18,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="31" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="31" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="31" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="31" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a81907192deb4d3e74681ddf020e4630f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Slowness</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ae7ff89cef56b3c088a0cb04c59824318" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Slowness</definition>
         <argsstring></argsstring>
         <name>Slowness</name>
         <qualifiedname>endstone::EffectType::Slowness</qualifiedname>
@@ -34,11 +34,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="36" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="36" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="36" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="36" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1aa2e24d50b86bc4934e057fbb0d53dff9" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Haste</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ace34fdac89593096af519b55e5e07aaa" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Haste</definition>
         <argsstring></argsstring>
         <name>Haste</name>
         <qualifiedname>endstone::EffectType::Haste</qualifiedname>
@@ -50,11 +50,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="41" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="41" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="41" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="41" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a6638743a7d4be40c9ee266e15e25f93b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::MiningFatigue</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ad12456c87b72295bcdfcdaecf3cb549f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::MiningFatigue</definition>
         <argsstring></argsstring>
         <name>MiningFatigue</name>
         <qualifiedname>endstone::EffectType::MiningFatigue</qualifiedname>
@@ -66,11 +66,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="46" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="46" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="46" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="46" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a4acca2261fea494a4292d69479ef45b5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Strength</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a131a015cb4caf77914e847d73f80d3e7" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Strength</definition>
         <argsstring></argsstring>
         <name>Strength</name>
         <qualifiedname>endstone::EffectType::Strength</qualifiedname>
@@ -82,11 +82,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="51" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="51" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="51" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="51" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1aae3d5346cf5c46e21468651f0da2f8d5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::InstantHealth</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a8e7df6c5cf7edd1de10fc058867c27c0" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::InstantHealth</definition>
         <argsstring></argsstring>
         <name>InstantHealth</name>
         <qualifiedname>endstone::EffectType::InstantHealth</qualifiedname>
@@ -98,11 +98,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="56" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="56" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="56" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="56" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1aab73d0d5c7198ef6d17385db632c88e0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::InstantDamage</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a0f85ee53ebfc961a73d4f3522ec06f47" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::InstantDamage</definition>
         <argsstring></argsstring>
         <name>InstantDamage</name>
         <qualifiedname>endstone::EffectType::InstantDamage</qualifiedname>
@@ -114,11 +114,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="61" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="61" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="61" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="61" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a8ea76a75b56c41d9d2125d5490713af5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::JumpBoost</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ab6b81a5bab0c2f0a44ac936bf98d7b14" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::JumpBoost</definition>
         <argsstring></argsstring>
         <name>JumpBoost</name>
         <qualifiedname>endstone::EffectType::JumpBoost</qualifiedname>
@@ -130,11 +130,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="66" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="66" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="66" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="66" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1ac14fbf24addd6a1239a7fdf2cd6f3cde" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Nausea</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a5775abe1f24ce0353f83b58146d6da28" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Nausea</definition>
         <argsstring></argsstring>
         <name>Nausea</name>
         <qualifiedname>endstone::EffectType::Nausea</qualifiedname>
@@ -146,11 +146,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="71" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="71" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="71" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="71" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1af17c18310a5fa824fe27c619d27b7f89" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Regeneration</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a4243b93a3b30d4885415fde43de62e2c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Regeneration</definition>
         <argsstring></argsstring>
         <name>Regeneration</name>
         <qualifiedname>endstone::EffectType::Regeneration</qualifiedname>
@@ -162,11 +162,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="76" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="76" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="76" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="76" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a0ac3b6bbf396d4e8a2da382fb0e56dde" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Resistance</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a429343b8bd0373f56dc1842998dbd647" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Resistance</definition>
         <argsstring></argsstring>
         <name>Resistance</name>
         <qualifiedname>endstone::EffectType::Resistance</qualifiedname>
@@ -178,11 +178,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="81" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="81" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="81" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="81" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1acf8a9eda57ed368aae6d0d2ba2b3081c" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::FireResistance</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ab4dd3d6e9c0a328a28508ad741a36cab" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::FireResistance</definition>
         <argsstring></argsstring>
         <name>FireResistance</name>
         <qualifiedname>endstone::EffectType::FireResistance</qualifiedname>
@@ -194,11 +194,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="86" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="86" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="86" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="86" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a12e3952816ecb830987c9c1abbd86a35" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::WaterBreathing</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ab5e4a5a9729395c68b25f1aa00774018" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::WaterBreathing</definition>
         <argsstring></argsstring>
         <name>WaterBreathing</name>
         <qualifiedname>endstone::EffectType::WaterBreathing</qualifiedname>
@@ -210,11 +210,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="91" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="91" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="91" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="91" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1ae9fe9b76e44f7f0c9bd91a3d7aa852bb" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Invisibility</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1af8dfb14543ec5a0156b2130fb5428de5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Invisibility</definition>
         <argsstring></argsstring>
         <name>Invisibility</name>
         <qualifiedname>endstone::EffectType::Invisibility</qualifiedname>
@@ -226,11 +226,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="96" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="96" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="96" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="96" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a7466229104baf254bd422d8b97154c89" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Blindness</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a4a0a915b1f54b2db5c14d1acd7f9f126" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Blindness</definition>
         <argsstring></argsstring>
         <name>Blindness</name>
         <qualifiedname>endstone::EffectType::Blindness</qualifiedname>
@@ -242,11 +242,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="101" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="101" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="101" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="101" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a6fa594813d66f0df40de0cbec3a765ba" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::NightVision</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a95fbf0ce737ee098368f415262cd206f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::NightVision</definition>
         <argsstring></argsstring>
         <name>NightVision</name>
         <qualifiedname>endstone::EffectType::NightVision</qualifiedname>
@@ -258,11 +258,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="106" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="106" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="106" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="106" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a0e59560b01d97c9a89ab950951bfb7f9" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Hunger</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1abab9c99570d6b2d300538238c1236023" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Hunger</definition>
         <argsstring></argsstring>
         <name>Hunger</name>
         <qualifiedname>endstone::EffectType::Hunger</qualifiedname>
@@ -274,11 +274,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="111" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="111" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="111" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="111" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a3ac3c89e8f6c9bb014f2c794d3c7294e" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Weakness</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a89e71ed8b05139b171cd72be6482dbc1" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Weakness</definition>
         <argsstring></argsstring>
         <name>Weakness</name>
         <qualifiedname>endstone::EffectType::Weakness</qualifiedname>
@@ -290,11 +290,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="116" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="116" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="116" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="116" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a11e4181e2a92e9ab02ea29b2f1c74f0b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Poison</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a2900bf9ac5414674aa7ca8603f4e3acc" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Poison</definition>
         <argsstring></argsstring>
         <name>Poison</name>
         <qualifiedname>endstone::EffectType::Poison</qualifiedname>
@@ -306,11 +306,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="121" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="121" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="121" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="121" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a6c0d8825ed3b3c8fc2b0bf73c87b1ab3" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Wither</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a09787e5505d49122a7ee5b47eba61c68" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Wither</definition>
         <argsstring></argsstring>
         <name>Wither</name>
         <qualifiedname>endstone::EffectType::Wither</qualifiedname>
@@ -322,11 +322,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="127" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="127" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="127" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="127" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a842baa92f96d10eefa227f7d5a746da5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::HealthBoost</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a6b2aaec69245679e7d85fcd766cb5232" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::HealthBoost</definition>
         <argsstring></argsstring>
         <name>HealthBoost</name>
         <qualifiedname>endstone::EffectType::HealthBoost</qualifiedname>
@@ -338,11 +338,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="132" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="132" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="132" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="132" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a8acfe94b560a8febb2f485e578f45159" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Absorption</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a31bf6ab9da53b70b3c6fbd239efb3d63" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Absorption</definition>
         <argsstring></argsstring>
         <name>Absorption</name>
         <qualifiedname>endstone::EffectType::Absorption</qualifiedname>
@@ -354,11 +354,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="138" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="138" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="138" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="138" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a86bd2d6ed5e06af4f0ee40a9c72d51df" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Saturation</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1aecbd26087ffcba4dc1ba1873a9326c49" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Saturation</definition>
         <argsstring></argsstring>
         <name>Saturation</name>
         <qualifiedname>endstone::EffectType::Saturation</qualifiedname>
@@ -370,11 +370,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="143" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="143" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="143" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="143" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1add358e7b276aba39ac1643c8e86ebd3c" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Levitation</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a240f34b649162d2322caea45d7b41fd8" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Levitation</definition>
         <argsstring></argsstring>
         <name>Levitation</name>
         <qualifiedname>endstone::EffectType::Levitation</qualifiedname>
@@ -386,11 +386,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="148" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="148" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="148" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="148" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1aaeee81973d333a71beaf4ced6399594a" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::FatalPoison</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ab7425b3fa3f62b9ff602418301d79f3b" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::FatalPoison</definition>
         <argsstring></argsstring>
         <name>FatalPoison</name>
         <qualifiedname>endstone::EffectType::FatalPoison</qualifiedname>
@@ -402,11 +402,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="153" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="153" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="153" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="153" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a5efdff0153d27ddd3079fa1547c0b9c4" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::ConduitPower</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a22eff781cf7c5ec4c27103b7133bef35" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::ConduitPower</definition>
         <argsstring></argsstring>
         <name>ConduitPower</name>
         <qualifiedname>endstone::EffectType::ConduitPower</qualifiedname>
@@ -418,11 +418,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="158" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="158" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="158" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="158" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1aedcd635847309a74e8c3d55c96ab81dd" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::SlowFalling</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a6eaaf3aef81e3c829496ed973400ca65" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::SlowFalling</definition>
         <argsstring></argsstring>
         <name>SlowFalling</name>
         <qualifiedname>endstone::EffectType::SlowFalling</qualifiedname>
@@ -434,11 +434,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="163" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="163" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="163" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="163" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1ad05807d9a795e264c221a562fff43ea2" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::BadOmen</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1afd571d2c1744540c4fa1ee11dc371980" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::BadOmen</definition>
         <argsstring></argsstring>
         <name>BadOmen</name>
         <qualifiedname>endstone::EffectType::BadOmen</qualifiedname>
@@ -451,11 +451,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="169" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="169" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="169" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="169" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a50ac6f6133315aa41d6ce621b882e7fb" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::HeroOfTheVillage</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1af6b5ad04eaa26791853638928f8bb538" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::HeroOfTheVillage</definition>
         <argsstring></argsstring>
         <name>HeroOfTheVillage</name>
         <qualifiedname>endstone::EffectType::HeroOfTheVillage</qualifiedname>
@@ -468,11 +468,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="175" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="175" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="175" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="175" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a8e1a95df98b75ee68797075094ae2ba7" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Darkness</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ae3e16443e431969b1e6787dd81549bfb" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Darkness</definition>
         <argsstring></argsstring>
         <name>Darkness</name>
         <qualifiedname>endstone::EffectType::Darkness</qualifiedname>
@@ -484,11 +484,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="180" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="180" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="180" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="180" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1aa5638d778e9ecc4793cd4b17cb295ed4" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::TrialOmen</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a3733620d33b976f3522e65a0f1fbedd9" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::TrialOmen</definition>
         <argsstring></argsstring>
         <name>TrialOmen</name>
         <qualifiedname>endstone::EffectType::TrialOmen</qualifiedname>
@@ -500,11 +500,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="185" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="185" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="185" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="185" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a900d76af4a5c87a1c223e8a63fb70d13" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::WindCharged</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ae6367d8fb10511c417aa26716121856b" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::WindCharged</definition>
         <argsstring></argsstring>
         <name>WindCharged</name>
         <qualifiedname>endstone::EffectType::WindCharged</qualifiedname>
@@ -516,11 +516,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="190" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="190" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="190" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="190" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a8355b66ddcd485b67d62934d68f44243" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Weaving</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a95c3ef30260b849d4f8eb6a01fde7134" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Weaving</definition>
         <argsstring></argsstring>
         <name>Weaving</name>
         <qualifiedname>endstone::EffectType::Weaving</qualifiedname>
@@ -532,11 +532,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="195" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="195" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="195" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="195" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a71d76c66a98a9f6f038186c8a47d379f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Oozing</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a327f7dec9ed9b578e5250ba6e2e15d7d" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Oozing</definition>
         <argsstring></argsstring>
         <name>Oozing</name>
         <qualifiedname>endstone::EffectType::Oozing</qualifiedname>
@@ -548,11 +548,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="200" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="200" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="200" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="200" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a99c1d88dc16a4c3e25af259303b6d45f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Infested</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1ab29f0cd3886f1c19ae0399bde24ab2bf" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Infested</definition>
         <argsstring></argsstring>
         <name>Infested</name>
         <qualifiedname>endstone::EffectType::Infested</qualifiedname>
@@ -564,11 +564,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="205" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="205" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="205" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="205" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a455ec17fee0ef6334c2231c509df34f0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::RaidOmen</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1abda9edc6db36eb6a4431ef37e0a34736" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::RaidOmen</definition>
         <argsstring></argsstring>
         <name>RaidOmen</name>
         <qualifiedname>endstone::EffectType::RaidOmen</qualifiedname>
@@ -580,11 +580,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="210" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="210" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="210" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="210" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a7cb484582e16e833d637f39266a26b0d" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::BreathOfTheNautilus</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a6ad9f5bf538c49f8550cb428e1b6706e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::BreathOfTheNautilus</definition>
         <argsstring></argsstring>
         <name>BreathOfTheNautilus</name>
         <qualifiedname>endstone::EffectType::BreathOfTheNautilus</qualifiedname>
@@ -596,11 +596,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="215" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="215" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="215" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="215" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1EffectType_1a9ab2250d7f7d6d009ddd5135cf94e5be" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto endstone::EffectType::Freezing</definition>
+      <memberdef kind="variable" id="classendstone_1_1EffectType_1a1a9d03e41286bfb6ff62b37ca4fe53d3" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::EffectType::Freezing</definition>
         <argsstring></argsstring>
         <name>Freezing</name>
         <qualifiedname>endstone::EffectType::Freezing</qualifiedname>
@@ -612,7 +612,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="220" column="27" bodyfile="include/endstone/effect/effect_type.h" bodystart="220" bodyend="-1"/>
+        <location file="include/endstone/effect/effect_type.h" line="220" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="220" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -622,44 +622,44 @@
     </detaileddescription>
     <location file="include/endstone/effect/effect_type.h" line="26" column="1" bodyfile="include/endstone/effect/effect_type.h" bodystart="26" bodyend="221"/>
     <listofallmembers>
-      <member refid="classendstone_1_1EffectType_1a8acfe94b560a8febb2f485e578f45159" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Absorption</name></member>
-      <member refid="classendstone_1_1EffectType_1ad05807d9a795e264c221a562fff43ea2" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>BadOmen</name></member>
-      <member refid="classendstone_1_1EffectType_1a7466229104baf254bd422d8b97154c89" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Blindness</name></member>
-      <member refid="classendstone_1_1EffectType_1a7cb484582e16e833d637f39266a26b0d" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>BreathOfTheNautilus</name></member>
-      <member refid="classendstone_1_1EffectType_1a5efdff0153d27ddd3079fa1547c0b9c4" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>ConduitPower</name></member>
-      <member refid="classendstone_1_1EffectType_1a8e1a95df98b75ee68797075094ae2ba7" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Darkness</name></member>
-      <member refid="classendstone_1_1EffectType_1aaeee81973d333a71beaf4ced6399594a" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>FatalPoison</name></member>
-      <member refid="classendstone_1_1EffectType_1acf8a9eda57ed368aae6d0d2ba2b3081c" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>FireResistance</name></member>
-      <member refid="classendstone_1_1EffectType_1a9ab2250d7f7d6d009ddd5135cf94e5be" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Freezing</name></member>
-      <member refid="classendstone_1_1EffectType_1aa2e24d50b86bc4934e057fbb0d53dff9" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Haste</name></member>
-      <member refid="classendstone_1_1EffectType_1a842baa92f96d10eefa227f7d5a746da5" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>HealthBoost</name></member>
-      <member refid="classendstone_1_1EffectType_1a50ac6f6133315aa41d6ce621b882e7fb" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>HeroOfTheVillage</name></member>
-      <member refid="classendstone_1_1EffectType_1a0e59560b01d97c9a89ab950951bfb7f9" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Hunger</name></member>
-      <member refid="classendstone_1_1EffectType_1a99c1d88dc16a4c3e25af259303b6d45f" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Infested</name></member>
-      <member refid="classendstone_1_1EffectType_1aab73d0d5c7198ef6d17385db632c88e0" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>InstantDamage</name></member>
-      <member refid="classendstone_1_1EffectType_1aae3d5346cf5c46e21468651f0da2f8d5" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>InstantHealth</name></member>
-      <member refid="classendstone_1_1EffectType_1ae9fe9b76e44f7f0c9bd91a3d7aa852bb" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Invisibility</name></member>
-      <member refid="classendstone_1_1EffectType_1a8ea76a75b56c41d9d2125d5490713af5" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>JumpBoost</name></member>
-      <member refid="classendstone_1_1EffectType_1add358e7b276aba39ac1643c8e86ebd3c" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Levitation</name></member>
-      <member refid="classendstone_1_1EffectType_1a6638743a7d4be40c9ee266e15e25f93b" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>MiningFatigue</name></member>
-      <member refid="classendstone_1_1EffectType_1ac14fbf24addd6a1239a7fdf2cd6f3cde" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Nausea</name></member>
-      <member refid="classendstone_1_1EffectType_1a6fa594813d66f0df40de0cbec3a765ba" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>NightVision</name></member>
-      <member refid="classendstone_1_1EffectType_1a71d76c66a98a9f6f038186c8a47d379f" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Oozing</name></member>
-      <member refid="classendstone_1_1EffectType_1a11e4181e2a92e9ab02ea29b2f1c74f0b" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Poison</name></member>
-      <member refid="classendstone_1_1EffectType_1a455ec17fee0ef6334c2231c509df34f0" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>RaidOmen</name></member>
-      <member refid="classendstone_1_1EffectType_1af17c18310a5fa824fe27c619d27b7f89" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Regeneration</name></member>
-      <member refid="classendstone_1_1EffectType_1a0ac3b6bbf396d4e8a2da382fb0e56dde" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Resistance</name></member>
-      <member refid="classendstone_1_1EffectType_1a86bd2d6ed5e06af4f0ee40a9c72d51df" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Saturation</name></member>
-      <member refid="classendstone_1_1EffectType_1aedcd635847309a74e8c3d55c96ab81dd" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>SlowFalling</name></member>
-      <member refid="classendstone_1_1EffectType_1a81907192deb4d3e74681ddf020e4630f" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Slowness</name></member>
-      <member refid="classendstone_1_1EffectType_1a1bc785783704de4311b5dd145b80f0a1" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Speed</name></member>
-      <member refid="classendstone_1_1EffectType_1a4acca2261fea494a4292d69479ef45b5" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Strength</name></member>
-      <member refid="classendstone_1_1EffectType_1aa5638d778e9ecc4793cd4b17cb295ed4" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>TrialOmen</name></member>
-      <member refid="classendstone_1_1EffectType_1a12e3952816ecb830987c9c1abbd86a35" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>WaterBreathing</name></member>
-      <member refid="classendstone_1_1EffectType_1a3ac3c89e8f6c9bb014f2c794d3c7294e" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Weakness</name></member>
-      <member refid="classendstone_1_1EffectType_1a8355b66ddcd485b67d62934d68f44243" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Weaving</name></member>
-      <member refid="classendstone_1_1EffectType_1a900d76af4a5c87a1c223e8a63fb70d13" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>WindCharged</name></member>
-      <member refid="classendstone_1_1EffectType_1a6c0d8825ed3b3c8fc2b0bf73c87b1ab3" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Wither</name></member>
+      <member refid="classendstone_1_1EffectType_1a31bf6ab9da53b70b3c6fbd239efb3d63" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Absorption</name></member>
+      <member refid="classendstone_1_1EffectType_1afd571d2c1744540c4fa1ee11dc371980" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>BadOmen</name></member>
+      <member refid="classendstone_1_1EffectType_1a4a0a915b1f54b2db5c14d1acd7f9f126" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Blindness</name></member>
+      <member refid="classendstone_1_1EffectType_1a6ad9f5bf538c49f8550cb428e1b6706e" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>BreathOfTheNautilus</name></member>
+      <member refid="classendstone_1_1EffectType_1a22eff781cf7c5ec4c27103b7133bef35" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>ConduitPower</name></member>
+      <member refid="classendstone_1_1EffectType_1ae3e16443e431969b1e6787dd81549bfb" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Darkness</name></member>
+      <member refid="classendstone_1_1EffectType_1ab7425b3fa3f62b9ff602418301d79f3b" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>FatalPoison</name></member>
+      <member refid="classendstone_1_1EffectType_1ab4dd3d6e9c0a328a28508ad741a36cab" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>FireResistance</name></member>
+      <member refid="classendstone_1_1EffectType_1a1a9d03e41286bfb6ff62b37ca4fe53d3" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Freezing</name></member>
+      <member refid="classendstone_1_1EffectType_1ace34fdac89593096af519b55e5e07aaa" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Haste</name></member>
+      <member refid="classendstone_1_1EffectType_1a6b2aaec69245679e7d85fcd766cb5232" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>HealthBoost</name></member>
+      <member refid="classendstone_1_1EffectType_1af6b5ad04eaa26791853638928f8bb538" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>HeroOfTheVillage</name></member>
+      <member refid="classendstone_1_1EffectType_1abab9c99570d6b2d300538238c1236023" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Hunger</name></member>
+      <member refid="classendstone_1_1EffectType_1ab29f0cd3886f1c19ae0399bde24ab2bf" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Infested</name></member>
+      <member refid="classendstone_1_1EffectType_1a0f85ee53ebfc961a73d4f3522ec06f47" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>InstantDamage</name></member>
+      <member refid="classendstone_1_1EffectType_1a8e7df6c5cf7edd1de10fc058867c27c0" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>InstantHealth</name></member>
+      <member refid="classendstone_1_1EffectType_1af8dfb14543ec5a0156b2130fb5428de5" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Invisibility</name></member>
+      <member refid="classendstone_1_1EffectType_1ab6b81a5bab0c2f0a44ac936bf98d7b14" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>JumpBoost</name></member>
+      <member refid="classendstone_1_1EffectType_1a240f34b649162d2322caea45d7b41fd8" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Levitation</name></member>
+      <member refid="classendstone_1_1EffectType_1ad12456c87b72295bcdfcdaecf3cb549f" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>MiningFatigue</name></member>
+      <member refid="classendstone_1_1EffectType_1a5775abe1f24ce0353f83b58146d6da28" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Nausea</name></member>
+      <member refid="classendstone_1_1EffectType_1a95fbf0ce737ee098368f415262cd206f" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>NightVision</name></member>
+      <member refid="classendstone_1_1EffectType_1a327f7dec9ed9b578e5250ba6e2e15d7d" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Oozing</name></member>
+      <member refid="classendstone_1_1EffectType_1a2900bf9ac5414674aa7ca8603f4e3acc" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Poison</name></member>
+      <member refid="classendstone_1_1EffectType_1abda9edc6db36eb6a4431ef37e0a34736" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>RaidOmen</name></member>
+      <member refid="classendstone_1_1EffectType_1a4243b93a3b30d4885415fde43de62e2c" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Regeneration</name></member>
+      <member refid="classendstone_1_1EffectType_1a429343b8bd0373f56dc1842998dbd647" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Resistance</name></member>
+      <member refid="classendstone_1_1EffectType_1aecbd26087ffcba4dc1ba1873a9326c49" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Saturation</name></member>
+      <member refid="classendstone_1_1EffectType_1a6eaaf3aef81e3c829496ed973400ca65" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>SlowFalling</name></member>
+      <member refid="classendstone_1_1EffectType_1ae7ff89cef56b3c088a0cb04c59824318" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Slowness</name></member>
+      <member refid="classendstone_1_1EffectType_1a0edb6c0ffc0d258c0bf73cc406fcf36d" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Speed</name></member>
+      <member refid="classendstone_1_1EffectType_1a131a015cb4caf77914e847d73f80d3e7" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Strength</name></member>
+      <member refid="classendstone_1_1EffectType_1a3733620d33b976f3522e65a0f1fbedd9" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>TrialOmen</name></member>
+      <member refid="classendstone_1_1EffectType_1ab5e4a5a9729395c68b25f1aa00774018" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>WaterBreathing</name></member>
+      <member refid="classendstone_1_1EffectType_1a89e71ed8b05139b171cd72be6482dbc1" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Weakness</name></member>
+      <member refid="classendstone_1_1EffectType_1a95c3ef30260b849d4f8eb6a01fde7134" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Weaving</name></member>
+      <member refid="classendstone_1_1EffectType_1ae6367d8fb10511c417aa26716121856b" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>WindCharged</name></member>
+      <member refid="classendstone_1_1EffectType_1a09787e5505d49122a7ee5b47eba61c68" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Wither</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>
