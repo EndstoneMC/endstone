@@ -118,8 +118,7 @@ void init_map(py::module_ &m)
         .def_property("dimension", &MapView::getDimension, &MapView::setDimension,
                       "Get or set the dimension that this map is associated with.")
         .def_property_readonly("renderers", &MapView::getRenderers,
-                               "Get a copied list of MapRenderers currently in effect.",
-                               py::return_value_policy::reference_internal)
+                               "Get a copied list of MapRenderers currently in effect.")
         .def("add_renderer", &MapView::addRenderer, py::arg("renderer"), "Add a renderer to this map.")
         .def("remove_renderer", &MapView::removeRenderer, py::arg("renderer"), "Remove a renderer from this map.")
         .def_property("is_unlimited_tracking", &MapView::isUnlimitedTracking, &MapView::setUnlimitedTracking,

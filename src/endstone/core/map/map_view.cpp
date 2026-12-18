@@ -26,7 +26,7 @@
 namespace endstone::core {
 EndstoneMapView::EndstoneMapView(ActorUniqueID map_id) : map_id_(map_id)
 {
-    const auto renderer = std::make_shared<EndstoneMapRenderer>();
+    const NotNull<MapRenderer> renderer{std::make_shared<EndstoneMapRenderer>()};
     renderers_.emplace_back(renderer);
     canvases_[renderer] = std::unordered_map<std::uint64_t, std::shared_ptr<EndstoneMapCanvas>>();
 }
@@ -94,12 +94,12 @@ void EndstoneMapView::setDimension(const NotNull<Dimension> &dimension)
     getHandle().setDimensionId({std::to_underlying(dimension->getType())});
 }
 
-std::vector<std::shared_ptr<MapRenderer>> EndstoneMapView::getRenderers() const
+std::vector<NotNull<MapRenderer>> EndstoneMapView::getRenderers() const
 {
     return renderers_;
 }
 
-void EndstoneMapView::addRenderer(std::shared_ptr<MapRenderer> renderer)
+void EndstoneMapView::addRenderer(const NotNull<MapRenderer> &renderer)
 {
     auto it = std::ranges::find_if(renderers_, [&](const auto &r) { return renderer == r; });
     if (it == renderers_.end()) {
@@ -109,19 +109,20 @@ void EndstoneMapView::addRenderer(std::shared_ptr<MapRenderer> renderer)
     }
 }
 
-bool EndstoneMapView::removeRenderer(const std::shared_ptr<MapRenderer> &renderer)
+bool EndstoneMapView::removeRenderer(const Nullable<MapRenderer> &renderer)
 {
-    auto it = std::ranges::find_if(renderers_, [&](const auto &r) { return renderer == r; });
+    auto it = std::ranges::find_if(renderers_, [&](const auto &r) { return r == renderer; });
     if (it != renderers_.end()) {
+        const auto removed = *it;
         renderers_.erase(it);
-        for (const auto &[id, canvas] : canvases_.at(renderer)) {
+        for (const auto &[id, canvas] : canvases_.at(removed)) {
             for (auto x = 0; x < MapConstants::MAP_SIZE; ++x) {
                 for (auto y = 0; y < MapConstants::MAP_SIZE; ++y) {
                     canvas->setPixel(x, y, 0);
                 }
             }
         }
-        canvases_.erase(renderer);
+        canvases_.erase(removed);
         return true;
     }
     return false;
