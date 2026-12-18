@@ -48,6 +48,23 @@ async def test_place_fires_the_event_and_places_the_block(env, server, bot):
 
 
 @pytest.mark.max_ticks(100)
+async def test_place_keeps_the_block_the_listener_set(env, server, bot):
+    placed = []
+
+    def replace(event):
+        event.block.set_type("minecraft:gold_block")
+        placed.append(event.block.type)
+
+    with _holding_dirt(env, server, bot):
+        await _ready_to_click(env, bot)
+        with listen(BlockPlaceEvent, replace):
+            bot.use_item_on_block(TARGET, direction=1)
+            await env.until(lambda: placed)
+        env.assert_block_present("minecraft:gold_block", PLACED)
+    assert placed == ["minecraft:gold_block"]
+
+
+@pytest.mark.max_ticks(100)
 async def test_cancelled_place_leaves_the_block_absent(env, server, bot):
     attempts = []
 

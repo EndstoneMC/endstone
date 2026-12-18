@@ -19,9 +19,11 @@
 #include "bedrock/core/math/vec3.h"
 #include "bedrock/world/actor/actor.h"
 #include "endstone/block/block_face.h"
+#include "endstone/core/block/block_data.h"
 #include "endstone/core/block/block_face.h"
 #include "endstone/core/block/block_state.h"
 #include "endstone/core/block/block_to_place.h"
+#include "endstone/core/entity/components/block_place_override_component.h"
 #include "endstone/core/player.h"
 #include "endstone/event/actor/actor_explode_event.h"
 #include "endstone/event/block/block_break_event.h"
@@ -44,10 +46,11 @@ bool handleEvent(const PistonActionEvent &event)
 
 bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
 {
-    const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>();
+    auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>();
     if (!player) {
         return true;
     }
+    player->addOrRemoveComponent<endstone::core::BlockPlaceOverrideComponent>(false);
 
     const auto &server = endstone::core::EndstoneServer::getInstance();
     const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
@@ -67,6 +70,12 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {
         return false;
+    }
+    // Bedrock places its own copy of the block, so the item-used-on handler swaps in the listener's block afterwards.
+    const ::Block &block = placed_state->getData().cast<endstone::core::EndstoneBlockData>()->getHandle();
+    if (&block != &event.permutation_to_place) {
+        player->getEntity().getOrAddComponent<endstone::core::BlockPlaceOverrideComponent>(
+            event.pos, &event.permutation_to_place, &block);
     }
     return true;
 }

@@ -16,6 +16,7 @@
 
 #include <iostream>
 
+#include "endstone/core/entity/components/block_place_override_component.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
@@ -43,6 +44,26 @@ bool handleEvent(ItemUseEvent &event)
     return true;
 }
 
+// Swaps in the block a BlockPlaceEvent listener set, now that Bedrock has placed its own.
+void handleEvent(const ItemUsedOnEvent &event)
+{
+    using endstone::core::BlockPlaceOverrideComponent;
+    auto *player = WeakEntityRef(event.actor).tryUnwrap<::Player>();
+    if (!player) {
+        return;
+    }
+    const auto *component = player->tryGetComponent<BlockPlaceOverrideComponent>();
+    if (!component) {
+        return;
+    }
+    const auto [pos, placed, block] = *component;
+    player->addOrRemoveComponent<BlockPlaceOverrideComponent>(false);
+    auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
+    if (&block_source.getBlock(pos) == placed) {
+        block_source.setBlock(pos, *block, BlockType::UPDATE_ALL, nullptr, {});
+    }
+}
+
 GameplayHandlerResult<CoordinatorResult> ScriptItemGameplayHandler::handleEvent2(
     MutableItemGameplayEvent<CoordinatorResult> &event)
 {
@@ -55,6 +76,9 @@ GameplayHandlerResult<CoordinatorResult> ScriptItemGameplayHandler::handleEvent2
             if (!arg.value().item_instance) {
                 return {HandlerResult::NotifyListeners, CoordinatorResult::Continue};
             }
+        }
+        if constexpr (std::is_same_v<T, Details::ValueOrRef<ItemUsedOnEvent>>) {
+            handleEvent(arg.value());
         }
         return ENDSTONE_VHOOK_CALL_ORIGINAL(&ScriptItemGameplayHandler::handleEvent2, this, event);
     };
