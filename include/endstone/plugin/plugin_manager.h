@@ -219,7 +219,7 @@ public:
      * @param permission Permission to subscribe to
      * @param permissible Permissible subscribing
      */
-    virtual void subscribeToPermission(std::string permission, Permissible &permissible) = 0;
+    virtual void subscribeToPermission(std::string permission, const NotNull<Permissible> &permissible) = 0;
 
     /**
      * Unsubscribes the given Permissible for information about the requested Permission, by name.
@@ -227,7 +227,7 @@ public:
      * @param permission Permission to unsubscribe from
      * @param permissible Permissible subscribing
      */
-    virtual void unsubscribeFromPermission(std::string permission, Permissible &permissible) = 0;
+    virtual void unsubscribeFromPermission(std::string permission, const NotNull<Permissible> &permissible) = 0;
 
     /**
      * Gets a set containing all subscribed Permissibles to the given permission, by name
@@ -235,7 +235,7 @@ public:
      * @param permission Permission to query for
      * @return Set containing all subscribed permissions
      */
-    [[nodiscard]] virtual std::unordered_set<Permissible *> getPermissionSubscriptions(
+    [[nodiscard]] virtual std::unordered_set<NotNull<Permissible>> getPermissionSubscriptions(
         std::string permission) const = 0;
 
     /**
@@ -246,7 +246,7 @@ public:
      * @param level Default list to subscribe to
      * @param permissible Permissible subscribing
      */
-    virtual void subscribeToDefaultPerms(PermissionLevel level, Permissible &permissible) = 0;
+    virtual void subscribeToDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible) = 0;
 
     /**
      * Unsubscribes from the given Default permissions by permission level
@@ -254,7 +254,7 @@ public:
      * @param level Default list to unsubscribe from
      * @param permissible Permissible subscribing
      */
-    virtual void unsubscribeFromDefaultPerms(PermissionLevel level, Permissible &permissible) = 0;
+    virtual void unsubscribeFromDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible) = 0;
 
     /**
      * Gets a set containing all subscribed Permissibles to the given default list, by permission level
@@ -262,7 +262,7 @@ public:
      * @param level Default list to query for
      * @return Set containing all subscribed permissions
      */
-    [[nodiscard]] virtual std::unordered_set<Permissible *> getDefaultPermSubscriptions(
+    [[nodiscard]] virtual std::unordered_set<NotNull<Permissible>> getDefaultPermSubscriptions(
         PermissionLevel level) const = 0;
 
     /**

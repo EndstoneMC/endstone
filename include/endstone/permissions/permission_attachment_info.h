@@ -17,6 +17,7 @@
 #include <string>
 #include <utility>
 
+#include "endstone/check.h"
 #include "endstone/util/pointers.h"
 
 namespace endstone {
@@ -30,7 +31,7 @@ class PermissionAttachment;
 class PermissionAttachmentInfo {
 
 public:
-    PermissionAttachmentInfo(Permissible &permissible, std::string permission,
+    PermissionAttachmentInfo(const NotNull<Permissible> &permissible, std::string permission,
                              const Nullable<PermissionAttachment> &attachment, bool value)
         : permissible_(permissible), permission_(std::move(permission)), attachment_(attachment), value_(value)
     {
@@ -40,8 +41,14 @@ public:
      * Gets the permissible this is attached to
      *
      * @return Permissible this permission is for
+     * @throws std::runtime_error if the permissible this permission is for no longer exists
      */
-    [[nodiscard]] Permissible &getPermissible() const { return permissible_; }
+    [[nodiscard]] NotNull<Permissible> getPermissible() const
+    {
+        const auto permissible = permissible_.get();
+        Preconditions::checkState(permissible != nullptr, "Permissible no longer present.");
+        return permissible.value();
+    }
 
     /**
      * Gets the permission being set
@@ -66,7 +73,7 @@ public:
     [[nodiscard]] bool getValue() const { return value_; }
 
 private:
-    Permissible &permissible_;
+    WeakReference<Permissible> permissible_;
     std::string permission_;
     Nullable<PermissionAttachment> attachment_;
     bool value_;

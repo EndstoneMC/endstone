@@ -45,9 +45,9 @@ public:
     // Permissible
     [[nodiscard]] PermissionLevel getPermissionLevel() const override;
     [[nodiscard]] bool isPermissionSet(std::string name) const override;
-    [[nodiscard]] bool isPermissionSet(const Permission &perm) const override;
+    [[nodiscard]] bool isPermissionSet(const NotNull<Permission> &perm) const override;
     [[nodiscard]] bool hasPermission(std::string name) const override;
-    [[nodiscard]] bool hasPermission(const Permission &perm) const override;
+    [[nodiscard]] bool hasPermission(const NotNull<Permission> &perm) const override;
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin, const std::string &name,
                                                 bool value) override;
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin) override;

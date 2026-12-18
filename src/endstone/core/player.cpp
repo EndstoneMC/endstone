@@ -83,7 +83,7 @@ bool EndstonePlayer::isPermissionSet(std::string name) const
     return perm_->isPermissionSet(name);
 }
 
-bool EndstonePlayer::isPermissionSet(const Permission &perm) const
+bool EndstonePlayer::isPermissionSet(const NotNull<Permission> &perm) const
 {
     return perm_->isPermissionSet(perm);
 }
@@ -93,7 +93,7 @@ bool EndstonePlayer::hasPermission(std::string name) const
     return perm_->hasPermission(name);
 }
 
-bool EndstonePlayer::hasPermission(const Permission &perm) const
+bool EndstonePlayer::hasPermission(const NotNull<Permission> &perm) const
 {
     return perm_->hasPermission(perm);
 }

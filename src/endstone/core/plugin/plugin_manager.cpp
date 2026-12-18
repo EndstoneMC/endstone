@@ -684,82 +684,92 @@ void EndstonePluginManager::calculatePermissionDefault(const NotNull<Permission>
 
 void EndstonePluginManager::dirtyPermissibles(PermissionLevel level) const
 {
-    auto permissibles = getDefaultPermSubscriptions(level);
-    for (auto *p : permissibles) {
+    const auto permissibles = getDefaultPermSubscriptions(level);
+    for (const auto &p : permissibles) {
         p->recalculatePermissions();
     }
 }
 
-void EndstonePluginManager::subscribeToPermission(std::string permission, Permissible &permissible)
+void EndstonePluginManager::subscribeToPermission(std::string permission, const NotNull<Permissible> &permissible)
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     std::lock_guard lock(subs_mtx_);
-    auto &map = perm_subs_.emplace(name, std::unordered_map<Permissible *, bool>()).first->second;
-    map[&permissible] = true;
+    perm_subs_[name].insert_or_assign(permissible, true);
 }
 
-void EndstonePluginManager::unsubscribeFromPermission(std::string permission, Permissible &permissible)
+void EndstonePluginManager::unsubscribeFromPermission(std::string permission, const NotNull<Permissible> &permissible)
+{
+    unsubscribeFromPermission(std::move(permission), WeakReference<Permissible>(permissible));
+}
+
+void EndstonePluginManager::unsubscribeFromPermission(std::string permission,
+                                                      const WeakReference<Permissible> &permissible)
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     std::lock_guard lock(subs_mtx_);
     if (const auto it = perm_subs_.find(name); it != perm_subs_.end()) {
         auto &map = it->second;
-        map.erase(&permissible);
+        map.erase(permissible);
         if (map.empty()) {
             perm_subs_.erase(name);
         }
     }
 }
 
-std::unordered_set<Permissible *> EndstonePluginManager::getPermissionSubscriptions(std::string permission) const
+std::unordered_set<NotNull<Permissible>> EndstonePluginManager::getPermissionSubscriptions(std::string permission) const
 {
     auto &name = permission;
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     std::lock_guard lock(subs_mtx_);
+    std::unordered_set<NotNull<Permissible>> subs;
     if (const auto it = perm_subs_.find(name); it != perm_subs_.end()) {
-        std::unordered_set<Permissible *> subs;
-        const auto &map = it->second;
-        for (const auto &entry : map) {
-            subs.insert(entry.first);
+        for (const auto &entry : it->second) {
+            if (const auto permissible = entry.first.get()) {
+                subs.insert(permissible.value());
+            }
         }
-        return subs;
     }
-    return {};
+    return subs;
 }
 
-void EndstonePluginManager::subscribeToDefaultPerms(PermissionLevel level, Permissible &permissible)
+void EndstonePluginManager::subscribeToDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible)
 {
     std::lock_guard lock(subs_mtx_);
-    auto &map = def_subs_.emplace(level, std::unordered_map<Permissible *, bool>()).first->second;
-    map[&permissible] = true;
+    def_subs_[level].insert_or_assign(permissible, true);
 }
 
-void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level, Permissible &permissible)
+void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible)
+{
+    unsubscribeFromDefaultPerms(level, WeakReference<Permissible>(permissible));
+}
+
+void EndstonePluginManager::unsubscribeFromDefaultPerms(PermissionLevel level,
+                                                        const WeakReference<Permissible> &permissible)
 {
     std::lock_guard lock(subs_mtx_);
     if (const auto it = def_subs_.find(level); it != def_subs_.end()) {
         auto &map = it->second;
-        map.erase(&permissible);
+        map.erase(permissible);
         if (map.empty()) {
             def_subs_.erase(level);
         }
     }
 }
 
-std::unordered_set<Permissible *> EndstonePluginManager::getDefaultPermSubscriptions(PermissionLevel level) const
+std::unordered_set<NotNull<Permissible>> EndstonePluginManager::getDefaultPermSubscriptions(PermissionLevel level) const
 {
     std::lock_guard lock(subs_mtx_);
+    std::unordered_set<NotNull<Permissible>> subs;
     if (const auto it = def_subs_.find(level); it != def_subs_.end()) {
-        std::unordered_set<Permissible *> subs;
-        const auto &map = it->second;
-        for (const auto &entry : map) {
-            subs.insert(entry.first);
+        for (const auto &entry : it->second) {
+            if (const auto permissible = entry.first.get()) {
+                subs.insert(permissible.value());
+            }
         }
-        return subs;
     }
-    return {};
+    return subs;
 }
 
 std::unordered_set<NotNull<Permission>> EndstonePluginManager::getPermissions() const

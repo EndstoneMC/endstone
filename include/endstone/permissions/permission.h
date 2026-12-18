@@ -105,7 +105,7 @@ public:
      *
      * @return Set containing permissibles with this permission
      */
-    [[nodiscard]] std::unordered_set<Permissible *> getPermissibles() const
+    [[nodiscard]] std::unordered_set<NotNull<Permissible>> getPermissibles() const
     {
         return detail::getServer().getPluginManager().getPermissionSubscriptions(name_);
     }
@@ -126,7 +126,7 @@ public:
         auto perms = getPermissibles();
         plugin_manager.recalculatePermissionDefaults(registered.value());
 
-        for (auto *p : perms) {
+        for (const auto &p : perms) {
             p->recalculatePermissions();
         }
     }
@@ -150,7 +150,7 @@ public:
             plugin_manager.addPermission(parent);
             perm = parent;
         }
-        addParent(*perm, value);
+        addParent(perm.value(), value);
         return perm.value();
     }
 
@@ -160,10 +160,10 @@ public:
      * @param perm Parent permission to register with
      * @param value The value to set this permission to
      */
-    void addParent(Permission &perm, bool value) const
+    void addParent(const NotNull<Permission> &perm, bool value) const
     {
-        perm.getChildren()[getName()] = value;
-        perm.recalculatePermissibles();
+        perm->getChildren()[getName()] = value;
+        perm->recalculatePermissibles();
     }
 
 private:

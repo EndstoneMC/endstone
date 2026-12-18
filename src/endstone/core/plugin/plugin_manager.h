@@ -15,6 +15,7 @@
 #pragma once
 
 #include <functional>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <shared_mutex>
@@ -81,12 +82,16 @@ public:
     void removePermission(std::string name) override;
     [[nodiscard]] std::vector<NotNull<Permission>> getDefaultPermissions(PermissionLevel level) const override;
     void recalculatePermissionDefaults(const NotNull<Permission> &perm) override;
-    void subscribeToPermission(std::string permission, Permissible &permissible) override;
-    void unsubscribeFromPermission(std::string permission, Permissible &permissible) override;
-    [[nodiscard]] std::unordered_set<Permissible *> getPermissionSubscriptions(std::string permission) const override;
-    void subscribeToDefaultPerms(PermissionLevel level, Permissible &permissible) override;
-    void unsubscribeFromDefaultPerms(PermissionLevel level, Permissible &permissible) override;
-    [[nodiscard]] std::unordered_set<Permissible *> getDefaultPermSubscriptions(PermissionLevel level) const override;
+    void subscribeToPermission(std::string permission, const NotNull<Permissible> &permissible) override;
+    void unsubscribeFromPermission(std::string permission, const NotNull<Permissible> &permissible) override;
+    void unsubscribeFromPermission(std::string permission, const WeakReference<Permissible> &permissible);
+    [[nodiscard]] std::unordered_set<NotNull<Permissible>> getPermissionSubscriptions(
+        std::string permission) const override;
+    void subscribeToDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible) override;
+    void unsubscribeFromDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible) override;
+    void unsubscribeFromDefaultPerms(PermissionLevel level, const WeakReference<Permissible> &permissible);
+    [[nodiscard]] std::unordered_set<NotNull<Permissible>> getDefaultPermSubscriptions(
+        PermissionLevel level) const override;
     [[nodiscard]] std::unordered_set<NotNull<Permission>> getPermissions() const override;
 
 private:
@@ -121,8 +126,9 @@ private:
     mutable std::shared_mutex event_handlers_mtx_;
     std::unordered_map<std::string, NotNull<Permission>> permissions_;
     std::unordered_map<PermissionLevel, linked_hash_set<NotNull<Permission>>> default_perms_;
-    std::unordered_map<std::string, std::unordered_map<Permissible *, bool>> perm_subs_;
-    std::unordered_map<PermissionLevel, std::unordered_map<Permissible *, bool>> def_subs_;
+    using Subscribers = std::map<WeakReference<Permissible>, bool, std::owner_less<WeakReference<Permissible>>>;
+    std::unordered_map<std::string, Subscribers> perm_subs_;
+    std::unordered_map<PermissionLevel, Subscribers> def_subs_;
     mutable std::mutex subs_mtx_;
 };
 

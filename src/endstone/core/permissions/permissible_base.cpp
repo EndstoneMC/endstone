@@ -24,6 +24,7 @@
 
 #include <entt/locator/locator.hpp>
 
+#include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/permissions/permission.h"
 #include "endstone/permissions/permission_attachment_info.h"
@@ -57,9 +58,9 @@ bool PermissibleBase::isPermissionSet(std::string name) const
     return permissions_.contains(name);
 }
 
-bool PermissibleBase::isPermissionSet(const Permission &perm) const
+bool PermissibleBase::isPermissionSet(const NotNull<Permission> &perm) const
 {
-    return isPermissionSet(perm.getName());
+    return isPermissionSet(perm->getName());
 }
 
 bool PermissibleBase::hasPermission(std::string name) const
@@ -78,9 +79,9 @@ bool PermissibleBase::hasPermission(std::string name) const
     return hasPermission(Permission::DefaultPermission, getCurrentPermissionLevel());
 }
 
-bool PermissibleBase::hasPermission(const Permission &perm) const
+bool PermissibleBase::hasPermission(const NotNull<Permission> &perm) const
 {
-    auto name = perm.getName();
+    auto name = perm->getName();
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     {
         std::shared_lock lock(permissions_mtx_);
@@ -88,7 +89,7 @@ bool PermissibleBase::hasPermission(const Permission &perm) const
             return it->second->getValue();
         }
     }
-    return hasPermission(perm.getDefault(), getCurrentPermissionLevel());
+    return hasPermission(perm->getDefault(), getCurrentPermissionLevel());
 }
 
 PermissionLevel PermissibleBase::getCurrentPermissionLevel() const
@@ -162,6 +163,9 @@ void PermissibleBase::recalculatePermissions()
 {
     std::unique_lock lock(permissions_mtx_);
     unsubscribeAndClearPermissions();
+    if (!subscriber_) {
+        subscriber_.emplace(parent_);
+    }
     if (!entt::locator<EndstoneServer>::has_value() || EndstoneServer::getInstance().isPrimaryThread()) {
         recalculated_level_ = getPermissionLevel();
     }
@@ -225,12 +229,15 @@ void PermissibleBase::clearPermissions()
 void PermissibleBase::unsubscribeAndClearPermissions()
 {
     // Clear permissions
-    for (const auto &[name, perm] : permissions_) {
-        getPluginManager()->unsubscribeFromPermission(name, parent_);
+    if (subscriber_) {
+        auto &plugin_manager = EndstoneServer::getInstance().getEndstonePluginManager();
+        for (const auto &[name, perm] : permissions_) {
+            plugin_manager.unsubscribeFromPermission(name, *subscriber_);
+        }
+        plugin_manager.unsubscribeFromDefaultPerms(PermissionLevel::Default, *subscriber_);
+        plugin_manager.unsubscribeFromDefaultPerms(PermissionLevel::Operator, *subscriber_);
+        plugin_manager.unsubscribeFromDefaultPerms(PermissionLevel::Console, *subscriber_);
     }
-    getPluginManager()->unsubscribeFromDefaultPerms(PermissionLevel::Default, parent_);
-    getPluginManager()->unsubscribeFromDefaultPerms(PermissionLevel::Operator, parent_);
-    getPluginManager()->unsubscribeFromDefaultPerms(PermissionLevel::Console, parent_);
     permissions_.clear();
 }
 

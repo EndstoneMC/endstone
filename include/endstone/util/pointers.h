@@ -250,6 +250,9 @@ public:
     WeakReference &operator=(std::nullptr_t) = delete;
 
 private:
+    template <class>
+    friend struct std::owner_less;
+
     std::weak_ptr<T> ptr_;
 };
 
@@ -343,6 +346,14 @@ struct std::hash<endstone::NotNull<T>> {
     std::size_t operator()(const endstone::NotNull<T> &value) const noexcept
     {
         return std::hash<std::shared_ptr<T>>{}(value.get());
+    }
+};
+
+template <class T>
+struct std::owner_less<endstone::WeakReference<T>> {
+    bool operator()(const endstone::WeakReference<T> &lhs, const endstone::WeakReference<T> &rhs) const noexcept
+    {
+        return lhs.ptr_.owner_before(rhs.ptr_);
     }
 };
 

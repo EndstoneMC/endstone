@@ -15,6 +15,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <shared_mutex>
 #include <unordered_map>
 #include <unordered_set>
@@ -40,9 +41,9 @@ public:
 
     [[nodiscard]] PermissionLevel getPermissionLevel() const override;
     [[nodiscard]] bool isPermissionSet(std::string name) const override;
-    [[nodiscard]] bool isPermissionSet(const Permission &perm) const override;
+    [[nodiscard]] bool isPermissionSet(const NotNull<Permission> &perm) const override;
     [[nodiscard]] bool hasPermission(std::string name) const override;
-    [[nodiscard]] bool hasPermission(const Permission &perm) const override;
+    [[nodiscard]] bool hasPermission(const NotNull<Permission> &perm) const override;
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin, const std::string &name,
                                                 bool value) override;
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin) override;
@@ -61,6 +62,7 @@ private:
     void unsubscribeAndClearPermissions();
     Permissible *opable_;
     Permissible &parent_;
+    std::optional<WeakReference<Permissible>> subscriber_;
     std::vector<NotNull<PermissionAttachment>> attachments_;
     std::unordered_map<std::string, std::unique_ptr<PermissionAttachmentInfo>> permissions_;
     PermissionLevel recalculated_level_ = PermissionLevel::Default;

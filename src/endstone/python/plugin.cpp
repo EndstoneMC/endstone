@@ -244,14 +244,12 @@ void init_plugin(py::module &m)
              py::arg("permissible"),
              "Unsubscribes the given Permissible for information about the requested Permission.")
         .def("get_permission_subscriptions", &PluginManager::getPermissionSubscriptions, py::arg("permission"),
-             py::return_value_policy::reference_internal,
              "Gets a set containing all subscribed Permissibles to the given permission.")
         .def("subscribe_to_default_perms", &PluginManager::subscribeToDefaultPerms, py::arg("level"),
              py::arg("permissible"), "Subscribes to the given Default permissions by permission level.")
         .def("unsubscribe_from_default_perms", &PluginManager::unsubscribeFromDefaultPerms, py::arg("level"),
              py::arg("permissible"), "Unsubscribes from the given Default permissions by permission level.")
         .def("get_default_perm_subscriptions", &PluginManager::getDefaultPermSubscriptions, py::arg("level"),
-             py::return_value_policy::reference_internal,
              "Gets a set containing all subscribed Permissibles to the given default list, by permission level.")
         .def_property_readonly("permissions", &PluginManager::getPermissions,
                                "Gets a set of all registered permissions.");

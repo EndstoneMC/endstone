@@ -65,7 +65,7 @@ public:
         return ActorPermissibleBase::get().isPermissionSet(name);
     }
 
-    [[nodiscard]] bool isPermissionSet(const Permission &perm) const override
+    [[nodiscard]] bool isPermissionSet(const NotNull<Permission> &perm) const override
     {
         return ActorPermissibleBase::get().isPermissionSet(perm);
     }
@@ -75,7 +75,7 @@ public:
         return ActorPermissibleBase::get().hasPermission(name);
     }
 
-    [[nodiscard]] bool hasPermission(const Permission &perm) const override
+    [[nodiscard]] bool hasPermission(const NotNull<Permission> &perm) const override
     {
         return ActorPermissibleBase::get().hasPermission(perm);
     }
