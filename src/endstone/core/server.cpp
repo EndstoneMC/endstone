@@ -786,10 +786,10 @@ void EndstoneServer::reloadData()
 
 void EndstoneServer::broadcast(const Message &message, const std::string &permission) const
 {
-    std::unordered_set<const CommandSender *> recipients;
+    std::unordered_set<NotNull<CommandSender>> recipients;
     for (const auto &permissible : getPluginManager().getPermissionSubscriptions(permission)) {
-        if (const auto *sender = permissible->as<CommandSender>(); sender && sender->hasPermission(permission)) {
-            recipients.insert(sender);
+        if (const auto sender = permissible.as<CommandSender>(); sender && sender->hasPermission(permission)) {
+            recipients.insert(sender.value());
         }
     }
 
