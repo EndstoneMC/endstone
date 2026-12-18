@@ -94,9 +94,9 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (ServerCommandEvent) <br> |
-|   | [**ServerCommandEvent**](#function-servercommandevent) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, std::string command) <br> |
+|   | [**ServerCommandEvent**](#function-servercommandevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & sender, std::string command) <br> |
 |  std::string | [**getCommand**](#function-getcommand) () const<br> |
-|  [**CommandSender**](classendstone_1_1CommandSender.md) & | [**getSender**](#function-getsender) () const<br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & | [**getSender**](#function-getsender) () const<br> |
 |  void | [**setCommand**](#function-setcommand) (std::string message) <br> |
 
 
@@ -235,7 +235,7 @@ endstone::ServerCommandEvent::ENDSTONE_EVENT (
 
 ```C++
 inline endstone::ServerCommandEvent::ServerCommandEvent (
-    CommandSender & sender,
+    const NotNull < CommandSender > & sender,
     std::string command
 ) 
 ```
@@ -277,7 +277,7 @@ Gets the command that the server is attempting to execute from the console
 ### function getSender 
 
 ```C++
-inline CommandSender & endstone::ServerCommandEvent::getSender () const
+inline const NotNull < CommandSender > & endstone::ServerCommandEvent::getSender () const
 ```
 
 

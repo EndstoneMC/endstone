@@ -55,7 +55,7 @@ Inherited by the following classes: [endstone::PluginCommand](classendstone_1_1P
 | ---: | :--- |
 |   | [**Command**](#function-command) (std::string name, std::string description="", std::vector&lt; std::string &gt; usages={}, std::vector&lt; std::string &gt; aliases={}, std::vector&lt; std::string &gt; permissions={}) <br> |
 | virtual [**PluginCommand**](classendstone_1_1PluginCommand.md) \* | [**asPluginCommand**](#function-asplugincommand) () const<br> |
-| virtual bool | [**execute**](#function-execute) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, const std::vector&lt; std::string &gt; & args) const<br> |
+| virtual bool | [**execute**](#function-execute) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const std::vector&lt; std::string &gt; & args) const<br> |
 |  std::vector&lt; std::string &gt; | [**getAliases**](#function-getaliases) () const<br> |
 |  std::string | [**getDescription**](#function-getdescription) () const<br> |
 |  std::string | [**getName**](#function-getname) () const<br> |
@@ -68,8 +68,8 @@ Inherited by the following classes: [endstone::PluginCommand](classendstone_1_1P
 |  void | [**setName**](#function-setname) (std::string name) <br> |
 |  void | [**setPermissions**](#function-setpermissions) (Permission... permissions) <br> |
 |  void | [**setUsages**](#function-setusages) (Usage... usages) <br> |
-|  bool | [**testPermission**](#function-testpermission) (const [**CommandSender**](classendstone_1_1CommandSender.md) & target) const<br> |
-|  bool | [**testPermissionSilently**](#function-testpermissionsilently) (const [**CommandSender**](classendstone_1_1CommandSender.md) & target) const<br> |
+|  bool | [**testPermission**](#function-testpermission) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
+|  bool | [**testPermissionSilently**](#function-testpermissionsilently) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
 |  bool | [**unregisterFrom**](#function-unregisterfrom) (const [**CommandMap**](classendstone_1_1CommandMap.md) & command\_map) <br> |
 | virtual  | [**~Command**](#function-command) () = default<br> |
 
@@ -141,7 +141,7 @@ inline virtual PluginCommand * endstone::Command::asPluginCommand () const
 
 ```C++
 inline virtual bool endstone::Command::execute (
-    CommandSender & sender,
+    NotNull < CommandSender > sender,
     const std::vector< std::string > & args
 ) const
 ```
@@ -528,7 +528,7 @@ Sets the usages of this command
 
 ```C++
 inline bool endstone::Command::testPermission (
-    const CommandSender & target
+    const NotNull < CommandSender > & target
 ) const
 ```
 
@@ -564,7 +564,7 @@ true if they can use it, otherwise false
 
 ```C++
 inline bool endstone::Command::testPermissionSilently (
-    const CommandSender & target
+    const NotNull < CommandSender > & target
 ) const
 ```
 

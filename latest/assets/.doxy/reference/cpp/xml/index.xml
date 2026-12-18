@@ -503,7 +503,7 @@
     <member refid="classendstone_1_1Command_1a5a849b3fce28dcd10f8f0944e54c3580" kind="variable"><name>command_map_</name></member>
     <member refid="classendstone_1_1Command_1aa44822c895d67402241b9570bafd2ce7" kind="function"><name>Command</name></member>
     <member refid="classendstone_1_1Command_1a1a6c0c0027b500df3e4eea60cf489ea2" kind="function"><name>~Command</name></member>
-    <member refid="classendstone_1_1Command_1a983f63a4d9460dcc7a952eabd7c46737" kind="function"><name>execute</name></member>
+    <member refid="classendstone_1_1Command_1a79913ac607c4d98c4897fddbaaab2ffd" kind="function"><name>execute</name></member>
     <member refid="classendstone_1_1Command_1ae7306437f7a829db83548ca11288b298" kind="function"><name>getName</name></member>
     <member refid="classendstone_1_1Command_1a66160b5ff3d7efbc62e93e122d699776" kind="function"><name>setName</name></member>
     <member refid="classendstone_1_1Command_1a2f860b42aae19582ecc4a2d74ebc8cca" kind="function"><name>getDescription</name></member>
@@ -514,8 +514,8 @@
     <member refid="classendstone_1_1Command_1ab73ce16a9a92a52780fd2640b5f5a91a" kind="function"><name>setUsages</name></member>
     <member refid="classendstone_1_1Command_1a77de470be4805521e2f8887bbc873152" kind="function"><name>getPermissions</name></member>
     <member refid="classendstone_1_1Command_1a53e55d4c2375b2b34e321f4f46551b09" kind="function"><name>setPermissions</name></member>
-    <member refid="classendstone_1_1Command_1a3d6b00319efa8c4e8bc51227532577d6" kind="function"><name>testPermission</name></member>
-    <member refid="classendstone_1_1Command_1a72a27372e25345d4efe9f421520fc44b" kind="function"><name>testPermissionSilently</name></member>
+    <member refid="classendstone_1_1Command_1a509e2f7719c071e86c2330e59b788b03" kind="function"><name>testPermission</name></member>
+    <member refid="classendstone_1_1Command_1a7ec2943abb78b75488da16f47f699855" kind="function"><name>testPermissionSilently</name></member>
     <member refid="classendstone_1_1Command_1a694f2bdd19a6381000fad63fbc3d6ad0" kind="function"><name>registerTo</name></member>
     <member refid="classendstone_1_1Command_1af0220a368428afc83b15d638e40426fd" kind="function"><name>unregisterFrom</name></member>
     <member refid="classendstone_1_1Command_1a4b4bfe6350f3deae258fc5fd8e344fbf" kind="function"><name>isRegistered</name></member>
@@ -537,7 +537,7 @@
   </compound>
   <compound refid="classendstone_1_1CommandExecutor" kind="class"><name>endstone::CommandExecutor</name>
     <member refid="classendstone_1_1CommandExecutor_1a9dfc0b1fe01086e280de0d8202f6482c" kind="function"><name>~CommandExecutor</name></member>
-    <member refid="classendstone_1_1CommandExecutor_1abf189fa960c2e7f1fbc3f0366afc3d1f" kind="function"><name>onCommand</name></member>
+    <member refid="classendstone_1_1CommandExecutor_1a6f4266ca8a102ffed432c8099a7fa918" kind="function"><name>onCommand</name></member>
   </compound>
   <compound refid="classendstone_1_1CommandMap" kind="class"><name>endstone::CommandMap</name>
     <member refid="classendstone_1_1CommandMap_1a25331c5810be15454974aaefe3fbc68b" kind="function"><name>CommandMap</name></member>
@@ -548,7 +548,7 @@
     <member refid="classendstone_1_1CommandMap_1abc727aa73950b67e85315d0fa0317c9d" kind="function"><name>~CommandMap</name></member>
     <member refid="classendstone_1_1CommandMap_1a2d9648c86a90b7e28064bad5f502c0e1" kind="function"><name>registerCommand</name></member>
     <member refid="classendstone_1_1CommandMap_1abc7669756aaee8f97d466d76709077e4" kind="function"><name>registerCommand</name></member>
-    <member refid="classendstone_1_1CommandMap_1a4f06f0f67a32638079499c1b8bbc8dbc" kind="function"><name>dispatch</name></member>
+    <member refid="classendstone_1_1CommandMap_1a158e3036a4c7f22d7a07db174f47e00c" kind="function"><name>dispatch</name></member>
     <member refid="classendstone_1_1CommandMap_1a668e38f90aad2458f33563f84d87c95a" kind="function"><name>clearCommands</name></member>
     <member refid="classendstone_1_1CommandMap_1a790bc333705be10e312917854c704b52" kind="function"><name>getCommand</name></member>
   </compound>
@@ -1951,7 +1951,7 @@
     <member refid="classendstone_1_1PluginCommand_1a025ba1c09032b5fa58580e5819d18ff9" kind="variable"><name>owner_</name></member>
     <member refid="classendstone_1_1PluginCommand_1aef5719f7abca6fe15fc12cbcda4d653f" kind="variable"><name>executor_</name></member>
     <member refid="classendstone_1_1PluginCommand_1aaceb3f61ac9023104cf66875c9407e2b" kind="function"><name>PluginCommand</name></member>
-    <member refid="classendstone_1_1PluginCommand_1a376735d9dccfa3142004f92063808cdc" kind="function"><name>execute</name></member>
+    <member refid="classendstone_1_1PluginCommand_1a41ab95c865a533a2bb49c18057bc7538" kind="function"><name>execute</name></member>
     <member refid="classendstone_1_1PluginCommand_1a8e18018f5602d53c0e07cec93d334bc2" kind="function"><name>setExecutor</name></member>
     <member refid="classendstone_1_1PluginCommand_1a555a83596463f0b58e8f1895f16c34d7" kind="function"><name>getExecutor</name></member>
     <member refid="classendstone_1_1PluginCommand_1a7f812a8e80c3f2c9fc578b3a77513c9a" kind="function"><name>getPlugin</name></member>
@@ -2178,12 +2178,12 @@
   <compound refid="classendstone_1_1ScriptMessageEvent" kind="class"><name>endstone::ScriptMessageEvent</name>
     <member refid="classendstone_1_1ScriptMessageEvent_1a58317ac21e5a652d21cc76f29e8fd689" kind="variable"><name>message_id_</name></member>
     <member refid="classendstone_1_1ScriptMessageEvent_1af5d0528484ef2dea019233ac46bb36b1" kind="variable"><name>message_</name></member>
-    <member refid="classendstone_1_1ScriptMessageEvent_1a1947b8b1a29c49b0302268f093ca5506" kind="variable"><name>sender_</name></member>
+    <member refid="classendstone_1_1ScriptMessageEvent_1ad73d0225c1edd77b13d71d115f80ce60" kind="variable"><name>sender_</name></member>
     <member refid="classendstone_1_1ScriptMessageEvent_1a05eff97cb6e568bf5e9462576101491e" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1ScriptMessageEvent_1a5ca8c894f05907c46541fdd1546ec1b7" kind="function"><name>ScriptMessageEvent</name></member>
+    <member refid="classendstone_1_1ScriptMessageEvent_1a4ca0b88457a089668a24d34f663084cc" kind="function"><name>ScriptMessageEvent</name></member>
     <member refid="classendstone_1_1ScriptMessageEvent_1ab02541c1eb8d43ffb49c7a0fd11bd1bf" kind="function"><name>getMessageId</name></member>
     <member refid="classendstone_1_1ScriptMessageEvent_1a55b3bd04740ef0190905a76341117530" kind="function"><name>getMessage</name></member>
-    <member refid="classendstone_1_1ScriptMessageEvent_1af4876c77b5ba5b1a898318cc2fd71fe9" kind="function"><name>getSender</name></member>
+    <member refid="classendstone_1_1ScriptMessageEvent_1a4843dc7a21d94878b35db8d589d32530" kind="function"><name>getSender</name></member>
   </compound>
   <compound refid="classendstone_1_1Server" kind="class"><name>endstone::Server</name>
     <member refid="classendstone_1_1Server_1a7be1e023a703bcc57e49e341c9987397" kind="variable"><name>BroadcastChannelAdmin</name></member>
@@ -2200,8 +2200,8 @@
     <member refid="classendstone_1_1Server_1a90941565489a85794e4e0ff9d8378c68" kind="function"><name>getLanguage</name></member>
     <member refid="classendstone_1_1Server_1afd16655cd119fe34c52f3658245093d1" kind="function"><name>getPluginManager</name></member>
     <member refid="classendstone_1_1Server_1aa10c30d79eeb43b5df5a13691b2224ac" kind="function"><name>getPluginCommand</name></member>
-    <member refid="classendstone_1_1Server_1ad67d5847b45b8fb7d23efbb4f1321a01" kind="function"><name>getCommandSender</name></member>
-    <member refid="classendstone_1_1Server_1ae51b7402688f21fe9779349df0c5df73" kind="function"><name>dispatchCommand</name></member>
+    <member refid="classendstone_1_1Server_1a3c7ae8300ce42964ce3b1d5791e43467" kind="function"><name>getCommandSender</name></member>
+    <member refid="classendstone_1_1Server_1a1cd4f8d13157ef50f4994455b25b154a" kind="function"><name>dispatchCommand</name></member>
     <member refid="classendstone_1_1Server_1a5c2d347170670b60809ea7ca42e8f045" kind="function"><name>getScheduler</name></member>
     <member refid="classendstone_1_1Server_1a42d1c218dfe541ac64cb043c8631e90b" kind="function"><name>getLevel</name></member>
     <member refid="classendstone_1_1Server_1ad89ab22253893ab047263ce351313f34" kind="function"><name>getOnlinePlayers</name></member>
@@ -2241,13 +2241,13 @@
     <member refid="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" kind="function"><name>createMap</name></member>
   </compound>
   <compound refid="classendstone_1_1ServerCommandEvent" kind="class"><name>endstone::ServerCommandEvent</name>
-    <member refid="classendstone_1_1ServerCommandEvent_1a7cffd99adc29d5cbf698c13bbffaaa4a" kind="variable"><name>sender_</name></member>
+    <member refid="classendstone_1_1ServerCommandEvent_1a3db2c64d8a63135bbaed83e81079ce34" kind="variable"><name>sender_</name></member>
     <member refid="classendstone_1_1ServerCommandEvent_1a403198dc6dbe597662b617fdc88db4b3" kind="variable"><name>command_</name></member>
     <member refid="classendstone_1_1ServerCommandEvent_1a00d02732fd83d82492e41b0da23f3c25" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1ServerCommandEvent_1a8c99c3360b322ea0d6fcf42b3b0ab4b0" kind="function"><name>ServerCommandEvent</name></member>
+    <member refid="classendstone_1_1ServerCommandEvent_1a5b8e8b6c9cbe1878dce3e25813569470" kind="function"><name>ServerCommandEvent</name></member>
     <member refid="classendstone_1_1ServerCommandEvent_1a93827eb1ca9e938792f2abcf9fd1a09c" kind="function"><name>getCommand</name></member>
     <member refid="classendstone_1_1ServerCommandEvent_1a738f83bdce175aed3493f4e15f7834a9" kind="function"><name>setCommand</name></member>
-    <member refid="classendstone_1_1ServerCommandEvent_1a989fc72b2d7b7feb85a88dc3aa50bca7" kind="function"><name>getSender</name></member>
+    <member refid="classendstone_1_1ServerCommandEvent_1a94986b04d9cb2d4b04e0717c11e87957" kind="function"><name>getSender</name></member>
   </compound>
   <compound refid="classendstone_1_1ServerEvent" kind="class"><name>endstone::ServerEvent</name>
     <member refid="classendstone_1_1ServerEvent_1a28cca8d74920493b449d035540acf023" kind="function"><name>Event</name></member>

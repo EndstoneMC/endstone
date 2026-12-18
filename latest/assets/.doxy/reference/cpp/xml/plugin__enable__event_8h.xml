@@ -200,6 +200,8 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="43">
         <label>endstone/command/command_map.h</label>

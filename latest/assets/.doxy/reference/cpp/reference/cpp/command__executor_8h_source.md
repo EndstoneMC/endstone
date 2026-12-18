@@ -30,13 +30,14 @@
 
 #include "endstone/command/command.h"
 #include "endstone/command/command_sender.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 class CommandExecutor {
 public:
     virtual ~CommandExecutor() = default;
 
-    virtual bool onCommand(CommandSender &sender, const Command &command, const std::vector<std::string> &args)
+    virtual bool onCommand(NotNull<CommandSender> sender, const Command &command, const std::vector<std::string> &args)
     {
         return false;
     }

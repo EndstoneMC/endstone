@@ -56,7 +56,7 @@ public:
         return registerCommand(std::make_shared<T>(std::forward<Args>(args)...));
     }
 
-    virtual bool dispatch(CommandSender &sender, std::string command_line) const = 0;
+    virtual bool dispatch(const NotNull<CommandSender> &sender, std::string command_line) const = 0;
 
     virtual void clearCommands() = 0;
 

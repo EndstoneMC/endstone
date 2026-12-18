@@ -75,7 +75,7 @@ Inherits the following classes: [endstone::Command](classendstone_1_1Command.md)
 | ---: | :--- |
 |   | [**PluginCommand**](#function-plugincommand) (const Command & command, [**Plugin**](classendstone_1_1Plugin.md) & owner) <br> |
 | virtual PluginCommand \* | [**asPluginCommand**](#function-asplugincommand) () override const<br> |
-| virtual bool | [**execute**](#function-execute) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, const std::vector&lt; std::string &gt; & args) override const<br> |
+| virtual bool | [**execute**](#function-execute) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const std::vector&lt; std::string &gt; & args) override const<br> |
 | virtual [**CommandExecutor**](classendstone_1_1CommandExecutor.md) & | [**getExecutor**](#function-getexecutor) () const<br> |
 |  [**Plugin**](classendstone_1_1Plugin.md) & | [**getPlugin**](#function-getplugin) () const<br> |
 | virtual void | [**setExecutor**](#function-setexecutor) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**CommandExecutor**](classendstone_1_1CommandExecutor.md) &gt; & executor) <br> |
@@ -89,7 +89,7 @@ See [endstone::Command](classendstone_1_1Command.md)
 | ---: | :--- |
 |   | [**Command**](classendstone_1_1Command.md#function-command) (std::string name, std::string description="", std::vector&lt; std::string &gt; usages={}, std::vector&lt; std::string &gt; aliases={}, std::vector&lt; std::string &gt; permissions={}) <br> |
 | virtual [**PluginCommand**](classendstone_1_1PluginCommand.md) \* | [**asPluginCommand**](classendstone_1_1Command.md#function-asplugincommand) () const<br> |
-| virtual bool | [**execute**](classendstone_1_1Command.md#function-execute) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, const std::vector&lt; std::string &gt; & args) const<br> |
+| virtual bool | [**execute**](classendstone_1_1Command.md#function-execute) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const std::vector&lt; std::string &gt; & args) const<br> |
 |  std::vector&lt; std::string &gt; | [**getAliases**](classendstone_1_1Command.md#function-getaliases) () const<br> |
 |  std::string | [**getDescription**](classendstone_1_1Command.md#function-getdescription) () const<br> |
 |  std::string | [**getName**](classendstone_1_1Command.md#function-getname) () const<br> |
@@ -102,8 +102,8 @@ See [endstone::Command](classendstone_1_1Command.md)
 |  void | [**setName**](classendstone_1_1Command.md#function-setname) (std::string name) <br> |
 |  void | [**setPermissions**](classendstone_1_1Command.md#function-setpermissions) (Permission... permissions) <br> |
 |  void | [**setUsages**](classendstone_1_1Command.md#function-setusages) (Usage... usages) <br> |
-|  bool | [**testPermission**](classendstone_1_1Command.md#function-testpermission) (const [**CommandSender**](classendstone_1_1CommandSender.md) & target) const<br> |
-|  bool | [**testPermissionSilently**](classendstone_1_1Command.md#function-testpermissionsilently) (const [**CommandSender**](classendstone_1_1CommandSender.md) & target) const<br> |
+|  bool | [**testPermission**](classendstone_1_1Command.md#function-testpermission) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
+|  bool | [**testPermissionSilently**](classendstone_1_1Command.md#function-testpermissionsilently) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
 |  bool | [**unregisterFrom**](classendstone_1_1Command.md#function-unregisterfrom) (const [**CommandMap**](classendstone_1_1CommandMap.md) & command\_map) <br> |
 | virtual  | [**~Command**](classendstone_1_1Command.md#function-command) () = default<br> |
 
@@ -200,7 +200,7 @@ Implements [*endstone::Command::asPluginCommand*](classendstone_1_1Command.md#fu
 
 ```C++
 inline virtual bool endstone::PluginCommand::execute (
-    CommandSender & sender,
+    NotNull < CommandSender > sender,
     const std::vector< std::string > & args
 ) override const
 ```

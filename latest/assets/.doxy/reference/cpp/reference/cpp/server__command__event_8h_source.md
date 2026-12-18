@@ -31,22 +31,26 @@
 #include "endstone/event/cancellable.h"
 #include "endstone/event/event.h"
 #include "endstone/event/server/server_event.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class ServerCommandEvent : public Cancellable<ServerEvent> {
 public:
     ENDSTONE_EVENT(ServerCommandEvent);
-    ServerCommandEvent(CommandSender &sender, std::string command) : sender_(sender), command_(std::move(command)) {}
+    ServerCommandEvent(const NotNull<CommandSender> &sender, std::string command)
+        : sender_(sender), command_(std::move(command))
+    {
+    }
 
     [[nodiscard]] std::string getCommand() const { return command_; }
 
     void setCommand(std::string message) { command_ = std::move(message); }
 
-    [[nodiscard]] CommandSender &getSender() const { return sender_; }
+    [[nodiscard]] const NotNull<CommandSender> &getSender() const { return sender_; }
 
 private:
-    CommandSender &sender_;
+    NotNull<CommandSender> sender_;
     std::string command_;
 };
 

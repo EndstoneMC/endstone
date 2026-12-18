@@ -88,9 +88,10 @@ public:
 
     [[nodiscard]] virtual PluginCommand *getPluginCommand(std::string name) const = 0;
 
-    [[nodiscard]] virtual ConsoleCommandSender &getCommandSender() const = 0;
+    [[nodiscard]] virtual NotNull<ConsoleCommandSender> getCommandSender() const = 0;
 
-    [[nodiscard]] virtual bool dispatchCommand(CommandSender &sender, std::string command_line) const = 0;
+    [[nodiscard]] virtual bool dispatchCommand(const NotNull<CommandSender> &sender,
+                                               std::string command_line) const = 0;
 
     [[nodiscard]] virtual Scheduler &getScheduler() const = 0;
 

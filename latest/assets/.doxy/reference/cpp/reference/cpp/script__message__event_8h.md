@@ -12,8 +12,10 @@
 
 * `#include <string>`
 * `#include <utility>`
+* `#include "endstone/command/command_sender.h"`
 * `#include "endstone/event/cancellable.h"`
 * `#include "endstone/event/server/server_event.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

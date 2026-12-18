@@ -118,7 +118,7 @@ See [endstone::CommandExecutor](classendstone_1_1CommandExecutor.md)
 
 | Type | Name |
 | ---: | :--- |
-| virtual bool | [**onCommand**](classendstone_1_1CommandExecutor.md#function-oncommand) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, const [**Command**](classendstone_1_1Command.md) & command, const std::vector&lt; std::string &gt; & args) <br> |
+| virtual bool | [**onCommand**](classendstone_1_1CommandExecutor.md#function-oncommand) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const [**Command**](classendstone_1_1Command.md) & command, const std::vector&lt; std::string &gt; & args) <br> |
 | virtual  | [**~CommandExecutor**](classendstone_1_1CommandExecutor.md#function-commandexecutor) () = default<br> |
 
 

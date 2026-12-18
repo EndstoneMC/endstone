@@ -56,7 +56,7 @@ _Represents a command map that manages all commands of the_ [_**Server**_](class
 |   | [**CommandMap**](#function-commandmap-23) (const CommandMap &) = delete<br> |
 |   | [**CommandMap**](#function-commandmap-33) (CommandMap &&) = default<br> |
 | virtual void | [**clearCommands**](#function-clearcommands) () = 0<br> |
-| virtual bool | [**dispatch**](#function-dispatch) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, std::string command\_line) const = 0<br>_Looks for the requested command and executes it if found._  |
+| virtual bool | [**dispatch**](#function-dispatch) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & sender, std::string command\_line) const = 0<br>_Looks for the requested command and executes it if found._  |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Command**](classendstone_1_1Command.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const = 0<br> |
 |  CommandMap & | [**operator=**](#function-operator) (const CommandMap &) = delete<br> |
 |  CommandMap & | [**operator=**](#function-operator_1) (CommandMap &&) = default<br> |
@@ -161,7 +161,7 @@ Clears all registered commands.
 _Looks for the requested command and executes it if found._ 
 ```C++
 virtual bool endstone::CommandMap::dispatch (
-    CommandSender & sender,
+    const NotNull < CommandSender > & sender,
     std::string command_line
 ) const = 0
 ```
