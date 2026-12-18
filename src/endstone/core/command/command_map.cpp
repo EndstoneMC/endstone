@@ -60,14 +60,14 @@ void EndstoneCommandMap::attach()
     attached_ = true;
 
     for (const auto &command : std::exchange(deferred_commands_, {})) {
-        std::erase_if(custom_commands_, [&](const auto &entry) { return entry.second.get() == command.get(); });
+        std::erase_if(custom_commands_, [&](const auto &entry) { return entry.second == command; });
         if (!registerCommand(command)) {
             command->unregisterFrom(*this);
         }
     }
 }
 
-bool EndstoneCommandMap::registerDeferred(std::shared_ptr<Command> command)
+bool EndstoneCommandMap::registerDeferred(const NotNull<Command> &command)
 {
     auto name = command->getName();
     if (getCommand(name) != nullptr) {
@@ -123,7 +123,7 @@ bool EndstoneCommandMap::dispatch(CommandSender &sender, std::string command_lin
     // get the command by name
     auto name = args[0];
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-    const std::shared_ptr<Command> command = getCommand(name);
+    const auto command = getCommand(name);
     if (!command) {
         sender.sendErrorMessage(Translatable("commands.generic.unknown", {args[0]}));
         return false;
@@ -190,7 +190,7 @@ void EndstoneCommandMap::clearCommands()
     setDefaultCommands();
 }
 
-std::shared_ptr<Command> EndstoneCommandMap::getCommand(std::string name) const
+Nullable<Command> EndstoneCommandMap::getCommand(std::string name) const
 {
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     // Try to find the custom command we've registered
@@ -317,17 +317,12 @@ void EndstoneCommandMap::removeEnumValueFromExisting(const std::string &enum_nam
     }
 }
 
-bool EndstoneCommandMap::registerCommand(std::shared_ptr<Command> command)
+bool EndstoneCommandMap::registerCommand(const NotNull<Command> &command)
 {
     std::lock_guard lock(mutex_);
 
-    if (!command) {
-        server_.getLogger().error("Unable to register a null command.");
-        return false;
-    }
-
     if (!attached_) {
-        return registerDeferred(std::move(command));
+        return registerDeferred(command);
     }
 
     auto &registry = getHandle().getRegistry();

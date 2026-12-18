@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "endstone/command/command_sender.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -45,7 +46,7 @@ public:
      * @param command the command to register
      * @return true on success, false if a command with the same name is already registered
      */
-    virtual bool registerCommand(std::shared_ptr<Command> command) = 0;
+    virtual bool registerCommand(const NotNull<Command> &command) = 0;
 
     /**
      * Constructs a command of the given type and registers it.
@@ -79,8 +80,8 @@ public:
      * Gets the command registered to the specified name
      *
      * @param name Name of the command to retrieve
-     * @return Command with the specified name or nullptr if a command with that label doesn't exist
+     * @return Command with the specified name, or an empty handle if a command with that label doesn't exist
      */
-    [[nodiscard]] virtual std::shared_ptr<Command> getCommand(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Command> getCommand(std::string name) const = 0;
 };
 }  // namespace endstone

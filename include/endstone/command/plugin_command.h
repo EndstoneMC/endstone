@@ -14,7 +14,6 @@
 
 #pragma once
 
-#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -22,6 +21,7 @@
 #include "endstone/command/command.h"
 #include "endstone/command/command_executor.h"
 #include "endstone/plugin/plugin.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -61,7 +61,7 @@ public:
      *
      * @param executor New executor to run
      */
-    virtual void setExecutor(std::shared_ptr<CommandExecutor> executor) { executor_ = std::move(executor); }
+    virtual void setExecutor(const Nullable<CommandExecutor> &executor) { executor_ = executor; }
 
     /**
      * Gets the CommandExecutor associated with this command
@@ -87,6 +87,6 @@ public:
 
 private:
     Plugin &owner_;
-    std::shared_ptr<CommandExecutor> executor_;
+    Nullable<CommandExecutor> executor_;
 };
 }  // namespace endstone
