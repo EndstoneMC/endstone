@@ -89,9 +89,6 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
     endstone::PlayerLoginEvent e{endstone_player};
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {
-        server_player.getEntity()
-            .getComponent<endstone::core::EndstoneServerPlayerComponent>()
-            .internal_login_cancelled = true;
         const auto identifier = server_player.getPersistentComponent<UserEntityIdentifierComponent>();
         disconnect(identifier->getNetworkId(), identifier->getSubClientId(), e.getKickMessage());
     }

@@ -809,10 +809,10 @@ void EndstonePlayer::onFormResponse(std::uint32_t form_id, const nlohmann::json 
 
 void EndstonePlayer::doFirstSpawn()
 {
-    if (spawned_) {
+    if (online_) {
         return;
     }
-    spawned_ = true;
+    online_ = true;
 
     const auto &server = static_cast<EndstoneServer &>(getServer());
     Message join_message = Translatable(ColorFormat::Yellow + "%multiplayer.player.joined", {getName()});

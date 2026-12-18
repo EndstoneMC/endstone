@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
+- Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
 
 ## [0.11.18] - 2026-12-16
 

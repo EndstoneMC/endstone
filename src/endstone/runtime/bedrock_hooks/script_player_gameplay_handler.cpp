@@ -89,9 +89,7 @@ bool handleEvent(const PlayerDisconnectEvent &event)
         const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
         endstone_player->disconnect();
-        if (player->getEntity()
-                .getComponent<endstone::core::EndstoneServerPlayerComponent>()
-                .internal_login_cancelled) {
+        if (!endstone_player->isOnline()) {
             return true;
         }
 
