@@ -12,6 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <format>
+#include <memory>
+#include <string>
+#include <string_view>
+
 #include <gtest/gtest.h>
 
 #include "endstone/enchantments/enchantment.h"
@@ -20,13 +25,9 @@
 
 using namespace endstone;
 
-static_assert(Enchantment::Protection.getNamespace() == "minecraft");
-static_assert(Enchantment::Protection.getKey() == "protection");
-static_assert(Enchantment::Protection == "minecraft:protection");
-
 TEST(IdentifierTest, ParsesWithExplicitNamespace)
 {
-    constexpr auto id = ItemTypeId{"endstone:custom"};
+    const auto id = ItemTypeId{"endstone:custom"};
     EXPECT_EQ(id.getNamespace(), "endstone");
     EXPECT_EQ(id.getKey(), "custom");
     EXPECT_TRUE(id == "endstone:custom");
@@ -35,7 +36,7 @@ TEST(IdentifierTest, ParsesWithExplicitNamespace)
 
 TEST(IdentifierTest, DefaultsToMinecraftNamespace)
 {
-    constexpr auto id = Enchantment::Sharpness;
+    const auto id = Enchantment::Sharpness;
     EXPECT_EQ(id.getNamespace(), "minecraft");
     EXPECT_EQ(id.getKey(), "sharpness");
     EXPECT_TRUE(id == "sharpness");  // treated as "minecraft:sharpness"
@@ -45,7 +46,7 @@ TEST(IdentifierTest, DefaultsToMinecraftNamespace)
 
 TEST(IdentifierTest, TwoArgConstructor)
 {
-    constexpr auto id = EnchantmentId{"minecraft", "thorns"};
+    const auto id = EnchantmentId{"minecraft", "thorns"};
     EXPECT_EQ(id.getNamespace(), "minecraft");
     EXPECT_EQ(id.getKey(), "thorns");
     EXPECT_TRUE(id == "minecraft:thorns");
@@ -53,9 +54,9 @@ TEST(IdentifierTest, TwoArgConstructor)
 
 TEST(IdentifierTest, EqualityAndInequalityBetweenIdentifiers)
 {
-    constexpr EnchantmentId a{"minecraft", "mending"};
-    constexpr EnchantmentId b{"minecraft:mending"};
-    constexpr EnchantmentId c{"minecraft:unbreaking"};
+    const EnchantmentId a{"minecraft", "mending"};
+    const EnchantmentId b{"minecraft:mending"};
+    const EnchantmentId c{"minecraft:unbreaking"};
     EXPECT_TRUE(a == b);
     EXPECT_FALSE(a != b);
     EXPECT_NE(a, c);
@@ -63,7 +64,27 @@ TEST(IdentifierTest, EqualityAndInequalityBetweenIdentifiers)
 
 TEST(IdentifierTest, ToStdStringRoundTrip)
 {
-    constexpr auto id = Enchantment::SilkTouch;
+    const auto id = Enchantment::SilkTouch;
     std::string s = id;
     EXPECT_EQ(s, "minecraft:silk_touch");
+}
+
+TEST(IdentifierTest, OutlivesTheStringItWasBuiltFrom)
+{
+    auto text = std::make_unique<std::string>("endstone:custom");
+    const ItemTypeId id = *text;
+    const ItemTypeId pair{std::string_view{*text}.substr(0, 8), std::string_view{*text}.substr(9)};
+    text.reset();
+    EXPECT_EQ(id.getNamespace(), "endstone");
+    EXPECT_EQ(id.getKey(), "custom");
+    EXPECT_EQ(id, pair);
+    EXPECT_EQ(std::format("{}", id), "endstone:custom");
+    EXPECT_EQ(static_cast<std::string>(id), "endstone:custom");
+}
+
+TEST(IdentifierTest, ConstantsMatchTheirStrings)
+{
+    EXPECT_EQ(Enchantment::Protection.getNamespace(), "minecraft");
+    EXPECT_EQ(Enchantment::Protection.getKey(), "protection");
+    EXPECT_EQ(Enchantment::Protection, "minecraft:protection");
 }

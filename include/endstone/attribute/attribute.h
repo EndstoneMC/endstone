@@ -24,51 +24,51 @@ using AttributeId = Identifier<class Attribute>;
 class Attribute {
 public:
     /** @brief Health of an entity. */
-    static constexpr auto Health = AttributeId::minecraft("health");
+    static inline const auto Health = AttributeId::minecraft("health");
 
     /** @brief Range at which an entity will follow others. */
-    static constexpr auto FollowRange = AttributeId::minecraft("follow_range");
+    static inline const auto FollowRange = AttributeId::minecraft("follow_range");
 
     /** @brief Resistance of an entity to knockback. */
-    static constexpr auto KnockbackResistance = AttributeId::minecraft("knockback_resistance");
+    static inline const auto KnockbackResistance = AttributeId::minecraft("knockback_resistance");
 
     /** @brief Movement speed of an entity. */
-    static constexpr auto MovementSpeed = AttributeId::minecraft("movement");
+    static inline const auto MovementSpeed = AttributeId::minecraft("movement");
 
     /** @brief Movement speed of an entity underwater. */
-    static constexpr auto UnderwaterMovementSpeed = AttributeId::minecraft("underwater_movement");
+    static inline const auto UnderwaterMovementSpeed = AttributeId::minecraft("underwater_movement");
 
     /** @brief Movement speed of an entity in lava. */
-    static constexpr auto LavaMovementSpeed = AttributeId::minecraft("lava_movement");
+    static inline const auto LavaMovementSpeed = AttributeId::minecraft("lava_movement");
 
     /** @brief Attack damage of an entity. */
-    static constexpr auto AttackDamage = AttributeId::minecraft("attack_damage");
+    static inline const auto AttackDamage = AttributeId::minecraft("attack_damage");
 
     /** @brief Absorption of an entity. */
-    static constexpr auto Absorption = AttributeId::minecraft("absorption");
+    static inline const auto Absorption = AttributeId::minecraft("absorption");
 
     /** @brief Luck bonus of an entity. */
-    static constexpr auto Luck = AttributeId::minecraft("luck");
+    static inline const auto Luck = AttributeId::minecraft("luck");
 
     /** @brief Strength with which an entity will jump. */
-    static constexpr auto JumpStrength = AttributeId::minecraft("jump_strength");
+    static inline const auto JumpStrength = AttributeId::minecraft("jump_strength");
 
     /** @brief Hunger level of a player. */
-    static constexpr auto PlayerHunger = AttributeId::minecraft("player.hunger");
+    static inline const auto PlayerHunger = AttributeId::minecraft("player.hunger");
 
     /** @brief Saturation level of a player. */
-    static constexpr auto PlayerSaturation = AttributeId::minecraft("player.saturation");
+    static inline const auto PlayerSaturation = AttributeId::minecraft("player.saturation");
 
     /** @brief Exhaustion level of a player. */
-    static constexpr auto PlayerExhaustion = AttributeId::minecraft("player.exhaustion");
+    static inline const auto PlayerExhaustion = AttributeId::minecraft("player.exhaustion");
 
     /** @brief Experience level of a player. */
-    static constexpr auto PlayerLevel = AttributeId::minecraft("player.level");
+    static inline const auto PlayerLevel = AttributeId::minecraft("player.level");
 
     /** @brief Progress toward the next experience level of a player. */
-    static constexpr auto PlayerExperience = AttributeId::minecraft("player.experience");
+    static inline const auto PlayerExperience = AttributeId::minecraft("player.experience");
 
     /** @brief Chance of a zombie to spawn reinforcements. */
-    static constexpr auto ZombieSpawnReinforcements = AttributeId::minecraft("zombie.spawn_reinforcements");
+    static inline const auto ZombieSpawnReinforcements = AttributeId::minecraft("zombie.spawn_reinforcements");
 };
 }  // namespace endstone

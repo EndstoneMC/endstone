@@ -30,7 +30,7 @@ class BlockType;
 using BlockTypeId = Identifier<BlockType>;
 class BlockType : public Registry<BlockType>::Type {
 public:
-    static constexpr auto Air = BlockTypeId::minecraft("air");
+    static inline const auto Air = BlockTypeId::minecraft("air");
 
     ENDSTONE_REGISTRY_TYPE(BlockType)
 
