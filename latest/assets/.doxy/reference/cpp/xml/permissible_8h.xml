@@ -241,6 +241,8 @@
         </childnode>
         <childnode refid="95" relation="include">
         </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
         <childnode refid="76" relation="include">
         </childnode>
         <childnode refid="80" relation="include">
@@ -351,6 +353,10 @@
       <node id="10">
         <label>include/endstone/event/chunk/chunk_unload_event.h</label>
         <link refid="chunk__unload__event_8h_source"/>
+      </node>
+      <node id="96">
+        <label>include/endstone/event/command/unknown_command_event.h</label>
+        <link refid="unknown__command__event_8h_source"/>
       </node>
       <node id="48">
         <label>include/endstone/event/event_handler.h</label>

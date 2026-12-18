@@ -5960,6 +5960,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>Dimension::getId()</code> and <code>Dimension.id</code>, the dimension's namespaced identifier, such as <code>"minecraft:overworld"</code>, with constants such as <code>Dimension::Overworld</code>.</li>
 <li>Added a unified <code>Object::as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code> casting API, also on <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code>, where <code>as&lt;T&gt;()</code> on a handle returns a <code>Nullable&lt;T&gt;</code> that shares ownership.</li>
 <li>Added <code>PlayerToggleSneakEvent</code> and <code>PlayerToggleSprintEvent</code>, fired when a player starts or stops sneaking or sprinting, with the new state in <code>is_sneaking</code> and <code>is_sprinting</code> (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/452" title="GitHub Issue: squidfunk/mkdocs-material #452">#452</a>).</li>
+<li>Added <code>UnknownCommandEvent</code>, called when a player or the console runs a command that does not exist, to change or clear the message the sender gets (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/507" title="GitHub Issue: squidfunk/mkdocs-material #507">#507</a>).</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5982,6 +5983,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fixed the close callbacks of a player's open forms never running when the player quit.</li>
+<li>Fixed <code>PlayerTeleportEvent</code> and <code>ActorTeleportEvent</code> ignoring the dimension of <code>to_location</code>, so a listener can now send a player or actor to another dimension.</li>
 <li>Fixed an event kept by a plugin past its handler reading freed memory.</li>
 <li>Fixed an <code>Identifier</code> built from a temporary string reading freed memory.</li>
 <li>Fixed a <code>Task</code> from <code>Scheduler.get_pending_tasks()</code> reading freed memory once the task had run.</li>

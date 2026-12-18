@@ -85,6 +85,8 @@ Here is a list of all files with brief descriptions:
                 * **file** [**chunk\_event.h**](chunk__event_8h.md)     
                 * **file** [**chunk\_load\_event.h**](chunk__load__event_8h.md)     
                 * **file** [**chunk\_unload\_event.h**](chunk__unload__event_8h.md)     
+            * **dir** [**command**](dir_05a1f6e1b04260aa3cefb17cb1753190.md)     
+                * **file** [**unknown\_command\_event.h**](unknown__command__event_8h.md)     
             * **dir** [**level**](dir_9972879ee1a1ab85aef1f41c76fb712c.md)     
                 * **file** [**dimension\_event.h**](dimension__event_8h.md)     
                 * **file** [**level\_event.h**](level__event_8h.md)     
