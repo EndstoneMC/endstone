@@ -53,7 +53,7 @@ public:
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin) override;
     void removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
     void recalculatePermissions() override;
-    [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override;
+    [[nodiscard]] std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const override;
 
     // CommandSender
     [[nodiscard]] Player *asPlayer() const override;

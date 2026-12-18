@@ -49,7 +49,7 @@ public:
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin) override;
     void removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
     void recalculatePermissions() override;
-    [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override;
+    [[nodiscard]] std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const override;
     [[nodiscard]] CommandSender *asCommandSender() const override;
     void clearPermissions();
 
@@ -64,7 +64,7 @@ private:
     Permissible &parent_;
     std::optional<WeakReference<Permissible>> subscriber_;
     std::vector<NotNull<PermissionAttachment>> attachments_;
-    std::unordered_map<std::string, std::unique_ptr<PermissionAttachmentInfo>> permissions_;
+    std::unordered_map<std::string, NotNull<PermissionAttachmentInfo>> permissions_;
     PermissionLevel recalculated_level_ = PermissionLevel::Default;
     mutable std::shared_mutex permissions_mtx_;
 };

@@ -119,7 +119,7 @@ public:
      *
      * @return Set of currently effective permissions
      */
-    [[nodiscard]] virtual std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const = 0;
+    [[nodiscard]] virtual std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const = 0;
 
     /**
      * @brief Casts a Permissible as CommandSender

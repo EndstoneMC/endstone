@@ -175,7 +175,7 @@ void PermissibleBase::recalculatePermissions()
     for (const auto &perm : defaults) {
         auto name = perm->getName();
         std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
-        permissions_[name] = std::make_unique<PermissionAttachmentInfo>(parent_, name, nullptr, true);
+        permissions_.insert_or_assign(name, std::make_shared<PermissionAttachmentInfo>(parent_, name, nullptr, true));
         getPluginManager()->subscribeToPermission(name, parent_);
         calculateChildPermissions(perm->getChildren(), false, nullptr);
     }
@@ -196,7 +196,8 @@ void PermissibleBase::calculateChildPermissions(const std::unordered_map<std::st
         std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
         bool value = entry.second ^ invert;
 
-        permissions_[name] = std::make_unique<PermissionAttachmentInfo>(parent_, name, attachment, value);
+        permissions_.insert_or_assign(name,
+                                      std::make_shared<PermissionAttachmentInfo>(parent_, name, attachment, value));
         getPluginManager()->subscribeToPermission(name, parent_);
 
         if (perm != nullptr) {
@@ -205,12 +206,12 @@ void PermissibleBase::calculateChildPermissions(const std::unordered_map<std::st
     }
 }
 
-std::unordered_set<PermissionAttachmentInfo *> PermissibleBase::getEffectivePermissions() const
+std::unordered_set<NotNull<PermissionAttachmentInfo>> PermissibleBase::getEffectivePermissions() const
 {
-    std::unordered_set<PermissionAttachmentInfo *> result;
+    std::unordered_set<NotNull<PermissionAttachmentInfo>> result;
     std::shared_lock lock(permissions_mtx_);
     for (const auto &entry : permissions_) {
-        result.insert(entry.second.get());
+        result.insert(entry.second);
     }
     return result;
 }

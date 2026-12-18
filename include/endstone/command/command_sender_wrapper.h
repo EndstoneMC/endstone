@@ -80,7 +80,7 @@ public:
 
     void recalculatePermissions() override { sender_->recalculatePermissions(); }
 
-    [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override
+    [[nodiscard]] std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const override
     {
         return sender_->getEffectivePermissions();
     }

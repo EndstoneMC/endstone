@@ -80,8 +80,8 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
                       &PermissionAttachment::setRemovalCallback,
                       "The callback to be called when this attachment is removed.");
 
-    py::class_<PermissionAttachmentInfo>(m, "PermissionAttachmentInfo",
-                                         "Holds information on a permission and which PermissionAttachment provides it")
+    py::class_<PermissionAttachmentInfo, py::smart_holder>(
+        m, "PermissionAttachmentInfo", "Holds information on a permission and which PermissionAttachment provides it")
         .def(py::init<const NotNull<Permissible> &, std::string, const Nullable<PermissionAttachment> &, bool>(),
              py::arg("permissible"), py::arg("permission"), py::arg("attachment"), py::arg("value"))
         .def_property_readonly("permissible", &PermissionAttachmentInfo::getPermissible,
@@ -112,7 +112,7 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
              "Removes a given PermissionAttachment.")
         .def("recalculate_permissions", &Permissible::recalculatePermissions, "Recalculates the permissions.")
         .def_property_readonly("effective_permissions", &Permissible::getEffectivePermissions,
-                               py::return_value_policy::reference_internal, "Gets effective permissions.");
+                               "Gets effective permissions.");
 }
 
 }  // namespace endstone::python

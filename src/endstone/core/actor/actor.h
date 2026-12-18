@@ -98,7 +98,7 @@ public:
 
     void recalculatePermissions() override { ActorPermissibleBase::get().recalculatePermissions(); }
 
-    [[nodiscard]] std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const override
+    [[nodiscard]] std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const override
     {
         return ActorPermissibleBase::get().getEffectivePermissions();
     }

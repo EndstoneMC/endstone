@@ -119,7 +119,7 @@ void EndstonePlayer::recalculatePermissions()
     perm_->recalculatePermissions();
 }
 
-std::unordered_set<PermissionAttachmentInfo *> EndstonePlayer::getEffectivePermissions() const
+std::unordered_set<NotNull<PermissionAttachmentInfo>> EndstonePlayer::getEffectivePermissions() const
 {
     return perm_->getEffectivePermissions();
 }
