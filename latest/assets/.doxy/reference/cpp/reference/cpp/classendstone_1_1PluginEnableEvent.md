@@ -94,8 +94,8 @@ Inherits the following classes: [endstone::ServerEvent](classendstone_1_1ServerE
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (PluginEnableEvent) <br> |
-|   | [**PluginEnableEvent**](#function-pluginenableevent) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) <br> |
-|  [**Plugin**](classendstone_1_1Plugin.md) & | [**getPlugin**](#function-getplugin) () const<br> |
+|   | [**PluginEnableEvent**](#function-pluginenableevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & | [**getPlugin**](#function-getplugin) () const<br> |
 
 
 ## Public Functions inherited from endstone::ServerEvent
@@ -227,7 +227,7 @@ endstone::PluginEnableEvent::ENDSTONE_EVENT (
 
 ```C++
 inline explicit endstone::PluginEnableEvent::PluginEnableEvent (
-    Plugin & plugin
+    const NotNull < Plugin > & plugin
 ) 
 ```
 
@@ -241,7 +241,7 @@ inline explicit endstone::PluginEnableEvent::PluginEnableEvent (
 ### function getPlugin 
 
 ```C++
-inline Plugin & endstone::PluginEnableEvent::getPlugin () const
+inline const NotNull < Plugin > & endstone::PluginEnableEvent::getPlugin () const
 ```
 
 

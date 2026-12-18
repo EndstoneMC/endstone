@@ -166,14 +166,14 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_loader.h" line="98" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginLoader_1aa14e843ba2f369aae119f8284fd4ce77" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginLoader_1a189d41a07234e41c09ca91eeea1b03f6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
         <definition>virtual void endstone::PluginLoader::enablePlugin</definition>
-        <argsstring>(Plugin &amp;plugin) const</argsstring>
+        <argsstring>(NotNull&lt; Plugin &gt; plugin) const</argsstring>
         <name>enablePlugin</name>
         <qualifiedname>endstone::PluginLoader::enablePlugin</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -195,14 +195,14 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_loader.h" line="106" column="18" bodyfile="include/endstone/plugin/plugin_loader.h" bodystart="106" bodyend="121"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginLoader_1ae3223c941eb3c61add708b064811310a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginLoader_1a21700d88a195d1ce092ebd94e48bf1c8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
         <definition>virtual void endstone::PluginLoader::disablePlugin</definition>
-        <argsstring>(Plugin &amp;plugin) const</argsstring>
+        <argsstring>(NotNull&lt; Plugin &gt; plugin) const</argsstring>
         <name>disablePlugin</name>
         <qualifiedname>endstone::PluginLoader::disablePlugin</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -264,8 +264,8 @@
     </collaborationgraph>
     <location file="include/endstone/plugin/plugin_loader.h" line="34" column="1" bodyfile="include/endstone/plugin/plugin_loader.h" bodystart="34" bodyend="157"/>
     <listofallmembers>
-      <member refid="classendstone_1_1PluginLoader_1ae3223c941eb3c61add708b064811310a" prot="public" virt="virtual"><scope>endstone::PluginLoader</scope><name>disablePlugin</name></member>
-      <member refid="classendstone_1_1PluginLoader_1aa14e843ba2f369aae119f8284fd4ce77" prot="public" virt="virtual"><scope>endstone::PluginLoader</scope><name>enablePlugin</name></member>
+      <member refid="classendstone_1_1PluginLoader_1a21700d88a195d1ce092ebd94e48bf1c8" prot="public" virt="virtual"><scope>endstone::PluginLoader</scope><name>disablePlugin</name></member>
+      <member refid="classendstone_1_1PluginLoader_1a189d41a07234e41c09ca91eeea1b03f6" prot="public" virt="virtual"><scope>endstone::PluginLoader</scope><name>enablePlugin</name></member>
       <member refid="classendstone_1_1PluginLoader_1ae0c1d16853a74eef8f285436494adc78" prot="public" virt="pure-virtual"><scope>endstone::PluginLoader</scope><name>getPluginFileFilters</name></member>
       <member refid="classendstone_1_1PluginLoader_1ac6cee4e3db53a6dfe6a453e854f325e7" prot="public" virt="non-virtual"><scope>endstone::PluginLoader</scope><name>getServer</name></member>
       <member refid="classendstone_1_1PluginLoader_1a6666c42302780eec916e774813e10121" prot="public" virt="pure-virtual"><scope>endstone::PluginLoader</scope><name>loadPlugin</name></member>

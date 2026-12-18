@@ -300,14 +300,14 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_manager.h" line="109" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1aa4ba7ce935f60390b5522a2bdb41a37b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a7598dddb62cd66ce46d999d0e145d62b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::PluginManager::enablePlugin</definition>
-        <argsstring>(Plugin &amp;plugin) const =0</argsstring>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin) const =0</argsstring>
         <name>enablePlugin</name>
         <qualifiedname>endstone::PluginManager::enablePlugin</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -344,14 +344,14 @@
         </inbodydescription>
         <location file="include/endstone/plugin/plugin_manager.h" line="122" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginManager_1a7bd89b2ef47a1e25524e98187c8457a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::PluginManager::disablePlugin</definition>
-        <argsstring>(Plugin &amp;plugin)=0</argsstring>
+        <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin)=0</argsstring>
         <name>disablePlugin</name>
         <qualifiedname>endstone::PluginManager::disablePlugin</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>plugin</declname>
         </param>
         <briefdescription>
@@ -956,9 +956,9 @@
       <member refid="classendstone_1_1PluginManager_1ae128d01a9ed33e36fad3469c29164b14" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>addPermission</name></member>
       <member refid="classendstone_1_1PluginManager_1a4dfe6ff074c30ba3055cdd8e81fc724c" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>callEvent</name></member>
       <member refid="classendstone_1_1PluginManager_1a14a15ef4e634b7109ef923c4dc84b64d" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>clearPlugins</name></member>
-      <member refid="classendstone_1_1PluginManager_1a590c1e061513b9431b20d62bee105d8e" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugin</name></member>
+      <member refid="classendstone_1_1PluginManager_1a7bd89b2ef47a1e25524e98187c8457a5" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1ab56ff89a7ecf2d6b912f95c77c1508d9" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>disablePlugins</name></member>
-      <member refid="classendstone_1_1PluginManager_1aa4ba7ce935f60390b5522a2bdb41a37b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugin</name></member>
+      <member refid="classendstone_1_1PluginManager_1a7598dddb62cd66ce46d999d0e145d62b" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugin</name></member>
       <member refid="classendstone_1_1PluginManager_1a2f0223eca4a793a2265d943b0d8347f4" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>enablePlugins</name></member>
       <member refid="classendstone_1_1PluginManager_1a4db90729887a2364ee67c085e368d033" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermissions</name></member>
       <member refid="classendstone_1_1PluginManager_1a9a414d170b547bce47ac00933a4f1020" prot="public" virt="pure-virtual"><scope>endstone::PluginManager</scope><name>getDefaultPermSubscriptions</name></member>

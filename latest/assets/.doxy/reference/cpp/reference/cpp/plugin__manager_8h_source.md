@@ -65,11 +65,11 @@ public:
 
     virtual std::vector<NotNull<Plugin>> loadPlugins(std::vector<std::string> files) = 0;
 
-    virtual void enablePlugin(Plugin &plugin) const = 0;
+    virtual void enablePlugin(const NotNull<Plugin> &plugin) const = 0;
 
     virtual void enablePlugins() const = 0;
 
-    virtual void disablePlugin(Plugin &plugin) = 0;
+    virtual void disablePlugin(const NotNull<Plugin> &plugin) = 0;
 
     virtual void disablePlugins() = 0;
 

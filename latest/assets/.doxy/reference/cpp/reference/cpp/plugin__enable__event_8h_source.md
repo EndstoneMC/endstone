@@ -33,12 +33,12 @@ namespace endstone {
 class PluginEnableEvent : public ServerEvent {
 public:
     ENDSTONE_EVENT(PluginEnableEvent);
-    explicit PluginEnableEvent(Plugin &plugin) : plugin_(plugin) {}
+    explicit PluginEnableEvent(const NotNull<Plugin> &plugin) : plugin_(plugin) {}
 
-    [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
+    [[nodiscard]] const NotNull<Plugin> &getPlugin() const { return plugin_; }
 
 private:
-    Plugin &plugin_;
+    NotNull<Plugin> plugin_;
 };
 }  // namespace endstone
 ```

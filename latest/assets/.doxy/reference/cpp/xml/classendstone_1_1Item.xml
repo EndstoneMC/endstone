@@ -275,8 +275,8 @@
     </collaborationgraph>
     <location file="include/endstone/actor/item.h" line="27" column="1" bodyfile="include/endstone/actor/item.h" bodystart="27" bodyend="88"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Permissible_1a849fc5c1e67a17c5b012ab5d94031ec1" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>addAttachment</name></member>
-      <member refid="classendstone_1_1Permissible_1a0b408f42fc8a1ab752422ff525b55d03" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1aa11722d67725b024ff499e1beb14d5b3" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Permissible_1a6ce9d01057a83805d6f3ce2de9b2e62e" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1Actor_1a7df17ed4f47907e5022b1eff1f306271" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>addScoreboardTag</name></member>
       <member refid="classendstone_1_1CommandSender_1aa3ff3e9752f3a3a7a84bc9058d7abbdc" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>asActor</name></member>
       <member refid="classendstone_1_1CommandSender_1ad60565f649ada2e97dd8f62c8d791027" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>asBlock</name></member>

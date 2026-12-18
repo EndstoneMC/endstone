@@ -54,8 +54,8 @@ _Represents a plugin loader, which handles direct access to specific types of pl
 | ---: | :--- |
 |   | [**PluginLoader**](#function-pluginloader-12) ([**Server**](classendstone_1_1Server.md) & server) <br> |
 |   | [**PluginLoader**](#function-pluginloader-22) (const PluginLoader &) = delete<br> |
-| virtual void | [**disablePlugin**](#function-disableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) const<br>_Disables the specified plugin Attempting to disable a plugin that is not enabled will have no effect._  |
-| virtual void | [**enablePlugin**](#function-enableplugin) ([**Plugin**](classendstone_1_1Plugin.md) & plugin) const<br>_Enables the specified plugin Attempting to enable a plugin that is already enabled will have no effect._  |
+| virtual void | [**disablePlugin**](#function-disableplugin) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; plugin) const<br>_Disables the specified plugin Attempting to disable a plugin that is not enabled will have no effect._  |
+| virtual void | [**enablePlugin**](#function-enableplugin) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; plugin) const<br>_Enables the specified plugin Attempting to enable a plugin that is already enabled will have no effect._  |
 | virtual std::vector&lt; std::string &gt; | [**getPluginFileFilters**](#function-getpluginfilefilters) () const = 0<br>_Returns a list of all filename filters expected by this_ [_**PluginLoader**_](classendstone_1_1PluginLoader.md) _._ |
 |  [**Server**](classendstone_1_1Server.md) & | [**getServer**](#function-getserver) () const<br>_Retrieves the_ [_**Server**_](classendstone_1_1Server.md) _object associated with the_[_**PluginLoader**_](classendstone_1_1PluginLoader.md) _._ |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**loadPlugin**](#function-loadplugin) (std::string file) = 0<br> |
@@ -135,7 +135,7 @@ endstone::PluginLoader::PluginLoader (
 _Disables the specified plugin Attempting to disable a plugin that is not enabled will have no effect._ 
 ```C++
 inline virtual void endstone::PluginLoader::disablePlugin (
-    Plugin & plugin
+    NotNull < Plugin > plugin
 ) const
 ```
 
@@ -162,7 +162,7 @@ inline virtual void endstone::PluginLoader::disablePlugin (
 _Enables the specified plugin Attempting to enable a plugin that is already enabled will have no effect._ 
 ```C++
 inline virtual void endstone::PluginLoader::enablePlugin (
-    Plugin & plugin
+    NotNull < Plugin > plugin
 ) const
 ```
 
