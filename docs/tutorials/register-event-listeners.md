@@ -44,7 +44,7 @@ server.
     
         void onPlayerJoin(endstone::PlayerJoinEvent& event)
         {
-            getServer().broadcastMessage(ColorFormat::Yellow + "{} has joined the server", event.getPlayer().getName());
+            getServer().broadcastMessage(ColorFormat::Yellow + "{} has joined the server", event.getPlayer()->getName());
         }
     };
     ```
@@ -94,7 +94,7 @@ Now, we need to register our event handlers to the Endstone event system.
     
         void onPlayerJoin(endstone::PlayerJoinEvent& event)
         {
-            getServer().broadcastMessage(ColorFormat::Yellow + "{} has joined the server", event.getPlayer().getName());
+            getServer().broadcastMessage(ColorFormat::Yellow + "{} has joined the server", event.getPlayer()->getName());
         }
     };
     ```

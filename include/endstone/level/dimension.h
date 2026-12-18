@@ -131,7 +131,7 @@ public:
      *
      * @param location The location to spawn the actor
      * @param type The actor to spawn
-     * @return Resulting Actor of this method
+     * @return Resulting Actor of this method, or an empty handle if it could not be spawned
      */
     [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, std::string type) = 0;
 

@@ -62,7 +62,8 @@ void ServerPlayer::changeDimension(DimensionType to_id)
         return;
     }
 
-    const auto target_id = to.getDimension().cast<endstone::core::EndstoneDimension>()->getHandle().getDimensionId();
+    const auto target_id =
+        to.getDimension().cast<endstone::core::EndstoneDimension>()->getHandle().getDimensionId();
     const Vec3 target{to.getX(), to.getY(), to.getZ()};
     if (!finds_exit_portal) {
         if (target_id == request.from_dimension_id) {

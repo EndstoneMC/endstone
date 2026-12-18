@@ -88,7 +88,7 @@ void ScoreboardPacketSender::sendToClients(
 void ScoreboardPacketSender::sendBroadcast(const ::Packet &packet)
 {
     for (const auto &p : server_.getOnlinePlayers()) {
-        auto *player = static_cast<EndstonePlayer *>(&*p);
+        const auto player = p.cast<EndstonePlayer>();
 
         if (player->getScoreboard() != scoreboard_.get()) {
             continue;

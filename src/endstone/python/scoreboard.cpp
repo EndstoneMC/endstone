@@ -54,8 +54,7 @@ void init_scoreboard(py::module_ &m)
         .def_property_readonly("default_render_type", &Criteria::getDefaultRenderType);
 
     py::class_<Score>(m, "Score", "Represents a score for an objective on a scoreboard.")
-        .def_property_readonly("entry", &Score::getEntry, "Gets the entry being tracked by this Score",
-                               py::return_value_policy::reference_internal)
+        .def_property_readonly("entry", &Score::getEntry, "Gets the entry being tracked by this Score")
         .def_property("value", &Score::getValue, &Score::setValue, "Gets or sets the current score.")
         .def_property_readonly("is_score_set", &Score::isScoreSet,
                                "Shows if this score has been set at any point in time.")
@@ -108,8 +107,7 @@ void init_scoreboard(py::module_ &m)
         .def("get_scores", &Scoreboard::getScores, "Gets all scores for an entry on this Scoreboard", py::arg("entry"))
         .def("reset_scores", &Scoreboard::resetScores, "Removes all scores for an entry on this Scoreboard",
              py::arg("entry"))
-        .def_property_readonly("entries", &Scoreboard::getEntries, "Gets all entries tracked by this Scoreboard",
-                               py::return_value_policy::reference_internal)
+        .def_property_readonly("entries", &Scoreboard::getEntries, "Gets all entries tracked by this Scoreboard")
         .def("clear_slot", &Scoreboard::clearSlot, "Clears any objective in the specified slot", py::arg("slot"));
 }
 

@@ -176,7 +176,7 @@ public:
      * @brief Gets the player with the given UUID.
      *
      * @param id UUID of the player to retrieve
-     * @return a player object if one was found, null otherwise
+     * @return a player object if one was found, an empty handle otherwise
      */
     [[nodiscard]] virtual Nullable<Player> getPlayer(endstone::UUID id) const = 0;
 
@@ -198,7 +198,7 @@ public:
      * @brief Gets the player with the exact given name, case-insensitive.
      *
      * @param name Exact name of the player to retrieve
-     * @return a player object if one was found, null otherwise
+     * @return a player object if one was found, an empty handle otherwise
      */
     [[nodiscard]] virtual Nullable<Player> getPlayer(std::string name) const = 0;
 

@@ -44,7 +44,7 @@ public:
      * ultimately attributed if the receiver is killed. If, for example, the receiver was damaged by a projectile, the
      * shooter/thrower would be returned.
      *
-     * @return an Actor or null
+     * @return an Actor, or an empty handle
      */
     [[nodiscard]] virtual Nullable<Actor> getActor() const = 0;
 
@@ -54,7 +54,7 @@ public:
      * Not to be confused with DamageSource::getActor(), the returned actor is the actor that actually inflicted the
      * damage. If, for example, the receiver was damaged by a projectile, the projectile would be returned.
      *
-     * @return an Actor or null
+     * @return an Actor, or an empty handle
      */
     [[nodiscard]] virtual Nullable<Actor> getDamagingActor() const = 0;
 
