@@ -39,7 +39,7 @@ void init_scoreboard(py::module_ &m)
         .finalize();
 
     auto scoreboard = py::class_<Scoreboard, py::smart_holder>(m, "Scoreboard", "Represents a scoreboard");
-    auto objective = py::class_<Objective>(
+    auto objective = py::class_<Objective, py::smart_holder>(
         m, "Objective", "Represents an objective on a scoreboard that can show scores specific to entries.");
 
     auto criteria = py::class_<Criteria>(m, "Criteria", "Represents a scoreboard criteria.");
@@ -53,13 +53,12 @@ void init_scoreboard(py::module_ &m)
         .def_property_readonly("is_read_only", &Criteria::isReadOnly)
         .def_property_readonly("default_render_type", &Criteria::getDefaultRenderType);
 
-    py::class_<Score>(m, "Score", "Represents a score for an objective on a scoreboard.")
+    py::class_<Score, py::smart_holder>(m, "Score", "Represents a score for an objective on a scoreboard.")
         .def_property_readonly("entry", &Score::getEntry, "Gets the entry being tracked by this Score")
         .def_property("value", &Score::getValue, &Score::setValue, "Gets or sets the current score.")
         .def_property_readonly("is_score_set", &Score::isScoreSet,
                                "Shows if this score has been set at any point in time.")
-        .def_property_readonly("objective", &Score::getObjective, "Gets the Objective being tracked by this Score.",
-                               py::return_value_policy::reference_internal)
+        .def_property_readonly("objective", &Score::getObjective, "Gets the Objective being tracked by this Score.")
         .def_property_readonly("scoreboard", &Score::getScoreboard,
                                "Gets the scoreboard for the associated objective.");
 

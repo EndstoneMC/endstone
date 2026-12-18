@@ -14,11 +14,10 @@
 
 #pragma once
 
-#include <memory>
-
 #include "bedrock/world/scores/scoreboard_id.h"
 #include "endstone/scoreboard/score.h"
 #include "endstone/scoreboard/score_entry.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone::core {
 
@@ -26,17 +25,17 @@ class EndstoneObjective;
 
 class EndstoneScore : public Score {
 public:
-    EndstoneScore(std::unique_ptr<EndstoneObjective> objective, ScoreEntry entry);
+    EndstoneScore(const NotNull<EndstoneObjective> &objective, ScoreEntry entry);
     ~EndstoneScore() override;
     [[nodiscard]] ScoreEntry getEntry() const override;
     [[nodiscard]] int getValue() const override;
     void setValue(int score) override;
     [[nodiscard]] bool isScoreSet() const override;
-    [[nodiscard]] Objective &getObjective() const override;
+    [[nodiscard]] NotNull<Objective> getObjective() const override;
     [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
 
 private:
-    std::unique_ptr<EndstoneObjective> objective_;
+    NotNull<EndstoneObjective> objective_;
     ScoreEntry entry_;
 };
 

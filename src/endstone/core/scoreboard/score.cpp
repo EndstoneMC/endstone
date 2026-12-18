@@ -23,8 +23,8 @@
 
 namespace endstone::core {
 
-EndstoneScore::EndstoneScore(std::unique_ptr<EndstoneObjective> objective, ScoreEntry entry)
-    : objective_(std::move(objective)), entry_(std::move(entry))
+EndstoneScore::EndstoneScore(const NotNull<EndstoneObjective> &objective, ScoreEntry entry)
+    : objective_(objective), entry_(std::move(entry))
 {
 }
 
@@ -70,9 +70,9 @@ bool EndstoneScore::isScoreSet() const
     return id.isValid() && objective_->objective_->hasScore(id);
 }
 
-Objective &EndstoneScore::getObjective() const
+NotNull<Objective> EndstoneScore::getObjective() const
 {
-    return *objective_;
+    return objective_;
 }
 
 Nullable<Scoreboard> EndstoneScore::getScoreboard() const
