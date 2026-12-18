@@ -17,7 +17,7 @@ _Called when a player moves._
 Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancellable.md)
 
 
-Inherited by the following classes: [endstone::PlayerJumpEvent](classendstone_1_1PlayerJumpEvent.md),  [endstone::PlayerTeleportEvent](classendstone_1_1PlayerTeleportEvent.md)
+Inherited by the following classes: [endstone::PlayerTeleportEvent](classendstone_1_1PlayerTeleportEvent.md)
 
 
 

@@ -3,7 +3,6 @@
   <compounddef id="classendstone_1_1PlayerMoveEvent" kind="class" language="C++" prot="public">
     <compoundname>endstone::PlayerMoveEvent</compoundname>
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; PlayerEvent &gt;</basecompoundref>
-    <derivedcompoundref refid="classendstone_1_1PlayerJumpEvent" prot="public" virt="non-virtual">endstone::PlayerJumpEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerTeleportEvent" prot="public" virt="non-virtual">endstone::PlayerTeleportEvent</derivedcompoundref>
     <includes refid="player__move__event_8h" local="no">endstone/event/player/player_move_event.h</includes>
     <sectiondef kind="public-attrib">
@@ -221,25 +220,19 @@
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
-        <label>endstone::PlayerJumpEvent</label>
-        <link refid="classendstone_1_1PlayerJumpEvent"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
       <node id="1">
         <label>endstone::PlayerMoveEvent</label>
         <link refid="classendstone_1_1PlayerMoveEvent"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
+      <node id="7">
         <label>endstone::PlayerPortalEvent</label>
         <link refid="classendstone_1_1PlayerPortalEvent"/>
-        <childnode refid="7" relation="public-inheritance">
+        <childnode refid="6" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
+      <node id="6">
         <label>endstone::PlayerTeleportEvent</label>
         <link refid="classendstone_1_1PlayerTeleportEvent"/>
         <childnode refid="1" relation="public-inheritance">

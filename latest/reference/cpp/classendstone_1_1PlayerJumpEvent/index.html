@@ -2585,31 +2585,9 @@ For latest updates join the chat on
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-    <a href="#public-attributes-inherited-from-endstoneplayermoveevent" class="md-nav__link">
-      <span class="md-ellipsis">
-        Public Attributes inherited from endstone::PlayerMoveEvent
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-      
-        <li class="md-nav__item">
     <a href="#public-functions" class="md-nav__link">
       <span class="md-ellipsis">
         Public Functions
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-      
-        <li class="md-nav__item">
-    <a href="#public-functions-inherited-from-endstoneplayermoveevent" class="md-nav__link">
-      <span class="md-ellipsis">
-        Public Functions inherited from endstone::PlayerMoveEvent
       </span>
     </a>
 
@@ -2632,6 +2610,17 @@ For latest updates join the chat on
     <a href="#public-functions-inherited-from-endstoneicancellable" class="md-nav__link">
       <span class="md-ellipsis">
         Public Functions inherited from endstone::ICancellable
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+      
+        <li class="md-nav__item">
+    <a href="#detailed-description" class="md-nav__link">
+      <span class="md-ellipsis">
+        Detailed Description
       </span>
     </a>
 
@@ -2666,9 +2655,48 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-playermoveevent" class="md-nav__link">
+    <a href="#function-playerjumpevent" class="md-nav__link">
       <span class="md-ellipsis">
-        function PlayerMoveEvent
+        function PlayerJumpEvent
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-getfrom" class="md-nav__link">
+      <span class="md-ellipsis">
+        function getFrom
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-getto" class="md-nav__link">
+      <span class="md-ellipsis">
+        function getTo
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-setfrom" class="md-nav__link">
+      <span class="md-ellipsis">
+        function setFrom
       </span>
     </a>
 
@@ -2717,31 +2745,11 @@ For latest updates join the chat on
 
 <h1 id="class-endstoneplayerjumpevent">Class endstone::PlayerJumpEvent<a class="headerlink" href="#class-endstoneplayerjumpevent" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceendstone/"><strong>endstone</strong></a> <strong>&gt;</strong> <a href="./"><strong>PlayerJumpEvent</strong></a></p>
-<p><em>Called when a player jumps.</em> </p>
+<p><em>Called when a player jumps.</em> <a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;endstone/event/player/player_jump_event.h&gt;</code></li>
 </ul>
-<p>Inherits the following classes: <a href="../classendstone_1_1PlayerMoveEvent/">endstone::PlayerMoveEvent</a></p>
-<h2 id="public-attributes-inherited-from-endstoneplayermoveevent">Public Attributes inherited from endstone::PlayerMoveEvent<a class="headerlink" href="#public-attributes-inherited-from-endstoneplayermoveevent" title="Permanent link">&para;</a></h2>
-<p>See <a href="../classendstone_1_1PlayerMoveEvent/">endstone::PlayerMoveEvent</a></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Type</th>
-<th style="text-align: left;">Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Location/"><strong>Location</strong></a></td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#variable-from_"><strong>from_</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Location/"><strong>Location</strong></a></td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#variable-to_"><strong>to_</strong></a>  <br></td>
-</tr>
-</tbody>
-</table>
+<p>Inherits the following classes: <a href="../classendstone_1_1Cancellable/">endstone::Cancellable</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2753,47 +2761,23 @@ For latest updates join the chat on
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-endstone_event"><strong>ENDSTONE_EVENT</strong></a> (<a href="./"><strong>PlayerJumpEvent</strong></a>) <br></td>
+<td style="text-align: left;"><a href="#function-endstone_event"><strong>ENDSTONE_EVENT</strong></a> (PlayerJumpEvent) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-playermoveevent"><strong>PlayerMoveEvent</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Player/"><strong>Player</strong></a> &gt; &amp; player, <a href="../classendstone_1_1Location/"><strong>Location</strong></a> from, <a href="../classendstone_1_1Location/"><strong>Location</strong></a> to) <br></td>
-</tr>
-</tbody>
-</table>
-<h2 id="public-functions-inherited-from-endstoneplayermoveevent">Public Functions inherited from endstone::PlayerMoveEvent<a class="headerlink" href="#public-functions-inherited-from-endstoneplayermoveevent" title="Permanent link">&para;</a></h2>
-<p>See <a href="../classendstone_1_1PlayerMoveEvent/">endstone::PlayerMoveEvent</a></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Type</th>
-<th style="text-align: left;">Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#function-endstone_event"><strong>ENDSTONE_EVENT</strong></a> (PlayerMoveEvent) <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#function-playermoveevent"><strong>PlayerMoveEvent</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Player/"><strong>Player</strong></a> &gt; &amp; player, <a href="../classendstone_1_1Location/"><strong>Location</strong></a> from, <a href="../classendstone_1_1Location/"><strong>Location</strong></a> to) <br></td>
+<td style="text-align: left;"><a href="#function-playerjumpevent"><strong>PlayerJumpEvent</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Player/"><strong>Player</strong></a> &gt; &amp; player, <a href="../classendstone_1_1Location/"><strong>Location</strong></a> from, <a href="../classendstone_1_1Location/"><strong>Location</strong></a> to) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">const <a href="../classendstone_1_1Location/"><strong>Location</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#function-getfrom"><strong>getFrom</strong></a> () const<br><em>Gets the location this player moved from.</em></td>
+<td style="text-align: left;"><a href="#function-getfrom"><strong>getFrom</strong></a> () const<br><em>Gets the location this player jumped from.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const <a href="../classendstone_1_1Location/"><strong>Location</strong></a> &amp;</td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#function-getto"><strong>getTo</strong></a> () const<br><em>Gets the location this player moved to.</em></td>
+<td style="text-align: left;"><a href="#function-getto"><strong>getTo</strong></a> () const<br><em>Gets the location this player jumped to.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#function-setfrom"><strong>setFrom</strong></a> (const <a href="../classendstone_1_1Location/"><strong>Location</strong></a> &amp; from) <br><em>Sets the location to mark as where the player moved from.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classendstone_1_1PlayerMoveEvent/#function-setto"><strong>setTo</strong></a> (const <a href="../classendstone_1_1Location/"><strong>Location</strong></a> &amp; to) <br><em>Sets the location that this player will move to.</em></td>
+<td style="text-align: left;"><a href="#function-setfrom"><strong>setFrom</strong></a> (const <a href="../classendstone_1_1Location/"><strong>Location</strong></a> &amp; from) <br><em>Sets the location to mark as where the player jumped from.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2849,6 +2833,8 @@ For latest updates join the chat on
 </tr>
 </tbody>
 </table>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<p>If this event is cancelled, the player will be moved back to the location given by <a href="./#function-getfrom"><strong>getFrom()</strong></a>. This will not call an event. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-endstone_event">function ENDSTONE_EVENT<a class="headerlink" href="#function-endstone_event" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">endstone</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="o">::</span><span class="n">ENDSTONE_EVENT</span><span class="w"> </span><span class="p">(</span>
@@ -2857,13 +2843,46 @@ For latest updates join the chat on
 </span></code></pre></div>
 <hr>
 
-<h3 id="function-playermoveevent">function PlayerMoveEvent<a class="headerlink" href="#function-playermoveevent" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="o">::</span><span class="n">PlayerMoveEvent</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-playerjumpevent">function PlayerJumpEvent<a class="headerlink" href="#function-playerjumpevent" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Player</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">player</span><span class="p">,</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">Location</span><span class="w"> </span><span class="n">from</span><span class="p">,</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">Location</span><span class="w"> </span><span class="n">to</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
+<hr>
+
+<h3 id="function-getfrom">function getFrom<a class="headerlink" href="#function-getfrom" title="Permanent link">&para;</a></h3>
+<p><em>Gets the location this player jumped from.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Location</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="o">::</span><span class="n">getFrom</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p><a href="../classendstone_1_1Location/"><strong>Location</strong></a> the player jumped from </p>
+<hr>
+
+<h3 id="function-getto">function getTo<a class="headerlink" href="#function-getto" title="Permanent link">&para;</a></h3>
+<p><em>Gets the location this player jumped to.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Location</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="o">::</span><span class="n">getTo</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p>This information is based on what the client sends, it typically has little relation to the arc of the jump at any given point.</p>
+<p><strong>Returns:</strong></p>
+<p><a href="../classendstone_1_1Location/"><strong>Location</strong></a> the player jumped to </p>
+<hr>
+
+<h3 id="function-setfrom">function setFrom<a class="headerlink" href="#function-setfrom" title="Permanent link">&para;</a></h3>
+<p><em>Sets the location to mark as where the player jumped from.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PlayerJumpEvent</span><span class="o">::</span><span class="n">setFrom</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Location</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">from</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>from</code> New location to mark as the players previous location </li>
+</ul>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::invalid_argument</code> if the location has no dimension </li>
+</ul>
 <hr>
 
 <hr />

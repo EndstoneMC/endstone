@@ -24,14 +24,37 @@
 
 #pragma once
 
-#include "endstone/event/player/player_move_event.h"
+#include <utility>
+
+#include "endstone/check.h"
+#include "endstone/event/cancellable.h"
+#include "endstone/event/player/player_event.h"
+#include "endstone/level/location.h"
 
 namespace endstone {
 
-class PlayerJumpEvent : public PlayerMoveEvent {
+class PlayerJumpEvent : public Cancellable<PlayerEvent> {
 public:
     ENDSTONE_EVENT(PlayerJumpEvent);
-    using PlayerMoveEvent::PlayerMoveEvent;
+
+    explicit PlayerJumpEvent(const NotNull<Player> &player, Location from, Location to)
+        : Cancellable(player), from_(std::move(from)), to_(std::move(to))
+    {
+    }
+
+    [[nodiscard]] const Location &getFrom() const { return from_; }
+
+    void setFrom(const Location &from)
+    {
+        Preconditions::checkArgument(from.getDimension() != nullptr, "Cannot use a location with no dimension.");
+        from_ = from;
+    }
+
+    [[nodiscard]] const Location &getTo() const { return to_; }
+
+private:
+    Location from_;
+    Location to_;
 };
 
 }  // namespace endstone

@@ -8,13 +8,13 @@
 
 
 
-_Called when a player jumps._ 
+_Called when a player jumps._ [More...](#detailed-description)
 
 * `#include <endstone/event/player/player_jump_event.h>`
 
 
 
-Inherits the following classes: [endstone::PlayerMoveEvent](classendstone_1_1PlayerMoveEvent.md)
+Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancellable.md)
 
 
 
@@ -27,34 +27,6 @@ Inherits the following classes: [endstone::PlayerMoveEvent](classendstone_1_1Pla
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Public Attributes inherited from endstone::PlayerMoveEvent
-
-See [endstone::PlayerMoveEvent](classendstone_1_1PlayerMoveEvent.md)
-
-| Type | Name |
-| ---: | :--- |
-|  [**Location**](classendstone_1_1Location.md) | [**from\_**](classendstone_1_1PlayerMoveEvent.md#variable-from_)  <br> |
-|  [**Location**](classendstone_1_1Location.md) | [**to\_**](classendstone_1_1PlayerMoveEvent.md#variable-to_)  <br> |
 
 
 
@@ -121,22 +93,11 @@ See [endstone::PlayerMoveEvent](classendstone_1_1PlayerMoveEvent.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ENDSTONE\_EVENT**](#function-endstone_event) ([**PlayerJumpEvent**](classendstone_1_1PlayerJumpEvent.md)) <br> |
-|   | [**PlayerMoveEvent**](#function-playermoveevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, [**Location**](classendstone_1_1Location.md) from, [**Location**](classendstone_1_1Location.md) to) <br> |
-
-
-## Public Functions inherited from endstone::PlayerMoveEvent
-
-See [endstone::PlayerMoveEvent](classendstone_1_1PlayerMoveEvent.md)
-
-| Type | Name |
-| ---: | :--- |
-|   | [**ENDSTONE\_EVENT**](classendstone_1_1PlayerMoveEvent.md#function-endstone_event) (PlayerMoveEvent) <br> |
-|   | [**PlayerMoveEvent**](classendstone_1_1PlayerMoveEvent.md#function-playermoveevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, [**Location**](classendstone_1_1Location.md) from, [**Location**](classendstone_1_1Location.md) to) <br> |
-|  const [**Location**](classendstone_1_1Location.md) & | [**getFrom**](classendstone_1_1PlayerMoveEvent.md#function-getfrom) () const<br>_Gets the location this player moved from._  |
-|  const [**Location**](classendstone_1_1Location.md) & | [**getTo**](classendstone_1_1PlayerMoveEvent.md#function-getto) () const<br>_Gets the location this player moved to._  |
-|  void | [**setFrom**](classendstone_1_1PlayerMoveEvent.md#function-setfrom) (const [**Location**](classendstone_1_1Location.md) & from) <br>_Sets the location to mark as where the player moved from._  |
-|  void | [**setTo**](classendstone_1_1PlayerMoveEvent.md#function-setto) (const [**Location**](classendstone_1_1Location.md) & to) <br>_Sets the location that this player will move to._  |
+|   | [**ENDSTONE\_EVENT**](#function-endstone_event) (PlayerJumpEvent) <br> |
+|   | [**PlayerJumpEvent**](#function-playerjumpevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, [**Location**](classendstone_1_1Location.md) from, [**Location**](classendstone_1_1Location.md) to) <br> |
+|  const [**Location**](classendstone_1_1Location.md) & | [**getFrom**](#function-getfrom) () const<br>_Gets the location this player jumped from._  |
+|  const [**Location**](classendstone_1_1Location.md) & | [**getTo**](#function-getto) () const<br>_Gets the location this player jumped to._  |
+|  void | [**setFrom**](#function-setfrom) (const [**Location**](classendstone_1_1Location.md) & from) <br>_Sets the location to mark as where the player jumped from._  |
 
 
 ## Public Functions inherited from endstone::Cancellable
@@ -240,32 +201,13 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 
 
 
+## Detailed Description
 
 
+If this event is cancelled, the player will be moved back to the location given by [**getFrom()**](classendstone_1_1PlayerJumpEvent.md#function-getfrom). This will not call an event. 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 ## Public Functions Documentation
 
 
@@ -286,10 +228,10 @@ endstone::PlayerJumpEvent::ENDSTONE_EVENT (
 
 
 
-### function PlayerMoveEvent 
+### function PlayerJumpEvent 
 
 ```C++
-inline explicit endstone::PlayerJumpEvent::PlayerMoveEvent (
+inline explicit endstone::PlayerJumpEvent::PlayerJumpEvent (
     const NotNull < Player > & player,
     Location from,
     Location to
@@ -298,6 +240,93 @@ inline explicit endstone::PlayerJumpEvent::PlayerMoveEvent (
 
 
 
+
+<hr>
+
+
+
+### function getFrom 
+
+_Gets the location this player jumped from._ 
+```C++
+inline const Location & endstone::PlayerJumpEvent::getFrom () const
+```
+
+
+
+
+
+**Returns:**
+
+[**Location**](classendstone_1_1Location.md) the player jumped from 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getTo 
+
+_Gets the location this player jumped to._ 
+```C++
+inline const Location & endstone::PlayerJumpEvent::getTo () const
+```
+
+
+
+This information is based on what the client sends, it typically has little relation to the arc of the jump at any given point.
+
+
+
+
+**Returns:**
+
+[**Location**](classendstone_1_1Location.md) the player jumped to 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function setFrom 
+
+_Sets the location to mark as where the player jumped from._ 
+```C++
+inline void endstone::PlayerJumpEvent::setFrom (
+    const Location & from
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `from` New location to mark as the players previous location 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the location has no dimension 
+
+
+
+
+        
 
 <hr>
 

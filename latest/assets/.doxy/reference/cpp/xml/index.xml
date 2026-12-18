@@ -1870,8 +1870,13 @@
     <member refid="classendstone_1_1PlayerJoinEvent_1a63594b91d25a768fef8edcd5ca24bd93" kind="function"><name>setJoinMessage</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerJumpEvent" kind="class"><name>endstone::PlayerJumpEvent</name>
+    <member refid="classendstone_1_1PlayerJumpEvent_1ac5e57f24031432b3bd7d1ea10fbcadd9" kind="variable"><name>from_</name></member>
+    <member refid="classendstone_1_1PlayerJumpEvent_1a39201ddd8a11776e5d35401f62666691" kind="variable"><name>to_</name></member>
     <member refid="classendstone_1_1PlayerJumpEvent_1a3866aeca3afbfd2844cdc2e52173aa4d" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1PlayerJumpEvent_1a1fd1b36dcd6aee12938bc6946f3ffb0d" kind="function"><name>PlayerMoveEvent</name></member>
+    <member refid="classendstone_1_1PlayerJumpEvent_1a40e353f6265028189404630f3962c66c" kind="function"><name>PlayerJumpEvent</name></member>
+    <member refid="classendstone_1_1PlayerJumpEvent_1a4f5cafd673909a01f6297e15a6af5f2c" kind="function"><name>getFrom</name></member>
+    <member refid="classendstone_1_1PlayerJumpEvent_1a903d368711d3deeb1c35c22378d0d831" kind="function"><name>setFrom</name></member>
+    <member refid="classendstone_1_1PlayerJumpEvent_1adae500be16245ffbbd2c9c7ac78898c0" kind="function"><name>getTo</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerKickEvent" kind="class"><name>endstone::PlayerKickEvent</name>
     <member refid="classendstone_1_1PlayerKickEvent_1ac8c658cd31eeb3b8aaef769927a88459" kind="variable"><name>reason_</name></member>
