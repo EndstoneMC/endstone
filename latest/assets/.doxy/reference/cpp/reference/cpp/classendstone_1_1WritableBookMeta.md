@@ -337,6 +337,13 @@ the page from the book
 
 
 
+**Exception:**
+
+
+* `std::invalid_argument` if the page number is not in range [1, [**getPageCount()**](classendstone_1_1WritableBookMeta.md#function-getpagecount)] 
+
+
+
 
         
 
@@ -448,6 +455,13 @@ Pages are 1-indexed.
 
 * `page` the page number to set, in range [1, [**getPageCount()**](classendstone_1_1WritableBookMeta.md#function-getpagecount)] 
 * `data` the data to set for that page 
+
+
+
+**Exception:**
+
+
+* `std::invalid_argument` if the page number is not in range [1, [**getPageCount()**](classendstone_1_1WritableBookMeta.md#function-getpagecount)] 
 
 
 

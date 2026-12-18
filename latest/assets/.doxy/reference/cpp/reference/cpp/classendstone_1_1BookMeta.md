@@ -373,7 +373,7 @@ Plugins should check that [**hasGeneration()**](classendstone_1_1BookMeta.md#fun
 
 **Returns:**
 
-the generation of the book 
+the generation of the book, which is Generation::Original when it has none 
 
 
 

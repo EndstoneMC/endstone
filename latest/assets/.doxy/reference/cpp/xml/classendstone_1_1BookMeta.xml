@@ -212,7 +212,7 @@
         <detaileddescription>
 <para><simplesect kind="note"><para>Plugins should check that <ref refid="classendstone_1_1BookMeta_1a8c94e32c426cf5b285e89cfd752db167" kindref="member">hasGeneration()</ref> returns true before calling this method.</para>
 </simplesect>
-<simplesect kind="return"><para>the generation of the book </para>
+<simplesect kind="return"><para>the generation of the book, which is <ref refid="classendstone_1_1BookMeta_1a0575b8edcc2727899e4e44fcc941e737a0a52da7a03a6de3beefe54f8c03ad80d" kindref="member">Generation::Original</ref> when it has none </para>
 </simplesect>
 </para>
         </detaileddescription>
