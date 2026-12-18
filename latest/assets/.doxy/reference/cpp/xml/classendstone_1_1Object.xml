@@ -1,8 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
-  <compounddef id="classendstone_1_1Object" kind="class" language="C++" prot="public">
+  <compounddef id="classendstone_1_1Object" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::Object</compoundname>
     <basecompoundref prot="public" virt="non-virtual">std::enable_shared_from_this&lt; Object &gt;</basecompoundref>
+    <derivedcompoundref refid="classendstone_1_1Command" prot="public" virt="non-virtual">endstone::Command</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1ItemMeta" prot="public" virt="non-virtual">endstone::ItemMeta</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Level" prot="public" virt="non-virtual">endstone::Level</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1MapView" prot="public" virt="non-virtual">endstone::MapView</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Permissible" prot="public" virt="non-virtual">endstone::Permissible</derivedcompoundref>
@@ -32,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="39" column="18" bodyfile="include/endstone/object.h" bodystart="39" bodyend="-1"/>
+        <location file="include/endstone/object.h" line="132" column="18" bodyfile="include/endstone/object.h" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -54,7 +56,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="41" column="18" bodyfile="include/endstone/object.h" bodystart="41" bodyend="-1"/>
+        <location file="include/endstone/object.h" line="134" column="18" bodyfile="include/endstone/object.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classendstone_1_1Object_1a473e1e1c7767168a649124186f2ad03c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -76,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="43" column="18" bodyfile="include/endstone/object.h" bodystart="43" bodyend="-1"/>
+        <location file="include/endstone/object.h" line="136" column="18" bodyfile="include/endstone/object.h" bodystart="136" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -92,67 +94,249 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/object.h" line="33" column="13"/>
+        <location file="include/endstone/object.h" line="72" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>virtual ClassInfo endstone::Object::getClassInfo</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::Object::getClassInfo</qualifiedname>
+        <reimplementedby refid="classendstone_1_1Command_1a7622c3235cba6d3cb45a7ead244cf540">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a23c17b8d7e94822a20b3be28409558e7">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Level_1a3902dd50e178d0b34537a132f4a3c687">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1MapView_1af8de60f12ef1821e4354a5e8a8678a23">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Permission_1a348d2b57302f02f80b82aaeb24f9ac12">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1PermissionAttachment_1adf5e99ba029f9fbae14238abd7a326c2">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Plugin_1a30fb76c75e481cdce8934bb7ef574f80">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1PluginCommand_1a31a64a25c1ae34ec6a7a94b4875df455">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Scoreboard_1ad39be038a52c72c6404d2b0ae24d709a">getClassInfo</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="77" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::Object::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const =0</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::Object::isInstanceOf</qualifiedname>
+        <reimplementedby refid="classendstone_1_1Command_1ad30245ca66e3b8569ba3acc5994060e1">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a7c322d82ca6b5adb59548c236557aac2">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Level_1a248f217d6c55d3ad427f28df3322f89e">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1MapView_1ae346703a043ec37429b3bdda5e474f83">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Permission_1aa70e4adb667c50ccf854b38646f7a242">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1PermissionAttachment_1abbc353adff3cfebc0378e89f89021d0d">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Plugin_1aabf8a2e71c0fafb4ae7267a872a57ca5">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1PluginCommand_1add69767a77da2d3b69893dfba7c4791b">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Scoreboard_1a2a32d2d9b5f62950906d0994d6459685">isInstanceOf</reimplementedby>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="82" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * endstone::Object::as</definition>
+        <argsstring>()</argsstring>
+        <name>as</name>
+        <qualifiedname>endstone::Object::as</qualifiedname>
+    <requiresclause>std::is_base_of_v&lt;<ref refid="classendstone_1_1Object" kindref="compound">Object</ref>, T&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Attempts to cast this object to the given type T.</para>
+<para>Returns nullptr if this object is not an instance of T (or a subclass of T).</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target type to cast to (must derive from <ref refid="classendstone_1_1Object" kindref="compound">Object</ref>) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointer to this as T, or nullptr if the cast is invalid </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="94" column="7" bodyfile="include/endstone/object.h" bodystart="94" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>const T *</type>
+        <definition>const T * endstone::Object::as</definition>
+        <argsstring>() const</argsstring>
+        <name>as</name>
+        <qualifiedname>endstone::Object::as</qualifiedname>
+    <requiresclause>std::is_base_of_v&lt;<ref refid="classendstone_1_1Object" kindref="compound">Object</ref>, T&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Attempts to cast this object to the given type T.</para>
+<para>Returns nullptr if this object is not an instance of T (or a subclass of T).</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Target type to cast to (must derive from <ref refid="classendstone_1_1Object" kindref="compound">Object</ref>) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointer to this as T, or nullptr if the cast is invalid    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="107" column="13" bodyfile="include/endstone/object.h" bodystart="107" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool endstone::Object::is</definition>
+        <argsstring>() const</argsstring>
+        <name>is</name>
+        <qualifiedname>endstone::Object::is</qualifiedname>
+    <requiresclause>std::is_base_of_v&lt;<ref refid="classendstone_1_1Object" kindref="compound">Object</ref>, T&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Checks if this object is an instance of the given type T (or a subclass of T).</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to check against (must derive from <ref refid="classendstone_1_1Object" kindref="compound">Object</ref>) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>true</computeroutput> if this object is an instance of T </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/object.h" line="123" column="11" bodyfile="include/endstone/object.h" bodystart="123" bodyend="126"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
-<para>Base class of types whose instances are shared through std::shared_ptr. </para>
+<para>Base class of types whose instances are shared through std::shared_ptr.</para>
+<para>All endstone types that support runtime type narrowing (e.g., <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref>, <ref refid="classendstone_1_1ItemMeta" kindref="compound">ItemMeta</ref>) inherit from <ref refid="classendstone_1_1Object" kindref="compound">Object</ref>. Subclasses implement getClassInfo() and isInstanceOf(), and the type hierarchy is registered with entt::meta at startup. </para>
     </detaileddescription>
     <inheritancegraph>
-      <node id="7">
+      <node id="14">
         <label>endstone::Actor</label>
         <link refid="classendstone_1_1Actor"/>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="13" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="18">
         <label>endstone::BlockCommandSender</label>
         <link refid="classendstone_1_1BlockCommandSender"/>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="13" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
-        <label>endstone::CommandSender</label>
-        <link refid="classendstone_1_1CommandSender"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>endstone::CommandSenderWrapper</label>
-        <link refid="classendstone_1_1CommandSenderWrapper"/>
-        <childnode refid="6" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="13">
-        <label>endstone::ConsoleCommandSender</label>
-        <link refid="classendstone_1_1ConsoleCommandSender"/>
-        <childnode refid="6" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>endstone::Item</label>
-        <link refid="classendstone_1_1Item"/>
-        <childnode refid="7" relation="public-inheritance">
+      <node id="9">
+        <label>endstone::BookMeta</label>
+        <link refid="classendstone_1_1BookMeta"/>
+        <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
+        <label>endstone::Command</label>
+        <link refid="classendstone_1_1Command"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>endstone::CommandSender</label>
+        <link refid="classendstone_1_1CommandSender"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>endstone::CommandSenderWrapper</label>
+        <link refid="classendstone_1_1CommandSenderWrapper"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>endstone::ConsoleCommandSender</label>
+        <link refid="classendstone_1_1ConsoleCommandSender"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>endstone::CrossbowMeta</label>
+        <link refid="classendstone_1_1CrossbowMeta"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>endstone::Item</label>
+        <link refid="classendstone_1_1Item"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>endstone::ItemMeta</label>
+        <link refid="classendstone_1_1ItemMeta"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
         <label>endstone::Level</label>
         <link refid="classendstone_1_1Level"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="4">
+      <node id="7">
+        <label>endstone::MapMeta</label>
+        <link refid="classendstone_1_1MapMeta"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
         <label>endstone::MapView</label>
         <link refid="classendstone_1_1MapView"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="16">
         <label>endstone::Mob</label>
         <link refid="classendstone_1_1Mob"/>
-        <childnode refid="7" relation="public-inheritance">
+        <childnode refid="14" relation="public-inheritance">
         </childnode>
       </node>
       <node id="1">
@@ -161,40 +345,52 @@
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="5">
+      <node id="12">
         <label>endstone::Permissible</label>
         <link refid="classendstone_1_1Permissible"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="14">
+      <node id="21">
         <label>endstone::Permission</label>
         <link refid="classendstone_1_1Permission"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="15">
+      <node id="22">
         <label>endstone::PermissionAttachment</label>
         <link refid="classendstone_1_1PermissionAttachment"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="17">
         <label>endstone::Player</label>
         <link refid="classendstone_1_1Player"/>
-        <childnode refid="9" relation="public-inheritance">
+        <childnode refid="16" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="16">
+      <node id="23">
         <label>endstone::Plugin</label>
         <link refid="classendstone_1_1Plugin"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="17">
+      <node id="4">
+        <label>endstone::PluginCommand</label>
+        <link refid="classendstone_1_1PluginCommand"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="24">
         <label>endstone::Scoreboard</label>
         <link refid="classendstone_1_1Scoreboard"/>
         <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>endstone::WritableBookMeta</label>
+        <link refid="classendstone_1_1WritableBookMeta"/>
+        <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
       <node id="2">
@@ -212,8 +408,13 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/object.h" line="31" column="1" bodyfile="include/endstone/object.h" bodystart="31" bodyend="44"/>
+    <location file="include/endstone/object.h" line="70" column="1" bodyfile="include/endstone/object.h" bodystart="70" bodyend="137"/>
     <listofallmembers>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::Object</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::Object</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" prot="public" virt="pure-virtual"><scope>endstone::Object</scope><name>getClassInfo</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::Object</scope><name>is</name></member>
+      <member refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771" prot="public" virt="pure-virtual"><scope>endstone::Object</scope><name>isInstanceOf</name></member>
       <member refid="classendstone_1_1Object_1a1b59751f26995e95181e6ee38868bbfd" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>NotNull</name></member>
       <member refid="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>Nullable</name></member>
       <member refid="classendstone_1_1Object_1a473e1e1c7767168a649124186f2ad03c" prot="private" virt="non-virtual"><scope>endstone::Object</scope><name>WeakReference</name></member>

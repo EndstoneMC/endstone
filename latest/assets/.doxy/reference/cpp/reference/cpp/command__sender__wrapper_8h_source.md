@@ -92,13 +92,14 @@ public:
         return sender_->getEffectivePermissions();
     }
 
-    [[nodiscard]] ConsoleCommandSender *asConsole() const override { return sender_->asConsole(); }
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(CommandSenderWrapper); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(CommandSenderWrapper) || target == typeid(CommandSender) ||
+               target == typeid(Permissible) || target == typeid(Object);
+    }
 
-    [[nodiscard]] BlockCommandSender *asBlock() const override { return sender_->asBlock(); }
-
-    [[nodiscard]] Actor *asActor() const override { return sender_->asActor(); }
-
-    [[nodiscard]] Player *asPlayer() const override { return sender_->asPlayer(); }
+    [[nodiscard]] const NotNull<CommandSender> &getWrapped() const { return sender_; }
 
     [[nodiscard]] Server &getServer() const override { return sender_->getServer(); }
 

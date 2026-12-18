@@ -77,12 +77,14 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | virtual NotNull&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-23) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria, std::string display\_name) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual NotNull&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**addObjective**](#function-addobjective-33) (std::string name, [**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria, std::string display\_name, [**RenderType**](namespaceendstone.md#enum-rendertype) render\_type) = 0<br>_Registers an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual void | [**clearSlot**](#function-clearslot) ([**DisplaySlot**](namespaceendstone.md#enum-displayslot) slot) = 0<br>_Clears any objective in the specified slot._  |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](#function-getclassinfo) () override const<br> |
 | virtual std::vector&lt; [**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) &gt; | [**getEntries**](#function-getentries) () const = 0<br>_Gets all entries tracked by this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual Nullable&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**getObjective**](#function-getobjective-12) (std::string name) const = 0<br>_Gets an_ [_**Objective**_](classendstone_1_1Objective.md) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _by name._ |
 | virtual Nullable&lt; [**Objective**](classendstone_1_1Objective.md) &gt; | [**getObjective**](#function-getobjective-22) ([**DisplaySlot**](namespaceendstone.md#enum-displayslot) slot) const = 0<br>_Gets the_ [_**Objective**_](classendstone_1_1Objective.md) _currently displayed in a_[_**DisplaySlot**_](namespaceendstone.md#enum-displayslot) _on this_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual std::vector&lt; NotNull&lt; [**Objective**](classendstone_1_1Objective.md) &gt; &gt; | [**getObjectives**](#function-getobjectives) () const = 0<br>_Gets all Objectives on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual std::vector&lt; NotNull&lt; [**Objective**](classendstone_1_1Objective.md) &gt; &gt; | [**getObjectivesByCriteria**](#function-getobjectivesbycriteria) ([**Criteria::Type**](classendstone_1_1Criteria.md#enum-type) criteria) const = 0<br>_Gets all Objectives of a_ [_**Criteria**_](classendstone_1_1Criteria.md) _on the_[_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual std::vector&lt; NotNull&lt; [**Score**](classendstone_1_1Score.md) &gt; &gt; | [**getScores**](#function-getscores) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) const = 0<br>_Gets all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
+| virtual bool | [**isInstanceOf**](#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) override const<br> |
 | virtual void | [**resetScores**](#function-resetscores) ([**ScoreEntry**](namespaceendstone.md#typedef-scoreentry) entry) = 0<br>_Removes all scores for an entry on this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._ |
 | virtual  | [**~Scoreboard**](#function-scoreboard) () = default<br> |
 
@@ -93,6 +95,11 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 | Type | Name |
 | ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
 | virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
 
 
@@ -294,6 +301,21 @@ virtual void endstone::Scoreboard::clearSlot (
 
 
 
+### function getClassInfo 
+
+```C++
+inline virtual ClassInfo endstone::Scoreboard::getClassInfo () override const
+```
+
+
+
+Implements [*endstone::Object::getClassInfo*](classendstone_1_1Object.md#function-getclassinfo)
+
+
+<hr>
+
+
+
 ### function getEntries 
 
 _Gets all entries tracked by this_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _._
@@ -475,6 +497,23 @@ a list of all scores tracked for the entry
 
 
         
+
+<hr>
+
+
+
+### function isInstanceOf 
+
+```C++
+inline virtual bool endstone::Scoreboard::isInstanceOf (
+    ClassInfo target
+) override const
+```
+
+
+
+Implements [*endstone::Object::isInstanceOf*](classendstone_1_1Object.md#function-isinstanceof)
+
 
 <hr>
 

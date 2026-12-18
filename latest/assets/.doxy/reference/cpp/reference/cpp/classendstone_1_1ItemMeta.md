@@ -14,6 +14,7 @@ _Represents the metadata of a generic item._
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 
 
 Inherited by the following classes: [endstone::CrossbowMeta](classendstone_1_1CrossbowMeta.md),  [endstone::MapMeta](classendstone_1_1MapMeta.md),  [endstone::WritableBookMeta](classendstone_1_1WritableBookMeta.md)
@@ -29,11 +30,26 @@ Inherited by the following classes: [endstone::CrossbowMeta](classendstone_1_1Cr
 
 
 
-## Public Types
 
-| Type | Name |
-| ---: | :--- |
-| enum  | [**Type**](#enum-type)  <br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -59,17 +75,14 @@ Inherited by the following classes: [endstone::CrossbowMeta](classendstone_1_1Cr
 | Type | Name |
 | ---: | :--- |
 | virtual bool | [**addEnchant**](#function-addenchant) (EnchantmentId id, int level, bool force) = 0<br>_Adds the specified enchantment to this item meta._  |
-|  T \* | [**as**](#function-as-12) () <br> |
-|  const T \* | [**as**](#function-as-22) () const<br> |
-| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a clone of the current metadata._  |
+| virtual NotNull&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a clone of the current metadata._  |
 | virtual int | [**getDamage**](#function-getdamage) () const = 0<br>_Gets the damage._  |
 | virtual std::string | [**getDisplayName**](#function-getdisplayname) () const = 0<br>_Gets the display name that is set._  |
 | virtual int | [**getEnchantLevel**](#function-getenchantlevel) (EnchantmentId id) const = 0<br>_Checks for the level of the specified enchantment._  |
-| virtual std::unordered\_map&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Enchantment**](classendstone_1_1Enchantment.md) &gt;, int &gt; | [**getEnchants**](#function-getenchants) () const = 0<br>_Returns a copy the enchantments in this_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _._ |
+| virtual std::unordered\_map&lt; NotNull&lt; [**Enchantment**](classendstone_1_1Enchantment.md) &gt;, int &gt; | [**getEnchants**](#function-getenchants) () const = 0<br>_Returns a copy the enchantments in this_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _._ |
 | virtual const core::ItemMetaExtras & | [**getExtras**](#function-getextras) () const = 0<br> |
 | virtual std::vector&lt; std::string &gt; | [**getLore**](#function-getlore) () const = 0<br>_Gets the lore that is set._  |
 | virtual int | [**getRepairCost**](#function-getrepaircost) () const = 0<br>_Gets the repair penalty._  |
-| virtual Type | [**getType**](#function-gettype) () const = 0<br>_Gets the type of this item meta._  |
 | virtual bool | [**hasConflictingEnchant**](#function-hasconflictingenchant) (EnchantmentId id) const = 0<br> |
 | virtual bool | [**hasDamage**](#function-hasdamage) () const = 0<br>_Checks to see if this item has damage._  |
 | virtual bool | [**hasDisplayName**](#function-hasdisplayname) () const = 0<br>_Checks for existence of a display name._  |
@@ -85,7 +98,20 @@ Inherited by the following classes: [endstone::CrossbowMeta](classendstone_1_1Cr
 | virtual void | [**setLore**](#function-setlore) (std::optional&lt; std::vector&lt; std::string &gt; &gt; lore) = 0<br>_Sets the lore for this item or removes lore when given_ `std::nullopt` _._ |
 | virtual void | [**setRepairCost**](#function-setrepaircost) (int cost) = 0<br>_Sets the repair penalty._  |
 | virtual void | [**setUnbreakable**](#function-setunbreakable) (bool unbreakable) = 0<br>_Sets the unbreakable tag. An unbreakable item will not lose durability._  |
-| virtual  | [**~ItemMeta**](#function-itemmeta) () = default<br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
 
 
 
@@ -114,27 +140,32 @@ Inherited by the following classes: [endstone::CrossbowMeta](classendstone_1_1Cr
 
 
 
-## Public Types Documentation
 
 
 
 
-### enum Type 
-
-```C++
-enum endstone::ItemMeta::Type {
-    Item,
-    Book,
-    CrossBow,
-    Map,
-    WritableBook
-};
-```
 
 
 
 
-<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Public Functions Documentation
 
 
@@ -178,39 +209,11 @@ true if the item meta changed as a result of this call, false otherwise
 
 
 
-### function as [1/2]
-
-```C++
-template<typename T>
-inline T * endstone::ItemMeta::as () 
-```
-
-
-
-
-<hr>
-
-
-
-### function as [2/2]
-
-```C++
-template<typename T>
-inline const T * endstone::ItemMeta::as () const
-```
-
-
-
-
-<hr>
-
-
-
 ### function clone 
 
 _Creates a clone of the current metadata._ 
 ```C++
-virtual NotNull < ItemMeta > endstone::ItemMeta::clone () const = 0
+virtual NotNull< ItemMeta > endstone::ItemMeta::clone () const = 0
 ```
 
 
@@ -319,7 +322,7 @@ The level that the specified enchantment has, or 0 if none
 
 _Returns a copy the enchantments in this_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _._
 ```C++
-virtual std::unordered_map< NotNull < Enchantment >, int > endstone::ItemMeta::getEnchants () const = 0
+virtual std::unordered_map< NotNull< Enchantment >, int > endstone::ItemMeta::getEnchants () const = 0
 ```
 
 
@@ -395,31 +398,6 @@ virtual int endstone::ItemMeta::getRepairCost () const = 0
 **Returns:**
 
 the repair penalty 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function getType 
-
-_Gets the type of this item meta._ 
-```C++
-virtual Type endstone::ItemMeta::getType () const = 0
-```
-
-
-
-
-
-**Returns:**
-
-type of this item meta 
 
 
 
@@ -829,19 +807,6 @@ virtual void endstone::ItemMeta::setUnbreakable (
 
 
         
-
-<hr>
-
-
-
-### function ~ItemMeta 
-
-```C++
-virtual endstone::ItemMeta::~ItemMeta () = default
-```
-
-
-
 
 <hr>
 

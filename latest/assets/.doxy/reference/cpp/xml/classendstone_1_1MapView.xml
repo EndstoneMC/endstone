@@ -471,6 +471,40 @@
         </inbodydescription>
         <location file="include/endstone/map/map_view.h" line="169" column="18"/>
       </memberdef>
+      <memberdef kind="function" id="classendstone_1_1MapView_1af8de60f12ef1821e4354a5e8a8678a23" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::MapView::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::MapView::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4">getClassInfo</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/map/map_view.h" line="171" column="16" bodyfile="include/endstone/map/map_view.h" bodystart="171" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1MapView_1ae346703a043ec37429b3bdda5e474f83" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::MapView::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::MapView::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771">isInstanceOf</reimplements>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/map/map_view.h" line="172" column="11" bodyfile="include/endstone/map/map_view.h" bodystart="172" bodyend="175"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Represents a map item. </para>
@@ -511,15 +545,20 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/map/map_view.h" line="31" column="1" bodyfile="include/endstone/map/map_view.h" bodystart="31" bodyend="170"/>
+    <location file="include/endstone/map/map_view.h" line="31" column="1" bodyfile="include/endstone/map/map_view.h" bodystart="31" bodyend="176"/>
     <listofallmembers>
       <member refid="classendstone_1_1MapView_1a929bd3c5c5d3706567430e6620851534" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>addRenderer</name></member>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::MapView</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::MapView</scope><name>as</name></member>
       <member refid="classendstone_1_1MapView_1a9a42abd0ee68d6d858f29b313d334d99" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>getCenterX</name></member>
       <member refid="classendstone_1_1MapView_1a730857d1da98ce90d93e6ef1da89af2d" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>getCenterZ</name></member>
+      <member refid="classendstone_1_1MapView_1af8de60f12ef1821e4354a5e8a8678a23" prot="public" virt="virtual"><scope>endstone::MapView</scope><name>getClassInfo</name></member>
       <member refid="classendstone_1_1MapView_1ab2001972badba74404636dc2379785be" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1MapView_1aaa13aa08f9e1c8b15797a9ea8af70951" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>getId</name></member>
       <member refid="classendstone_1_1MapView_1a4d063222877e7275e7ed98b15ae9944e" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>getRenderers</name></member>
       <member refid="classendstone_1_1MapView_1aeadc8818f79ee31f6068b7e57c1eebee" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>getScale</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::MapView</scope><name>is</name></member>
+      <member refid="classendstone_1_1MapView_1ae346703a043ec37429b3bdda5e474f83" prot="public" virt="virtual"><scope>endstone::MapView</scope><name>isInstanceOf</name></member>
       <member refid="classendstone_1_1MapView_1afde755089e4f1bcb1849fe27a56323fa" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>isLocked</name></member>
       <member refid="classendstone_1_1MapView_1ab94f8ff90f7ecef5e313f40696a993b8" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>isUnlimitedTracking</name></member>
       <member refid="classendstone_1_1MapView_1a358de6be116c02c479df672b7d115fb1" prot="public" virt="pure-virtual"><scope>endstone::MapView</scope><name>isVirtual</name></member>

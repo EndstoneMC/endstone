@@ -100,6 +100,12 @@ public:
             ignore_cancelled);
     }
 
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Plugin); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Plugin) || target == typeid(Object);
+    }
+
 protected:
     friend class PluginLoader;
     friend class core::EndstonePluginManager;

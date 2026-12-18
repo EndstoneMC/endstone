@@ -105,6 +105,12 @@ public:
         }
     }
 
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(PermissionAttachment); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(PermissionAttachment) || target == typeid(Object);
+    }
+
 private:
     PermissionRemovedExecutor removed_;
     std::unordered_map<std::string, bool> permissions_;

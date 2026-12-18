@@ -31,12 +31,11 @@
 
 #include "endstone/command/command_map.h"
 #include "endstone/command/command_sender.h"
+#include "endstone/object.h"
 
 namespace endstone {
 
-class PluginCommand;
-
-class Command {
+class Command : public Object {
 public:
     explicit Command(std::string name, std::string description = "", std::vector<std::string> usages = {},
                      std::vector<std::string> aliases = {}, std::vector<std::string> permissions = {})
@@ -154,7 +153,11 @@ public:
 
     [[nodiscard]] bool isRegistered() const { return command_map_ != nullptr; }
 
-    [[nodiscard]] virtual PluginCommand *asPluginCommand() const { return nullptr; }
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Command); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Command) || target == typeid(Object);
+    }
 
 private:
     [[nodiscard]] bool allowChangesFrom(const CommandMap &command_map) const

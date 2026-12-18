@@ -2607,6 +2607,17 @@ For latest updates join the chat on
 </li>
       
         <li class="md-nav__item">
+    <a href="#public-functions-inherited-from-endstoneobject" class="md-nav__link">
+      <span class="md-ellipsis">
+        Public Functions inherited from endstone::Object
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+      
+        <li class="md-nav__item">
     <a href="#public-functions-documentation" class="md-nav__link">
       <span class="md-ellipsis">
         Public Functions Documentation
@@ -2633,9 +2644,9 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-asplugincommand" class="md-nav__link">
+    <a href="#function-execute" class="md-nav__link">
       <span class="md-ellipsis">
-        function asPluginCommand
+        function execute
       </span>
     </a>
 
@@ -2646,9 +2657,9 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-execute" class="md-nav__link">
+    <a href="#function-getclassinfo" class="md-nav__link">
       <span class="md-ellipsis">
-        function execute
+        function getClassInfo
       </span>
     </a>
 
@@ -2675,6 +2686,19 @@ For latest updates join the chat on
     <a href="#function-getplugin" class="md-nav__link">
       <span class="md-ellipsis">
         function getPlugin
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-isinstanceof" class="md-nav__link">
+      <span class="md-ellipsis">
+        function isInstanceOf
       </span>
     </a>
 
@@ -2755,12 +2779,12 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-plugincommand"><strong>PluginCommand</strong></a> (const Command &amp; command, const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &amp; owner) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual PluginCommand *</td>
-<td style="text-align: left;"><a href="#function-asplugincommand"><strong>asPluginCommand</strong></a> () override const<br></td>
-</tr>
-<tr>
 <td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="#function-execute"><strong>execute</strong></a> (<a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; sender, const std::vector&lt; std::string &gt; &amp; args) override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a></td>
+<td style="text-align: left;"><a href="#function-getclassinfo"><strong>getClassInfo</strong></a> () override const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../classendstone_1_1CommandExecutor/"><strong>CommandExecutor</strong></a> &amp;</td>
@@ -2769,6 +2793,10 @@ For latest updates join the chat on
 <tr>
 <td style="text-align: right;"><a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-getplugin"><strong>getPlugin</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-isinstanceof"><strong>isInstanceOf</strong></a> (<a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a> target) override const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -2791,16 +2819,16 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="../classendstone_1_1Command/#function-command"><strong>Command</strong></a> (std::string name, std::string description="", std::vector&lt; std::string &gt; usages={}, std::vector&lt; std::string &gt; aliases={}, std::vector&lt; std::string &gt; permissions={}) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="./"><strong>PluginCommand</strong></a> *</td>
-<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-asplugincommand"><strong>asPluginCommand</strong></a> () const<br></td>
-</tr>
-<tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-execute"><strong>execute</strong></a> (<a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; sender, const std::vector&lt; std::string &gt; &amp; args) const<br></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-execute"><strong>execute</strong></a> (NotNull&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; sender, const std::vector&lt; std::string &gt; &amp; args) const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; std::string &gt;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Command/#function-getaliases"><strong>getAliases</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-getclassinfo"><strong>getClassInfo</strong></a> () override const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::string</td>
@@ -2817,6 +2845,10 @@ For latest updates join the chat on
 <tr>
 <td style="text-align: right;">std::vector&lt; std::string &gt;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Command/#function-getusages"><strong>getUsages</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-isinstanceof"><strong>isInstanceOf</strong></a> (<a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a> target) override const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -2848,11 +2880,11 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-testpermission"><strong>testPermission</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &amp; target) const<br></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-testpermission"><strong>testPermission</strong></a> (const NotNull&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &amp; target) const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-testpermissionsilently"><strong>testPermissionSilently</strong></a> (const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &amp; target) const<br></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Command/#function-testpermissionsilently"><strong>testPermissionSilently</strong></a> (const NotNull&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &amp; target) const<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -2861,6 +2893,42 @@ For latest updates join the chat on
 <tr>
 <td style="text-align: right;">virtual</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Command/#function-command"><strong>~Command</strong></a> () = default<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions-inherited-from-endstoneobject">Public Functions inherited from endstone::Object<a class="headerlink" href="#public-functions-inherited-from-endstoneobject" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classendstone_1_1Object/">endstone::Object</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">T *</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-as-12"><strong>as</strong></a> () <br></td>
+</tr>
+<tr>
+<td style="text-align: right;">const T *</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-as-22"><strong>as</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-getclassinfo"><strong>getClassInfo</strong></a> () const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-is"><strong>is</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-isinstanceof"><strong>isInstanceOf</strong></a> (<a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a> target) const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-object"><strong>~Object</strong></a> () = default<br></td>
 </tr>
 </tbody>
 </table>
@@ -2873,17 +2941,11 @@ For latest updates join the chat on
 </span></code></pre></div>
 <hr>
 
-<h3 id="function-asplugincommand">function asPluginCommand<a class="headerlink" href="#function-asplugincommand" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">PluginCommand</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">asPluginCommand</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
-</span></code></pre></div>
-<p>Implements <a href="../classendstone_1_1Command/#function-asplugincommand"><em>endstone::Command::asPluginCommand</em></a></p>
-<hr>
-
 <h3 id="function-execute">function execute<a class="headerlink" href="#function-execute" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">execute</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CommandSender</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">sender</span><span class="p">,</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">execute</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CommandSender</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">sender</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div>
 <p>Executes the command, returning its success</p>
 <p><strong>Parameters:</strong></p>
@@ -2894,6 +2956,12 @@ For latest updates join the chat on
 <p><strong>Returns:</strong></p>
 <p>true if the execution was successful, otherwise false </p>
 <p>Implements <a href="../classendstone_1_1Command/#function-execute"><em>endstone::Command::execute</em></a></p>
+<hr>
+
+<h3 id="function-getclassinfo">function getClassInfo<a class="headerlink" href="#function-getclassinfo" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">ClassInfo</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">getClassInfo</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p>Implements <a href="../classendstone_1_1Command/#function-getclassinfo"><em>endstone::Command::getClassInfo</em></a></p>
 <hr>
 
 <h3 id="function-getexecutor">function getExecutor<a class="headerlink" href="#function-getexecutor" title="Permanent link">&para;</a></h3>
@@ -2916,10 +2984,18 @@ For latest updates join the chat on
 </ul>
 <hr>
 
+<h3 id="function-isinstanceof">function isInstanceOf<a class="headerlink" href="#function-isinstanceof" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">isInstanceOf</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">ClassInfo</span><span class="w"> </span><span class="n">target</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p>Implements <a href="../classendstone_1_1Command/#function-isinstanceof"><em>endstone::Command::isInstanceOf</em></a></p>
+<hr>
+
 <h3 id="function-setexecutor">function setExecutor<a class="headerlink" href="#function-setexecutor" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">setExecutor</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CommandExecutor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">executor</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PluginCommand</span><span class="o">::</span><span class="n">setExecutor</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Nullable</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CommandExecutor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">executor</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <p>Sets the <a href="../classendstone_1_1CommandExecutor/"><strong>CommandExecutor</strong></a> to run when parsing this command</p>
 <p><strong>Parameters:</strong></p>

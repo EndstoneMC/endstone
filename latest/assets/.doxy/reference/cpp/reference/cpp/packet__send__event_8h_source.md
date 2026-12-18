@@ -34,6 +34,8 @@
 
 namespace endstone {
 
+class Player;
+
 class PacketSendEvent : public Cancellable<ServerEvent> {
 public:
     ENDSTONE_EVENT(PacketSendEvent);

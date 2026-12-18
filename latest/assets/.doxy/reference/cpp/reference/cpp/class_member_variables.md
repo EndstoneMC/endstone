@@ -168,6 +168,7 @@
 ## i
 
 * **icon\_** ([**endstone::Button**](classendstone_1_1Button.md), [**endstone::ModalForm**](classendstone_1_1ModalForm.md))
+* **info\_** ([**endstone::ClassInfo**](classendstone_1_1ClassInfo.md))
 * **Italic** ([**endstone::ColorFormat**](structendstone_1_1ColorFormat.md))
 * **Infested** ([**endstone::EffectType**](classendstone_1_1EffectType.md), [**endstone::PotionType**](classendstone_1_1PotionType.md))
 * **InstantDamage** ([**endstone::EffectType**](classendstone_1_1EffectType.md))

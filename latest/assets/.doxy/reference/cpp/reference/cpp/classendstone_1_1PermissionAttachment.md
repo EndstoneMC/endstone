@@ -74,10 +74,12 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**PermissionAttachment**](#function-permissionattachment) (const NotNull&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, const NotNull&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) <br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](#function-getclassinfo) () override const<br> |
 |  NotNull&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; | [**getPermissible**](#function-getpermissible) () const<br> |
 |  std::unordered\_map&lt; std::string, bool &gt; | [**getPermissions**](#function-getpermissions) () const<br> |
 |  NotNull&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getPlugin**](#function-getplugin) () const<br> |
 |  PermissionRemovedExecutor | [**getRemovalCallback**](#function-getremovalcallback) () const<br> |
+| virtual bool | [**isInstanceOf**](#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) override const<br> |
 |  bool | [**remove**](#function-remove) () <br> |
 |  void | [**setPermission**](#function-setpermission-12) (std::string name, bool value) <br> |
 |  void | [**setPermission**](#function-setpermission-22) (const NotNull&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm, bool value) <br> |
@@ -92,6 +94,11 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 | Type | Name |
 | ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
 | virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
 
 
@@ -162,6 +169,21 @@ inline endstone::PermissionAttachment::PermissionAttachment (
 ```
 
 
+
+
+<hr>
+
+
+
+### function getClassInfo 
+
+```C++
+inline virtual ClassInfo endstone::PermissionAttachment::getClassInfo () override const
+```
+
+
+
+Implements [*endstone::Object::getClassInfo*](classendstone_1_1Object.md#function-getclassinfo)
 
 
 <hr>
@@ -285,6 +307,23 @@ Executor to be called when this is removed
 
 
         
+
+<hr>
+
+
+
+### function isInstanceOf 
+
+```C++
+inline virtual bool endstone::PermissionAttachment::isInstanceOf (
+    ClassInfo target
+) override const
+```
+
+
+
+Implements [*endstone::Object::isInstanceOf*](classendstone_1_1Object.md#function-isinstanceof)
+
 
 <hr>
 

@@ -41,7 +41,7 @@ public:
     {
     }
 
-    [[nodiscard]] NotNull<Player> getPlayer() const { return getActor().as<Player>(); }
+    [[nodiscard]] NotNull<Player> getPlayer() const { return getActor().cast<Player>(); }
 
     [[nodiscard]] std::optional<Message> getDeathMessage() const { return death_message_; }
 

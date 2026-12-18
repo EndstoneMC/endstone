@@ -5952,9 +5952,11 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, a reference to an <code>Object</code> converts to either implicitly, handles of related types convert to each other and compare, and <code>Nullable::value()</code> returns a <code>NotNull</code>.</li>
+<li>Added a unified <code>Object::as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code> casting API, also on <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code>, where <code>as&lt;T&gt;()</code> on a handle returns a <code>Nullable&lt;T&gt;</code> that shares ownership.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>BREAKING</strong>: Replaced <code>asPlayer()</code>, <code>asMob()</code>, <code>asConsole()</code>, <code>asPluginCommand()</code>, <code>ItemMeta::getType()</code> and the other <code>asXxx()</code> casts with <code>as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code>; in Python, use <code>isinstance()</code> as before.</li>
 <li><strong>BREAKING</strong>: C++ <code>Scheduler::getPendingTasks()</code> returns <code>NotNull&lt;Task&gt;</code> handles instead of raw pointers.</li>
 <li><strong>BREAKING</strong>: <code>BlockPlaceEvent.block</code> is now the placed block, and <code>block_placed_state</code> and <code>block_replaced</code> become <code>block_placed</code> and <code>block_replaced_state</code>.</li>
 </ul>

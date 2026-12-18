@@ -67,8 +67,10 @@
 |   | [**NotNull**](#function-notnull-68) (const NotNull&lt; U &gt; & other) <br> |
 |   | [**NotNull**](#function-notnull-78) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & other) <br> |
 |   | [**NotNull**](#function-notnull-88) (std::nullptr\_t) = delete<br> |
-|  NotNull&lt; U &gt; | [**as**](#function-as) () const<br> |
+|  [**Nullable**](classendstone_1_1Nullable.md)&lt; U &gt; | [**as**](#function-as) () const<br> |
+|  NotNull&lt; U &gt; | [**cast**](#function-cast) () const<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
+|  bool | [**is**](#function-is) () const<br> |
 |  T & | [**operator\***](#function-operator) () const<br> |
 |  NotNull & | [**operator++**](#function-operator_1) () = delete<br> |
 |  NotNull | [**operator++**](#function-operator_2) (int) = delete<br> |
@@ -300,7 +302,45 @@ endstone::NotNull::NotNull (
 
 ```C++
 template<class U>
-inline NotNull< U > endstone::NotNull::as () const
+inline Nullable < U > endstone::NotNull::as () const
+```
+
+
+
+Attempts to narrow the pointee to the given type U, keeping the shared ownership.
+
+
+Returns a null [**Nullable**](classendstone_1_1Nullable.md) if the pointee is not an instance of U (or a subclass of U).
+
+
+
+
+**Template parameters:**
+
+
+* `U` Target type to narrow to (must derive from [**Object**](classendstone_1_1Object.md)) 
+
+
+
+**Returns:**
+
+A [**Nullable**](classendstone_1_1Nullable.md) holding this as U, or a null [**Nullable**](classendstone_1_1Nullable.md) if the narrowing is invalid 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function cast 
+
+```C++
+template<class U>
+inline NotNull< U > endstone::NotNull::cast () const
 ```
 
 
@@ -318,6 +358,41 @@ inline const pointer_type & endstone::NotNull::get () noexcept const
 
 
 
+
+<hr>
+
+
+
+### function is 
+
+```C++
+template<class U>
+inline bool endstone::NotNull::is () const
+```
+
+
+
+Checks if the pointee is an instance of the given type U (or a subclass of U).
+
+
+
+
+**Template parameters:**
+
+
+* `U` Type to check against (must derive from [**Object**](classendstone_1_1Object.md)) 
+
+
+
+**Returns:**
+
+`true` if the pointee is an instance of U 
+
+
+
+
+
+        
 
 <hr>
 

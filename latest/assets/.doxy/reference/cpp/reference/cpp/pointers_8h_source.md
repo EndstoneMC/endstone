@@ -84,7 +84,24 @@ public:
     T &operator*() const { return *operator->(); }
 
     template <class U>
-    [[nodiscard]] NotNull<U> as() const
+        requires std::is_base_of_v<Object, T> && std::is_base_of_v<Object, U>
+    [[nodiscard]] bool is() const
+    {
+        return ptr_->template is<U>();
+    }
+
+    template <class U>
+        requires std::is_base_of_v<Object, T> && std::is_base_of_v<Object, U>
+    [[nodiscard]] Nullable<U> as() const
+    {
+        if (auto *raw = ptr_->template as<U>()) {
+            return std::shared_ptr<U>(ptr_, raw);
+        }
+        return nullptr;
+    }
+
+    template <class U>
+    [[nodiscard]] NotNull<U> cast() const
     {
         return std::static_pointer_cast<U>(ptr_);
     }
@@ -153,7 +170,26 @@ public:
     explicit operator bool() const noexcept { return ptr_ != nullptr; }
 
     template <class U>
+        requires std::is_base_of_v<Object, T> && std::is_base_of_v<Object, U>
+    [[nodiscard]] bool is() const
+    {
+        return ptr_ != nullptr && ptr_->template is<U>();
+    }
+
+    template <class U>
+        requires std::is_base_of_v<Object, T> && std::is_base_of_v<Object, U>
     [[nodiscard]] Nullable<U> as() const
+    {
+        if (ptr_) {
+            if (auto *raw = ptr_->template as<U>()) {
+                return std::shared_ptr<U>(ptr_, raw);
+            }
+        }
+        return nullptr;
+    }
+
+    template <class U>
+    [[nodiscard]] Nullable<U> cast() const
     {
         return std::static_pointer_cast<U>(ptr_);
     }

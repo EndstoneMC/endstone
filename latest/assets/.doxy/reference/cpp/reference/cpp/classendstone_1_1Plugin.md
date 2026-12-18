@@ -95,6 +95,7 @@ Inherits the following classes: [endstone::CommandExecutor](classendstone_1_1Com
 | ---: | :--- |
 |   | [**Plugin**](#function-plugin-12) () = default<br> |
 |   | [**Plugin**](#function-plugin-22) (const Plugin &) = delete<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](#function-getclassinfo) () override const<br> |
 |  Nullable&lt; [**PluginCommand**](classendstone_1_1PluginCommand.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const<br>_Gets the command with the given name, specific to this plugin._  |
 |  const std::filesystem::path & | [**getDataFolder**](#function-getdatafolder) () const<br>_Returns the folder that the plugin data's files are located in. The folder may not yet exist._  |
 | virtual const [**PluginDescription**](classendstone_1_1PluginDescription.md) & | [**getDescription**](#function-getdescription) () const = 0<br>_Returns the details of this plugin._  |
@@ -103,6 +104,7 @@ Inherits the following classes: [endstone::CommandExecutor](classendstone_1_1Com
 |  PluginLoader & | [**getPluginLoader**](#function-getpluginloader) () const<br>_Gets the associated_ [_**PluginLoader**_](classendstone_1_1PluginLoader.md) _responsible for this plugin._ |
 |  [**Server**](classendstone_1_1Server.md) & | [**getServer**](#function-getserver) () const<br>_Returns the_ [_**Server**_](classendstone_1_1Server.md) _instance currently running this plugin._ |
 |  bool | [**isEnabled**](#function-isenabled) () const<br>_Returns a value indicating whether this plugin is currently enabled._  |
+| virtual bool | [**isInstanceOf**](#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) override const<br> |
 | virtual void | [**onDisable**](#function-ondisable) () <br>_Called when this plugin is disabled._  |
 | virtual void | [**onEnable**](#function-onenable) () <br>_Called when this plugin is enabled._  |
 | virtual void | [**onLoad**](#function-onload) () <br>_Called after a plugin is loaded but before it has been enabled._  |
@@ -128,6 +130,11 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 | Type | Name |
 | ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
 | virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
 
 
@@ -241,6 +248,21 @@ endstone::Plugin::Plugin (
 ```
 
 
+
+
+<hr>
+
+
+
+### function getClassInfo 
+
+```C++
+inline virtual ClassInfo endstone::Plugin::getClassInfo () override const
+```
+
+
+
+Implements [*endstone::Object::getClassInfo*](classendstone_1_1Object.md#function-getclassinfo)
 
 
 <hr>
@@ -454,6 +476,23 @@ true if this plugin is enabled, otherwise false
 
 
         
+
+<hr>
+
+
+
+### function isInstanceOf 
+
+```C++
+inline virtual bool endstone::Plugin::isInstanceOf (
+    ClassInfo target
+) override const
+```
+
+
+
+Implements [*endstone::Object::isInstanceOf*](classendstone_1_1Object.md#function-isinstanceof)
+
 
 <hr>
 

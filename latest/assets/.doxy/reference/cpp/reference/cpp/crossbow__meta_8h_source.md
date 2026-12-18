@@ -31,9 +31,6 @@
 namespace endstone {
 class CrossbowMeta : public ItemMeta {
 public:
-    ENDSTONE_ITEM_META_TYPE(CrossBow)
-
-    
     [[nodiscard]] virtual bool hasChargedProjectiles() const = 0;
 
     [[nodiscard]] virtual std::vector<ItemStack> getChargedProjectiles() const = 0;

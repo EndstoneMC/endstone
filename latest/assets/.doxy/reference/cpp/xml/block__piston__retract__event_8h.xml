@@ -21,7 +21,7 @@
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -65,7 +65,7 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
@@ -81,7 +81,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
@@ -92,11 +92,11 @@
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="36">
+      <node id="38">
         <label>endstone/event/cancellable.h</label>
         <link refid="cancellable_8h_source"/>
       </node>
-      <node id="35">
+      <node id="37">
         <label>endstone/event/event.h</label>
         <link refid="event_8h_source"/>
         <childnode refid="29" relation="include">
@@ -119,15 +119,25 @@
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
         <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
         </childnode>
       </node>
       <node id="30">
         <label>endstone/object.h</label>
         <link refid="object_8h_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
         <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
       <node id="14">
@@ -164,20 +174,20 @@
         <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="33">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
-      <node id="33">
+      <node id="35">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="34" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
@@ -190,7 +200,7 @@
         <label>endstone/variant.h</label>
         <link refid="variant_8h_source"/>
       </node>
-      <node id="34">
+      <node id="36">
         <label>algorithm</label>
       </node>
       <node id="19">
@@ -208,6 +218,9 @@
       <node id="11">
         <label>cstdint</label>
       </node>
+      <node id="31">
+        <label>cstring</label>
+      </node>
       <node id="8">
         <label>format</label>
       </node>
@@ -220,7 +233,7 @@
       <node id="3">
         <label>memory</label>
       </node>
-      <node id="32">
+      <node id="34">
         <label>nonstd/expected.hpp</label>
       </node>
       <node id="20">
@@ -240,6 +253,9 @@
       </node>
       <node id="27">
         <label>type_traits</label>
+      </node>
+      <node id="32">
+        <label>typeinfo</label>
       </node>
       <node id="12">
         <label>unordered_map</label>

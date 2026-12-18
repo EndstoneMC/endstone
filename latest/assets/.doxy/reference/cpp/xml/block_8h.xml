@@ -36,7 +36,7 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="5">
@@ -86,15 +86,25 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
         <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
       <node id="27">
         <label>endstone/object.h</label>
         <link refid="object_8h_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
         <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -131,20 +141,20 @@
         <childnode refid="27" relation="include">
         </childnode>
       </node>
-      <node id="28">
+      <node id="30">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="30">
+      <node id="32">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="31" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -157,7 +167,7 @@
         <label>endstone/variant.h</label>
         <link refid="variant_8h_source"/>
       </node>
-      <node id="31">
+      <node id="33">
         <label>algorithm</label>
       </node>
       <node id="15">
@@ -175,6 +185,9 @@
       <node id="6">
         <label>cstdint</label>
       </node>
+      <node id="28">
+        <label>cstring</label>
+      </node>
       <node id="2">
         <label>format</label>
       </node>
@@ -187,7 +200,7 @@
       <node id="3">
         <label>memory</label>
       </node>
-      <node id="29">
+      <node id="31">
         <label>nonstd/expected.hpp</label>
       </node>
       <node id="16">
@@ -207,6 +220,9 @@
       </node>
       <node id="23">
         <label>type_traits</label>
+      </node>
+      <node id="29">
+        <label>typeinfo</label>
       </node>
       <node id="7">
         <label>unordered_map</label>

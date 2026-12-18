@@ -142,6 +142,7 @@
     <innerclass refid="classendstone_1_1NotNull" prot="public">endstone::NotNull</innerclass>
     <innerclass refid="classendstone_1_1Nullable" prot="public">endstone::Nullable</innerclass>
     <innerclass refid="classendstone_1_1WeakReference" prot="public">endstone::WeakReference</innerclass>
+    <innerclass refid="classendstone_1_1ClassInfo" prot="public">endstone::ClassInfo</innerclass>
     <innerclass refid="classendstone_1_1Object" prot="public">endstone::Object</innerclass>
     <innerclass refid="classendstone_1_1OfflinePlayer" prot="public">endstone::OfflinePlayer</innerclass>
     <innerclass refid="classendstone_1_1Permissible" prot="public">endstone::Permissible</innerclass>
@@ -1282,7 +1283,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="260" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="260" bodyend="263"/>
+        <location file="include/endstone/util/pointers.h" line="324" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="324" bodyend="327"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a9df3b95ba4b7e8e0172e6e7fbd86623b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1312,7 +1313,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="266" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="266" bodyend="269"/>
+        <location file="include/endstone/util/pointers.h" line="330" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="330" bodyend="333"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a00b5379bdef36adaf64d6054a4650525" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1342,7 +1343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="272" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="272" bodyend="275"/>
+        <location file="include/endstone/util/pointers.h" line="336" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="336" bodyend="339"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a6043ad60501245ee68b1c4e224cd0dc7" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1372,7 +1373,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="278" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="278" bodyend="281"/>
+        <location file="include/endstone/util/pointers.h" line="342" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="342" bodyend="345"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a4f429d5c676fe4046cfdf25dfb8954d1" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1402,7 +1403,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="284" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="284" bodyend="287"/>
+        <location file="include/endstone/util/pointers.h" line="348" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="348" bodyend="351"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a9644a151a6f26edb242b1707c0b2eb72" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1432,7 +1433,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="290" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="290" bodyend="293"/>
+        <location file="include/endstone/util/pointers.h" line="354" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="354" bodyend="357"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a65274ecb07be0e0b20d431ac6eb613b8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1462,7 +1463,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="296" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="296" bodyend="299"/>
+        <location file="include/endstone/util/pointers.h" line="360" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="360" bodyend="363"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1ab928244d263b8e474e899210bfcc5ad0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1492,7 +1493,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="302" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="302" bodyend="305"/>
+        <location file="include/endstone/util/pointers.h" line="366" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="366" bodyend="369"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1ab0ac87ac2347944a92f4da1bddb07f3b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1522,7 +1523,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="308" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="308" bodyend="311"/>
+        <location file="include/endstone/util/pointers.h" line="372" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="372" bodyend="375"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a8126ea4d482fefedc712a20b3dff3006" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1552,7 +1553,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="314" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="314" bodyend="317"/>
+        <location file="include/endstone/util/pointers.h" line="378" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="378" bodyend="381"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a80f0bc870cc83b45f1d0b02281ffee59" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1582,7 +1583,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="320" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="320" bodyend="323"/>
+        <location file="include/endstone/util/pointers.h" line="384" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="384" bodyend="387"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a236d6fcf4546fc8288f94c6f43e020f2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1612,7 +1613,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="326" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="326" bodyend="329"/>
+        <location file="include/endstone/util/pointers.h" line="390" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="390" bodyend="393"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1a66871bf23bb453c5cb0f0f95dd3c7d66" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1642,7 +1643,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="332" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="332" bodyend="335"/>
+        <location file="include/endstone/util/pointers.h" line="396" column="6" bodyfile="include/endstone/util/pointers.h" bodystart="396" bodyend="399"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1ae854211ef67da32fe07c8407e4e90510" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -1672,7 +1673,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="338" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="338" bodyend="341"/>
+        <location file="include/endstone/util/pointers.h" line="402" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="402" bodyend="405"/>
       </memberdef>
       <memberdef kind="function" id="namespaceendstone_1ad7d0fbae7e1dd31cae1c84965a2f65a8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>

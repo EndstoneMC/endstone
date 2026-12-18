@@ -43,8 +43,6 @@ class PermissionAttachment;
 
 class Permissible : public Object {
 public:
-    virtual ~Permissible() = default;
-
     [[nodiscard]] virtual PermissionLevel getPermissionLevel() const = 0;
 
     [[nodiscard]] virtual bool isPermissionSet(std::string name) const = 0;
@@ -65,8 +63,6 @@ public:
     virtual void recalculatePermissions() = 0;
 
     [[nodiscard]] virtual std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const = 0;
-
-    [[nodiscard]] virtual CommandSender *asCommandSender() const = 0;
 };
 }  // namespace endstone
 ```

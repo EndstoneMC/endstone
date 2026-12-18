@@ -2620,6 +2620,71 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
+    <a href="#function-as-12" class="md-nav__link">
+      <span class="md-ellipsis">
+        function as [&frac12;]
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-as-22" class="md-nav__link">
+      <span class="md-ellipsis">
+        function as [2/2]
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-getclassinfo" class="md-nav__link">
+      <span class="md-ellipsis">
+        function getClassInfo
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-is" class="md-nav__link">
+      <span class="md-ellipsis">
+        function is
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-isinstanceof" class="md-nav__link">
+      <span class="md-ellipsis">
+        function isInstanceOf
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
     <a href="#function-object" class="md-nav__link">
       <span class="md-ellipsis">
         function ~Object
@@ -2676,7 +2741,7 @@ For latest updates join the chat on
 <li><code>#include &lt;endstone/object.h&gt;</code></li>
 </ul>
 <p>Inherits the following classes: std::enable_shared_from_this&lt; Object &gt;</p>
-<p>Inherited by the following classes: <a href="../classendstone_1_1Level/">endstone::Level</a>,  <a href="../classendstone_1_1MapView/">endstone::MapView</a>,  <a href="../classendstone_1_1Permissible/">endstone::Permissible</a>,  <a href="../classendstone_1_1Permission/">endstone::Permission</a>,  <a href="../classendstone_1_1PermissionAttachment/">endstone::PermissionAttachment</a>,  <a href="../classendstone_1_1Plugin/">endstone::Plugin</a>,  <a href="../classendstone_1_1Scoreboard/">endstone::Scoreboard</a></p>
+<p>Inherited by the following classes: <a href="../classendstone_1_1Command/">endstone::Command</a>,  <a href="../classendstone_1_1ItemMeta/">endstone::ItemMeta</a>,  <a href="../classendstone_1_1Level/">endstone::Level</a>,  <a href="../classendstone_1_1MapView/">endstone::MapView</a>,  <a href="../classendstone_1_1Permissible/">endstone::Permissible</a>,  <a href="../classendstone_1_1Permission/">endstone::Permission</a>,  <a href="../classendstone_1_1PermissionAttachment/">endstone::PermissionAttachment</a>,  <a href="../classendstone_1_1Plugin/">endstone::Plugin</a>,  <a href="../classendstone_1_1Scoreboard/">endstone::Scoreboard</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2687,16 +2752,90 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">T *</td>
+<td style="text-align: left;"><a href="#function-as-12"><strong>as</strong></a> () <br></td>
+</tr>
+<tr>
+<td style="text-align: right;">const T *</td>
+<td style="text-align: left;"><a href="#function-as-22"><strong>as</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a></td>
+<td style="text-align: left;"><a href="#function-getclassinfo"><strong>getClassInfo</strong></a> () const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-is"><strong>is</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-isinstanceof"><strong>isInstanceOf</strong></a> (<a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a> target) const = 0<br></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual</td>
 <td style="text-align: left;"><a href="#function-object"><strong>~Object</strong></a> () = default<br></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Base class of types whose instances are shared through std::shared_ptr. </p>
+<p>Base class of types whose instances are shared through std::shared_ptr.</p>
+<p>All endstone types that support runtime type narrowing (e.g., <a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a>, <a href="../classendstone_1_1ItemMeta/"><strong>ItemMeta</strong></a>) inherit from <a href="./"><strong>Object</strong></a>. Subclasses implement getClassInfo() and isInstanceOf(), and the type hierarchy is registered with entt::meta at startup. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-as-12">function as [&frac12;]<a class="headerlink" href="#function-as-12" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::</span><span class="n">as</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div>
+<p>Attempts to cast this object to the given type T.</p>
+<p>Returns nullptr if this object is not an instance of T (or a subclass of T).</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Target type to cast to (must derive from <a href="./"><strong>Object</strong></a>) </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Pointer to this as T, or nullptr if the cast is invalid </p>
+<hr>
+
+<h3 id="function-as-22">function as [2/2]<a class="headerlink" href="#function-as-22" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::</span><span class="n">as</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p>Attempts to cast this object to the given type T.</p>
+<p>Returns nullptr if this object is not an instance of T (or a subclass of T).</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Target type to cast to (must derive from <a href="./"><strong>Object</strong></a>) </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Pointer to this as T, or nullptr if the cast is invalid    </p>
+<hr>
+
+<h3 id="function-getclassinfo">function getClassInfo<a class="headerlink" href="#function-getclassinfo" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ClassInfo</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::</span><span class="n">getClassInfo</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-is">function is<a class="headerlink" href="#function-is" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::</span><span class="n">is</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p>Checks if this object is an instance of the given type T (or a subclass of T).</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type to check against (must derive from <a href="./"><strong>Object</strong></a>) </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if this object is an instance of T </p>
+<hr>
+
+<h3 id="function-isinstanceof">function isInstanceOf<a class="headerlink" href="#function-isinstanceof" title="Permanent link">&para;</a></h3>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::</span><span class="n">isInstanceOf</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">ClassInfo</span><span class="w"> </span><span class="n">target</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span></code></pre></div>
+<hr>
+
 <h3 id="function-object">function ~Object<a class="headerlink" href="#function-object" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::~</span><span class="n">Object</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">Object</span><span class="o">::~</span><span class="n">Object</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
 </span></code></pre></div>
 <hr>
 

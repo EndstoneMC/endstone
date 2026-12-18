@@ -10,7 +10,12 @@
 
 
 
+* `#include <cstddef>`
+* `#include <cstring>`
+* `#include <functional>`
 * `#include <memory>`
+* `#include <type_traits>`
+* `#include <typeinfo>`
 
 
 
@@ -35,7 +40,9 @@
 
 | Type | Name |
 | ---: | :--- |
+| class | [**ClassInfo**](classendstone_1_1ClassInfo.md) <br> |
 | class | [**Object**](classendstone_1_1Object.md) <br> |
+| struct | [**hash&lt; endstone::ClassInfo &gt;**](structstd_1_1hash_3_01endstone_1_1ClassInfo_01_4.md) &lt;&gt;<br> |
 
 
 

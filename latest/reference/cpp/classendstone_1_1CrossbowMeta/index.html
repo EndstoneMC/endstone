@@ -2585,17 +2585,6 @@ For latest updates join the chat on
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-    <a href="#public-types-inherited-from-endstoneitemmeta" class="md-nav__link">
-      <span class="md-ellipsis">
-        Public Types inherited from endstone::ItemMeta
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-      
-        <li class="md-nav__item">
     <a href="#public-functions" class="md-nav__link">
       <span class="md-ellipsis">
         Public Functions
@@ -2610,6 +2599,17 @@ For latest updates join the chat on
     <a href="#public-functions-inherited-from-endstoneitemmeta" class="md-nav__link">
       <span class="md-ellipsis">
         Public Functions inherited from endstone::ItemMeta
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+      
+        <li class="md-nav__item">
+    <a href="#public-functions-inherited-from-endstoneobject" class="md-nav__link">
+      <span class="md-ellipsis">
+        Public Functions inherited from endstone::Object
       </span>
     </a>
 
@@ -2726,22 +2726,6 @@ For latest updates join the chat on
 <li><code>#include &lt;endstone/inventory/meta/crossbow_meta.h&gt;</code></li>
 </ul>
 <p>Inherits the following classes: <a href="../classendstone_1_1ItemMeta/">endstone::ItemMeta</a></p>
-<h2 id="public-types-inherited-from-endstoneitemmeta">Public Types inherited from endstone::ItemMeta<a class="headerlink" href="#public-types-inherited-from-endstoneitemmeta" title="Permanent link">&para;</a></h2>
-<p>See <a href="../classendstone_1_1ItemMeta/">endstone::ItemMeta</a></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Type</th>
-<th style="text-align: left;">Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">enum</td>
-<td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#enum-type"><strong>Type</strong></a>  <br></td>
-</tr>
-</tbody>
-</table>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2784,15 +2768,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-addenchant"><strong>addEnchant</strong></a> (EnchantmentId id, int level, bool force) = 0<br><em>Adds the specified enchantment to this item meta.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">T *</td>
-<td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-as-12"><strong>as</strong></a> () <br></td>
-</tr>
-<tr>
-<td style="text-align: right;">const T *</td>
-<td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-as-22"><strong>as</strong></a> () const<br></td>
-</tr>
-<tr>
-<td style="text-align: right;">virtual <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1ItemMeta/"><strong>ItemMeta</strong></a> &gt;</td>
+<td style="text-align: right;">virtual NotNull&lt; <a href="../classendstone_1_1ItemMeta/"><strong>ItemMeta</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-clone"><strong>clone</strong></a> () const = 0<br><em>Creates a clone of the current metadata.</em></td>
 </tr>
 <tr>
@@ -2808,7 +2784,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-getenchantlevel"><strong>getEnchantLevel</strong></a> (EnchantmentId id) const = 0<br><em>Checks for the level of the specified enchantment.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::unordered_map&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1Enchantment/"><strong>Enchantment</strong></a> &gt;, int &gt;</td>
+<td style="text-align: right;">virtual std::unordered_map&lt; NotNull&lt; <a href="../classendstone_1_1Enchantment/"><strong>Enchantment</strong></a> &gt;, int &gt;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-getenchants"><strong>getEnchants</strong></a> () const = 0<br><em>Returns a copy the enchantments in this</em> <a href="../classendstone_1_1ItemMeta/"><em><strong>ItemMeta</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
@@ -2822,10 +2798,6 @@ For latest updates join the chat on
 <tr>
 <td style="text-align: right;">virtual int</td>
 <td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-getrepaircost"><strong>getRepairCost</strong></a> () const = 0<br><em>Gets the repair penalty.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">virtual Type</td>
-<td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-gettype"><strong>getType</strong></a> () const = 0<br><em>Gets the type of this item meta.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -2887,9 +2859,41 @@ For latest updates join the chat on
 <td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-setunbreakable"><strong>setUnbreakable</strong></a> (bool unbreakable) = 0<br><em>Sets the unbreakable tag. An unbreakable item will not lose durability.</em></td>
 </tr>
+</tbody>
+</table>
+<h2 id="public-functions-inherited-from-endstoneobject">Public Functions inherited from endstone::Object<a class="headerlink" href="#public-functions-inherited-from-endstoneobject" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classendstone_1_1Object/">endstone::Object</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">T *</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-as-12"><strong>as</strong></a> () <br></td>
+</tr>
+<tr>
+<td style="text-align: right;">const T *</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-as-22"><strong>as</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-getclassinfo"><strong>getClassInfo</strong></a> () const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-is"><strong>is</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-isinstanceof"><strong>isInstanceOf</strong></a> (<a href="../classendstone_1_1ClassInfo/"><strong>ClassInfo</strong></a> target) const = 0<br></td>
+</tr>
 <tr>
 <td style="text-align: right;">virtual</td>
-<td style="text-align: left;"><a href="../classendstone_1_1ItemMeta/#function-itemmeta"><strong>~ItemMeta</strong></a> () = default<br></td>
+<td style="text-align: left;"><a href="../classendstone_1_1Object/#function-object"><strong>~Object</strong></a> () = default<br></td>
 </tr>
 </tbody>
 </table>

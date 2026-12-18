@@ -76,7 +76,6 @@ Inherited by the following classes: [endstone::CommandSender](classendstone_1_1C
 | ---: | :--- |
 | virtual NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-12) (const NotNull&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, const std::string & name, bool value) = 0<br>_Adds a new_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _with a single permission by name and value._ |
 | virtual NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**addAttachment**](#function-addattachment-22) (const NotNull&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) = 0<br>_Adds a new empty_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _to this object._ |
-| virtual [**CommandSender**](classendstone_1_1CommandSender.md) \* | [**asCommandSender**](#function-ascommandsender) () const = 0<br>_Casts a_ [_**Permissible**_](classendstone_1_1Permissible.md) _as_[_**CommandSender**_](classendstone_1_1CommandSender.md) _._ |
 | virtual std::unordered\_set&lt; NotNull&lt; [**PermissionAttachmentInfo**](classendstone_1_1PermissionAttachmentInfo.md) &gt; &gt; | [**getEffectivePermissions**](#function-geteffectivepermissions) () const = 0<br>_Gets a set containing all the permissions currently in effect by this object._  |
 | virtual PermissionLevel | [**getPermissionLevel**](#function-getpermissionlevel) () const = 0<br>_Gets the permission level of this object._  |
 | virtual bool | [**hasPermission**](#function-haspermission-12) (std::string name) const = 0<br>_Gets the value of the specified permission, if set. If a permission override is not set on this object, the default value of the permission will be returned._  |
@@ -85,7 +84,6 @@ Inherited by the following classes: [endstone::CommandSender](classendstone_1_1C
 | virtual bool | [**isPermissionSet**](#function-ispermissionset-22) (const NotNull&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) const = 0<br>_Checks if this object contains an override for the specified_ [_**Permission**_](classendstone_1_1Permission.md) _._ |
 | virtual void | [**recalculatePermissions**](#function-recalculatepermissions) () = 0<br>_Recalculates the permissions for this object, if the attachments have changed values. This should very rarely need to be called from a plugin._  |
 | virtual void | [**removeAttachment**](#function-removeattachment) (const NotNull&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment) = 0<br>_Removes the given_ [_**PermissionAttachment**_](classendstone_1_1PermissionAttachment.md) _from this object._ |
-| virtual  | [**~Permissible**](#function-permissible) () = default<br> |
 
 
 ## Public Functions inherited from endstone::Object
@@ -94,6 +92,11 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 | Type | Name |
 | ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
 | virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
 
 
@@ -230,31 +233,6 @@ The [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) that wa
 
 
 * `std::invalid_argument` if the plugin is disabled 
-
-
-
-
-        
-
-<hr>
-
-
-
-### function asCommandSender 
-
-_Casts a_ [_**Permissible**_](classendstone_1_1Permissible.md) _as_[_**CommandSender**_](classendstone_1_1CommandSender.md) _._
-```C++
-virtual CommandSender * endstone::Permissible::asCommandSender () const = 0
-```
-
-
-
-
-
-**Returns:**
-
-[**CommandSender**](classendstone_1_1CommandSender.md), nullptr if not a [**CommandSender**](classendstone_1_1CommandSender.md) 
-
 
 
 
@@ -494,19 +472,6 @@ virtual void endstone::Permissible::removeAttachment (
 
 
         
-
-<hr>
-
-
-
-### function ~Permissible 
-
-```C++
-virtual endstone::Permissible::~Permissible () = default
-```
-
-
-
 
 <hr>
 

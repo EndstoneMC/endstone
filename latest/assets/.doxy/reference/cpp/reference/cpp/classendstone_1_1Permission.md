@@ -82,10 +82,12 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 |  NotNull&lt; Permission &gt; | [**addParent**](#function-addparent-12) (std::string name, bool value) <br> |
 |  void | [**addParent**](#function-addparent-22) (const NotNull&lt; Permission &gt; & perm, bool value) const<br> |
 |  std::unordered\_map&lt; std::string, bool &gt; & | [**getChildren**](#function-getchildren) () <br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](#function-getclassinfo) () override const<br> |
 |  [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) | [**getDefault**](#function-getdefault) () const<br> |
 |  std::string | [**getDescription**](#function-getdescription) () const<br> |
 |  std::string | [**getName**](#function-getname) () const<br> |
 |  std::unordered\_set&lt; NotNull&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; &gt; | [**getPermissibles**](#function-getpermissibles) () const<br> |
+| virtual bool | [**isInstanceOf**](#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) override const<br> |
 |  void | [**recalculatePermissibles**](#function-recalculatepermissibles) () <br> |
 |  void | [**setDefault**](#function-setdefault) ([**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) value) <br> |
 |  void | [**setDescription**](#function-setdescription) (std::string value) <br> |
@@ -97,6 +99,11 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 | Type | Name |
 | ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
 | virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
 
 
@@ -289,6 +296,21 @@ Gets the children of this permission. If you change this map in any form, you mu
 
 
 
+### function getClassInfo 
+
+```C++
+inline virtual ClassInfo endstone::Permission::getClassInfo () override const
+```
+
+
+
+Implements [*endstone::Object::getClassInfo*](classendstone_1_1Object.md#function-getclassinfo)
+
+
+<hr>
+
+
+
 ### function getDefault 
 
 ```C++
@@ -392,6 +414,23 @@ Set containing permissibles with this permission
 
 
         
+
+<hr>
+
+
+
+### function isInstanceOf 
+
+```C++
+inline virtual bool endstone::Permission::isInstanceOf (
+    ClassInfo target
+) override const
+```
+
+
+
+Implements [*endstone::Object::isInstanceOf*](classendstone_1_1Object.md#function-isinstanceof)
+
 
 <hr>
 

@@ -402,6 +402,40 @@
         </inbodydescription>
         <location file="include/endstone/scoreboard/scoreboard.h" line="126" column="18"/>
       </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Scoreboard_1ad39be038a52c72c6404d2b0ae24d709a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::Scoreboard::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::Scoreboard::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4">getClassInfo</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/scoreboard/scoreboard.h" line="128" column="16" bodyfile="include/endstone/scoreboard/scoreboard.h" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Scoreboard_1a2a32d2d9b5f62950906d0994d6459685" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::Scoreboard::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::Scoreboard::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771">isInstanceOf</reimplements>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/scoreboard/scoreboard.h" line="129" column="11" bodyfile="include/endstone/scoreboard/scoreboard.h" bodystart="129" bodyend="132"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Represents a scoreboard. </para>
@@ -442,18 +476,23 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/scoreboard/scoreboard.h" line="33" column="1" bodyfile="include/endstone/scoreboard/scoreboard.h" bodystart="33" bodyend="127"/>
+    <location file="include/endstone/scoreboard/scoreboard.h" line="33" column="1" bodyfile="include/endstone/scoreboard/scoreboard.h" bodystart="33" bodyend="133"/>
     <listofallmembers>
       <member refid="classendstone_1_1Scoreboard_1ac28d67dd67b0cdbde4d8a209bfd9b8e0" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>addObjective</name></member>
       <member refid="classendstone_1_1Scoreboard_1a183f9b5e5e28c7bbe946de999b559f42" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>addObjective</name></member>
       <member refid="classendstone_1_1Scoreboard_1a6add506e67882481da32596e6fc685fc" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>addObjective</name></member>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::Scoreboard</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::Scoreboard</scope><name>as</name></member>
       <member refid="classendstone_1_1Scoreboard_1ab2486b647e947f8f0a87350fda36a786" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>clearSlot</name></member>
+      <member refid="classendstone_1_1Scoreboard_1ad39be038a52c72c6404d2b0ae24d709a" prot="public" virt="virtual"><scope>endstone::Scoreboard</scope><name>getClassInfo</name></member>
       <member refid="classendstone_1_1Scoreboard_1a22601ed4eb51f01df4d0548a0c4f872a" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>getEntries</name></member>
       <member refid="classendstone_1_1Scoreboard_1a7144f784584334542dc3b7e3cbb52103" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>getObjective</name></member>
       <member refid="classendstone_1_1Scoreboard_1a4999822f33999a0b9880246d6f7b3a9e" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>getObjective</name></member>
       <member refid="classendstone_1_1Scoreboard_1aba1e63924ceda6942ff03da55a52b6f5" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>getObjectives</name></member>
       <member refid="classendstone_1_1Scoreboard_1af99256e4d32eef955df8f6a15d31d483" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>getObjectivesByCriteria</name></member>
       <member refid="classendstone_1_1Scoreboard_1a3185b413d8e03c415a6b61ece90bc9c4" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>getScores</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::Scoreboard</scope><name>is</name></member>
+      <member refid="classendstone_1_1Scoreboard_1a2a32d2d9b5f62950906d0994d6459685" prot="public" virt="virtual"><scope>endstone::Scoreboard</scope><name>isInstanceOf</name></member>
       <member refid="classendstone_1_1Scoreboard_1a4fccb1898db7abf83738d9c2ffce27ba" prot="public" virt="pure-virtual"><scope>endstone::Scoreboard</scope><name>resetScores</name></member>
       <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::Scoreboard</scope><name>~Object</name></member>
       <member refid="classendstone_1_1Scoreboard_1a3353d465636fad59aab0c4656f80ff37" prot="public" virt="virtual"><scope>endstone::Scoreboard</scope><name>~Scoreboard</name></member>

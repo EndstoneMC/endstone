@@ -14,9 +14,30 @@ _Represents a_ [_**Command**_](classendstone_1_1Command.md) _, which executes va
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 
 
 Inherited by the following classes: [endstone::PluginCommand](classendstone_1_1PluginCommand.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -54,13 +75,14 @@ Inherited by the following classes: [endstone::PluginCommand](classendstone_1_1P
 | Type | Name |
 | ---: | :--- |
 |   | [**Command**](#function-command) (std::string name, std::string description="", std::vector&lt; std::string &gt; usages={}, std::vector&lt; std::string &gt; aliases={}, std::vector&lt; std::string &gt; permissions={}) <br> |
-| virtual [**PluginCommand**](classendstone_1_1PluginCommand.md) \* | [**asPluginCommand**](#function-asplugincommand) () const<br> |
-| virtual bool | [**execute**](#function-execute) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const std::vector&lt; std::string &gt; & args) const<br> |
+| virtual bool | [**execute**](#function-execute) (NotNull&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const std::vector&lt; std::string &gt; & args) const<br> |
 |  std::vector&lt; std::string &gt; | [**getAliases**](#function-getaliases) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](#function-getclassinfo) () override const<br> |
 |  std::string | [**getDescription**](#function-getdescription) () const<br> |
 |  std::string | [**getName**](#function-getname) () const<br> |
 |  std::vector&lt; std::string &gt; | [**getPermissions**](#function-getpermissions) () const<br> |
 |  std::vector&lt; std::string &gt; | [**getUsages**](#function-getusages) () const<br> |
+| virtual bool | [**isInstanceOf**](#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) override const<br> |
 |  bool | [**isRegistered**](#function-isregistered) () const<br> |
 |  bool | [**registerTo**](#function-registerto) (const [**CommandMap**](classendstone_1_1CommandMap.md) & command\_map) <br> |
 |  void | [**setAliases**](#function-setaliases) (Alias... aliases) <br> |
@@ -68,10 +90,50 @@ Inherited by the following classes: [endstone::PluginCommand](classendstone_1_1P
 |  void | [**setName**](#function-setname) (std::string name) <br> |
 |  void | [**setPermissions**](#function-setpermissions) (Permission... permissions) <br> |
 |  void | [**setUsages**](#function-setusages) (Usage... usages) <br> |
-|  bool | [**testPermission**](#function-testpermission) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
-|  bool | [**testPermissionSilently**](#function-testpermissionsilently) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
+|  bool | [**testPermission**](#function-testpermission) (const NotNull&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
+|  bool | [**testPermissionSilently**](#function-testpermissionsilently) (const NotNull&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; & target) const<br> |
 |  bool | [**unregisterFrom**](#function-unregisterfrom) (const [**CommandMap**](classendstone_1_1CommandMap.md) & command\_map) <br> |
 | virtual  | [**~Command**](#function-command) () = default<br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -124,24 +186,11 @@ inline explicit endstone::Command::Command (
 
 
 
-### function asPluginCommand 
-
-```C++
-inline virtual PluginCommand * endstone::Command::asPluginCommand () const
-```
-
-
-
-
-<hr>
-
-
-
 ### function execute 
 
 ```C++
 inline virtual bool endstone::Command::execute (
-    NotNull < CommandSender > sender,
+    NotNull< CommandSender > sender,
     const std::vector< std::string > & args
 ) const
 ```
@@ -197,6 +246,21 @@ List of aliases
 
 
         
+
+<hr>
+
+
+
+### function getClassInfo 
+
+```C++
+inline virtual ClassInfo endstone::Command::getClassInfo () override const
+```
+
+
+
+Implements [*endstone::Object::getClassInfo*](classendstone_1_1Object.md#function-getclassinfo)
+
 
 <hr>
 
@@ -305,6 +369,23 @@ List of usages
 
 
         
+
+<hr>
+
+
+
+### function isInstanceOf 
+
+```C++
+inline virtual bool endstone::Command::isInstanceOf (
+    ClassInfo target
+) override const
+```
+
+
+
+Implements [*endstone::Object::isInstanceOf*](classendstone_1_1Object.md#function-isinstanceof)
+
 
 <hr>
 
@@ -528,7 +609,7 @@ Sets the usages of this command
 
 ```C++
 inline bool endstone::Command::testPermission (
-    const NotNull < CommandSender > & target
+    const NotNull< CommandSender > & target
 ) const
 ```
 
@@ -564,7 +645,7 @@ true if they can use it, otherwise false
 
 ```C++
 inline bool endstone::Command::testPermissionSilently (
-    const NotNull < CommandSender > & target
+    const NotNull< CommandSender > & target
 ) const
 ```
 

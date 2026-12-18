@@ -30,6 +30,7 @@
     <innerclass refid="structstd_1_1formatter_3_01endstone_1_1CompoundTag_1_1map__type_1_1value__type_01_4" prot="public">std::formatter&lt; endstone::CompoundTag::map_type::value_type &gt;</innerclass>
     <innerclass refid="structstd_1_1formatter_3_01endstone_1_1CompoundTag_01_4" prot="public">std::formatter&lt; endstone::CompoundTag &gt;</innerclass>
     <innerclass refid="structstd_1_1formatter_3_01endstone_1_1nbt_1_1escape__view_01_4" prot="public">std::formatter&lt; endstone::nbt::escape_view &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01endstone_1_1ClassInfo_01_4" prot="public">std::hash&lt; endstone::ClassInfo &gt;</innerclass>
     <innerclass refid="structstd_1_1formatter_3_01T_01_4" prot="public">std::formatter&lt; T &gt;</innerclass>
     <innerclass refid="structstd_1_1formatter_3_01endstone_1_1detail_1_1JoinView_3_01It_00_01Sentinel_01_4_01_4" prot="public">std::formatter&lt; endstone::detail::JoinView&lt; It, Sentinel &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1hash_3_01endstone_1_1NotNull_3_01T_01_4_01_4" prot="public">std::hash&lt; endstone::NotNull&lt; T &gt; &gt;</innerclass>

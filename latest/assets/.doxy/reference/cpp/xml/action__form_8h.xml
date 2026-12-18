@@ -42,13 +42,13 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
         </childnode>
       </node>
       <node id="8">
@@ -67,7 +67,7 @@
         <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="23">
         <label>endstone/form/controls/divider.h</label>
         <link refid="divider_8h_source"/>
         <childnode refid="3" relation="include">
@@ -79,7 +79,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="24">
         <label>endstone/form/controls/header.h</label>
         <link refid="header_8h_source"/>
         <childnode refid="3" relation="include">
@@ -91,7 +91,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="25">
         <label>endstone/form/controls/label.h</label>
         <link refid="label_8h_source"/>
         <childnode refid="3" relation="include">
@@ -103,7 +103,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="26">
         <label>endstone/form/form.h</label>
         <link refid="form_8h_source"/>
         <childnode refid="2" relation="include">
@@ -140,7 +140,17 @@
       <node id="20">
         <label>endstone/object.h</label>
         <link refid="object_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="11">
@@ -174,6 +184,9 @@
       <node id="14">
         <label>cstddef</label>
       </node>
+      <node id="21">
+        <label>cstring</label>
+      </node>
       <node id="18">
         <label>format</label>
       </node>
@@ -195,6 +208,9 @@
       <node id="16">
         <label>type_traits</label>
       </node>
+      <node id="22">
+        <label>typeinfo</label>
+      </node>
       <node id="5">
         <label>utility</label>
       </node>
@@ -210,6 +226,8 @@
         <label>include/endstone/actor/item.h</label>
         <link refid="item_8h_source"/>
         <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
         </childnode>
       </node>
       <node id="43">
@@ -230,7 +248,7 @@
         <label>include/endstone/event/actor/player_death_event.h</label>
         <link refid="player__death__event_8h_source"/>
       </node>
-      <node id="49">
+      <node id="54">
         <label>include/endstone/event/block/block_cook_event.h</label>
         <link refid="block__cook__event_8h_source"/>
       </node>
@@ -238,19 +256,19 @@
         <label>include/endstone/event/block/block_place_event.h</label>
         <link refid="block__place__event_8h_source"/>
       </node>
-      <node id="53">
+      <node id="51">
         <label>include/endstone/event/chunk/chunk_event.h</label>
         <link refid="chunk__event_8h_source"/>
-        <childnode refid="54" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
       </node>
-      <node id="54">
+      <node id="52">
         <label>include/endstone/event/chunk/chunk_load_event.h</label>
         <link refid="chunk__load__event_8h_source"/>
       </node>
-      <node id="55">
+      <node id="53">
         <label>include/endstone/event/chunk/chunk_unload_event.h</label>
         <link refid="chunk__unload__event_8h_source"/>
       </node>
@@ -264,10 +282,10 @@
         <label>include/endstone/event/handler_list.h</label>
         <link refid="handler__list_8h_source"/>
       </node>
-      <node id="52">
+      <node id="50">
         <label>include/endstone/event/level/dimension_event.h</label>
         <link refid="dimension__event_8h_source"/>
-        <childnode refid="53" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -441,7 +459,7 @@
         <link refid="item__stack_8h_source"/>
         <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -449,9 +467,9 @@
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
       </node>
       <node id="60">
@@ -494,14 +512,14 @@
         <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="50">
+      <node id="55">
         <label>include/endstone/inventory/recipe.h</label>
         <link refid="recipe_8h_source"/>
       </node>
-      <node id="51">
+      <node id="49">
         <label>include/endstone/level/dimension.h</label>
         <link refid="dimension_8h_source"/>
-        <childnode refid="52" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
       <node id="30">

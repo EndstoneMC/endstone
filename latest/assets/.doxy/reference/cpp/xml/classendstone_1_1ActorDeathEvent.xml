@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/actor/actor_death_event.h" line="45" column="13" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="45" bodyend="-1"/>
+        <location file="include/endstone/event/actor/actor_death_event.h" line="46" column="13" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/actor/actor_death_event.h" line="31" column="5"/>
+        <location file="include/endstone/event/actor/actor_death_event.h" line="32" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1ActorDeathEvent_1aad25f9336ecc16d7b760c5ada43d3e24" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -59,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/actor/actor_death_event.h" line="32" column="5" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="32" bodyend="35"/>
+        <location file="include/endstone/event/actor/actor_death_event.h" line="33" column="5" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="33" bodyend="36"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1ActorDeathEvent_1aaa61495ca94ba27cdc149b9ea1d30b2e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1DamageSource" kindref="compound">DamageSource</ref> &gt; &amp;</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/actor/actor_death_event.h" line="42" column="20" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="42" bodyend="42"/>
+        <location file="include/endstone/event/actor/actor_death_event.h" line="43" column="20" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="43" bodyend="43"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -127,7 +127,7 @@
         <link refid="classendstone_1_1Event"/>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/actor/actor_death_event.h" line="29" column="1" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="29" bodyend="47"/>
+    <location file="include/endstone/event/actor/actor_death_event.h" line="30" column="1" bodyfile="include/endstone/event/actor/actor_death_event.h" bodystart="30" bodyend="48"/>
     <listofallmembers>
       <member refid="classendstone_1_1ActorDeathEvent_1aad25f9336ecc16d7b760c5ada43d3e24" prot="public" virt="non-virtual"><scope>endstone::ActorDeathEvent</scope><name>ActorDeathEvent</name></member>
       <member refid="classendstone_1_1ActorEvent_1a6a5b746c518c92c1b7898f9f5839fc04" prot="public" virt="non-virtual"><scope>endstone::ActorDeathEvent</scope><name>ActorEvent</name></member>

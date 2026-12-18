@@ -63,6 +63,12 @@ public:
     [[nodiscard]] virtual std::vector<ScoreEntry> getEntries() const = 0;
 
     virtual void clearSlot(DisplaySlot slot) = 0;
+
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Scoreboard); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Scoreboard) || target == typeid(Object);
+    }
 };
 
 }  // namespace endstone

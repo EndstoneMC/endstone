@@ -19,8 +19,6 @@
     <member refid="classendstone_1_1ActionForm_1ad6432d9fec3543615bc2a79a33c846a5" kind="function"><name>setOnSubmit</name></member>
   </compound>
   <compound refid="classendstone_1_1Actor" kind="class"><name>endstone::Actor</name>
-    <member refid="classendstone_1_1Actor_1acbd7afe34e58507083765ae5d27ff9c0" kind="function"><name>asMob</name></member>
-    <member refid="classendstone_1_1Actor_1a6c81fe219b046d28cdf13c5c400793c6" kind="function"><name>asItem</name></member>
     <member refid="classendstone_1_1Actor_1a35dbee5875715f9edd8be8b117377129" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1Actor_1ab2848bd47a25fce207a1a4e6b1783ce3" kind="function"><name>getRuntimeId</name></member>
     <member refid="classendstone_1_1Actor_1a32d24d587443d4107786096fda5322fb" kind="function"><name>getLocation</name></member>
@@ -425,6 +423,13 @@
     <member refid="classendstone_1_1ChunkUnloadEvent_1af3a9c57172b01c59a549da19483eb6b0" kind="function"><name>ChunkUnloadEvent</name></member>
     <member refid="classendstone_1_1ChunkUnloadEvent_1a529d5701455ab739443d191ef51a39eb" kind="function"><name>~ChunkUnloadEvent</name></member>
   </compound>
+  <compound refid="classendstone_1_1ClassInfo" kind="class"><name>endstone::ClassInfo</name>
+    <member refid="classendstone_1_1ClassInfo_1ae6f823e88ff003a6fde34b04e2d66be9" kind="variable"><name>info_</name></member>
+    <member refid="classendstone_1_1ClassInfo_1a8b8e0f2221b7dcf0f87e0d4fbb7d4e15" kind="function"><name>ClassInfo</name></member>
+    <member refid="classendstone_1_1ClassInfo_1a9d517276dd1b8c331ce899af48c254dd" kind="function"><name>name</name></member>
+    <member refid="classendstone_1_1ClassInfo_1adf64453ab7c8ec827f01d9443021cd6f" kind="function"><name>info</name></member>
+    <member refid="classendstone_1_1ClassInfo_1ae957f8f89d7bef4f1456019a747150ee" kind="function"><name>operator==</name></member>
+  </compound>
   <compound refid="classendstone_1_1Color" kind="class"><name>endstone::Color</name>
     <member refid="classendstone_1_1Color_1a7c5e7653a0ede9a6e5da415ac93bcf51" kind="variable"><name>BIT_MASK</name></member>
     <member refid="classendstone_1_1Color_1a3c2563e89f8f1961ce3a41fa99f5f637" kind="variable"><name>DEFAULT_ALPHA</name></member>
@@ -519,7 +524,8 @@
     <member refid="classendstone_1_1Command_1a694f2bdd19a6381000fad63fbc3d6ad0" kind="function"><name>registerTo</name></member>
     <member refid="classendstone_1_1Command_1af0220a368428afc83b15d638e40426fd" kind="function"><name>unregisterFrom</name></member>
     <member refid="classendstone_1_1Command_1a4b4bfe6350f3deae258fc5fd8e344fbf" kind="function"><name>isRegistered</name></member>
-    <member refid="classendstone_1_1Command_1ae3f04d6fbd6fe48c29c1b2951f77a5c0" kind="function"><name>asPluginCommand</name></member>
+    <member refid="classendstone_1_1Command_1a7622c3235cba6d3cb45a7ead244cf540" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Command_1ad30245ca66e3b8569ba3acc5994060e1" kind="function"><name>isInstanceOf</name></member>
     <member refid="classendstone_1_1Command_1adac361e9cc0668151e63edebe173a8af" kind="function"><name>allowChangesFrom</name></member>
   </compound>
   <compound refid="classendstone_1_1detail_1_1CommandBuilder" kind="class"><name>endstone::detail::CommandBuilder</name>
@@ -553,11 +559,6 @@
     <member refid="classendstone_1_1CommandMap_1a790bc333705be10e312917854c704b52" kind="function"><name>getCommand</name></member>
   </compound>
   <compound refid="classendstone_1_1CommandSender" kind="class"><name>endstone::CommandSender</name>
-    <member refid="classendstone_1_1CommandSender_1a4f5be88d28d49e1c7424acd1c30fc893" kind="function"><name>asCommandSender</name></member>
-    <member refid="classendstone_1_1CommandSender_1a635ff0815f93ba402b40486e5b3a4fdb" kind="function"><name>asConsole</name></member>
-    <member refid="classendstone_1_1CommandSender_1ad60565f649ada2e97dd8f62c8d791027" kind="function"><name>asBlock</name></member>
-    <member refid="classendstone_1_1CommandSender_1aa3ff3e9752f3a3a7a84bc9058d7abbdc" kind="function"><name>asActor</name></member>
-    <member refid="classendstone_1_1CommandSender_1a13a510a2f1e21138d8dfa9f9c898e136" kind="function"><name>asPlayer</name></member>
     <member refid="classendstone_1_1CommandSender_1a000782a076576822ea70b640f5f230ea" kind="function"><name>sendMessage</name></member>
     <member refid="classendstone_1_1CommandSender_1a5b5362b6c8db65d78676386397ad9f6c" kind="function"><name>sendMessage</name></member>
     <member refid="classendstone_1_1CommandSender_1a25f6e7b7397652fd14cb57bc994b00eb" kind="function"><name>sendErrorMessage</name></member>
@@ -583,10 +584,9 @@
     <member refid="classendstone_1_1CommandSenderWrapper_1a39eb753513fc2ccb27c17ef36c206974" kind="function"><name>removeAttachment</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a02337d177f390cee414977a16b3e07bd" kind="function"><name>recalculatePermissions</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a893d19787c52ca9ab9ae43663c158d2e" kind="function"><name>getEffectivePermissions</name></member>
-    <member refid="classendstone_1_1CommandSenderWrapper_1a1ad4a226bbf1e73d89839d743585b678" kind="function"><name>asConsole</name></member>
-    <member refid="classendstone_1_1CommandSenderWrapper_1a6bcf6c6209c022c36c8d7d923a55f8f2" kind="function"><name>asBlock</name></member>
-    <member refid="classendstone_1_1CommandSenderWrapper_1a44729e5299e551a8058e457a60c64900" kind="function"><name>asActor</name></member>
-    <member refid="classendstone_1_1CommandSenderWrapper_1a367f090917a2dc9a34bfad1fb0fb29c2" kind="function"><name>asPlayer</name></member>
+    <member refid="classendstone_1_1CommandSenderWrapper_1a23c17b8d7e94822a20b3be28409558e7" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1CommandSenderWrapper_1a7c322d82ca6b5adb59548c236557aac2" kind="function"><name>isInstanceOf</name></member>
+    <member refid="classendstone_1_1CommandSenderWrapper_1a7fa80697d5a28fb87a0312ed2115655d" kind="function"><name>getWrapped</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1ae4c0dbf8ed831f306f660688e294dcce" kind="function"><name>getServer</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1af7a2f45adfa1e55eda23bd39a16d3642" kind="function"><name>getName</name></member>
   </compound>
@@ -939,6 +939,9 @@
     <member refid="classendstone_1_1HandlerList_1a9e77a274a58ca44f9a1db70e6de9dd15" kind="function"><name>hasListeners</name></member>
     <member refid="classendstone_1_1HandlerList_1af3997de99ccf69844284a80285af0138" kind="function"><name>bakeLocked</name></member>
   </compound>
+  <compound refid="structstd_1_1hash_3_01endstone_1_1ClassInfo_01_4" kind="struct"><name>std::hash&lt; endstone::ClassInfo &gt;</name>
+    <member refid="structstd_1_1hash_3_01endstone_1_1ClassInfo_01_4_1af238fb341820a2e12883880939731c43" kind="function"><name>operator()</name></member>
+  </compound>
   <compound refid="structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4" kind="struct"><name>std::hash&lt; endstone::Identifier&lt; T &gt; &gt;</name>
     <member refid="structstd_1_1hash_3_01endstone_1_1Identifier_3_01T_01_4_01_4_1a779cbc2cf32eff5779c321ccafc4df0e" kind="function"><name>operator()</name></member>
   </compound>
@@ -1083,14 +1086,6 @@
     <member refid="classendstone_1_1ItemFactory_1a6fa8fd71775552d63df7a67039dd2cca" kind="function"><name>asMetaFor</name></member>
   </compound>
   <compound refid="classendstone_1_1ItemMeta" kind="class"><name>endstone::ItemMeta</name>
-    <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044" kind="enum"><name>Type</name></member>
-    <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044a7d74f3b92b19da5e606d737d339a9679" kind="enumvalue"><name>Item</name></member>
-    <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044a2b1f94ef23b79bf90eb891cae1df7a90" kind="enumvalue"><name>Book</name></member>
-    <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044ae465122849ce9927cdf194629e621d60" kind="enumvalue"><name>CrossBow</name></member>
-    <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044a46f3ea056caa3126b91f3f70beea068c" kind="enumvalue"><name>Map</name></member>
-    <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044a045832581ae0029f5f722f0dcc2346e7" kind="enumvalue"><name>WritableBook</name></member>
-    <member refid="classendstone_1_1ItemMeta_1ad87efd61083beac19969df0c0dcacff7" kind="function"><name>~ItemMeta</name></member>
-    <member refid="classendstone_1_1ItemMeta_1a56697c8ef6a8e62f40571cbc7632ef95" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1ItemMeta_1a0a8bf5690f51d5e1438308d1858a1df4" kind="function"><name>hasDisplayName</name></member>
     <member refid="classendstone_1_1ItemMeta_1a612f7b82c6ece41678ed8881acab96ee" kind="function"><name>getDisplayName</name></member>
     <member refid="classendstone_1_1ItemMeta_1a282788eea1a8f607e7fcf4cbc181951f" kind="function"><name>setDisplayName</name></member>
@@ -1115,8 +1110,6 @@
     <member refid="classendstone_1_1ItemMeta_1a5377c0928c991a4e9ea1294b1f38bc1d" kind="function"><name>setRepairCost</name></member>
     <member refid="classendstone_1_1ItemMeta_1a27dd5152563e8c36b309a66f1bcf9bb4" kind="function"><name>clone</name></member>
     <member refid="classendstone_1_1ItemMeta_1aa9ac1cb2bb1fb71ff465001603b3cddf" kind="function"><name>getExtras</name></member>
-    <member refid="classendstone_1_1ItemMeta_1af179bd7b745731e3d0f1e66828e45149" kind="function"><name>as</name></member>
-    <member refid="classendstone_1_1ItemMeta_1af5d8b132d9add8051466b9b19e3bfa61" kind="function"><name>as</name></member>
   </compound>
   <compound refid="classendstone_1_1ItemStack" kind="class"><name>endstone::ItemStack</name>
     <member refid="classendstone_1_1ItemStack_1a71f2c93560b6bc5092a50098ceccd3fc" kind="friend"><name>core::EndstoneItemStack</name></member>
@@ -1188,6 +1181,8 @@
     <member refid="classendstone_1_1Level_1aad771f893a562f8af11262b48f14b1b5" kind="function"><name>getDimensions</name></member>
     <member refid="classendstone_1_1Level_1a165d375361a0a97f9d2f2e8d819233f6" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Level_1a353a8752c7825d35373287ede5e4019a" kind="function"><name>getSeed</name></member>
+    <member refid="classendstone_1_1Level_1a3902dd50e178d0b34537a132f4a3c687" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Level_1a248f217d6c55d3ad427f28df3322f89e" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1LevelEvent" kind="class"><name>endstone::LevelEvent</name>
     <member refid="classendstone_1_1LevelEvent_1a329076649228da5470f978931dacf2e7" kind="variable"><name>level_</name></member>
@@ -1411,6 +1406,8 @@
     <member refid="classendstone_1_1MapView_1a279570bf134982e89afa46b9ceeb81a7" kind="function"><name>setUnlimitedTracking</name></member>
     <member refid="classendstone_1_1MapView_1afde755089e4f1bcb1849fe27a56323fa" kind="function"><name>isLocked</name></member>
     <member refid="classendstone_1_1MapView_1ae265a39be350ec1e782a8035f867bda9" kind="function"><name>setLocked</name></member>
+    <member refid="classendstone_1_1MapView_1af8de60f12ef1821e4354a5e8a8678a23" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1MapView_1ae346703a043ec37429b3bdda5e474f83" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1MessageForm" kind="class"><name>endstone::MessageForm</name>
     <member refid="classendstone_1_1MessageForm_1af5bf1c2a67bbc2445b5b28cca088bdaa" kind="typedef"><name>OnSubmitCallback</name></member>
@@ -1466,7 +1463,9 @@
     <member refid="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" kind="function"><name>get</name></member>
     <member refid="classendstone_1_1NotNull_1aacceda7f3e8330c96ac37e506ffe5bd0" kind="function"><name>operator-&gt;</name></member>
     <member refid="classendstone_1_1NotNull_1a2379e0bffb2f2a5a9f2ec992c0e3daf8" kind="function"><name>operator*</name></member>
-    <member refid="classendstone_1_1NotNull_1a08df90ca165df790924d7abf60ca772f" kind="function"><name>as</name></member>
+    <member refid="classendstone_1_1NotNull_1a3b96727cb9995dd280206c7c40c5008f" kind="function"><name>is</name></member>
+    <member refid="classendstone_1_1NotNull_1ac93add1380341be0cae5f6bf8820ba75" kind="function"><name>as</name></member>
+    <member refid="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" kind="function"><name>cast</name></member>
     <member refid="classendstone_1_1NotNull_1a4b74a11f0815fff2cbd6e97e16010758" kind="function"><name>NotNull</name></member>
     <member refid="classendstone_1_1NotNull_1aa13cb05033bf872ad518942a3a685a39" kind="function"><name>operator=</name></member>
     <member refid="classendstone_1_1NotNull_1aa5c8f8df6b82922f6f8ed994580d5e87" kind="function"><name>operator++</name></member>
@@ -1494,7 +1493,9 @@
     <member refid="classendstone_1_1Nullable_1aec419acc48da49b1fee4e3b2ed431e21" kind="function"><name>operator-&gt;</name></member>
     <member refid="classendstone_1_1Nullable_1ad146b3af462114f7b27ccdf4a0b19298" kind="function"><name>operator*</name></member>
     <member refid="classendstone_1_1Nullable_1a7529b952cd5553e62038f8c15751940c" kind="function"><name>operator bool</name></member>
-    <member refid="classendstone_1_1Nullable_1a39549bf5f55c07aaac0bf59d080fa34e" kind="function"><name>as</name></member>
+    <member refid="classendstone_1_1Nullable_1ac5f55894f08fe1d48dd2c5f5bda97e3d" kind="function"><name>is</name></member>
+    <member refid="classendstone_1_1Nullable_1a167b5f72175efcceed49277f9cccd0be" kind="function"><name>as</name></member>
+    <member refid="classendstone_1_1Nullable_1a49d448ceeb976749bcd6b6ceb72b006d" kind="function"><name>cast</name></member>
     <member refid="classendstone_1_1Nullable_1a9a3fafb6510081fc5dc3a2d7dc06acb6" kind="function"><name>value</name></member>
     <member refid="classendstone_1_1Nullable_1a259337d8c5e717cdda7397808ed2afd4" kind="function"><name>operator==</name></member>
   </compound>
@@ -1503,6 +1504,11 @@
     <member refid="classendstone_1_1Object_1a1397478d84eef79311849164af19b716" kind="friend"><name>Nullable</name></member>
     <member refid="classendstone_1_1Object_1a473e1e1c7767168a649124186f2ad03c" kind="friend"><name>WeakReference</name></member>
     <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" kind="function"><name>~Object</name></member>
+    <member refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771" kind="function"><name>isInstanceOf</name></member>
+    <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" kind="function"><name>as</name></member>
+    <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" kind="function"><name>as</name></member>
+    <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" kind="function"><name>is</name></member>
   </compound>
   <compound refid="classendstone_1_1Objective" kind="class"><name>endstone::Objective</name>
     <member refid="classendstone_1_1Objective_1aa8fe81958a62274b81fe7d9d8ff515fd" kind="function"><name>~Objective</name></member>
@@ -1567,7 +1573,6 @@
     <member refid="classendstone_1_1PacketSendEvent_1a7521c9aa7ee4395b01ae312d7a14b65b" kind="function"><name>getSubClientId</name></member>
   </compound>
   <compound refid="classendstone_1_1Permissible" kind="class"><name>endstone::Permissible</name>
-    <member refid="classendstone_1_1Permissible_1afd630275e217c42932d29208712fe438" kind="function"><name>~Permissible</name></member>
     <member refid="classendstone_1_1Permissible_1a6d78baa46215c951dc25cb5e55af085c" kind="function"><name>getPermissionLevel</name></member>
     <member refid="classendstone_1_1Permissible_1ae625f98f57116c559dc35a6cfce960d9" kind="function"><name>isPermissionSet</name></member>
     <member refid="classendstone_1_1Permissible_1aee86d20869f042e6a9c191d199539e23" kind="function"><name>isPermissionSet</name></member>
@@ -1578,7 +1583,6 @@
     <member refid="classendstone_1_1Permissible_1ae37664b7432df0193daa60c88e9a16eb" kind="function"><name>removeAttachment</name></member>
     <member refid="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" kind="function"><name>recalculatePermissions</name></member>
     <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" kind="function"><name>getEffectivePermissions</name></member>
-    <member refid="classendstone_1_1Permissible_1a49323c37f310044720678e27513b44dc" kind="function"><name>asCommandSender</name></member>
   </compound>
   <compound refid="classendstone_1_1Permission" kind="class"><name>endstone::Permission</name>
     <member refid="classendstone_1_1Permission_1a03f4834144ee871a3c6610d2e52dbc9b" kind="variable"><name>DefaultPermission</name></member>
@@ -1597,6 +1601,8 @@
     <member refid="classendstone_1_1Permission_1ab086181413bdb79b6eefe7848a65300e" kind="function"><name>recalculatePermissibles</name></member>
     <member refid="classendstone_1_1Permission_1a0e1cbd76f8a82788903c4685353fd36f" kind="function"><name>addParent</name></member>
     <member refid="classendstone_1_1Permission_1a59a2ad55cffa3f1097cf7054d26e4676" kind="function"><name>addParent</name></member>
+    <member refid="classendstone_1_1Permission_1a348d2b57302f02f80b82aaeb24f9ac12" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Permission_1aa70e4adb667c50ccf854b38646f7a242" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1PermissionAttachment" kind="class"><name>endstone::PermissionAttachment</name>
     <member refid="classendstone_1_1PermissionAttachment_1a52d483439e4788f116bee29d674e25d3" kind="variable"><name>removed_</name></member>
@@ -1614,6 +1620,8 @@
     <member refid="classendstone_1_1PermissionAttachment_1a3a61d225f54d78fcc966d7039ee66e2b" kind="function"><name>unsetPermission</name></member>
     <member refid="classendstone_1_1PermissionAttachment_1a39c77ec1d990b62e17b1751c711a5c41" kind="function"><name>unsetPermission</name></member>
     <member refid="classendstone_1_1PermissionAttachment_1ae05dac79b46d01cbb836267045cac38e" kind="function"><name>remove</name></member>
+    <member refid="classendstone_1_1PermissionAttachment_1adf5e99ba029f9fbae14238abd7a326c2" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1PermissionAttachment_1abbc353adff3cfebc0378e89f89021d0d" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1PermissionAttachmentInfo" kind="class"><name>endstone::PermissionAttachmentInfo</name>
     <member refid="classendstone_1_1PermissionAttachmentInfo_1a63d52a4bb1ba7a5443ee32cb77f90bd4" kind="variable"><name>permissible_</name></member>
@@ -1948,6 +1956,8 @@
     <member refid="classendstone_1_1Plugin_1a3181846afa77e1801c009aa535b25ea0" kind="function"><name>getDataFolder</name></member>
     <member refid="classendstone_1_1Plugin_1ae552be9edf85435a6b70361de0f0c133" kind="function"><name>registerEvent</name></member>
     <member refid="classendstone_1_1Plugin_1a5a480b1117f2d8459e4923e1808f1239" kind="function"><name>registerEvent</name></member>
+    <member refid="classendstone_1_1Plugin_1a30fb76c75e481cdce8934bb7ef574f80" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Plugin_1aabf8a2e71c0fafb4ae7267a872a57ca5" kind="function"><name>isInstanceOf</name></member>
     <member refid="classendstone_1_1Plugin_1aaadd57e597b76aae651de39c005b2a37" kind="function"><name>setEnabled</name></member>
   </compound>
   <compound refid="classendstone_1_1PluginCommand" kind="class"><name>endstone::PluginCommand</name>
@@ -1958,7 +1968,8 @@
     <member refid="classendstone_1_1PluginCommand_1a8e18018f5602d53c0e07cec93d334bc2" kind="function"><name>setExecutor</name></member>
     <member refid="classendstone_1_1PluginCommand_1a555a83596463f0b58e8f1895f16c34d7" kind="function"><name>getExecutor</name></member>
     <member refid="classendstone_1_1PluginCommand_1add0725f21a61af19855c2ae43f52a172" kind="function"><name>getPlugin</name></member>
-    <member refid="classendstone_1_1PluginCommand_1a8d5cd569a483b56fc16e95757384a531" kind="function"><name>asPluginCommand</name></member>
+    <member refid="classendstone_1_1PluginCommand_1a31a64a25c1ae34ec6a7a94b4875df455" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1PluginCommand_1add69767a77da2d3b69893dfba7c4791b" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1PluginDescription" kind="class"><name>endstone::PluginDescription</name>
     <member refid="classendstone_1_1PluginDescription_1aacb04a904088262c76bc1a413d041c56" kind="variable"><name>name_</name></member>
@@ -2177,6 +2188,8 @@
     <member refid="classendstone_1_1Scoreboard_1a4fccb1898db7abf83738d9c2ffce27ba" kind="function"><name>resetScores</name></member>
     <member refid="classendstone_1_1Scoreboard_1a22601ed4eb51f01df4d0548a0c4f872a" kind="function"><name>getEntries</name></member>
     <member refid="classendstone_1_1Scoreboard_1ab2486b647e947f8f0a87350fda36a786" kind="function"><name>clearSlot</name></member>
+    <member refid="classendstone_1_1Scoreboard_1ad39be038a52c72c6404d2b0ae24d709a" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Scoreboard_1a2a32d2d9b5f62950906d0994d6459685" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1ScriptMessageEvent" kind="class"><name>endstone::ScriptMessageEvent</name>
     <member refid="classendstone_1_1ScriptMessageEvent_1a58317ac21e5a652d21cc76f29e8fd689" kind="variable"><name>message_id_</name></member>
@@ -2998,7 +3011,6 @@
   <compound refid="crossbow__meta_8h" kind="file"><name>crossbow_meta.h</name>
   </compound>
   <compound refid="item__meta_8h" kind="file"><name>item_meta.h</name>
-    <member refid="item__meta_8h_1a7c2989b6ef2b0f3dc96626220c05596d" kind="define"><name>ENDSTONE_ITEM_META_TYPE</name></member>
   </compound>
   <compound refid="map__meta_8h" kind="file"><name>map_meta.h</name>
   </compound>
