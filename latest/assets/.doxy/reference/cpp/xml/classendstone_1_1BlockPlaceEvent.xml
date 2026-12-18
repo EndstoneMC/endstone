@@ -5,12 +5,12 @@
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; BlockEvent &gt;</basecompoundref>
     <includes refid="block__place__event_8h" local="no">endstone/event/block/block_place_event.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1BlockPlaceEvent_1a29a33811f1ec15e6f46c973a09401cce" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classendstone_1_1BlockPlaceEvent_1a21410a77c2aebde3e7f5f139ce247c34" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &gt;</type>
-        <definition>NotNull&lt;BlockState&gt; endstone::BlockPlaceEvent::placed_block_</definition>
+        <definition>NotNull&lt;BlockState&gt; endstone::BlockPlaceEvent::replaced_state_</definition>
         <argsstring></argsstring>
-        <name>placed_block_</name>
-        <qualifiedname>endstone::BlockPlaceEvent::placed_block_</qualifiedname>
+        <name>replaced_state_</name>
+        <qualifiedname>endstone::BlockPlaceEvent::replaced_state_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -66,19 +66,19 @@
         </inbodydescription>
         <location file="include/endstone/event/block/block_place_event.h" line="35" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockPlaceEvent_1a10f86dfbd569efa7fd453e7dc9dbc0af" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1BlockPlaceEvent_1a9f4b8f4112506480c868bad44d109f74" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::BlockPlaceEvent::BlockPlaceEvent</definition>
-        <argsstring>(const NotNull&lt; BlockState &gt; &amp;placed_block, const NotNull&lt; Block &gt; &amp;replaced_block, const NotNull&lt; Block &gt; &amp;placed_against, const NotNull&lt; Player &gt; &amp;player)</argsstring>
+        <argsstring>(const NotNull&lt; Block &gt; &amp;placed_block, const NotNull&lt; BlockState &gt; &amp;replaced_state, const NotNull&lt; Block &gt; &amp;placed_against, const NotNull&lt; Player &gt; &amp;player)</argsstring>
         <name>BlockPlaceEvent</name>
         <qualifiedname>endstone::BlockPlaceEvent::BlockPlaceEvent</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &amp;</type>
           <declname>placed_block</declname>
         </param>
         <param>
-          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &amp;</type>
-          <declname>replaced_block</declname>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &gt; &amp;</type>
+          <declname>replaced_state</declname>
         </param>
         <param>
           <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &amp;</type>
@@ -128,17 +128,17 @@
         </inbodydescription>
         <location file="include/endstone/event/block/block_place_event.h" line="48" column="20" bodyfile="include/endstone/event/block/block_place_event.h" bodystart="48" bodyend="48"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockPlaceEvent_1a25b1a408bd7dace0b9964fe3f5e8afba" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &gt; &amp;</type>
-        <definition>const NotNull&lt; BlockState &gt; &amp; endstone::BlockPlaceEvent::getBlockPlacedState</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockPlaceEvent_1a46b35646e2d44909bcc26d4e9097aaf4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &amp;</type>
+        <definition>const NotNull&lt; Block &gt; &amp; endstone::BlockPlaceEvent::getBlockPlaced</definition>
         <argsstring>() const</argsstring>
-        <name>getBlockPlacedState</name>
-        <qualifiedname>endstone::BlockPlaceEvent::getBlockPlacedState</qualifiedname>
+        <name>getBlockPlaced</name>
+        <qualifiedname>endstone::BlockPlaceEvent::getBlockPlaced</qualifiedname>
         <briefdescription>
-<para>Gets the <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> for the block which was placed. </para>
+<para>Gets the block placed. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> for the block which was placed. </para>
+<para><simplesect kind="return"><para>The <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> that was placed </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -146,17 +146,17 @@
         </inbodydescription>
         <location file="include/endstone/event/block/block_place_event.h" line="55" column="20" bodyfile="include/endstone/event/block/block_place_event.h" bodystart="55" bodyend="55"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockPlaceEvent_1a2509e673a57f03a6fd4bd2d25ab0802b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &amp;</type>
-        <definition>const NotNull&lt; Block &gt; &amp; endstone::BlockPlaceEvent::getBlockReplaced</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockPlaceEvent_1a5f1cf0fae77cffe186117c984606b911" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &gt; &amp;</type>
+        <definition>const NotNull&lt; BlockState &gt; &amp; endstone::BlockPlaceEvent::getBlockReplacedState</definition>
         <argsstring>() const</argsstring>
-        <name>getBlockReplaced</name>
-        <qualifiedname>endstone::BlockPlaceEvent::getBlockReplaced</qualifiedname>
+        <name>getBlockReplacedState</name>
+        <qualifiedname>endstone::BlockPlaceEvent::getBlockReplacedState</qualifiedname>
         <briefdescription>
-<para>Gets the block which was replaced. </para>
+<para>Gets the <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> for the block which was replaced. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> which was replaced. </para>
+<para><simplesect kind="return"><para>The <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> for the block which was replaced. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -256,11 +256,11 @@
         <link refid="classendstone_1_1NotNull"/>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/block/block_place_event.h" line="33" column="1" bodyfile="include/endstone/event/block/block_place_event.h" bodystart="33" bodyend="77"/>
+    <location file="include/endstone/event/block/block_place_event.h" line="33" column="1" bodyfile="include/endstone/event/block/block_place_event.h" bodystart="33" bodyend="76"/>
     <listofallmembers>
       <member refid="classendstone_1_1BlockEvent_1a2d7d59fd58b79e945c604a2db25f1ef2" prot="protected" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>block_</name></member>
       <member refid="classendstone_1_1BlockEvent_1a969b16b4036cfebd9b2c09e014dba8bd" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>BlockEvent</name></member>
-      <member refid="classendstone_1_1BlockPlaceEvent_1a10f86dfbd569efa7fd453e7dc9dbc0af" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>BlockPlaceEvent</name></member>
+      <member refid="classendstone_1_1BlockPlaceEvent_1a9f4b8f4112506480c868bad44d109f74" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>BlockPlaceEvent</name></member>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::BlockPlaceEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1BlockPlaceEvent_1a846257ca82a9d7256f551ee36cfaae75" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>Event</name></member>
@@ -268,8 +268,8 @@
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1BlockEvent_1a0a96c0b3103a80ca27eaf1e0ba5d1148" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getBlock</name></member>
       <member refid="classendstone_1_1BlockPlaceEvent_1a47066ec4bf7efa70a0503b4b135a3dfb" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getBlockAgainst</name></member>
-      <member refid="classendstone_1_1BlockPlaceEvent_1a25b1a408bd7dace0b9964fe3f5e8afba" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getBlockPlacedState</name></member>
-      <member refid="classendstone_1_1BlockPlaceEvent_1a2509e673a57f03a6fd4bd2d25ab0802b" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getBlockReplaced</name></member>
+      <member refid="classendstone_1_1BlockPlaceEvent_1a46b35646e2d44909bcc26d4e9097aaf4" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getBlockPlaced</name></member>
+      <member refid="classendstone_1_1BlockPlaceEvent_1a5f1cf0fae77cffe186117c984606b911" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getBlockReplacedState</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1BlockPlaceEvent_1af3d2b9baa690bbaca9f8737a3a2d4f40" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>isAsynchronous</name></member>
@@ -277,8 +277,8 @@
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1BlockPlaceEvent_1ae1caf64c132ac6f69a8558c879df0dfa" prot="private" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>placed_against_</name></member>
-      <member refid="classendstone_1_1BlockPlaceEvent_1a29a33811f1ec15e6f46c973a09401cce" prot="private" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>placed_block_</name></member>
       <member refid="classendstone_1_1BlockPlaceEvent_1a50eb716dbce47ab81f75e69f8a297dd1" prot="private" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>player_</name></member>
+      <member refid="classendstone_1_1BlockPlaceEvent_1a21410a77c2aebde3e7f5f139ce247c34" prot="private" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>replaced_state_</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::BlockPlaceEvent</scope><name>setCancelled</name></member>
       <member refid="classendstone_1_1BlockPlaceEvent_1ab1bb2ece0d15adb5704b90587d971bed" prot="public" virt="non-virtual"><scope>endstone::BlockPlaceEvent</scope><name>~BlockPlaceEvent</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::BlockPlaceEvent</scope><name>~Event</name></member>
