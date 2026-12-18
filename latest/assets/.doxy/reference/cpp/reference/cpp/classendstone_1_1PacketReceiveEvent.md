@@ -331,7 +331,7 @@ inline const Nullable < Player > & endstone::PacketReceiveEvent::getPlayer () co
 
 **Note:**
 
-This may return nullptr if the packet is sent before the player completes the login process.
+This may return an empty handle if the packet is sent before the player completes the login process.
 
 
 

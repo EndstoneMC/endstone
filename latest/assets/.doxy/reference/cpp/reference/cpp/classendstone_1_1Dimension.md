@@ -487,7 +487,7 @@ virtual Nullable < Actor > endstone::Dimension::spawnActor (
 
 **Returns:**
 
-Resulting [**Actor**](classendstone_1_1Actor.md) of this method 
+Resulting [**Actor**](classendstone_1_1Actor.md) of this method, or an empty handle if it could not be spawned 
 
 
 

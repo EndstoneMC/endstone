@@ -628,8 +628,6 @@
         <link refid="map__view_8h_source"/>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="76" relation="include">

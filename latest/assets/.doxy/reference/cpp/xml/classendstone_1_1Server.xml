@@ -442,7 +442,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a player object if one was found, null otherwise </para>
+<simplesect kind="return"><para>a player object if one was found, an empty handle otherwise </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -509,7 +509,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>a player object if one was found, null otherwise </para>
+<simplesect kind="return"><para>a player object if one was found, an empty handle otherwise </para>
 </simplesect>
 </para>
         </detaileddescription>

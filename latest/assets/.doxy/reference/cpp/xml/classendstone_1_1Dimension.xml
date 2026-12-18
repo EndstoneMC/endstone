@@ -418,7 +418,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Resulting <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> of this method </para>
+<simplesect kind="return"><para>Resulting <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> of this method, or an empty handle if it could not be spawned </para>
 </simplesect>
 </para>
         </detaileddescription>

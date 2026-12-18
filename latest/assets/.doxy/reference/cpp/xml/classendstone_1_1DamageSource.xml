@@ -47,7 +47,7 @@
         </briefdescription>
         <detaileddescription>
 <para>Not to be confused with <ref refid="classendstone_1_1DamageSource_1aaffa76098f44b6d00d74775316c05139" kindref="member">DamageSource::getDamagingActor()</ref>, the returned actor is the actor to which the damage is ultimately attributed if the receiver is killed. If, for example, the receiver was damaged by a projectile, the shooter/thrower would be returned.</para>
-<para><simplesect kind="return"><para>an <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> or null </para>
+<para><simplesect kind="return"><para>an <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref>, or an empty handle </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -66,7 +66,7 @@
         </briefdescription>
         <detaileddescription>
 <para>Not to be confused with <ref refid="classendstone_1_1DamageSource_1a4db47c0262336513f37cb47c7bac0b73" kindref="member">DamageSource::getActor()</ref>, the returned actor is the actor that actually inflicted the damage. If, for example, the receiver was damaged by a projectile, the projectile would be returned.</para>
-<para><simplesect kind="return"><para>an <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> or null </para>
+<para><simplesect kind="return"><para>an <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref>, or an empty handle </para>
 </simplesect>
 </para>
         </detaileddescription>

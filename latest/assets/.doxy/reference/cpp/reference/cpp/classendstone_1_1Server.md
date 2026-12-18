@@ -1071,7 +1071,7 @@ virtual Nullable < Player > endstone::Server::getPlayer (
 
 **Returns:**
 
-a player object if one was found, null otherwise 
+a player object if one was found, an empty handle otherwise 
 
 
 
@@ -1105,7 +1105,7 @@ virtual Nullable < Player > endstone::Server::getPlayer (
 
 **Returns:**
 
-a player object if one was found, null otherwise 
+a player object if one was found, an empty handle otherwise 
 
 
 
