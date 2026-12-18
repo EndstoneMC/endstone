@@ -2696,6 +2696,10 @@
     <member refid="namespaceendstone_1ab928244d263b8e474e899210bfcc5ad0" kind="function"><name>operator&lt;=&gt;</name></member>
     <member refid="namespaceendstone_1ab0ac87ac2347944a92f4da1bddb07f3b" kind="function"><name>operator==</name></member>
     <member refid="namespaceendstone_1a8126ea4d482fefedc712a20b3dff3006" kind="function"><name>operator&lt;=&gt;</name></member>
+    <member refid="namespaceendstone_1a80f0bc870cc83b45f1d0b02281ffee59" kind="function"><name>operator==</name></member>
+    <member refid="namespaceendstone_1a236d6fcf4546fc8288f94c6f43e020f2" kind="function"><name>operator&lt;=&gt;</name></member>
+    <member refid="namespaceendstone_1a66871bf23bb453c5cb0f0f95dd3c7d66" kind="function"><name>operator==</name></member>
+    <member refid="namespaceendstone_1ae854211ef67da32fe07c8407e4e90510" kind="function"><name>operator&lt;=&gt;</name></member>
     <member refid="namespaceendstone_1ad7d0fbae7e1dd31cae1c84965a2f65a8" kind="function"><name>operator==</name></member>
     <member refid="namespaceendstone_1ac40f4f96efb610d56f90c6541fc8b400" kind="function"><name>operator&lt;</name></member>
     <member refid="namespaceendstone_1a96fb3e11970608db1df12feb7a3a829e" kind="function"><name>operator!=</name></member>

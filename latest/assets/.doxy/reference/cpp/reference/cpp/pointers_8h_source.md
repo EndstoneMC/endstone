@@ -277,6 +277,30 @@ std::strong_ordering operator<=>(const Nullable<T> &lhs, const std::shared_ptr<U
 {
     return lhs.get() <=> rhs;
 }
+
+template <class T, class U>
+bool operator==(const NotNull<T> &lhs, const U *rhs) noexcept
+{
+    return lhs.get().get() == rhs;
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const NotNull<T> &lhs, const U *rhs) noexcept
+{
+    return lhs.get().get() <=> rhs;
+}
+
+template <class T, class U>
+bool operator==(const Nullable<T> &lhs, const U *rhs) noexcept
+{
+    return lhs.get().get() == rhs;
+}
+
+template <class T, class U>
+std::strong_ordering operator<=>(const Nullable<T> &lhs, const U *rhs) noexcept
+{
+    return lhs.get().get() <=> rhs;
+}
 }  // namespace endstone
 
 template <class T>

@@ -79,7 +79,7 @@ public:
     {
         auto &plugin_manager = detail::getServer().getPluginManager();
         const auto registered = plugin_manager.getPermission(name_);
-        if (!registered || &*registered != this) {
+        if (registered != this) {
             return;
         }
 

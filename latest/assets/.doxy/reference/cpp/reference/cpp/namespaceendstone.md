@@ -284,6 +284,8 @@ _Represents a button with text and an optional icon._
 |  std::strong\_ordering | [**operator&lt;=&gt;**](#function-operator) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const [**Nullable**](classendstone_1_1Nullable.md)&lt; U &gt; & rhs) noexcept<br> |
 |  std::strong\_ordering | [**operator&lt;=&gt;**](#function-operator) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const std::shared\_ptr&lt; U &gt; & rhs) noexcept<br> |
 |  std::strong\_ordering | [**operator&lt;=&gt;**](#function-operator) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & lhs, const std::shared\_ptr&lt; U &gt; & rhs) noexcept<br> |
+|  std::strong\_ordering | [**operator&lt;=&gt;**](#function-operator) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const U \* rhs) noexcept<br> |
+|  std::strong\_ordering | [**operator&lt;=&gt;**](#function-operator) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & lhs, const U \* rhs) noexcept<br> |
 |  bool | [**operator==**](#function-operator_5) (const [**ListTag**](classendstone_1_1ListTag.md) & a, const [**ListTag**](classendstone_1_1ListTag.md) & b) <br> |
 |  bool | [**operator==**](#function-operator_6) (const [**CompoundTag**](classendstone_1_1CompoundTag.md) & a, const [**CompoundTag**](classendstone_1_1CompoundTag.md) & b) <br> |
 |  bool | [**operator==**](#function-operator_7) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const [**NotNull**](classendstone_1_1NotNull.md)&lt; U &gt; & rhs) noexcept<br> |
@@ -291,9 +293,11 @@ _Represents a button with text and an optional icon._
 |  bool | [**operator==**](#function-operator_9) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const [**Nullable**](classendstone_1_1Nullable.md)&lt; U &gt; & rhs) noexcept<br> |
 |  bool | [**operator==**](#function-operator_10) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const std::shared\_ptr&lt; U &gt; & rhs) noexcept<br> |
 |  bool | [**operator==**](#function-operator_11) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & lhs, const std::shared\_ptr&lt; U &gt; & rhs) noexcept<br> |
-|  bool | [**operator==**](#function-operator_12) ([**UUID**](classendstone_1_1UUID.md) const & lhs, [**UUID**](classendstone_1_1UUID.md) const & rhs) noexcept<br> |
-|  bool | [**operator&gt;**](#function-operator_13) ([**UUID**](classendstone_1_1UUID.md) const & lhs, [**UUID**](classendstone_1_1UUID.md) const & rhs) noexcept<br> |
-|  bool | [**operator&gt;=**](#function-operator_14) ([**UUID**](classendstone_1_1UUID.md) const & lhs, [**UUID**](classendstone_1_1UUID.md) const & rhs) noexcept<br> |
+|  bool | [**operator==**](#function-operator_12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & lhs, const U \* rhs) noexcept<br> |
+|  bool | [**operator==**](#function-operator_13) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & lhs, const U \* rhs) noexcept<br> |
+|  bool | [**operator==**](#function-operator_14) ([**UUID**](classendstone_1_1UUID.md) const & lhs, [**UUID**](classendstone_1_1UUID.md) const & rhs) noexcept<br> |
+|  bool | [**operator&gt;**](#function-operator_15) ([**UUID**](classendstone_1_1UUID.md) const & lhs, [**UUID**](classendstone_1_1UUID.md) const & rhs) noexcept<br> |
+|  bool | [**operator&gt;=**](#function-operator_16) ([**UUID**](classendstone_1_1UUID.md) const & lhs, [**UUID**](classendstone_1_1UUID.md) const & rhs) noexcept<br> |
 |   | [**overloaded**](#function-overloaded) (Func...) <br>_Deduction guide._  |
 |  void | [**swap**](#function-swap) ([**UUID**](classendstone_1_1UUID.md) & lhs, [**UUID**](classendstone_1_1UUID.md) & rhs) noexcept<br> |
 
@@ -1075,6 +1079,40 @@ std::strong_ordering endstone::operator<=> (
 
 
 
+### function operator&lt;=&gt; 
+
+```C++
+template<class T, class U>
+std::strong_ordering endstone::operator<=> (
+    const NotNull < T > & lhs,
+    const U * rhs
+) noexcept
+```
+
+
+
+
+<hr>
+
+
+
+### function operator&lt;=&gt; 
+
+```C++
+template<class T, class U>
+std::strong_ordering endstone::operator<=> (
+    const Nullable < T > & lhs,
+    const U * rhs
+) noexcept
+```
+
+
+
+
+<hr>
+
+
+
 ### function operator== 
 
 ```C++
@@ -1182,6 +1220,40 @@ template<class T, class U>
 bool endstone::operator== (
     const Nullable < T > & lhs,
     const std::shared_ptr< U > & rhs
+) noexcept
+```
+
+
+
+
+<hr>
+
+
+
+### function operator== 
+
+```C++
+template<class T, class U>
+bool endstone::operator== (
+    const NotNull < T > & lhs,
+    const U * rhs
+) noexcept
+```
+
+
+
+
+<hr>
+
+
+
+### function operator== 
+
+```C++
+template<class T, class U>
+bool endstone::operator== (
+    const Nullable < T > & lhs,
+    const U * rhs
 ) noexcept
 ```
 
