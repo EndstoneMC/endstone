@@ -78,7 +78,7 @@ Inherits the following classes: [endstone::Command](classendstone_1_1Command.md)
 | virtual bool | [**execute**](#function-execute) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, const std::vector&lt; std::string &gt; & args) override const<br> |
 | virtual [**CommandExecutor**](classendstone_1_1CommandExecutor.md) & | [**getExecutor**](#function-getexecutor) () const<br> |
 |  [**Plugin**](classendstone_1_1Plugin.md) & | [**getPlugin**](#function-getplugin) () const<br> |
-| virtual void | [**setExecutor**](#function-setexecutor) (std::shared\_ptr&lt; [**CommandExecutor**](classendstone_1_1CommandExecutor.md) &gt; executor) <br> |
+| virtual void | [**setExecutor**](#function-setexecutor) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**CommandExecutor**](classendstone_1_1CommandExecutor.md) &gt; & executor) <br> |
 
 
 ## Public Functions inherited from endstone::Command
@@ -294,7 +294,7 @@ Gets the owner of this [**PluginCommand**](classendstone_1_1PluginCommand.md)
 
 ```C++
 inline virtual void endstone::PluginCommand::setExecutor (
-    std::shared_ptr< CommandExecutor > executor
+    const Nullable < CommandExecutor > & executor
 ) 
 ```
 

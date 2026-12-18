@@ -547,11 +547,11 @@
     <member refid="classendstone_1_1CommandMap_1a4ebefdf37ff6f59a731c03217fe4bb9c" kind="function"><name>CommandMap</name></member>
     <member refid="classendstone_1_1CommandMap_1a71900d4f6d83ea0a21f9b2dbddcae322" kind="function"><name>operator=</name></member>
     <member refid="classendstone_1_1CommandMap_1abc727aa73950b67e85315d0fa0317c9d" kind="function"><name>~CommandMap</name></member>
-    <member refid="classendstone_1_1CommandMap_1a5b3beafddf2091946afee009ae1cf5de" kind="function"><name>registerCommand</name></member>
+    <member refid="classendstone_1_1CommandMap_1a2d9648c86a90b7e28064bad5f502c0e1" kind="function"><name>registerCommand</name></member>
     <member refid="classendstone_1_1CommandMap_1abc7669756aaee8f97d466d76709077e4" kind="function"><name>registerCommand</name></member>
     <member refid="classendstone_1_1CommandMap_1a4f06f0f67a32638079499c1b8bbc8dbc" kind="function"><name>dispatch</name></member>
     <member refid="classendstone_1_1CommandMap_1a668e38f90aad2458f33563f84d87c95a" kind="function"><name>clearCommands</name></member>
-    <member refid="classendstone_1_1CommandMap_1a8b44b32258c2a2d0dabfcc3618f1f383" kind="function"><name>getCommand</name></member>
+    <member refid="classendstone_1_1CommandMap_1a790bc333705be10e312917854c704b52" kind="function"><name>getCommand</name></member>
   </compound>
   <compound refid="classendstone_1_1CommandSender" kind="class"><name>endstone::CommandSender</name>
     <member refid="classendstone_1_1CommandSender_1a4f5be88d28d49e1c7424acd1c30fc893" kind="function"><name>asCommandSender</name></member>
@@ -1950,10 +1950,10 @@
   </compound>
   <compound refid="classendstone_1_1PluginCommand" kind="class"><name>endstone::PluginCommand</name>
     <member refid="classendstone_1_1PluginCommand_1a025ba1c09032b5fa58580e5819d18ff9" kind="variable"><name>owner_</name></member>
-    <member refid="classendstone_1_1PluginCommand_1a2ec629d4eb987db62409bce874a9d2f3" kind="variable"><name>executor_</name></member>
+    <member refid="classendstone_1_1PluginCommand_1aef5719f7abca6fe15fc12cbcda4d653f" kind="variable"><name>executor_</name></member>
     <member refid="classendstone_1_1PluginCommand_1aaceb3f61ac9023104cf66875c9407e2b" kind="function"><name>PluginCommand</name></member>
     <member refid="classendstone_1_1PluginCommand_1a376735d9dccfa3142004f92063808cdc" kind="function"><name>execute</name></member>
-    <member refid="classendstone_1_1PluginCommand_1a49cc0fd16a008de539a703fa63fd7ef4" kind="function"><name>setExecutor</name></member>
+    <member refid="classendstone_1_1PluginCommand_1a8e18018f5602d53c0e07cec93d334bc2" kind="function"><name>setExecutor</name></member>
     <member refid="classendstone_1_1PluginCommand_1a555a83596463f0b58e8f1895f16c34d7" kind="function"><name>getExecutor</name></member>
     <member refid="classendstone_1_1PluginCommand_1a7f812a8e80c3f2c9fc578b3a77513c9a" kind="function"><name>getPlugin</name></member>
     <member refid="classendstone_1_1PluginCommand_1a8d5cd569a483b56fc16e95757384a531" kind="function"><name>asPluginCommand</name></member>

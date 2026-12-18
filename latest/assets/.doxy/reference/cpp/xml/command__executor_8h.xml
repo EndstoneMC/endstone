@@ -65,6 +65,8 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="11">
         <label>endstone/command/command_sender.h</label>

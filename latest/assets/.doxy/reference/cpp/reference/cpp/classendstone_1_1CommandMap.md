@@ -57,10 +57,10 @@ _Represents a command map that manages all commands of the_ [_**Server**_](class
 |   | [**CommandMap**](#function-commandmap-33) (CommandMap &&) = default<br> |
 | virtual void | [**clearCommands**](#function-clearcommands) () = 0<br> |
 | virtual bool | [**dispatch**](#function-dispatch) ([**CommandSender**](classendstone_1_1CommandSender.md) & sender, std::string command\_line) const = 0<br>_Looks for the requested command and executes it if found._  |
-| virtual std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const = 0<br> |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Command**](classendstone_1_1Command.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const = 0<br> |
 |  CommandMap & | [**operator=**](#function-operator) (const CommandMap &) = delete<br> |
 |  CommandMap & | [**operator=**](#function-operator_1) (CommandMap &&) = default<br> |
-| virtual bool | [**registerCommand**](#function-registercommand-12) (std::shared\_ptr&lt; [**Command**](classendstone_1_1Command.md) &gt; command) = 0<br> |
+| virtual bool | [**registerCommand**](#function-registercommand-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Command**](classendstone_1_1Command.md) &gt; & command) = 0<br> |
 |  bool | [**registerCommand**](#function-registercommand-22) (Args &&... args) <br> |
 | virtual  | [**~CommandMap**](#function-commandmap) () = default<br> |
 
@@ -195,7 +195,7 @@ true if execution is successful, false otherwise
 ### function getCommand 
 
 ```C++
-virtual std::shared_ptr< Command > endstone::CommandMap::getCommand (
+virtual Nullable < Command > endstone::CommandMap::getCommand (
     std::string name
 ) const = 0
 ```
@@ -216,7 +216,7 @@ Gets the command registered to the specified name
 
 **Returns:**
 
-[**Command**](classendstone_1_1Command.md) with the specified name or nullptr if a command with that label doesn't exist 
+[**Command**](classendstone_1_1Command.md) with the specified name, or an empty handle if a command with that label doesn't exist 
 
 
 
@@ -262,7 +262,7 @@ CommandMap & endstone::CommandMap::operator= (
 
 ```C++
 virtual bool endstone::CommandMap::registerCommand (
-    std::shared_ptr< Command > command
+    const NotNull < Command > & command
 ) = 0
 ```
 
