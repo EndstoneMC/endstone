@@ -68,3 +68,15 @@ def test_highest_block_is_the_topmost_placed_block(env, server):
 def test_block_belongs_to_its_dimension(server):
     dimension = server.level.get_dimension("overworld")
     assert dimension.get_block_at(0, 0, 0).dimension.type == dimension.type
+
+
+def test_block_and_state_kept_after_the_block_is_removed_read_the_world(env, server):
+    env.set_block_type("minecraft:stone", (6, 2, 6))
+    x, y, z = env.world_block_location((6, 2, 6))
+    block = server.level.get_dimension("overworld").get_block_at(x, y, z)
+    state = block.capture_state()
+    env.set_block_type("minecraft:air", (6, 2, 6))
+    assert block.type == "minecraft:air"
+    assert state.type == "minecraft:stone"
+    assert state.block.type == "minecraft:air"
+    assert (state.x, state.y, state.z) == (x, y, z)

@@ -49,8 +49,9 @@ public:
     static BlockFace toBlockFace(Direction::Type direction);
 
 private:
+    [[nodiscard]] BlockSource &getBlockSource() const;
+
     NotNull<EndstoneDimension> dimension_;
-    std::reference_wrapper<BlockSource> block_source_;
     BlockPos block_pos_;
 };
 }  // namespace endstone::core

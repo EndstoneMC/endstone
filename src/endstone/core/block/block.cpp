@@ -25,14 +25,13 @@ using endstone::core::EndstoneServer;
 
 namespace endstone::core {
 EndstoneBlock::EndstoneBlock(BlockSource &block_source, BlockPos block_pos)
-    : dimension_(block_source.getDimension().getEndstoneDimension().cast<EndstoneDimension>()),
-      block_source_(block_source), block_pos_(block_pos)
+    : dimension_(block_source.getDimension().getEndstoneDimension().cast<EndstoneDimension>()), block_pos_(block_pos)
 {
 }
 
 std::string EndstoneBlock::getType() const
 {
-    return std::string(block_source_.get().getBlock(block_pos_).getName().getStringView());
+    return std::string(getBlockSource().getBlock(block_pos_).getName().getStringView());
 }
 
 void EndstoneBlock::setType(std::string type)
@@ -60,11 +59,11 @@ void EndstoneBlock::setData(const NotNull<BlockData> &data, bool apply_physics)
 {
     const ::Block &block = data.cast<EndstoneBlockData>()->getHandle();
     if (apply_physics) {
-        block_source_.get().setBlock(block_pos_, block, BlockType::UPDATE_NEIGHBORS | BlockType::UPDATE_CLIENTS,
-                                     nullptr, nullptr);
+        getBlockSource().setBlock(block_pos_, block, BlockType::UPDATE_NEIGHBORS | BlockType::UPDATE_CLIENTS, nullptr,
+                                  nullptr);
     }
     else {
-        block_source_.get().setBlock(block_pos_, block, BlockType::UPDATE_CLIENTS, nullptr, nullptr);  // NETWORK
+        getBlockSource().setBlock(block_pos_, block, BlockType::UPDATE_CLIENTS, nullptr, nullptr);  // NETWORK
     }
 }
 
@@ -119,6 +118,11 @@ std::unique_ptr<Block> EndstoneBlock::clone() const
     return std::make_unique<EndstoneBlock>(*this);
 }
 
+BlockSource &EndstoneBlock::getBlockSource() const
+{
+    return dimension_->getHandle().getBlockSourceFromMainChunkSource();
+}
+
 BlockPos EndstoneBlock::getPosition() const
 {
     return block_pos_;
@@ -126,7 +130,7 @@ BlockPos EndstoneBlock::getPosition() const
 
 ::Block &EndstoneBlock::getMinecraftBlock() const
 {
-    return const_cast<::Block &>(block_source_.get().getBlock(block_pos_));
+    return const_cast<::Block &>(getBlockSource().getBlock(block_pos_));
 }
 
 NotNull<EndstoneBlock> EndstoneBlock::at(BlockSource &block_source, BlockPos block_pos)

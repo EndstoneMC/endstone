@@ -26,15 +26,18 @@ EndstoneBlockState::EndstoneBlockState(const EndstoneBlock &block)
 }
 
 EndstoneBlockState::EndstoneBlockState(const NotNull<Dimension> &dimension, BlockPos block_pos, const ::Block &block)
-    : dimension_(dimension.cast<EndstoneDimension>()),
-      block_source_(dimension_->getHandle().getBlockSourceFromMainChunkSource()), block_pos_(block_pos),
-      block_(const_cast<::Block *>(&block))
+    : dimension_(dimension.cast<EndstoneDimension>()), block_pos_(block_pos), block_(const_cast<::Block *>(&block))
 {
+}
+
+BlockSource &EndstoneBlockState::getBlockSource() const
+{
+    return dimension_->getHandle().getBlockSourceFromMainChunkSource();
 }
 
 NotNull<Block> EndstoneBlockState::getBlock() const
 {
-    return EndstoneBlock::at(block_source_, block_pos_);
+    return EndstoneBlock::at(getBlockSource(), block_pos_);
 }
 
 std::string EndstoneBlockState::getType() const

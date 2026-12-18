@@ -40,8 +40,9 @@ public:
     bool update(bool force, bool apply_physics) override;
 
 private:
+    [[nodiscard]] BlockSource &getBlockSource() const;
+
     NotNull<EndstoneDimension> dimension_;
-    BlockSource &block_source_;
     BlockPos block_pos_;
     ::Block *block_;
 };
