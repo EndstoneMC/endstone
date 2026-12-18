@@ -229,6 +229,8 @@ void init_plugin(py::module &m)
             "Registers the given event")
         .def("get_permission", &PluginManager::getPermission, py::arg("name"),
              "Gets a Permission from its fully qualified name.")
+        .def("add_permission", &PluginManager::addPermission, py::arg("perm"),
+             "Adds a Permission to this plugin manager.")
         .def("remove_permission", py::overload_cast<const NotNull<Permission> &>(&PluginManager::removePermission),
              py::arg("perm"), "Removes a Permission registration from this plugin manager by permission object.")
         .def("remove_permission", py::overload_cast<std::string>(&PluginManager::removePermission), py::arg("name"),

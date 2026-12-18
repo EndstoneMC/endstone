@@ -31,6 +31,8 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .finalize();
 
     py::class_<ItemType, py::smart_holder>(m, "ItemType", "Represents an item type.")
+        .def_property_readonly_static(
+            "AIR", [](const py::object &) { return ItemType::Air; }, "The identifier of the air item type.")
         .def_property_readonly("id", &ItemType::getId, "Return the identifier of this item type.")
         .def_property_readonly("translation_key", py::overload_cast<>(&ItemType::getTranslationKey, py::const_),
                                "Get the translation key, suitable for use in a translation component.")
@@ -61,6 +63,8 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def_property("damage", &ItemMeta::getDamage, &ItemMeta::setDamage, "Gets or sets the damage.")
         .def_property_readonly("has_enchants", &ItemMeta::hasEnchants, "Checks for the existence of any enchantments.")
         .def("has_enchant", &ItemMeta::hasEnchant, py::arg("id"), "Checks for existence of the specified enchantment.")
+        .def("has_conflicting_enchant", &ItemMeta::hasConflictingEnchant, py::arg("id"),
+             "Checks if the specified enchantment conflicts with any enchantments in this ItemMeta.")
         .def("get_enchant_level", &ItemMeta::getEnchantLevel, py::arg("id"),
              "Checks for the level of the specified enchantment.")
         .def_property_readonly("enchants", &ItemMeta::getEnchants, "Returns a copy the enchantments in this ItemMeta.")

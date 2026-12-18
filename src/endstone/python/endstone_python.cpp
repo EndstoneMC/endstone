@@ -261,6 +261,12 @@ void init_logger(py::module &m)
         .def("is_enabled_for", &Logger::isEnabledFor, py::arg("level"),
              "Check if the Logger instance is enabled for the given log Level.")
         .def(
+            "log",
+            [](const Logger &self, const Logger::Level level, const std::string_view message) {
+                self.log(level, message);
+            },
+            py::arg("level"), py::arg("message"), "Log a message at the given level.")
+        .def(
             "trace", [](const Logger &self, const std::string_view message) { self.log(Logger::Trace, message); },
             py::arg("message"), "Log a message at the TRACE level.")
         .def(
@@ -305,6 +311,8 @@ void init_server(py::class_<Server> &server)
         .def_property_readonly("command_sender", &Server::getCommandSender, "Gets a CommandSender for this server.")
         .def("dispatch_command", &Server::dispatchCommand, py::arg("sender"), py::arg("command_line"),
              "Dispatches a command on this server, and executes it if found.")
+        .def_property_readonly("is_primary_thread", &Server::isPrimaryThread,
+                               "Checks the current thread against the expected primary server thread.")
         .def_property_readonly("scheduler", &Server::getScheduler, py::return_value_policy::reference,
                                "Gets the scheduler for managing scheduled events.")
         .def_property_readonly("service_manager", &Server::getServiceManager, py::return_value_policy::reference,

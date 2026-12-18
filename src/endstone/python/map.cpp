@@ -85,6 +85,8 @@ void init_map(py::module_ &m)
         .def("set_pixel_color", &MapCanvas::setPixelColor, py::arg("x"), py::arg("y"), py::arg("color"),
              "Draw a pixel to the canvas.")
         .def("get_pixel_color", &MapCanvas::getPixelColor, py::arg("x"), py::arg("y"), "Get a pixel from the canvas.")
+        .def("get_base_pixel_color", &MapCanvas::getBasePixelColor, py::arg("x"), py::arg("y"),
+             "Get a pixel from the layers below this canvas.")
         .def("set_pixel", &MapCanvas::setPixel, py::arg("x"), py::arg("y"), py::arg("color"),
              "Draw a pixel to the canvas.")
         .def("get_pixel", &MapCanvas::getPixel, py::arg("x"), py::arg("y"), "Get a pixel from the canvas.")
@@ -94,6 +96,8 @@ void init_map(py::module_ &m)
     py::class_<MapRenderer, PyMapRenderer, py::smart_holder>(m, "MapRenderer", "Represents a renderer for a map.")
         .def(py::init<bool>(), py::arg("is_contextual") = false,
              "Initialize the map renderer base with the given contextual status.")
+        .def_property_readonly("is_contextual", &MapRenderer::isContextual,
+                               "Whether this renderer is contextual, with different canvases for different players.")
         .def("initialize", &MapRenderer::initialize, py::arg("view"), "Initialize this MapRenderer for the given map.")
         .def("render", &MapRenderer::render, py::arg("view"), py::arg("canvas"), py::arg("player"),
              "Render to the given map.");

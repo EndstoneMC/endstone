@@ -42,7 +42,10 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
     auto block_state = py::class_<BlockState, py::smart_holder>(
         m, "BlockState", "Represents a captured state of a block, which will not update automatically.");
 
-    block_type.def_property_readonly("id", &BlockType::getId, "Return the identifier of this block type.")
+    block_type
+        .def_property_readonly_static(
+            "AIR", [](const py::object &) { return BlockType::Air; }, "The identifier of the air block type.")
+        .def_property_readonly("id", &BlockType::getId, "Return the identifier of this block type.")
         .def_property_readonly("translation_key", &BlockType::getTranslationKey,
                                "Get the translation key, suitable for use in a translation component.")
         .def_property_readonly("has_item_type", &BlockType::hasItemType,
