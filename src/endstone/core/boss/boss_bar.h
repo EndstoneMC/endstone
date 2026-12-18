@@ -18,6 +18,7 @@
 #include <string>
 #include <unordered_set>
 #include <utility>
+#include <vector>
 
 #include "bedrock/network/packet/boss_event_packet.h"
 #include "bedrock/world/actor/actor_runtime_id.h"
@@ -32,7 +33,10 @@ public:
     EndstoneBossBar(std::string title, BarColor color, BarStyle style, const std::vector<BarFlag> &flags = {});
     EndstoneBossBar(const EndstoneBossBar &) = delete;
     EndstoneBossBar &operator=(const EndstoneBossBar &) = delete;
-    ~EndstoneBossBar() override;
+    ~EndstoneBossBar() override = default;
+
+    static NotNull<EndstoneBossBar> create(std::string title, BarColor color, BarStyle style,
+                                           const std::vector<BarFlag> &flags = {});
 
     [[nodiscard]] std::string getTitle() const override;
     void setTitle(std::string title) override;

@@ -922,13 +922,13 @@ std::chrono::system_clock::time_point EndstoneServer::getStartTime()
 
 NotNull<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color, BarStyle style) const
 {
-    return std::make_shared<EndstoneBossBar>(std::move(title), color, style);
+    return EndstoneBossBar::create(std::move(title), color, style);
 }
 
 NotNull<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color, BarStyle style,
                                                std::vector<BarFlag> flags) const
 {
-    return std::make_shared<EndstoneBossBar>(std::move(title), color, style, flags);
+    return EndstoneBossBar::create(std::move(title), color, style, flags);
 }
 
 NotNull<BlockData> EndstoneServer::createBlockData(std::string type) const

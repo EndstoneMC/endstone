@@ -18,7 +18,6 @@
 #include <memory>
 #include <mutex>
 #include <optional>
-#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -38,10 +37,9 @@
 namespace endstone::core {
 
 namespace {
-// TODO(v0.12): drop once createBossBar returns a shared_ptr and the server can track bars by weak_ptr.
 struct BossBarRegistry {
     std::mutex mutex;
-    std::unordered_set<EndstoneBossBar *> bars;
+    std::vector<WeakReference<EndstoneBossBar>> bars;
 };
 
 BossBarRegistry &getBossBarRegistry()
@@ -117,16 +115,17 @@ EndstoneBossBar::EndstoneBossBar(std::string title, BarColor color, BarStyle sty
     for (auto const &flag : flags) {
         flags_.set(std::to_underlying(flag));
     }
-    auto &registry = getBossBarRegistry();
-    std::lock_guard lock(registry.mutex);
-    registry.bars.insert(this);
 }
 
-EndstoneBossBar::~EndstoneBossBar()
+NotNull<EndstoneBossBar> EndstoneBossBar::create(std::string title, BarColor color, BarStyle style,
+                                                 const std::vector<BarFlag> &flags)
 {
+    const NotNull<EndstoneBossBar> bar = std::make_shared<EndstoneBossBar>(std::move(title), color, style, flags);
     auto &registry = getBossBarRegistry();
     std::lock_guard lock(registry.mutex);
-    registry.bars.erase(this);
+    std::erase_if(registry.bars, [](const auto &entry) { return entry.expired(); });
+    registry.bars.emplace_back(bar);
+    return bar;
 }
 
 std::string EndstoneBossBar::getTitle() const
@@ -263,8 +262,9 @@ void EndstoneBossBar::resend(Player &player, ActorUniqueID boss_id)
     {
         auto &registry = getBossBarRegistry();
         std::lock_guard lock(registry.mutex);
-        for (const auto *bar : registry.bars) {
-            if (bar->actor_id_ == boss_id && bar->visible_ && bar->players_.contains(uuid)) {
+        for (const auto &entry : registry.bars) {
+            const auto bar = entry.get();
+            if (bar && bar->actor_id_ == boss_id && bar->visible_ && bar->players_.contains(uuid)) {
                 state = {bar->actor_id_, bar->actor_runtime_id_, bar->title_, bar->progress_, bar->color_, bar->style_};
                 break;
             }
