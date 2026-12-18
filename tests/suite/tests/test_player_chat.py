@@ -37,3 +37,19 @@ async def test_cancelled_chat_is_not_broadcast(env, server, bot):
         await env.until(lambda: attempts)
         await env.idle(20)
     assert _broadcast_to_bot(bot) == []
+
+
+@pytest.mark.max_ticks(100)
+async def test_event_kept_past_its_handler_still_reads(env, server, bot):
+    kept = []
+
+    def keep(event):
+        kept.append(event)
+
+    with listen(PlayerChatEvent, keep):
+        bot.chat(MESSAGE)
+        await env.until(lambda: kept)
+        await env.idle(20)
+    assert kept[0].message == MESSAGE
+    assert kept[0].event_name == "PlayerChatEvent"
+    assert not kept[0].is_cancelled
