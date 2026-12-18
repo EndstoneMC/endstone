@@ -401,14 +401,14 @@ public:
      *
      * @return The inventory of the player, this also contains the armor slots.
      */
-    [[nodiscard]] virtual PlayerInventory &getInventory() const = 0;
+    [[nodiscard]] virtual NotNull<PlayerInventory> getInventory() const = 0;
 
     /**
      * @brief Get the player's EnderChest inventory
      *
      * @return The EnderChest of the player
      */
-    [[nodiscard]] virtual Inventory &getEnderChest() const = 0;
+    [[nodiscard]] virtual NotNull<Inventory> getEnderChest() const = 0;
 
     /**
      * @brief Gets this player's current GameMode

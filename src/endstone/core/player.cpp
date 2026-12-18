@@ -586,14 +586,14 @@ void EndstonePlayer::updateCommands() const
     getHandle().sendNetworkPacket(packet);
 }
 
-PlayerInventory &EndstonePlayer::getInventory() const
+NotNull<PlayerInventory> EndstonePlayer::getInventory() const
 {
-    return *inventory_;
+    return inventory_;
 }
 
-Inventory &EndstonePlayer::getEnderChest() const
+NotNull<Inventory> EndstonePlayer::getEnderChest() const
 {
-    return *ender_chest_;
+    return ender_chest_;
 }
 
 GameMode EndstonePlayer::getGameMode() const

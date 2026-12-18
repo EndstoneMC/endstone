@@ -128,7 +128,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def(py::self != py::self)
         .def("__str__", [](const ItemStack &self) { return std::format("{}", self); });
 
-    py::class_<Inventory>(m, "Inventory", "Interface to the various inventories.")
+    py::class_<Inventory, py::smart_holder>(m, "Inventory", "Interface to the various inventories.")
         .def_property_readonly("size", &Inventory::getSize, "Returns the size of the inventory")
         .def_property_readonly("max_stack_size", &Inventory::getMaxStackSize,
                                "Returns the maximum stack size for an ItemStack in this inventory.")
@@ -241,7 +241,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def("__contains__", py::overload_cast<const std::string &>(&Inventory::contains, py::const_),
              "Checks if the inventory contains any ItemStacks with the given ItemType.", py::arg("type"));
 
-    py::class_<PlayerInventory, Inventory>(
+    py::class_<PlayerInventory, Inventory, py::smart_holder>(
         m, "PlayerInventory",
         "Interface to the inventory of a Player, including the four armor slots and any extra slots.")
         .def_property("helmet", &PlayerInventory::getHelmet, &PlayerInventory::setHelmet,

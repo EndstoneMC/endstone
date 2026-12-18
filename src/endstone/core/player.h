@@ -134,8 +134,8 @@ public:
     [[nodiscard]] std::chrono::milliseconds getPing() const override;
     void updateCommands() const override;
 
-    [[nodiscard]] PlayerInventory &getInventory() const override;
-    [[nodiscard]] Inventory &getEnderChest() const override;
+    [[nodiscard]] NotNull<PlayerInventory> getInventory() const override;
+    [[nodiscard]] NotNull<Inventory> getEnderChest() const override;
     [[nodiscard]] GameMode getGameMode() const override;
     void setGameMode(GameMode mode) override;
     [[nodiscard]] std::string getLocale() const override;

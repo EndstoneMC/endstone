@@ -92,7 +92,7 @@ void EndstonePacketHandler::handle(MobEquipmentPacket &packet)
         return;
     }
     const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
-    const auto from_slot = endstone_player->getInventory().getHeldItemSlot();
+    const auto from_slot = endstone_player->getInventory()->getHeldItemSlot();
     const auto to_slot = packet.payload.selected_slot;
     if (from_slot == to_slot) {
         handle();
@@ -100,7 +100,7 @@ void EndstonePacketHandler::handle(MobEquipmentPacket &packet)
     }
     auto e = EndstoneEventFactory::call<PlayerItemHeldEvent>(endstone_player, from_slot, to_slot);
     if (e->isCancelled()) {
-        endstone_player->getInventory().setHeldItemSlot(from_slot);
+        endstone_player->getInventory()->setHeldItemSlot(from_slot);
         return;
     }
     handle();
@@ -208,7 +208,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     if (packet.getInput(PlayerAuthInputPacket::InputData::MissedSwing)) {
         auto e = EndstoneEventFactory::call<PlayerInteractEvent>(
             endstone_player, PlayerInteractEvent::Action::LeftClickAir,
-            endstone_player->getInventory().getItemInMainHand(), nullptr, BlockFace::South, std::nullopt);
+            endstone_player->getInventory()->getItemInMainHand(), nullptr, BlockFace::South, std::nullopt);
         if (e->isCancelled()) {
             packet.setInput(PlayerAuthInputPacket::InputData::MissedSwing, false);
         }
@@ -218,7 +218,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     for (auto it = actions.begin(); it != actions.end();) {
         const auto &action = *it;
         if (action.player_action_type == PlayerActionType::StartDestroyBlock) {
-            const auto item = endstone_player->getInventory().getItemInMainHand();
+            const auto item = endstone_player->getInventory()->getItemInMainHand();
             const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             auto e = EndstoneEventFactory::call<PlayerInteractEvent>(
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item, block,
