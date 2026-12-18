@@ -2743,7 +2743,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-endstone_event"><strong>ENDSTONE_EVENT</strong></a> (BlockGrowEvent) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1BlockState/"><strong>BlockState</strong></a> &amp;</td>
+<td style="text-align: right;">const <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1BlockState/"><strong>BlockState</strong></a> &gt; &amp;</td>
 <td style="text-align: left;"><a href="#function-getnewstate"><strong>getNewState</strong></a> () const<br><em>Gets the state of the block where it will form or spread to.</em></td>
 </tr>
 </tbody>
@@ -2820,7 +2820,7 @@ For latest updates join the chat on
 
 <h3 id="function-getnewstate">function getNewState<a class="headerlink" href="#function-getnewstate" title="Permanent link">&para;</a></h3>
 <p><em>Gets the state of the block where it will form or spread to.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">BlockState</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BlockGrowEvent</span><span class="o">::</span><span class="n">getNewState</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">BlockState</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BlockGrowEvent</span><span class="o">::</span><span class="n">getNewState</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>The block state for this events block </p>

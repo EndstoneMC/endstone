@@ -47,11 +47,11 @@ public:
 
     [[nodiscard]] const NotNull<Player> &getPlayer() const { return player_; }
 
-    [[nodiscard]] BlockState &getBlockPlacedState() const { return *placed_block_; }
+    [[nodiscard]] const NotNull<BlockState> &getBlockPlacedState() const { return placed_block_; }
 
-    [[nodiscard]] Block &getBlockReplaced() const { return *getBlock(); }
+    [[nodiscard]] const NotNull<Block> &getBlockReplaced() const { return getBlock(); }
 
-    [[nodiscard]] Block &getBlockAgainst() const { return *placed_against_; }
+    [[nodiscard]] const NotNull<Block> &getBlockAgainst() const { return placed_against_; }
 
 private:
     NotNull<BlockState> placed_block_;

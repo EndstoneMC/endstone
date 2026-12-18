@@ -40,7 +40,7 @@ public:
     {
     }
 
-    [[nodiscard]] BlockState &getNewState() const { return *new_state_; }
+    [[nodiscard]] const NotNull<BlockState> &getNewState() const { return new_state_; }
 
 private:
     NotNull<BlockState> new_state_;

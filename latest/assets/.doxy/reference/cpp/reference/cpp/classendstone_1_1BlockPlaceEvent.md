@@ -95,9 +95,9 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | ---: | :--- |
 |   | [**BlockPlaceEvent**](#function-blockplaceevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; & placed\_block, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & replaced\_block, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & placed\_against, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (BlockPlaceEvent) <br> |
-|  [**Block**](classendstone_1_1Block.md) & | [**getBlockAgainst**](#function-getblockagainst) () const<br>_Gets the block that this block was placed against._  |
-|  [**BlockState**](classendstone_1_1BlockState.md) & | [**getBlockPlacedState**](#function-getblockplacedstate) () const<br>_Gets the_ [_**BlockState**_](classendstone_1_1BlockState.md) _for the block which was placed._ |
-|  [**Block**](classendstone_1_1Block.md) & | [**getBlockReplaced**](#function-getblockreplaced) () const<br>_Gets the block which was replaced._  |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & | [**getBlockAgainst**](#function-getblockagainst) () const<br>_Gets the block that this block was placed against._  |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; & | [**getBlockPlacedState**](#function-getblockplacedstate) () const<br>_Gets the_ [_**BlockState**_](classendstone_1_1BlockState.md) _for the block which was placed._ |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & | [**getBlockReplaced**](#function-getblockreplaced) () const<br>_Gets the block which was replaced._  |
 |  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & | [**getPlayer**](#function-getplayer) () const<br>_Gets the player who placed the block involved in this event._  |
 |   | [**~BlockPlaceEvent**](#function-blockplaceevent) () override<br> |
 
@@ -252,7 +252,7 @@ endstone::BlockPlaceEvent::ENDSTONE_EVENT (
 
 _Gets the block that this block was placed against._ 
 ```C++
-inline Block & endstone::BlockPlaceEvent::getBlockAgainst () const
+inline const NotNull < Block > & endstone::BlockPlaceEvent::getBlockAgainst () const
 ```
 
 
@@ -277,7 +277,7 @@ inline Block & endstone::BlockPlaceEvent::getBlockAgainst () const
 
 _Gets the_ [_**BlockState**_](classendstone_1_1BlockState.md) _for the block which was placed._
 ```C++
-inline BlockState & endstone::BlockPlaceEvent::getBlockPlacedState () const
+inline const NotNull < BlockState > & endstone::BlockPlaceEvent::getBlockPlacedState () const
 ```
 
 
@@ -302,7 +302,7 @@ The [**BlockState**](classendstone_1_1BlockState.md) for the block which was pla
 
 _Gets the block which was replaced._ 
 ```C++
-inline Block & endstone::BlockPlaceEvent::getBlockReplaced () const
+inline const NotNull < Block > & endstone::BlockPlaceEvent::getBlockReplaced () const
 ```
 
 

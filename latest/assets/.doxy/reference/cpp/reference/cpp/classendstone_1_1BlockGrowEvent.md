@@ -96,7 +96,7 @@ Inherited by the following classes: [endstone::BlockFormEvent](classendstone_1_1
 | ---: | :--- |
 |   | [**BlockGrowEvent**](#function-blockgrowevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & block, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; & new\_state) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (BlockGrowEvent) <br> |
-|  [**BlockState**](classendstone_1_1BlockState.md) & | [**getNewState**](#function-getnewstate) () const<br>_Gets the state of the block where it will form or spread to._  |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; & | [**getNewState**](#function-getnewstate) () const<br>_Gets the state of the block where it will form or spread to._  |
 
 
 ## Public Functions inherited from endstone::Cancellable
@@ -247,7 +247,7 @@ endstone::BlockGrowEvent::ENDSTONE_EVENT (
 
 _Gets the state of the block where it will form or spread to._ 
 ```C++
-inline BlockState & endstone::BlockGrowEvent::getNewState () const
+inline const NotNull < BlockState > & endstone::BlockGrowEvent::getNewState () const
 ```
 
 

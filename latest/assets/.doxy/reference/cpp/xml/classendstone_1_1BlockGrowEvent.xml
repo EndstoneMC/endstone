@@ -61,9 +61,9 @@
         </inbodydescription>
         <location file="include/endstone/event/block/block_grow_event.h" line="33" column="14" bodyfile="include/endstone/event/block/block_grow_event.h" bodystart="33" bodyend="36"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockGrowEvent_1a41aec264692c13165c1935cbf4a6cf3b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &amp;</type>
-        <definition>BlockState &amp; endstone::BlockGrowEvent::getNewState</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockGrowEvent_1a9a01cbf262491f2c29aaca9dd3cde10d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockState" kindref="compound">BlockState</ref> &gt; &amp;</type>
+        <definition>const NotNull&lt; BlockState &gt; &amp; endstone::BlockGrowEvent::getNewState</definition>
         <argsstring>() const</argsstring>
         <name>getNewState</name>
         <qualifiedname>endstone::BlockGrowEvent::getNewState</qualifiedname>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_grow_event.h" line="43" column="17" bodyfile="include/endstone/event/block/block_grow_event.h" bodystart="43" bodyend="43"/>
+        <location file="include/endstone/event/block/block_grow_event.h" line="43" column="20" bodyfile="include/endstone/event/block/block_grow_event.h" bodystart="43" bodyend="43"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -171,7 +171,7 @@
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::BlockGrowEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1BlockEvent_1a0a96c0b3103a80ca27eaf1e0ba5d1148" prot="public" virt="non-virtual"><scope>endstone::BlockGrowEvent</scope><name>getBlock</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::BlockGrowEvent</scope><name>getEventName</name></member>
-      <member refid="classendstone_1_1BlockGrowEvent_1a41aec264692c13165c1935cbf4a6cf3b" prot="public" virt="non-virtual"><scope>endstone::BlockGrowEvent</scope><name>getNewState</name></member>
+      <member refid="classendstone_1_1BlockGrowEvent_1a9a01cbf262491f2c29aaca9dd3cde10d" prot="public" virt="non-virtual"><scope>endstone::BlockGrowEvent</scope><name>getNewState</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::BlockGrowEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::BlockGrowEvent</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1BlockGrowEvent_1ae30adf5d3b1e72d0355feef1ce9c5644" prot="private" virt="non-virtual"><scope>endstone::BlockGrowEvent</scope><name>new_state_</name></member>
