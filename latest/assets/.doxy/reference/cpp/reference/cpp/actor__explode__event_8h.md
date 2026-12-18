@@ -17,6 +17,7 @@
 * `#include "endstone/event/actor/actor_event.h"`
 * `#include "endstone/event/cancellable.h"`
 * `#include "endstone/level/location.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

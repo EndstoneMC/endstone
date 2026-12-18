@@ -5,9 +5,9 @@
     <basecompoundref refid="classendstone_1_1CommandSender" prot="public" virt="non-virtual">endstone::CommandSender</basecompoundref>
     <includes refid="block__command__sender_8h" local="no">endstone/command/block_command_sender.h</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1BlockCommandSender_1a4b8542ff30c04bccecba373dde32188b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
-        <definition>virtual std::unique_ptr&lt; Block &gt; endstone::BlockCommandSender::getBlock</definition>
+      <memberdef kind="function" id="classendstone_1_1BlockCommandSender_1abafe2cff94ad8ccfd834a1f727b0f728" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Block &gt; endstone::BlockCommandSender::getBlock</definition>
         <argsstring>() const =0</argsstring>
         <name>getBlock</name>
         <qualifiedname>endstone::BlockCommandSender::getBlock</qualifiedname>
@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/block_command_sender.h" line="34" column="30"/>
+        <location file="include/endstone/command/block_command_sender.h" line="35" column="22"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -87,7 +87,7 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/command/block_command_sender.h" line="27" column="1" bodyfile="include/endstone/command/block_command_sender.h" bodystart="27" bodyend="35"/>
+    <location file="include/endstone/command/block_command_sender.h" line="28" column="1" bodyfile="include/endstone/command/block_command_sender.h" bodystart="28" bodyend="36"/>
     <listofallmembers>
       <member refid="classendstone_1_1Permissible_1a849fc5c1e67a17c5b012ab5d94031ec1" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1Permissible_1a0b408f42fc8a1ab752422ff525b55d03" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>addAttachment</name></member>
@@ -96,7 +96,7 @@
       <member refid="classendstone_1_1CommandSender_1a4f5be88d28d49e1c7424acd1c30fc893" prot="public" virt="virtual"><scope>endstone::BlockCommandSender</scope><name>asCommandSender</name></member>
       <member refid="classendstone_1_1CommandSender_1a635ff0815f93ba402b40486e5b3a4fdb" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>asConsole</name></member>
       <member refid="classendstone_1_1CommandSender_1a13a510a2f1e21138d8dfa9f9c898e136" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>asPlayer</name></member>
-      <member refid="classendstone_1_1BlockCommandSender_1a4b8542ff30c04bccecba373dde32188b" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>getBlock</name></member>
+      <member refid="classendstone_1_1BlockCommandSender_1abafe2cff94ad8ccfd834a1f727b0f728" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>getBlock</name></member>
       <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1CommandSender_1acf20807a70561a571e20d4ee3791d69e" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>getName</name></member>
       <member refid="classendstone_1_1Permissible_1a6d78baa46215c951dc25cb5e55af085c" prot="public" virt="pure-virtual"><scope>endstone::BlockCommandSender</scope><name>getPermissionLevel</name></member>

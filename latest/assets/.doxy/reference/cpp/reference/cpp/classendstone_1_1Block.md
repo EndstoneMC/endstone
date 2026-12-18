@@ -52,14 +52,14 @@ _Represents a block._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-| virtual std::unique\_ptr&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; | [**captureState**](#function-capturestate) () const = 0<br>_Captures the current state of this block._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; | [**captureState**](#function-capturestate) () const = 0<br>_Captures the current state of this block._  |
 | virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**clone**](#function-clone) () const = 0<br>_Creates a copy of the current block._  |
-| virtual std::unique\_ptr&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**getData**](#function-getdata) () const = 0<br>_Gets the complete block data for this block._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**getData**](#function-getdata) () const = 0<br>_Gets the complete block data for this block._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const = 0<br>_Gets the dimension which contains this_ [_**Block**_](classendstone_1_1Block.md) _._ |
 | virtual [**Location**](classendstone_1_1Location.md) | [**getLocation**](#function-getlocation) () const = 0<br>_Gets the_ [_**Location**_](classendstone_1_1Location.md) _of the block._ |
-| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-13) (int offset\_x, int offset\_y, int offset\_z) = 0<br>_Gets the block at the given offsets._  |
-| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-23) ([**BlockFace**](namespaceendstone.md#enum-blockface) face) = 0<br>_Gets the block at the given face._  |
-| virtual std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-33) ([**BlockFace**](namespaceendstone.md#enum-blockface) face, int distance) = 0<br>_Gets the block at the given distance of the given face._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-13) (int offset\_x, int offset\_y, int offset\_z) = 0<br>_Gets the block at the given offsets._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-23) ([**BlockFace**](namespaceendstone.md#enum-blockface) face) = 0<br>_Gets the block at the given face._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-33) ([**BlockFace**](namespaceendstone.md#enum-blockface) face, int distance) = 0<br>_Gets the block at the given distance of the given face._  |
 | virtual std::string | [**getType**](#function-gettype) () const = 0<br>_Get the type of the block._  |
 | virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block._  |
 | virtual int | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block._  |
@@ -113,7 +113,7 @@ This is a live object, and only one [**Block**](classendstone_1_1Block.md) may e
 
 _Captures the current state of this block._ 
 ```C++
-virtual std::unique_ptr< BlockState > endstone::Block::captureState () const = 0
+virtual NotNull < BlockState > endstone::Block::captureState () const = 0
 ```
 
 
@@ -166,7 +166,7 @@ virtual std::unique_ptr< Block > endstone::Block::clone () const = 0
 
 _Gets the complete block data for this block._ 
 ```C++
-virtual std::unique_ptr< BlockData > endstone::Block::getData () const = 0
+virtual NotNull < BlockData > endstone::Block::getData () const = 0
 ```
 
 
@@ -241,7 +241,7 @@ virtual Location endstone::Block::getLocation () const = 0
 
 _Gets the block at the given offsets._ 
 ```C++
-virtual std::unique_ptr< Block > endstone::Block::getRelative (
+virtual NotNull < Block > endstone::Block::getRelative (
     int offset_x,
     int offset_y,
     int offset_z
@@ -279,7 +279,7 @@ virtual std::unique_ptr< Block > endstone::Block::getRelative (
 
 _Gets the block at the given face._ 
 ```C++
-virtual std::unique_ptr< Block > endstone::Block::getRelative (
+virtual NotNull < Block > endstone::Block::getRelative (
     BlockFace face
 ) = 0
 ```
@@ -316,7 +316,7 @@ This method is equal to getRelative(face, 1)
 
 _Gets the block at the given distance of the given face._ 
 ```C++
-virtual std::unique_ptr< Block > endstone::Block::getRelative (
+virtual NotNull < Block > endstone::Block::getRelative (
     BlockFace face,
     int distance
 ) = 0

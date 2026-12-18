@@ -71,7 +71,7 @@
     <member refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" kind="function"><name>getActor</name></member>
   </compound>
   <compound refid="classendstone_1_1ActorExplodeEvent" kind="class"><name>endstone::ActorExplodeEvent</name>
-    <member refid="classendstone_1_1ActorExplodeEvent_1a55d05709501506c77296d3a9ff8c74e1" kind="typedef"><name>BlockList</name></member>
+    <member refid="classendstone_1_1ActorExplodeEvent_1a99967432516c0918420eedb6cd5be2e3" kind="typedef"><name>BlockList</name></member>
     <member refid="classendstone_1_1ActorExplodeEvent_1a71dac852727c2b7fb8268622c43c0cc2" kind="variable"><name>location_</name></member>
     <member refid="classendstone_1_1ActorExplodeEvent_1ada001326b186e0574ce6b17be5dc4e07" kind="variable"><name>blocks_</name></member>
     <member refid="classendstone_1_1ActorExplodeEvent_1ad5810b7076032742ba61707b9964ee13" kind="function"><name>ENDSTONE_EVENT</name></member>
@@ -224,35 +224,35 @@
     <member refid="classendstone_1_1Block_1a990361ef55dd7f6c01bf463d0c4206ef" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1Block_1a14bfc4111312b3f9355f0d0f56205242" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1Block_1a2dc49fca3aceebd374fefa0c1744a9fd" kind="function"><name>setType</name></member>
-    <member refid="classendstone_1_1Block_1a5293fd07d6c423a5a7132944eec13282" kind="function"><name>getData</name></member>
+    <member refid="classendstone_1_1Block_1a1336cd5af537a282743ed8facdd52e2e" kind="function"><name>getData</name></member>
     <member refid="classendstone_1_1Block_1a6748189136ea7daf91f4eb02c8b9cbea" kind="function"><name>setData</name></member>
     <member refid="classendstone_1_1Block_1af96ad69e1b31b403559e95535a1619cc" kind="function"><name>setData</name></member>
-    <member refid="classendstone_1_1Block_1ade7ede2f68266c797efbb8b5a237304b" kind="function"><name>getRelative</name></member>
-    <member refid="classendstone_1_1Block_1ae60ad017cb35887e0cad09c2d76b354b" kind="function"><name>getRelative</name></member>
-    <member refid="classendstone_1_1Block_1a360bc161449ffdd18506c4775408af14" kind="function"><name>getRelative</name></member>
+    <member refid="classendstone_1_1Block_1a50a02f4ef44e7ce4395d88a03d3d90e6" kind="function"><name>getRelative</name></member>
+    <member refid="classendstone_1_1Block_1a984c9c81e541a6fb0d8221d88c560ad5" kind="function"><name>getRelative</name></member>
+    <member refid="classendstone_1_1Block_1a38f94f38a2fb3cded35a698c12382c17" kind="function"><name>getRelative</name></member>
     <member refid="classendstone_1_1Block_1aff694d5f821d3db6a861e19e02d7c01a" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Block_1a1ec1fc7c6fe1aab63db232b0f0684c76" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1Block_1a390b31ef485c4b5176842bd3a59b01bc" kind="function"><name>getY</name></member>
     <member refid="classendstone_1_1Block_1a9509b72c86339e30a4b50567f6d5279c" kind="function"><name>getZ</name></member>
     <member refid="classendstone_1_1Block_1a19e164bc3cf23481d01886dfeda41c85" kind="function"><name>getLocation</name></member>
-    <member refid="classendstone_1_1Block_1a95bac5d6f459fcfe924ba470d9b9da81" kind="function"><name>captureState</name></member>
+    <member refid="classendstone_1_1Block_1adbb54e51386a34510f53584dfa26adef" kind="function"><name>captureState</name></member>
     <member refid="classendstone_1_1Block_1acf80e005f3032354d7cd7ed0057be6e7" kind="function"><name>clone</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockBreakEvent" kind="class"><name>endstone::BlockBreakEvent</name>
     <member refid="classendstone_1_1BlockBreakEvent_1a6fd9b727cc099ab5e965e970d609e160" kind="variable"><name>player_</name></member>
     <member refid="classendstone_1_1BlockBreakEvent_1a25079d4ef75e42a75a8bad657abb0da0" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockBreakEvent_1aa1becf569f42bc9f88869043d4ccccca" kind="function"><name>BlockBreakEvent</name></member>
+    <member refid="classendstone_1_1BlockBreakEvent_1a30f0fac4661f6c917fffc6bb11d48f32" kind="function"><name>BlockBreakEvent</name></member>
     <member refid="classendstone_1_1BlockBreakEvent_1a0c013b5825d1ea1b75eaec4e2e076ee8" kind="function"><name>~BlockBreakEvent</name></member>
     <member refid="classendstone_1_1BlockBreakEvent_1a02b6d4275930a001f422535dc1b0ed2a" kind="function"><name>getPlayer</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockCommandSender" kind="class"><name>endstone::BlockCommandSender</name>
-    <member refid="classendstone_1_1BlockCommandSender_1a4b8542ff30c04bccecba373dde32188b" kind="function"><name>getBlock</name></member>
+    <member refid="classendstone_1_1BlockCommandSender_1abafe2cff94ad8ccfd834a1f727b0f728" kind="function"><name>getBlock</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockCookEvent" kind="class"><name>endstone::BlockCookEvent</name>
     <member refid="classendstone_1_1BlockCookEvent_1a7f7f2d10f5a29913743ed93805488733" kind="variable"><name>source_</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a6cdcc8eb703aa6127446963a1e3662a4" kind="variable"><name>result_</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a0c022b567cdab73d5f74da17326cd88e" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockCookEvent_1aa7597925eb210476b968dbff4953136b" kind="function"><name>BlockCookEvent</name></member>
+    <member refid="classendstone_1_1BlockCookEvent_1aba8e47398af2cc9229089f6be192d719" kind="function"><name>BlockCookEvent</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a48bbbed0ceebb9f258cb7386ad47b15e" kind="function"><name>getSource</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a0b7b3c972fa4056c0598cba0a6259b1a" kind="function"><name>getResult</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1abb5195f0935e9caa43421e261728ec06" kind="function"><name>setResult</name></member>
@@ -264,54 +264,54 @@
     <member refid="classendstone_1_1BlockData_1a7993d0ad6b7bdffea9d3a8e76734b179" kind="function"><name>getRuntimeId</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockEvent" kind="class"><name>endstone::BlockEvent</name>
-    <member refid="classendstone_1_1BlockEvent_1a8495800ade942e17e6832ba40530e4d9" kind="variable"><name>block_</name></member>
-    <member refid="classendstone_1_1BlockEvent_1a784685838d2b051b0846ceb821e6a9b5" kind="function"><name>BlockEvent</name></member>
-    <member refid="classendstone_1_1BlockEvent_1ac9da7c79ee76c2145547c4b09eea46a0" kind="function"><name>getBlock</name></member>
+    <member refid="classendstone_1_1BlockEvent_1a2d7d59fd58b79e945c604a2db25f1ef2" kind="variable"><name>block_</name></member>
+    <member refid="classendstone_1_1BlockEvent_1a969b16b4036cfebd9b2c09e014dba8bd" kind="function"><name>BlockEvent</name></member>
+    <member refid="classendstone_1_1BlockEvent_1a0a96c0b3103a80ca27eaf1e0ba5d1148" kind="function"><name>getBlock</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockExplodeEvent" kind="class"><name>endstone::BlockExplodeEvent</name>
-    <member refid="classendstone_1_1BlockExplodeEvent_1ab10ad88640ec82b1f295beec2b46b1b4" kind="typedef"><name>BlockList</name></member>
+    <member refid="classendstone_1_1BlockExplodeEvent_1a9c2b22314cb6cf0b3e3e7d59fc37c5f9" kind="typedef"><name>BlockList</name></member>
     <member refid="classendstone_1_1BlockExplodeEvent_1a234ce28e539f2369a835b96c64744b88" kind="variable"><name>blocks_</name></member>
     <member refid="classendstone_1_1BlockExplodeEvent_1a50a7570acc341450293b04dfe970b7d4" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockExplodeEvent_1a43d2aab21024a9c38ebea70d106c20ee" kind="function"><name>BlockExplodeEvent</name></member>
+    <member refid="classendstone_1_1BlockExplodeEvent_1ab52133f0fa9a374cd86f126705242dc5" kind="function"><name>BlockExplodeEvent</name></member>
     <member refid="classendstone_1_1BlockExplodeEvent_1abe639df82ee8a0278a20eeb8b24b433f" kind="function"><name>~BlockExplodeEvent</name></member>
     <member refid="classendstone_1_1BlockExplodeEvent_1aae52a2584c34eb63b03e3bd29e4797e0" kind="function"><name>getBlockList</name></member>
     <member refid="classendstone_1_1BlockExplodeEvent_1a8490b081947c453e975399089d792957" kind="function"><name>getBlockList</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockFormEvent" kind="class"><name>endstone::BlockFormEvent</name>
     <member refid="classendstone_1_1BlockFormEvent_1aef9322541737c95f359e061c4e7a795f" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockFormEvent_1ab1cb5e6658e9006a05108e0ce00e7995" kind="function"><name>BlockGrowEvent</name></member>
+    <member refid="classendstone_1_1BlockFormEvent_1aec9e3f944d3154914353f2866f2b98e5" kind="function"><name>BlockGrowEvent</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockFromToEvent" kind="class"><name>endstone::BlockFromToEvent</name>
-    <member refid="classendstone_1_1BlockFromToEvent_1acb8a3989091ef0b9d881aa368bc35a9e" kind="variable"><name>to_</name></member>
+    <member refid="classendstone_1_1BlockFromToEvent_1a53259267f0fcdfe233fb4c089c378e48" kind="variable"><name>to_</name></member>
     <member refid="classendstone_1_1BlockFromToEvent_1a0d141a519261773aa6e4639511dad578" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockFromToEvent_1a9e6401a5b40edc7a9d9acc68dcd2e2d2" kind="function"><name>BlockFromToEvent</name></member>
-    <member refid="classendstone_1_1BlockFromToEvent_1a8df95bd9daada5d36d8960a9aed89129" kind="function"><name>getToBlock</name></member>
+    <member refid="classendstone_1_1BlockFromToEvent_1af55f685644767409f91a8f0cabc46768" kind="function"><name>BlockFromToEvent</name></member>
+    <member refid="classendstone_1_1BlockFromToEvent_1ab04c2c6754240210373dd92ad7048e27" kind="function"><name>getToBlock</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockGrowEvent" kind="class"><name>endstone::BlockGrowEvent</name>
-    <member refid="classendstone_1_1BlockGrowEvent_1a27f103329af6eaa9c1d7d08778e1cc6c" kind="variable"><name>new_state_</name></member>
+    <member refid="classendstone_1_1BlockGrowEvent_1ae30adf5d3b1e72d0355feef1ce9c5644" kind="variable"><name>new_state_</name></member>
     <member refid="classendstone_1_1BlockGrowEvent_1a0ce02b47c1d300e088bb2d841ca866d3" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockGrowEvent_1ab1cb5e6658e9006a05108e0ce00e7995" kind="function"><name>BlockGrowEvent</name></member>
+    <member refid="classendstone_1_1BlockGrowEvent_1aec9e3f944d3154914353f2866f2b98e5" kind="function"><name>BlockGrowEvent</name></member>
     <member refid="classendstone_1_1BlockGrowEvent_1a41aec264692c13165c1935cbf4a6cf3b" kind="function"><name>getNewState</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockPistonEvent" kind="class"><name>endstone::BlockPistonEvent</name>
     <member refid="classendstone_1_1BlockPistonEvent_1aa385a3a821f0b75ab991b8f51d219f87" kind="variable"><name>direction_</name></member>
-    <member refid="classendstone_1_1BlockPistonEvent_1a4045e305bbfc65226b898f11a7ec8389" kind="function"><name>BlockPistonEvent</name></member>
+    <member refid="classendstone_1_1BlockPistonEvent_1a2824fd7228c9630c6a8a23a4800759cb" kind="function"><name>BlockPistonEvent</name></member>
     <member refid="classendstone_1_1BlockPistonEvent_1ae3e821b114d8430fbfba8db2c7fdfa9a" kind="function"><name>getDirection</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockPistonExtendEvent" kind="class"><name>endstone::BlockPistonExtendEvent</name>
     <member refid="classendstone_1_1BlockPistonExtendEvent_1a05147059c8c4fbc251a2e8eaffaced16" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockPistonExtendEvent_1a4045e305bbfc65226b898f11a7ec8389" kind="function"><name>BlockPistonEvent</name></member>
+    <member refid="classendstone_1_1BlockPistonExtendEvent_1a2824fd7228c9630c6a8a23a4800759cb" kind="function"><name>BlockPistonEvent</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockPistonRetractEvent" kind="class"><name>endstone::BlockPistonRetractEvent</name>
     <member refid="classendstone_1_1BlockPistonRetractEvent_1af6a5ca7f024254eef8e8d2395ab122f5" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockPistonRetractEvent_1a4045e305bbfc65226b898f11a7ec8389" kind="function"><name>BlockPistonEvent</name></member>
+    <member refid="classendstone_1_1BlockPistonRetractEvent_1a2824fd7228c9630c6a8a23a4800759cb" kind="function"><name>BlockPistonEvent</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockPlaceEvent" kind="class"><name>endstone::BlockPlaceEvent</name>
-    <member refid="classendstone_1_1BlockPlaceEvent_1a5ff8f8ed7c32f7d49f2cd81196fe0d93" kind="variable"><name>placed_block_</name></member>
-    <member refid="classendstone_1_1BlockPlaceEvent_1ab58f51c0b2c6e6faad8b5f990bcdd2fa" kind="variable"><name>placed_against_</name></member>
+    <member refid="classendstone_1_1BlockPlaceEvent_1a29a33811f1ec15e6f46c973a09401cce" kind="variable"><name>placed_block_</name></member>
+    <member refid="classendstone_1_1BlockPlaceEvent_1ae1caf64c132ac6f69a8558c879df0dfa" kind="variable"><name>placed_against_</name></member>
     <member refid="classendstone_1_1BlockPlaceEvent_1a50eb716dbce47ab81f75e69f8a297dd1" kind="variable"><name>player_</name></member>
     <member refid="classendstone_1_1BlockPlaceEvent_1a846257ca82a9d7256f551ee36cfaae75" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockPlaceEvent_1afcbd91908acf471301c5f8bfdcf2d11d" kind="function"><name>BlockPlaceEvent</name></member>
+    <member refid="classendstone_1_1BlockPlaceEvent_1a10f86dfbd569efa7fd453e7dc9dbc0af" kind="function"><name>BlockPlaceEvent</name></member>
     <member refid="classendstone_1_1BlockPlaceEvent_1ab1bb2ece0d15adb5704b90587d971bed" kind="function"><name>~BlockPlaceEvent</name></member>
     <member refid="classendstone_1_1BlockPlaceEvent_1af3d2b9baa690bbaca9f8737a3a2d4f40" kind="function"><name>getPlayer</name></member>
     <member refid="classendstone_1_1BlockPlaceEvent_1aaa914dd3891c83edd97b8e3cdaf3b3c5" kind="function"><name>getBlockPlacedState</name></member>
@@ -320,10 +320,10 @@
   </compound>
   <compound refid="classendstone_1_1BlockState" kind="class"><name>endstone::BlockState</name>
     <member refid="classendstone_1_1BlockState_1a7e3b8131f58cbb0ba1cd3338d8b90c12" kind="function"><name>~BlockState</name></member>
-    <member refid="classendstone_1_1BlockState_1af4b36588a23e8df26ea57425c206265f" kind="function"><name>getBlock</name></member>
+    <member refid="classendstone_1_1BlockState_1a810aa69e187b4a5d953aee70f3a1025b" kind="function"><name>getBlock</name></member>
     <member refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" kind="function"><name>setType</name></member>
-    <member refid="classendstone_1_1BlockState_1a18ebe2b1c527ebb7b915157bb2d0c557" kind="function"><name>getData</name></member>
+    <member refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" kind="function"><name>getData</name></member>
     <member refid="classendstone_1_1BlockState_1ac85e292da7159b3835cc3919e68c08c7" kind="function"><name>setData</name></member>
     <member refid="classendstone_1_1BlockState_1a761183a7cef8831563b40ca0da0081ed" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" kind="function"><name>getX</name></member>
@@ -337,7 +337,7 @@
   <compound refid="classendstone_1_1BlockType" kind="class"><name>endstone::BlockType</name>
     <member refid="classendstone_1_1BlockType_1aeae830d84b5168ebccfe9775be5e8bfc" kind="variable"><name>Air</name></member>
     <member refid="classendstone_1_1BlockType_1a853a735ab1fa78eeffbebb300e3c749f" kind="function"><name>hasItemType</name></member>
-    <member refid="classendstone_1_1BlockType_1aa415d093dbd60f47b0cb358d70c2ddb7" kind="function"><name>createBlockData</name></member>
+    <member refid="classendstone_1_1BlockType_1afa188d5b8bbfed200a7108a4a003e1b5" kind="function"><name>createBlockData</name></member>
   </compound>
   <compound refid="classendstone_1_1BookMeta" kind="class"><name>endstone::BookMeta</name>
     <member refid="classendstone_1_1BookMeta_1a0575b8edcc2727899e4e44fcc941e737" kind="enum"><name>Generation</name></member>
@@ -659,12 +659,12 @@
     <member refid="classendstone_1_1Dimension_1a3cd59f6145706ead47d173255a10a39d" kind="function"><name>getName</name></member>
     <member refid="classendstone_1_1Dimension_1a9d9baf77525291924f80c682cc3d012c" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1Dimension_1a541fd7f166a3d746dde92b57e4843f6a" kind="function"><name>getLevel</name></member>
-    <member refid="classendstone_1_1Dimension_1a3dee0a686f00cf7c2c861a798ccf2346" kind="function"><name>getBlockAt</name></member>
-    <member refid="classendstone_1_1Dimension_1afd372293472494681775452163da7aed" kind="function"><name>getBlockAt</name></member>
+    <member refid="classendstone_1_1Dimension_1a9a60248ada9c48f83f80a321117df649" kind="function"><name>getBlockAt</name></member>
+    <member refid="classendstone_1_1Dimension_1af49fd1baeaf70f37fa4e7e6ec99c27e3" kind="function"><name>getBlockAt</name></member>
     <member refid="classendstone_1_1Dimension_1a444efcebbf833e779384449f781a10c6" kind="function"><name>getHighestBlockYAt</name></member>
-    <member refid="classendstone_1_1Dimension_1a59ce26e75b00ffc1b6a3dff6ab35331c" kind="function"><name>getHighestBlockAt</name></member>
-    <member refid="classendstone_1_1Dimension_1aaf801dc0b5f2d696178b5770d7466d79" kind="function"><name>getHighestBlockAt</name></member>
-    <member refid="classendstone_1_1Dimension_1a065a2b1242a809b89dd1502b2ad828b6" kind="function"><name>getLoadedChunks</name></member>
+    <member refid="classendstone_1_1Dimension_1a09baa3ef0b42a82d1e0b8a1dab040967" kind="function"><name>getHighestBlockAt</name></member>
+    <member refid="classendstone_1_1Dimension_1acdeb388320140d30f18737b796685029" kind="function"><name>getHighestBlockAt</name></member>
+    <member refid="classendstone_1_1Dimension_1aa38c3179eab9158557aeae144833750a" kind="function"><name>getLoadedChunks</name></member>
     <member refid="classendstone_1_1Dimension_1abd639df3fb48522170838960359a3ace" kind="function"><name>dropItem</name></member>
     <member refid="classendstone_1_1Dimension_1ae18269e3775abe8fe3db3025f6c90267" kind="function"><name>spawnActor</name></member>
     <member refid="classendstone_1_1Dimension_1ab8476baf719292c340430109fcfdfadc" kind="function"><name>getActors</name></member>
@@ -1237,7 +1237,7 @@
     <member refid="classendstone_1_1Location_1aa92456d1b2f74783b6d0e8df1470822e" kind="function"><name>setDimension</name></member>
     <member refid="classendstone_1_1Location_1a653e0a6c08b5f87def96e83387e69cb4" kind="function"><name>isDimensionLoaded</name></member>
     <member refid="classendstone_1_1Location_1a72c84a3103df280a6aa8d0c7be3011b9" kind="function"><name>getDimension</name></member>
-    <member refid="classendstone_1_1Location_1a8854bf92ad004cab6557d0249547c2d1" kind="function"><name>getBlock</name></member>
+    <member refid="classendstone_1_1Location_1a4dc54621e53c0ce9ce1784880b04e939" kind="function"><name>getBlock</name></member>
     <member refid="classendstone_1_1Location_1a5ba25937640328506266b859ef860a64" kind="function"><name>setX</name></member>
     <member refid="classendstone_1_1Location_1a27bde48c3a633d40874d32745834a69f" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1Location_1ac6300ab01c9a429cbfa0f146b92e53c7" kind="function"><name>getBlockX</name></member>
@@ -1717,15 +1717,15 @@
     <member refid="classendstone_1_1PlayerBanList_1ac46c7ca6a478bf175ff321c05cf5c0a5" kind="function"><name>removeBan</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerBedEnterEvent" kind="class"><name>endstone::PlayerBedEnterEvent</name>
-    <member refid="classendstone_1_1PlayerBedEnterEvent_1adbe5020df822b71c78edbfde08633881" kind="variable"><name>bed_</name></member>
-    <member refid="classendstone_1_1PlayerBedEnterEvent_1a7578ae12910c45530489d1dcebc5e193" kind="function"><name>PlayerBedEnterEvent</name></member>
-    <member refid="classendstone_1_1PlayerBedEnterEvent_1a5e4bf0d94da73a970c346f33e9cae394" kind="function"><name>getBed</name></member>
+    <member refid="classendstone_1_1PlayerBedEnterEvent_1aaaa19989715e0883ce6c449ba40a1285" kind="variable"><name>bed_</name></member>
+    <member refid="classendstone_1_1PlayerBedEnterEvent_1af75048639a250e377999f9bfe2f4ae9f" kind="function"><name>PlayerBedEnterEvent</name></member>
+    <member refid="classendstone_1_1PlayerBedEnterEvent_1a4b84e833d2d46c2c4fd5dffb3e66767e" kind="function"><name>getBed</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerBedLeaveEvent" kind="class"><name>endstone::PlayerBedLeaveEvent</name>
-    <member refid="classendstone_1_1PlayerBedLeaveEvent_1a1efc7ba2b5c6f04bdcd70a4c84dd0966" kind="variable"><name>bed_</name></member>
-    <member refid="classendstone_1_1PlayerBedLeaveEvent_1afe89ccfa710170e26ae2d41501a689cc" kind="function"><name>PlayerBedLeaveEvent</name></member>
+    <member refid="classendstone_1_1PlayerBedLeaveEvent_1a54b4484e7de7ebca65f94146ca0057a5" kind="variable"><name>bed_</name></member>
+    <member refid="classendstone_1_1PlayerBedLeaveEvent_1ad6b8c5fbd1b4693cfd1822edd7398fc9" kind="function"><name>PlayerBedLeaveEvent</name></member>
     <member refid="classendstone_1_1PlayerBedLeaveEvent_1a1961df4cabf3fb7a281c01379ce1cbf5" kind="function"><name>~PlayerBedLeaveEvent</name></member>
-    <member refid="classendstone_1_1PlayerBedLeaveEvent_1aca06f33b1924e60bf91cd279c0389ab3" kind="function"><name>getBed</name></member>
+    <member refid="classendstone_1_1PlayerBedLeaveEvent_1ab15e5b73c6c63a03e25bf6e292c92137" kind="function"><name>getBed</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerChatEvent" kind="class"><name>endstone::PlayerChatEvent</name>
     <member refid="classendstone_1_1PlayerChatEvent_1a5a2fadea22a0df7dcfd1e3229ace5414" kind="variable"><name>message_</name></member>
@@ -1807,16 +1807,16 @@
     <member refid="classendstone_1_1PlayerInteractEvent_1aeb83b5a442ff89d6ffa627d6de378ce8ad23c62a9cf269e4288f73e1b42e07c7d" kind="enumvalue"><name>RightClickAir</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a0fe282245bcba3f5d824f122ee98330c" kind="variable"><name>item_</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a2f5e0873feb15167e8f7c54131583a37" kind="variable"><name>action_</name></member>
-    <member refid="classendstone_1_1PlayerInteractEvent_1afd6bde577a6cfc48fa9f7ac6cf99ef2d" kind="variable"><name>block_clicked_</name></member>
+    <member refid="classendstone_1_1PlayerInteractEvent_1a5733d64adc6e42f0a5e53d2aa672bd90" kind="variable"><name>block_clicked_</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a6eae7ed2b14249eeea133f6297d0a960" kind="variable"><name>block_face_</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a2422fd19cb89414301e869a69d01f781" kind="variable"><name>clicked_position_</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1aa5eb8d30d11e46d8936bdfc3bf9262cc" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1PlayerInteractEvent_1afe7cd7ea33802ed2519eb7cb2ed728ff" kind="function"><name>PlayerInteractEvent</name></member>
+    <member refid="classendstone_1_1PlayerInteractEvent_1a4a769916fb4d6098cc96804c5d60e6b2" kind="function"><name>PlayerInteractEvent</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a17117725b022db37efc279e4f35b06c5" kind="function"><name>getAction</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a24de1e03d7c563bc8cddc7ee7e4c73c5" kind="function"><name>hasItem</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a92aa3c03c76e22d5e668077cdc30ddb2" kind="function"><name>getItem</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a34e1b96ac0ad624c40e8877a4696111e" kind="function"><name>hasBlock</name></member>
-    <member refid="classendstone_1_1PlayerInteractEvent_1a4f26cb5a7a2306ab9c37aab371498bb2" kind="function"><name>getBlock</name></member>
+    <member refid="classendstone_1_1PlayerInteractEvent_1aca2867dca811ae7bd4d5aad0f0802959" kind="function"><name>getBlock</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1ad38f34d2deabcbd5503b3ceaafd033c7" kind="function"><name>getBlockFace</name></member>
     <member refid="classendstone_1_1PlayerInteractEvent_1a622c8efa38141c112f17c9b420efd818" kind="function"><name>getClickedPosition</name></member>
   </compound>
@@ -2230,8 +2230,8 @@
     <member refid="classendstone_1_1Server_1a1a8387bc10d12e8b2895fa29654ded55" kind="function"><name>getStartTime</name></member>
     <member refid="classendstone_1_1Server_1a7e443c131695f212023c111ae764d404" kind="function"><name>createBossBar</name></member>
     <member refid="classendstone_1_1Server_1a2536be1d6e7e8756a2827762ab9896ba" kind="function"><name>createBossBar</name></member>
-    <member refid="classendstone_1_1Server_1a7d040acfc02adf59c5cdcc67f32d3648" kind="function"><name>createBlockData</name></member>
-    <member refid="classendstone_1_1Server_1a89fe4c0d8fc3f072e796e5312366db73" kind="function"><name>createBlockData</name></member>
+    <member refid="classendstone_1_1Server_1a3b0c19084854a6b4925da81befecf163" kind="function"><name>createBlockData</name></member>
+    <member refid="classendstone_1_1Server_1a5b366c5ce76a0c5dc4da7c1b0a842f7a" kind="function"><name>createBlockData</name></member>
     <member refid="classendstone_1_1Server_1a6aabbee05ed99ba41702ae926c6374b2" kind="function"><name>getBanList</name></member>
     <member refid="classendstone_1_1Server_1a8ab4971ec939f666bf3b98d1a80c7af3" kind="function"><name>getIpBanList</name></member>
     <member refid="classendstone_1_1Server_1a846007f57bf27a84e78f49b218c2fa7c" kind="function"><name>getServiceManager</name></member>

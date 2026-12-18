@@ -903,7 +903,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/block/block_type.h" line="29" column="1" bodyfile="include/endstone/block/block_type.h" bodystart="29" bodyend="-1"/>
+        <location file="include/endstone/block/block_type.h" line="30" column="1" bodyfile="include/endstone/block/block_type.h" bodystart="30" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1ab2d85e66d1e23d8abd2b1278ca34d25a" prot="public" static="no">
         <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1EffectType" kindref="compound">EffectType</ref> &gt;</type>

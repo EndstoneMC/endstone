@@ -93,8 +93,8 @@ Inherits the following classes: [endstone::PlayerEvent](classendstone_1_1PlayerE
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PlayerBedLeaveEvent**](#function-playerbedleaveevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, [**Block**](classendstone_1_1Block.md) & bed) <br> |
-|  [**Block**](classendstone_1_1Block.md) & | [**getBed**](#function-getbed) () const<br>_Returns the bed block involved in this event._  |
+|   | [**PlayerBedLeaveEvent**](#function-playerbedleaveevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & bed) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & | [**getBed**](#function-getbed) () const<br>_Returns the bed block involved in this event._  |
 |   | [**~PlayerBedLeaveEvent**](#function-playerbedleaveevent) () override<br> |
 
 
@@ -220,7 +220,7 @@ See [endstone::PlayerEvent](classendstone_1_1PlayerEvent.md)
 ```C++
 inline explicit endstone::PlayerBedLeaveEvent::PlayerBedLeaveEvent (
     const NotNull < Player > & player,
-    Block & bed
+    const NotNull < Block > & bed
 ) 
 ```
 
@@ -235,7 +235,7 @@ inline explicit endstone::PlayerBedLeaveEvent::PlayerBedLeaveEvent (
 
 _Returns the bed block involved in this event._ 
 ```C++
-inline Block & endstone::PlayerBedLeaveEvent::getBed () const
+inline const NotNull < Block > & endstone::PlayerBedLeaveEvent::getBed () const
 ```
 
 

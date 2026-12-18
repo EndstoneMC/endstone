@@ -32,11 +32,12 @@
 #include "endstone/event/actor/actor_event.h"
 #include "endstone/event/cancellable.h"
 #include "endstone/level/location.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class ActorExplodeEvent : public Cancellable<ActorEvent<Actor>> {
-    using BlockList = std::vector<std::unique_ptr<Block>>;
+    using BlockList = std::vector<NotNull<Block>>;
 
 public:
     ENDSTONE_EVENT(ActorExplodeEvent);

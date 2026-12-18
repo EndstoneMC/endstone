@@ -93,8 +93,8 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PlayerBedEnterEvent**](#function-playerbedenterevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, [**Block**](classendstone_1_1Block.md) & bed) <br> |
-|  [**Block**](classendstone_1_1Block.md) & | [**getBed**](#function-getbed) () const<br>_Represents the default possible outcomes of this event._  |
+|   | [**PlayerBedEnterEvent**](#function-playerbedenterevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & bed) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & | [**getBed**](#function-getbed) () const<br>_Represents the default possible outcomes of this event._  |
 
 
 ## Public Functions inherited from endstone::Cancellable
@@ -208,7 +208,7 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 ```C++
 inline explicit endstone::PlayerBedEnterEvent::PlayerBedEnterEvent (
     const NotNull < Player > & player,
-    Block & bed
+    const NotNull < Block > & bed
 ) 
 ```
 
@@ -223,7 +223,7 @@ inline explicit endstone::PlayerBedEnterEvent::PlayerBedEnterEvent (
 
 _Represents the default possible outcomes of this event._ 
 ```C++
-inline Block & endstone::PlayerBedEnterEvent::getBed () const
+inline const NotNull < Block > & endstone::PlayerBedEnterEvent::getBed () const
 ```
 
 

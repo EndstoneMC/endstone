@@ -38,13 +38,13 @@ class BlockState {
 public:
     virtual ~BlockState() = default;
 
-    [[nodiscard]] virtual std::unique_ptr<Block> getBlock() const = 0;
+    [[nodiscard]] virtual NotNull<Block> getBlock() const = 0;
 
     [[nodiscard]] virtual std::string getType() const = 0;
 
     virtual void setType(std::string type) = 0;
 
-    [[nodiscard]] virtual std::unique_ptr<BlockData> getData() const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
 
     virtual void setData(const BlockData &data) = 0;
 

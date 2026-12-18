@@ -94,7 +94,7 @@ Inherited by the following classes: [endstone::BlockFormEvent](classendstone_1_1
 
 | Type | Name |
 | ---: | :--- |
-|   | [**BlockGrowEvent**](#function-blockgrowevent) (std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; block, std::unique\_ptr&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; new\_state) <br> |
+|   | [**BlockGrowEvent**](#function-blockgrowevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; & block, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; & new\_state) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (BlockGrowEvent) <br> |
 |  [**BlockState**](classendstone_1_1BlockState.md) & | [**getNewState**](#function-getnewstate) () const<br>_Gets the state of the block where it will form or spread to._  |
 
@@ -216,8 +216,8 @@ If a [**Block**](classendstone_1_1Block.md) Grow event is cancelled, the block w
 
 ```C++
 inline explicit endstone::BlockGrowEvent::BlockGrowEvent (
-    std::unique_ptr< Block > block,
-    std::unique_ptr< BlockState > new_state
+    const NotNull < Block > & block,
+    const NotNull < BlockState > & new_state
 ) 
 ```
 

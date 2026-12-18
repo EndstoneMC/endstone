@@ -16,6 +16,7 @@
 * `#include "endstone/block/block.h"`
 * `#include "endstone/event/block/block_event.h"`
 * `#include "endstone/event/cancellable.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

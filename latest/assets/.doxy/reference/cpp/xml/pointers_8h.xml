@@ -15,7 +15,9 @@
     <includedby refid="ban__list_8h" local="yes">include/endstone/ban/ban_list.h</includedby>
     <includedby refid="block_8h" local="yes">include/endstone/block/block.h</includedby>
     <includedby refid="block__state_8h" local="yes">include/endstone/block/block_state.h</includedby>
+    <includedby refid="block__type_8h" local="yes">include/endstone/block/block_type.h</includedby>
     <includedby refid="boss__bar_8h" local="yes">include/endstone/boss/boss_bar.h</includedby>
+    <includedby refid="block__command__sender_8h" local="yes">include/endstone/command/block_command_sender.h</includedby>
     <includedby refid="command__map_8h" local="yes">include/endstone/command/command_map.h</includedby>
     <includedby refid="command__sender__wrapper_8h" local="yes">include/endstone/command/command_sender_wrapper.h</includedby>
     <includedby refid="plugin__command_8h" local="yes">include/endstone/command/plugin_command.h</includedby>
@@ -23,14 +25,24 @@
     <includedby refid="actor__damage__event_8h" local="yes">include/endstone/event/actor/actor_damage_event.h</includedby>
     <includedby refid="actor__death__event_8h" local="yes">include/endstone/event/actor/actor_death_event.h</includedby>
     <includedby refid="actor__event_8h" local="yes">include/endstone/event/actor/actor_event.h</includedby>
+    <includedby refid="actor__explode__event_8h" local="yes">include/endstone/event/actor/actor_explode_event.h</includedby>
     <includedby refid="block__break__event_8h" local="yes">include/endstone/event/block/block_break_event.h</includedby>
+    <includedby refid="block__cook__event_8h" local="yes">include/endstone/event/block/block_cook_event.h</includedby>
+    <includedby refid="block__event_8h" local="yes">include/endstone/event/block/block_event.h</includedby>
+    <includedby refid="block__explode__event_8h" local="yes">include/endstone/event/block/block_explode_event.h</includedby>
+    <includedby refid="block__from__to__event_8h" local="yes">include/endstone/event/block/block_from_to_event.h</includedby>
+    <includedby refid="block__grow__event_8h" local="yes">include/endstone/event/block/block_grow_event.h</includedby>
+    <includedby refid="block__piston__event_8h" local="yes">include/endstone/event/block/block_piston_event.h</includedby>
     <includedby refid="block__place__event_8h" local="yes">include/endstone/event/block/block_place_event.h</includedby>
     <includedby refid="chunk__event_8h" local="yes">include/endstone/event/chunk/chunk_event.h</includedby>
     <includedby refid="event__handler_8h" local="yes">include/endstone/event/event_handler.h</includedby>
     <includedby refid="handler__list_8h" local="yes">include/endstone/event/handler_list.h</includedby>
     <includedby refid="dimension__event_8h" local="yes">include/endstone/event/level/dimension_event.h</includedby>
+    <includedby refid="player__bed__enter__event_8h" local="yes">include/endstone/event/player/player_bed_enter_event.h</includedby>
+    <includedby refid="player__bed__leave__event_8h" local="yes">include/endstone/event/player/player_bed_leave_event.h</includedby>
     <includedby refid="player__dimension__change__event_8h" local="yes">include/endstone/event/player/player_dimension_change_event.h</includedby>
     <includedby refid="player__event_8h" local="yes">include/endstone/event/player/player_event.h</includedby>
+    <includedby refid="player__interact__event_8h" local="yes">include/endstone/event/player/player_interact_event.h</includedby>
     <includedby refid="packet__receive__event_8h" local="yes">include/endstone/event/server/packet_receive_event.h</includedby>
     <includedby refid="packet__send__event_8h" local="yes">include/endstone/event/server/packet_send_event.h</includedby>
     <includedby refid="button_8h" local="yes">include/endstone/form/controls/button.h</includedby>
@@ -53,6 +65,7 @@
     <includedby refid="objective_8h" local="yes">include/endstone/scoreboard/objective.h</includedby>
     <includedby refid="score_8h" local="yes">include/endstone/scoreboard/score.h</includedby>
     <includedby refid="score__entry_8h" local="yes">include/endstone/scoreboard/score_entry.h</includedby>
+    <includedby refid="server_8h" local="yes">include/endstone/server.h</includedby>
     <incdepgraph>
       <node id="9">
         <label>endstone/check.h</label>
@@ -986,7 +999,11 @@
         </childnode>
         <childnode refid="91" relation="include">
         </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
         <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
         </childnode>
         <childnode refid="104" relation="include">
         </childnode>
@@ -1002,7 +1019,21 @@
         </childnode>
         <childnode refid="67" relation="include">
         </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
         <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
@@ -1014,9 +1045,15 @@
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="75" relation="include">
         </childnode>
@@ -1061,6 +1098,8 @@
         <childnode refid="125" relation="include">
         </childnode>
         <childnode refid="126" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
         </childnode>
       </node>
     </invincdepgraph>

@@ -5,9 +5,9 @@
     <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; BlockEvent &gt;</basecompoundref>
     <includes refid="block__explode__event_8h" local="no">endstone/event/block/block_explode_event.h</includes>
     <sectiondef kind="private-type">
-      <memberdef kind="typedef" id="classendstone_1_1BlockExplodeEvent_1ab10ad88640ec82b1f295beec2b46b1b4" prot="private" static="no">
-        <type>std::vector&lt; std::unique_ptr&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &gt;</type>
-        <definition>using endstone::BlockExplodeEvent::BlockList =  std::vector&lt;std::unique_ptr&lt;Block&gt;&gt;</definition>
+      <memberdef kind="typedef" id="classendstone_1_1BlockExplodeEvent_1a9c2b22314cb6cf0b3e3e7d59fc37c5f9" prot="private" static="no">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &gt;</type>
+        <definition>using endstone::BlockExplodeEvent::BlockList =  std::vector&lt;NotNull&lt;Block&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>BlockList</name>
         <qualifiedname>endstone::BlockExplodeEvent::BlockList</qualifiedname>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="34" column="5" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="34" bodyend="-1"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="35" column="5" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="35" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="59" column="15" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="59" bodyend="-1"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="60" column="15" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="60" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -52,16 +52,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="37" column="5"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="38" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BlockExplodeEvent_1a43d2aab21024a9c38ebea70d106c20ee" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1BlockExplodeEvent_1ab52133f0fa9a374cd86f126705242dc5" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::BlockExplodeEvent::BlockExplodeEvent</definition>
-        <argsstring>(std::unique_ptr&lt; Block &gt; block, BlockList blocks)</argsstring>
+        <argsstring>(const NotNull&lt; Block &gt; &amp;block, BlockList blocks)</argsstring>
         <name>BlockExplodeEvent</name>
         <qualifiedname>endstone::BlockExplodeEvent::BlockExplodeEvent</qualifiedname>
         <param>
-          <type>std::unique_ptr&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt; &amp;</type>
           <declname>block</declname>
         </param>
         <param>
@@ -74,7 +74,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="38" column="14" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="38" bodyend="41"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="39" column="14" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="39" bodyend="42"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockExplodeEvent_1abe639df82ee8a0278a20eeb8b24b433f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -88,7 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="42" column="5"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="43" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockExplodeEvent_1aae52a2584c34eb63b03e3bd29e4797e0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const BlockList &amp;</type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="49" column="22" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="49" bodyend="49"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="50" column="22" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="50" bodyend="50"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BlockExplodeEvent_1a8490b081947c453e975399089d792957" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>BlockList &amp;</type>
@@ -124,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/block/block_explode_event.h" line="56" column="16" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="56" bodyend="56"/>
+        <location file="include/endstone/event/block/block_explode_event.h" line="57" column="16" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="57" bodyend="57"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -169,6 +169,9 @@
         <link refid="classendstone_1_1BlockEvent"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>block_</edgelabel>
+        </childnode>
       </node>
       <node id="1">
         <label>endstone::BlockExplodeEvent</label>
@@ -181,31 +184,35 @@
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="5" relation="public-inheritance">
+        <childnode refid="6" relation="public-inheritance">
         </childnode>
       </node>
       <node id="4">
         <label>endstone::Event</label>
         <link refid="classendstone_1_1Event"/>
       </node>
-      <node id="5">
+      <node id="6">
         <label>endstone::ICancellable</label>
         <link refid="classendstone_1_1ICancellable"/>
       </node>
+      <node id="5">
+        <label>endstone::NotNull&lt; endstone::Block &gt;</label>
+        <link refid="classendstone_1_1NotNull"/>
+      </node>
     </collaborationgraph>
-    <location file="include/endstone/event/block/block_explode_event.h" line="33" column="1" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="33" bodyend="60"/>
+    <location file="include/endstone/event/block/block_explode_event.h" line="34" column="1" bodyfile="include/endstone/event/block/block_explode_event.h" bodystart="34" bodyend="61"/>
     <listofallmembers>
-      <member refid="classendstone_1_1BlockEvent_1a8495800ade942e17e6832ba40530e4d9" prot="protected" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>block_</name></member>
-      <member refid="classendstone_1_1BlockEvent_1a784685838d2b051b0846ceb821e6a9b5" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>BlockEvent</name></member>
-      <member refid="classendstone_1_1BlockExplodeEvent_1a43d2aab21024a9c38ebea70d106c20ee" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>BlockExplodeEvent</name></member>
-      <member refid="classendstone_1_1BlockExplodeEvent_1ab10ad88640ec82b1f295beec2b46b1b4" prot="private" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>BlockList</name></member>
+      <member refid="classendstone_1_1BlockEvent_1a2d7d59fd58b79e945c604a2db25f1ef2" prot="protected" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>block_</name></member>
+      <member refid="classendstone_1_1BlockEvent_1a969b16b4036cfebd9b2c09e014dba8bd" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>BlockEvent</name></member>
+      <member refid="classendstone_1_1BlockExplodeEvent_1ab52133f0fa9a374cd86f126705242dc5" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>BlockExplodeEvent</name></member>
+      <member refid="classendstone_1_1BlockExplodeEvent_1a9c2b22314cb6cf0b3e3e7d59fc37c5f9" prot="private" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>BlockList</name></member>
       <member refid="classendstone_1_1BlockExplodeEvent_1a234ce28e539f2369a835b96c64744b88" prot="private" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>blocks_</name></member>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::BlockExplodeEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1BlockExplodeEvent_1a50a7570acc341450293b04dfe970b7d4" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>Event</name></member>
-      <member refid="classendstone_1_1BlockEvent_1ac9da7c79ee76c2145547c4b09eea46a0" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>getBlock</name></member>
+      <member refid="classendstone_1_1BlockEvent_1a0a96c0b3103a80ca27eaf1e0ba5d1148" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>getBlock</name></member>
       <member refid="classendstone_1_1BlockExplodeEvent_1aae52a2584c34eb63b03e3bd29e4797e0" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>getBlockList</name></member>
       <member refid="classendstone_1_1BlockExplodeEvent_1a8490b081947c453e975399089d792957" prot="public" virt="non-virtual"><scope>endstone::BlockExplodeEvent</scope><name>getBlockList</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::BlockExplodeEvent</scope><name>getEventName</name></member>

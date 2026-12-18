@@ -55,7 +55,7 @@ _Represents a 3-dimensional location in a dimension within a level._
 |   | [**Location**](#function-location) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; & dimension, T x, T y, T z, const float pitch=0.0, const float yaw=0.0) <br> |
 |  float | [**distance**](#function-distance) (const Location & other) const<br>_Get the distance between this location and another._  |
 |  float | [**distanceSquared**](#function-distancesquared) (const Location & other) const<br>_Get the squared distance between this location and another._  |
-|  std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getBlock**](#function-getblock) () const<br>_Gets the block at the represented location._  |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getBlock**](#function-getblock) () const<br>_Gets the block at the represented location._  |
 |  int | [**getBlockX**](#function-getblockx) () const<br>_Gets the floored value of the X component, indicating the block that this location is contained with._  |
 |  int | [**getBlockY**](#function-getblocky) () const<br>_Gets the floored value of the Y component, indicating the block that this location is contained with._  |
 |  int | [**getBlockZ**](#function-getblockz) () const<br>_Gets the floored value of the Z component, indicating the block that this location is contained with._  |
@@ -222,7 +222,7 @@ the distance
 
 _Gets the block at the represented location._ 
 ```C++
-inline std::unique_ptr< Block > endstone::Location::getBlock () const
+inline NotNull < Block > endstone::Location::getBlock () const
 ```
 
 

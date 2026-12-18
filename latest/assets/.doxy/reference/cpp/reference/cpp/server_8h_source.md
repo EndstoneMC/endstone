@@ -46,6 +46,7 @@
 #include "endstone/player.h"
 #include "endstone/plugin/service_manager.h"
 #include "endstone/scoreboard/scoreboard.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 #include "endstone/util/uuid.h"
 
@@ -157,10 +158,9 @@ public:
     [[nodiscard]] virtual std::unique_ptr<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
                                                                  std::vector<BarFlag> flags) const = 0;
 
-    [[nodiscard]] virtual std::unique_ptr<BlockData> createBlockData(std::string type) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type) const = 0;
 
-    [[nodiscard]] virtual std::unique_ptr<BlockData> createBlockData(std::string type,
-                                                                     BlockStates block_states) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type, BlockStates block_states) const = 0;
 
     [[nodiscard]] virtual PlayerBanList &getBanList() const = 0;
 

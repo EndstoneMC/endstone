@@ -38,10 +38,9 @@ namespace endstone {
 class BlockPlaceEvent : public Cancellable<BlockEvent> {
 public:
     ENDSTONE_EVENT(BlockPlaceEvent);
-    explicit BlockPlaceEvent(std::unique_ptr<BlockState> placed_block, std::unique_ptr<Block> replaced_block,
-                             std::unique_ptr<Block> placed_against, const NotNull<Player> &player)
-        : Cancellable(std::move(replaced_block)), placed_block_(std::move(placed_block)),
-          placed_against_(std::move(placed_against)), player_(player)
+    explicit BlockPlaceEvent(const NotNull<BlockState> &placed_block, const NotNull<Block> &replaced_block,
+                             const NotNull<Block> &placed_against, const NotNull<Player> &player)
+        : Cancellable(replaced_block), placed_block_(placed_block), placed_against_(placed_against), player_(player)
     {
     }
     ~BlockPlaceEvent() override = default;
@@ -50,13 +49,13 @@ public:
 
     [[nodiscard]] BlockState &getBlockPlacedState() const { return *placed_block_; }
 
-    [[nodiscard]] Block &getBlockReplaced() const { return getBlock(); }
+    [[nodiscard]] Block &getBlockReplaced() const { return *getBlock(); }
 
     [[nodiscard]] Block &getBlockAgainst() const { return *placed_against_; }
 
 private:
-    std::unique_ptr<BlockState> placed_block_;
-    std::unique_ptr<Block> placed_against_;
+    NotNull<BlockState> placed_block_;
+    NotNull<Block> placed_against_;
     NotNull<Player> player_;
     // TODO(event): add ItemStack item
     // TODO(event): add BlockState placedBlockState
