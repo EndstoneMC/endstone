@@ -155,10 +155,9 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                                           "Called when a block is placed by a player.")
         .def_property_readonly("player", &BlockPlaceEvent::getPlayer,
                                "Gets the player who placed the block involved in this event.")
-        .def_property_readonly("block_placed_state", &BlockPlaceEvent::getBlockPlacedState,
-                               "Gets the BlockState for the block which was placed.")
-        .def_property_readonly("block_replaced", &BlockPlaceEvent::getBlockReplaced,
-                               "Gets the block which was replaced.")
+        .def_property_readonly("block_placed", &BlockPlaceEvent::getBlockPlaced, "Gets the block placed.")
+        .def_property_readonly("block_replaced_state", &BlockPlaceEvent::getBlockReplacedState,
+                               "Gets the BlockState for the block which was replaced.")
         .def_property_readonly("block_against", &BlockPlaceEvent::getBlockAgainst,
                                "Gets the block that this block was placed against");
     bind_event<LeavesDecayEvent, BlockEvent, ICancellable>(

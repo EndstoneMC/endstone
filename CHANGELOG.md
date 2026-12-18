@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **BREAKING**: C++ `Scheduler::getPendingTasks()` returns `NotNull<Task>` handles instead of raw pointers.
+- **BREAKING**: `BlockPlaceEvent.block` is now the placed block, and `block_placed_state` and `block_replaced` become `block_placed` and `block_replaced_state`.
 
 ### Removed
 

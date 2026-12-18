@@ -21,6 +21,7 @@
 #include "endstone/block/block_face.h"
 #include "endstone/core/block/block_face.h"
 #include "endstone/core/block/block_state.h"
+#include "endstone/core/block/block_to_place.h"
 #include "endstone/core/player.h"
 #include "endstone/event/actor/actor_explode_event.h"
 #include "endstone/event/block/block_break_event.h"
@@ -53,13 +54,16 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
     const auto dimension = endstone_player->getDimension();
     auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
     const auto block_face = static_cast<endstone::BlockFace>(event.face);
-    const auto block_placed =
+    const endstone::NotNull<endstone::core::EndstoneBlockState> placed_state =
         std::make_shared<endstone::core::EndstoneBlockState>(dimension, event.pos, event.permutation_to_place);
-    const auto block_replaced = endstone::core::EndstoneBlock::at(block_source, event.pos);
+    const endstone::NotNull<endstone::Block> block_placed =
+        std::make_shared<endstone::core::EndstoneBlockToPlace>(placed_state);
+    const auto block_at_pos = endstone::core::EndstoneBlock::at(block_source, event.pos);
+    const auto replaced_state = block_at_pos->captureState();
     const auto opposite = endstone::core::EndstoneBlockFace::getOpposite(block_face);
-    const auto block_against = block_replaced->getRelative(opposite);
+    const auto block_against = block_at_pos->getRelative(opposite);
 
-    endstone::BlockPlaceEvent e{block_placed, block_replaced, block_against, endstone_player};
+    endstone::BlockPlaceEvent e{block_placed, replaced_state, block_against, endstone_player};
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {
         return false;

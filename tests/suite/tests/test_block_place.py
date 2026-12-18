@@ -36,7 +36,7 @@ async def test_place_fires_the_event_and_places_the_block(env, server, bot):
     placed = []
 
     def record(event):
-        placed.append((event.player.name, event.block_placed_state.type, event.block_against.type))
+        placed.append((event.player.name, event.block_placed.type, event.block_against.type))
 
     with _holding_dirt(env, server, bot):
         await _ready_to_click(env, bot)
