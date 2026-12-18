@@ -56,7 +56,7 @@ public:
         if (page < 1 || page > static_cast<int>(pages_.size())) {
             throw std::out_of_range("Page index out of range");
         }
-        pages_[page - 1] = truncate(std::move(data), WrittenBookItem::MAX_PAGE_LENGTH);
+        pages_[page - 1] = validatePage(std::move(data));
     }
 
     [[nodiscard]] std::vector<std::string> getPages() const override { return pages_; }
@@ -73,7 +73,7 @@ public:
             if (static_cast<int>(pages_.size()) >= WrittenBookItem::MAX_PAGES) {
                 return;
             }
-            pages_.push_back(truncate(std::move(page), WrittenBookItem::MAX_PAGE_LENGTH));
+            pages_.push_back(validatePage(std::move(page)));
         }
     }
 
@@ -103,12 +103,16 @@ public:
     }
 
 protected:
-    static std::string truncate(std::string text, int max_length)
+    static std::string validatePage(std::string page)
     {
-        if (text.size() > static_cast<std::size_t>(max_length)) {
-            text.resize(max_length);
+        if (page.size() > static_cast<std::size_t>(WrittenBookItem::MAX_PAGE_LENGTH)) {
+            std::size_t length = WrittenBookItem::MAX_PAGE_LENGTH;
+            while (length > 0 && (static_cast<unsigned char>(page[length]) & 0xC0) == 0x80) {
+                --length;
+            }
+            page.resize(length);
         }
-        return text;
+        return page;
     }
 
     [[nodiscard]] bool isPagesEmpty() const { return !hasPages(); }

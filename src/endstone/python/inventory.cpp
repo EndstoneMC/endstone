@@ -124,7 +124,14 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
 
     book_meta
         .def_property_readonly("has_title", &BookMeta::hasTitle, "Checks for the existence of a title in the book.")
-        .def_property("title", &BookMeta::getTitle, &BookMeta::setTitle, "Gets or sets the title of the book.")
+        .def_property(
+            "title", &BookMeta::getTitle,
+            [](BookMeta &self, std::optional<std::string> title) {
+                if (!self.setTitle(std::move(title))) {
+                    throw std::invalid_argument("A book title is limited to 16 bytes.");
+                }
+            },
+            "Gets or sets the title of the book. Raises ValueError for a title longer than 16 bytes.")
         .def_property_readonly("has_author", &BookMeta::hasAuthor, "Checks for the existence of an author in the book.")
         .def_property("author", &BookMeta::getAuthor, &BookMeta::setAuthor, "Gets or sets the author of the book.")
         .def_property_readonly("has_generation", &BookMeta::hasGeneration,

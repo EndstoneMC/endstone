@@ -62,13 +62,13 @@ public:
     /**
      * @brief Sets the title of the book.
      *
-     * @note Limited to 16 characters. Removes title when given std::nullopt.
+     * @note Limited to 16 bytes. Removes title when given std::nullopt.
      *
      * @param title the title to set
      *
      * @return true if the title was successfully set
      */
-    virtual void setTitle(std::optional<std::string> title) = 0;
+    virtual bool setTitle(std::optional<std::string> title) = 0;
 
     /**
      * @brief Checks for the existence of an author in the book.

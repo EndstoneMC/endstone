@@ -57,9 +57,17 @@ std::string EndstoneBookMeta::getTitle() const
     return title_;
 }
 
-void EndstoneBookMeta::setTitle(std::optional<std::string> title)
+bool EndstoneBookMeta::setTitle(std::optional<std::string> title)
 {
-    title_ = truncate(std::move(title.value_or("")), WrittenBookItem::MAX_TITLE_LENGTH);
+    if (!title.has_value()) {
+        title_.clear();
+        return true;
+    }
+    if (title->size() > static_cast<std::size_t>(WrittenBookItem::MAX_TITLE_LENGTH)) {
+        return false;
+    }
+    title_ = std::move(*title);
+    return true;
 }
 
 bool EndstoneBookMeta::hasAuthor() const
