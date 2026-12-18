@@ -101,6 +101,8 @@
         </childnode>
         <childnode refid="43" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>include/endstone/event/actor/actor_explode_event.h</label>
@@ -380,7 +382,7 @@
 <codeline lineno="33"><highlight class="normal"></highlight></codeline>
 <codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>ENDSTONE_EVENT(ActorExplodeEvent);</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>ActorExplodeEvent(<ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref><sp/>&amp;actor,<sp/><ref refid="classendstone_1_1Location" kindref="compound">Location</ref><sp/>location,<sp/>BlockList<sp/>blocks)</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>ActorExplodeEvent(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Actor&gt;</ref><sp/>&amp;actor,<sp/><ref refid="classendstone_1_1Location" kindref="compound">Location</ref><sp/>location,<sp/>BlockList<sp/>blocks)</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classendstone_1_1Cancellable" kindref="compound">Cancellable</ref>(actor),<sp/>location_(location),<sp/>blocks_(std::move(blocks))</highlight></codeline>
 <codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>

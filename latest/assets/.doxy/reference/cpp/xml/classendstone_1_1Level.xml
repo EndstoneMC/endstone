@@ -36,9 +36,9 @@
         </inbodydescription>
         <location file="include/endstone/level/level.h" line="39" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Level_1a6eac0b57be7148b605cbe9961261a833" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Actor * &gt; endstone::Level::getActors</definition>
+      <memberdef kind="function" id="classendstone_1_1Level_1a33c947d2c585a9f56b73481f3fe35d5b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Actor &gt; &gt; endstone::Level::getActors</definition>
         <argsstring>() const =0</argsstring>
         <name>getActors</name>
         <qualifiedname>endstone::Level::getActors</qualifiedname>
@@ -176,7 +176,7 @@
     </detaileddescription>
     <location file="include/endstone/level/level.h" line="30" column="1" bodyfile="include/endstone/level/level.h" bodystart="30" bodyend="84"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Level_1a6eac0b57be7148b605cbe9961261a833" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getActors</name></member>
+      <member refid="classendstone_1_1Level_1a33c947d2c585a9f56b73481f3fe35d5b" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getActors</name></member>
       <member refid="classendstone_1_1Level_1a165d375361a0a97f9d2f2e8d819233f6" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1Level_1aad771f893a562f8af11262b48f14b1b5" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getDimensions</name></member>
       <member refid="classendstone_1_1Level_1aa55eace2debac6499fd261db27a260bf" prot="public" virt="pure-virtual"><scope>endstone::Level</scope><name>getName</name></member>

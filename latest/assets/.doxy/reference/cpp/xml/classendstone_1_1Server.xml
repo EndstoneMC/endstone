@@ -354,9 +354,9 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="152" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a6d63beaa8eac5c79ccb387447e977214" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> * &gt;</type>
-        <definition>virtual std::vector&lt; Player * &gt; endstone::Server::getOnlinePlayers</definition>
+      <memberdef kind="function" id="classendstone_1_1Server_1ad89ab22253893ab047263ce351313f34" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt;</type>
+        <definition>virtual std::vector&lt; NotNull&lt; Player &gt; &gt; endstone::Server::getOnlinePlayers</definition>
         <argsstring>() const =0</argsstring>
         <name>getOnlinePlayers</name>
         <qualifiedname>endstone::Server::getOnlinePlayers</qualifiedname>
@@ -419,9 +419,9 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="173" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1a388917288af53f200925c6d5cc9bd821" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *</type>
-        <definition>virtual Player * endstone::Server::getPlayer</definition>
+      <memberdef kind="function" id="classendstone_1_1Server_1a1811aab4be6529d7fabdf912d8b14f6d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Player &gt; endstone::Server::getPlayer</definition>
         <argsstring>(endstone::UUID id) const =0</argsstring>
         <name>getPlayer</name>
         <qualifiedname>endstone::Server::getPlayer</qualifiedname>
@@ -448,7 +448,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="181" column="21"/>
+        <location file="include/endstone/server.h" line="181" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a02ad5f608bf57e66d60959ace598c492" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -486,9 +486,9 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="195" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1aceebe1840a2f384ac0bc028e690fc423" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *</type>
-        <definition>virtual Player * endstone::Server::getPlayer</definition>
+      <memberdef kind="function" id="classendstone_1_1Server_1aa38f7706ba5b65103c7bc8bc71149485" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;</type>
+        <definition>virtual Nullable&lt; Player &gt; endstone::Server::getPlayer</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>getPlayer</name>
         <qualifiedname>endstone::Server::getPlayer</qualifiedname>
@@ -515,7 +515,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="203" column="21"/>
+        <location file="include/endstone/server.h" line="203" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a349c02e809ca14e2c16b0fa6bf021d1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -1289,9 +1289,9 @@
       <member refid="classendstone_1_1Server_1a849bb8c24789cc5130abd4d4bbb5dddb" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getMinecraftVersion</name></member>
       <member refid="classendstone_1_1Server_1a2478b382f6098c157032048b0f6f64ad" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getName</name></member>
       <member refid="classendstone_1_1Server_1ae3fa91a411498dc3b3bdecfeaffac19e" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getOnlineMode</name></member>
-      <member refid="classendstone_1_1Server_1a6d63beaa8eac5c79ccb387447e977214" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getOnlinePlayers</name></member>
-      <member refid="classendstone_1_1Server_1a388917288af53f200925c6d5cc9bd821" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPlayer</name></member>
-      <member refid="classendstone_1_1Server_1aceebe1840a2f384ac0bc028e690fc423" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1Server_1ad89ab22253893ab047263ce351313f34" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getOnlinePlayers</name></member>
+      <member refid="classendstone_1_1Server_1a1811aab4be6529d7fabdf912d8b14f6d" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1Server_1aa38f7706ba5b65103c7bc8bc71149485" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1Server_1aa10c30d79eeb43b5df5a13691b2224ac" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPluginCommand</name></member>
       <member refid="classendstone_1_1Server_1afd16655cd119fe34c52f3658245093d1" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPluginManager</name></member>
       <member refid="classendstone_1_1Server_1a02ad5f608bf57e66d60959ace598c492" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPort</name></member>

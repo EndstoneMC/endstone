@@ -22,14 +22,14 @@
         </inbodydescription>
         <location file="include/endstone/event/player/player_respawn_event.h" line="26" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerRespawnEvent_1abb6a9abde0432b56b4ce24b1ebfdbcbb" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerRespawnEvent_1a7d44e1b50e0ee31ff3ba0b48decb7eb6" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PlayerRespawnEvent::PlayerRespawnEvent</definition>
-        <argsstring>(Player &amp;player)</argsstring>
+        <argsstring>(const NotNull&lt; Player &gt; &amp;player)</argsstring>
         <name>PlayerRespawnEvent</name>
         <qualifiedname>endstone::PlayerRespawnEvent::PlayerRespawnEvent</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
           <declname>player</declname>
         </param>
         <briefdescription>
@@ -83,10 +83,17 @@
         <label>endstone::Event</label>
         <link refid="classendstone_1_1Event"/>
       </node>
+      <node id="4">
+        <label>endstone::NotNull&lt; endstone::Player &gt;</label>
+        <link refid="classendstone_1_1NotNull"/>
+      </node>
       <node id="2">
         <label>endstone::PlayerEvent</label>
         <link refid="classendstone_1_1PlayerEvent"/>
         <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>player_</edgelabel>
         </childnode>
       </node>
       <node id="1">
@@ -103,13 +110,13 @@
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>getEventName</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1a3ad904b05886ce30c7299500d9a57fdb" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>getPlayer</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1abad8f8bca3e2be851c4b37075adf2cbc" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>operator=</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1a263609667f42005d6cfe9f3a128477bd" prot="protected" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>player_</name></member>
-      <member refid="classendstone_1_1PlayerEvent_1a244b2be43274af72138b157f63455419" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>PlayerEvent</name></member>
-      <member refid="classendstone_1_1PlayerRespawnEvent_1abb6a9abde0432b56b4ce24b1ebfdbcbb" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>PlayerRespawnEvent</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1ae0f8240e8c7c3a66281295c43b1d522a" prot="protected" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>player_</name></member>
+      <member refid="classendstone_1_1PlayerEvent_1afee42449de6752241c5472a38f7d94a9" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>PlayerEvent</name></member>
+      <member refid="classendstone_1_1PlayerRespawnEvent_1a7d44e1b50e0ee31ff3ba0b48decb7eb6" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>PlayerRespawnEvent</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::PlayerRespawnEvent</scope><name>~Event</name></member>
       <member refid="classendstone_1_1PlayerEvent_1ab31b937251b8ccc1c72c275d1c7a522b" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>~PlayerEvent</name></member>
       <member refid="classendstone_1_1PlayerRespawnEvent_1a6d85e0d878c46548c97daab6e89bad91" prot="public" virt="non-virtual"><scope>endstone::PlayerRespawnEvent</scope><name>~PlayerRespawnEvent</name></member>

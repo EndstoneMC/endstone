@@ -15,6 +15,16 @@
     <includes refid="form_8h" local="yes">endstone/form/form.h</includes>
     <includedby refid="player_8h" local="yes">include/endstone/player.h</includedby>
     <incdepgraph>
+      <node id="17">
+        <label>endstone/check.h</label>
+        <link refid="check_8h_source"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
       <node id="1">
         <label>include/endstone/form/action_form.h</label>
         <link refid="action__form_8h"/>
@@ -32,13 +42,13 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
       </node>
       <node id="8">
@@ -54,8 +64,10 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
       </node>
-      <node id="11">
+      <node id="21">
         <label>endstone/form/controls/divider.h</label>
         <link refid="divider_8h_source"/>
         <childnode refid="3" relation="include">
@@ -67,7 +79,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="12">
+      <node id="22">
         <label>endstone/form/controls/header.h</label>
         <link refid="header_8h_source"/>
         <childnode refid="3" relation="include">
@@ -79,7 +91,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="23">
         <label>endstone/form/controls/label.h</label>
         <link refid="label_8h_source"/>
         <childnode refid="3" relation="include">
@@ -91,7 +103,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="14">
+      <node id="24">
         <label>endstone/form/form.h</label>
         <link refid="form_8h_source"/>
         <childnode refid="2" relation="include">
@@ -99,6 +111,8 @@
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -123,14 +137,63 @@
         <childnode refid="10" relation="include">
         </childnode>
       </node>
+      <node id="20">
+        <label>endstone/object.h</label>
+        <link refid="object_8h_source"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>endstone/util/pointers.h</label>
+        <link refid="pointers_8h_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>compare</label>
+      </node>
+      <node id="13">
+        <label>concepts</label>
+      </node>
+      <node id="14">
+        <label>cstddef</label>
+      </node>
+      <node id="18">
+        <label>format</label>
+      </node>
       <node id="2">
         <label>functional</label>
+      </node>
+      <node id="15">
+        <label>memory</label>
       </node>
       <node id="3">
         <label>optional</label>
       </node>
+      <node id="19">
+        <label>stdexcept</label>
+      </node>
       <node id="4">
         <label>string</label>
+      </node>
+      <node id="16">
+        <label>type_traits</label>
       </node>
       <node id="5">
         <label>utility</label>
@@ -565,7 +628,7 @@
 <codeline lineno="35" refid="classendstone_1_1ActionForm" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ActionForm<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Form&lt;ActionForm&gt;<sp/>{</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Control<sp/>=<sp/>std::variant&lt;Button,<sp/>Divider,<sp/>Header,<sp/>Label&gt;;</highlight></codeline>
-<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">OnSubmitCallback<sp/>=<sp/>std::function&lt;void(<ref refid="classendstone_1_1Player" kindref="compound">Player</ref><sp/>*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">)&gt;;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">OnSubmitCallback<sp/>=<sp/>std::function&lt;void(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Player&gt;</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">)&gt;;</highlight></codeline>
 <codeline lineno="39"><highlight class="normal"></highlight></codeline>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>ActionForm()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"></highlight></codeline>

@@ -1130,9 +1130,9 @@
         </inbodydescription>
         <location file="include/endstone/scheduler/task.h" line="24" column="1" bodyfile="include/endstone/scheduler/task.h" bodystart="24" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" prot="public" static="no">
-        <type>std::variant&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *, <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> *, std::string &gt;</type>
-        <definition>using endstone::ScoreEntry =  std::variant&lt;Player *, Actor *, std::string&gt;</definition>
+      <memberdef kind="typedef" id="namespaceendstone_1ae7fcc7acd5110745a60d4775aae56cb5" prot="public" static="no">
+        <type>std::variant&lt; std::string, <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;, <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &gt;</type>
+        <definition>using endstone::ScoreEntry =  std::variant&lt;std::string, NotNull&lt;Player&gt;, NotNull&lt;Actor&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>ScoreEntry</name>
         <qualifiedname>endstone::ScoreEntry</qualifiedname>
@@ -1143,7 +1143,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/score_entry.h" line="29" column="1" bodyfile="include/endstone/scoreboard/score_entry.h" bodystart="29" bodyend="-1"/>
+        <location file="include/endstone/scoreboard/score_entry.h" line="31" column="1" bodyfile="include/endstone/scoreboard/score_entry.h" bodystart="31" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1a9654356da7902a5ba699e0669c737b9b" prot="public" static="no">
         <templateparamlist>

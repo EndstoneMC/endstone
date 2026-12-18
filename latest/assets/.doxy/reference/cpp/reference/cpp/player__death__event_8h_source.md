@@ -35,13 +35,13 @@ namespace endstone {
 class PlayerDeathEvent : public ActorDeathEvent {
 public:
     ENDSTONE_EVENT(PlayerDeathEvent);
-    explicit PlayerDeathEvent(Player &player, std::unique_ptr<DamageSource> damage_source,
+    explicit PlayerDeathEvent(const NotNull<Player> &player, std::unique_ptr<DamageSource> damage_source,
                               std::optional<Message> death_message)
         : ActorDeathEvent(player, std::move(damage_source)), death_message_(std::move(death_message))
     {
     }
 
-    [[nodiscard]] Player &getPlayer() const { return static_cast<Player &>(getActor()); }
+    [[nodiscard]] NotNull<Player> getPlayer() const { return getActor().cast<Player>(); }
 
     [[nodiscard]] std::optional<Message> getDeathMessage() const { return death_message_; }
 

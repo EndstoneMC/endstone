@@ -156,6 +156,8 @@
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
       <node id="31">
         <label>endstone/check.h</label>
@@ -239,6 +241,8 @@
         <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
       <node id="74">
@@ -341,6 +345,8 @@
         <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
       <node id="78">
@@ -562,6 +568,8 @@
         <link refid="map__renderer_8h_source"/>
         <childnode refid="66" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
       <node id="64">
         <label>endstone/map/map_view.h</label>
@@ -779,6 +787,8 @@
         <childnode refid="39" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
       <node id="89">

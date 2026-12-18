@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="43" column="18" bodyfile="include/endstone/map/map_renderer.h" bodystart="43" bodyend="-1"/>
+        <location file="include/endstone/map/map_renderer.h" line="44" column="18" bodyfile="include/endstone/map/map_renderer.h" bodystart="44" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="71" column="10" bodyfile="include/endstone/map/map_renderer.h" bodystart="71" bodyend="-1"/>
+        <location file="include/endstone/map/map_renderer.h" line="72" column="10" bodyfile="include/endstone/map/map_renderer.h" bodystart="72" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -67,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="38" column="14" bodyfile="include/endstone/map/map_renderer.h" bodystart="38" bodyend="38"/>
+        <location file="include/endstone/map/map_renderer.h" line="39" column="14" bodyfile="include/endstone/map/map_renderer.h" bodystart="39" bodyend="39"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1MapRenderer_1a8772440cd8520c99a6ab6b3c5f4d1cbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -81,7 +81,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="40" column="13"/>
+        <location file="include/endstone/map/map_renderer.h" line="41" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1MapRenderer_1a2b1e4003332c6d6d04cb86417f857fd3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -99,7 +99,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="52" column="11" bodyfile="include/endstone/map/map_renderer.h" bodystart="52" bodyend="52"/>
+        <location file="include/endstone/map/map_renderer.h" line="53" column="11" bodyfile="include/endstone/map/map_renderer.h" bodystart="53" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1MapRenderer_1a5bc80d3ed9c534c196ac96fb0d1326f5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -128,12 +128,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="59" column="18" bodyfile="include/endstone/map/map_renderer.h" bodystart="59" bodyend="59"/>
+        <location file="include/endstone/map/map_renderer.h" line="60" column="18" bodyfile="include/endstone/map/map_renderer.h" bodystart="60" bodyend="60"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1MapRenderer_1a7a674e24d3b104f2e6dbae3411f4fd27" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1MapRenderer_1a88c8a7c0f7b0a87ce51fdf1fa055d706" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::MapRenderer::render</definition>
-        <argsstring>(NotNull&lt; MapView &gt; map, MapCanvas &amp;canvas, Player &amp;player)=0</argsstring>
+        <argsstring>(NotNull&lt; MapView &gt; map, MapCanvas &amp;canvas, NotNull&lt; Player &gt; player)=0</argsstring>
         <name>render</name>
         <qualifiedname>endstone::MapRenderer::render</qualifiedname>
         <param>
@@ -145,7 +145,7 @@
           <declname>canvas</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &amp;</type>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;</type>
           <declname>player</declname>
         </param>
         <briefdescription>
@@ -181,7 +181,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="68" column="18"/>
+        <location file="include/endstone/map/map_renderer.h" line="69" column="18"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -197,7 +197,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/map/map_renderer.h" line="44" column="19" bodyfile="include/endstone/map/map_renderer.h" bodystart="44" bodyend="44"/>
+        <location file="include/endstone/map/map_renderer.h" line="45" column="19" bodyfile="include/endstone/map/map_renderer.h" bodystart="45" bodyend="45"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -205,7 +205,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/map/map_renderer.h" line="31" column="1" bodyfile="include/endstone/map/map_renderer.h" bodystart="31" bodyend="72"/>
+    <location file="include/endstone/map/map_renderer.h" line="32" column="1" bodyfile="include/endstone/map/map_renderer.h" bodystart="32" bodyend="73"/>
     <listofallmembers>
       <member refid="classendstone_1_1MapRenderer_1a241417d1788753148454dc43c62db045" prot="public" virt="non-virtual"><scope>endstone::MapRenderer</scope><name>core::EndstoneMapView</name></member>
       <member refid="classendstone_1_1MapRenderer_1a5bc80d3ed9c534c196ac96fb0d1326f5" prot="public" virt="virtual"><scope>endstone::MapRenderer</scope><name>initialize</name></member>
@@ -213,7 +213,7 @@
       <member refid="classendstone_1_1MapRenderer_1a2b1e4003332c6d6d04cb86417f857fd3" prot="public" virt="non-virtual"><scope>endstone::MapRenderer</scope><name>isContextual</name></member>
       <member refid="classendstone_1_1MapRenderer_1a6c4589d423e45ff060a37cb4f7e7a0c9" prot="private" virt="virtual"><scope>endstone::MapRenderer</scope><name>isEndstoneMapRenderer</name></member>
       <member refid="classendstone_1_1MapRenderer_1ac44bbcfebbdd168c39e5653ab03805ba" prot="public" virt="non-virtual"><scope>endstone::MapRenderer</scope><name>MapRenderer</name></member>
-      <member refid="classendstone_1_1MapRenderer_1a7a674e24d3b104f2e6dbae3411f4fd27" prot="public" virt="pure-virtual"><scope>endstone::MapRenderer</scope><name>render</name></member>
+      <member refid="classendstone_1_1MapRenderer_1a88c8a7c0f7b0a87ce51fdf1fa055d706" prot="public" virt="pure-virtual"><scope>endstone::MapRenderer</scope><name>render</name></member>
       <member refid="classendstone_1_1MapRenderer_1a8772440cd8520c99a6ab6b3c5f4d1cbc" prot="public" virt="virtual"><scope>endstone::MapRenderer</scope><name>~MapRenderer</name></member>
     </listofallmembers>
   </compounddef>

@@ -93,12 +93,12 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 
 | Type | Name |
 | ---: | :--- |
-|   | [**BlockPlaceEvent**](#function-blockplaceevent) (std::unique\_ptr&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; placed\_block, std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; replaced\_block, std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; placed\_against, [**Player**](classendstone_1_1Player.md) & player) <br> |
+|   | [**BlockPlaceEvent**](#function-blockplaceevent) (std::unique\_ptr&lt; [**BlockState**](classendstone_1_1BlockState.md) &gt; placed\_block, std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; replaced\_block, std::unique\_ptr&lt; [**Block**](classendstone_1_1Block.md) &gt; placed\_against, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (BlockPlaceEvent) <br> |
 |  [**Block**](classendstone_1_1Block.md) & | [**getBlockAgainst**](#function-getblockagainst) () const<br>_Gets the block that this block was placed against._  |
 |  [**BlockState**](classendstone_1_1BlockState.md) & | [**getBlockPlacedState**](#function-getblockplacedstate) () const<br>_Gets the_ [_**BlockState**_](classendstone_1_1BlockState.md) _for the block which was placed._ |
 |  [**Block**](classendstone_1_1Block.md) & | [**getBlockReplaced**](#function-getblockreplaced) () const<br>_Gets the block which was replaced._  |
-|  [**Player**](classendstone_1_1Player.md) & | [**getPlayer**](#function-getplayer) () const<br>_Gets the player who placed the block involved in this event._  |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & | [**getPlayer**](#function-getplayer) () const<br>_Gets the player who placed the block involved in this event._  |
 |   | [**~BlockPlaceEvent**](#function-blockplaceevent) () override<br> |
 
 
@@ -222,7 +222,7 @@ inline explicit endstone::BlockPlaceEvent::BlockPlaceEvent (
     std::unique_ptr< BlockState > placed_block,
     std::unique_ptr< Block > replaced_block,
     std::unique_ptr< Block > placed_against,
-    Player & player
+    const NotNull < Player > & player
 ) 
 ```
 
@@ -327,7 +327,7 @@ The [**Block**](classendstone_1_1Block.md) which was replaced.
 
 _Gets the player who placed the block involved in this event._ 
 ```C++
-inline Player & endstone::BlockPlaceEvent::getPlayer () const
+inline const NotNull < Player > & endstone::BlockPlaceEvent::getPlayer () const
 ```
 
 

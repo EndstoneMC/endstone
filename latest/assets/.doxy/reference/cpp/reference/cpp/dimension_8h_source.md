@@ -32,6 +32,7 @@
 #include "endstone/block/block.h"
 #include "endstone/inventory/item_stack.h"
 #include "endstone/level/chunk.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -65,11 +66,11 @@ public:
 
     [[nodiscard]] virtual std::vector<std::unique_ptr<Chunk>> getLoadedChunks() = 0;
 
-    [[nodiscard]] virtual Item &dropItem(Location location, const ItemStack &item) = 0;
+    [[nodiscard]] virtual NotNull<Item> dropItem(Location location, const ItemStack &item) = 0;
 
-    [[nodiscard]] virtual Actor *spawnActor(Location location, std::string type) = 0;
+    [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, std::string type) = 0;
 
-    [[nodiscard]] virtual std::vector<Actor *> getActors() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Actor>> getActors() const = 0;
 };
 
 inline std::unique_ptr<Block> Location::getBlock() const

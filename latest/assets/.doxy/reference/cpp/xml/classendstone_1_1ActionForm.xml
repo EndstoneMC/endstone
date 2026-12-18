@@ -19,9 +19,9 @@
         </inbodydescription>
         <location file="include/endstone/form/action_form.h" line="37" column="5" bodyfile="include/endstone/form/action_form.h" bodystart="37" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classendstone_1_1ActionForm_1a0ca59e6772ff18f48423865050a4ef0c" prot="public" static="no">
-        <type>std::function&lt; void(<ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *, int)&gt;</type>
-        <definition>using endstone::ActionForm::OnSubmitCallback =  std::function&lt;void(Player *, int)&gt;</definition>
+      <memberdef kind="typedef" id="classendstone_1_1ActionForm_1a1254a3afdaa313865c878e3033baa7cf" prot="public" static="no">
+        <type>std::function&lt; void(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;, int)&gt;</type>
+        <definition>using endstone::ActionForm::OnSubmitCallback =  std::function&lt;void(NotNull&lt;Player&gt;, int)&gt;</definition>
         <argsstring></argsstring>
         <name>OnSubmitCallback</name>
         <qualifiedname>endstone::ActionForm::OnSubmitCallback</qualifiedname>
@@ -425,8 +425,8 @@
       <member refid="classendstone_1_1Form_1a08c5096cfa0a1fb79c160d3bd0890679" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>getTitle</name></member>
       <member refid="classendstone_1_1Form_1a2e7d8ad1b41e12cf0d4f1e8522bf3e46" prot="protected" virt="non-virtual"><scope>endstone::ActionForm</scope><name>on_close_</name></member>
       <member refid="classendstone_1_1ActionForm_1a2f6132d73109f39a57142a7af41f5275" prot="private" virt="non-virtual"><scope>endstone::ActionForm</scope><name>on_submit_</name></member>
-      <member refid="classendstone_1_1Form_1a2aa24725e41a18e53dc651e46e279e28" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>OnCloseCallback</name></member>
-      <member refid="classendstone_1_1ActionForm_1a0ca59e6772ff18f48423865050a4ef0c" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>OnSubmitCallback</name></member>
+      <member refid="classendstone_1_1Form_1adf770c32eee25e1c23ae5d067cba0aad" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>OnCloseCallback</name></member>
+      <member refid="classendstone_1_1ActionForm_1a1254a3afdaa313865c878e3033baa7cf" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>OnSubmitCallback</name></member>
       <member refid="classendstone_1_1ActionForm_1adb15597b6b4d6a4edf6bec6db6ed7faa" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>setContent</name></member>
       <member refid="classendstone_1_1ActionForm_1a11f4ae54967fb5223e50b3444c467ca6" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>setControls</name></member>
       <member refid="classendstone_1_1Form_1aff78b36d4798b8185ea1ff93f6260f63" prot="public" virt="non-virtual"><scope>endstone::ActionForm</scope><name>setOnClose</name></member>

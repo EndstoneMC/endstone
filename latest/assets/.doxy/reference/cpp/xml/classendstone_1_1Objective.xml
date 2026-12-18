@@ -330,7 +330,7 @@
         <name>getScore</name>
         <qualifiedname>endstone::Objective::getScore</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" kindref="member">ScoreEntry</ref></type>
+          <type><ref refid="namespaceendstone_1ae7fcc7acd5110745a60d4775aae56cb5" kindref="member">ScoreEntry</ref></type>
           <declname>entry</declname>
         </param>
         <briefdescription>

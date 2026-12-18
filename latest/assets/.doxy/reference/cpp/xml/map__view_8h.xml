@@ -56,6 +56,8 @@
         <link refid="map__renderer_8h_source"/>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>include/endstone/map/map_view.h</label>

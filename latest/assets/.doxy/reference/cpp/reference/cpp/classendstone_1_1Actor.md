@@ -142,7 +142,7 @@ Inherited by the following classes: [endstone::Item](classendstone_1_1Item.md), 
 | virtual void | [**setRotation**](#function-setrotation) (float yaw, float pitch) = 0<br> |
 | virtual void | [**setScoreTag**](#function-setscoretag) (std::string score) = 0<br>_Sets the score tag for the actor._  |
 | virtual bool | [**teleport**](#function-teleport-12) (const [**Location**](classendstone_1_1Location.md) & location) = 0<br> |
-| virtual bool | [**teleport**](#function-teleport-22) (const [**Actor**](classendstone_1_1Actor.md) & target) = 0<br> |
+| virtual bool | [**teleport**](#function-teleport-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; & target) = 0<br> |
 
 
 ## Public Functions inherited from endstone::CommandSender
@@ -1079,7 +1079,7 @@ Teleports this actor to the given location.
 
 ```C++
 virtual bool endstone::Actor::teleport (
-    const Actor & target
+    const NotNull < Actor > & target
 ) = 0
 ```
 

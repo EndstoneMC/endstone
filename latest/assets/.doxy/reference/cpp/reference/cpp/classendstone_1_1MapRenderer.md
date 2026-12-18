@@ -55,7 +55,7 @@ _Represents a renderer for a map._
 |   | [**MapRenderer**](#function-maprenderer) (const bool is\_contextual=false) <br>_Initialize the map renderer base with the given contextual status._  |
 | virtual void | [**initialize**](#function-initialize) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; map) <br>_Initialize this_ [_**MapRenderer**_](classendstone_1_1MapRenderer.md) _for the given map._ |
 |  bool | [**isContextual**](#function-iscontextual) () const<br>_Get whether the renderer is contextual, i.e. has different canvases for different players._  |
-| virtual void | [**render**](#function-render) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; map, [**MapCanvas**](classendstone_1_1MapCanvas.md) & canvas, [**Player**](classendstone_1_1Player.md) & player) = 0<br>_Render to the given map._  |
+| virtual void | [**render**](#function-render) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**MapView**](classendstone_1_1MapView.md) &gt; map, [**MapCanvas**](classendstone_1_1MapCanvas.md) & canvas, [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; player) = 0<br>_Render to the given map._  |
 | virtual  | [**~MapRenderer**](#function-maprenderer) () = default<br> |
 
 
@@ -176,7 +176,7 @@ _Render to the given map._
 virtual void endstone::MapRenderer::render (
     NotNull < MapView > map,
     MapCanvas & canvas,
-    Player & player
+    NotNull < Player > player
 ) = 0
 ```
 

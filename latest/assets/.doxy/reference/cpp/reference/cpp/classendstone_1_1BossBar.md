@@ -53,9 +53,9 @@ _Represents a boss bar that is displayed to players._
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**addFlag**](#function-addflag) ([**BarFlag**](namespaceendstone.md#enum-barflag) flag) = 0<br>_Add an optional flag to this boss bar._  |
-| virtual void | [**addPlayer**](#function-addplayer) ([**Player**](classendstone_1_1Player.md) & player) = 0<br>_Adds the player to this boss bar causing it to display on their screen._  |
+| virtual void | [**addPlayer**](#function-addplayer) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player) = 0<br>_Adds the player to this boss bar causing it to display on their screen._  |
 | virtual BarColor | [**getColor**](#function-getcolor) () const = 0<br>_Returns the color of this boss bar._  |
-| virtual std::vector&lt; [**Player**](classendstone_1_1Player.md) \* &gt; | [**getPlayers**](#function-getplayers) () const = 0<br>_Returns all players viewing this boss bar._  |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; | [**getPlayers**](#function-getplayers) () const = 0<br>_Returns all players viewing this boss bar._  |
 | virtual float | [**getProgress**](#function-getprogress) () const = 0<br>_Returns the progress of the bar between 0.0 and 1.0._  |
 | virtual [**BarStyle**](namespaceendstone.md#enum-barstyle) | [**getStyle**](#function-getstyle) () const = 0<br>_Returns the style of this boss bar._  |
 | virtual std::string | [**getTitle**](#function-gettitle) () const = 0<br>_Returns the title of this boss bar._  |
@@ -63,7 +63,7 @@ _Represents a boss bar that is displayed to players._
 | virtual bool | [**isVisible**](#function-isvisible) () const = 0<br>_Return if the boss bar is displayed to attached players._  |
 | virtual void | [**removeAll**](#function-removeall) () = 0<br>_Removes all players from this boss bar._  |
 | virtual void | [**removeFlag**](#function-removeflag) ([**BarFlag**](namespaceendstone.md#enum-barflag) flag) = 0<br>_Remove an existing flag on this boss bar._  |
-| virtual void | [**removePlayer**](#function-removeplayer) ([**Player**](classendstone_1_1Player.md) & player) = 0<br>_Removes the player from this boss bar causing it to be removed from their screen._  |
+| virtual void | [**removePlayer**](#function-removeplayer) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player) = 0<br>_Removes the player from this boss bar causing it to be removed from their screen._  |
 | virtual void | [**setColor**](#function-setcolor) (BarColor color) = 0<br>_Sets the color of this boss bar._  |
 | virtual void | [**setProgress**](#function-setprogress) (float progress) = 0<br>_Sets the progress of the bar. Values should be between 0.0 (empty) and 1.0 (full)._  |
 | virtual void | [**setStyle**](#function-setstyle) ([**BarStyle**](namespaceendstone.md#enum-barstyle) style) = 0<br>_Sets the bar style of this boss bar._  |
@@ -135,7 +135,7 @@ virtual void endstone::BossBar::addFlag (
 _Adds the player to this boss bar causing it to display on their screen._ 
 ```C++
 virtual void endstone::BossBar::addPlayer (
-    Player & player
+    const NotNull < Player > & player
 ) = 0
 ```
 
@@ -186,7 +186,7 @@ the color of the bar
 
 _Returns all players viewing this boss bar._ 
 ```C++
-virtual std::vector< Player * > endstone::BossBar::getPlayers () const = 0
+virtual std::vector< NotNull < Player > > endstone::BossBar::getPlayers () const = 0
 ```
 
 
@@ -387,7 +387,7 @@ virtual void endstone::BossBar::removeFlag (
 _Removes the player from this boss bar causing it to be removed from their screen._ 
 ```C++
 virtual void endstone::BossBar::removePlayer (
-    Player & player
+    const NotNull < Player > & player
 ) = 0
 ```
 

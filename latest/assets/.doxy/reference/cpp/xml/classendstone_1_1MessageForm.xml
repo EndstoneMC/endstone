@@ -5,9 +5,9 @@
     <basecompoundref refid="classendstone_1_1Form" prot="public" virt="non-virtual">endstone::Form&lt; MessageForm &gt;</basecompoundref>
     <includes refid="message__form_8h" local="no">endstone/form/message_form.h</includes>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classendstone_1_1MessageForm_1ae80b40d9e184bdb006df4227c18bc7a0" prot="public" static="no">
-        <type>std::function&lt; void(<ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *, int)&gt;</type>
-        <definition>using endstone::MessageForm::OnSubmitCallback =  std::function&lt;void(Player *, int)&gt;</definition>
+      <memberdef kind="typedef" id="classendstone_1_1MessageForm_1af5bf1c2a67bbc2445b5b28cca088bdaa" prot="public" static="no">
+        <type>std::function&lt; void(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;, int)&gt;</type>
+        <definition>using endstone::MessageForm::OnSubmitCallback =  std::function&lt;void(NotNull&lt;Player&gt;, int)&gt;</definition>
         <argsstring></argsstring>
         <name>OnSubmitCallback</name>
         <qualifiedname>endstone::MessageForm::OnSubmitCallback</qualifiedname>
@@ -319,8 +319,8 @@
       <member refid="classendstone_1_1Form_1a08c5096cfa0a1fb79c160d3bd0890679" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>getTitle</name></member>
       <member refid="classendstone_1_1Form_1a2e7d8ad1b41e12cf0d4f1e8522bf3e46" prot="protected" virt="non-virtual"><scope>endstone::MessageForm</scope><name>on_close_</name></member>
       <member refid="classendstone_1_1MessageForm_1ac2490b18c4126983a6aede9ec8dbfe04" prot="private" virt="non-virtual"><scope>endstone::MessageForm</scope><name>on_submit_</name></member>
-      <member refid="classendstone_1_1Form_1a2aa24725e41a18e53dc651e46e279e28" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>OnCloseCallback</name></member>
-      <member refid="classendstone_1_1MessageForm_1ae80b40d9e184bdb006df4227c18bc7a0" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>OnSubmitCallback</name></member>
+      <member refid="classendstone_1_1Form_1adf770c32eee25e1c23ae5d067cba0aad" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>OnCloseCallback</name></member>
+      <member refid="classendstone_1_1MessageForm_1af5bf1c2a67bbc2445b5b28cca088bdaa" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>OnSubmitCallback</name></member>
       <member refid="classendstone_1_1MessageForm_1a664b192faeebdf01185ac6e2d9a7573a" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>setButton1</name></member>
       <member refid="classendstone_1_1MessageForm_1a99a1ad7984440fd680b036a1ea32e246" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>setButton2</name></member>
       <member refid="classendstone_1_1MessageForm_1a12684fb2175d884fdd98b85f085c71e1" prot="public" virt="non-virtual"><scope>endstone::MessageForm</scope><name>setContent</name></member>

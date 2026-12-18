@@ -93,7 +93,7 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PlayerItemHeldEvent**](#function-playeritemheldevent) ([**Player**](classendstone_1_1Player.md) & player, const int previous, const int current) <br> |
+|   | [**PlayerItemHeldEvent**](#function-playeritemheldevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, const int previous, const int current) <br> |
 |  int | [**getNewSlot**](#function-getnewslot) () const<br>_Gets the new held slot index._  |
 |  int | [**getPreviousSlot**](#function-getpreviousslot) () const<br>_Gets the previous held slot index._  |
 
@@ -208,7 +208,7 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 
 ```C++
 inline explicit endstone::PlayerItemHeldEvent::PlayerItemHeldEvent (
-    Player & player,
+    const NotNull < Player > & player,
     const int previous,
     const int current
 ) 

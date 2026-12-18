@@ -302,7 +302,7 @@
         <name>getScores</name>
         <qualifiedname>endstone::Scoreboard::getScores</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" kindref="member">ScoreEntry</ref></type>
+          <type><ref refid="namespaceendstone_1ae7fcc7acd5110745a60d4775aae56cb5" kindref="member">ScoreEntry</ref></type>
           <declname>entry</declname>
         </param>
         <briefdescription>
@@ -333,7 +333,7 @@
         <name>resetScores</name>
         <qualifiedname>endstone::Scoreboard::resetScores</qualifiedname>
         <param>
-          <type><ref refid="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" kindref="member">ScoreEntry</ref></type>
+          <type><ref refid="namespaceendstone_1ae7fcc7acd5110745a60d4775aae56cb5" kindref="member">ScoreEntry</ref></type>
           <declname>entry</declname>
         </param>
         <briefdescription>
@@ -356,7 +356,7 @@
         <location file="include/endstone/scoreboard/scoreboard.h" line="114" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Scoreboard_1a22601ed4eb51f01df4d0548a0c4f872a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::vector&lt; <ref refid="namespaceendstone_1a767592eaaa8d66459f8176bdadd6e815" kindref="member">ScoreEntry</ref> &gt;</type>
+        <type>std::vector&lt; <ref refid="namespaceendstone_1ae7fcc7acd5110745a60d4775aae56cb5" kindref="member">ScoreEntry</ref> &gt;</type>
         <definition>virtual std::vector&lt; ScoreEntry &gt; endstone::Scoreboard::getEntries</definition>
         <argsstring>() const =0</argsstring>
         <name>getEntries</name>

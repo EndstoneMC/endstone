@@ -95,19 +95,19 @@ public:
 
     [[nodiscard]] virtual Nullable<Level> getLevel() const = 0;
 
-    [[nodiscard]] virtual std::vector<Player *> getOnlinePlayers() const = 0;
+    [[nodiscard]] virtual std::vector<NotNull<Player>> getOnlinePlayers() const = 0;
 
     [[nodiscard]] virtual int getMaxPlayers() const = 0;
 
     virtual void setMaxPlayers(int max_players) = 0;
 
-    [[nodiscard]] virtual Player *getPlayer(endstone::UUID id) const = 0;
+    [[nodiscard]] virtual Nullable<Player> getPlayer(endstone::UUID id) const = 0;
 
     [[nodiscard]] virtual int getPort() const = 0;
 
     [[nodiscard]] virtual bool getOnlineMode() const = 0;
 
-    [[nodiscard]] virtual Player *getPlayer(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<Player> getPlayer(std::string name) const = 0;
 
     virtual void shutdown() = 0;
 

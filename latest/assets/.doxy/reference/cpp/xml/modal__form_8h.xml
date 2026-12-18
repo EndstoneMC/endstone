@@ -19,6 +19,16 @@
     <includes refid="form_8h" local="yes">endstone/form/form.h</includes>
     <includedby refid="player_8h" local="yes">include/endstone/player.h</includedby>
     <incdepgraph>
+      <node id="25">
+        <label>endstone/check.h</label>
+        <link refid="check_8h_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
       <node id="8">
         <label>endstone/form/controls/divider.h</label>
         <link refid="divider_8h_source"/>
@@ -120,6 +130,8 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>include/endstone/form/modal_form.h</label>
@@ -177,14 +189,63 @@
         <childnode refid="10" relation="include">
         </childnode>
       </node>
+      <node id="28">
+        <label>endstone/object.h</label>
+        <link refid="object_8h_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>endstone/util/pointers.h</label>
+        <link refid="pointers_8h_source"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>compare</label>
+      </node>
+      <node id="21">
+        <label>concepts</label>
+      </node>
+      <node id="22">
+        <label>cstddef</label>
+      </node>
+      <node id="26">
+        <label>format</label>
+      </node>
       <node id="2">
         <label>functional</label>
+      </node>
+      <node id="23">
+        <label>memory</label>
       </node>
       <node id="3">
         <label>optional</label>
       </node>
+      <node id="27">
+        <label>stdexcept</label>
+      </node>
       <node id="4">
         <label>string</label>
+      </node>
+      <node id="24">
+        <label>type_traits</label>
       </node>
       <node id="5">
         <label>utility</label>
@@ -623,7 +684,7 @@
 <codeline lineno="39" refid="classendstone_1_1ModalForm" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classendstone_1_1ModalForm" kindref="compound">ModalForm</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Form&lt;ModalForm&gt;<sp/>{</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Control<sp/>=<sp/>std::variant&lt;Dropdown,<sp/>Label,<sp/>Slider,<sp/>StepSlider,<sp/>TextInput,<sp/>Toggle,<sp/>Divider,<sp/>Header&gt;;</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">OnSubmitCallback<sp/>=<sp/>std::function&lt;void(<ref refid="classendstone_1_1Player" kindref="compound">Player</ref><sp/>*,<sp/>std::string)&gt;;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">OnSubmitCallback<sp/>=<sp/>std::function&lt;void(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Player&gt;</ref>,<sp/>std::string)&gt;;</highlight></codeline>
 <codeline lineno="43"><highlight class="normal"></highlight></codeline>
 <codeline lineno="50" refid="classendstone_1_1ModalForm_1a452bb91fb803add030766ca27b591ff2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classendstone_1_1ModalForm" kindref="compound">ModalForm</ref><sp/>&amp;<ref refid="classendstone_1_1ModalForm_1a452bb91fb803add030766ca27b591ff2" kindref="member">addControl</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Control<sp/>&amp;control)</highlight></codeline>
 <codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>

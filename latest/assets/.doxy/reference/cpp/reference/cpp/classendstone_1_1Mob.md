@@ -175,7 +175,7 @@ See [endstone::Actor](classendstone_1_1Actor.md)
 | virtual void | [**setRotation**](classendstone_1_1Actor.md#function-setrotation) (float yaw, float pitch) = 0<br> |
 | virtual void | [**setScoreTag**](classendstone_1_1Actor.md#function-setscoretag) (std::string score) = 0<br>_Sets the score tag for the actor._  |
 | virtual bool | [**teleport**](classendstone_1_1Actor.md#function-teleport-12) (const [**Location**](classendstone_1_1Location.md) & location) = 0<br> |
-| virtual bool | [**teleport**](classendstone_1_1Actor.md#function-teleport-22) (const [**Actor**](classendstone_1_1Actor.md) & target) = 0<br> |
+| virtual bool | [**teleport**](classendstone_1_1Actor.md#function-teleport-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; & target) = 0<br> |
 
 
 ## Public Functions inherited from endstone::CommandSender

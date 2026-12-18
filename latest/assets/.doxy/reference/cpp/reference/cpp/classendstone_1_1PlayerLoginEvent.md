@@ -94,7 +94,7 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (PlayerLoginEvent) <br> |
-|   | [**PlayerLoginEvent**](#function-playerloginevent) ([**Player**](classendstone_1_1Player.md) & player, std::string message="") <br> |
+|   | [**PlayerLoginEvent**](#function-playerloginevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, std::string message="") <br> |
 |  const std::string & | [**getKickMessage**](#function-getkickmessage) () const<br> |
 |  void | [**setKickMessage**](#function-setkickmessage) (const std::string & message) <br> |
 |   | [**~PlayerLoginEvent**](#function-playerloginevent) () override<br> |
@@ -225,7 +225,7 @@ endstone::PlayerLoginEvent::ENDSTONE_EVENT (
 
 ```C++
 inline explicit endstone::PlayerLoginEvent::PlayerLoginEvent (
-    Player & player,
+    const NotNull < Player > & player,
     std::string message=""
 ) 
 ```

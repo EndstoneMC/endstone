@@ -19,9 +19,9 @@
         </inbodydescription>
         <location file="include/endstone/form/modal_form.h" line="41" column="5" bodyfile="include/endstone/form/modal_form.h" bodystart="41" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classendstone_1_1ModalForm_1ab4f2f004b3e53a53b2ebe3c9ae04b740" prot="public" static="no">
-        <type>std::function&lt; void(<ref refid="classendstone_1_1Player" kindref="compound">Player</ref> *, std::string)&gt;</type>
-        <definition>using endstone::ModalForm::OnSubmitCallback =  std::function&lt;void(Player *, std::string)&gt;</definition>
+      <memberdef kind="typedef" id="classendstone_1_1ModalForm_1a416b42ccddfb2ab41d94fbc86a12965d" prot="public" static="no">
+        <type>std::function&lt; void(<ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;, std::string)&gt;</type>
+        <definition>using endstone::ModalForm::OnSubmitCallback =  std::function&lt;void(NotNull&lt;Player&gt;, std::string)&gt;</definition>
         <argsstring></argsstring>
         <name>OnSubmitCallback</name>
         <qualifiedname>endstone::ModalForm::OnSubmitCallback</qualifiedname>
@@ -365,8 +365,8 @@
       <member refid="classendstone_1_1ModalForm_1adc2b552f970f23e0165a7209eb556160" prot="private" virt="non-virtual"><scope>endstone::ModalForm</scope><name>icon_</name></member>
       <member refid="classendstone_1_1Form_1a2e7d8ad1b41e12cf0d4f1e8522bf3e46" prot="protected" virt="non-virtual"><scope>endstone::ModalForm</scope><name>on_close_</name></member>
       <member refid="classendstone_1_1ModalForm_1a7a6e46fb4f9f8173705cc361bc8a1336" prot="private" virt="non-virtual"><scope>endstone::ModalForm</scope><name>on_submit_</name></member>
-      <member refid="classendstone_1_1Form_1a2aa24725e41a18e53dc651e46e279e28" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>OnCloseCallback</name></member>
-      <member refid="classendstone_1_1ModalForm_1ab4f2f004b3e53a53b2ebe3c9ae04b740" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>OnSubmitCallback</name></member>
+      <member refid="classendstone_1_1Form_1adf770c32eee25e1c23ae5d067cba0aad" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>OnCloseCallback</name></member>
+      <member refid="classendstone_1_1ModalForm_1a416b42ccddfb2ab41d94fbc86a12965d" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>OnSubmitCallback</name></member>
       <member refid="classendstone_1_1ModalForm_1ab65ea6f6acb1b5c10610e83ce5f67bc2" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>setControls</name></member>
       <member refid="classendstone_1_1ModalForm_1a4192a3d22178a35987c77ce2a4cee2e2" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>setIcon</name></member>
       <member refid="classendstone_1_1Form_1aff78b36d4798b8185ea1ff93f6260f63" prot="public" virt="non-virtual"><scope>endstone::ModalForm</scope><name>setOnClose</name></member>

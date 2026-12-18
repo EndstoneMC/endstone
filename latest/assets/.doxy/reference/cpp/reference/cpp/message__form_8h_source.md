@@ -33,7 +33,7 @@ namespace endstone {
 
 class MessageForm : public Form<MessageForm> {
 public:
-    using OnSubmitCallback = std::function<void(Player *, int)>;
+    using OnSubmitCallback = std::function<void(NotNull<Player>, int)>;
 
     [[nodiscard]] Message getContent() const { return content_; }
 

@@ -56,6 +56,8 @@
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>include/endstone/event/actor/actor_teleport_event.h</label>
@@ -299,7 +301,7 @@
 <codeline lineno="30" refid="classendstone_1_1ActorTeleportEvent" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ActorTeleportEvent<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1Cancellable" kindref="compound">Cancellable</ref>&lt;ActorEvent&lt;Actor&gt;&gt;<sp/>{</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>ENDSTONE_EVENT(ActorTeleportEvent);</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>ActorTeleportEvent(<ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref><sp/>&amp;actor,<sp/><ref refid="classendstone_1_1Location" kindref="compound">Location</ref><sp/>from,<sp/><ref refid="classendstone_1_1Location" kindref="compound">Location</ref><sp/>to)</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>ActorTeleportEvent(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Actor&gt;</ref><sp/>&amp;actor,<sp/><ref refid="classendstone_1_1Location" kindref="compound">Location</ref><sp/>from,<sp/><ref refid="classendstone_1_1Location" kindref="compound">Location</ref><sp/>to)</highlight></codeline>
 <codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classendstone_1_1Cancellable" kindref="compound">Cancellable</ref>(actor),<sp/>from_(std::move(from)),<sp/>to_(std::move(to))</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>

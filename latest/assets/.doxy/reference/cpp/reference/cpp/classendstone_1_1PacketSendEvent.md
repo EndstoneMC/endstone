@@ -94,11 +94,11 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (PacketSendEvent) <br> |
-|   | [**PacketSendEvent**](#function-packetsendevent) ([**Player**](classendstone_1_1Player.md) \* player, const int packet\_id, std::string\_view payload, [**SocketAddress**](classendstone_1_1SocketAddress.md) address, const int sub\_client\_id) <br> |
+|   | [**PacketSendEvent**](#function-packetsendevent) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, const int packet\_id, std::string\_view payload, [**SocketAddress**](classendstone_1_1SocketAddress.md) address, const int sub\_client\_id) <br> |
 |  [**SocketAddress**](classendstone_1_1SocketAddress.md) | [**getAddress**](#function-getaddress) () const<br>_Gets the network address to which this packet is being sent._  |
 |  int | [**getPacketId**](#function-getpacketid) () const<br>_Gets the ID of the packet._  |
 |  std::string\_view | [**getPayload**](#function-getpayload) () const<br>_Gets the raw packet data_ **excluding** _the header._ |
-|  [**Player**](classendstone_1_1Player.md) \* | [**getPlayer**](#function-getplayer) () const<br>_Returns the player involved in this event._  |
+|  const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & | [**getPlayer**](#function-getplayer) () const<br>_Returns the player involved in this event._  |
 |  int | [**getSubClientId**](#function-getsubclientid) () const<br>_Gets the SubClient ID._  |
 |  void | [**setPayload**](#function-setpayload) (std::string\_view payload) <br>_Sets the raw packet data_ **excluding** _the header._ |
 
@@ -228,7 +228,7 @@ endstone::PacketSendEvent::ENDSTONE_EVENT (
 
 ```C++
 inline endstone::PacketSendEvent::PacketSendEvent (
-    Player * player,
+    const Nullable < Player > & player,
     const int packet_id,
     std::string_view payload,
     SocketAddress address,
@@ -322,7 +322,7 @@ The packet payload data.
 
 _Returns the player involved in this event._ 
 ```C++
-inline Player * endstone::PacketSendEvent::getPlayer () const
+inline const Nullable < Player > & endstone::PacketSendEvent::getPlayer () const
 ```
 
 
