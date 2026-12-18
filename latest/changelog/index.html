@@ -5958,6 +5958,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li><strong>BREAKING</strong>: Replaced <code>asPlayer()</code>, <code>asMob()</code>, <code>asConsole()</code>, <code>asPluginCommand()</code>, <code>ItemMeta::getType()</code> and the other <code>asXxx()</code> casts with <code>as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code>; in Python, use <code>isinstance()</code> as before.</li>
 <li><strong>BREAKING</strong>: C++ <code>Scheduler::getPendingTasks()</code> returns <code>NotNull&lt;Task&gt;</code> handles instead of raw pointers.</li>
+<li><strong>BREAKING</strong>: C++ <code>Player::getInventory()</code> and <code>Player::getEnderChest()</code> return <code>NotNull</code> handles instead of references.</li>
 <li><strong>BREAKING</strong>: <code>BlockPlaceEvent.block</code> is now the placed block, and <code>block_placed_state</code> and <code>block_replaced</code> become <code>block_placed</code> and <code>block_replaced_state</code>.</li>
 <li><strong>BREAKING</strong>: <code>ActorExplodeEvent.block_list</code> and <code>BlockExplodeEvent.block_list</code> are live lists that edit the event in place and can no longer be assigned.</li>
 </ul>

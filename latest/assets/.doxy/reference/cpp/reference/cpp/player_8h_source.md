@@ -151,9 +151,9 @@ public:
     virtual void updateCommands() const = 0;
 
     // === EntityHuman === //
-    [[nodiscard]] virtual PlayerInventory &getInventory() const = 0;
+    [[nodiscard]] virtual NotNull<PlayerInventory> getInventory() const = 0;
 
-    [[nodiscard]] virtual Inventory &getEnderChest() const = 0;
+    [[nodiscard]] virtual NotNull<Inventory> getEnderChest() const = 0;
 
     [[nodiscard]] virtual GameMode getGameMode() const = 0;
 

@@ -1356,9 +1356,9 @@
         </inbodydescription>
         <location file="include/endstone/player.h" line="396" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Player_1aad8a415455bf2fc1aff188329c311eea" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1PlayerInventory" kindref="compound">PlayerInventory</ref> &amp;</type>
-        <definition>virtual PlayerInventory &amp; endstone::Player::getInventory</definition>
+      <memberdef kind="function" id="classendstone_1_1Player_1a1e5dbfc643b20fde14b88a89d96463fc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1PlayerInventory" kindref="compound">PlayerInventory</ref> &gt;</type>
+        <definition>virtual NotNull&lt; PlayerInventory &gt; endstone::Player::getInventory</definition>
         <argsstring>() const =0</argsstring>
         <name>getInventory</name>
         <qualifiedname>endstone::Player::getInventory</qualifiedname>
@@ -1372,11 +1372,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/player.h" line="404" column="30"/>
+        <location file="include/endstone/player.h" line="404" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Player_1ad9d170fdff4261ba963e5c006e317831" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Inventory" kindref="compound">Inventory</ref> &amp;</type>
-        <definition>virtual Inventory &amp; endstone::Player::getEnderChest</definition>
+      <memberdef kind="function" id="classendstone_1_1Player_1ad6371be7d8c44d0a6b72b6e9f0dee35f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Inventory" kindref="compound">Inventory</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Inventory &gt; endstone::Player::getEnderChest</definition>
         <argsstring>() const =0</argsstring>
         <name>getEnderChest</name>
         <qualifiedname>endstone::Player::getEnderChest</qualifiedname>
@@ -1390,7 +1390,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/player.h" line="411" column="24"/>
+        <location file="include/endstone/player.h" line="411" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Player_1a9e1a2ff2d70cb6595962047f17bcb798" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="namespaceendstone_1a3185831693a75ff4595095c0fe568c2a" kindref="member">GameMode</ref></type>
@@ -1742,7 +1742,7 @@
       <member refid="classendstone_1_1Player_1a1113f3095eaadb6a4d207033d3eca8d5" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getDeviceOS</name></member>
       <member refid="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getEffectivePermissions</name></member>
-      <member refid="classendstone_1_1Player_1ad9d170fdff4261ba963e5c006e317831" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getEnderChest</name></member>
+      <member refid="classendstone_1_1Player_1ad6371be7d8c44d0a6b72b6e9f0dee35f" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getEnderChest</name></member>
       <member refid="classendstone_1_1Player_1af38317c0a52ffc820eb751388ebbb7b3" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getExpLevel</name></member>
       <member refid="classendstone_1_1Player_1aefef97a98e1c193a0eeaf710f417b835" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getExpProgress</name></member>
       <member refid="classendstone_1_1Player_1a9ee0dac306f3c2a8da7441d2f5bf5850" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getFlySpeed</name></member>
@@ -1750,7 +1750,7 @@
       <member refid="classendstone_1_1Player_1af27fa164812bf2653148836631b98732" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getGameVersion</name></member>
       <member refid="classendstone_1_1Mob_1a082c0e3f266fc07386b6892b8af08b5f" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getHealth</name></member>
       <member refid="classendstone_1_1Actor_1a78059bed5b1a6b23bfb2be9ac6ae81a3" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getId</name></member>
-      <member refid="classendstone_1_1Player_1aad8a415455bf2fc1aff188329c311eea" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getInventory</name></member>
+      <member refid="classendstone_1_1Player_1a1e5dbfc643b20fde14b88a89d96463fc" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getInventory</name></member>
       <member refid="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLevel</name></member>
       <member refid="classendstone_1_1Player_1a8ffda8f3cdcb8d689f55821a1006dc05" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLocale</name></member>
       <member refid="classendstone_1_1Actor_1a32d24d587443d4107786096fda5322fb" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLocation</name></member>

@@ -178,13 +178,13 @@ Inherits the following classes: [endstone::Mob](classendstone_1_1Mob.md),  [ends
 | virtual bool | [**getAllowFlight**](#function-getallowflight) () const = 0<br>_Determines if the_ [_**Player**_](classendstone_1_1Player.md) _is allowed to fly via jump key double-tap._ |
 | virtual std::string | [**getDeviceId**](#function-getdeviceid) () const = 0<br>_Gets the player's current device id._  |
 | virtual std::string | [**getDeviceOS**](#function-getdeviceos) () const = 0<br>_Gets the player's current device's operation system (OS)._  |
-| virtual [**Inventory**](classendstone_1_1Inventory.md) & | [**getEnderChest**](#function-getenderchest) () const = 0<br>_Get the player's EnderChest inventory._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Inventory**](classendstone_1_1Inventory.md) &gt; | [**getEnderChest**](#function-getenderchest) () const = 0<br>_Get the player's EnderChest inventory._  |
 | virtual int | [**getExpLevel**](#function-getexplevel) () const = 0<br>_Gets the players current experience level._  |
 | virtual float | [**getExpProgress**](#function-getexpprogress) () const = 0<br>_Gets the players current experience progress towards the next level._  |
 | virtual float | [**getFlySpeed**](#function-getflyspeed) () const = 0<br>_Gets the current allowed speed that a client can fly._  |
 | virtual [**GameMode**](namespaceendstone.md#enum-gamemode) | [**getGameMode**](#function-getgamemode) () const = 0<br>_Gets this player's current_ [_**GameMode**_](namespaceendstone.md#enum-gamemode) _._ |
 | virtual std::string | [**getGameVersion**](#function-getgameversion) () const = 0<br>_Gets the player's current game version._  |
-| virtual [**PlayerInventory**](classendstone_1_1PlayerInventory.md) & | [**getInventory**](#function-getinventory) () const = 0<br>_Get the player's inventory._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**PlayerInventory**](classendstone_1_1PlayerInventory.md) &gt; | [**getInventory**](#function-getinventory) () const = 0<br>_Get the player's inventory._  |
 | virtual std::string | [**getLocale**](#function-getlocale) () const = 0<br>_Gets the player's current locale._  |
 | virtual std::string | [**getName**](#function-getname) () override const = 0<br>_Returns the name of this player._  |
 | virtual std::chrono::milliseconds | [**getPing**](#function-getping) () const = 0<br>_Gets the player's average ping._  |
@@ -647,7 +647,7 @@ the player's device OS
 
 _Get the player's EnderChest inventory._ 
 ```C++
-virtual Inventory & endstone::Player::getEnderChest () const = 0
+virtual NotNull < Inventory > endstone::Player::getEnderChest () const = 0
 ```
 
 
@@ -800,7 +800,7 @@ the player's game version
 
 _Get the player's inventory._ 
 ```C++
-virtual PlayerInventory & endstone::Player::getInventory () const = 0
+virtual NotNull < PlayerInventory > endstone::Player::getInventory () const = 0
 ```
 
 
