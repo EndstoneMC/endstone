@@ -26,6 +26,11 @@ CommandOriginWrapper::CommandOriginWrapper(const CommandOrigin &origin, std::wea
 {
 }
 
+bool CommandOriginWrapper::isInstanceOf(ClassInfo target) const
+{
+    return target == typeid(CommandOriginWrapper) || ServerCommandSender::isInstanceOf(target);
+}
+
 void CommandOriginWrapper::sendMessage(const Message &message) const
 {
     auto send = [weak_output = output_, message] {

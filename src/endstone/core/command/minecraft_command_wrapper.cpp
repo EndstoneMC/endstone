@@ -104,18 +104,18 @@ bool MinecraftCommandWrapper::dispatch(const NotNull<CommandSender> &sender, con
 
 std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const NotNull<CommandSender> &sender)
 {
-    if (const auto *wrapper = sender->as<CommandSenderWrapper>(); wrapper) {
+    if (const auto wrapper = sender.as<CommandSenderWrapper>()) {
         return getCommandOrigin(wrapper->getWrapped());
     }
-    if (const auto *block = dynamic_cast<const EndstoneBlockCommandSender *>(&*sender); block) {
+    if (const auto block = sender.as<BlockCommandSender>().cast<EndstoneBlockCommandSender>()) {
         return block->getOrigin().clone();
     }
-    if (const auto *origin_wrapper = dynamic_cast<const CommandOriginWrapper *>(&*sender); origin_wrapper) {
+    if (const auto origin_wrapper = sender.as<CommandOriginWrapper>()) {
         return origin_wrapper->getOrigin().clone();
     }
 
     const auto level = EndstoneServer::getInstance().getEndstoneLevel();
-    if (const auto *console = sender->as<ConsoleCommandSender>(); console) {
+    if (const auto console = sender.as<ConsoleCommandSender>()) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::DedicatedServer));
@@ -126,7 +126,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const N
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
     }
 
-    if (const auto *player = sender->as<Player>(); player) {
+    if (const auto player = sender.as<Player>()) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::Player));
@@ -135,7 +135,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const N
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
     }
 
-    if (const auto *actor = sender->as<Actor>(); actor) {
+    if (const auto actor = sender.as<Actor>()) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::Entity));

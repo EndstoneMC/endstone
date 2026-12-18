@@ -27,6 +27,8 @@ class CommandOriginWrapper : public ServerCommandSender<CommandSender> {
 public:
     CommandOriginWrapper(const CommandOrigin &origin, std::weak_ptr<CommandOutput> output);
 
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override;
+
     void sendMessage(const Message &message) const override;
     void sendErrorMessage(const Message &message) const override;
     [[nodiscard]] std::string getName() const override;
