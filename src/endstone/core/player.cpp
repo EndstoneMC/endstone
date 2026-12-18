@@ -894,6 +894,7 @@ void EndstonePlayer::initFromConnectionRequest(std::variant<std::reference_wrapp
 
 void EndstonePlayer::disconnect()
 {
+    online_ = false;
     server_.removePlayerBoard(*this);
 }
 

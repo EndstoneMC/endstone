@@ -88,21 +88,19 @@ bool handleEvent(const PlayerDisconnectEvent &event)
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
         const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
+        if (endstone_player->isOnline()) {
+            endstone::Message quit_message = endstone::Translatable{
+                endstone::ColorFormat::Yellow + "%multiplayer.player.left", {endstone_player->getName()}};
+            endstone::PlayerQuitEvent e{endstone_player, quit_message};
+            server.getPluginManager().callEvent(e);
+
+            quit_message = e.getQuitMessage().value_or("");
+            if (server.isServerTextEnabled(ServerTextEvent::PlayerConnection) &&
+                (!std::holds_alternative<std::string>(quit_message) || !std::get<std::string>(quit_message).empty())) {
+                server.broadcastMessage(quit_message);
+            }
+        }
         endstone_player->disconnect();
-        if (!endstone_player->isOnline()) {
-            return true;
-        }
-
-        endstone::Message quit_message = endstone::Translatable{
-            endstone::ColorFormat::Yellow + "%multiplayer.player.left", {endstone_player->getName()}};
-        endstone::PlayerQuitEvent e{endstone_player, quit_message};
-        server.getPluginManager().callEvent(e);
-
-        quit_message = e.getQuitMessage().value_or("");
-        if (server.isServerTextEnabled(ServerTextEvent::PlayerConnection) &&
-            (!std::holds_alternative<std::string>(quit_message) || !std::get<std::string>(quit_message).empty())) {
-            server.broadcastMessage(quit_message);
-        }
     }
     return true;
 }
