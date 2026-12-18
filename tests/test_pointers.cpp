@@ -233,6 +233,17 @@ TEST(NullableTest, ValueReturnsNotNullSharingOwnership)
     EXPECT_EQ(ptr.use_count(), 3);
 }
 
+TEST(NotNullTest, EqualsNullptrOnlyWhenEmpty)
+{
+    const NotNull<Base> empty(std::shared_ptr<Base>{});
+    const NotNull<Base> filled(std::make_shared<Base>());
+    EXPECT_TRUE(empty == nullptr);
+    EXPECT_TRUE(nullptr == empty);
+    EXPECT_FALSE(empty != nullptr);
+    EXPECT_TRUE(filled != nullptr);
+    EXPECT_TRUE(nullptr != filled);
+}
+
 TEST(NullableTest, EqualsNullptrOnlyWhenEmpty)
 {
     const Nullable<Base> empty;

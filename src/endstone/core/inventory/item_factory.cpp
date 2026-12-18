@@ -63,7 +63,7 @@ bool EndstoneItemFactory::equals(const Nullable<ItemMeta> &meta1, const Nullable
 
 Nullable<ItemMeta> EndstoneItemFactory::asMetaFor(const NotNull<ItemMeta> &meta, ItemTypeId type) const
 {
-    Preconditions::checkArgument(meta.get() != nullptr, "ItemMeta cannot be null");
+    Preconditions::checkArgument(meta != nullptr, "ItemMeta cannot be null");
     return getItemMeta(type, meta);
 }
 
