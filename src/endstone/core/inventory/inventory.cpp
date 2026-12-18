@@ -1,5 +1,3 @@
-
-#include <unordered_map>
 // Copyright (c) 2024, The Endstone Project. (https://endstone.dev) All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "endstone/core/inventory/inventory.h"
+
 #include <stdexcept>
+#include <unordered_map>
 
 #include "bedrock/world/actor/player/player.h"
-#include "endstone/core/inventory/inventory.h"
 #include "endstone/core/inventory/item_stack.h"
 
 namespace endstone::core {
