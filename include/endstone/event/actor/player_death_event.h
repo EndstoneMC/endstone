@@ -39,7 +39,7 @@ public:
      *
      * @return Player which is involved in this event
      */
-    [[nodiscard]] NotNull<Player> getPlayer() const { return getActor().cast<Player>(); }
+    [[nodiscard]] NotNull<Player> getPlayer() const { return getActor().as<Player>(); }
 
     /**
      * @brief Get the death message that will appear to everyone on the server.

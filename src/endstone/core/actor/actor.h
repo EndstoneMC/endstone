@@ -183,7 +183,7 @@ public:
         setRotation(location.getYaw(), location.getPitch());
         Vec3 to_location{location.getX(), location.getY(), location.getZ()};
         if (getDimension() != to_dimension) {
-            const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
+            const auto to_dimension_id = to_dimension.as<EndstoneDimension>()->getHandle().getDimensionId();
             const ActorDimensionTransferRequest request{getHandle().getDimensionId(), to_dimension_id, to_location,
                                                         ActorDimensionTransferRequest::TargetPolicy::LegacyAuto};
             getHandle().getLevel().entityChangeDimension(getHandle(), request);

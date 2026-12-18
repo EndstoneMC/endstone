@@ -84,7 +84,7 @@ public:
 
     /** @internal Statically downcasts to a related type, keeping the shared ownership. */
     template <class U>
-    [[nodiscard]] NotNull<U> cast() const
+    [[nodiscard]] NotNull<U> as() const
     {
         return std::static_pointer_cast<U>(ptr_);
     }
@@ -163,7 +163,7 @@ public:
 
     /** @internal Statically downcasts to a related type, keeping the shared ownership. */
     template <class U>
-    [[nodiscard]] Nullable<U> cast() const
+    [[nodiscard]] Nullable<U> as() const
     {
         return std::static_pointer_cast<U>(ptr_);
     }

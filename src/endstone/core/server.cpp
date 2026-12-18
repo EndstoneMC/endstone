@@ -1030,7 +1030,7 @@ void EndstoneServer::setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreb
         player_boards_.erase(player.getUniqueId());
     }
     else {
-        player_boards_.insert_or_assign(player.getUniqueId(), scoreboard.cast<EndstoneScoreboard>());
+        player_boards_.insert_or_assign(player.getUniqueId(), scoreboard.as<EndstoneScoreboard>());
     }
 
     // add player to the new board

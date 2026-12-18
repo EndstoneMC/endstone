@@ -25,7 +25,7 @@ using endstone::core::EndstoneServer;
 
 namespace endstone::core {
 EndstoneBlock::EndstoneBlock(BlockSource &block_source, BlockPos block_pos)
-    : dimension_(block_source.getDimension().getEndstoneDimension().cast<EndstoneDimension>()),
+    : dimension_(block_source.getDimension().getEndstoneDimension().as<EndstoneDimension>()),
       block_source_(block_source), block_pos_(block_pos)
 {
 }

@@ -137,26 +137,25 @@ void EndstonePlayer::sendMessage(const Message &message) const
     }
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
     auto &pk = static_cast<TextPacket &>(*packet);
-    std::visit(overloaded{[&](const std::string &msg) {
-                              pk.payload = {.body = TextPacketPayload::MessageOnly{TextPacketType::Raw, msg}};
-                          },
-                          [&](const Translatable &msg) {
-                              nlohmann::json entry;
-                              entry["translate"] = msg.getText();
-                              if (!msg.getParameters().empty()) {
-                                  nlohmann::json with = nlohmann::json::array();
-                                  for (const auto &param : msg.getParameters()) {
-                                      with.push_back({{"text", param}});
-                                  }
-                                  entry["with"] = {{"rawtext", with}};
-                              }
-                              nlohmann::json rawtext = {{"rawtext", nlohmann::json::array({entry})}};
-                              const auto text_object =
-                                  rawtext.dump(-1, ' ', false, nlohmann::json::error_handler_t::replace);
-                              pk.payload = {
-                                  .body = TextPacketPayload::MessageOnly{TextPacketType::TextObject, text_object}};
-                          }},
-               message);
+    std::visit(
+        overloaded{[&](const std::string &msg) {
+                       pk.payload = {.body = TextPacketPayload::MessageOnly{TextPacketType::Raw, msg}};
+                   },
+                   [&](const Translatable &msg) {
+                       nlohmann::json entry;
+                       entry["translate"] = msg.getText();
+                       if (!msg.getParameters().empty()) {
+                           nlohmann::json with = nlohmann::json::array();
+                           for (const auto &param : msg.getParameters()) {
+                               with.push_back({{"text", param}});
+                           }
+                           entry["with"] = {{"rawtext", with}};
+                       }
+                       nlohmann::json rawtext = {{"rawtext", nlohmann::json::array({entry})}};
+                       const auto text_object = rawtext.dump(-1, ' ', false, nlohmann::json::error_handler_t::replace);
+                       pk.payload = {.body = TextPacketPayload::MessageOnly{TextPacketType::TextObject, text_object}};
+                   }},
+        message);
     getHandle().sendNetworkPacket(*packet);
 }
 
@@ -192,12 +191,12 @@ bool EndstonePlayer::teleport(const Location &location)
     Vec3 to_location{location.getX(), location.getY(), location.getZ()};
     if (getDimension() != to_dimension) {
         const auto from_dimension = getHandle().getDimensionId();
-        const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
+        const auto to_dimension_id = to_dimension.as<EndstoneDimension>()->getHandle().getDimensionId();
         auto current_location = getLocation();
         Vec3 from_location{current_location.getX(), current_location.getY(), current_location.getZ()};
         getHandle().getLevel().requestPlayerChangeDimension(
-            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension_id, from_location, to_location, false, false,
-                                                DimensionChangeSource::TeleportCommand});
+            getHandle(), ChangeDimensionRequest{from_dimension, to_dimension_id, from_location, to_location, false,
+                                                false, DimensionChangeSource::TeleportCommand});
     }
     else {
         getHandle().teleportTo(to_location, true, 3, 1, false);

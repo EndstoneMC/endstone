@@ -26,7 +26,7 @@ EndstoneBlockState::EndstoneBlockState(const EndstoneBlock &block)
 }
 
 EndstoneBlockState::EndstoneBlockState(const NotNull<Dimension> &dimension, BlockPos block_pos, const ::Block &block)
-    : dimension_(dimension.cast<EndstoneDimension>()),
+    : dimension_(dimension.as<EndstoneDimension>()),
       block_source_(dimension_->getHandle().getBlockSourceFromMainChunkSource()), block_pos_(block_pos),
       block_(const_cast<::Block *>(&block))
 {

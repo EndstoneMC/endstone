@@ -143,7 +143,7 @@ TEST(NotNullTest, CastReturnsDerivedHandleToSameObject)
 {
     auto derived = std::make_shared<Derived>();
     const NotNull<Base> base(derived);
-    EXPECT_EQ(base.cast<Derived>().get(), derived);
+    EXPECT_EQ(base.as<Derived>().get(), derived);
 }
 
 TEST(NotNullTest, HandlesToSameObjectCompareAndHashEqual)
@@ -239,10 +239,10 @@ TEST(NullableTest, CastReturnsDerivedHandleToSameObjectOrNull)
 {
     auto derived = std::make_shared<Derived>();
     const Nullable<Base> base(derived);
-    EXPECT_EQ(base.cast<Derived>().get(), derived);
+    EXPECT_EQ(base.as<Derived>().get(), derived);
 
     const Nullable<Base> empty;
-    EXPECT_FALSE(static_cast<bool>(empty.cast<Derived>()));
+    EXPECT_FALSE(static_cast<bool>(empty.as<Derived>()));
 }
 
 TEST(NullableTest, HandlesToSameObjectHashEqualAndNullIsDistinct)
