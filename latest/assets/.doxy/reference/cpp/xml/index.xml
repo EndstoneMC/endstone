@@ -1935,6 +1935,18 @@
     <member refid="classendstone_1_1PlayerTeleportEvent_1a43539d2448ad4540de9a2be61bbe47e8" kind="function"><name>ENDSTONE_EVENT</name></member>
     <member refid="classendstone_1_1PlayerTeleportEvent_1a1fd1b36dcd6aee12938bc6946f3ffb0d" kind="function"><name>PlayerMoveEvent</name></member>
   </compound>
+  <compound refid="classendstone_1_1PlayerToggleSneakEvent" kind="class"><name>endstone::PlayerToggleSneakEvent</name>
+    <member refid="classendstone_1_1PlayerToggleSneakEvent_1acbe1a330786ae5b4c9a8a2e1c14be434" kind="variable"><name>sneaking_</name></member>
+    <member refid="classendstone_1_1PlayerToggleSneakEvent_1a30fad6844ddf21a16f43f75186a2a163" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1PlayerToggleSneakEvent_1a8d9c821203ce2269d19327946f71ee72" kind="function"><name>PlayerToggleSneakEvent</name></member>
+    <member refid="classendstone_1_1PlayerToggleSneakEvent_1ae261eda7c39cc66a11b3477582c7a045" kind="function"><name>isSneaking</name></member>
+  </compound>
+  <compound refid="classendstone_1_1PlayerToggleSprintEvent" kind="class"><name>endstone::PlayerToggleSprintEvent</name>
+    <member refid="classendstone_1_1PlayerToggleSprintEvent_1a86538cb125c63750640c5004f698a04b" kind="variable"><name>sprinting_</name></member>
+    <member refid="classendstone_1_1PlayerToggleSprintEvent_1ad6d3f72c2776ef02ea0adc5f6ef293e1" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1PlayerToggleSprintEvent_1aa7f1a43890391eb1b7c4f920b5f27733" kind="function"><name>PlayerToggleSprintEvent</name></member>
+    <member refid="classendstone_1_1PlayerToggleSprintEvent_1aa958106f33ef770d01c637864779e056" kind="function"><name>isSprinting</name></member>
+  </compound>
   <compound refid="classendstone_1_1Plugin" kind="class"><name>endstone::Plugin</name>
     <member refid="classendstone_1_1Plugin_1a7935fed495dc747e3ee24e005a4439eb" kind="friend"><name>PluginLoader</name></member>
     <member refid="classendstone_1_1Plugin_1af89a58b391c1b932c5d3580fc2ccb764" kind="friend"><name>core::EndstonePluginManager</name></member>
@@ -2942,6 +2954,10 @@
   <compound refid="player__skin__change__event_8h" kind="file"><name>player_skin_change_event.h</name>
   </compound>
   <compound refid="player__teleport__event_8h" kind="file"><name>player_teleport_event.h</name>
+  </compound>
+  <compound refid="player__toggle__sneak__event_8h" kind="file"><name>player_toggle_sneak_event.h</name>
+  </compound>
+  <compound refid="player__toggle__sprint__event_8h" kind="file"><name>player_toggle_sprint_event.h</name>
   </compound>
   <compound refid="broadcast__message__event_8h" kind="file"><name>broadcast_message_event.h</name>
   </compound>

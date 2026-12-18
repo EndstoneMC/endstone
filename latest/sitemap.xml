@@ -701,6 +701,14 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1PlayerToggleSneakEvent/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1PlayerToggleSprintEvent/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Plugin/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -1866,6 +1874,22 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/player__teleport__event_8h_source/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/player__toggle__sneak__event_8h/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/player__toggle__sneak__event_8h_source/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/player__toggle__sprint__event_8h/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/player__toggle__sprint__event_8h_source/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>

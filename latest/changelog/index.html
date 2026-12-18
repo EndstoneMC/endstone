@@ -5954,6 +5954,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>Server.is_primary_thread</code>, <code>Logger.log</code>, <code>PluginManager.add_permission</code>, <code>ItemMeta.has_conflicting_enchant</code>, <code>MapCanvas.get_base_pixel_color</code>, <code>MapRenderer.is_contextual</code>, <code>BlockType.AIR</code> and <code>ItemType.AIR</code> to Python.</li>
 <li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, a reference to an <code>Object</code> converts to either implicitly, handles of related types convert to each other and compare, and <code>Nullable::value()</code> returns a <code>NotNull</code>.</li>
 <li>Added a unified <code>Object::as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code> casting API, also on <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code>, where <code>as&lt;T&gt;()</code> on a handle returns a <code>Nullable&lt;T&gt;</code> that shares ownership.</li>
+<li>Added <code>PlayerToggleSneakEvent</code> and <code>PlayerToggleSprintEvent</code>, fired when a player starts or stops sneaking or sprinting, with the new state in <code>is_sneaking</code> and <code>is_sprinting</code> (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/452" title="GitHub Issue: squidfunk/mkdocs-material #452">#452</a>).</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
