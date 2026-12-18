@@ -166,7 +166,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
     bind_event<BlockGrowEvent, BlockEvent, ICancellable>(m, "BlockGrowEvent",
                                                          "Called when a block grows naturally in the world.\n"
                                                          "If a Block Grow event is cancelled, the block will not grow.")
-        .def_property_readonly("new_state", &BlockGrowEvent::getNewState, py::return_value_policy::reference,
+        .def_property_readonly("new_state", &BlockGrowEvent::getNewState,
                                "Gets the state of the block where it will form or spread to.");
     bind_event<BlockFormEvent, BlockGrowEvent>(m, "BlockFormEvent",
                                                "Called when a block is formed or spreads based on world conditions.\n"
@@ -191,11 +191,10 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("player", &BlockPlaceEvent::getPlayer,
                                "Gets the player who placed the block involved in this event.")
         .def_property_readonly("block_placed_state", &BlockPlaceEvent::getBlockPlacedState,
-                               py::return_value_policy::reference,
                                "Gets the BlockState for the block which was placed.")
-        .def_property_readonly("block_replaced", &BlockPlaceEvent::getBlockReplaced, py::return_value_policy::reference,
+        .def_property_readonly("block_replaced", &BlockPlaceEvent::getBlockReplaced,
                                "Gets the block which was replaced.")
-        .def_property_readonly("block_against", &BlockPlaceEvent::getBlockAgainst, py::return_value_policy::reference,
+        .def_property_readonly("block_against", &BlockPlaceEvent::getBlockAgainst,
                                "Gets the block that this block was placed against");
     bind_event<LeavesDecayEvent, BlockEvent, ICancellable>(
         m, "LeavesDecayEvent",

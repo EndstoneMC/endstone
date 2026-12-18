@@ -52,21 +52,21 @@ public:
      *
      * @return The BlockState for the block which was placed.
      */
-    [[nodiscard]] BlockState &getBlockPlacedState() const { return *placed_block_; }
+    [[nodiscard]] const NotNull<BlockState> &getBlockPlacedState() const { return placed_block_; }
 
     /**
      * @brief Gets the block which was replaced.
      *
      * @return The Block which was replaced.
      */
-    [[nodiscard]] Block &getBlockReplaced() const { return *getBlock(); }
+    [[nodiscard]] const NotNull<Block> &getBlockReplaced() const { return getBlock(); }
 
     /**
      * @brief Gets the block that this block was placed against
      *
      * @return Block the block that the new block was placed against
      */
-    [[nodiscard]] Block &getBlockAgainst() const { return *placed_against_; }
+    [[nodiscard]] const NotNull<Block> &getBlockAgainst() const { return placed_against_; }
 
 private:
     NotNull<BlockState> placed_block_;

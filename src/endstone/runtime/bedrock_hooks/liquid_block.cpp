@@ -59,7 +59,7 @@ void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockP
         if (event.isCancelled()) {
             return;
         }
-        const auto data = event.getNewState().getData();
+        const auto data = event.getNewState()->getData();
         placed = &static_cast<const endstone::core::EndstoneBlockData &>(*data).getHandle();
     }
     // Endstone ends
