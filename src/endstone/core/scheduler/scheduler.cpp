@@ -102,7 +102,7 @@ void EndstoneScheduler::cancelTasks(const NotNull<Plugin> &plugin)
     {
         std::lock_guard lock{tasks_mtx_};
         for (auto it = tasks_.begin(); it != tasks_.end();) {
-            if (!it->second->plugin_ || it->second->plugin_->get() != plugin) {
+            if (it->second->plugin_.get() != plugin) {
                 ++it;
                 continue;
             }
@@ -155,23 +155,12 @@ std::vector<NotNull<Task>> EndstoneScheduler::getPendingTasks()
     std::vector<NotNull<Task>> pending;
     std::lock_guard lock{tasks_mtx_};
     for (const auto &[id, task] : tasks_) {
-        if (task->isCancelled() || !task->plugin_) {
+        if (task->isCancelled()) {
             continue;
         }
         pending.emplace_back(task);
     }
     return pending;
-}
-
-std::shared_ptr<Task> EndstoneScheduler::runTask(std::function<void()> task)
-{
-    if (!task) {
-        return nullptr;
-    }
-    auto t = std::make_shared<EndstoneTask>(*this, task, nextId(), 0);
-    t->setNextRun(current_tick_.load(std::memory_order_acquire));
-    addTask(t);
-    return t;
 }
 
 void EndstoneScheduler::addTask(std::shared_ptr<EndstoneTask> task)

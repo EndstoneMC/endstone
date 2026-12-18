@@ -25,6 +25,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include <moodycamel/concurrentqueue.h>
+
 #include "bedrock/core/utility/pub_sub/subscription.h"
 #include "bedrock/resources/resource_pack_repository_interface.h"
 #include "bedrock/server/server_text_settings.h"
@@ -118,6 +120,7 @@ public:
 
     [[nodiscard]] bool isPrimaryThread() const override;
     bool deferToServerThread(std::function<void()> task) const;
+    void runNextTick(std::function<void()> task) const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
     [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
@@ -210,6 +213,7 @@ private:
     std::unique_ptr<EndstoneServiceManager> service_manager_;
     std::shared_ptr<EndstoneConsoleCommandSender> command_sender_;
     std::unique_ptr<EndstoneScheduler> scheduler_;
+    mutable moodycamel::ConcurrentQueue<std::function<void()>> process_queue_;
     std::unique_ptr<EndstoneCommandMap> command_map_;
     Nullable<EndstoneLevel> level_;
     std::unordered_map<std::string, NotNull<IRegistry>> registries_;

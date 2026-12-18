@@ -401,7 +401,7 @@ void EndstoneServer::setLevel(::Level &level)
                               [&](const MapItemSavedData &map_data) {
                                   // The map origin isn't initialized yet at this point.
                                   // Defer the event to the next tick to ensure all data is fully set.
-                                  getEndstoneScheduler().runTask([this, id = map_data.getMapId().raw_id]() {
+                                  runNextTick([this, id = map_data.getMapId().raw_id]() {
                                       if (const auto map = getMap(id)) {
                                           MapInitializeEvent e{map.value()};
                                           getPluginManager().callEvent(e);
@@ -842,8 +842,13 @@ bool EndstoneServer::deferToServerThread(std::function<void()> task) const
     if (isPrimaryThread()) {
         return false;
     }
-    getEndstoneScheduler().runTask(std::move(task));
+    runNextTick(std::move(task));
     return true;
+}
+
+void EndstoneServer::runNextTick(std::function<void()> task) const
+{
+    process_queue_.enqueue(std::move(task));
 }
 
 ItemFactory &EndstoneServer::getItemFactory() const
@@ -1056,6 +1061,14 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
         stopServer();
     }
     scheduler_->mainThreadHeartbeat(current_tick);
+    for (std::function<void()> task; process_queue_.try_dequeue(task);) {
+        try {
+            task();
+        }
+        catch (const std::exception &e) {
+            getLogger().error("Could not execute a server task: {}", e.what());
+        }
+    }
     tick_function();
     for (const auto &p : getOnlinePlayers()) {
         static_cast<EndstonePlayer &>(*p).checkOpStatus();

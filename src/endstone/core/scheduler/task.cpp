@@ -20,16 +20,10 @@
 
 namespace endstone::core {
 
-EndstoneTask::EndstoneTask(EndstoneScheduler &scheduler, std::function<void()> task, TaskId id, std::uint64_t period)
-    : scheduler_(scheduler), task_(std::move(task)), id_(id), period_(period)
-{
-}
-
 EndstoneTask::EndstoneTask(EndstoneScheduler &scheduler, const NotNull<Plugin> &plugin, std::function<void()> task,
                            TaskId id, std::uint64_t period)
-    : EndstoneTask(scheduler, std::move(task), id, period)
+    : scheduler_(scheduler), plugin_(plugin), task_(std::move(task)), id_(id), period_(period)
 {
-    plugin_.emplace(plugin);
 }
 
 TaskId EndstoneTask::getTaskId() const
@@ -39,7 +33,7 @@ TaskId EndstoneTask::getTaskId() const
 
 NotNull<Plugin> EndstoneTask::getOwner() const
 {
-    const auto owner = plugin_ ? plugin_->get() : Nullable<Plugin>(nullptr);
+    const auto owner = plugin_.get();
     Preconditions::checkState(owner != nullptr, "The plugin that owns this task no longer exists.");
     return owner.value();
 }

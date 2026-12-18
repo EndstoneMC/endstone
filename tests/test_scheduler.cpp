@@ -157,23 +157,6 @@ TEST_F(SchedulerTest, CancelTasks)
     EXPECT_FALSE(scheduler_->isQueued(task3->getTaskId()));
 }
 
-TEST_F(SchedulerTest, CancelTasksKeepsInternalTasks)
-{
-    bool internal_executed = false;
-    bool plugin_executed = false;
-    auto internal_task = scheduler_->runTask([&]() { internal_executed = true; });
-    auto plugin_task = scheduler_->runTask(plugin_, [&]() { plugin_executed = true; });
-    ASSERT_TRUE(internal_task != nullptr);
-
-    scheduler_->cancelTasks(plugin_);
-
-    EXPECT_TRUE(scheduler_->isQueued(internal_task->getTaskId()));
-    EXPECT_FALSE(scheduler_->isQueued(plugin_task->getTaskId()));
-    scheduler_->mainThreadHeartbeat(++tick_count_);
-    EXPECT_TRUE(internal_executed);
-    EXPECT_FALSE(plugin_executed);
-}
-
 // Regression test for #436: a cancelled task's callback is released by the next heartbeat's
 // main-thread cleanup (the CraftBukkit pending/temp removal), not kept until its scheduled tick.
 TEST_F(SchedulerTest, CancelTaskReleasesQueuedCallback)
@@ -396,10 +379,4 @@ TEST_F(SchedulerTest, GetOwnerThrowsOncePluginIsGone)
     other->setEnabled(false);
     other.reset();
     EXPECT_THROW(task->getOwner(), std::runtime_error);
-}
-
-TEST_F(SchedulerTest, InternalTasksAreNotPending)
-{
-    scheduler_->runTask([]() {});
-    EXPECT_TRUE(scheduler_->getPendingTasks().empty());
 }

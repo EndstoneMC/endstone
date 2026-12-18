@@ -17,7 +17,6 @@
 #include <atomic>
 #include <chrono>
 #include <functional>
-#include <optional>
 
 #include "endstone/plugin/plugin.h"
 #include "endstone/scheduler/scheduler.h"
@@ -33,7 +32,6 @@ public:
     using TaskClock = std::chrono::steady_clock;
     using CreatedAt = std::chrono::time_point<TaskClock>;
 
-    EndstoneTask(EndstoneScheduler &scheduler, std::function<void()> task, TaskId id, std::uint64_t period);
     EndstoneTask(EndstoneScheduler &scheduler, const NotNull<Plugin> &plugin, std::function<void()> task, TaskId id,
                  std::uint64_t period);
     ~EndstoneTask() override = default;
@@ -56,7 +54,7 @@ private:
     friend class EndstoneScheduler;
 
     EndstoneScheduler &scheduler_;
-    std::optional<WeakReference<Plugin>> plugin_;
+    WeakReference<Plugin> plugin_;
     std::function<void()> task_;
     TaskId id_;
     CreatedAt created_at_{TaskClock::now()};
