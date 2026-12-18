@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <compare>
+#include <concepts>
 #include <memory>
 #include <stdexcept>
 #include <type_traits>
@@ -39,11 +40,32 @@ struct Tagged {
     int tag = 7;
 };
 
-struct Shape : Object {};
+struct Shape : Object {
+    [[nodiscard]] endstone::ClassInfo getClassInfo() const override { return typeid(Shape); }
+    [[nodiscard]] bool isInstanceOf(endstone::ClassInfo target) const override { return target == typeid(Shape); }
+};
 
-struct Circle : Tagged, Shape {};
+struct Circle : Tagged, Shape {
+    [[nodiscard]] endstone::ClassInfo getClassInfo() const override { return typeid(Circle); }
+    [[nodiscard]] bool isInstanceOf(endstone::ClassInfo target) const override
+    {
+        return target == typeid(Circle) || Shape::isInstanceOf(target);
+    }
+};
 
-struct Square : Shape {};
+struct Square : Shape {
+    [[nodiscard]] endstone::ClassInfo getClassInfo() const override { return typeid(Square); }
+    [[nodiscard]] bool isInstanceOf(endstone::ClassInfo target) const override
+    {
+        return target == typeid(Square) || Shape::isInstanceOf(target);
+    }
+};
+
+template <class Handle, class U>
+concept CanNarrow = requires(const Handle &h) {
+    { h.template is<U>() } -> std::same_as<bool>;
+    h.template as<U>();
+};
 }  // namespace
 
 TEST(NotNullTest, ReferenceToOwnedObjectSharesOwnership)
@@ -143,7 +165,7 @@ TEST(NotNullTest, CastReturnsDerivedHandleToSameObject)
 {
     auto derived = std::make_shared<Derived>();
     const NotNull<Base> base(derived);
-    EXPECT_EQ(base.as<Derived>().get(), derived);
+    EXPECT_EQ(base.cast<Derived>().get(), derived);
 }
 
 TEST(NotNullTest, HandlesToSameObjectCompareAndHashEqual)
@@ -239,10 +261,10 @@ TEST(NullableTest, CastReturnsDerivedHandleToSameObjectOrNull)
 {
     auto derived = std::make_shared<Derived>();
     const Nullable<Base> base(derived);
-    EXPECT_EQ(base.as<Derived>().get(), derived);
+    EXPECT_EQ(base.cast<Derived>().get(), derived);
 
     const Nullable<Base> empty;
-    EXPECT_FALSE(static_cast<bool>(empty.as<Derived>()));
+    EXPECT_FALSE(static_cast<bool>(empty.cast<Derived>()));
 }
 
 TEST(NullableTest, HandlesToSameObjectHashEqualAndNullIsDistinct)
@@ -528,4 +550,58 @@ TEST(NullableTest, ComparesWithRawPointer)
     const Nullable<Shape> empty;
     EXPECT_TRUE(shape == square.get());
     EXPECT_TRUE(empty != square.get());
+}
+
+TEST(NotNullTest, IsAndAs)
+{
+    auto circle = std::make_shared<Circle>();
+    const NotNull<Shape> shape(circle);
+
+    EXPECT_TRUE(shape.is<Circle>());
+    EXPECT_TRUE(shape.is<Shape>());
+    EXPECT_FALSE(shape.is<Square>());
+
+    const Nullable<Circle> narrowed = shape.as<Circle>();
+    EXPECT_TRUE(static_cast<bool>(narrowed));
+    EXPECT_EQ(narrowed.get(), circle);
+    EXPECT_EQ(narrowed->tag, 7);
+
+    EXPECT_FALSE(static_cast<bool>(shape.as<Square>()));
+}
+
+TEST(NotNullTest, AsSharesOwnership)
+{
+    auto circle = std::make_shared<Circle>();
+    const NotNull<Shape> shape(circle);
+    EXPECT_EQ(circle.use_count(), 2);
+    {
+        const Nullable<Circle> narrowed = shape.as<Circle>();
+        EXPECT_EQ(circle.use_count(), 3);
+    }
+    EXPECT_EQ(circle.use_count(), 2);
+}
+
+TEST(NotNullTest, IsAndAsRequireObject)
+{
+    static_assert(CanNarrow<NotNull<Shape>, Circle>);
+    static_assert(!CanNarrow<NotNull<Shape>, Base>);
+    static_assert(!CanNarrow<NotNull<Base>, Shape>);
+    static_assert(!CanNarrow<NotNull<Base>, Base>);
+    static_assert(!CanNarrow<Nullable<Base>, Base>);
+}
+
+TEST(NullableTest, IsAndAs)
+{
+    auto circle = std::make_shared<Circle>();
+    const Nullable<Shape> shape(circle);
+
+    EXPECT_TRUE(shape.is<Circle>());
+    EXPECT_FALSE(shape.is<Square>());
+    EXPECT_EQ(shape.as<Circle>().get(), circle);
+    EXPECT_FALSE(static_cast<bool>(shape.as<Square>()));
+
+    const Nullable<Shape> empty;
+    EXPECT_FALSE(empty.is<Circle>());
+    EXPECT_FALSE(empty.is<Shape>());
+    EXPECT_FALSE(static_cast<bool>(empty.as<Circle>()));
 }

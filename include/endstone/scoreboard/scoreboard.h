@@ -124,6 +124,12 @@ public:
      * @param slot the slot to remove objectives
      */
     virtual void clearSlot(DisplaySlot slot) = 0;
+
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Scoreboard); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Scoreboard) || target == typeid(Object);
+    }
 };
 
 }  // namespace endstone

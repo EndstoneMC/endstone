@@ -23,7 +23,7 @@ paths:
 - Objects BDS owns reach Python by reference. A handle passed to a Python callback as `std::ref` is a borrow, valid only for the callback; back-port a `develop` fix or test that keeps the handle after the callback only together with its `NotNull` signature.
 - Pass a core object to Python as its bound public type: deduction from the core type picks the unbound type.
 - Register a C++ base class before its subclasses, and every bound type before any signature that names it. A missing base makes `isinstance` disagree with the C++ hierarchy, a base registered after its derived class breaks `import endstone`, and a type named before registration makes stubgen fail on the raw C++ name. For mutually referencing classes, declare both `py::class_` handles before any `.def`.
-- Add every new polymorphic subclass, such as a new `ItemMeta`, to its `polymorphic_type_hook` in `poly.h`.
+- Give a new `Object` subclass its type identity: for an interface core implements, add `registerType<X>().base<Y>()` in `core/type.cpp`; for a header-only type, override `getClassInfo` and `isInstanceOf` inline. `poly.h` needs no entry, and `isinstance` fails for a type with neither.
 - Bind every event with `bind_event<T, Base>(m, "Name", "doc")` in `event.cpp`, which adds `is_cancelled` and `cancel` when the event derives `ICancellable`.
 - Add a new submodule in `endstone_python.cpp` with `def_submodule` and a one-line description.
 - Bind a constant as `.def_property_readonly_static("NAME", [](const py::object &) { return X::Y; }, "doc")`.

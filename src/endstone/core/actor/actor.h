@@ -27,6 +27,7 @@
 #include "endstone/core/level/dimension.h"
 #include "endstone/core/permissions/permissible_base.h"
 #include "endstone/core/server.h"
+#include "endstone/core/type.h"
 
 class Actor;
 
@@ -103,15 +104,12 @@ public:
         return ActorPermissibleBase::get().getEffectivePermissions();
     }
 
+    // Object
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Interface); }
+
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override { return core::isInstanceOf(*this, target); }
+
     // CommandSender
-    [[nodiscard]] ConsoleCommandSender *asConsole() const override { return nullptr; }
-
-    [[nodiscard]] BlockCommandSender *asBlock() const override { return nullptr; }
-
-    [[nodiscard]] Actor *asActor() const override { return const_cast<EndstoneActorBase *>(this); }
-
-    [[nodiscard]] Player *asPlayer() const override { return nullptr; }
-
     void sendMessage(const Message &message) const override {}
 
     void sendErrorMessage(const Message &message) const override {}
@@ -121,10 +119,6 @@ public:
     [[nodiscard]] std::string getName() const override { return CommandUtils::getActorName(getHandle()); }
 
     // Actor
-    [[nodiscard]] Mob *asMob() const override { return nullptr; }
-
-    [[nodiscard]] Item *asItem() const override { return nullptr; }
-
     [[nodiscard]] std::string getType() const override { return getHandle().getActorIdentifier().getCanonicalName(); }
 
     [[nodiscard]] std::uint64_t getRuntimeId() const override { return getHandle().getRuntimeID().raw_id; }
@@ -179,7 +173,7 @@ public:
         setRotation(location.getYaw(), location.getPitch());
         Vec3 to_location{location.getX(), location.getY(), location.getZ()};
         if (getDimension() != to_dimension) {
-            const auto to_dimension_id = to_dimension.as<EndstoneDimension>()->getHandle().getDimensionId();
+            const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
             const ActorDimensionTransferRequest request{getHandle().getDimensionId(), to_dimension_id, to_location,
                                                         ActorDimensionTransferRequest::TargetPolicy::LegacyAuto};
             getHandle().getLevel().entityChangeDimension(getHandle(), request);

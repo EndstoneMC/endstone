@@ -25,7 +25,7 @@ using endstone::core::EndstoneServer;
 
 namespace endstone::core {
 EndstoneBlock::EndstoneBlock(BlockSource &block_source, BlockPos block_pos)
-    : dimension_(block_source.getDimension().getEndstoneDimension().as<EndstoneDimension>()),
+    : dimension_(block_source.getDimension().getEndstoneDimension().cast<EndstoneDimension>()),
       block_source_(block_source), block_pos_(block_pos)
 {
 }
@@ -58,7 +58,7 @@ void EndstoneBlock::setData(const NotNull<BlockData> &data)
 
 void EndstoneBlock::setData(const NotNull<BlockData> &data, bool apply_physics)
 {
-    const ::Block &block = data.as<EndstoneBlockData>()->getHandle();
+    const ::Block &block = data.cast<EndstoneBlockData>()->getHandle();
     if (apply_physics) {
         block_source_.get().setBlock(block_pos_, block, BlockType::UPDATE_NEIGHBORS | BlockType::UPDATE_CLIENTS,
                                      nullptr, nullptr);

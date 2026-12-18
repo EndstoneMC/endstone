@@ -91,7 +91,11 @@ public:
         return owner.value();
     }
 
-    [[nodiscard]] PluginCommand *asPluginCommand() const override { return const_cast<PluginCommand *>(this); }
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(PluginCommand); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(PluginCommand) || target == typeid(Command) || target == typeid(Object);
+    }
 
 private:
     WeakReference<Plugin> owner_;

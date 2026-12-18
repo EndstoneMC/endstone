@@ -47,11 +47,6 @@ EndstoneBlockCommandSender::EndstoneBlockCommandSender(const CommandOrigin &orig
 {
 }
 
-BlockCommandSender *EndstoneBlockCommandSender::asBlock() const
-{
-    return const_cast<EndstoneBlockCommandSender *>(this);
-}
-
 void EndstoneBlockCommandSender::sendMessage(const Message &message) const
 {
     auto send = [weak_output = output_, message] {

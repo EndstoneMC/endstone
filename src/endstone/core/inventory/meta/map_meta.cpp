@@ -24,7 +24,7 @@ EndstoneMapMeta::EndstoneMapMeta(const Nullable<ItemMeta> &meta) : EndstoneItemM
     if (!meta || !meta->as<MapMeta>()) {
         return;
     }
-    const auto m = meta.as<EndstoneMapMeta>();
+    const auto m = meta.cast<EndstoneMapMeta>();
     map_id_ = m->map_id_;
     display_players_ = m->display_players_;
 }

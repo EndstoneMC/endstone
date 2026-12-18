@@ -167,6 +167,12 @@ public:
      * @param locked True to lock the map.
      */
     virtual void setLocked(bool locked) = 0;
+
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(MapView); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(MapView) || target == typeid(Object);
+    }
 };
 
 }  // namespace endstone

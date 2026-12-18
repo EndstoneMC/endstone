@@ -26,7 +26,6 @@ class EndstoneBlockCommandSender : public ServerCommandSender<BlockCommandSender
 public:
     EndstoneBlockCommandSender(const CommandOrigin &origin, std::weak_ptr<CommandOutput> output);
 
-    [[nodiscard]] BlockCommandSender *asBlock() const override;
     void sendMessage(const Message &message) const override;
     void sendErrorMessage(const Message &message) const override;
     [[nodiscard]] std::string getName() const override;

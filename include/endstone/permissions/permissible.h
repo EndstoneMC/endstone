@@ -36,8 +36,6 @@ class PermissionAttachment;
  */
 class Permissible : public Object {
 public:
-    virtual ~Permissible() = default;
-
     /**
      * @brief Gets the permission level of this object
      *
@@ -120,12 +118,5 @@ public:
      * @return Set of currently effective permissions
      */
     [[nodiscard]] virtual std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const = 0;
-
-    /**
-     * @brief Casts a Permissible as CommandSender
-     *
-     * @return CommandSender, nullptr if not a CommandSender
-     */
-    [[nodiscard]] virtual CommandSender *asCommandSender() const = 0;
 };
 }  // namespace endstone

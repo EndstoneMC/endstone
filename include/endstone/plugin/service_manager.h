@@ -80,7 +80,7 @@ public:
     template <typename T>
     [[nodiscard]] Nullable<T> load(std::string name) const
     {
-        return get(std::move(name)).template as<T>();
+        return get(std::move(name)).template cast<T>();
     }
 };
 }  // namespace endstone

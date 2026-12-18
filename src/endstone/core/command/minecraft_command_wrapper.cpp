@@ -21,10 +21,13 @@
 #include "bedrock/locale/i18n.h"
 #include "bedrock/server/commands/command_origin_loader.h"
 #include "bedrock/server/commands/minecraft_commands.h"
+#include "endstone/command/command_sender_wrapper.h"
+#include "endstone/command/console_command_sender.h"
 #include "endstone/core/command/block_command_sender.h"
 #include "endstone/core/command/command_origin_wrapper.h"
 #include "endstone/core/permissions/default_permissions.h"
 #include "endstone/core/server.h"
+#include "endstone/player.h"
 
 namespace endstone::core {
 
@@ -101,15 +104,18 @@ bool MinecraftCommandWrapper::dispatch(const NotNull<CommandSender> &sender, con
 
 std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const NotNull<CommandSender> &sender)
 {
-    if (const auto *block = dynamic_cast<const EndstoneBlockCommandSender *>(&sender); block) {
+    if (const auto *wrapper = sender->as<CommandSenderWrapper>(); wrapper) {
+        return getCommandOrigin(wrapper->getWrapped());
+    }
+    if (const auto *block = dynamic_cast<const EndstoneBlockCommandSender *>(&*sender); block) {
         return block->getOrigin().clone();
     }
-    if (const auto *origin_wrapper = dynamic_cast<const CommandOriginWrapper *>(&sender); origin_wrapper) {
+    if (const auto *origin_wrapper = dynamic_cast<const CommandOriginWrapper *>(&*sender); origin_wrapper) {
         return origin_wrapper->getOrigin().clone();
     }
 
     const auto level = EndstoneServer::getInstance().getEndstoneLevel();
-    if (const auto *console = sender->asConsole(); console) {
+    if (const auto *console = sender->as<ConsoleCommandSender>(); console) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::DedicatedServer));
@@ -120,7 +126,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const N
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
     }
 
-    if (const auto *player = sender->asPlayer(); player) {
+    if (const auto *player = sender->as<Player>(); player) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::Player));
@@ -129,7 +135,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const N
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
     }
 
-    if (const auto *actor = sender->asActor(); actor) {
+    if (const auto *actor = sender->as<Actor>(); actor) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::Entity));

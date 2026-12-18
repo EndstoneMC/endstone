@@ -124,11 +124,6 @@ std::unordered_set<NotNull<PermissionAttachmentInfo>> EndstonePlayer::getEffecti
     return perm_->getEffectivePermissions();
 }
 
-Player *EndstonePlayer::asPlayer() const
-{
-    return const_cast<EndstonePlayer *>(this);
-}
-
 void EndstonePlayer::sendMessage(const Message &message) const
 {
     Preconditions::checkArgument(!std::visit([](const auto &msg) { return msg.empty(); }, message),
@@ -192,7 +187,7 @@ bool EndstonePlayer::teleport(const Location &location)
     Vec3 to_location{location.getX(), location.getY(), location.getZ()};
     if (getDimension() != to_dimension) {
         const auto from_dimension = getHandle().getDimensionId();
-        const auto to_dimension_id = to_dimension.as<EndstoneDimension>()->getHandle().getDimensionId();
+        const auto to_dimension_id = to_dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
         auto current_location = getLocation();
         Vec3 from_location{current_location.getX(), current_location.getY(), current_location.getZ()};
         getHandle().getLevel().requestPlayerChangeDimension(
@@ -261,7 +256,7 @@ void EndstonePlayer::kick(std::string message) const
 
 bool EndstonePlayer::performCommand(std::string command) const
 {
-    return server_.dispatchCommand(*asPlayer(), command);
+    return server_.dispatchCommand(*const_cast<EndstonePlayer *>(this), command);
 }
 
 bool EndstonePlayer::isSneaking() const
@@ -553,7 +548,8 @@ void EndstonePlayer::updateCommands() const
     for (auto it = packet.payload.commands.begin(); it != packet.payload.commands.end();) {
         const auto &name = it->name;
         const auto command = command_map.getCommand(name);
-        if (command && command->isRegistered() && command->testPermissionSilently(*asPlayer())) {
+        if (command && command->isRegistered() &&
+            command->testPermissionSilently(*const_cast<EndstonePlayer *>(this))) {
             if (auto symbol = registry.findEnumValue(name); symbol.value() != 0) {
                 auto symbol_index = static_cast<std::uint32_t>(symbol.toIndex());
                 if (it->permission >= CommandPermissionLevel::Host) {
@@ -679,7 +675,7 @@ void EndstonePlayer::sendMap(const NotNull<MapView> &map)
         })) {
         return;
     }
-    auto &handle = map.as<EndstoneMapView>()->getHandle();
+    auto &handle = map.cast<EndstoneMapView>()->getHandle();
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::MapData);
     auto &pk = static_cast<ClientboundMapItemDataPacket &>(*packet);
     pk.payload.map_id = handle.getMapId();

@@ -94,13 +94,13 @@ Location EndstoneBlockToPlace::getLocation() const
 
 NotNull<BlockState> EndstoneBlockToPlace::captureState() const
 {
-    const ::Block &block = state_->getData().as<EndstoneBlockData>()->getHandle();
+    const ::Block &block = state_->getData().cast<EndstoneBlockData>()->getHandle();
     return std::make_shared<EndstoneBlockState>(state_->getDimension(), BlockPos(getX(), getY(), getZ()), block);
 }
 
 std::unique_ptr<Block> EndstoneBlockToPlace::clone() const
 {
-    const ::Block &block = state_->getData().as<EndstoneBlockData>()->getHandle();
+    const ::Block &block = state_->getData().cast<EndstoneBlockData>()->getHandle();
     const NotNull<EndstoneBlockState> cloned_state =
         std::make_shared<EndstoneBlockState>(state_->getDimension(), BlockPos(getX(), getY(), getZ()), block);
     return std::make_unique<EndstoneBlockToPlace>(cloned_state);

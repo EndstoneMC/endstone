@@ -22,7 +22,7 @@ EndstoneMapRenderer::EndstoneMapRenderer() : MapRenderer(false) {}
 
 void EndstoneMapRenderer::render(NotNull<MapView> map, MapCanvas &canvas, NotNull<Player> player)
 {
-    auto &handle = map.as<EndstoneMapView>()->getHandle();
+    auto &handle = map.cast<EndstoneMapView>()->getHandle();
 
     // Map
     auto pixels = handle.getPixels();

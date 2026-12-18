@@ -26,6 +26,7 @@
 #include "endstone/core/inventory/item_metas.h"
 #include "endstone/core/nbt.h"
 #include "endstone/core/server.h"
+#include "endstone/core/type.h"
 #include "endstone/inventory/item_type.h"
 #include "endstone/inventory/meta/item_meta.h"
 
@@ -51,7 +52,7 @@ public:
         if (!meta) {
             return;
         }
-        const auto m = meta.as<EndstoneItemMetaBase>();
+        const auto m = meta.cast<EndstoneItemMetaBase>();
         display_name_ = m->display_name_;
         lore_ = m->lore_;
         enchantments_ = m->enchantments_;
@@ -87,7 +88,9 @@ public:
         }
     }
 
-    [[nodiscard]] ItemMeta::Type getType() const override { return Interface::MetaType; }
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Interface); }
+
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override { return core::isInstanceOf(*this, target); }
 
     [[nodiscard]] bool hasDisplayName() const override { return !display_name_.empty(); }
 

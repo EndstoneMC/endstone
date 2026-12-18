@@ -10,9 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
+- Added a unified `Object::as<T>()` and `is<T>()` casting API, also on `NotNull<T>` and `Nullable<T>`, where `as<T>()` on a handle returns a `Nullable<T>` that shares ownership.
 
 ### Changed
 
+- **BREAKING**: Replaced `asPlayer()`, `asMob()`, `asConsole()`, `asPluginCommand()`, `ItemMeta::getType()` and the other `asXxx()` casts with `as<T>()` and `is<T>()`; in Python, use `isinstance()` as before.
 - **BREAKING**: C++ `Scheduler::getPendingTasks()` returns `NotNull<Task>` handles instead of raw pointers.
 - **BREAKING**: `BlockPlaceEvent.block` is now the placed block, and `block_placed_state` and `block_replaced` become `block_placed` and `block_replaced_state`.
 

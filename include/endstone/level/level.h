@@ -82,6 +82,12 @@ public:
      * @return This level's Seed
      */
     [[nodiscard]] virtual std::int64_t getSeed() const = 0;
+
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Level); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Level) || target == typeid(Object);
+    }
 };
 
 }  // namespace endstone

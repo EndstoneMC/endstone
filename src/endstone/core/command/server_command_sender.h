@@ -19,6 +19,7 @@
 
 #include "endstone/core/permissions/permissible_base.h"
 #include "endstone/core/server.h"
+#include "endstone/core/type.h"
 
 namespace endstone::core {
 template <typename Interface>
@@ -74,13 +75,9 @@ public:
         return perm_->getEffectivePermissions();
     }
 
-    [[nodiscard]] ConsoleCommandSender *asConsole() const override { return nullptr; }
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Interface); }
 
-    [[nodiscard]] BlockCommandSender *asBlock() const override { return nullptr; }
-
-    [[nodiscard]] Actor *asActor() const override { return nullptr; }
-
-    [[nodiscard]] Player *asPlayer() const override { return nullptr; }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override { return core::isInstanceOf(*this, target); }
 
 private:
     mutable std::shared_ptr<PermissibleBase> perm_;

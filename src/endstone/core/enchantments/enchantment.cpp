@@ -42,7 +42,7 @@ int EndstoneEnchantment::getStartLevel() const
 
 bool EndstoneEnchantment::conflictsWith(const NotNull<Enchantment> &other) const
 {
-    return !getHandle().isCompatibleWith(other.as<EndstoneEnchantment>()->getHandle().getEnchantType());
+    return !getHandle().isCompatibleWith(other.cast<EndstoneEnchantment>()->getHandle().getEnchantType());
 }
 
 bool EndstoneEnchantment::canEnchantItem(const ItemStack &item) const

@@ -83,6 +83,7 @@
 #include "endstone/core/plugin/python_plugin_loader.h"
 #include "endstone/core/registry.h"
 #include "endstone/core/signal_handler.h"
+#include "endstone/core/type.h"
 #include "endstone/core/util/uuid.h"
 #include "endstone/event/chunk/chunk_load_event.h"
 #include "endstone/event/chunk/chunk_unload_event.h"
@@ -150,6 +151,7 @@ std::atomic<bool> EndstoneServer::running_{true};
 
 EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
 {
+    registerTypes();
     EndstoneServer::getLogger().info("{}This server is running {} version: {} (Minecraft: {})",
                                      ColorFormat::DarkAqua + ColorFormat::Bold, EndstoneServer::getName(),
                                      EndstoneServer::getVersion(), EndstoneServer::getMinecraftVersion());
@@ -172,9 +174,8 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
     // TODO(fixme): remove in v0.12, where enablePlugin registers commands through Server::getCommandMap
     plugin_manager_->setBeforeEnable([this](const NotNull<Plugin> &plugin) {
         for (const auto &command : plugin->getDescription().getCommands()) {
-            if (const auto existing = command_map_->getCommand(command.getName());
-                existing && existing->getName() == command.getName() && existing->asPluginCommand() &&
-                plugin == existing->asPluginCommand()->getPlugin()) {
+            if (const auto existing = command_map_->getCommand(command.getName()).as<PluginCommand>();
+                existing && existing->getName() == command.getName() && plugin == existing->getPlugin()) {
                 continue;
             }
             command_map_->registerCommand<PluginCommand>(command, plugin);
@@ -591,10 +592,7 @@ EndstonePluginManager &EndstoneServer::getEndstonePluginManager() const
 
 Nullable<PluginCommand> EndstoneServer::getPluginCommand(std::string name) const
 {
-    if (auto command = command_map_->getCommand(name)) {
-        return command->asPluginCommand();
-    }
-    return nullptr;
+    return command_map_->getCommand(name).as<PluginCommand>();
 }
 
 NotNull<ConsoleCommandSender> EndstoneServer::getCommandSender() const
@@ -790,7 +788,7 @@ void EndstoneServer::broadcast(const Message &message, const std::string &permis
 {
     std::unordered_set<const CommandSender *> recipients;
     for (const auto &permissible : getPluginManager().getPermissionSubscriptions(permission)) {
-        if (const auto *sender = permissible->asCommandSender(); sender && sender->hasPermission(permission)) {
+        if (const auto *sender = permissible->as<CommandSender>(); sender && sender->hasPermission(permission)) {
             recipients.insert(sender);
         }
     }
@@ -1030,7 +1028,7 @@ void EndstoneServer::setPlayerBoard(EndstonePlayer &player, const NotNull<Scoreb
         player_boards_.erase(player.getUniqueId());
     }
     else {
-        player_boards_.insert_or_assign(player.getUniqueId(), scoreboard.as<EndstoneScoreboard>());
+        player_boards_.insert_or_assign(player.getUniqueId(), scoreboard.cast<EndstoneScoreboard>());
     }
 
     // add player to the new board

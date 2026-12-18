@@ -50,7 +50,8 @@ public:
     void removeAttachment(const NotNull<PermissionAttachment> &attachment) override;
     void recalculatePermissions() override;
     [[nodiscard]] std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const override;
-    [[nodiscard]] CommandSender *asCommandSender() const override;
+    [[nodiscard]] ClassInfo getClassInfo() const override;
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override;
     void clearPermissions();
 
 private:

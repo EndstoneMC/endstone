@@ -166,6 +166,12 @@ public:
         perm->recalculatePermissibles();
     }
 
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Permission); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Permission) || target == typeid(Object);
+    }
+
 private:
     std::string name_;
     std::unordered_map<std::string, bool> children_;

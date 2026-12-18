@@ -26,6 +26,7 @@
 
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
+#include "endstone/core/type.h"
 #include "endstone/permissions/permission.h"
 #include "endstone/permissions/permission_attachment_info.h"
 
@@ -147,7 +148,7 @@ void PermissibleBase::removeAttachment(const NotNull<PermissionAttachment> &atta
         std::unique_lock lock(permissions_mtx_);
         const auto it = std::ranges::find(attachments_, attachment);
         if (it == attachments_.end()) {
-            const auto *sender = parent_.asCommandSender();
+            const auto *sender = parent_.as<CommandSender>();
             Preconditions::checkArgument(false, "Given attachment is not part of Permissible object {}",
                                          sender ? sender->getName() : std::string("unknown"));
         }
@@ -216,9 +217,14 @@ std::unordered_set<NotNull<PermissionAttachmentInfo>> PermissibleBase::getEffect
     return result;
 }
 
-CommandSender *PermissibleBase::asCommandSender() const
+ClassInfo PermissibleBase::getClassInfo() const
 {
-    return nullptr;
+    return typeid(Permissible);
+}
+
+bool PermissibleBase::isInstanceOf(ClassInfo target) const
+{
+    return core::isInstanceOf(*this, target);
 }
 
 void PermissibleBase::clearPermissions()

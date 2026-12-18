@@ -24,6 +24,8 @@
 
 namespace endstone {
 
+class Player;
+
 /**
  * @brief Called when the server receives a packet from a connected client.
  */
