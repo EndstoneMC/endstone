@@ -300,7 +300,7 @@ void init_server(py::class_<Server> &server)
                                "Gets the current language interface used by the server.")
         .def_property_readonly("plugin_manager", &Server::getPluginManager, py::return_value_policy::reference,
                                "Gets the plugin manager for interfacing with plugins.")
-        .def("get_plugin_command", &Server::getPluginCommand, py::arg("name"), py::return_value_policy::reference,
+        .def("get_plugin_command", &Server::getPluginCommand, py::arg("name"),
              "Gets a PluginCommand with the given name or alias.")
         .def_property_readonly("command_sender", &Server::getCommandSender, "Gets a CommandSender for this server.")
         .def("dispatch_command", &Server::dispatchCommand, py::arg("sender"), py::arg("command_line"),

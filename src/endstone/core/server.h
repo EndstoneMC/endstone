@@ -88,7 +88,7 @@ public:
     [[nodiscard]] EndstoneCommandMap &getCommandMap() const;
     [[nodiscard]] PluginManager &getPluginManager() const override;
     [[nodiscard]] EndstonePluginManager &getEndstonePluginManager() const;
-    [[nodiscard]] PluginCommand *getPluginCommand(std::string name) const override;
+    [[nodiscard]] Nullable<PluginCommand> getPluginCommand(std::string name) const override;
     [[nodiscard]] NotNull<ConsoleCommandSender> getCommandSender() const override;
     [[nodiscard]] bool dispatchCommand(const NotNull<CommandSender> &sender, std::string command_line) const override;
 

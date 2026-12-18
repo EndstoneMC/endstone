@@ -120,7 +120,7 @@ public:
      * @param name the name of the command to retrieve
      * @return a plugin command if found, null otherwise
      */
-    [[nodiscard]] virtual PluginCommand *getPluginCommand(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<PluginCommand> getPluginCommand(std::string name) const = 0;
 
     /**
      * @brief Gets a CommandSender for this server.

@@ -121,7 +121,7 @@ public:
      * @param name name or alias of the command
      * @return the plugin command if found, otherwise null
      */
-    [[nodiscard]] PluginCommand *getCommand(std::string name) const
+    [[nodiscard]] Nullable<PluginCommand> getCommand(std::string name) const
     {
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         return getServer().getPluginCommand(name);

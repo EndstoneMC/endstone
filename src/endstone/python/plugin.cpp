@@ -179,7 +179,7 @@ void init_plugin(py::module &m)
         .def_property_readonly("is_enabled", &Plugin::isEnabled,
                                "Returns a value indicating whether this plugin is currently enabled")
         .def_property_readonly("name", &Plugin::getName, "Returns the name of the plugin.")
-        .def("get_command", &Plugin::getCommand, py::return_value_policy::reference, py::arg("name"),
+        .def("get_command", &Plugin::getCommand, py::arg("name"),
              "Gets the command with the given name, specific to this plugin.")
         .def_property_readonly("data_folder", &Plugin::getDataFolder,
                                "Returns the folder that the plugin data's files are located in.");

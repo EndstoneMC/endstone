@@ -589,7 +589,7 @@ EndstonePluginManager &EndstoneServer::getEndstonePluginManager() const
     return *plugin_manager_;
 }
 
-PluginCommand *EndstoneServer::getPluginCommand(std::string name) const
+Nullable<PluginCommand> EndstoneServer::getPluginCommand(std::string name) const
 {
     if (auto command = command_map_->getCommand(name)) {
         return command->asPluginCommand();
