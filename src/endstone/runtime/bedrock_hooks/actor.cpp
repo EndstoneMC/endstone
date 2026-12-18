@@ -44,6 +44,10 @@ void Actor::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int 
         if (e.isCancelled()) {
             return;
         }
+        if (&e.getTo().getDimension() != &actor.getDimension()) {
+            actor.teleport(e.getTo());
+            return;
+        }
         position = {e.getTo().getX(), e.getTo().getY(), e.getTo().getZ()};
     }
     ENDSTONE_HOOK_CALL_ORIGINAL(&Actor::teleportTo, this, position, should_stop_riding, cause, entity_type,
