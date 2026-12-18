@@ -50,7 +50,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def(py::self == std::string_view())
         .def(py::self != std::string_view());
 
-    py::class_<ItemMeta>(m, "ItemMeta", "Represents the metadata of a generic item.")
+    py::class_<ItemMeta, py::smart_holder>(m, "ItemMeta", "Represents the metadata of a generic item.")
         .def("clone", &ItemMeta::clone, "Creates a clone of the current metadata.")
         .def_property_readonly("has_display_name", &ItemMeta::hasDisplayName, "Checks for existence of a display name.")
         .def_property("display_name", &ItemMeta::getDisplayName, &ItemMeta::setDisplayName,
@@ -76,7 +76,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def_property("is_unbreakable", &ItemMeta::isUnbreakable, &ItemMeta::setUnbreakable,
                       "Gets or sets the unbreakable tag. An unbreakable item will not lose durability.");
 
-    py::class_<MapMeta, ItemMeta>(m, "MapMeta", "Represents the metadata for a map item.")
+    py::class_<MapMeta, ItemMeta, py::smart_holder>(m, "MapMeta", "Represents the metadata for a map item.")
         .def_property_readonly("has_map_id", &MapMeta::hasMapId, "Checks for existence of a map ID number.")
         .def_property("map_id", &MapMeta::getMapId, &MapMeta::setMapId,
                       "Gets or sets the map ID. This is used to determine what map is displayed.")

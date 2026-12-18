@@ -141,7 +141,7 @@ bool EndstoneItemStack::isSimilar(const Impl &other) const
                          : !rhs.hasItemMeta();
 }
 
-std::unique_ptr<ItemMeta> EndstoneItemStack::getItemMeta() const
+Nullable<ItemMeta> EndstoneItemStack::getItemMeta() const
 {
     return getItemMeta(&item_);
 }
@@ -198,7 +198,7 @@ const ItemType &EndstoneItemStack::getType(const ItemStackBase *item)
     return (item && *item) ? *ItemType::get(item->getItem()->getFullItemName()) : *ItemType::get(ItemType::Air);
 }
 
-std::unique_ptr<ItemMeta> EndstoneItemStack::getItemMeta(const ItemStackBase *item)
+Nullable<ItemMeta> EndstoneItemStack::getItemMeta(const ItemStackBase *item)
 {
     const auto &type = getType(item);
     if (!hasItemMeta(item)) {
