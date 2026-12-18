@@ -100,8 +100,8 @@ public:
                 plugin->getLogger().error(e.what());
                 return;
             }
-            auto event = std::make_shared<PluginEnableEvent>(plugin);
-            server_.getPluginManager().callEvent(*event);
+            const auto event = std::make_shared<PluginEnableEvent>(plugin);
+            server_.getPluginManager().callEvent(event);
         }
     }
 
@@ -117,8 +117,8 @@ public:
                 plugin->getLogger().error(e.what());
                 return;
             }
-            auto event = std::make_shared<PluginDisableEvent>(plugin);
-            server_.getPluginManager().callEvent(*event);
+            const auto event = std::make_shared<PluginDisableEvent>(plugin);
+            server_.getPluginManager().callEvent(event);
         }
     }
 

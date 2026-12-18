@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="163" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="163" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="164" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="164" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classendstone_1_1Plugin_1af89a58b391c1b932c5d3580fc2ccb764" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>class</type>
@@ -38,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="164" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="164" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="165" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="165" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="186" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="186" bodyend="186"/>
+        <location file="include/endstone/plugin/plugin.h" line="187" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="187" bodyend="187"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Plugin_1adfef6b28e088eeba9322262d6c4bab5b" prot="private" static="no" mutable="no">
         <type>PluginLoader *</type>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="187" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="187" bodyend="187"/>
+        <location file="include/endstone/plugin/plugin.h" line="188" column="18" bodyfile="include/endstone/plugin/plugin.h" bodystart="188" bodyend="188"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Plugin_1abb783c24dd0a315c59a4c03e619779b3" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1Server" kindref="compound">Server</ref> *</type>
@@ -85,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="188" column="12" bodyfile="include/endstone/plugin/plugin.h" bodystart="188" bodyend="188"/>
+        <location file="include/endstone/plugin/plugin.h" line="189" column="12" bodyfile="include/endstone/plugin/plugin.h" bodystart="189" bodyend="189"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Plugin_1a8772bd2b390aee5e1cf0ff8ed982ffe4" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1Logger" kindref="compound">Logger</ref> *</type>
@@ -100,7 +100,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="189" column="12" bodyfile="include/endstone/plugin/plugin.h" bodystart="189" bodyend="189"/>
+        <location file="include/endstone/plugin/plugin.h" line="190" column="12" bodyfile="include/endstone/plugin/plugin.h" bodystart="190" bodyend="190"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Plugin_1a9ca34c145db5a8a408d70fff3080e032" prot="private" static="no" mutable="no">
         <type>std::filesystem::path</type>
@@ -114,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="190" column="27" bodyfile="include/endstone/plugin/plugin.h" bodystart="190" bodyend="-1"/>
+        <location file="include/endstone/plugin/plugin.h" line="191" column="27" bodyfile="include/endstone/plugin/plugin.h" bodystart="191" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -422,7 +422,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="139" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="139" bodyend="145"/>
+        <location file="include/endstone/plugin/plugin.h" line="139" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="139" bodyend="146"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Plugin_1a5a480b1117f2d8459e4923e1808f1239" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -455,7 +455,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="148" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="148" bodyend="154"/>
+        <location file="include/endstone/plugin/plugin.h" line="149" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="149" bodyend="155"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Plugin_1a30fb76c75e481cdce8934bb7ef574f80" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
@@ -470,7 +470,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="156" column="16" bodyfile="include/endstone/plugin/plugin.h" bodystart="156" bodyend="156"/>
+        <location file="include/endstone/plugin/plugin.h" line="157" column="16" bodyfile="include/endstone/plugin/plugin.h" bodystart="157" bodyend="157"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Plugin_1aabf8a2e71c0fafb4ae7267a872a57ca5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -489,7 +489,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="157" column="11" bodyfile="include/endstone/plugin/plugin.h" bodystart="157" bodyend="160"/>
+        <location file="include/endstone/plugin/plugin.h" line="158" column="11" bodyfile="include/endstone/plugin/plugin.h" bodystart="158" bodyend="161"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -520,7 +520,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/plugin/plugin.h" line="171" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="171" bodyend="183"/>
+        <location file="include/endstone/plugin/plugin.h" line="172" column="10" bodyfile="include/endstone/plugin/plugin.h" bodystart="172" bodyend="184"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -574,7 +574,7 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/plugin/plugin.h" line="44" column="1" bodyfile="include/endstone/plugin/plugin.h" bodystart="44" bodyend="191"/>
+    <location file="include/endstone/plugin/plugin.h" line="44" column="1" bodyfile="include/endstone/plugin/plugin.h" bodystart="44" bodyend="192"/>
     <listofallmembers>
       <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::Plugin</scope><name>as</name></member>
       <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::Plugin</scope><name>as</name></member>

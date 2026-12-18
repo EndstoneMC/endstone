@@ -87,7 +87,8 @@ public:
                        bool ignore_cancelled = false)
     {
         getServer().getPluginManager().registerEvent(
-            EventType::NAME, [func, &instance](Event &e) { (instance.*func)(static_cast<EventType &>(e)); }, priority,
+            EventType::NAME,
+            [func, &instance](const NotNull<Event> &e) { (instance.*func)(static_cast<EventType &>(*e)); }, priority,
             *this, ignore_cancelled);
     }
 
@@ -96,7 +97,7 @@ public:
                        bool ignore_cancelled = false)
     {
         getServer().getPluginManager().registerEvent(
-            EventType::NAME, [func](Event &e) { func(static_cast<EventType &>(e)); }, priority, *this,
+            EventType::NAME, [func](const NotNull<Event> &e) { func(static_cast<EventType &>(*e)); }, priority, *this,
             ignore_cancelled);
     }
 

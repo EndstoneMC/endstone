@@ -42,7 +42,7 @@ class HandlerList;
 
 class EventHandler {
 public:
-    EventHandler(std::string event, std::function<void(Event &)> executor, EventPriority priority,
+    EventHandler(std::string event, std::function<void(const NotNull<Event> &)> executor, EventPriority priority,
                  const NotNull<Plugin> &plugin, bool ignore_cancelled)
         : event_(std::move(event)), executor_(std::move(executor)), priority_(priority), plugin_(plugin),
           ignore_cancelled_(ignore_cancelled)
@@ -59,9 +59,9 @@ public:
 
     [[nodiscard]] bool isIgnoreCancelled() const { return ignore_cancelled_; }
 
-    void callEvent(Event &event) const
+    void callEvent(const NotNull<Event> &event) const
     {
-        if (event.isCancellable() && event.cancelled_ && isIgnoreCancelled()) {
+        if (event->isCancellable() && event->cancelled_ && isIgnoreCancelled()) {
             return;
         }
         executor_(event);
@@ -74,7 +74,7 @@ private:
     friend class core::EndstonePluginManager;
 
     std::string event_;
-    std::function<void(Event &)> executor_;
+    std::function<void(const NotNull<Event> &)> executor_;
     EventPriority priority_;
     WeakReference<Plugin> plugin_;
     bool ignore_cancelled_;

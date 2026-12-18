@@ -52,8 +52,8 @@ _Represents a registered_ [_**EventHandler**_](classendstone_1_1EventHandler.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**EventHandler**](#function-eventhandler) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, bool ignore\_cancelled) <br> |
-|  void | [**callEvent**](#function-callevent) ([**Event**](classendstone_1_1Event.md) & event) const<br> |
+|   | [**EventHandler**](#function-eventhandler) (std::string event, std::function&lt; void(const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Event**](classendstone_1_1Event.md) &gt; &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, bool ignore\_cancelled) <br> |
+|  void | [**callEvent**](#function-callevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Event**](classendstone_1_1Event.md) &gt; & event) const<br> |
 |  std::string | [**getEventType**](#function-geteventtype) () const<br> |
 |  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getPlugin**](#function-getplugin) () const<br> |
 |  [**EventPriority**](namespaceendstone.md#enum-eventpriority) | [**getPriority**](#function-getpriority) () const<br> |
@@ -96,7 +96,7 @@ _Represents a registered_ [_**EventHandler**_](classendstone_1_1EventHandler.md)
 ```C++
 inline endstone::EventHandler::EventHandler (
     std::string event,
-    std::function< void( Event &)> executor,
+    std::function< void(const NotNull < Event > &)> executor,
     EventPriority priority,
     const NotNull < Plugin > & plugin,
     bool ignore_cancelled
@@ -114,7 +114,7 @@ inline endstone::EventHandler::EventHandler (
 
 ```C++
 inline void endstone::EventHandler::callEvent (
-    Event & event
+    const NotNull < Event > & event
 ) const
 ```
 

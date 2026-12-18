@@ -55,7 +55,7 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 |   | [**PluginManager**](#function-pluginmanager-12) () = default<br> |
 |   | [**PluginManager**](#function-pluginmanager-22) (PluginManager const &) = delete<br> |
 | virtual void | [**addPermission**](#function-addpermission) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; perm) = 0<br> |
-| virtual void | [**callEvent**](#function-callevent) ([**Event**](classendstone_1_1Event.md) & event) = 0<br> |
+| virtual void | [**callEvent**](#function-callevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Event**](classendstone_1_1Event.md) &gt; & event) = 0<br> |
 | virtual void | [**clearPlugins**](#function-clearplugins) () = 0<br> |
 | virtual void | [**disablePlugin**](#function-disableplugin) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) = 0<br> |
 | virtual void | [**disablePlugins**](#function-disableplugins) () = 0<br> |
@@ -75,7 +75,7 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; &gt; | [**loadPlugins**](#function-loadplugins-22) (std::vector&lt; std::string &gt; files) = 0<br> |
 |  PluginManager & | [**operator=**](#function-operator) (PluginManager const &) = delete<br> |
 | virtual void | [**recalculatePermissionDefaults**](#function-recalculatepermissiondefaults) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br> |
-| virtual void | [**registerEvent**](#function-registerevent) (std::string event, std::function&lt; void([**Event**](classendstone_1_1Event.md) &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, bool ignore\_cancelled) = 0<br> |
+| virtual void | [**registerEvent**](#function-registerevent) (std::string event, std::function&lt; void(const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Event**](classendstone_1_1Event.md) &gt; &)&gt; executor, [**EventPriority**](namespaceendstone.md#enum-eventpriority) priority, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, bool ignore\_cancelled) = 0<br> |
 | virtual void | [**registerLoader**](#function-registerloader) (std::unique\_ptr&lt; [**PluginLoader**](classendstone_1_1PluginLoader.md) &gt; loader) = 0<br> |
 | virtual void | [**removePermission**](#function-removepermission-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br> |
 | virtual void | [**removePermission**](#function-removepermission-22) (std::string name) = 0<br> |
@@ -185,7 +185,7 @@ Adds a [**Permission**](classendstone_1_1Permission.md) to this plugin manager.
 
 ```C++
 virtual void endstone::PluginManager::callEvent (
-    Event & event
+    const NotNull < Event > & event
 ) = 0
 ```
 
@@ -791,7 +791,7 @@ This will have no effect if the specified permission is not registered here.
 ```C++
 virtual void endstone::PluginManager::registerEvent (
     std::string event,
-    std::function< void( Event &)> executor,
+    std::function< void(const NotNull < Event > &)> executor,
     EventPriority priority,
     const NotNull < Plugin > & plugin,
     bool ignore_cancelled
