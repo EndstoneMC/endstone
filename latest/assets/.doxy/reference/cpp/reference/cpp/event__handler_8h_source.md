@@ -30,6 +30,7 @@
 #include <utility>
 #include <vector>
 
+#include "endstone/check.h"
 #include "endstone/event/event.h"
 #include "endstone/event/event_priority.h"
 #include "endstone/plugin/plugin.h"
@@ -48,7 +49,12 @@ public:
     {
     }
 
-    [[nodiscard]] NotNull<Plugin> getPlugin() const { return plugin_.get().value(); }
+    [[nodiscard]] NotNull<Plugin> getPlugin() const
+    {
+        const auto plugin = plugin_.get();
+        Preconditions::checkState(plugin != nullptr, "Plugin no longer present.");
+        return plugin.value();
+    }
     [[nodiscard]] EventPriority getPriority() const { return priority_; }
 
     [[nodiscard]] bool isIgnoreCancelled() const { return ignore_cancelled_; }

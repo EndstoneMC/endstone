@@ -1596,14 +1596,14 @@
         </inbodydescription>
         <location file="include/endstone/player.h" line="473" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Player_1a4724e064b700532ef4ea3155cab9910d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Player_1ac985e77cd7b680b153225f96abff83f4" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::Player::sendMap</definition>
-        <argsstring>(MapView &amp;map)=0</argsstring>
+        <argsstring>(const NotNull&lt; MapView &gt; &amp;map)=0</argsstring>
         <name>sendMap</name>
         <qualifiedname>endstone::Player::sendMap</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1MapView" kindref="compound">MapView</ref> &gt; &amp;</type>
           <declname>map</declname>
         </param>
         <briefdescription>
@@ -1804,7 +1804,7 @@
       <member refid="classendstone_1_1CommandSender_1a25f6e7b7397652fd14cb57bc994b00eb" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>sendErrorMessage</name></member>
       <member refid="classendstone_1_1CommandSender_1ab61032bb4ef9bb659a21c69616e2567c" prot="public" virt="non-virtual"><scope>endstone::Player</scope><name>sendErrorMessage</name></member>
       <member refid="classendstone_1_1Player_1acfa7b2445c386d21b05ee441c614cf9e" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>sendForm</name></member>
-      <member refid="classendstone_1_1Player_1a4724e064b700532ef4ea3155cab9910d" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>sendMap</name></member>
+      <member refid="classendstone_1_1Player_1ac985e77cd7b680b153225f96abff83f4" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>sendMap</name></member>
       <member refid="classendstone_1_1CommandSender_1a000782a076576822ea70b640f5f230ea" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>sendMessage</name></member>
       <member refid="classendstone_1_1CommandSender_1a5b5362b6c8db65d78676386397ad9f6c" prot="public" virt="non-virtual"><scope>endstone::Player</scope><name>sendMessage</name></member>
       <member refid="classendstone_1_1Player_1a68b095f25d166158a3e03d1840194896" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>sendPacket</name></member>

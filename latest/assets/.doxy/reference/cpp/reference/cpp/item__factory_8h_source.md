@@ -37,11 +37,11 @@ public:
 
     [[nodiscard]] virtual Nullable<ItemMeta> getItemMeta(ItemTypeId type) const = 0;
 
-    [[nodiscard]] virtual bool isApplicable(const ItemMeta *meta, ItemTypeId type) const = 0;
+    [[nodiscard]] virtual bool isApplicable(const Nullable<ItemMeta> &meta, ItemTypeId type) const = 0;
 
-    [[nodiscard]] virtual bool equals(const ItemMeta *meta1, const ItemMeta *meta2) const = 0;
+    [[nodiscard]] virtual bool equals(const Nullable<ItemMeta> &meta1, const Nullable<ItemMeta> &meta2) const = 0;
 
-    [[nodiscard]] virtual Nullable<ItemMeta> asMetaFor(const ItemMeta *meta, ItemTypeId type) const = 0;
+    [[nodiscard]] virtual Nullable<ItemMeta> asMetaFor(const NotNull<ItemMeta> &meta, ItemTypeId type) const = 0;
 };
 }  // namespace endstone
 ```

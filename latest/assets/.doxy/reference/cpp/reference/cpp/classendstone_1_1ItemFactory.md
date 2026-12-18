@@ -51,10 +51,10 @@
 
 | Type | Name |
 | ---: | :--- |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**asMetaFor**](#function-asmetafor) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_Returns an appropriate item meta for the specified item type._  |
-| virtual bool | [**equals**](#function-equals) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta1, const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta2) const = 0<br>_This method is used to compare two_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _objects._ |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**asMetaFor**](#function-asmetafor) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_Returns an appropriate item meta for the specified item type._  |
+| virtual bool | [**equals**](#function-equals) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta1, const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta2) const = 0<br>_This method is used to compare two_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _objects._ |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; | [**getItemMeta**](#function-getitemmeta) ([**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_This creates a new item meta for the item type._  |
-| virtual bool | [**isApplicable**](#function-isapplicable) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_This method checks the item meta to confirm that it is applicable (no data lost if applied) to the specified_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
+| virtual bool | [**isApplicable**](#function-isapplicable) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta, [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) const = 0<br>_This method checks the item meta to confirm that it is applicable (no data lost if applied) to the specified_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
 | virtual  | [**~ItemFactory**](#function-itemfactory) () = default<br> |
 
 
@@ -94,7 +94,7 @@
 _Returns an appropriate item meta for the specified item type._ 
 ```C++
 virtual Nullable < ItemMeta > endstone::ItemFactory::asMetaFor (
-    const ItemMeta * meta,
+    const NotNull < ItemMeta > & meta,
     ItemTypeId type
 ) const = 0
 ```
@@ -121,6 +121,13 @@ An appropriate item meta for the specified item type.
 
 
 
+**Exception:**
+
+
+* `std::invalid_argument` if the specified meta is empty 
+
+
+
 
         
 
@@ -133,8 +140,8 @@ An appropriate item meta for the specified item type.
 _This method is used to compare two_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _objects._
 ```C++
 virtual bool endstone::ItemFactory::equals (
-    const ItemMeta * meta1,
-    const ItemMeta * meta2
+    const Nullable < ItemMeta > & meta1,
+    const Nullable < ItemMeta > & meta2
 ) const = 0
 ```
 
@@ -203,7 +210,7 @@ a new [**ItemMeta**](classendstone_1_1ItemMeta.md) that could be applied to an i
 _This method checks the item meta to confirm that it is applicable (no data lost if applied) to the specified_ [_**ItemStack**_](classendstone_1_1ItemStack.md) _._
 ```C++
 virtual bool endstone::ItemFactory::isApplicable (
-    const ItemMeta * meta,
+    const Nullable < ItemMeta > & meta,
     ItemTypeId type
 ) const = 0
 ```

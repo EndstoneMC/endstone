@@ -714,14 +714,14 @@
         </inbodydescription>
         <location file="include/endstone/enchantments/enchantment.h" line="247" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Enchantment_1a037e2e31c6eb1ea2dcf82fe33dc7d89e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Enchantment_1a5062aae5aeb4f7dec2eebd0114b2d971" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
         <definition>virtual bool endstone::Enchantment::conflictsWith</definition>
-        <argsstring>(const Enchantment &amp;other) const =0</argsstring>
+        <argsstring>(const NotNull&lt; Enchantment &gt; &amp;other) const =0</argsstring>
         <name>conflictsWith</name>
         <qualifiedname>endstone::Enchantment::conflictsWith</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1Enchantment" kindref="compound">Enchantment</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Enchantment" kindref="compound">Enchantment</ref> &gt; &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -814,7 +814,7 @@
       <member refid="classendstone_1_1Enchantment_1a940db5ad3f732d219e93c15790e1dcda" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>Breach</name></member>
       <member refid="classendstone_1_1Enchantment_1a2cf0c30780f0ccb58f1ac2576c35ab35" prot="public" virt="pure-virtual"><scope>endstone::Enchantment</scope><name>canEnchantItem</name></member>
       <member refid="classendstone_1_1Enchantment_1a8d0b2beb68bd080060160e20991f0db2" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>Channeling</name></member>
-      <member refid="classendstone_1_1Enchantment_1a037e2e31c6eb1ea2dcf82fe33dc7d89e" prot="public" virt="pure-virtual"><scope>endstone::Enchantment</scope><name>conflictsWith</name></member>
+      <member refid="classendstone_1_1Enchantment_1a5062aae5aeb4f7dec2eebd0114b2d971" prot="public" virt="pure-virtual"><scope>endstone::Enchantment</scope><name>conflictsWith</name></member>
       <member refid="classendstone_1_1Enchantment_1afa3ddb9920176f9ae34c0365ce2fb678" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>CurseOfBinding</name></member>
       <member refid="classendstone_1_1Enchantment_1ab225e12bdf8a6349260ca6364997eb4f" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>CurseOfVanishing</name></member>
       <member refid="classendstone_1_1Enchantment_1a72cc616fb733110b6e50e0aea44858b3" prot="public" virt="non-virtual"><scope>endstone::Enchantment</scope><name>Density</name></member>

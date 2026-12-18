@@ -126,7 +126,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 | Type | Name |
 | ---: | :--- |
 | virtual bool | [**canEnchantItem**](#function-canenchantitem) (const [**ItemStack**](classendstone_1_1ItemStack.md) & item) const = 0<br>_Checks if this_ [_**Enchantment**_](classendstone_1_1Enchantment.md) _may be applied to the given_[_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
-| virtual bool | [**conflictsWith**](#function-conflictswith) (const [**Enchantment**](classendstone_1_1Enchantment.md) & other) const = 0<br>_Check if this enchantment conflicts with another enchantment._  |
+| virtual bool | [**conflictsWith**](#function-conflictswith) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Enchantment**](classendstone_1_1Enchantment.md) &gt; & other) const = 0<br>_Check if this enchantment conflicts with another enchantment._  |
 | virtual int | [**getMaxLevel**](#function-getmaxlevel) () const = 0<br>_Gets the maximum level that this_ [_**Enchantment**_](classendstone_1_1Enchantment.md) _may become._ |
 | virtual int | [**getStartLevel**](#function-getstartlevel) () const = 0<br>_Gets the level that this_ [_**Enchantment**_](classendstone_1_1Enchantment.md) _should start at (also known as minimum level)._ |
 
@@ -843,7 +843,7 @@ True if the enchantment may be applied, otherwise False
 _Check if this enchantment conflicts with another enchantment._ 
 ```C++
 virtual bool endstone::Enchantment::conflictsWith (
-    const Enchantment & other
+    const NotNull < Enchantment > & other
 ) const = 0
 ```
 

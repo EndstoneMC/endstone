@@ -60,7 +60,7 @@ _Represents a captured state of a block, which will not update automatically._ [
 | virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block state._  |
 | virtual int | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block state._  |
 | virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block state._  |
-| virtual void | [**setData**](#function-setdata) (const [**BlockData**](classendstone_1_1BlockData.md) & data) = 0<br>_Sets the data for this block state._  |
+| virtual void | [**setData**](#function-setdata) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; & data) = 0<br>_Sets the data for this block state._  |
 | virtual void | [**setType**](#function-settype) (std::string type) = 0<br>_Sets the type of this block state._  |
 | virtual bool | [**update**](#function-update-13) () = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
 | virtual bool | [**update**](#function-update-23) (bool force) = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
@@ -311,7 +311,7 @@ z-coordinate
 _Sets the data for this block state._ 
 ```C++
 virtual void endstone::BlockState::setData (
-    const BlockData & data
+    const NotNull < BlockData > & data
 ) = 0
 ```
 

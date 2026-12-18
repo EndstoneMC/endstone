@@ -225,8 +225,8 @@
     <member refid="classendstone_1_1Block_1a14bfc4111312b3f9355f0d0f56205242" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1Block_1a2dc49fca3aceebd374fefa0c1744a9fd" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1Block_1a1336cd5af537a282743ed8facdd52e2e" kind="function"><name>getData</name></member>
-    <member refid="classendstone_1_1Block_1a6748189136ea7daf91f4eb02c8b9cbea" kind="function"><name>setData</name></member>
-    <member refid="classendstone_1_1Block_1af96ad69e1b31b403559e95535a1619cc" kind="function"><name>setData</name></member>
+    <member refid="classendstone_1_1Block_1ad583cfe2312abe511a355107da555ae2" kind="function"><name>setData</name></member>
+    <member refid="classendstone_1_1Block_1ac0418c0a5fda9c2461dd40ecb0ffd598" kind="function"><name>setData</name></member>
     <member refid="classendstone_1_1Block_1a50a02f4ef44e7ce4395d88a03d3d90e6" kind="function"><name>getRelative</name></member>
     <member refid="classendstone_1_1Block_1a984c9c81e541a6fb0d8221d88c560ad5" kind="function"><name>getRelative</name></member>
     <member refid="classendstone_1_1Block_1a38f94f38a2fb3cded35a698c12382c17" kind="function"><name>getRelative</name></member>
@@ -324,7 +324,7 @@
     <member refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" kind="function"><name>getData</name></member>
-    <member refid="classendstone_1_1BlockState_1ac85e292da7159b3835cc3919e68c08c7" kind="function"><name>setData</name></member>
+    <member refid="classendstone_1_1BlockState_1abce0ce6fcf3598db340fe5cc338522b7" kind="function"><name>setData</name></member>
     <member refid="classendstone_1_1BlockState_1a761183a7cef8831563b40ca0da0081ed" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" kind="function"><name>getY</name></member>
@@ -776,7 +776,7 @@
     <member refid="classendstone_1_1Enchantment_1a0132e6577e1f0b7a07dd407d112ea227" kind="variable"><name>Lunge</name></member>
     <member refid="classendstone_1_1Enchantment_1a136c9d559081586af3d83318c1934b34" kind="function"><name>getMaxLevel</name></member>
     <member refid="classendstone_1_1Enchantment_1acbc90855ee54a401ea5e8e3e45e80d09" kind="function"><name>getStartLevel</name></member>
-    <member refid="classendstone_1_1Enchantment_1a037e2e31c6eb1ea2dcf82fe33dc7d89e" kind="function"><name>conflictsWith</name></member>
+    <member refid="classendstone_1_1Enchantment_1a5062aae5aeb4f7dec2eebd0114b2d971" kind="function"><name>conflictsWith</name></member>
     <member refid="classendstone_1_1Enchantment_1a2cf0c30780f0ccb58f1ac2576c35ab35" kind="function"><name>canEnchantItem</name></member>
   </compound>
   <compound refid="structendstone_1_1nbt_1_1escape__view" kind="struct"><name>endstone::nbt::escape_view</name>
@@ -1017,7 +1017,7 @@
     <member refid="classendstone_1_1ItemStack_1_1Impl_1ad9b9bed9aefc74e8ac3e47e56a91181d" kind="function"><name>isSimilar</name></member>
     <member refid="classendstone_1_1ItemStack_1_1Impl_1a50df3bc5e313d8795e2954f7307075c3" kind="function"><name>getItemMeta</name></member>
     <member refid="classendstone_1_1ItemStack_1_1Impl_1a4296e20a4f9c575a47dc7d6faaf78e06" kind="function"><name>hasItemMeta</name></member>
-    <member refid="classendstone_1_1ItemStack_1_1Impl_1a66d1cd3d52ea9ddc5e0fbde7ab401f0e" kind="function"><name>setItemMeta</name></member>
+    <member refid="classendstone_1_1ItemStack_1_1Impl_1a852baeaeebbca9bdda0d6bca96493a65" kind="function"><name>setItemMeta</name></member>
     <member refid="classendstone_1_1ItemStack_1_1Impl_1a7ce8920388386eb28a6f353e9fe8f948" kind="function"><name>getNbt</name></member>
     <member refid="classendstone_1_1ItemStack_1_1Impl_1ad19e72564cbe271f2917d753a2b2e7a2" kind="function"><name>setNbt</name></member>
   </compound>
@@ -1078,9 +1078,9 @@
   <compound refid="classendstone_1_1ItemFactory" kind="class"><name>endstone::ItemFactory</name>
     <member refid="classendstone_1_1ItemFactory_1aad09d9483ab4cada38c27ef7b735f6da" kind="function"><name>~ItemFactory</name></member>
     <member refid="classendstone_1_1ItemFactory_1a9690828f56c8c3f84df0734147ea059c" kind="function"><name>getItemMeta</name></member>
-    <member refid="classendstone_1_1ItemFactory_1aff21b0ec47bc64201a7626ad14ff1b2b" kind="function"><name>isApplicable</name></member>
-    <member refid="classendstone_1_1ItemFactory_1a3addbbc69664b64ec93e2a0ceb8b7217" kind="function"><name>equals</name></member>
-    <member refid="classendstone_1_1ItemFactory_1a92c93b7f90f6301b849f6e6dc3f17395" kind="function"><name>asMetaFor</name></member>
+    <member refid="classendstone_1_1ItemFactory_1a9da1d4342c8f724faac1c942215dcc55" kind="function"><name>isApplicable</name></member>
+    <member refid="classendstone_1_1ItemFactory_1af82455bd0f548fc0bb69a456232d8a56" kind="function"><name>equals</name></member>
+    <member refid="classendstone_1_1ItemFactory_1a6fa8fd71775552d63df7a67039dd2cca" kind="function"><name>asMetaFor</name></member>
   </compound>
   <compound refid="classendstone_1_1ItemMeta" kind="class"><name>endstone::ItemMeta</name>
     <member refid="classendstone_1_1ItemMeta_1a138046832c99ba93e098144fc295e044" kind="enum"><name>Type</name></member>
@@ -1142,7 +1142,7 @@
     <member refid="classendstone_1_1ItemStack_1ad368ed1a699dcc476c72ae302f5c9171" kind="function"><name>isSimilar</name></member>
     <member refid="classendstone_1_1ItemStack_1af6973b80ed197a7f57245a0855ceeb2d" kind="function"><name>getItemMeta</name></member>
     <member refid="classendstone_1_1ItemStack_1a83d9e756157eadda61b433f42361c533" kind="function"><name>hasItemMeta</name></member>
-    <member refid="classendstone_1_1ItemStack_1a5fe552f9a77b134c4abf028e2432d47e" kind="function"><name>setItemMeta</name></member>
+    <member refid="classendstone_1_1ItemStack_1ad1cea663a3152aa840dc5781b8ed6c42" kind="function"><name>setItemMeta</name></member>
     <member refid="classendstone_1_1ItemStack_1ab48d69432cdda322e63a390afdaccb7d" kind="function"><name>ItemStack</name></member>
   </compound>
   <compound refid="classendstone_1_1ItemType" kind="class"><name>endstone::ItemType</name>
@@ -1692,7 +1692,7 @@
     <member refid="classendstone_1_1Player_1acfa7b2445c386d21b05ee441c614cf9e" kind="function"><name>sendForm</name></member>
     <member refid="classendstone_1_1Player_1a7487bdbd73d71e461239d377790d377c" kind="function"><name>closeForm</name></member>
     <member refid="classendstone_1_1Player_1a68b095f25d166158a3e03d1840194896" kind="function"><name>sendPacket</name></member>
-    <member refid="classendstone_1_1Player_1a4724e064b700532ef4ea3155cab9910d" kind="function"><name>sendMap</name></member>
+    <member refid="classendstone_1_1Player_1ac985e77cd7b680b153225f96abff83f4" kind="function"><name>sendMap</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerBanEntry" kind="class"><name>endstone::PlayerBanEntry</name>
     <member refid="classendstone_1_1PlayerBanEntry_1ab4a20630b1df00f1a2a5d104cbc6d56c" kind="variable"><name>name_</name></member>
@@ -2316,7 +2316,7 @@
     <member refid="classendstone_1_1Skin_1a1ee37c6cbb142562db8016e5361f32fb" kind="function"><name>getId</name></member>
     <member refid="classendstone_1_1Skin_1a8493d696282383696dbb73d0e8a6175d" kind="function"><name>getImage</name></member>
     <member refid="classendstone_1_1Skin_1a97566d8b87ee36b861f2a0dc086f768a" kind="function"><name>getCapeId</name></member>
-    <member refid="classendstone_1_1Skin_1a12cda5900a5d279f30afb27e21e8fd76" kind="function"><name>getCapeImage</name></member>
+    <member refid="classendstone_1_1Skin_1abf63fcff9bf8ee16ba97d56447e68b79" kind="function"><name>getCapeImage</name></member>
   </compound>
   <compound refid="classendstone_1_1Slider" kind="class"><name>endstone::Slider</name>
     <member refid="classendstone_1_1Slider_1a6ab24261f08b33fd1b3476c7bd1a08bc" kind="variable"><name>label_</name></member>

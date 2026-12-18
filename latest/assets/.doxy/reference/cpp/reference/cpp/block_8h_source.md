@@ -52,9 +52,9 @@ public:
 
     [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
 
-    virtual void setData(const BlockData &data) = 0;
+    virtual void setData(const NotNull<BlockData> &data) = 0;
 
-    virtual void setData(const BlockData &data, bool apply_physics) = 0;
+    virtual void setData(const NotNull<BlockData> &data, bool apply_physics) = 0;
 
     [[nodiscard]] virtual NotNull<Block> getRelative(int offset_x, int offset_y, int offset_z) = 0;
 

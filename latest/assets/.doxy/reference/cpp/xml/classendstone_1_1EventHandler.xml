@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="86" column="18" bodyfile="include/endstone/event/event_handler.h" bodystart="86" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="92" column="18" bodyfile="include/endstone/event/event_handler.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classendstone_1_1EventHandler_1af89a58b391c1b932c5d3580fc2ccb764" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>class</type>
@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="87" column="18" bodyfile="include/endstone/event/event_handler.h" bodystart="87" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="93" column="18" bodyfile="include/endstone/event/event_handler.h" bodystart="93" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -52,7 +52,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="89" column="17" bodyfile="include/endstone/event/event_handler.h" bodystart="89" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="95" column="17" bodyfile="include/endstone/event/event_handler.h" bodystart="95" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EventHandler_1aee627e677f1e854f937fe83caadcb9a0" prot="private" static="no" mutable="no">
         <type>std::function&lt; void(<ref refid="classendstone_1_1Event" kindref="compound">Event</ref> &amp;)&gt;</type>
@@ -66,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="90" column="19" bodyfile="include/endstone/event/event_handler.h" bodystart="90" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="96" column="19" bodyfile="include/endstone/event/event_handler.h" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EventHandler_1aa51d9e8a5d83b0c09c44b260d1704182" prot="private" static="no" mutable="no">
         <type><ref refid="namespaceendstone_1acf7f444050737b9ee9b7084c0ff5b342" kindref="member">EventPriority</ref></type>
@@ -80,7 +80,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="91" column="19" bodyfile="include/endstone/event/event_handler.h" bodystart="91" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="97" column="19" bodyfile="include/endstone/event/event_handler.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EventHandler_1ae83fa80bc677bd14b2b093662071a3ef" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1WeakReference" kindref="compound">WeakReference</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
@@ -94,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="92" column="19" bodyfile="include/endstone/event/event_handler.h" bodystart="92" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="98" column="19" bodyfile="include/endstone/event/event_handler.h" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EventHandler_1ad05de4cbc4c308cfd4a88b26a1fa28ca" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -108,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="93" column="10" bodyfile="include/endstone/event/event_handler.h" bodystart="93" bodyend="-1"/>
+        <location file="include/endstone/event/event_handler.h" line="99" column="10" bodyfile="include/endstone/event/event_handler.h" bodystart="99" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -144,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="37" column="5" bodyfile="include/endstone/event/event_handler.h" bodystart="37" bodyend="42"/>
+        <location file="include/endstone/event/event_handler.h" line="38" column="5" bodyfile="include/endstone/event/event_handler.h" bodystart="38" bodyend="43"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1EventHandler_1a22a6b3eeb7c7cd76c6d12fad13584b01" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
@@ -171,7 +171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="50" column="14" bodyfile="include/endstone/event/event_handler.h" bodystart="50" bodyend="50"/>
+        <location file="include/endstone/event/event_handler.h" line="51" column="14" bodyfile="include/endstone/event/event_handler.h" bodystart="51" bodyend="56"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1EventHandler_1ae71bf36fa904b1810f5560cdc149b474" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="namespaceendstone_1acf7f444050737b9ee9b7084c0ff5b342" kindref="member">EventPriority</ref></type>
@@ -189,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="56" column="20" bodyfile="include/endstone/event/event_handler.h" bodystart="56" bodyend="56"/>
+        <location file="include/endstone/event/event_handler.h" line="62" column="20" bodyfile="include/endstone/event/event_handler.h" bodystart="62" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1EventHandler_1a09736eece61298b452a850f687b9a8ff" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -207,7 +207,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="63" column="11" bodyfile="include/endstone/event/event_handler.h" bodystart="63" bodyend="63"/>
+        <location file="include/endstone/event/event_handler.h" line="69" column="11" bodyfile="include/endstone/event/event_handler.h" bodystart="69" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1EventHandler_1a9f180123779aa67ed32f51753a40290c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -236,7 +236,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="70" column="10" bodyfile="include/endstone/event/event_handler.h" bodystart="70" bodyend="76"/>
+        <location file="include/endstone/event/event_handler.h" line="76" column="10" bodyfile="include/endstone/event/event_handler.h" bodystart="76" bodyend="82"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1EventHandler_1aa8bc3d7f90a485cefdf0cbae3f95ffc0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -254,7 +254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/event_handler.h" line="83" column="18" bodyfile="include/endstone/event/event_handler.h" bodystart="83" bodyend="83"/>
+        <location file="include/endstone/event/event_handler.h" line="89" column="18" bodyfile="include/endstone/event/event_handler.h" bodystart="89" bodyend="89"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -262,7 +262,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/event/event_handler.h" line="35" column="1" bodyfile="include/endstone/event/event_handler.h" bodystart="35" bodyend="94"/>
+    <location file="include/endstone/event/event_handler.h" line="36" column="1" bodyfile="include/endstone/event/event_handler.h" bodystart="36" bodyend="100"/>
     <listofallmembers>
       <member refid="classendstone_1_1EventHandler_1a9f180123779aa67ed32f51753a40290c" prot="public" virt="non-virtual"><scope>endstone::EventHandler</scope><name>callEvent</name></member>
       <member refid="classendstone_1_1EventHandler_1af89a58b391c1b932c5d3580fc2ccb764" prot="public" virt="non-virtual"><scope>endstone::EventHandler</scope><name>core::EndstonePluginManager</name></member>

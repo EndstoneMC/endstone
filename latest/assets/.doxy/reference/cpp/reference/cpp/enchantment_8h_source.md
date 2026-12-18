@@ -120,7 +120,7 @@ public:
 
     [[nodiscard]] virtual int getStartLevel() const = 0;
 
-    [[nodiscard]] virtual bool conflictsWith(const Enchantment &other) const = 0;
+    [[nodiscard]] virtual bool conflictsWith(const NotNull<Enchantment> &other) const = 0;
 
     [[nodiscard]] virtual bool canEnchantItem(const ItemStack &item) const = 0;
 };

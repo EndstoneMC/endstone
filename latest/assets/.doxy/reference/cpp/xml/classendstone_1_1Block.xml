@@ -125,14 +125,14 @@
         </inbodydescription>
         <location file="include/endstone/block/block.h" line="72" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Block_1a6748189136ea7daf91f4eb02c8b9cbea" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Block_1ad583cfe2312abe511a355107da555ae2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::Block::setData</definition>
-        <argsstring>(const BlockData &amp;data)=0</argsstring>
+        <argsstring>(const NotNull&lt; BlockData &gt; &amp;data)=0</argsstring>
         <name>setData</name>
         <qualifiedname>endstone::Block::setData</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &gt; &amp;</type>
           <declname>data</declname>
         </param>
         <briefdescription>
@@ -154,14 +154,14 @@
         </inbodydescription>
         <location file="include/endstone/block/block.h" line="79" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Block_1af96ad69e1b31b403559e95535a1619cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Block_1ac0418c0a5fda9c2461dd40ecb0ffd598" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::Block::setData</definition>
-        <argsstring>(const BlockData &amp;data, bool apply_physics)=0</argsstring>
+        <argsstring>(const NotNull&lt; BlockData &gt; &amp;data, bool apply_physics)=0</argsstring>
         <name>setData</name>
         <qualifiedname>endstone::Block::setData</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1BlockData" kindref="compound">BlockData</ref> &gt; &amp;</type>
           <declname>data</declname>
         </param>
         <param>
@@ -473,8 +473,8 @@
       <member refid="classendstone_1_1Block_1a1ec1fc7c6fe1aab63db232b0f0684c76" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>getX</name></member>
       <member refid="classendstone_1_1Block_1a390b31ef485c4b5176842bd3a59b01bc" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>getY</name></member>
       <member refid="classendstone_1_1Block_1a9509b72c86339e30a4b50567f6d5279c" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>getZ</name></member>
-      <member refid="classendstone_1_1Block_1a6748189136ea7daf91f4eb02c8b9cbea" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>setData</name></member>
-      <member refid="classendstone_1_1Block_1af96ad69e1b31b403559e95535a1619cc" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>setData</name></member>
+      <member refid="classendstone_1_1Block_1ad583cfe2312abe511a355107da555ae2" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>setData</name></member>
+      <member refid="classendstone_1_1Block_1ac0418c0a5fda9c2461dd40ecb0ffd598" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>setData</name></member>
       <member refid="classendstone_1_1Block_1a14bfc4111312b3f9355f0d0f56205242" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>setType</name></member>
       <member refid="classendstone_1_1Block_1a2dc49fca3aceebd374fefa0c1744a9fd" prot="public" virt="pure-virtual"><scope>endstone::Block</scope><name>setType</name></member>
       <member refid="classendstone_1_1Block_1a8a7ea0b990c4c610f75cf53bd5c6647b" prot="public" virt="virtual"><scope>endstone::Block</scope><name>~Block</name></member>

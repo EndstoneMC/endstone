@@ -63,7 +63,7 @@
 | virtual bool | [**isSimilar**](#function-issimilar) (const Impl & other) const = 0<br> |
 | virtual void | [**setAmount**](#function-setamount) (int amount) = 0<br> |
 | virtual void | [**setData**](#function-setdata) (int data) = 0<br> |
-| virtual bool | [**setItemMeta**](#function-setitemmeta) (const [**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta) = 0<br> |
+| virtual bool | [**setItemMeta**](#function-setitemmeta) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta) = 0<br> |
 | virtual void | [**setNbt**](#function-setnbt) (const [**CompoundTag**](classendstone_1_1CompoundTag.md) & nbt) = 0<br> |
 | virtual void | [**setType**](#function-settype) ([**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) = 0<br> |
 | virtual  | [**~Impl**](#function-impl) () = default<br> |
@@ -266,7 +266,7 @@ virtual void Impl::setData (
 
 ```C++
 virtual bool Impl::setItemMeta (
-    const ItemMeta * meta
+    const Nullable < ItemMeta > & meta
 ) = 0
 ```
 

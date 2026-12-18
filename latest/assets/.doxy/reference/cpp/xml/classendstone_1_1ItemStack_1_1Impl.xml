@@ -201,14 +201,14 @@
         </inbodydescription>
         <location file="include/endstone/inventory/item_stack.h" line="200" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1ItemStack_1_1Impl_1a66d1cd3d52ea9ddc5e0fbde7ab401f0e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1ItemStack_1_1Impl_1a852baeaeebbca9bdda0d6bca96493a65" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
         <definition>virtual bool endstone::ItemStack::Impl::setItemMeta</definition>
-        <argsstring>(const ItemMeta *meta)=0</argsstring>
+        <argsstring>(const Nullable&lt; ItemMeta &gt; &amp;meta)=0</argsstring>
         <name>setItemMeta</name>
         <qualifiedname>endstone::ItemStack::Impl::setItemMeta</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1ItemMeta" kindref="compound">ItemMeta</ref> *</type>
+          <type>const <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1ItemMeta" kindref="compound">ItemMeta</ref> &gt; &amp;</type>
           <declname>meta</declname>
         </param>
         <briefdescription>
@@ -270,7 +270,7 @@
       <member refid="classendstone_1_1ItemStack_1_1Impl_1ad9b9bed9aefc74e8ac3e47e56a91181d" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>isSimilar</name></member>
       <member refid="classendstone_1_1ItemStack_1_1Impl_1ac357a64529acfab61ca60e56f5f9cc5f" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>setAmount</name></member>
       <member refid="classendstone_1_1ItemStack_1_1Impl_1aaaf46cae653b4aeac7bf03f6835d8d01" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>setData</name></member>
-      <member refid="classendstone_1_1ItemStack_1_1Impl_1a66d1cd3d52ea9ddc5e0fbde7ab401f0e" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>setItemMeta</name></member>
+      <member refid="classendstone_1_1ItemStack_1_1Impl_1a852baeaeebbca9bdda0d6bca96493a65" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>setItemMeta</name></member>
       <member refid="classendstone_1_1ItemStack_1_1Impl_1ad19e72564cbe271f2917d753a2b2e7a2" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>setNbt</name></member>
       <member refid="classendstone_1_1ItemStack_1_1Impl_1a5925c039b83cf476af68871910189844" prot="public" virt="pure-virtual"><scope>endstone::ItemStack::Impl</scope><name>setType</name></member>
       <member refid="classendstone_1_1ItemStack_1_1Impl_1a8371c7f0caddd37b8d83fb1bf5bcc437" prot="public" virt="virtual"><scope>endstone::ItemStack::Impl</scope><name>~Impl</name></member>

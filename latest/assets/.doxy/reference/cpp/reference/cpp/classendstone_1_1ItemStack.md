@@ -70,7 +70,7 @@ _Represents a stack of items._
 |  bool | [**operator==**](#function-operator_3) (const [**ItemStack**](classendstone_1_1ItemStack.md#function-itemstack-14) & other) const<br> |
 |  void | [**setAmount**](#function-setamount) (int amount) <br>_Sets the amount of items in this stack._  |
 |  void | [**setData**](#function-setdata) (int data) <br>_Sets the data for this stack of items._  |
-|  bool | [**setItemMeta**](#function-setitemmeta) ([**ItemMeta**](classendstone_1_1ItemMeta.md) \* meta) <br>_Set the_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _of this_[_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
+|  bool | [**setItemMeta**](#function-setitemmeta) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta) <br>_Set the_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _of this_[_**ItemStack**_](classendstone_1_1ItemStack.md) _._ |
 |  void | [**setNbt**](#function-setnbt) (const [**CompoundTag**](classendstone_1_1CompoundTag.md) & nbt) <br>_Sets the NBT compound tag of this item stack._  |
 |  void | [**setType**](#function-settype) ([**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) type) <br>_Sets the type of this item._  |
 |   | [**~ItemStack**](#function-itemstack) () = default<br> |
@@ -521,7 +521,7 @@ inline void endstone::ItemStack::setData (
 _Set the_ [_**ItemMeta**_](classendstone_1_1ItemMeta.md) _of this_[_**ItemStack**_](classendstone_1_1ItemStack.md) _._
 ```C++
 inline bool endstone::ItemStack::setItemMeta (
-    ItemMeta * meta
+    const Nullable < ItemMeta > & meta
 ) 
 ```
 

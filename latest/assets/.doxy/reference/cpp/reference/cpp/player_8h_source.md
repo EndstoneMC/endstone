@@ -173,7 +173,7 @@ public:
 
     virtual void sendPacket(int packet_id, std::string_view payload) const = 0;
 
-    virtual void sendMap(MapView &map) = 0;
+    virtual void sendMap(const NotNull<MapView> &map) = 0;
 };
 
 }  // namespace endstone

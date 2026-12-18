@@ -15,6 +15,7 @@
 * `#include <string>`
 * `#include <utility>`
 * `#include <vector>`
+* `#include "endstone/check.h"`
 * `#include "endstone/event/event.h"`
 * `#include "endstone/event/event_priority.h"`
 * `#include "endstone/plugin/plugin.h"`

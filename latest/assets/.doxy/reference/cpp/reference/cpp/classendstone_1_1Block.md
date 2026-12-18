@@ -64,8 +64,8 @@ _Represents a block._ [More...](#detailed-description)
 | virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block._  |
 | virtual int | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block._  |
 | virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block._  |
-| virtual void | [**setData**](#function-setdata-12) (const [**BlockData**](classendstone_1_1BlockData.md) & data) = 0<br>_Sets the complete data for this block._  |
-| virtual void | [**setData**](#function-setdata-22) (const [**BlockData**](classendstone_1_1BlockData.md) & data, bool apply\_physics) = 0<br>_Sets the complete data for this block._  |
+| virtual void | [**setData**](#function-setdata-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; & data) = 0<br>_Sets the complete data for this block._  |
+| virtual void | [**setData**](#function-setdata-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; & data, bool apply\_physics) = 0<br>_Sets the complete data for this block._  |
 | virtual void | [**setType**](#function-settype-12) (std::string type) = 0<br>_Sets the type of this block._  |
 | virtual void | [**setType**](#function-settype-22) (std::string type, bool apply\_physics) = 0<br>_Sets the type of this block._  |
 | virtual  | [**~Block**](#function-block) () = default<br> |
@@ -456,7 +456,7 @@ x-coordinate
 _Sets the complete data for this block._ 
 ```C++
 virtual void endstone::Block::setData (
-    const BlockData & data
+    const NotNull < BlockData > & data
 ) = 0
 ```
 
@@ -483,7 +483,7 @@ virtual void endstone::Block::setData (
 _Sets the complete data for this block._ 
 ```C++
 virtual void endstone::Block::setData (
-    const BlockData & data,
+    const NotNull < BlockData > & data,
     bool apply_physics
 ) = 0
 ```

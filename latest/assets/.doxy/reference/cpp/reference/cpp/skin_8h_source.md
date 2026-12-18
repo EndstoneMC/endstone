@@ -46,7 +46,7 @@ public:
 
     [[nodiscard]] const std::optional<std::string> &getCapeId() const { return cape_id_; }
 
-    [[nodiscard]] const Image *getCapeImage() const { return cape_image_.has_value() ? &cape_image_.value() : nullptr; }
+    [[nodiscard]] const std::optional<Image> &getCapeImage() const { return cape_image_; }
 
 private:
     std::string id_;

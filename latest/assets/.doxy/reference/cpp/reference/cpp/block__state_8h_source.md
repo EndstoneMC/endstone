@@ -46,7 +46,7 @@ public:
 
     [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
 
-    virtual void setData(const BlockData &data) = 0;
+    virtual void setData(const NotNull<BlockData> &data) = 0;
 
     [[nodiscard]] virtual NotNull<Dimension> getDimension() const = 0;
 
