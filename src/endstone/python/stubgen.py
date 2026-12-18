@@ -108,8 +108,8 @@ def _clean_sig_args(name: Optional[str], args: str) -> str:
     args = _ENUM_DEFAULT_RE.sub(_elevate_enum_default, args)
     args = _ENUM_RE.sub(r"\g<enum>", args)
     if name is None:
-        return re.sub(r"^arg0:\s*[\w.]+", "self", args)
-    return re.sub(r"^self:\s*[\w.]+", "self", args)
+        return re.sub(r"^arg0:\s*[\w.]+(?:\[[^:]*\])?", "self", args)
+    return re.sub(r"^self:\s*[\w.]+(?:\[[^:]*\])?", "self", args)
 
 
 def _valid_sig(sig: str) -> bool:

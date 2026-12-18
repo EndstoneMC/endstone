@@ -92,10 +92,10 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                                                    "Called when an Actor explodes.")
         .def_property_readonly("location", &ActorExplodeEvent::getLocation,
                                "Returns the location where the explosion happened.")
-        .def_property(
-            "block_list", py::overload_cast<>(&ActorExplodeEvent::getBlockList, py::const_),
-            [](ActorExplodeEvent &self, const std::vector<NotNull<Block>> &blocks) { self.getBlockList() = blocks; },
-            "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
+        .def_property_readonly("block_list", py::overload_cast<>(&ActorExplodeEvent::getBlockList),
+                               py::return_value_policy::reference_internal,
+                               "Returns the list of blocks that would have been removed or were removed from the "
+                               "explosion event.");
     bind_event<ActorKnockbackEvent, ActorEvent<Mob>, ICancellable>(m, "ActorKnockbackEvent",
                                                                    "Called when a living entity receives knockback.")
         .def_property_readonly("source", &ActorKnockbackEvent::getSource,
@@ -120,10 +120,10 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("player", &BlockBreakEvent::getPlayer,
                                "Gets the Player that is breaking the block involved in this event.");
     bind_event<BlockExplodeEvent, BlockEvent, ICancellable>(m, "BlockExplodeEvent", "Called when a block explodes.")
-        .def_property(
-            "block_list", py::overload_cast<>(&BlockExplodeEvent::getBlockList, py::const_),
-            [](BlockExplodeEvent &self, const std::vector<NotNull<Block>> &blocks) { self.getBlockList() = blocks; },
-            "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
+        .def_property_readonly("block_list", py::overload_cast<>(&BlockExplodeEvent::getBlockList),
+                               py::return_value_policy::reference_internal,
+                               "Returns the list of blocks that would have been removed or were removed from the "
+                               "explosion event.");
     bind_event<BlockCookEvent, BlockEvent, ICancellable>(m, "BlockCookEvent",
                                                          "Called when an ItemStack is successfully cooked in a block.")
         .def_property_readonly("source", &BlockCookEvent::getSource, py::return_value_policy::reference,

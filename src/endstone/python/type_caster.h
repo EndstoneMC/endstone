@@ -418,3 +418,17 @@ public:
     PYBIND11_TYPE_CASTER(endstone::Nullable<T>, value_conv::name | make_caster<none>::name);
 };
 }  // namespace pybind11::detail
+
+#define ENDSTONE_PYTHON_MAKE_OPAQUE(...)                                                        \
+    PYBIND11_NAMESPACE_BEGIN(PYBIND11_NAMESPACE)                                                \
+    namespace detail {                                                                          \
+    template <>                                                                                 \
+    class type_caster<__VA_ARGS__> : public type_caster_base<__VA_ARGS__> {                     \
+    public:                                                                                     \
+        static constexpr auto name =                                                            \
+            const_name("list[") + make_caster<__VA_ARGS__::value_type>::name + const_name("]"); \
+    };                                                                                          \
+    }                                                                                           \
+    PYBIND11_NAMESPACE_END(PYBIND11_NAMESPACE)
+
+ENDSTONE_PYTHON_MAKE_OPAQUE(std::vector<endstone::NotNull<endstone::Block>>)

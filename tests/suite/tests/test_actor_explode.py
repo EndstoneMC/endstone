@@ -64,7 +64,8 @@ async def test_blocks_taken_out_of_the_list_survive_the_explosion(env):
     exploded = []
 
     def keep_only_the_destroyed_block(event):
-        event.block_list = [block for block in event.block_list if (block.x, block.y, block.z) == destroyed]
+        for block in [block for block in event.block_list if (block.x, block.y, block.z) != destroyed]:
+            event.block_list.remove(block)
         exploded.append(event)
 
     with listen(ActorExplodeEvent, keep_only_the_destroyed_block):
@@ -75,18 +76,40 @@ async def test_blocks_taken_out_of_the_list_survive_the_explosion(env):
 
 
 @pytest.mark.max_ticks(FUSE_TICKS + 40)
-async def test_block_list_read_before_a_replacement_keeps_its_positions(env):
+async def test_block_list_edits_the_event_in_place(env):
     prime_tnt_between_blocks(env)
     checked = []
 
-    def replace_and_reread(event):
-        old = event.block_list
-        positions = [(block.x, block.y, block.z) for block in old]
-        event.block_list = old[:1]
-        checked.append((positions, [(block.x, block.y, block.z) for block in old]))
+    def remove_first_and_reread(event):
+        block_list = event.block_list
+        before = len(block_list)
+        block_list.remove(block_list[0])
+        checked.append((before, len(event.block_list)))
 
-    with listen(ActorExplodeEvent, replace_and_reread):
+    with listen(ActorExplodeEvent, remove_first_and_reread):
         await env.until(lambda: checked)
-    positions, reread = checked[0]
-    assert len(positions) > 1
-    assert reread == positions
+    before, after = checked[0]
+    assert before > 1
+    assert after == before - 1
+
+
+@pytest.mark.max_ticks(FUSE_TICKS + 40)
+async def test_removing_blocks_while_iterating_the_block_list_matches_a_list(env):
+    prime_tnt_between_blocks(env)
+    checked = []
+
+    def remove_every_block_while_iterating(event):
+        plain = list(event.block_list)
+        for block in plain:
+            plain.remove(block)
+        for block in event.block_list:
+            event.block_list.remove(block)
+        expected = [(block.x, block.y, block.z) for block in plain]
+        remaining = [(block.x, block.y, block.z) for block in event.block_list]
+        checked.append((expected, remaining))
+
+    with listen(ActorExplodeEvent, remove_every_block_while_iterating):
+        await env.until(lambda: checked)
+    expected, remaining = checked[0]
+    assert expected
+    assert remaining == expected

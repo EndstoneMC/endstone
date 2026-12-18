@@ -15,6 +15,7 @@
 #include <format>
 
 #include "endstone_python.h"
+#include "stl_bind.h"
 
 namespace py = pybind11;
 
@@ -22,6 +23,9 @@ namespace endstone::python {
 
 void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
 {
+    python::bind_vector<std::vector<NotNull<Block>>>(m, "BlockList",
+                                                     "A list of blocks that edits the list it was read from.");
+
     py::native_enum<BlockFace>(m, "BlockFace", "enum.Enum")
         .value("DOWN", BlockFace::Down)
         .value("UP", BlockFace::Up)
