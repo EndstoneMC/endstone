@@ -279,7 +279,26 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
     Raises:
         ValueError: If the location assigned has no dimension.
 )doc");
-    bind_event<PlayerJumpEvent, PlayerMoveEvent>(m, "PlayerJumpEvent", "Called when a player jumps.");
+    bind_event<PlayerJumpEvent, PlayerEvent, ICancellable>(m, "PlayerJumpEvent", R"doc(
+    Called when a player jumps.
+
+    If this event is cancelled, the player will be moved back to the location given by `from_location`. This will not
+    call an event.
+)doc")
+        .def_property("from_location", &PlayerJumpEvent::getFrom, &PlayerJumpEvent::setFrom,
+                      R"doc(
+    Gets or sets the location that this player jumped from.
+
+    Raises:
+        ValueError: If the location assigned has no dimension.
+)doc")
+        .def_property_readonly("to_location", &PlayerJumpEvent::getTo,
+                               R"doc(
+    Gets the location that this player jumped to.
+
+    This information is based on what the client sends, it typically has little relation to the arc of the jump at any
+    given point.
+)doc");
     bind_event<PlayerQuitEvent, PlayerEvent>(m, "PlayerQuitEvent", "Called when a player leaves a server.")
         .def_property("quit_message", &PlayerQuitEvent::getQuitMessage, &PlayerQuitEvent::setQuitMessage,
                       "Gets or sets the quit message to send to all online players.");
