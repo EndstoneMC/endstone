@@ -20,7 +20,7 @@ namespace endstone::core {
 class PluginsCommand : public EndstoneCommand {
 public:
     PluginsCommand();
-    bool execute(CommandSender &sender, const std::vector<std::string> &args) const override;
+    bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override;
 
 private:
     [[nodiscard]] std::string getPluginList() const;

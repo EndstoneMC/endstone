@@ -43,14 +43,14 @@ MCRESULT MinecraftCommands::executeCommand(CommandContext &ctx, bool suppress_ou
         if (server.logCommands()) {
             server.getLogger().info("{} issued server command: {}", player->getName(), command_line);
         }
-        if (server.dispatchCommand(*player, command_line)) {
+        if (server.dispatchCommand(player, command_line)) {
             return MCRESULT_Success;
         }
         return MCRESULT_CommandNotFound;
     }
     case CommandOriginType::DedicatedServer: {
         auto command_line = ctx.getCommand();
-        auto &console = server.getCommandSender();
+        const auto console = server.getCommandSender();
 
         endstone::ServerCommandEvent e(console, command_line);
         server.getPluginManager().callEvent(e);

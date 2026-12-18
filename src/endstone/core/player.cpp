@@ -553,7 +553,7 @@ void EndstonePlayer::updateCommands() const
     for (auto it = packet.payload.commands.begin(); it != packet.payload.commands.end();) {
         const auto &name = it->name;
         const auto command = command_map.getCommand(name);
-        if (command && command->isRegistered() && command->testPermissionSilently(*static_cast<const Player *>(this))) {
+        if (command && command->isRegistered() && command->testPermissionSilently(*asPlayer())) {
             if (auto symbol = registry.findEnumValue(name); symbol.value() != 0) {
                 auto symbol_index = static_cast<std::uint32_t>(symbol.toIndex());
                 if (it->permission >= CommandPermissionLevel::Host) {

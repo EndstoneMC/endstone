@@ -89,9 +89,8 @@ public:
     [[nodiscard]] PluginManager &getPluginManager() const override;
     [[nodiscard]] EndstonePluginManager &getEndstonePluginManager() const;
     [[nodiscard]] PluginCommand *getPluginCommand(std::string name) const override;
-    [[nodiscard]] ConsoleCommandSender &getCommandSender() const override;
-    [[nodiscard]] std::shared_ptr<ConsoleCommandSender> getCommandSenderPtr() const;
-    [[nodiscard]] bool dispatchCommand(CommandSender &sender, std::string command_line) const override;
+    [[nodiscard]] NotNull<ConsoleCommandSender> getCommandSender() const override;
+    [[nodiscard]] bool dispatchCommand(const NotNull<CommandSender> &sender, std::string command_line) const override;
 
     void loadPlugins();
     void enablePlugins(PluginLoadOrder type);

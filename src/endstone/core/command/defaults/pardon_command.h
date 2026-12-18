@@ -20,7 +20,7 @@ namespace endstone::core {
 class PardonCommand : public EndstoneCommand {
 public:
     PardonCommand();
-    bool execute(CommandSender &sender, const std::vector<std::string> &args) const override;
+    bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override;
 };
 
 }  // namespace endstone::core

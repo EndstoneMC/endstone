@@ -49,14 +49,14 @@ MinecraftCommandWrapper::MinecraftCommandWrapper(MinecraftCommands &minecraft_co
     setPermissions(getPermission(signature));
 }
 
-bool MinecraftCommandWrapper::execute(CommandSender &sender, const std::vector<std::string> &args) const
+bool MinecraftCommandWrapper::execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const
 {
     std::vector command_parts = {"/" + getName()};
     command_parts.insert(command_parts.end(), args.begin(), args.end());
     return dispatch(sender, boost::algorithm::join(command_parts, " "));
 }
 
-bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string &command_line) const
+bool MinecraftCommandWrapper::dispatch(const NotNull<CommandSender> &sender, const std::string &command_line) const
 {
     if (!testPermission(sender)) {
         return true;
@@ -64,14 +64,14 @@ bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string 
 
     const auto command_origin = getCommandOrigin(sender);
     if (!command_origin) {
-        sender.sendErrorMessage("Unsupported sender type!");
+        sender->sendErrorMessage("Unsupported sender type!");
         return false;
     }
 
     // compile command
     const auto command = minecraft_commands_.parseCommand(  //
         HashedString{command_line}, *command_origin, CurrentCmdVersion::Latest,
-        [&sender](auto const &err) { sender.sendErrorMessage(err); });
+        [&sender](auto const &err) { sender->sendErrorMessage(err); });
 
     if (!command) {
         return false;
@@ -88,10 +88,10 @@ bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string 
     for (const auto &message : output.getMessages()) {
         switch (message.getType()) {
         case CommandOutputMessageType::Success:
-            sender.sendMessage(Translatable(message.getMessageId(), message.getParams()));
+            sender->sendMessage(Translatable(message.getMessageId(), message.getParams()));
             break;
         case CommandOutputMessageType::Error:
-            sender.sendErrorMessage(Translatable(message.getMessageId(), message.getParams()));
+            sender->sendErrorMessage(Translatable(message.getMessageId(), message.getParams()));
             break;
         }
     }
@@ -99,7 +99,7 @@ bool MinecraftCommandWrapper::dispatch(CommandSender &sender, const std::string 
     return output.getSuccessCount() > 0;
 }
 
-std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(CommandSender &sender)
+std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(const NotNull<CommandSender> &sender)
 {
     if (const auto *block = dynamic_cast<const EndstoneBlockCommandSender *>(&sender); block) {
         return block->getOrigin().clone();
@@ -109,7 +109,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
     }
 
     const auto level = EndstoneServer::getInstance().getEndstoneLevel();
-    if (const auto *console = sender.asConsole(); console) {
+    if (const auto *console = sender->asConsole(); console) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::DedicatedServer));
@@ -120,7 +120,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
     }
 
-    if (const auto *player = sender.asPlayer(); player) {
+    if (const auto *player = sender->asPlayer(); player) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::Player));
@@ -129,7 +129,7 @@ std::unique_ptr<CommandOrigin> MinecraftCommandWrapper::getCommandOrigin(Command
         return CommandOriginLoader::load(tag, static_cast<ServerLevel &>(level->getHandle()));
     }
 
-    if (const auto *actor = sender.asActor(); actor) {
+    if (const auto *actor = sender->asActor(); actor) {
         ::CompoundTag tag;
         {
             tag.putByte("OriginType", std::to_underlying(CommandOriginType::Entity));

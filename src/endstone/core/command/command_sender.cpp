@@ -26,12 +26,12 @@
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 
-std::shared_ptr<endstone::CommandSender> CommandOrigin::getEndstoneSender(std::weak_ptr<CommandOutput> output) const
+endstone::NotNull<endstone::CommandSender> CommandOrigin::getEndstoneSender(std::weak_ptr<CommandOutput> output) const
 {
     auto &server = endstone::core::EndstoneServer::getInstance();
     switch (getOriginType()) {
     case CommandOriginType::DedicatedServer: {
-        return server.getCommandSenderPtr();
+        return server.getCommandSender();
     }
     case CommandOriginType::Player:
     case CommandOriginType::Entity: {
@@ -39,7 +39,7 @@ std::shared_ptr<endstone::CommandSender> CommandOrigin::getEndstoneSender(std::w
         if (!entity) {
             throw std::runtime_error("Trying to access an actor that is no longer valid.");
         }
-        return entity->getEndstoneActor().get();
+        return entity->getEndstoneActor();
     }
     case CommandOriginType::CommandBlock: {
         return std::make_shared<endstone::core::EndstoneBlockCommandSender>(*this, std::move(output));

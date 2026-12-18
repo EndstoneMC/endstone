@@ -32,11 +32,11 @@ class PluginCommand : public Command {
 public:
     PluginCommand(const Command &command, Plugin &owner) : Command(command), owner_(owner) {}
 
-    bool execute(CommandSender &sender, const std::vector<std::string> &args) const override
+    bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override
     {
         if (!owner_.isEnabled()) {
-            sender.sendMessage("Cannot execute command '{}' in plugin {}. Plugin is disabled.", getName(),
-                               getPlugin().getDescription().getFullName());
+            sender->sendMessage("Cannot execute command '{}' in plugin {}. Plugin is disabled.", getName(),
+                                getPlugin().getDescription().getFullName());
             return false;
         }
 
@@ -51,7 +51,7 @@ public:
             getPlugin().getLogger().error("Unhandled exception executing command '{}' in plugin {}", getName(),
                                           owner_.getDescription().getFullName());
             getPlugin().getLogger().error(e.what());
-            sender.sendErrorMessage("An internal error occurred while attempting to perform this command");
+            sender->sendErrorMessage("An internal error occurred while attempting to perform this command");
             return false;
         }
     }

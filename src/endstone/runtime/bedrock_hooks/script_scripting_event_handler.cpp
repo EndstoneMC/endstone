@@ -35,7 +35,7 @@ bool handleEvent(const ScriptCommandMessageEvent &event)
     }
     // TODO(command): add support for BlockCommandSender
 
-    endstone::ScriptMessageEvent e{event.message_id, event.message_value, *sender};
+    endstone::ScriptMessageEvent e{event.message_id, event.message_value, sender};
     server.getPluginManager().callEvent(e);
     return !e.isCancelled();
 }

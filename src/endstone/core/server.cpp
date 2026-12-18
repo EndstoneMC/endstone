@@ -597,17 +597,12 @@ PluginCommand *EndstoneServer::getPluginCommand(std::string name) const
     return nullptr;
 }
 
-ConsoleCommandSender &EndstoneServer::getCommandSender() const
-{
-    return *command_sender_;
-}
-
-std::shared_ptr<ConsoleCommandSender> EndstoneServer::getCommandSenderPtr() const
+NotNull<ConsoleCommandSender> EndstoneServer::getCommandSender() const
 {
     return command_sender_;
 }
 
-bool EndstoneServer::dispatchCommand(CommandSender &sender, std::string command_line) const
+bool EndstoneServer::dispatchCommand(const NotNull<CommandSender> &sender, std::string command_line) const
 {
     return command_map_->dispatch(sender, std::move(command_line));
 }

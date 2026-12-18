@@ -24,10 +24,10 @@ class MinecraftCommandWrapper : public EndstoneCommand {
 public:
     explicit MinecraftCommandWrapper(MinecraftCommands &minecraft_commands,
                                      const CommandRegistry::Signature &minecraft_command);
-    [[nodiscard]] bool execute(CommandSender &sender, const std::vector<std::string> &args) const override;
-    [[nodiscard]] bool dispatch(CommandSender &sender, const std::string &command_line) const;
+    [[nodiscard]] bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override;
+    [[nodiscard]] bool dispatch(const NotNull<CommandSender> &sender, const std::string &command_line) const;
 
-    static std::unique_ptr<CommandOrigin> getCommandOrigin(CommandSender &sender);
+    static std::unique_ptr<CommandOrigin> getCommandOrigin(const NotNull<CommandSender> &sender);
 
 private:
     static std::string getPermission(const CommandRegistry::Signature &minecraft_command);

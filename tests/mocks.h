@@ -28,8 +28,9 @@ public:
     MOCK_METHOD(endstone::Language &, getLanguage, (), (const, override));
     MOCK_METHOD(endstone::PluginManager &, getPluginManager, (), (const, override));
     MOCK_METHOD(endstone::PluginCommand *, getPluginCommand, (std::string), (const, override));
-    MOCK_METHOD(endstone::ConsoleCommandSender &, getCommandSender, (), (const, override));
-    MOCK_METHOD(bool, dispatchCommand, (endstone::CommandSender &, std::string), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::ConsoleCommandSender>, getCommandSender, (), (const, override));
+    MOCK_METHOD(bool, dispatchCommand, (const endstone::NotNull<endstone::CommandSender> &, std::string),
+                (const, override));
     MOCK_METHOD(endstone::Scheduler &, getScheduler, (), (const, override));
     MOCK_METHOD(endstone::ServiceManager &, getServiceManager, (), (const, override));
     MOCK_METHOD(endstone::Nullable<endstone::IRegistry>, _getRegistry, (const std::string &), (const, override));

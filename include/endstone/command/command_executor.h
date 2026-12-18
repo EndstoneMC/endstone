@@ -20,6 +20,7 @@
 
 #include "endstone/command/command.h"
 #include "endstone/command/command_sender.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 /**
@@ -37,7 +38,7 @@ public:
      * @param args Passed command arguments
      * @return true if the execution is successful, otherwise false
      */
-    virtual bool onCommand(CommandSender &sender, const Command &command, const std::vector<std::string> &args)
+    virtual bool onCommand(NotNull<CommandSender> sender, const Command &command, const std::vector<std::string> &args)
     {
         return false;
     }

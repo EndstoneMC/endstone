@@ -50,7 +50,7 @@ public:
      * @param args Arguments passed to the command
      * @return true if the execution was successful, otherwise false
      */
-    [[nodiscard]] virtual bool execute(CommandSender &sender, const std::vector<std::string> &args) const
+    [[nodiscard]] virtual bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const
     {
         return false;
     }
@@ -171,13 +171,13 @@ public:
      * @param target User to test
      * @return true if they can use it, otherwise false
      */
-    [[nodiscard]] bool testPermission(const CommandSender &target) const
+    [[nodiscard]] bool testPermission(const NotNull<CommandSender> &target) const
     {
         if (testPermissionSilently(target)) {
             return true;
         }
 
-        target.sendErrorMessage(Translatable("commands.generic.error.permissions", {getName()}));
+        target->sendErrorMessage(Translatable("commands.generic.error.permissions", {getName()}));
         return false;
     }
 
@@ -188,14 +188,14 @@ public:
      * @param target User to test
      * @return true if they can use it, otherwise false
      */
-    [[nodiscard]] bool testPermissionSilently(const CommandSender &target) const
+    [[nodiscard]] bool testPermissionSilently(const NotNull<CommandSender> &target) const
     {
         if (permissions_.empty()) {
             return true;
         }
 
         return std::any_of(permissions_.begin(), permissions_.end(),
-                           [&target](const auto &p) { return target.hasPermission(p); });
+                           [&target](const auto &p) { return target->hasPermission(p); });
     }
 
     /**

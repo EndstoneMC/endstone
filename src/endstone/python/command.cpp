@@ -22,9 +22,9 @@ class PyCommandExecutor : public CommandExecutor, public py::trampoline_self_lif
 public:
     using CommandExecutor::CommandExecutor;
 
-    bool onCommand(CommandSender &sender, const Command &command, const std::vector<std::string> &args) override
+    bool onCommand(NotNull<CommandSender> sender, const Command &command, const std::vector<std::string> &args) override
     {
-        PYBIND11_OVERRIDE_NAME(bool, CommandExecutor, "on_command", onCommand, std::ref(sender), std::ref(command),
+        PYBIND11_OVERRIDE_NAME(bool, CommandExecutor, "on_command", onCommand, sender, std::ref(command),
                                std::ref(args));
     }
 };

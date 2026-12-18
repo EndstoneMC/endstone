@@ -127,7 +127,7 @@ public:
      *
      * @return a console command sender
      */
-    [[nodiscard]] virtual ConsoleCommandSender &getCommandSender() const = 0;
+    [[nodiscard]] virtual NotNull<ConsoleCommandSender> getCommandSender() const = 0;
 
     /**
      * @brief Dispatches a command on this server, and executes it if found.
@@ -136,7 +136,8 @@ public:
      * @param command_line the command + arguments.
      * @return true if execution is successful, false otherwise
      */
-    [[nodiscard]] virtual bool dispatchCommand(CommandSender &sender, std::string command_line) const = 0;
+    [[nodiscard]] virtual bool dispatchCommand(const NotNull<CommandSender> &sender,
+                                               std::string command_line) const = 0;
 
     /**
      * @brief Gets the scheduler for managing scheduled events.

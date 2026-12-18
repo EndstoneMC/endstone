@@ -31,7 +31,7 @@ public:
     explicit EndstoneCommandMap(EndstoneServer &server);
     using CommandMap::registerCommand;
     bool registerCommand(const NotNull<Command> &command) override;
-    bool dispatch(CommandSender &sender, std::string command_line) const override;
+    bool dispatch(const NotNull<CommandSender> &sender, std::string command_line) const override;
     void clearCommands() override;
     [[nodiscard]] Nullable<Command> getCommand(std::string name) const override;
     [[nodiscard]] ::MinecraftCommands &getHandle() const;

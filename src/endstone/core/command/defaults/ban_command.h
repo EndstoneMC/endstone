@@ -20,7 +20,7 @@ namespace endstone::core {
 class BanCommand : public EndstoneCommand {
 public:
     BanCommand();
-    bool execute(CommandSender &sender, const std::vector<std::string> &args) const override;
+    bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override;
 };
 
 }  // namespace endstone::core

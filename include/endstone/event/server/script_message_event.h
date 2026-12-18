@@ -17,8 +17,10 @@
 #include <string>
 #include <utility>
 
+#include "endstone/command/command_sender.h"
 #include "endstone/event/cancellable.h"
 #include "endstone/event/server/server_event.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
@@ -28,7 +30,7 @@ namespace endstone {
 class ScriptMessageEvent : public Cancellable<ServerEvent> {
 public:
     ENDSTONE_EVENT(ScriptMessageEvent);
-    ScriptMessageEvent(std::string message_id, std::string message, const CommandSender &sender)
+    ScriptMessageEvent(std::string message_id, std::string message, const NotNull<CommandSender> &sender)
         : Cancellable(false), message_id_(std::move(message_id)), message_(std::move(message)), sender_(sender)
     {
     }
@@ -52,12 +54,12 @@ public:
      *
      * @return Command sender who initiated the command
      */
-    [[nodiscard]] const CommandSender &getSender() const { return sender_; }
+    [[nodiscard]] const NotNull<CommandSender> &getSender() const { return sender_; }
 
 private:
     std::string message_id_;
     std::string message_;
-    const CommandSender &sender_;
+    NotNull<CommandSender> sender_;
 };
 
 };  // namespace endstone

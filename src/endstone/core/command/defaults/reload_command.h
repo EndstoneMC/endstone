@@ -21,7 +21,7 @@ namespace endstone::core {
 class ReloadCommand : public EndstoneCommand {
 public:
     ReloadCommand();
-    bool execute(CommandSender &sender, const std::vector<std::string> &args) const override;
+    bool execute(NotNull<CommandSender> sender, const std::vector<std::string> &args) const override;
 };
 
 }  // namespace endstone::core

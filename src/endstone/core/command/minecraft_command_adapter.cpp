@@ -36,7 +36,7 @@ void MinecraftCommandAdapter::execute(const CommandOrigin &origin, CommandOutput
     }
 
     const std::shared_ptr<CommandOutput> output_ref(&output, [](CommandOutput *) {});
-    std::shared_ptr<CommandSender> sender;
+    Nullable<CommandSender> sender;
     try {
         sender = origin.getEndstoneSender(output_ref);
     }
@@ -45,7 +45,7 @@ void MinecraftCommandAdapter::execute(const CommandOrigin &origin, CommandOutput
         return;
     }
     try {
-        if (command->execute(*sender, args_)) {
+        if (command->execute(sender.value(), args_)) {
             output.success();
         }
     }
