@@ -9,6 +9,7 @@
 #include "endstone/core/block/block.h"
 #include "endstone/core/block/block_type.h"
 #include "endstone/core/event/event_factory.h"
+#include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/event/block/leaves_decay_event.h"
 
@@ -98,9 +99,12 @@ void LeavesBlock::_die(BlockSource &region, const BlockPos &pos) /*const*/
 {
     // Endstone begins
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    auto event = EndstoneEventFactory::call<endstone::LeavesDecayEvent>(endstone::core::EndstoneBlock::at(region, pos));
-    if (event->isCancelled()) {
-        return;
+    if (server.getEndstonePluginManager().isEventRegistered<endstone::LeavesDecayEvent>()) {
+        auto event =
+            EndstoneEventFactory::call<endstone::LeavesDecayEvent>(endstone::core::EndstoneBlock::at(region, pos));
+        if (event->isCancelled()) {
+            return;
+        }
     }
     // Endstone ends
 

@@ -42,6 +42,7 @@
 #include "endstone/core/boss/boss_bar.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/player.h"
+#include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/core/skin.h"
 #include "endstone/event/player/player_emote_event.h"
@@ -231,6 +232,15 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         ++it;
     }
 
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    const auto &plugin_manager = server.getEndstonePluginManager();
+    const bool jump_registered = plugin_manager.isEventRegistered<PlayerJumpEvent>();
+    const bool move_registered = plugin_manager.isEventRegistered<PlayerMoveEvent>();
+    if (!jump_registered && !move_registered) {
+        handle();
+        return;
+    }
+
     const auto pos = player->getPosition();
     const auto rot = player->getRotation();
     const auto &input = packet.payload;
@@ -247,7 +257,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
                       input.rot.x,
                       input.rot.y};
 
-    if (packet.getInput(PlayerAuthInputPacket::InputData::Jumping) && on_ground && delta.y > 0.0F) {
+    if (jump_registered && packet.getInput(PlayerAuthInputPacket::InputData::Jumping) && on_ground && delta.y > 0.0F) {
         auto e = EndstoneEventFactory::call<PlayerJumpEvent>(endstone_player, from, to);
         if (e->isCancelled()) {
             player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
@@ -259,7 +269,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
     }
 
     // Prevent intensive event calls on tiny movement using the thresholds from Spigot
-    if (delta.lengthSquared() > 1.0F / 256 || delta_angle.lengthSquared() > 10.0F) {
+    if (move_registered && (delta.lengthSquared() > 1.0F / 256 || delta_angle.lengthSquared() > 10.0F)) {
         auto e = EndstoneEventFactory::call<PlayerMoveEvent>(endstone_player, from, to);
         if (e->isCancelled() || !e->getTo().isDimensionLoaded()) {
             if (delta_angle.lengthSquared() > 0.0F) {
