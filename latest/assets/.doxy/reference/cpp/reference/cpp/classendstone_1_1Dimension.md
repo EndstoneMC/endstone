@@ -28,17 +28,19 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 
 
 
-## Public Types
+
+
+
+
+
+
+## Public Static Attributes
 
 | Type | Name |
 | ---: | :--- |
-| enum  | [**Type**](#enum-type)  <br>_Represents various dimension types._  |
-
-
-
-
-
-
+|  const auto | [**Nether**](#variable-nether)   = `DimensionId::minecraft("nether")`<br>_The nether dimension._  |
+|  const auto | [**Overworld**](#variable-overworld)   = `DimensionId::minecraft("overworld")`<br>_The overworld dimension._  |
+|  const auto | [**TheEnd**](#variable-theend)   = `DimensionId::minecraft("the\_end")`<br>_The end dimension._  |
 
 
 
@@ -64,10 +66,10 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getHighestBlockAt**](#function-gethighestblockat-12) (int x, int z) const = 0<br>_Gets the highest non-empty (impassable) block at the given coordinates._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getHighestBlockAt**](#function-gethighestblockat-22) ([**Location**](classendstone_1_1Location.md) location) const = 0<br>_Gets the highest non-empty (impassable) block at the given_ [_**Location**_](classendstone_1_1Location.md) _._ |
 | virtual int | [**getHighestBlockYAt**](#function-gethighestblockyat) (int x, int z) const = 0<br>_Gets the highest non-empty (impassable) coordinate at the given coordinates._  |
+| virtual DimensionId | [**getId**](#function-getid) () const = 0<br>_Gets the identifier of this dimension._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the level to which this dimension belongs._  |
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; &gt; | [**getLoadedChunks**](#function-getloadedchunks) () = 0<br>_Gets a list of all loaded Chunks._  |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the name of this dimension._  |
-| virtual [**Type**](classendstone_1_1Dimension.md#enum-type) | [**getType**](#function-gettype) () const = 0<br>_Gets the type of this dimension._  |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; | [**spawnActor**](#function-spawnactor) ([**Location**](classendstone_1_1Location.md) location, std::string type) = 0<br>_Creates an actor at the given_ [_**Location**_](classendstone_1_1Location.md) _._ |
 | virtual  | [**~Dimension**](#function-dimension) () = default<br> |
 
@@ -98,21 +100,44 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 
 
 
-## Public Types Documentation
+## Public Static Attributes Documentation
 
 
 
 
-### enum Type 
+### variable Nether 
 
-_Represents various dimension types._ 
+_The nether dimension._ 
 ```C++
-enum endstone::Dimension::Type {
-    Overworld = 0,
-    Nether = 1,
-    TheEnd = 2,
-    Custom = 999
-};
+const auto endstone::Dimension::Nether;
+```
+
+
+
+
+<hr>
+
+
+
+### variable Overworld 
+
+_The overworld dimension._ 
+```C++
+const auto endstone::Dimension::Overworld;
+```
+
+
+
+
+<hr>
+
+
+
+### variable TheEnd 
+
+_The end dimension._ 
+```C++
+const auto endstone::Dimension::TheEnd;
 ```
 
 
@@ -363,6 +388,31 @@ Y-coordinate of the highest non-empty block
 
 
 
+### function getId 
+
+_Gets the identifier of this dimension._ 
+```C++
+virtual DimensionId endstone::Dimension::getId () const = 0
+```
+
+
+
+
+
+**Returns:**
+
+[**Identifier**](classendstone_1_1Identifier.md) of this dimension 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function getLevel 
 
 _Gets the level to which this dimension belongs._ 
@@ -427,31 +477,6 @@ virtual std::string endstone::Dimension::getName () const = 0
 **Returns:**
 
 Name of this dimension 
-
-
-
-
-
-        
-
-<hr>
-
-
-
-### function getType 
-
-_Gets the type of this dimension._ 
-```C++
-virtual Type endstone::Dimension::getType () const = 0
-```
-
-
-
-
-
-**Returns:**
-
-[**Type**](classendstone_1_1Dimension.md#enum-type) of this dimension 
 
 
 

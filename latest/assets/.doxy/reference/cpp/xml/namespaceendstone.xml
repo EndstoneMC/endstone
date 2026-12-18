@@ -949,6 +949,20 @@
         </inbodydescription>
         <location file="include/endstone/inventory/item_type.h" line="24" column="1" bodyfile="include/endstone/inventory/item_type.h" bodystart="24" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="typedef" id="namespaceendstone_1aa66cdbe0cba84af6db338537a149eaf1" prot="public" static="no">
+        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt;</type>
+        <definition>using endstone::DimensionId =  Identifier&lt;class Dimension&gt;</definition>
+        <argsstring></argsstring>
+        <name>DimensionId</name>
+        <qualifiedname>endstone::DimensionId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/level/dimension.h" line="33" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1afc695d54bf0bd823728c64ccf2584c15" prot="public" static="no">
         <type>std::variant&lt; std::string, <ref refid="classendstone_1_1Translatable" kindref="compound">Translatable</ref> &gt;</type>
         <definition>using endstone::Message =  std::variant&lt;std::string, Translatable&gt;</definition>

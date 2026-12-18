@@ -22,6 +22,7 @@
 
 ## d
 
+* **DimensionId** ([**endstone**](namespaceendstone.md))
 * **DisplaySlot** ([**endstone**](namespaceendstone.md))
 * **DoubleTag** ([**endstone**](namespaceendstone.md))
 

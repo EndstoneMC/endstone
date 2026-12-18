@@ -3,51 +3,54 @@
   <compounddef id="classendstone_1_1Dimension" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::Dimension</compoundname>
     <includes refid="dimension_8h" local="no">endstone/level/dimension.h</includes>
-    <sectiondef kind="public-type">
-      <memberdef kind="enum" id="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356b" prot="public" static="no" strong="yes">
-        <type></type>
-        <name>Type</name>
-        <qualifiedname>endstone::Dimension::Type</qualifiedname>
-        <enumvalue id="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356ba50181b144eb2554dc2e45cd3d437e92f" prot="public">
-          <name>Overworld</name>
-          <initializer>= 0</initializer>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356ba9134d6dfbf3aa9b4528acc8bf44dfb92" prot="public">
-          <name>Nether</name>
-          <initializer>= 1</initializer>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356ba3a2445d89edbcab66b2cf292dac1bb58" prot="public">
-          <name>TheEnd</name>
-          <initializer>= 2</initializer>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356ba90589c47f06eb971d548591f23c285af" prot="public">
-          <name>Custom</name>
-          <initializer>= 999</initializer>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classendstone_1_1Dimension_1a0443dfd900bad02668d4d5afe1a72a96" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::Dimension::Overworld</definition>
+        <argsstring></argsstring>
+        <name>Overworld</name>
+        <qualifiedname>endstone::Dimension::Overworld</qualifiedname>
+        <initializer>= DimensionId::minecraft(&quot;overworld&quot;)</initializer>
         <briefdescription>
-<para>Represents various dimension types. </para>
+<para>The overworld dimension. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="40" column="5" bodyfile="include/endstone/level/dimension.h" bodystart="40" bodyend="45"/>
+        <location file="include/endstone/level/dimension.h" line="43" column="30" bodyfile="include/endstone/level/dimension.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1Dimension_1a768cdf30d455208d49b0a9e394bdd868" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::Dimension::Nether</definition>
+        <argsstring></argsstring>
+        <name>Nether</name>
+        <qualifiedname>endstone::Dimension::Nether</qualifiedname>
+        <initializer>= DimensionId::minecraft(&quot;nether&quot;)</initializer>
+        <briefdescription>
+<para>The nether dimension. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/level/dimension.h" line="48" column="30" bodyfile="include/endstone/level/dimension.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1Dimension_1a0003308623c26c77d8f2cec55960fa5e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::Dimension::TheEnd</definition>
+        <argsstring></argsstring>
+        <name>TheEnd</name>
+        <qualifiedname>endstone::Dimension::TheEnd</qualifiedname>
+        <initializer>= DimensionId::minecraft(&quot;the_end&quot;)</initializer>
+        <briefdescription>
+<para>The end dimension. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/level/dimension.h" line="53" column="30" bodyfile="include/endstone/level/dimension.h" bodystart="53" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -63,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="47" column="13"/>
+        <location file="include/endstone/level/dimension.h" line="55" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1a3cd59f6145706ead47d173255a10a39d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::string</type>
@@ -81,25 +84,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="54" column="26"/>
+        <location file="include/endstone/level/dimension.h" line="62" column="26"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Dimension_1a9d9baf77525291924f80c682cc3d012c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356b" kindref="member">Type</ref></type>
-        <definition>virtual Type endstone::Dimension::getType</definition>
+      <memberdef kind="function" id="classendstone_1_1Dimension_1a3789147f11d07882e8a6d9d2b484838d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>DimensionId</type>
+        <definition>virtual DimensionId endstone::Dimension::getId</definition>
         <argsstring>() const =0</argsstring>
-        <name>getType</name>
-        <qualifiedname>endstone::Dimension::getType</qualifiedname>
+        <name>getId</name>
+        <qualifiedname>endstone::Dimension::getId</qualifiedname>
         <briefdescription>
-<para>Gets the type of this dimension. </para>
+<para>Gets the identifier of this dimension. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para><ref refid="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356b" kindref="member">Type</ref> of this dimension </para>
+<para><simplesect kind="return"><para><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref> of this dimension </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="61" column="19"/>
+        <location file="include/endstone/level/dimension.h" line="69" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1a90e7eedd293faaad2a8258cfe098c736" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Level" kindref="compound">Level</ref> &gt;</type>
@@ -117,7 +120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="68" column="22"/>
+        <location file="include/endstone/level/dimension.h" line="76" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1a9a60248ada9c48f83f80a321117df649" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
@@ -172,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="78" column="22"/>
+        <location file="include/endstone/level/dimension.h" line="86" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1af49fd1baeaf70f37fa4e7e6ec99c27e3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
@@ -203,7 +206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="86" column="22"/>
+        <location file="include/endstone/level/dimension.h" line="94" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1a444efcebbf833e779384449f781a10c6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -246,7 +249,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="95" column="18"/>
+        <location file="include/endstone/level/dimension.h" line="103" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1a09baa3ef0b42a82d1e0b8a1dab040967" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
@@ -289,7 +292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="104" column="22"/>
+        <location file="include/endstone/level/dimension.h" line="112" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1acdeb388320140d30f18737b796685029" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Block" kindref="compound">Block</ref> &gt;</type>
@@ -320,7 +323,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="112" column="22"/>
+        <location file="include/endstone/level/dimension.h" line="120" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1aa38c3179eab9158557aeae144833750a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Chunk" kindref="compound">Chunk</ref> &gt; &gt;</type>
@@ -338,7 +341,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="119" column="26"/>
+        <location file="include/endstone/level/dimension.h" line="127" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1abd639df3fb48522170838960359a3ace" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Item" kindref="compound">Item</ref> &gt;</type>
@@ -381,7 +384,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="129" column="22"/>
+        <location file="include/endstone/level/dimension.h" line="137" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1ae18269e3775abe8fe3db3025f6c90267" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt;</type>
@@ -424,7 +427,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="138" column="23"/>
+        <location file="include/endstone/level/dimension.h" line="146" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Dimension_1ab8476baf719292c340430109fcfdfadc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &gt;</type>
@@ -442,7 +445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="145" column="26"/>
+        <location file="include/endstone/level/dimension.h" line="153" column="26"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -450,7 +453,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/level/dimension.h" line="35" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="35" bodyend="146"/>
+    <location file="include/endstone/level/dimension.h" line="38" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="38" bodyend="154"/>
     <listofallmembers>
       <member refid="classendstone_1_1Dimension_1abd639df3fb48522170838960359a3ace" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>dropItem</name></member>
       <member refid="classendstone_1_1Dimension_1ab8476baf719292c340430109fcfdfadc" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getActors</name></member>
@@ -459,12 +462,14 @@
       <member refid="classendstone_1_1Dimension_1a09baa3ef0b42a82d1e0b8a1dab040967" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getHighestBlockAt</name></member>
       <member refid="classendstone_1_1Dimension_1acdeb388320140d30f18737b796685029" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getHighestBlockAt</name></member>
       <member refid="classendstone_1_1Dimension_1a444efcebbf833e779384449f781a10c6" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getHighestBlockYAt</name></member>
+      <member refid="classendstone_1_1Dimension_1a3789147f11d07882e8a6d9d2b484838d" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getId</name></member>
       <member refid="classendstone_1_1Dimension_1a90e7eedd293faaad2a8258cfe098c736" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getLevel</name></member>
       <member refid="classendstone_1_1Dimension_1aa38c3179eab9158557aeae144833750a" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getLoadedChunks</name></member>
       <member refid="classendstone_1_1Dimension_1a3cd59f6145706ead47d173255a10a39d" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getName</name></member>
-      <member refid="classendstone_1_1Dimension_1a9d9baf77525291924f80c682cc3d012c" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>getType</name></member>
+      <member refid="classendstone_1_1Dimension_1a768cdf30d455208d49b0a9e394bdd868" prot="public" virt="non-virtual"><scope>endstone::Dimension</scope><name>Nether</name></member>
+      <member refid="classendstone_1_1Dimension_1a0443dfd900bad02668d4d5afe1a72a96" prot="public" virt="non-virtual"><scope>endstone::Dimension</scope><name>Overworld</name></member>
       <member refid="classendstone_1_1Dimension_1ae18269e3775abe8fe3db3025f6c90267" prot="public" virt="pure-virtual"><scope>endstone::Dimension</scope><name>spawnActor</name></member>
-      <member refid="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356b" prot="public" virt="non-virtual"><scope>endstone::Dimension</scope><name>Type</name></member>
+      <member refid="classendstone_1_1Dimension_1a0003308623c26c77d8f2cec55960fa5e" prot="public" virt="non-virtual"><scope>endstone::Dimension</scope><name>TheEnd</name></member>
       <member refid="classendstone_1_1Dimension_1a24406b7020898c1be0ce62e57ffce62d" prot="public" virt="virtual"><scope>endstone::Dimension</scope><name>~Dimension</name></member>
     </listofallmembers>
   </compounddef>
