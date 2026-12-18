@@ -177,7 +177,7 @@ public:
         const auto registry = _getRegistry(T::RegistryType);
         Preconditions::checkArgument(static_cast<bool>(registry), "{} points to a registry that is not available yet",
                                      T::RegistryType);
-        return registry.template cast<Registry<T>>().value();
+        return registry.template as<Registry<T>>().value();
     }
 
     [[nodiscard]] virtual Nullable<MapView> getMap(std::int64_t id) const = 0;

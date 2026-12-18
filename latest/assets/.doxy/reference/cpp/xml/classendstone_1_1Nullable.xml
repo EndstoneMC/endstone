@@ -296,17 +296,17 @@
         </inbodydescription>
         <location file="include/endstone/util/pointers.h" line="162" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="162" bodyend="162"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Nullable_1a49d448ceeb976749bcd6b6ceb72b006d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Nullable_1a39549bf5f55c07aaac0bf59d080fa34e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class U</type>
           </param>
         </templateparamlist>
         <type>Nullable&lt; U &gt;</type>
-        <definition>Nullable&lt; U &gt; endstone::Nullable&lt; T &gt;::cast</definition>
+        <definition>Nullable&lt; U &gt; endstone::Nullable&lt; T &gt;::as</definition>
         <argsstring>() const</argsstring>
-        <name>cast</name>
-        <qualifiedname>endstone::Nullable::cast</qualifiedname>
+        <name>as</name>
+        <qualifiedname>endstone::Nullable::as</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -354,7 +354,7 @@
     </detaileddescription>
     <location file="include/endstone/util/pointers.h" line="108" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="108" bodyend="182"/>
     <listofallmembers>
-      <member refid="classendstone_1_1Nullable_1a49d448ceeb976749bcd6b6ceb72b006d" prot="public" virt="non-virtual"><scope>endstone::Nullable</scope><name>cast</name></member>
+      <member refid="classendstone_1_1Nullable_1a39549bf5f55c07aaac0bf59d080fa34e" prot="public" virt="non-virtual"><scope>endstone::Nullable</scope><name>as</name></member>
       <member refid="classendstone_1_1Nullable_1ada4c5090737238271fd71bab23f72af0" prot="public" virt="non-virtual"><scope>endstone::Nullable</scope><name>element_type</name></member>
       <member refid="classendstone_1_1Nullable_1af36b09fb8d2827784466aa006dddde61" prot="public" virt="non-virtual"><scope>endstone::Nullable</scope><name>get</name></member>
       <member refid="classendstone_1_1Nullable_1a75e9f13e2db7e8dd75f4eba526d5ece4" prot="public" virt="non-virtual"><scope>endstone::Nullable</scope><name>Nullable</name></member>

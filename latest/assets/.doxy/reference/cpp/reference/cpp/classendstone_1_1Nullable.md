@@ -67,7 +67,7 @@
 |   | [**Nullable**](#function-nullable-68) (std::shared\_ptr&lt; U &gt; ptr) <br> |
 |   | [**Nullable**](#function-nullable-78) (const Nullable&lt; U &gt; & other) <br> |
 |   | [**Nullable**](#function-nullable-88) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; U &gt; & other) <br> |
-|  Nullable&lt; U &gt; | [**cast**](#function-cast) () const<br> |
+|  Nullable&lt; U &gt; | [**as**](#function-as) () const<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
 |   | [**operator bool**](#function-operator-bool) () noexcept const<br> |
 |  T & | [**operator\***](#function-operator) () const<br> |
@@ -290,11 +290,11 @@ Covariant conversion from a [**NotNull**](classendstone_1_1NotNull.md) of a conv
 
 
 
-### function cast 
+### function as 
 
 ```C++
 template<class U>
-inline Nullable< U > endstone::Nullable::cast () const
+inline Nullable< U > endstone::Nullable::as () const
 ```
 
 

@@ -67,7 +67,7 @@
 |   | [**NotNull**](#function-notnull-68) (const NotNull&lt; U &gt; & other) <br> |
 |   | [**NotNull**](#function-notnull-78) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; T &gt; & other) <br> |
 |   | [**NotNull**](#function-notnull-88) (std::nullptr\_t) = delete<br> |
-|  NotNull&lt; U &gt; | [**cast**](#function-cast) () const<br> |
+|  NotNull&lt; U &gt; | [**as**](#function-as) () const<br> |
 |  const pointer\_type & | [**get**](#function-get) () noexcept const<br> |
 |  T & | [**operator\***](#function-operator) () const<br> |
 |  NotNull & | [**operator++**](#function-operator_1) () = delete<br> |
@@ -296,11 +296,11 @@ endstone::NotNull::NotNull (
 
 
 
-### function cast 
+### function as 
 
 ```C++
 template<class U>
-inline NotNull< U > endstone::NotNull::cast () const
+inline NotNull< U > endstone::NotNull::as () const
 ```
 
 

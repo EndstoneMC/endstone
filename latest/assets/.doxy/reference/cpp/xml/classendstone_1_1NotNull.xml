@@ -277,17 +277,17 @@
         </inbodydescription>
         <location file="include/endstone/util/pointers.h" line="83" column="7" bodyfile="include/endstone/util/pointers.h" bodystart="83" bodyend="83"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1NotNull_1a08df90ca165df790924d7abf60ca772f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class U</type>
           </param>
         </templateparamlist>
         <type>NotNull&lt; U &gt;</type>
-        <definition>NotNull&lt; U &gt; endstone::NotNull&lt; T &gt;::cast</definition>
+        <definition>NotNull&lt; U &gt; endstone::NotNull&lt; T &gt;::as</definition>
         <argsstring>() const</argsstring>
-        <name>cast</name>
-        <qualifiedname>endstone::NotNull::cast</qualifiedname>
+        <name>as</name>
+        <qualifiedname>endstone::NotNull::as</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -468,7 +468,7 @@
     </detaileddescription>
     <location file="include/endstone/util/pointers.h" line="33" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="33" bodyend="105"/>
     <listofallmembers>
-      <member refid="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>cast</name></member>
+      <member refid="classendstone_1_1NotNull_1a08df90ca165df790924d7abf60ca772f" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>as</name></member>
       <member refid="classendstone_1_1NotNull_1a718ea290bdcac85b25e982aeb6f0e71b" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>element_type</name></member>
       <member refid="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>get</name></member>
       <member refid="classendstone_1_1NotNull_1a402089231c348f213539e7f7dc87845a" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>NotNull</name></member>

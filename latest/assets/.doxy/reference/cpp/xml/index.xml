@@ -1466,7 +1466,7 @@
     <member refid="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" kind="function"><name>get</name></member>
     <member refid="classendstone_1_1NotNull_1aacceda7f3e8330c96ac37e506ffe5bd0" kind="function"><name>operator-&gt;</name></member>
     <member refid="classendstone_1_1NotNull_1a2379e0bffb2f2a5a9f2ec992c0e3daf8" kind="function"><name>operator*</name></member>
-    <member refid="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" kind="function"><name>cast</name></member>
+    <member refid="classendstone_1_1NotNull_1a08df90ca165df790924d7abf60ca772f" kind="function"><name>as</name></member>
     <member refid="classendstone_1_1NotNull_1a4b74a11f0815fff2cbd6e97e16010758" kind="function"><name>NotNull</name></member>
     <member refid="classendstone_1_1NotNull_1aa13cb05033bf872ad518942a3a685a39" kind="function"><name>operator=</name></member>
     <member refid="classendstone_1_1NotNull_1aa5c8f8df6b82922f6f8ed994580d5e87" kind="function"><name>operator++</name></member>
@@ -1494,7 +1494,7 @@
     <member refid="classendstone_1_1Nullable_1aec419acc48da49b1fee4e3b2ed431e21" kind="function"><name>operator-&gt;</name></member>
     <member refid="classendstone_1_1Nullable_1ad146b3af462114f7b27ccdf4a0b19298" kind="function"><name>operator*</name></member>
     <member refid="classendstone_1_1Nullable_1a7529b952cd5553e62038f8c15751940c" kind="function"><name>operator bool</name></member>
-    <member refid="classendstone_1_1Nullable_1a49d448ceeb976749bcd6b6ceb72b006d" kind="function"><name>cast</name></member>
+    <member refid="classendstone_1_1Nullable_1a39549bf5f55c07aaac0bf59d080fa34e" kind="function"><name>as</name></member>
     <member refid="classendstone_1_1Nullable_1a9a3fafb6510081fc5dc3a2d7dc06acb6" kind="function"><name>value</name></member>
     <member refid="classendstone_1_1Nullable_1a259337d8c5e717cdda7397808ed2afd4" kind="function"><name>operator==</name></member>
   </compound>
