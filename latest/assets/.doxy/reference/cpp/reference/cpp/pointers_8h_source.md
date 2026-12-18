@@ -117,6 +117,8 @@ public:
     void operator[](std::ptrdiff_t) const = delete;
     void swap(NotNull &other) noexcept { std::swap(ptr_, other.ptr_); }
 
+    bool operator==(std::nullptr_t) const noexcept { return ptr_ == nullptr; }
+
 private:
     pointer_type ptr_;
 };

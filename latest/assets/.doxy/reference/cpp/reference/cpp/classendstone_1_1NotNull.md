@@ -81,7 +81,8 @@
 |  T \* | [**operator-&gt;**](#function-operator-_1) () const<br> |
 |  NotNull & | [**operator=**](#function-operator_4) (const NotNull & other) = default<br> |
 |  NotNull & | [**operator=**](#function-operator_5) (std::nullptr\_t) = delete<br> |
-|  void | [**operator[]**](#function-operator_6) (std::ptrdiff\_t) const<br> |
+|  bool | [**operator==**](#function-operator_6) (std::nullptr\_t) noexcept const<br> |
+|  void | [**operator[]**](#function-operator_7) (std::ptrdiff\_t) const<br> |
 |  void | [**swap**](#function-swap) (NotNull & other) noexcept<br> |
 
 
@@ -531,6 +532,21 @@ NotNull & endstone::NotNull::operator= (
 NotNull & endstone::NotNull::operator= (
     std::nullptr_t
 ) = delete
+```
+
+
+
+
+<hr>
+
+
+
+### function operator== 
+
+```C++
+inline bool endstone::NotNull::operator== (
+    std::nullptr_t
+) noexcept const
 ```
 
 

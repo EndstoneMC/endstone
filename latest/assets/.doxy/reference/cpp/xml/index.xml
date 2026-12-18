@@ -374,12 +374,12 @@
   </compound>
   <compound refid="classendstone_1_1BroadcastMessageEvent" kind="class"><name>endstone::BroadcastMessageEvent</name>
     <member refid="classendstone_1_1BroadcastMessageEvent_1a9f539177fb40c385c04031b2a966b4a4" kind="variable"><name>message_</name></member>
-    <member refid="classendstone_1_1BroadcastMessageEvent_1a53004e13a08c5694d14b948528bf91a9" kind="variable"><name>recipients_</name></member>
+    <member refid="classendstone_1_1BroadcastMessageEvent_1a3e6a858e9f65ef66661441d7ccd8b611" kind="variable"><name>recipients_</name></member>
     <member refid="classendstone_1_1BroadcastMessageEvent_1a61ba1d0426c3be34d5d93fe9f00cf1a0" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BroadcastMessageEvent_1a30af9de400fa866509e535893d1fce33" kind="function"><name>BroadcastMessageEvent</name></member>
+    <member refid="classendstone_1_1BroadcastMessageEvent_1ad9fb559ad33c39b37f7d6380d591b80e" kind="function"><name>BroadcastMessageEvent</name></member>
     <member refid="classendstone_1_1BroadcastMessageEvent_1abded73e5b43b74bb3e0698691e4e34e6" kind="function"><name>getMessage</name></member>
     <member refid="classendstone_1_1BroadcastMessageEvent_1a38fe78c4c7758c30f1e08d930417c276" kind="function"><name>setMessage</name></member>
-    <member refid="classendstone_1_1BroadcastMessageEvent_1a32bd00d3d3836b81cef9852f7ace5a36" kind="function"><name>getRecipients</name></member>
+    <member refid="classendstone_1_1BroadcastMessageEvent_1a28e25da8dde9c4579916b42a15de789d" kind="function"><name>getRecipients</name></member>
   </compound>
   <compound refid="classendstone_1_1Button" kind="class"><name>endstone::Button</name>
     <member refid="classendstone_1_1Button_1a89d06cea424f4d0282c06acae4278f2c" kind="typedef"><name>OnClickCallback</name></member>
@@ -1476,6 +1476,7 @@
     <member refid="classendstone_1_1NotNull_1a56a78ca5ed1a136d46c6b5d5fc521f7b" kind="function"><name>operator-=</name></member>
     <member refid="classendstone_1_1NotNull_1ac9addf65a9ad25ebc593311383ff2fbc" kind="function"><name>operator[]</name></member>
     <member refid="classendstone_1_1NotNull_1a71569c477dbe7c3fa58f8a684db3de55" kind="function"><name>swap</name></member>
+    <member refid="classendstone_1_1NotNull_1ae633ab2281de144683c94285e3fd0b2a" kind="function"><name>operator==</name></member>
   </compound>
   <compound refid="classendstone_1_1Nullable" kind="class"><name>endstone::Nullable</name>
     <member refid="classendstone_1_1Nullable_1a17dd9bbe7ad92cfadd0303ca9e2e578c" kind="typedef"><name>pointer_type</name></member>

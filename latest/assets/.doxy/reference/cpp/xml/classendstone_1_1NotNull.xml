@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="135" column="18" bodyfile="include/endstone/util/pointers.h" bodystart="135" bodyend="-1"/>
+        <location file="include/endstone/util/pointers.h" line="137" column="18" bodyfile="include/endstone/util/pointers.h" bodystart="137" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -233,7 +233,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/util/pointers.h" line="74" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="249" bodyend="251"/>
+        <location file="include/endstone/util/pointers.h" line="74" column="14" bodyfile="include/endstone/util/pointers.h" bodystart="251" bodyend="253"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1NotNull_1a533011e63ef7c9abff4433d5ea493c73" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const pointer_type &amp;</type>
@@ -528,12 +528,29 @@
         </inbodydescription>
         <location file="include/endstone/util/pointers.h" line="132" column="10" bodyfile="include/endstone/util/pointers.h" bodystart="132" bodyend="132"/>
       </memberdef>
+      <memberdef kind="function" id="classendstone_1_1NotNull_1ae633ab2281de144683c94285e3fd0b2a" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::NotNull&lt; T &gt;::operator==</definition>
+        <argsstring>(std::nullptr_t) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::NotNull::operator==</qualifiedname>
+        <param>
+          <type>std::nullptr_t</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="134" column="10" bodyfile="include/endstone/util/pointers.h" bodystart="134" bodyend="134"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/util/pointers.h" line="33" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="33" bodyend="136"/>
+    <location file="include/endstone/util/pointers.h" line="33" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="33" bodyend="138"/>
     <listofallmembers>
       <member refid="classendstone_1_1NotNull_1ac93add1380341be0cae5f6bf8820ba75" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>as</name></member>
       <member refid="classendstone_1_1NotNull_1aa3a39f40b96ecb43b6eb5c052800f18b" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>cast</name></member>
@@ -558,6 +575,7 @@
       <member refid="classendstone_1_1NotNull_1aacceda7f3e8330c96ac37e506ffe5bd0" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator-&gt;</name></member>
       <member refid="classendstone_1_1NotNull_1aa7fb65135484ebb79da3d599da6f500f" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator=</name></member>
       <member refid="classendstone_1_1NotNull_1aa13cb05033bf872ad518942a3a685a39" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator=</name></member>
+      <member refid="classendstone_1_1NotNull_1ae633ab2281de144683c94285e3fd0b2a" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator==</name></member>
       <member refid="classendstone_1_1NotNull_1ac9addf65a9ad25ebc593311383ff2fbc" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>operator[]</name></member>
       <member refid="classendstone_1_1NotNull_1a8afefdd6932f6afe48453aa0d8f555fc" prot="public" virt="non-virtual"><scope>endstone::NotNull</scope><name>pointer_type</name></member>
       <member refid="classendstone_1_1NotNull_1ada9b05034b2b591132a1e87d4d9ff2a3" prot="private" virt="non-virtual"><scope>endstone::NotNull</scope><name>ptr_</name></member>

@@ -93,10 +93,10 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 
 | Type | Name |
 | ---: | :--- |
-|   | [**BroadcastMessageEvent**](#function-broadcastmessageevent) (bool async, Message message, std::unordered\_set&lt; const [**CommandSender**](classendstone_1_1CommandSender.md) \* &gt; recipients) <br> |
+|   | [**BroadcastMessageEvent**](#function-broadcastmessageevent) (bool async, Message message, std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; &gt; recipients) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (BroadcastMessageEvent) <br> |
 |  const Message & | [**getMessage**](#function-getmessage) () const<br> |
-|  const std::unordered\_set&lt; const [**CommandSender**](classendstone_1_1CommandSender.md) \* &gt; & | [**getRecipients**](#function-getrecipients) () const<br> |
+|  const std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; &gt; & | [**getRecipients**](#function-getrecipients) () const<br> |
 |  void | [**setMessage**](#function-setmessage) (Message message) <br> |
 
 
@@ -219,7 +219,7 @@ This event should be async if fired from an async thread.
 inline endstone::BroadcastMessageEvent::BroadcastMessageEvent (
     bool async,
     Message message,
-    std::unordered_set< const CommandSender * > recipients
+    std::unordered_set< NotNull < CommandSender > > recipients
 ) 
 ```
 
@@ -275,7 +275,7 @@ Message to broadcast
 ### function getRecipients 
 
 ```C++
-inline const std::unordered_set< const CommandSender * > & endstone::BroadcastMessageEvent::getRecipients () const
+inline const std::unordered_set< NotNull < CommandSender > > & endstone::BroadcastMessageEvent::getRecipients () const
 ```
 
 
