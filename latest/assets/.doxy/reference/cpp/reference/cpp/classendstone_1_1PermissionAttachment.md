@@ -73,10 +73,10 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PermissionAttachment**](#function-permissionattachment) ([**Plugin**](classendstone_1_1Plugin.md) & plugin, [**Permissible**](classendstone_1_1Permissible.md) & permissible) <br> |
+|   | [**PermissionAttachment**](#function-permissionattachment) (const NotNull&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin, [**Permissible**](classendstone_1_1Permissible.md) & permissible) <br> |
 |  [**Permissible**](classendstone_1_1Permissible.md) & | [**getPermissible**](#function-getpermissible) () const<br> |
 |  std::unordered\_map&lt; std::string, bool &gt; | [**getPermissions**](#function-getpermissions) () const<br> |
-|  [**Plugin**](classendstone_1_1Plugin.md) & | [**getPlugin**](#function-getplugin) () const<br> |
+|  NotNull&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getPlugin**](#function-getplugin) () const<br> |
 |  PermissionRemovedExecutor | [**getRemovalCallback**](#function-getremovalcallback) () const<br> |
 |  bool | [**remove**](#function-remove) () <br> |
 |  void | [**setPermission**](#function-setpermission-12) (std::string name, bool value) <br> |
@@ -156,7 +156,7 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 ```C++
 inline endstone::PermissionAttachment::PermissionAttachment (
-    Plugin & plugin,
+    const NotNull< Plugin > & plugin,
     Permissible & permissible
 ) 
 ```
@@ -225,7 +225,7 @@ Copy of all permissions and values expressed by this attachment
 ### function getPlugin 
 
 ```C++
-inline Plugin & endstone::PermissionAttachment::getPlugin () const
+inline NotNull< Plugin > endstone::PermissionAttachment::getPlugin () const
 ```
 
 
@@ -239,6 +239,13 @@ Gets the plugin responsible for this attachment
 
 [**Plugin**](classendstone_1_1Plugin.md) responsible for this permission attachment 
 
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if the plugin responsible for this attachment no longer exists 
 
 
 

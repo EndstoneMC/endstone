@@ -73,11 +73,11 @@ Inherits the following classes: [endstone::Command](classendstone_1_1Command.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PluginCommand**](#function-plugincommand) (const Command & command, [**Plugin**](classendstone_1_1Plugin.md) & owner) <br> |
+|   | [**PluginCommand**](#function-plugincommand) (const Command & command, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & owner) <br> |
 | virtual PluginCommand \* | [**asPluginCommand**](#function-asplugincommand) () override const<br> |
 | virtual bool | [**execute**](#function-execute) ([**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; sender, const std::vector&lt; std::string &gt; & args) override const<br> |
 | virtual [**CommandExecutor**](classendstone_1_1CommandExecutor.md) & | [**getExecutor**](#function-getexecutor) () const<br> |
-|  [**Plugin**](classendstone_1_1Plugin.md) & | [**getPlugin**](#function-getplugin) () const<br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getPlugin**](#function-getplugin) () const<br> |
 | virtual void | [**setExecutor**](#function-setexecutor) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**CommandExecutor**](classendstone_1_1CommandExecutor.md) &gt; & executor) <br> |
 
 
@@ -170,7 +170,7 @@ See [endstone::Command](classendstone_1_1Command.md)
 ```C++
 inline endstone::PluginCommand::PluginCommand (
     const Command & command,
-    Plugin & owner
+    const NotNull < Plugin > & owner
 ) 
 ```
 
@@ -266,7 +266,7 @@ Gets the [**CommandExecutor**](classendstone_1_1CommandExecutor.md) associated w
 ### function getPlugin 
 
 ```C++
-inline Plugin & endstone::PluginCommand::getPlugin () const
+inline NotNull < Plugin > endstone::PluginCommand::getPlugin () const
 ```
 
 
@@ -280,6 +280,13 @@ Gets the owner of this [**PluginCommand**](classendstone_1_1PluginCommand.md)
 
 [**Plugin**](classendstone_1_1Plugin.md) that owns this command 
 
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if the plugin that owns this command no longer exists 
 
 
 

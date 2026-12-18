@@ -5,9 +5,9 @@
     <basecompoundref refid="classendstone_1_1Command" prot="public" virt="non-virtual">endstone::Command</basecompoundref>
     <includes refid="plugin__command_8h" local="no">endstone/command/plugin_command.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1PluginCommand_1a025ba1c09032b5fa58580e5819d18ff9" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
-        <definition>Plugin&amp; endstone::PluginCommand::owner_</definition>
+      <memberdef kind="variable" id="classendstone_1_1PluginCommand_1ad3f23e5ec0f3fcf7b2b25771ae7042ac" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1WeakReference" kindref="compound">WeakReference</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
+        <definition>WeakReference&lt;Plugin&gt; endstone::PluginCommand::owner_</definition>
         <argsstring></argsstring>
         <name>owner_</name>
         <qualifiedname>endstone::PluginCommand::owner_</qualifiedname>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="89" column="12" bodyfile="include/endstone/command/plugin_command.h" bodystart="89" bodyend="-1"/>
+        <location file="include/endstone/command/plugin_command.h" line="97" column="19" bodyfile="include/endstone/command/plugin_command.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PluginCommand_1aef5719f7abca6fe15fc12cbcda4d653f" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1CommandExecutor" kindref="compound">CommandExecutor</ref> &gt;</type>
@@ -31,14 +31,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="90" column="14" bodyfile="include/endstone/command/plugin_command.h" bodystart="90" bodyend="-1"/>
+        <location file="include/endstone/command/plugin_command.h" line="98" column="14" bodyfile="include/endstone/command/plugin_command.h" bodystart="98" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1PluginCommand_1aaceb3f61ac9023104cf66875c9407e2b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PluginCommand_1aa4c5616d9de64406de03ec300403aa00" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PluginCommand::PluginCommand</definition>
-        <argsstring>(const Command &amp;command, Plugin &amp;owner)</argsstring>
+        <argsstring>(const Command &amp;command, const NotNull&lt; Plugin &gt; &amp;owner)</argsstring>
         <name>PluginCommand</name>
         <qualifiedname>endstone::PluginCommand::PluginCommand</qualifiedname>
         <param>
@@ -46,7 +46,7 @@
           <declname>command</declname>
         </param>
         <param>
-          <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt; &amp;</type>
           <declname>owner</declname>
         </param>
         <briefdescription>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="33" column="5" bodyfile="include/endstone/command/plugin_command.h" bodystart="33" bodyend="33"/>
+        <location file="include/endstone/command/plugin_command.h" line="34" column="5" bodyfile="include/endstone/command/plugin_command.h" bodystart="34" bodyend="34"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginCommand_1a41ab95c865a533a2bb49c18057bc7538" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -99,7 +99,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="35" column="10" bodyfile="include/endstone/command/plugin_command.h" bodystart="35" bodyend="57"/>
+        <location file="include/endstone/command/plugin_command.h" line="36" column="10" bodyfile="include/endstone/command/plugin_command.h" bodystart="36" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginCommand_1a8e18018f5602d53c0e07cec93d334bc2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -128,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="64" column="18" bodyfile="include/endstone/command/plugin_command.h" bodystart="64" bodyend="64"/>
+        <location file="include/endstone/command/plugin_command.h" line="66" column="18" bodyfile="include/endstone/command/plugin_command.h" bodystart="66" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginCommand_1a555a83596463f0b58e8f1895f16c34d7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classendstone_1_1CommandExecutor" kindref="compound">CommandExecutor</ref> &amp;</type>
@@ -146,11 +146,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="71" column="30" bodyfile="include/endstone/command/plugin_command.h" bodystart="71" bodyend="77"/>
+        <location file="include/endstone/command/plugin_command.h" line="73" column="30" bodyfile="include/endstone/command/plugin_command.h" bodystart="73" bodyend="79"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PluginCommand_1a7f812a8e80c3f2c9fc578b3a77513c9a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &amp;</type>
-        <definition>Plugin &amp; endstone::PluginCommand::getPlugin</definition>
+      <memberdef kind="function" id="classendstone_1_1PluginCommand_1add0725f21a61af19855c2ae43f52a172" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> &gt;</type>
+        <definition>NotNull&lt; Plugin &gt; endstone::PluginCommand::getPlugin</definition>
         <argsstring>() const</argsstring>
         <name>getPlugin</name>
         <qualifiedname>endstone::PluginCommand::getPlugin</qualifiedname>
@@ -160,11 +160,20 @@
 <para>Gets the owner of this <ref refid="classendstone_1_1PluginCommand" kindref="compound">PluginCommand</ref></para>
 <para><simplesect kind="return"><para><ref refid="classendstone_1_1Plugin" kindref="compound">Plugin</ref> that owns this command </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the plugin that owns this command no longer exists </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="84" column="14" bodyfile="include/endstone/command/plugin_command.h" bodystart="84" bodyend="84"/>
+        <location file="include/endstone/command/plugin_command.h" line="87" column="15" bodyfile="include/endstone/command/plugin_command.h" bodystart="87" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PluginCommand_1a8d5cd569a483b56fc16e95757384a531" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>PluginCommand *</type>
@@ -179,7 +188,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/command/plugin_command.h" line="86" column="20" bodyfile="include/endstone/command/plugin_command.h" bodystart="86" bodyend="86"/>
+        <location file="include/endstone/command/plugin_command.h" line="94" column="20" bodyfile="include/endstone/command/plugin_command.h" bodystart="94" bodyend="94"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -211,7 +220,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/command/plugin_command.h" line="31" column="1" bodyfile="include/endstone/command/plugin_command.h" bodystart="31" bodyend="91"/>
+    <location file="include/endstone/command/plugin_command.h" line="32" column="1" bodyfile="include/endstone/command/plugin_command.h" bodystart="32" bodyend="99"/>
     <listofallmembers>
       <member refid="classendstone_1_1PluginCommand_1a8d5cd569a483b56fc16e95757384a531" prot="public" virt="virtual"><scope>endstone::PluginCommand</scope><name>asPluginCommand</name></member>
       <member refid="classendstone_1_1Command_1aa44822c895d67402241b9570bafd2ce7" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>Command</name></member>
@@ -222,11 +231,11 @@
       <member refid="classendstone_1_1PluginCommand_1a555a83596463f0b58e8f1895f16c34d7" prot="public" virt="virtual"><scope>endstone::PluginCommand</scope><name>getExecutor</name></member>
       <member refid="classendstone_1_1Command_1ae7306437f7a829db83548ca11288b298" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>getName</name></member>
       <member refid="classendstone_1_1Command_1a77de470be4805521e2f8887bbc873152" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>getPermissions</name></member>
-      <member refid="classendstone_1_1PluginCommand_1a7f812a8e80c3f2c9fc578b3a77513c9a" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>getPlugin</name></member>
+      <member refid="classendstone_1_1PluginCommand_1add0725f21a61af19855c2ae43f52a172" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>getPlugin</name></member>
       <member refid="classendstone_1_1Command_1a43b745e674aed0f0cfc152bb1a99c2b0" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>getUsages</name></member>
       <member refid="classendstone_1_1Command_1a4b4bfe6350f3deae258fc5fd8e344fbf" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>isRegistered</name></member>
-      <member refid="classendstone_1_1PluginCommand_1a025ba1c09032b5fa58580e5819d18ff9" prot="private" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>owner_</name></member>
-      <member refid="classendstone_1_1PluginCommand_1aaceb3f61ac9023104cf66875c9407e2b" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>PluginCommand</name></member>
+      <member refid="classendstone_1_1PluginCommand_1ad3f23e5ec0f3fcf7b2b25771ae7042ac" prot="private" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>owner_</name></member>
+      <member refid="classendstone_1_1PluginCommand_1aa4c5616d9de64406de03ec300403aa00" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>PluginCommand</name></member>
       <member refid="classendstone_1_1Command_1a694f2bdd19a6381000fad63fbc3d6ad0" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>registerTo</name></member>
       <member refid="classendstone_1_1Command_1a79687a94cbcfbd9a07c3aa8d72afd995" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>setAliases</name></member>
       <member refid="classendstone_1_1Command_1a1dff1fa7383c76451f28d2c131d6c77c" prot="public" virt="non-virtual"><scope>endstone::PluginCommand</scope><name>setDescription</name></member>

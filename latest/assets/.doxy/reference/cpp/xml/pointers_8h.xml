@@ -61,6 +61,7 @@
     <includedby refid="map__renderer_8h" local="yes">include/endstone/map/map_renderer.h</includedby>
     <includedby refid="map__view_8h" local="yes">include/endstone/map/map_view.h</includedby>
     <includedby refid="permissible_8h" local="yes">include/endstone/permissions/permissible.h</includedby>
+    <includedby refid="permission__attachment_8h" local="yes">include/endstone/permissions/permission_attachment.h</includedby>
     <includedby refid="permission__attachment__info_8h" local="yes">include/endstone/permissions/permission_attachment_info.h</includedby>
     <includedby refid="plugin__loader_8h" local="yes">include/endstone/plugin/plugin_loader.h</includedby>
     <includedby refid="plugin__manager_8h" local="yes">include/endstone/plugin/plugin_manager.h</includedby>
@@ -1098,6 +1099,8 @@
         <childnode refid="116" relation="include">
         </childnode>
         <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
         </childnode>
         <childnode refid="120" relation="include">
         </childnode>
