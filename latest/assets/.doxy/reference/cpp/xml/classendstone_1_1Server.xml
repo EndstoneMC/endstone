@@ -226,9 +226,9 @@
         </inbodydescription>
         <location file="include/endstone/server.h" line="115" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Server_1aa10c30d79eeb43b5df5a13691b2224ac" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1PluginCommand" kindref="compound">PluginCommand</ref> *</type>
-        <definition>virtual PluginCommand * endstone::Server::getPluginCommand</definition>
+      <memberdef kind="function" id="classendstone_1_1Server_1ac3484a4420ca5eaa86056e0dfbce54f1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PluginCommand" kindref="compound">PluginCommand</ref> &gt;</type>
+        <definition>virtual Nullable&lt; PluginCommand &gt; endstone::Server::getPluginCommand</definition>
         <argsstring>(std::string name) const =0</argsstring>
         <name>getPluginCommand</name>
         <qualifiedname>endstone::Server::getPluginCommand</qualifiedname>
@@ -255,7 +255,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="123" column="28"/>
+        <location file="include/endstone/server.h" line="123" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a3c7ae8300ce42964ce3b1d5791e43467" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1ConsoleCommandSender" kindref="compound">ConsoleCommandSender</ref> &gt;</type>
@@ -1292,7 +1292,7 @@
       <member refid="classendstone_1_1Server_1ad89ab22253893ab047263ce351313f34" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getOnlinePlayers</name></member>
       <member refid="classendstone_1_1Server_1a1811aab4be6529d7fabdf912d8b14f6d" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPlayer</name></member>
       <member refid="classendstone_1_1Server_1aa38f7706ba5b65103c7bc8bc71149485" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPlayer</name></member>
-      <member refid="classendstone_1_1Server_1aa10c30d79eeb43b5df5a13691b2224ac" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPluginCommand</name></member>
+      <member refid="classendstone_1_1Server_1ac3484a4420ca5eaa86056e0dfbce54f1" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPluginCommand</name></member>
       <member refid="classendstone_1_1Server_1afd16655cd119fe34c52f3658245093d1" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPluginManager</name></member>
       <member refid="classendstone_1_1Server_1a02ad5f608bf57e66d60959ace598c492" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getPort</name></member>
       <member refid="classendstone_1_1Server_1a18c9bcc8cd31afdf4e5294c64135d2f4" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>getProtocolVersion</name></member>

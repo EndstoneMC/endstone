@@ -95,7 +95,7 @@ Inherits the following classes: [endstone::CommandExecutor](classendstone_1_1Com
 | ---: | :--- |
 |   | [**Plugin**](#function-plugin-12) () = default<br> |
 |   | [**Plugin**](#function-plugin-22) (const Plugin &) = delete<br> |
-|  [**PluginCommand**](classendstone_1_1PluginCommand.md) \* | [**getCommand**](#function-getcommand) (std::string name) const<br>_Gets the command with the given name, specific to this plugin._  |
+|  Nullable&lt; [**PluginCommand**](classendstone_1_1PluginCommand.md) &gt; | [**getCommand**](#function-getcommand) (std::string name) const<br>_Gets the command with the given name, specific to this plugin._  |
 |  const std::filesystem::path & | [**getDataFolder**](#function-getdatafolder) () const<br>_Returns the folder that the plugin data's files are located in. The folder may not yet exist._  |
 | virtual const [**PluginDescription**](classendstone_1_1PluginDescription.md) & | [**getDescription**](#function-getdescription) () const = 0<br>_Returns the details of this plugin._  |
 |  [**Logger**](classendstone_1_1Logger.md) & | [**getLogger**](#function-getlogger) () const<br>_Returns the plugin logger associated with this server's logger. The returned logger automatically tags all log messages with the plugin's name._  |
@@ -251,7 +251,7 @@ endstone::Plugin::Plugin (
 
 _Gets the command with the given name, specific to this plugin._ 
 ```C++
-inline PluginCommand * endstone::Plugin::getCommand (
+inline Nullable< PluginCommand > endstone::Plugin::getCommand (
     std::string name
 ) const
 ```

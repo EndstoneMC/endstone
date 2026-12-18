@@ -86,7 +86,7 @@ public:
 
     [[nodiscard]] virtual PluginManager &getPluginManager() const = 0;
 
-    [[nodiscard]] virtual PluginCommand *getPluginCommand(std::string name) const = 0;
+    [[nodiscard]] virtual Nullable<PluginCommand> getPluginCommand(std::string name) const = 0;
 
     [[nodiscard]] virtual NotNull<ConsoleCommandSender> getCommandSender() const = 0;
 

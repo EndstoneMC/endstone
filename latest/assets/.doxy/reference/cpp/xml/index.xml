@@ -1941,7 +1941,7 @@
     <member refid="classendstone_1_1Plugin_1ad3c9fb3cfbdc03ca2f00ebf34aa4ef1e" kind="function"><name>getPluginLoader</name></member>
     <member refid="classendstone_1_1Plugin_1aa828bda3cbb3f880d2a67b93545957eb" kind="function"><name>getServer</name></member>
     <member refid="classendstone_1_1Plugin_1a75894467827c57e62d03f491428a1852" kind="function"><name>getName</name></member>
-    <member refid="classendstone_1_1Plugin_1ade724d92b6cebdf4c11d3a4c04e3f49f" kind="function"><name>getCommand</name></member>
+    <member refid="classendstone_1_1Plugin_1a74ca5de3e7ae662093ca26789c2a3b89" kind="function"><name>getCommand</name></member>
     <member refid="classendstone_1_1Plugin_1a3181846afa77e1801c009aa535b25ea0" kind="function"><name>getDataFolder</name></member>
     <member refid="classendstone_1_1Plugin_1ae552be9edf85435a6b70361de0f0c133" kind="function"><name>registerEvent</name></member>
     <member refid="classendstone_1_1Plugin_1a5a480b1117f2d8459e4923e1808f1239" kind="function"><name>registerEvent</name></member>
@@ -2199,7 +2199,7 @@
     <member refid="classendstone_1_1Server_1a2c15860e3e6cf3347e9d485a44f8be1d" kind="function"><name>getLogger</name></member>
     <member refid="classendstone_1_1Server_1a90941565489a85794e4e0ff9d8378c68" kind="function"><name>getLanguage</name></member>
     <member refid="classendstone_1_1Server_1afd16655cd119fe34c52f3658245093d1" kind="function"><name>getPluginManager</name></member>
-    <member refid="classendstone_1_1Server_1aa10c30d79eeb43b5df5a13691b2224ac" kind="function"><name>getPluginCommand</name></member>
+    <member refid="classendstone_1_1Server_1ac3484a4420ca5eaa86056e0dfbce54f1" kind="function"><name>getPluginCommand</name></member>
     <member refid="classendstone_1_1Server_1a3c7ae8300ce42964ce3b1d5791e43467" kind="function"><name>getCommandSender</name></member>
     <member refid="classendstone_1_1Server_1a1cd4f8d13157ef50f4994455b25b154a" kind="function"><name>dispatchCommand</name></member>
     <member refid="classendstone_1_1Server_1a5c2d347170670b60809ea7ca42e8f045" kind="function"><name>getScheduler</name></member>
