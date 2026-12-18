@@ -94,23 +94,8 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("location", &ActorExplodeEvent::getLocation,
                                "Returns the location where the explosion happened.")
         .def_property(
-            "block_list",
-            [](const ActorExplodeEvent &self) {
-                std::vector<std::unique_ptr<Block>> blocks;
-                for (const auto &block : self.getBlockList()) {
-                    blocks.emplace_back(block->clone());
-                }
-                return blocks;
-            },
-            [](ActorExplodeEvent &self, const std::vector<Block *> &blocks) {
-                std::vector<NotNull<Block>> cloned;
-                for (const auto &block : blocks) {
-                    if (block) {
-                        cloned.emplace_back(block->clone());
-                    }
-                }
-                self.getBlockList() = std::move(cloned);
-            },
+            "block_list", py::overload_cast<>(&ActorExplodeEvent::getBlockList, py::const_),
+            [](ActorExplodeEvent &self, const std::vector<NotNull<Block>> &blocks) { self.getBlockList() = blocks; },
             "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
     bind_event<ActorKnockbackEvent, ActorEvent<Mob>, ICancellable>(m, "ActorKnockbackEvent",
                                                                    "Called when a living entity receives knockback.")
@@ -130,32 +115,15 @@ void init_event(py::module_ &m, py::class_<Event> &event)
 
     // Block events
     bind_event<BlockEvent, Event>(m, "BlockEvent", "Represents an Block-related event")
-        .def_property_readonly(
-            "block", [](const BlockEvent &self) { return self.getBlock()->clone(); },
-            "Gets the block involved in this event.");
+        .def_property_readonly("block", &BlockEvent::getBlock, "Gets the block involved in this event.");
     bind_event<BlockBreakEvent, BlockEvent, ICancellable>(m, "BlockBreakEvent",
                                                           "Called when a block is broken by a player.")
         .def_property_readonly("player", &BlockBreakEvent::getPlayer,
                                "Gets the Player that is breaking the block involved in this event.");
     bind_event<BlockExplodeEvent, BlockEvent, ICancellable>(m, "BlockExplodeEvent", "Called when a block explodes.")
         .def_property(
-            "block_list",
-            [](const BlockExplodeEvent &self) {
-                std::vector<std::unique_ptr<Block>> blocks;
-                for (const auto &block : self.getBlockList()) {
-                    blocks.emplace_back(block->clone());
-                }
-                return blocks;
-            },
-            [](BlockExplodeEvent &self, const std::vector<Block *> &blocks) {
-                std::vector<NotNull<Block>> cloned;
-                for (const auto &block : blocks) {
-                    if (block) {
-                        cloned.emplace_back(block->clone());
-                    }
-                }
-                self.getBlockList() = std::move(cloned);
-            },
+            "block_list", py::overload_cast<>(&BlockExplodeEvent::getBlockList, py::const_),
+            [](BlockExplodeEvent &self, const std::vector<NotNull<Block>> &blocks) { self.getBlockList() = blocks; },
             "Gets or sets the list of blocks that would have been removed or were removed from the explosion event.");
     bind_event<BlockCookEvent, BlockEvent, ICancellable>(m, "BlockCookEvent",
                                                          "Called when an ItemStack is successfully cooked in a block.")
@@ -176,9 +144,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         "Represents events with a source block and a destination block, currently only applies to liquid "
         "(lava and water) and teleporting dragon eggs.\n"
         "If a Block From To event is cancelled, the block will not move (the liquid will not flow).")
-        .def_property_readonly(
-            "to_block", [](const BlockFromToEvent &self) { return self.getToBlock()->clone(); },
-            "Gets the faced Block.");
+        .def_property_readonly("to_block", &BlockFromToEvent::getToBlock, "Gets the faced Block.");
     bind_event<BlockPistonEvent, BlockEvent, ICancellable>(m, "BlockPistonEvent",
                                                            "Called when a piston block is triggered")
         .def_property_readonly("direction", &BlockPistonEvent::getDirection,
@@ -219,14 +185,11 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("player", &PlayerEvent::getPlayer, "Returns the player involved in this event.");
     auto player_bed_enter_event = bind_event<PlayerBedEnterEvent, PlayerEvent, ICancellable>(
         m, "PlayerBedEnterEvent", "Called when a player is almost about to enter the bed.");
-    player_bed_enter_event.def_property_readonly(
-        "bed", [](const PlayerBedEnterEvent &self) { return self.getBed()->clone(); },
-        "Returns the bed block involved in this event.");
+    player_bed_enter_event.def_property_readonly("bed", &PlayerBedEnterEvent::getBed,
+                                                 "Returns the bed block involved in this event.");
 
     bind_event<PlayerBedLeaveEvent, PlayerEvent>(m, "PlayerBedLeaveEvent", "Called when a player is leaving a bed.")
-        .def_property_readonly(
-            "bed", [](const PlayerBedLeaveEvent &self) { return self.getBed()->clone(); },
-            "Returns the bed block involved in this event.");
+        .def_property_readonly("bed", &PlayerBedLeaveEvent::getBed, "Returns the bed block involved in this event.");
     bind_event<PlayerChatEvent, PlayerEvent, ICancellable>(m, "PlayerChatEvent",
                                                            "Called when a player sends a chat message.")
         .def_property("message", &PlayerChatEvent::getMessage, &PlayerChatEvent::setMessage,
@@ -275,12 +238,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         .def_property_readonly("item", &PlayerInteractEvent::getItem,
                                "Returns the item in hand represented by this event")
         .def_property_readonly("has_block", &PlayerInteractEvent::hasBlock, "Check if this event involved a block")
-        .def_property_readonly(
-            "block",
-            [](const PlayerInteractEvent &self) -> std::unique_ptr<Block> {
-                return self.getBlock() ? self.getBlock()->clone() : nullptr;
-            },
-            "Returns the clicked block")
+        .def_property_readonly("block", &PlayerInteractEvent::getBlock, "Returns the clicked block")
         .def_property_readonly("block_face", &PlayerInteractEvent::getBlockFace,
                                "Returns the face of the block that was clicked")
         .def_property_readonly("clicked_position", &PlayerInteractEvent::getClickedPosition,
