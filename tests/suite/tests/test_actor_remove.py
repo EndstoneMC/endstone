@@ -45,3 +45,22 @@ async def test_cancelled_spawn_does_not_fire_the_event(env):
         await env.idle(20)
     assert cancelled
     assert removed == []
+
+
+@pytest.mark.max_ticks(300)
+async def test_actor_kept_past_removal_raises_instead_of_crashing(env, server):
+    pig = env.spawn(PIG, POS)
+    assert pig is not None
+    assert pig.add_scoreboard_tag(PIG_TAG)
+    kept = []
+
+    def keep(event):
+        if event.actor.runtime_id == pig.runtime_id:
+            kept.append(event.actor)
+
+    with listen(ActorRemoveEvent, keep):
+        assert server.dispatch_command(server.command_sender, f"kill @e[tag={PIG_TAG}]")
+        await env.until(lambda: kept)
+        await env.idle(20)
+    with pytest.raises(RuntimeError, match="no longer valid"):
+        kept[0].type
