@@ -34,12 +34,12 @@ public:
     MOCK_METHOD(std::string, getName, (), (const, override));
     MOCK_METHOD(Type, getType, (), (const, override));
     MOCK_METHOD(endstone::Level &, getLevel, (), (const, override));
-    MOCK_METHOD(std::unique_ptr<endstone::Block>, getBlockAt, (int, int, int), (const, override));
-    MOCK_METHOD(std::unique_ptr<endstone::Block>, getBlockAt, (Location), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::Block>, getBlockAt, (int, int, int), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::Block>, getBlockAt, (Location), (const, override));
     MOCK_METHOD(int, getHighestBlockYAt, (int, int), (const, override));
-    MOCK_METHOD(std::unique_ptr<endstone::Block>, getHighestBlockAt, (int, int), (const, override));
-    MOCK_METHOD(std::unique_ptr<endstone::Block>, getHighestBlockAt, (Location), (const, override));
-    MOCK_METHOD(std::vector<std::unique_ptr<endstone::Chunk>>, getLoadedChunks, (), (override));
+    MOCK_METHOD(endstone::NotNull<endstone::Block>, getHighestBlockAt, (int, int), (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::Block>, getHighestBlockAt, (Location), (const, override));
+    MOCK_METHOD(std::vector<endstone::NotNull<endstone::Chunk>>, getLoadedChunks, (), (override));
     MOCK_METHOD(endstone::NotNull<endstone::Item>, dropItem, (Location, const endstone::ItemStack &), (override));
     MOCK_METHOD(endstone::Nullable<endstone::Actor>, spawnActor, (Location, std::string), (override));
     MOCK_METHOD(std::vector<endstone::NotNull<endstone::Actor>>, getActors, (), (const, override));

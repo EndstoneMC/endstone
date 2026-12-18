@@ -46,9 +46,9 @@ void EndstoneBlock::setType(std::string type, bool apply_physics)
     return setData(*server.createBlockData(type), apply_physics);
 }
 
-std::unique_ptr<BlockData> EndstoneBlock::getData() const
+NotNull<BlockData> EndstoneBlock::getData() const
 {
-    return std::make_unique<EndstoneBlockData>(getMinecraftBlock());
+    return std::make_shared<EndstoneBlockData>(getMinecraftBlock());
 }
 
 void EndstoneBlock::setData(const BlockData &data)
@@ -68,17 +68,17 @@ void EndstoneBlock::setData(const BlockData &data, bool apply_physics)
     }
 }
 
-std::unique_ptr<Block> EndstoneBlock::getRelative(int offset_x, int offset_y, int offset_z)
+NotNull<Block> EndstoneBlock::getRelative(int offset_x, int offset_y, int offset_z)
 {
     return getDimension()->getBlockAt(getX() + offset_x, getY() + offset_y, getZ() + offset_z);
 }
 
-std::unique_ptr<Block> EndstoneBlock::getRelative(BlockFace face)
+NotNull<Block> EndstoneBlock::getRelative(BlockFace face)
 {
     return getRelative(face, 1);
 }
 
-std::unique_ptr<Block> EndstoneBlock::getRelative(BlockFace face, int distance)
+NotNull<Block> EndstoneBlock::getRelative(BlockFace face, int distance)
 {
     return getRelative(EndstoneBlockFace::getOffsetX(face) * distance, EndstoneBlockFace::getOffsetY(face) * distance,
                        EndstoneBlockFace::getOffsetZ(face) * distance);
@@ -109,9 +109,9 @@ Location EndstoneBlock::getLocation() const
     return {getDimension(), getX(), getY(), getZ()};
 }
 
-std::unique_ptr<BlockState> EndstoneBlock::captureState() const
+NotNull<BlockState> EndstoneBlock::captureState() const
 {
-    return std::make_unique<EndstoneBlockState>(*this);
+    return std::make_shared<EndstoneBlockState>(*this);
 }
 
 std::unique_ptr<Block> EndstoneBlock::clone() const
@@ -129,8 +129,8 @@ BlockPos EndstoneBlock::getPosition() const
     return const_cast<::Block &>(block_source_.get().getBlock(block_pos_));
 }
 
-std::unique_ptr<EndstoneBlock> EndstoneBlock::at(BlockSource &block_source, BlockPos block_pos)
+NotNull<EndstoneBlock> EndstoneBlock::at(BlockSource &block_source, BlockPos block_pos)
 {
-    return std::make_unique<EndstoneBlock>(block_source, block_pos);
+    return std::make_shared<EndstoneBlock>(block_source, block_pos);
 }
 }  // namespace endstone::core

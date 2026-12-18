@@ -53,14 +53,13 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
     const auto dimension = endstone_player->getDimension();
     auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
     const auto block_face = static_cast<endstone::BlockFace>(event.face);
-    auto block_placed =
-        std::make_unique<endstone::core::EndstoneBlockState>(dimension, event.pos, event.permutation_to_place);
-    auto block_replaced = endstone::core::EndstoneBlock::at(block_source, event.pos);
+    const auto block_placed =
+        std::make_shared<endstone::core::EndstoneBlockState>(dimension, event.pos, event.permutation_to_place);
+    const auto block_replaced = endstone::core::EndstoneBlock::at(block_source, event.pos);
     const auto opposite = endstone::core::EndstoneBlockFace::getOpposite(block_face);
-    auto block_against = block_replaced->getRelative(opposite);
+    const auto block_against = block_replaced->getRelative(opposite);
 
-    endstone::BlockPlaceEvent e{std::move(block_placed), std::move(block_replaced), std::move(block_against),
-                                endstone_player};
+    endstone::BlockPlaceEvent e{block_placed, block_replaced, block_against, endstone_player};
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {
         return false;
@@ -73,7 +72,7 @@ bool handleEvent(ExplosionStartedEvent &event)
     const auto *source = WeakEntityRef(event.source).tryUnwrap<::Actor>();
     const auto &server = endstone::core::EndstoneServer::getInstance();
 
-    std::vector<std::unique_ptr<endstone::Block>> block_list;
+    std::vector<endstone::NotNull<endstone::Block>> block_list;
     for (const auto &pos : event.blocks) {
         block_list.emplace_back(
             endstone::core::EndstoneBlock::at(event.dimension.getBlockSourceFromMainChunkSource(), pos));
@@ -88,9 +87,7 @@ bool handleEvent(ExplosionStartedEvent &event)
         }
         event.blocks.clear();
         for (const auto &block : e.getBlockList()) {
-            if (block) {
-                event.blocks.emplace(block->getX(), block->getY(), block->getZ());
-            }
+            event.blocks.emplace(block->getX(), block->getY(), block->getZ());
         }
     }
     else {
@@ -108,9 +105,7 @@ bool handleEvent(ExplosionStartedEvent &event)
         }
         event.blocks.clear();
         for (const auto &block : e.getBlockList()) {
-            if (block) {
-                event.blocks.emplace(block->getX(), block->getY(), block->getZ());
-            }
+            event.blocks.emplace(block->getX(), block->getY(), block->getZ());
         }
     }
     return true;

@@ -41,7 +41,7 @@ public:
      *
      * @return the block represented by this block state
      */
-    [[nodiscard]] virtual std::unique_ptr<Block> getBlock() const = 0;
+    [[nodiscard]] virtual NotNull<Block> getBlock() const = 0;
 
     /**
      * @brief Gets the type of this block state.
@@ -62,7 +62,7 @@ public:
      *
      * @return block specific data
      */
-    [[nodiscard]] virtual std::unique_ptr<BlockData> getData() const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
 
     /**
      * @brief Sets the data for this block state.

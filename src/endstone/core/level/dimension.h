@@ -27,12 +27,12 @@ public:
     [[nodiscard]] std::string getName() const override;
     [[nodiscard]] Type getType() const override;
     [[nodiscard]] Level &getLevel() const override;
-    [[nodiscard]] std::unique_ptr<Block> getBlockAt(int x, int y, int z) const override;
-    [[nodiscard]] std::unique_ptr<Block> getBlockAt(Location location) const override;
+    [[nodiscard]] NotNull<Block> getBlockAt(int x, int y, int z) const override;
+    [[nodiscard]] NotNull<Block> getBlockAt(Location location) const override;
     [[nodiscard]] int getHighestBlockYAt(int x, int z) const override;
-    [[nodiscard]] std::unique_ptr<Block> getHighestBlockAt(int x, int z) const override;
-    [[nodiscard]] std::unique_ptr<Block> getHighestBlockAt(Location location) const override;
-    [[nodiscard]] std::vector<std::unique_ptr<Chunk>> getLoadedChunks() override;
+    [[nodiscard]] NotNull<Block> getHighestBlockAt(int x, int z) const override;
+    [[nodiscard]] NotNull<Block> getHighestBlockAt(Location location) const override;
+    [[nodiscard]] std::vector<NotNull<Chunk>> getLoadedChunks() override;
     [[nodiscard]] NotNull<Item> dropItem(Location location, const ItemStack &item) override;
     [[nodiscard]] Nullable<Actor> spawnActor(Location location, std::string type) override;
     [[nodiscard]] std::vector<NotNull<Actor>> getActors() const override;

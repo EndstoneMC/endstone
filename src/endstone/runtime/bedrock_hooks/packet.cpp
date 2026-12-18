@@ -230,7 +230,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
             const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             PlayerInteractEvent e{
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item,
-                block.get(),     static_cast<BlockFace>(action.facing),       std::nullopt,
+                block,           static_cast<BlockFace>(action.facing),       std::nullopt,
             };
             plugin_manager.callEvent(e);
             if (e.isCancelled()) {

@@ -160,7 +160,7 @@ BedSleepingResult Player::startSleepInBed(BlockPos const &bed_block_pos, bool se
         const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
         const auto block = endstone::core::EndstoneBlock::at(getDimensionBlockSource(), bed_block_pos);
 
-        endstone::PlayerBedEnterEvent e(player, *block);
+        endstone::PlayerBedEnterEvent e(player, block);
         server.getPluginManager().callEvent(e);
         if (e.isCancelled()) {
             return BedSleepingResult::OTHER_PROBLEM;
@@ -186,7 +186,7 @@ void Player::stopSleepInBed(bool forceful_wake_up, bool update_level_list)
         }
         const auto block = endstone::core::EndstoneBlock::at(getDimensionBlockSource(), bed_position);
 
-        endstone::PlayerBedLeaveEvent e(player, *block);
+        endstone::PlayerBedLeaveEvent e(player, block);
         server.getPluginManager().callEvent(e);
     }
 

@@ -83,7 +83,7 @@ public:
      *
      * @return Block at the represented location
      */
-    [[nodiscard]] std::unique_ptr<Block> getBlock() const;
+    [[nodiscard]] NotNull<Block> getBlock() const;
 
     /**
      * @brief Sets the x-coordinate of this location

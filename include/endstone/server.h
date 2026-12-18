@@ -36,6 +36,7 @@
 #include "endstone/player.h"
 #include "endstone/plugin/service_manager.h"
 #include "endstone/scoreboard/scoreboard.h"
+#include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
 #include "endstone/util/uuid.h"
 
@@ -357,7 +358,7 @@ public:
      * @param type the block type
      * @return new data instance
      */
-    [[nodiscard]] virtual std::unique_ptr<BlockData> createBlockData(std::string type) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type) const = 0;
 
     /**
      * @brief Creates a new BlockData instance for the specified block type, with all properties initialized to
@@ -367,8 +368,7 @@ public:
      * @param block_states block states, for example `{"old_leaf_type":"birch", "persistent_bit":true}`
      * @return new data instance
      */
-    [[nodiscard]] virtual std::unique_ptr<BlockData> createBlockData(std::string type,
-                                                                     BlockStates block_states) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type, BlockStates block_states) const = 0;
 
     /**
      * Gets the player ban list.

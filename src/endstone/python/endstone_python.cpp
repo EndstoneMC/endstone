@@ -30,7 +30,7 @@ void init_actor(py::module_ &, py::class_<Actor, CommandSender, py::smart_holder
                 py::class_<Mob, Actor, py::smart_holder> &mob);
 void init_attribute(py::module_ &);
 void init_ban(py::module_ &);
-void init_block(py::module_ &, py::class_<Block> &block);
+void init_block(py::module_ &, py::class_<Block, py::smart_holder> &block);
 void init_boss(py::module_ &);
 void init_color_format(py::module_ &);
 void init_command(py::module &, py::class_<CommandSender, Permissible, py::smart_holder> &command_sender);
@@ -137,7 +137,7 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
     auto permission = py::class_<Permission, py::smart_holder>(
         m_permissions, "Permission", "Represents a unique permission that may be attached to a Permissible");
     auto server = py::class_<Server>(m, "Server", "Represents a server implementation.");
-    auto block = py::class_<Block>(m_block, "Block", "Represents a block.");
+    auto block = py::class_<Block, py::smart_holder>(m_block, "Block", "Represents a block.");
     auto command_sender = py::class_<CommandSender, Permissible, py::smart_holder>(m_command, "CommandSender",
                                                                                    "Represents a command sender.");
     auto actor =

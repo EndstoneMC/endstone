@@ -19,6 +19,7 @@
 #include "endstone/event/block/block_event.h"
 #include "endstone/event/cancellable.h"
 #include "endstone/inventory/item_stack.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 /**
@@ -28,8 +29,8 @@ class BlockCookEvent : public Cancellable<BlockEvent> {
 public:
     ENDSTONE_EVENT(BlockCookEvent);
 
-    BlockCookEvent(std::unique_ptr<Block> block, ItemStack source, ItemStack result)
-        : Cancellable(std::move(block)), source_(std::move(source)), result_(std::move(result))
+    BlockCookEvent(const NotNull<Block> &block, ItemStack source, ItemStack result)
+        : Cancellable(block), source_(std::move(source)), result_(std::move(result))
     {
     }
 

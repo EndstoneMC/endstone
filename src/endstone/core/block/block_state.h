@@ -25,10 +25,10 @@ class EndstoneBlockState : public BlockState {
 public:
     explicit EndstoneBlockState(const EndstoneBlock &block);
     explicit EndstoneBlockState(const NotNull<Dimension> &dimension, BlockPos block_pos, const ::Block &block);
-    [[nodiscard]] std::unique_ptr<Block> getBlock() const override;
+    [[nodiscard]] NotNull<Block> getBlock() const override;
     [[nodiscard]] std::string getType() const override;
     void setType(std::string type) override;
-    [[nodiscard]] std::unique_ptr<BlockData> getData() const override;
+    [[nodiscard]] NotNull<BlockData> getData() const override;
     void setData(const BlockData &data) override;
     [[nodiscard]] NotNull<Dimension> getDimension() const override;
     [[nodiscard]] int getX() const override;

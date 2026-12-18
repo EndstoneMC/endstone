@@ -162,7 +162,7 @@ bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
             player->getEndstoneActor<endstone::core::EndstonePlayer>(),
             endstone::PlayerInteractEvent::Action::RightClickBlock,
             std::move(item_stack),
-            block.get(),
+            block,
             static_cast<endstone::BlockFace>(event.block_face),
             endstone::Vector{
                 event.face_location.x - event.block_location.x,

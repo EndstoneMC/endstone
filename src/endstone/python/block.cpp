@@ -20,7 +20,7 @@ namespace py = pybind11;
 
 namespace endstone::python {
 
-void init_block(py::module_ &m, py::class_<Block> &block)
+void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
 {
     py::native_enum<BlockFace>(m, "BlockFace", "enum.Enum")
         .value("DOWN", BlockFace::Down)
@@ -33,8 +33,9 @@ void init_block(py::module_ &m, py::class_<Block> &block)
 
     // register class handles up front so cross-references render as Python names in the stubs
     auto block_type = py::class_<BlockType, py::smart_holder>(m, "BlockType", "Represents a block type.");
-    auto block_data = py::class_<BlockData>(m, "BlockData", "Represents the data related to a live block");
-    auto block_state = py::class_<BlockState>(
+    auto block_data =
+        py::class_<BlockData, py::smart_holder>(m, "BlockData", "Represents the data related to a live block");
+    auto block_state = py::class_<BlockState, py::smart_holder>(
         m, "BlockState", "Represents a captured state of a block, which will not update automatically.");
 
     block_type.def_property_readonly("id", &BlockType::getId, "Return the identifier of this block type.")

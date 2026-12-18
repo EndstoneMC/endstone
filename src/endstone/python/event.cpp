@@ -98,14 +98,12 @@ void init_event(py::module_ &m, py::class_<Event> &event)
             [](const ActorExplodeEvent &self) {
                 std::vector<std::unique_ptr<Block>> blocks;
                 for (const auto &block : self.getBlockList()) {
-                    if (block) {
-                        blocks.emplace_back(block->clone());
-                    }
+                    blocks.emplace_back(block->clone());
                 }
                 return blocks;
             },
             [](ActorExplodeEvent &self, const std::vector<Block *> &blocks) {
-                std::vector<std::unique_ptr<Block>> cloned;
+                std::vector<NotNull<Block>> cloned;
                 for (const auto &block : blocks) {
                     if (block) {
                         cloned.emplace_back(block->clone());
@@ -133,7 +131,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
     // Block events
     bind_event<BlockEvent, Event>(m, "BlockEvent", "Represents an Block-related event")
         .def_property_readonly(
-            "block", [](const BlockEvent &self) { return self.getBlock().clone(); },
+            "block", [](const BlockEvent &self) { return self.getBlock()->clone(); },
             "Gets the block involved in this event.");
     bind_event<BlockBreakEvent, BlockEvent, ICancellable>(m, "BlockBreakEvent",
                                                           "Called when a block is broken by a player.")
@@ -145,14 +143,12 @@ void init_event(py::module_ &m, py::class_<Event> &event)
             [](const BlockExplodeEvent &self) {
                 std::vector<std::unique_ptr<Block>> blocks;
                 for (const auto &block : self.getBlockList()) {
-                    if (block) {
-                        blocks.emplace_back(block->clone());
-                    }
+                    blocks.emplace_back(block->clone());
                 }
                 return blocks;
             },
             [](BlockExplodeEvent &self, const std::vector<Block *> &blocks) {
-                std::vector<std::unique_ptr<Block>> cloned;
+                std::vector<NotNull<Block>> cloned;
                 for (const auto &block : blocks) {
                     if (block) {
                         cloned.emplace_back(block->clone());
@@ -181,7 +177,7 @@ void init_event(py::module_ &m, py::class_<Event> &event)
         "(lava and water) and teleporting dragon eggs.\n"
         "If a Block From To event is cancelled, the block will not move (the liquid will not flow).")
         .def_property_readonly(
-            "to_block", [](const BlockFromToEvent &self) { return self.getToBlock().clone(); },
+            "to_block", [](const BlockFromToEvent &self) { return self.getToBlock()->clone(); },
             "Gets the faced Block.");
     bind_event<BlockPistonEvent, BlockEvent, ICancellable>(m, "BlockPistonEvent",
                                                            "Called when a piston block is triggered")
@@ -225,12 +221,12 @@ void init_event(py::module_ &m, py::class_<Event> &event)
     auto player_bed_enter_event = bind_event<PlayerBedEnterEvent, PlayerEvent, ICancellable>(
         m, "PlayerBedEnterEvent", "Called when a player is almost about to enter the bed.");
     player_bed_enter_event.def_property_readonly(
-        "bed", [](const PlayerBedEnterEvent &self) { return self.getBed().clone(); },
+        "bed", [](const PlayerBedEnterEvent &self) { return self.getBed()->clone(); },
         "Returns the bed block involved in this event.");
 
     bind_event<PlayerBedLeaveEvent, PlayerEvent>(m, "PlayerBedLeaveEvent", "Called when a player is leaving a bed.")
         .def_property_readonly(
-            "bed", [](const PlayerBedLeaveEvent &self) { return self.getBed().clone(); },
+            "bed", [](const PlayerBedLeaveEvent &self) { return self.getBed()->clone(); },
             "Returns the bed block involved in this event.");
     bind_event<PlayerChatEvent, PlayerEvent, ICancellable>(m, "PlayerChatEvent",
                                                            "Called when a player sends a chat message.")

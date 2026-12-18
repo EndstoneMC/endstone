@@ -32,7 +32,7 @@ EndstoneBlockState::EndstoneBlockState(const NotNull<Dimension> &dimension, Bloc
 {
 }
 
-std::unique_ptr<Block> EndstoneBlockState::getBlock() const
+NotNull<Block> EndstoneBlockState::getBlock() const
 {
     return EndstoneBlock::at(block_source_, block_pos_);
 }
@@ -53,9 +53,9 @@ void EndstoneBlockState::setType(std::string type)
     }
 }
 
-std::unique_ptr<BlockData> EndstoneBlockState::getData() const
+NotNull<BlockData> EndstoneBlockState::getData() const
 {
-    return std::make_unique<EndstoneBlockData>(*block_);
+    return std::make_shared<EndstoneBlockData>(*block_);
 }
 
 void EndstoneBlockState::setData(const BlockData &data)

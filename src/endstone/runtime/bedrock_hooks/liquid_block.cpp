@@ -53,7 +53,7 @@ void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockP
     if (server.getEndstonePluginManager().isEventRegistered<endstone::BlockFormEvent>() &&
         !region.isInstaticking(pos)) {
         endstone::BlockFormEvent event{endstone::core::EndstoneBlock::at(region, pos),
-                                       std::make_unique<endstone::core::EndstoneBlockState>(
+                                       std::make_shared<endstone::core::EndstoneBlockState>(
                                            region.getDimension().getEndstoneDimension(), pos, *placed)};
         server.getPluginManager().callEvent(event);
         if (event.isCancelled()) {
