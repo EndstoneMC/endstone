@@ -103,7 +103,7 @@ public:
         if (const auto entry = get(id)) {
             return entry.value();
         }
-        throw std::out_of_range(std::format("No value for {} in {}", id, T::RegistryType));
+        throw std::out_of_range(std::format("No value for {}", id));
     }
 
     /**
@@ -118,8 +118,6 @@ public:
      */
     virtual void forEach(std::function<bool(const T &)> func) const = 0;
 };
-
-#define ENDSTONE_REGISTRY_TYPE(type) static constexpr auto RegistryType = #type;
 
 }  // namespace endstone
 

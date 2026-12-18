@@ -68,10 +68,9 @@ py::object get_registry(const Server &self, const py::type &t, type_list<Ts...>)
 }
 
 template <typename T, typename... Args>
-void bind_registry(py::module &m, Args &&...args)
+void bind_registry(py::module &m, const char *name, Args &&...args)
 {
-    py::class_<Registry<T>, py::smart_holder>(m, (std::string(T::RegistryType) + "Registry").c_str(),
-                                              std::forward<Args>(args)...)
+    py::class_<Registry<T>, py::smart_holder>(m, name, std::forward<Args>(args)...)
         .def("get", &Registry<T>::get, py::arg("id"), "Get the object by its identifier.")
         .def(
             "get_or_throw",
@@ -104,11 +103,5 @@ void bind_registry(py::module &m, Args &&...args)
         .def(
             "__contains__", [](const Registry<T> &self, const Identifier<T> id) { return self.get(id) != nullptr; },
             py::arg("id"));
-}
-
-template <typename... Ts>
-void bind_registries(py::module_ &m, type_list<Ts...>)
-{
-    (bind_registry<Ts>(m), ...);
 }
 };  // namespace endstone::python

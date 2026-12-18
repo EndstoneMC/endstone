@@ -22,7 +22,7 @@ paths:
 ## Registries
 
 - Create registries once, in `initRegistries` from `setLevel`, keep them for the server's lifetime and hand entries out by reference; `reloadData()` leaves them alone.
-- Add a registry wrapper as an `EndstoneRegistry<X, ::BdsType>` specialisation in `registry.cpp` whose `create()` fills the cache, or that resolves entries on demand through `identifiers()` and `getMinecraft()`. Register it in `server.cpp` as `registries_["X"] = EndstoneRegistry<X, ::BdsType>::create();`, keyed by the name `ENDSTONE_REGISTRY_TYPE(X)` gives. The wrapper holds a `const ::BdsType &` and reports `getId()` and `getTranslationKey()` from it.
+- Add a registry wrapper as an `EndstoneRegistry<X, ::BdsType>` specialisation in `registry.cpp` whose `create()` fills the cache, or that resolves entries on demand through `identifiers()` and `getMinecraft()`. Register it in `server.cpp` as `registries_.insert_or_assign(typeid(X), EndstoneRegistry<X, ::BdsType>::create());`, and bind it in `init_registry` as `bind_registry<X>(m, "XRegistry");`. The wrapper holds a `const ::BdsType &` and reports `getId()` and `getTranslationKey()` from it.
 
 ## Plugins
 

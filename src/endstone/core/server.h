@@ -139,7 +139,7 @@ public:
     [[nodiscard]] PlayerBanList &getBanList() const override;
     [[nodiscard]] IpBanList &getIpBanList() const override;
     [[nodiscard]] ServiceManager &getServiceManager() const override;
-    [[nodiscard]] Nullable<IRegistry> _getRegistry(const std::string &type) const override;
+    [[nodiscard]] Nullable<IRegistry> _getRegistry(ClassInfo type) const override;
     [[nodiscard]] Nullable<MapView> getMap(std::int64_t id) const override;
     [[nodiscard]] NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const override;
 
@@ -214,7 +214,7 @@ private:
     mutable moodycamel::ConcurrentQueue<std::function<void()>> process_queue_;
     std::unique_ptr<EndstoneCommandMap> command_map_;
     Nullable<EndstoneLevel> level_;
-    std::unordered_map<std::string, NotNull<IRegistry>> registries_;
+    std::unordered_map<ClassInfo, NotNull<IRegistry>> registries_;
     Nullable<EndstoneScoreboard> scoreboard_;
     std::unique_ptr<EndstoneMetrics> metrics_;
     std::unordered_map<UUID, NotNull<EndstoneScoreboard>> player_boards_;

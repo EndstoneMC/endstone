@@ -392,30 +392,29 @@ public:
     [[nodiscard]] virtual ServiceManager &getServiceManager() const = 0;
 
     /**
-     * @brief Returns the registry for the given type name.
+     * @brief Returns the registry for the given element type.
      *
-     * If no registry is present for the given type name, an empty handle will be returned.
+     * If no registry is present for the given type, an empty handle will be returned.
      *
-     * @param type of the registry to get
+     * @param type the element type of the registry to get
      *
      * @return the corresponding registry, or an empty handle if not present
      */
-    [[nodiscard]] virtual Nullable<IRegistry> _getRegistry(const std::string &type) const = 0;
+    [[nodiscard]] virtual Nullable<IRegistry> _getRegistry(ClassInfo type) const = 0;
 
     /**
      * @brief Returns the registry for the given element type.
      *
-     * @tparam T The element type whose registry to retrieve, which declares ENDSTONE_REGISTRY_TYPE.
+     * @tparam T The element type whose registry to retrieve.
      * @return the corresponding registry.
      * @throws std::invalid_argument if the registry is not available yet, which is the case until the world is loaded.
      */
     template <typename T>
-        requires requires { T::RegistryType; }
     [[nodiscard]] NotNull<Registry<T>> getRegistry() const
     {
-        const auto registry = _getRegistry(T::RegistryType);
-        Preconditions::checkArgument(static_cast<bool>(registry), "{} points to a registry that is not available yet",
-                                     T::RegistryType);
+        const auto registry = _getRegistry(typeid(T));
+        Preconditions::checkArgument(static_cast<bool>(registry),
+                                     "The registry of the requested type is not available yet");
         return registry.template cast<Registry<T>>().value();
     }
 

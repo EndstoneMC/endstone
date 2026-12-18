@@ -415,9 +415,9 @@ void EndstoneServer::setLevel(::Level &level)
 
 void EndstoneServer::initRegistries()
 {
-    registries_.insert_or_assign("BlockType", EndstoneRegistry<BlockType, ::BlockType>::create());
-    registries_.insert_or_assign("Enchantment", EndstoneRegistry<Enchantment, ::Enchant>::create());
-    registries_.insert_or_assign("ItemType", EndstoneRegistry<ItemType, ::Item>::create());
+    registries_.insert_or_assign(typeid(BlockType), EndstoneRegistry<BlockType, ::BlockType>::create());
+    registries_.insert_or_assign(typeid(Enchantment), EndstoneRegistry<Enchantment, ::Enchant>::create());
+    registries_.insert_or_assign(typeid(ItemType), EndstoneRegistry<ItemType, ::Item>::create());
     BlockStateRegistry::get().unregisterBlockStates();
     ::BlockState::forEachState([](const auto &state) {
         BlockStateRegistry::get().registerBlockState(state);
@@ -954,7 +954,7 @@ ServiceManager &EndstoneServer::getServiceManager() const
     return *service_manager_;
 }
 
-Nullable<IRegistry> EndstoneServer::_getRegistry(const std::string &type) const
+Nullable<IRegistry> EndstoneServer::_getRegistry(ClassInfo type) const
 {
     const auto it = registries_.find(type);
     if (registries_.end() == it) {
