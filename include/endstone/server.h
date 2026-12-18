@@ -336,8 +336,7 @@ public:
      * @param style the style of the boss bar
      * @return the created boss bar
      */
-    [[nodiscard]] virtual std::unique_ptr<BossBar> createBossBar(std::string title, BarColor color,
-                                                                 BarStyle style) const = 0;
+    [[nodiscard]] virtual NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style) const = 0;
 
     /**
      * @brief Creates a boss bar instance to display to players. The progress defaults to 1.0.
@@ -348,8 +347,8 @@ public:
      * @param flags a list of flags to set on the boss bar
      * @return the created boss bar
      */
-    [[nodiscard]] virtual std::unique_ptr<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
-                                                                 std::vector<BarFlag> flags) const = 0;
+    [[nodiscard]] virtual NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
+                                                         std::vector<BarFlag> flags) const = 0;
 
     /**
      * @brief Creates a new BlockData instance for the specified block type, with all properties initialized to

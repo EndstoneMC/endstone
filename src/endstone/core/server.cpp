@@ -920,15 +920,15 @@ std::chrono::system_clock::time_point EndstoneServer::getStartTime()
     return start_time_;
 }
 
-std::unique_ptr<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color, BarStyle style) const
+NotNull<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color, BarStyle style) const
 {
-    return std::make_unique<EndstoneBossBar>(std::move(title), color, style);
+    return std::make_shared<EndstoneBossBar>(std::move(title), color, style);
 }
 
-std::unique_ptr<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color, BarStyle style,
-                                                       std::vector<BarFlag> flags) const
+NotNull<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color, BarStyle style,
+                                               std::vector<BarFlag> flags) const
 {
-    return std::make_unique<EndstoneBossBar>(std::move(title), color, style, flags);
+    return std::make_shared<EndstoneBossBar>(std::move(title), color, style, flags);
 }
 
 NotNull<BlockData> EndstoneServer::createBlockData(std::string type) const

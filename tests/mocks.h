@@ -60,9 +60,9 @@ public:
     MOCK_METHOD(float, getCurrentTickUsage, (), (override));
     MOCK_METHOD(float, getAverageTickUsage, (), (override));
     MOCK_METHOD(std::chrono::system_clock::time_point, getStartTime, (), (override));
-    MOCK_METHOD(std::unique_ptr<endstone::BossBar>, createBossBar,
+    MOCK_METHOD(endstone::NotNull<endstone::BossBar>, createBossBar,
                 (std::string, endstone::BarColor, endstone::BarStyle), (const, override));
-    MOCK_METHOD(std::unique_ptr<endstone::BossBar>, createBossBar,
+    MOCK_METHOD(endstone::NotNull<endstone::BossBar>, createBossBar,
                 (std::string, endstone::BarColor, endstone::BarStyle, std::vector<endstone::BarFlag>),
                 (const, override));
     MOCK_METHOD(endstone::NotNull<endstone::BlockData>, createBlockData, (std::string), (const, override));

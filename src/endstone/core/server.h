@@ -132,10 +132,9 @@ public:
     float getCurrentTickUsage() override;
     float getAverageTickUsage() override;
     [[nodiscard]] std::chrono::system_clock::time_point getStartTime() override;
-    [[nodiscard]] std::unique_ptr<BossBar> createBossBar(std::string title, BarColor color,
-                                                         BarStyle style) const override;
-    [[nodiscard]] std::unique_ptr<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
-                                                         std::vector<BarFlag> flags) const override;
+    [[nodiscard]] NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style) const override;
+    [[nodiscard]] NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
+                                                 std::vector<BarFlag> flags) const override;
     [[nodiscard]] NotNull<BlockData> createBlockData(std::string type) const override;
     [[nodiscard]] NotNull<BlockData> createBlockData(std::string type, BlockStates block_states) const override;
     [[nodiscard]] PlayerBanList &getBanList() const override;
