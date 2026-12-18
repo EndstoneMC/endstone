@@ -5957,11 +5957,8 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>BREAKING</strong>: Replaced <code>asPlayer()</code>, <code>asMob()</code>, <code>asConsole()</code>, <code>asPluginCommand()</code>, <code>ItemMeta::getType()</code> and the other <code>asXxx()</code> casts with <code>as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code>; in Python, use <code>isinstance()</code> as before.</li>
-<li><strong>BREAKING</strong>: C++ <code>Scheduler::getPendingTasks()</code> returns <code>NotNull&lt;Task&gt;</code> handles instead of raw pointers.</li>
-<li><strong>BREAKING</strong>: C++ <code>Player::getInventory()</code> and <code>Player::getEnderChest()</code> return <code>NotNull</code> handles instead of references.</li>
-<li><strong>BREAKING</strong>: C++ <code>Identifier</code> now owns its text, so constants such as <code>Enchantment::Protection</code> are no longer <code>constexpr</code>.</li>
+<li><strong>BREAKING</strong>: The C++ API passes and returns objects as <code>NotNull</code> and <code>Nullable</code> handles instead of raw pointers and references.</li>
 <li><strong>BREAKING</strong>: <code>Permission.children</code> is a live mapping instead of a <code>dict</code> copy, so editing it and calling <code>recalculate_permissibles()</code> takes effect; wrap it in <code>dict()</code> where a real <code>dict</code> is needed.</li>
-<li><strong>BREAKING</strong>: C++ <code>PluginManager::callEvent()</code> takes a <code>NotNull&lt;Event&gt;</code> and <code>registerEvent()</code> executors receive one, so a plugin can keep an event after its handler returns.</li>
 <li><strong>BREAKING</strong>: <code>BlockPlaceEvent.block</code> is now the placed block, and <code>block_placed_state</code> and <code>block_replaced</code> become <code>block_placed</code> and <code>block_replaced_state</code>.</li>
 <li><strong>BREAKING</strong>: <code>ActorExplodeEvent.block_list</code> and <code>BlockExplodeEvent.block_list</code> are live lists that edit the event in place and can no longer be assigned.</li>
 </ul>
@@ -5971,6 +5968,8 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Fixed an event kept by a plugin past its handler reading freed memory.</li>
+<li>Fixed an <code>Identifier</code> built from a temporary string reading freed memory.</li>
 <li>Fixed a <code>Task</code> from <code>Scheduler.get_pending_tasks()</code> reading freed memory once the task had run.</li>
 <li>Fixed a block or block state kept by a plugin reading freed memory once its dimension unloaded.</li>
 <li>Fixed the server crashing on a broadcast after a plugin kept a <code>Player</code> past their quit.</li>
