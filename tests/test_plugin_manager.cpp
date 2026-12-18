@@ -21,6 +21,7 @@
 #include <gtest/gtest.h>
 
 #include "endstone/core/plugin/plugin_manager.h"
+#include "endstone/event/handler_list.h"
 #include "endstone/event/server/packet_receive_event.h"
 #include "endstone/event/server/packet_send_event.h"
 #include "endstone/plugin/plugin_loader.h"
@@ -212,4 +213,23 @@ TEST_F(HandlerOrderTest, StatefulCallbackSurvivesRebake)
     dispatch();
 
     EXPECT_THAT(counts, testing::ElementsAre(1, 2, 3, 4));
+}
+
+TEST(HandlerListTest, UnregisterByHandleRemovesOnlyThatHandler)
+{
+    const std::shared_ptr<MockPlugin> owner = std::make_shared<MockPlugin>();
+    const NotNull<Plugin> plugin = owner;
+    const auto first = std::make_shared<EventHandler>("e", [](Event &) {}, EventPriority::Normal, plugin, false);
+    const auto second = std::make_shared<EventHandler>("e", [](Event &) {}, EventPriority::Normal, plugin, false);
+    HandlerList list{"e"};
+    list.registerHandler(first);
+    list.registerHandler(second);
+
+    const auto removed = list.unregister(first);
+
+    ASSERT_EQ(removed.size(), 1);
+    EXPECT_EQ(removed[0], first);
+    const auto remaining = list.getRegisteredListeners();
+    ASSERT_EQ(remaining->size(), 1);
+    EXPECT_EQ(remaining->front(), second);
 }

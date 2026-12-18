@@ -484,7 +484,7 @@ void EndstonePluginManager::disablePlugin(Plugin &plugin)
         plugin.getPluginLoader().disablePlugin(plugin);
         server_.getScheduler().cancelTasks(plugin);
         server_.getServiceManager().unregisterAll(plugin);
-        std::vector<std::shared_ptr<EventHandler>> removed;
+        std::vector<NotNull<EventHandler>> removed;
         {
             std::shared_lock lock(event_handlers_mtx_);
             for (auto &[name, handler] : event_handlers_) {
