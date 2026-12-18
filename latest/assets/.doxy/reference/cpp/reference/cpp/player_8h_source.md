@@ -108,6 +108,8 @@ public:
 
     virtual void setFlying(bool value) = 0;
 
+    [[nodiscard]] virtual bool isCrawling() const = 0;
+
     [[nodiscard]] virtual float getFlySpeed() const = 0;
 
     virtual void setFlySpeed(float value) const = 0;

@@ -27,6 +27,8 @@
     <includedby refid="player__quit__event_8h" local="yes">include/endstone/event/player/player_quit_event.h</includedby>
     <includedby refid="player__respawn__event_8h" local="yes">include/endstone/event/player/player_respawn_event.h</includedby>
     <includedby refid="player__skin__change__event_8h" local="yes">include/endstone/event/player/player_skin_change_event.h</includedby>
+    <includedby refid="player__toggle__crawl__event_8h" local="yes">include/endstone/event/player/player_toggle_crawl_event.h</includedby>
+    <includedby refid="player__toggle__flight__event_8h" local="yes">include/endstone/event/player/player_toggle_flight_event.h</includedby>
     <includedby refid="player__toggle__sneak__event_8h" local="yes">include/endstone/event/player/player_toggle_sneak_event.h</includedby>
     <includedby refid="player__toggle__sprint__event_8h" local="yes">include/endstone/event/player/player_toggle_sprint_event.h</includedby>
     <incdepgraph>
@@ -857,6 +859,10 @@
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
       <node id="10">
         <label>include/endstone/event/player/player_game_mode_change_event.h</label>
@@ -927,10 +933,18 @@
         </childnode>
       </node>
       <node id="26">
+        <label>include/endstone/event/player/player_toggle_crawl_event.h</label>
+        <link refid="player__toggle__crawl__event_8h_source"/>
+      </node>
+      <node id="27">
+        <label>include/endstone/event/player/player_toggle_flight_event.h</label>
+        <link refid="player__toggle__flight__event_8h_source"/>
+      </node>
+      <node id="28">
         <label>include/endstone/event/player/player_toggle_sneak_event.h</label>
         <link refid="player__toggle__sneak__event_8h_source"/>
       </node>
-      <node id="27">
+      <node id="29">
         <label>include/endstone/event/player/player_toggle_sprint_event.h</label>
         <link refid="player__toggle__sprint__event_8h_source"/>
       </node>

@@ -195,6 +195,7 @@ Inherits the following classes: [endstone::Mob](classendstone_1_1Mob.md),  [ends
 | virtual std::string | [**getXuid**](#function-getxuid) () const = 0<br>_Returns the Xbox User ID (XUID) of this player._  |
 | virtual void | [**giveExp**](#function-giveexp) (int amount) = 0<br>_Gives the player the amount of experience specified._  |
 | virtual void | [**giveExpLevels**](#function-giveexplevels) (int amount) = 0<br>_Gives the player the amount of experience levels specified._  |
+| virtual bool | [**isCrawling**](#function-iscrawling) () const = 0<br>_Checks to see if this player is currently crawling or not._  |
 | virtual bool | [**isFlying**](#function-isflying) () const = 0<br>_Checks to see if this player is currently flying or not._  |
 | virtual bool | [**isOp**](#function-isop) () const = 0<br>_Checks if this player is a server operator._  |
 | virtual bool | [**isSneaking**](#function-issneaking) () const = 0<br>_Returns if the player is in sneak mode._  |
@@ -241,6 +242,7 @@ See [endstone::Mob](classendstone_1_1Mob.md)
 | virtual int | [**getHealth**](classendstone_1_1Mob.md#function-gethealth) () const = 0<br>_Gets the entity's health from 0 to its max possible value, where 0 is dead._  |
 | virtual int | [**getMaxHealth**](classendstone_1_1Mob.md#function-getmaxhealth) () const = 0<br>_Gets the maximum health this entity has._  |
 | virtual bool | [**isGliding**](classendstone_1_1Mob.md#function-isgliding) () const = 0<br>_Checks to see if an actor is gliding, such as using an Elytra._  |
+| virtual bool | [**isSwimming**](classendstone_1_1Mob.md#function-isswimming) () const = 0<br>_Checks to see if an actor is swimming._  |
 | virtual void | [**setHealth**](classendstone_1_1Mob.md#function-sethealth) (int health) const = 0<br> |
 | virtual void | [**setMaxHealth**](classendstone_1_1Mob.md#function-setmaxhealth) (int health) const = 0<br>_Sets the maximum health this entity can have._  |
 
@@ -1070,6 +1072,31 @@ virtual void endstone::Player::giveExpLevels (
 
 
 * `amount` amount of experience levels to give or take 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function isCrawling 
+
+_Checks to see if this player is currently crawling or not._ 
+```C++
+virtual bool endstone::Player::isCrawling () const = 0
+```
+
+
+
+
+
+**Returns:**
+
+True if the player is crawling, else false. 
+
 
 
 

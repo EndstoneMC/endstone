@@ -137,6 +137,7 @@ Inherited by the following classes: [endstone::Player](classendstone_1_1Player.m
 | virtual int | [**getHealth**](#function-gethealth) () const = 0<br>_Gets the entity's health from 0 to its max possible value, where 0 is dead._  |
 | virtual int | [**getMaxHealth**](#function-getmaxhealth) () const = 0<br>_Gets the maximum health this entity has._  |
 | virtual bool | [**isGliding**](#function-isgliding) () const = 0<br>_Checks to see if an actor is gliding, such as using an Elytra._  |
+| virtual bool | [**isSwimming**](#function-isswimming) () const = 0<br>_Checks to see if an actor is swimming._  |
 | virtual void | [**setHealth**](#function-sethealth) (int health) const = 0<br> |
 | virtual void | [**setMaxHealth**](#function-setmaxhealth) (int health) const = 0<br>_Sets the maximum health this entity can have._  |
 
@@ -421,6 +422,31 @@ virtual bool endstone::Mob::isGliding () const = 0
 **Returns:**
 
 True if this actor is gliding. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function isSwimming 
+
+_Checks to see if an actor is swimming._ 
+```C++
+virtual bool endstone::Mob::isSwimming () const = 0
+```
+
+
+
+
+
+**Returns:**
+
+True if this actor is swimming. 
 
 
 

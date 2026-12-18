@@ -206,6 +206,10 @@
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
       </node>
       <node id="51">
         <label>include/endstone/event/player/player_game_mode_change_event.h</label>
@@ -276,10 +280,18 @@
         </childnode>
       </node>
       <node id="64">
+        <label>include/endstone/event/player/player_toggle_crawl_event.h</label>
+        <link refid="player__toggle__crawl__event_8h_source"/>
+      </node>
+      <node id="65">
+        <label>include/endstone/event/player/player_toggle_flight_event.h</label>
+        <link refid="player__toggle__flight__event_8h_source"/>
+      </node>
+      <node id="66">
         <label>include/endstone/event/player/player_toggle_sneak_event.h</label>
         <link refid="player__toggle__sneak__event_8h_source"/>
       </node>
-      <node id="65">
+      <node id="67">
         <label>include/endstone/event/player/player_toggle_sprint_event.h</label>
         <link refid="player__toggle__sprint__event_8h_source"/>
       </node>

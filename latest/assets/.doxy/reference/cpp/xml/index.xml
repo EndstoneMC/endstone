@@ -109,6 +109,18 @@
     <member refid="classendstone_1_1ActorTeleportEvent_1ab0bce5bf080702eb2808d46e7e1ab612" kind="function"><name>getTo</name></member>
     <member refid="classendstone_1_1ActorTeleportEvent_1aeabc5788b424d23a598b057a05f767d0" kind="function"><name>setTo</name></member>
   </compound>
+  <compound refid="classendstone_1_1ActorToggleGlideEvent" kind="class"><name>endstone::ActorToggleGlideEvent</name>
+    <member refid="classendstone_1_1ActorToggleGlideEvent_1ad4e7519e1cf3645719545a70941d4d1a" kind="variable"><name>gliding_</name></member>
+    <member refid="classendstone_1_1ActorToggleGlideEvent_1a9991d6264d992b777cf69dd6ee9cf4e3" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1ActorToggleGlideEvent_1afb3c4bc832e80bcecf2d4d70809889ba" kind="function"><name>ActorToggleGlideEvent</name></member>
+    <member refid="classendstone_1_1ActorToggleGlideEvent_1a1e6a2af51a28ba5bf96b6975d7906481" kind="function"><name>isGliding</name></member>
+  </compound>
+  <compound refid="classendstone_1_1ActorToggleSwimEvent" kind="class"><name>endstone::ActorToggleSwimEvent</name>
+    <member refid="classendstone_1_1ActorToggleSwimEvent_1aaaa9a5221dd2f6f1a7e7a4cb8a56f2c8" kind="variable"><name>swimming_</name></member>
+    <member refid="classendstone_1_1ActorToggleSwimEvent_1a68e7454d0a40a7a8a1c90eb271395d85" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1ActorToggleSwimEvent_1a5975850e030b500a96b68e3ab0c0afc3" kind="function"><name>ActorToggleSwimEvent</name></member>
+    <member refid="classendstone_1_1ActorToggleSwimEvent_1a42db5bdfd0ddbe8cdb61c1426f484496" kind="function"><name>isSwimming</name></member>
+  </compound>
   <compound refid="classendstone_1_1nbt_1_1ArrayTag" kind="class"><name>endstone::nbt::ArrayTag</name>
     <member refid="classendstone_1_1nbt_1_1ArrayTag_1adf7d5bc7fc62e0182b232f3087f7d1e6" kind="typedef"><name>value_type</name></member>
     <member refid="classendstone_1_1nbt_1_1ArrayTag_1ab6fcb4a9e6e2b09910516d13ab884163" kind="typedef"><name>size_type</name></member>
@@ -1430,6 +1442,7 @@
   </compound>
   <compound refid="classendstone_1_1Mob" kind="class"><name>endstone::Mob</name>
     <member refid="classendstone_1_1Mob_1a7903900a62a82e920230c7fc75ff5ac6" kind="function"><name>isGliding</name></member>
+    <member refid="classendstone_1_1Mob_1aee57346e9cf1c008fb704e8a701112b6" kind="function"><name>isSwimming</name></member>
     <member refid="classendstone_1_1Mob_1a082c0e3f266fc07386b6892b8af08b5f" kind="function"><name>getHealth</name></member>
     <member refid="classendstone_1_1Mob_1addd7c205b763c7a9a6b1bf8ec1c811fd" kind="function"><name>setHealth</name></member>
     <member refid="classendstone_1_1Mob_1a4efbe682a6adc265c113e1ef77b752fb" kind="function"><name>getMaxHealth</name></member>
@@ -1678,6 +1691,7 @@
     <member refid="classendstone_1_1Player_1a7fa8057141ec4e2a2f7f7191f0d063a3" kind="function"><name>setAllowFlight</name></member>
     <member refid="classendstone_1_1Player_1a269a96d6e70d265860c915b80acce853" kind="function"><name>isFlying</name></member>
     <member refid="classendstone_1_1Player_1abf6427a0a0b922254c7a151c05531176" kind="function"><name>setFlying</name></member>
+    <member refid="classendstone_1_1Player_1a5a0746f87868be0c745ee2396f05e3a7" kind="function"><name>isCrawling</name></member>
     <member refid="classendstone_1_1Player_1a9ee0dac306f3c2a8da7441d2f5bf5850" kind="function"><name>getFlySpeed</name></member>
     <member refid="classendstone_1_1Player_1a36fe0a887b27ac602c0392cc0154001b" kind="function"><name>setFlySpeed</name></member>
     <member refid="classendstone_1_1Player_1af8f804891833ccea4e124df9390557b6" kind="function"><name>getWalkSpeed</name></member>
@@ -1940,6 +1954,18 @@
   <compound refid="classendstone_1_1PlayerTeleportEvent" kind="class"><name>endstone::PlayerTeleportEvent</name>
     <member refid="classendstone_1_1PlayerTeleportEvent_1a43539d2448ad4540de9a2be61bbe47e8" kind="function"><name>ENDSTONE_EVENT</name></member>
     <member refid="classendstone_1_1PlayerTeleportEvent_1a1fd1b36dcd6aee12938bc6946f3ffb0d" kind="function"><name>PlayerMoveEvent</name></member>
+  </compound>
+  <compound refid="classendstone_1_1PlayerToggleCrawlEvent" kind="class"><name>endstone::PlayerToggleCrawlEvent</name>
+    <member refid="classendstone_1_1PlayerToggleCrawlEvent_1afdbdc7dd12f199554b91a27f774479e0" kind="variable"><name>crawling_</name></member>
+    <member refid="classendstone_1_1PlayerToggleCrawlEvent_1ab69f36ebdfb6b06cac355178f3689a5c" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1PlayerToggleCrawlEvent_1a8af0ad5dbfd1f98c541e3f6ac4bcf6c4" kind="function"><name>PlayerToggleCrawlEvent</name></member>
+    <member refid="classendstone_1_1PlayerToggleCrawlEvent_1abc5347760dc1656fc03bab4cfb85458b" kind="function"><name>isCrawling</name></member>
+  </compound>
+  <compound refid="classendstone_1_1PlayerToggleFlightEvent" kind="class"><name>endstone::PlayerToggleFlightEvent</name>
+    <member refid="classendstone_1_1PlayerToggleFlightEvent_1a256e77ce6986ec367580918af2b964da" kind="variable"><name>flying_</name></member>
+    <member refid="classendstone_1_1PlayerToggleFlightEvent_1ab826b026cf8c73a7c93306b78348cf04" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1PlayerToggleFlightEvent_1a27e3d7e2d4f256867cd21b1b4af996ea" kind="function"><name>PlayerToggleFlightEvent</name></member>
+    <member refid="classendstone_1_1PlayerToggleFlightEvent_1a3fb706344aa08c52433d3060968aed08" kind="function"><name>isFlying</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerToggleSneakEvent" kind="class"><name>endstone::PlayerToggleSneakEvent</name>
     <member refid="classendstone_1_1PlayerToggleSneakEvent_1acbe1a330786ae5b4c9a8a2e1c14be434" kind="variable"><name>sneaking_</name></member>
@@ -2877,6 +2903,10 @@
   </compound>
   <compound refid="actor__teleport__event_8h" kind="file"><name>actor_teleport_event.h</name>
   </compound>
+  <compound refid="actor__toggle__glide__event_8h" kind="file"><name>actor_toggle_glide_event.h</name>
+  </compound>
+  <compound refid="actor__toggle__swim__event_8h" kind="file"><name>actor_toggle_swim_event.h</name>
+  </compound>
   <compound refid="player__death__event_8h" kind="file"><name>player_death_event.h</name>
   </compound>
   <compound refid="block__break__event_8h" kind="file"><name>block_break_event.h</name>
@@ -2973,6 +3003,10 @@
   <compound refid="player__skin__change__event_8h" kind="file"><name>player_skin_change_event.h</name>
   </compound>
   <compound refid="player__teleport__event_8h" kind="file"><name>player_teleport_event.h</name>
+  </compound>
+  <compound refid="player__toggle__crawl__event_8h" kind="file"><name>player_toggle_crawl_event.h</name>
+  </compound>
+  <compound refid="player__toggle__flight__event_8h" kind="file"><name>player_toggle_flight_event.h</name>
   </compound>
   <compound refid="player__toggle__sneak__event_8h" kind="file"><name>player_toggle_sneak_event.h</name>
   </compound>

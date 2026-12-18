@@ -40,6 +40,8 @@
     <innerclass refid="classendstone_1_1ActorRemoveEvent" prot="public">endstone::ActorRemoveEvent</innerclass>
     <innerclass refid="classendstone_1_1ActorSpawnEvent" prot="public">endstone::ActorSpawnEvent</innerclass>
     <innerclass refid="classendstone_1_1ActorTeleportEvent" prot="public">endstone::ActorTeleportEvent</innerclass>
+    <innerclass refid="classendstone_1_1ActorToggleGlideEvent" prot="public">endstone::ActorToggleGlideEvent</innerclass>
+    <innerclass refid="classendstone_1_1ActorToggleSwimEvent" prot="public">endstone::ActorToggleSwimEvent</innerclass>
     <innerclass refid="classendstone_1_1PlayerDeathEvent" prot="public">endstone::PlayerDeathEvent</innerclass>
     <innerclass refid="classendstone_1_1BlockBreakEvent" prot="public">endstone::BlockBreakEvent</innerclass>
     <innerclass refid="classendstone_1_1BlockCookEvent" prot="public">endstone::BlockCookEvent</innerclass>
@@ -88,6 +90,8 @@
     <innerclass refid="classendstone_1_1PlayerRespawnEvent" prot="public">endstone::PlayerRespawnEvent</innerclass>
     <innerclass refid="classendstone_1_1PlayerSkinChangeEvent" prot="public">endstone::PlayerSkinChangeEvent</innerclass>
     <innerclass refid="classendstone_1_1PlayerTeleportEvent" prot="public">endstone::PlayerTeleportEvent</innerclass>
+    <innerclass refid="classendstone_1_1PlayerToggleCrawlEvent" prot="public">endstone::PlayerToggleCrawlEvent</innerclass>
+    <innerclass refid="classendstone_1_1PlayerToggleFlightEvent" prot="public">endstone::PlayerToggleFlightEvent</innerclass>
     <innerclass refid="classendstone_1_1PlayerToggleSneakEvent" prot="public">endstone::PlayerToggleSneakEvent</innerclass>
     <innerclass refid="classendstone_1_1PlayerToggleSprintEvent" prot="public">endstone::PlayerToggleSprintEvent</innerclass>
     <innerclass refid="classendstone_1_1BroadcastMessageEvent" prot="public">endstone::BroadcastMessageEvent</innerclass>
