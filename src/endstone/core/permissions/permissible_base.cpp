@@ -118,7 +118,8 @@ bool PermissibleBase::hasPermission(PermissionDefault default_value, PermissionL
     }
 }
 
-NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin, const std::string &name, bool value)
+NotNull<PermissionAttachment> PermissibleBase::addAttachment(const NotNull<Plugin> &plugin, const std::string &name,
+                                                             bool value)
 {
     const auto result = addAttachment(plugin);
     result->setPermission(name, value);
@@ -126,11 +127,11 @@ NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin, con
     return result;
 }
 
-NotNull<PermissionAttachment> PermissibleBase::addAttachment(Plugin &plugin)
+NotNull<PermissionAttachment> PermissibleBase::addAttachment(const NotNull<Plugin> &plugin)
 {
-    Preconditions::checkArgument(plugin.isEnabled(), "Plugin {} is disabled", plugin.getDescription().getFullName());
+    Preconditions::checkArgument(plugin->isEnabled(), "Plugin {} is disabled", plugin->getDescription().getFullName());
 
-    const auto result = std::make_shared<PermissionAttachment>(plugin, parent_);
+    const NotNull<PermissionAttachment> result = std::make_shared<PermissionAttachment>(plugin, parent_);
     {
         std::unique_lock lock(permissions_mtx_);
         attachments_.emplace_back(result);

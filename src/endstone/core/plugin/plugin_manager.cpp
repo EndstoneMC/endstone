@@ -455,18 +455,18 @@ std::vector<NotNull<Plugin>> EndstonePluginManager::loadPlugins(std::vector<NotN
     return result;
 }
 
-void EndstonePluginManager::enablePlugin(Plugin &plugin) const
+void EndstonePluginManager::enablePlugin(const NotNull<Plugin> &plugin) const
 {
-    if (plugin.isEnabled()) {
+    if (plugin->isEnabled()) {
         return;
     }
     if (before_enable_) {
         before_enable_(plugin);
     }
-    plugin.getPluginLoader().enablePlugin(plugin);
+    plugin->getPluginLoader().enablePlugin(plugin);
 }
 
-void EndstonePluginManager::setBeforeEnable(std::function<void(Plugin &)> before_enable)
+void EndstonePluginManager::setBeforeEnable(std::function<void(const NotNull<Plugin> &)> before_enable)
 {
     before_enable_ = std::move(before_enable);
 }
@@ -474,14 +474,14 @@ void EndstonePluginManager::setBeforeEnable(std::function<void(Plugin &)> before
 void EndstonePluginManager::enablePlugins() const
 {
     for (const auto &plugin : plugins_) {
-        enablePlugin(*plugin);
+        enablePlugin(plugin);
     }
 }
 
-void EndstonePluginManager::disablePlugin(Plugin &plugin)
+void EndstonePluginManager::disablePlugin(const NotNull<Plugin> &plugin)
 {
-    if (plugin.isEnabled()) {
-        plugin.getPluginLoader().disablePlugin(plugin);
+    if (plugin->isEnabled()) {
+        plugin->getPluginLoader().disablePlugin(plugin);
         server_.getScheduler().cancelTasks(plugin);
         server_.getServiceManager().unregisterAll(plugin);
         std::vector<NotNull<EventHandler>> removed;
@@ -498,7 +498,7 @@ void EndstonePluginManager::disablePlugin(Plugin &plugin)
 void EndstonePluginManager::disablePlugins()
 {
     for (auto it = plugins_.rbegin(); it != plugins_.rend(); ++it) {
-        disablePlugin(**it);
+        disablePlugin(*it);
     }
 }
 

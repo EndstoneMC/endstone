@@ -170,11 +170,11 @@ EndstoneServer::EndstoneServer() : logger_(LoggerFactory::getLogger(""))
     scheduler_ = std::make_unique<EndstoneScheduler>(*this);
     command_map_ = std::make_unique<EndstoneCommandMap>(*this);
     // TODO(fixme): remove in v0.12, where enablePlugin registers commands through Server::getCommandMap
-    plugin_manager_->setBeforeEnable([this](Plugin &plugin) {
-        for (const auto &command : plugin.getDescription().getCommands()) {
+    plugin_manager_->setBeforeEnable([this](const NotNull<Plugin> &plugin) {
+        for (const auto &command : plugin->getDescription().getCommands()) {
             if (const auto existing = command_map_->getCommand(command.getName());
                 existing && existing->getName() == command.getName() && existing->asPluginCommand() &&
-                &existing->asPluginCommand()->getPlugin() == &plugin) {
+                plugin == &existing->asPluginCommand()->getPlugin()) {
                 continue;
             }
             command_map_->registerCommand<PluginCommand>(command, plugin);
@@ -638,21 +638,21 @@ void EndstoneServer::enablePlugins(PluginLoadOrder type)
     auto plugins = plugin_manager_->getPlugins();
     for (const auto &plugin : plugins) {
         if (!plugin->isEnabled() && plugin->getDescription().getLoad() == type) {
-            enablePlugin(*plugin);
+            enablePlugin(plugin);
         }
     }
 }
 
-void EndstoneServer::enablePlugin(Plugin &plugin)
+void EndstoneServer::enablePlugin(const NotNull<Plugin> &plugin)
 {
-    auto perms = plugin.getDescription().getPermissions();
+    auto perms = plugin->getDescription().getPermissions();
     for (const auto &perm : perms) {
         if (plugin_manager_->getPermission(perm.getName()) == nullptr) {
             plugin_manager_->addPermission(std::make_shared<Permission>(perm));
         }
         else {
             getLogger().error("Plugin {} tried to register permission '{}' that was already registered.",
-                              plugin.getDescription().getFullName(), perm.getName());
+                              plugin->getDescription().getFullName(), perm.getName());
         }
     }
     plugin_manager_->dirtyPermissibles(PermissionLevel::Default);

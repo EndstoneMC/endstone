@@ -54,11 +54,11 @@ public:
     Nullable<Plugin> loadPlugin(std::string file) override;
     std::vector<NotNull<Plugin>> loadPlugins(std::string directory) override;
     std::vector<NotNull<Plugin>> loadPlugins(std::vector<std::string> files) override;
-    void enablePlugin(Plugin &plugin) const override;
+    void enablePlugin(const NotNull<Plugin> &plugin) const override;
     void enablePlugins() const override;
     // TODO(fixme): remove in v0.12, where enablePlugin registers commands through Server::getCommandMap
-    void setBeforeEnable(std::function<void(Plugin &)> before_enable);
-    void disablePlugin(Plugin &plugin) override;
+    void setBeforeEnable(std::function<void(const NotNull<Plugin> &)> before_enable);
+    void disablePlugin(const NotNull<Plugin> &plugin) override;
     void disablePlugins() override;
     void clearPlugins() override;
 
@@ -113,7 +113,7 @@ private:
     void dirtyPermissibles(PermissionLevel level) const;
     [[nodiscard]] PluginLoader *resolvePluginLoader(const std::string &file) const;
     Server &server_;
-    std::function<void(Plugin &)> before_enable_;
+    std::function<void(const NotNull<Plugin> &)> before_enable_;
     std::vector<std::unique_ptr<PluginLoader>> plugin_loaders_;
     std::vector<NotNull<Plugin>> plugins_;
     std::unordered_map<std::string, NotNull<Plugin>> lookup_names_;

@@ -114,7 +114,7 @@ public:
      *
      * @param plugin Plugin to enable
      */
-    virtual void enablePlugin(Plugin &plugin) const = 0;
+    virtual void enablePlugin(const NotNull<Plugin> &plugin) const = 0;
 
     /**
      * Enable all the loaded plugins
@@ -127,7 +127,7 @@ public:
      *
      * @param plugin Plugin to disable
      */
-    virtual void disablePlugin(Plugin &plugin) = 0;
+    virtual void disablePlugin(const NotNull<Plugin> &plugin) = 0;
 
     /**
      * Disables all the loaded plugins

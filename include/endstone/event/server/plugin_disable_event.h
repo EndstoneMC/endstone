@@ -26,16 +26,16 @@ namespace endstone {
 class PluginDisableEvent : public ServerEvent {
 public:
     ENDSTONE_EVENT(PluginDisableEvent);
-    explicit PluginDisableEvent(Plugin &plugin) : plugin_(plugin) {}
+    explicit PluginDisableEvent(const NotNull<Plugin> &plugin) : plugin_(plugin) {}
 
     /**
      * Gets the plugin involved in this event
      *
      * @return Plugin for this event
      */
-    [[nodiscard]] Plugin &getPlugin() const { return plugin_; }
+    [[nodiscard]] const NotNull<Plugin> &getPlugin() const { return plugin_; }
 
 private:
-    Plugin &plugin_;
+    NotNull<Plugin> plugin_;
 };
 }  // namespace endstone

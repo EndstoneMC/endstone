@@ -100,7 +100,7 @@ public:
 
     Nullable<Plugin> loadPlugin(std::string file) override { return plugins_.at(file); }
     [[nodiscard]] std::vector<std::string> getPluginFileFilters() const override { return {"\\.test$"}; }
-    void disablePlugin(Plugin &plugin) const override { static_cast<MockPlugin &>(plugin).setEnabled(false); }
+    void disablePlugin(NotNull<Plugin> plugin) const override { plugin.as<MockPlugin>()->setEnabled(false); }
 
 private:
     std::map<std::string, std::shared_ptr<MockPlugin>> plugins_;

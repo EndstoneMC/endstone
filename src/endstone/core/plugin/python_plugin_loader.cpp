@@ -57,12 +57,12 @@ std::vector<std::string> PythonPluginLoader::getPluginFileFilters() const
     return pimpl()->getPluginFileFilters();
 }
 
-void PythonPluginLoader::enablePlugin(Plugin &plugin) const
+void PythonPluginLoader::enablePlugin(NotNull<Plugin> plugin) const
 {
     pimpl()->enablePlugin(plugin);
 }
 
-void PythonPluginLoader::disablePlugin(Plugin &plugin) const
+void PythonPluginLoader::disablePlugin(NotNull<Plugin> plugin) const
 {
     pimpl()->disablePlugin(plugin);
 }

@@ -30,8 +30,8 @@ public:
     [[nodiscard]] Nullable<Plugin> loadPlugin(std::string file) override;
     [[nodiscard]] std::vector<NotNull<Plugin>> loadPlugins(std::string directory) override;
     [[nodiscard]] std::vector<std::string> getPluginFileFilters() const override;
-    void enablePlugin(Plugin &plugin) const override;
-    void disablePlugin(Plugin &plugin) const override;
+    void enablePlugin(NotNull<Plugin> plugin) const override;
+    void disablePlugin(NotNull<Plugin> plugin) const override;
 
 private:
     [[nodiscard]] PluginLoader *pimpl() const;

@@ -351,10 +351,10 @@ void init_event(py::module_ &m, py::class_<Event> &event)
                                "Gets the SubClient ID (0 = primary client; 1-3 = split-screen clients).");
 
     bind_event<PluginEnableEvent, ServerEvent>(m, "PluginEnableEvent", "Called when a plugin is enabled.")
-        .def_property_readonly("plugin", &PluginEnableEvent::getPlugin, py::return_value_policy::reference);
+        .def_property_readonly("plugin", &PluginEnableEvent::getPlugin);
 
     bind_event<PluginDisableEvent, ServerEvent>(m, "PluginDisableEvent", "Called when a plugin is disabled.")
-        .def_property_readonly("plugin", &PluginDisableEvent::getPlugin, py::return_value_policy::reference);
+        .def_property_readonly("plugin", &PluginDisableEvent::getPlugin);
 
     bind_event<ScriptMessageEvent, ServerEvent, ICancellable>(m, "ScriptMessageEvent",
                                                               "Called when a message is sent by `/scriptevent` command")

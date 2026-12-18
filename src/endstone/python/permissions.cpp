@@ -101,10 +101,11 @@ void init_permissions(py::module_ &m, py::class_<Permissible, py::smart_holder> 
              "Checks if a permissions is available by name.")
         .def("has_permission", py::overload_cast<const Permission &>(&Permissible::hasPermission, py::const_),
              py::arg("perm"), "Checks if a permissions is available by permission.")
-        .def("add_attachment", py::overload_cast<Plugin &, const std::string &, bool>(&Permissible::addAttachment),
+        .def("add_attachment",
+             py::overload_cast<const NotNull<Plugin> &, const std::string &, bool>(&Permissible::addAttachment),
              py::arg("plugin"), py::arg("name"), py::arg("value"), "Adds a new PermissionAttachment.")
-        .def("add_attachment", py::overload_cast<Plugin &>(&Permissible::addAttachment), py::arg("plugin"),
-             "Adds a new PermissionAttachment.")
+        .def("add_attachment", py::overload_cast<const NotNull<Plugin> &>(&Permissible::addAttachment),
+             py::arg("plugin"), "Adds a new PermissionAttachment.")
         .def("remove_attachment", &Permissible::removeAttachment, py::arg("attachment"),
              "Removes a given PermissionAttachment.")
         .def("recalculate_permissions", &Permissible::recalculatePermissions, "Recalculates the permissions.")

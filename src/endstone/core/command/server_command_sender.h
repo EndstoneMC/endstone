@@ -45,12 +45,16 @@ public:
 
     [[nodiscard]] bool hasPermission(const Permission &perm) const override { return perm_->hasPermission(perm); }
 
-    NotNull<PermissionAttachment> addAttachment(Plugin &plugin, const std::string &name, bool value) override
+    NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin, const std::string &name,
+                                                bool value) override
     {
         return perm_->addAttachment(plugin, name, value);
     }
 
-    NotNull<PermissionAttachment> addAttachment(Plugin &plugin) override { return perm_->addAttachment(plugin); }
+    NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin) override
+    {
+        return perm_->addAttachment(plugin);
+    }
 
     void removeAttachment(const NotNull<PermissionAttachment> &attachment) override
     {

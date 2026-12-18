@@ -196,7 +196,7 @@ public:
 
 private:
     friend class EndstonePlayer;
-    void enablePlugin(Plugin &plugin);
+    void enablePlugin(const NotNull<Plugin> &plugin);
     void loadResourcePacks();
     [[nodiscard]] std::uint16_t getSignalingPort() const;
     void stopServer();

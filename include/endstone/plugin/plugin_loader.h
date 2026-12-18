@@ -103,16 +103,16 @@ public:
      *
      * @param plugin Plugin to enable
      */
-    virtual void enablePlugin(Plugin &plugin) const
+    virtual void enablePlugin(NotNull<Plugin> plugin) const
     {
-        if (!plugin.isEnabled()) {
-            plugin.getLogger().info("Enabling {}", plugin.getDescription().getFullName());
+        if (!plugin->isEnabled()) {
+            plugin->getLogger().info("Enabling {}", plugin->getDescription().getFullName());
             try {
-                plugin.setEnabled(true);
+                plugin->setEnabled(true);
             }
             catch (std::exception &e) {
-                plugin.getLogger().error("Error occurred when enabling {}.", plugin.getDescription().getFullName());
-                plugin.getLogger().error(e.what());
+                plugin->getLogger().error("Error occurred when enabling {}.", plugin->getDescription().getFullName());
+                plugin->getLogger().error(e.what());
                 return;
             }
             PluginEnableEvent event(plugin);
@@ -126,16 +126,16 @@ public:
      *
      * @param plugin Plugin to disable
      */
-    virtual void disablePlugin(Plugin &plugin) const
+    virtual void disablePlugin(NotNull<Plugin> plugin) const
     {
-        if (plugin.isEnabled()) {
-            plugin.getLogger().info("Disabling {}", plugin.getDescription().getFullName());
+        if (plugin->isEnabled()) {
+            plugin->getLogger().info("Disabling {}", plugin->getDescription().getFullName());
             try {
-                plugin.setEnabled(false);
+                plugin->setEnabled(false);
             }
             catch (std::exception &e) {
-                plugin.getLogger().error("Error occurred when disabling {}.", plugin.getDescription().getFullName());
-                plugin.getLogger().error(e.what());
+                plugin->getLogger().error("Error occurred when disabling {}.", plugin->getDescription().getFullName());
+                plugin->getLogger().error(e.what());
                 return;
             }
             PluginDisableEvent event(plugin);
