@@ -324,6 +324,24 @@ WeakReference & endstone::WeakReference::operator= (
 
 
 
+<hr>## Friends Documentation
+
+
+
+
+
+### friend owner\_less 
+
+```C++
+template<class>
+struct endstone::WeakReference::owner_less (
+    std::owner_less
+) 
+```
+
+
+
+
 <hr>
 
 ------------------------------

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::owner_less&lt; endstone::WeakReference&lt; T &gt; &gt;</compoundname>
+    <templateparamlist>
+      <param>
+        <type>class T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4_1ab83cbc787d85ad181ef27b96aeb9bf18" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool std::owner_less&lt; endstone::WeakReference&lt; T &gt; &gt;::operator()</definition>
+        <argsstring>(const endstone::WeakReference&lt; T &gt; &amp;lhs, const endstone::WeakReference&lt; T &gt; &amp;rhs) const noexcept</argsstring>
+        <name>operator()</name>
+        <qualifiedname>std::owner_less&lt; endstone::WeakReference&lt; T &gt; &gt;::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1WeakReference" kindref="compound">endstone::WeakReference</ref>&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1WeakReference" kindref="compound">endstone::WeakReference</ref>&lt; T &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/util/pointers.h" line="354" column="10" bodyfile="include/endstone/util/pointers.h" bodystart="354" bodyend="357"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/endstone/util/pointers.h" line="353" column="1" bodyfile="include/endstone/util/pointers.h" bodystart="353" bodyend="358"/>
+    <listofallmembers>
+      <member refid="structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4_1ab83cbc787d85ad181ef27b96aeb9bf18" prot="public" virt="non-virtual"><scope>std::owner_less&lt; endstone::WeakReference&lt; T &gt; &gt;</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

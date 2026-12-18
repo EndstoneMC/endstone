@@ -2817,10 +2817,10 @@ For latest updates join the chat on
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-permissionattachment"><strong>PermissionAttachment</strong></a> (const NotNull&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &amp; plugin, <a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> &amp; permissible) <br></td>
+<td style="text-align: left;"><a href="#function-permissionattachment"><strong>PermissionAttachment</strong></a> (const NotNull&lt; <a href="../classendstone_1_1Plugin/"><strong>Plugin</strong></a> &gt; &amp; plugin, const NotNull&lt; <a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> &gt; &amp; permissible) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> &amp;</td>
+<td style="text-align: right;">NotNull&lt; <a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="#function-getpermissible"><strong>getPermissible</strong></a> () const<br></td>
 </tr>
 <tr>
@@ -2845,7 +2845,7 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setpermission-22"><strong>setPermission</strong></a> (<a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &amp; perm, bool value) <br></td>
+<td style="text-align: left;"><a href="#function-setpermission-22"><strong>setPermission</strong></a> (const NotNull&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; &amp; perm, bool value) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2857,7 +2857,7 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-unsetpermission-22"><strong>unsetPermission</strong></a> (<a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &amp; perm) <br></td>
+<td style="text-align: left;"><a href="#function-unsetpermission-22"><strong>unsetPermission</strong></a> (const NotNull&lt; <a href="../classendstone_1_1Permission/"><strong>Permission</strong></a> &gt; &amp; perm) <br></td>
 </tr>
 </tbody>
 </table>
@@ -2881,17 +2881,21 @@ For latest updates join the chat on
 <h3 id="function-permissionattachment">function PermissionAttachment<a class="headerlink" href="#function-permissionattachment" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PermissionAttachment</span><span class="o">::</span><span class="n">PermissionAttachment</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">Permissible</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">permissible</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permissible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">permissible</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <hr>
 
 <h3 id="function-getpermissible">function getPermissible<a class="headerlink" href="#function-getpermissible" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Permissible</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PermissionAttachment</span><span class="o">::</span><span class="n">getPermissible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permissible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PermissionAttachment</span><span class="o">::</span><span class="n">getPermissible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div>
 <p>Gets the <a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> that this is attached to</p>
 <p><strong>Returns:</strong></p>
 <p><a href="../classendstone_1_1Permissible/"><strong>Permissible</strong></a> containing this attachment </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::runtime_error</code> if the permissible containing this attachment no longer exists </li>
+</ul>
 <hr>
 
 <h3 id="function-getpermissions">function getPermissions<a class="headerlink" href="#function-getpermissions" title="Permanent link">&para;</a></h3>
@@ -2946,7 +2950,7 @@ For latest updates join the chat on
 
 <h3 id="function-setpermission-22">function setPermission [2/2]<a class="headerlink" href="#function-setpermission-22" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PermissionAttachment</span><span class="o">::</span><span class="n">setPermission</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">Permission</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span><span class="p">,</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span><span class="p">,</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
@@ -2984,7 +2988,7 @@ For latest updates join the chat on
 
 <h3 id="function-unsetpermission-22">function unsetPermission [2/2]<a class="headerlink" href="#function-unsetpermission-22" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">PermissionAttachment</span><span class="o">::</span><span class="n">unsetPermission</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">Permission</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NotNull</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Permission</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">perm</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <p>Removes the specified permission from this attachment. If the permission does not exist in this attachment, nothing will happen.</p>

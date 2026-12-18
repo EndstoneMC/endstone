@@ -57,11 +57,17 @@ public:
 
     [[nodiscard]] bool isPermissionSet(std::string name) const override { return sender_->isPermissionSet(name); }
 
-    [[nodiscard]] bool isPermissionSet(const Permission &perm) const override { return sender_->isPermissionSet(perm); }
+    [[nodiscard]] bool isPermissionSet(const NotNull<Permission> &perm) const override
+    {
+        return sender_->isPermissionSet(perm);
+    }
 
     [[nodiscard]] bool hasPermission(std::string name) const override { return sender_->hasPermission(name); }
 
-    [[nodiscard]] bool hasPermission(const Permission &perm) const override { return sender_->hasPermission(perm); }
+    [[nodiscard]] bool hasPermission(const NotNull<Permission> &perm) const override
+    {
+        return sender_->hasPermission(perm);
+    }
 
     NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin, const std::string &name,
                                                 bool value) override

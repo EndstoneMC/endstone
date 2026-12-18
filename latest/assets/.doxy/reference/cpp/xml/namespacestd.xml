@@ -33,6 +33,7 @@
     <innerclass refid="structstd_1_1formatter_3_01T_01_4" prot="public">std::formatter&lt; T &gt;</innerclass>
     <innerclass refid="structstd_1_1formatter_3_01endstone_1_1detail_1_1JoinView_3_01It_00_01Sentinel_01_4_01_4" prot="public">std::formatter&lt; endstone::detail::JoinView&lt; It, Sentinel &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1hash_3_01endstone_1_1NotNull_3_01T_01_4_01_4" prot="public">std::hash&lt; endstone::NotNull&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4" prot="public">std::owner_less&lt; endstone::WeakReference&lt; T &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4" prot="public">std::hash&lt; endstone::Nullable&lt; T &gt; &gt;</innerclass>
     <innerclass refid="structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4" prot="public">std::hash&lt; endstone::SocketAddress &gt;</innerclass>
     <innerclass refid="structstd_1_1formatter_3_01endstone_1_1SocketAddress_01_4" prot="public">std::formatter&lt; endstone::SocketAddress &gt;</innerclass>

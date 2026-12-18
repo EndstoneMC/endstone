@@ -12,6 +12,7 @@
 
 * `#include <string>`
 * `#include <utility>`
+* `#include "endstone/check.h"`
 * `#include "endstone/util/pointers.h"`
 
 

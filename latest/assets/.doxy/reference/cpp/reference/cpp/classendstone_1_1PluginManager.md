@@ -61,10 +61,10 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 | virtual void | [**disablePlugins**](#function-disableplugins) () = 0<br> |
 | virtual void | [**enablePlugin**](#function-enableplugin) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) const = 0<br> |
 | virtual void | [**enablePlugins**](#function-enableplugins) () const = 0<br> |
-| virtual std::unordered\_set&lt; [**Permissible**](classendstone_1_1Permissible.md) \* &gt; | [**getDefaultPermSubscriptions**](#function-getdefaultpermsubscriptions) (PermissionLevel level) const = 0<br> |
+| virtual std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; &gt; | [**getDefaultPermSubscriptions**](#function-getdefaultpermsubscriptions) (PermissionLevel level) const = 0<br> |
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; &gt; | [**getDefaultPermissions**](#function-getdefaultpermissions) (PermissionLevel level) const = 0<br> |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; | [**getPermission**](#function-getpermission) (std::string name) const = 0<br> |
-| virtual std::unordered\_set&lt; [**Permissible**](classendstone_1_1Permissible.md) \* &gt; | [**getPermissionSubscriptions**](#function-getpermissionsubscriptions) (std::string permission) const = 0<br> |
+| virtual std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; &gt; | [**getPermissionSubscriptions**](#function-getpermissionsubscriptions) (std::string permission) const = 0<br> |
 | virtual std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; &gt; | [**getPermissions**](#function-getpermissions) () const = 0<br> |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; | [**getPlugin**](#function-getplugin) (const std::string & name) const = 0<br> |
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; &gt; | [**getPlugins**](#function-getplugins) () const = 0<br> |
@@ -79,10 +79,10 @@ _Represents a plugin manager that handles all plugins from the_ [_**Server**_](c
 | virtual void | [**registerLoader**](#function-registerloader) (std::unique\_ptr&lt; [**PluginLoader**](classendstone_1_1PluginLoader.md) &gt; loader) = 0<br> |
 | virtual void | [**removePermission**](#function-removepermission-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permission**](classendstone_1_1Permission.md) &gt; & perm) = 0<br> |
 | virtual void | [**removePermission**](#function-removepermission-22) (std::string name) = 0<br> |
-| virtual void | [**subscribeToDefaultPerms**](#function-subscribetodefaultperms) (PermissionLevel level, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
-| virtual void | [**subscribeToPermission**](#function-subscribetopermission) (std::string permission, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
-| virtual void | [**unsubscribeFromDefaultPerms**](#function-unsubscribefromdefaultperms) (PermissionLevel level, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
-| virtual void | [**unsubscribeFromPermission**](#function-unsubscribefrompermission) (std::string permission, [**Permissible**](classendstone_1_1Permissible.md) & permissible) = 0<br> |
+| virtual void | [**subscribeToDefaultPerms**](#function-subscribetodefaultperms) (PermissionLevel level, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br> |
+| virtual void | [**subscribeToPermission**](#function-subscribetopermission) (std::string permission, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br> |
+| virtual void | [**unsubscribeFromDefaultPerms**](#function-unsubscribefromdefaultperms) (PermissionLevel level, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br> |
+| virtual void | [**unsubscribeFromPermission**](#function-unsubscribefrompermission) (std::string permission, const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible) = 0<br> |
 | virtual  | [**~PluginManager**](#function-pluginmanager) () = default<br> |
 
 
@@ -322,7 +322,7 @@ Enable all the loaded plugins
 ### function getDefaultPermSubscriptions 
 
 ```C++
-virtual std::unordered_set< Permissible * > endstone::PluginManager::getDefaultPermSubscriptions (
+virtual std::unordered_set< NotNull < Permissible > > endstone::PluginManager::getDefaultPermSubscriptions (
     PermissionLevel level
 ) const = 0
 ```
@@ -430,7 +430,7 @@ Gets a [**Permission**](classendstone_1_1Permission.md) from its fully qualified
 ### function getPermissionSubscriptions 
 
 ```C++
-virtual std::unordered_set< Permissible * > endstone::PluginManager::getPermissionSubscriptions (
+virtual std::unordered_set< NotNull < Permissible > > endstone::PluginManager::getPermissionSubscriptions (
     std::string permission
 ) const = 0
 ```
@@ -921,7 +921,7 @@ If the specified permission does not exist in this plugin manager, nothing will 
 ```C++
 virtual void endstone::PluginManager::subscribeToDefaultPerms (
     PermissionLevel level,
-    Permissible & permissible
+    const NotNull < Permissible > & permissible
 ) = 0
 ```
 
@@ -955,7 +955,7 @@ If the specified defaults change in any form, the [**Permissible**](classendston
 ```C++
 virtual void endstone::PluginManager::subscribeToPermission (
     std::string permission,
-    Permissible & permissible
+    const NotNull < Permissible > & permissible
 ) = 0
 ```
 
@@ -986,7 +986,7 @@ Subscribes the given [**Permissible**](classendstone_1_1Permissible.md) for info
 ```C++
 virtual void endstone::PluginManager::unsubscribeFromDefaultPerms (
     PermissionLevel level,
-    Permissible & permissible
+    const NotNull < Permissible > & permissible
 ) = 0
 ```
 
@@ -1017,7 +1017,7 @@ Unsubscribes from the given Default permissions by permission level
 ```C++
 virtual void endstone::PluginManager::unsubscribeFromPermission (
     std::string permission,
-    Permissible & permissible
+    const NotNull < Permissible > & permissible
 ) = 0
 ```
 

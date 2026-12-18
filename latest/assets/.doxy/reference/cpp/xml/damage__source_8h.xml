@@ -25,15 +25,15 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="18">
         <label>endstone/check.h</label>
         <link refid="check_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
@@ -63,7 +63,7 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
       <node id="12">
@@ -89,7 +89,7 @@
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -129,7 +129,7 @@
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
@@ -143,29 +143,31 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="26">
         <label>endstone/permissions/permission_level.h</label>
         <link refid="permission__level_8h_source"/>
       </node>
-      <node id="18">
+      <node id="20">
         <label>endstone/util/pointers.h</label>
         <link refid="pointers_8h_source"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
         <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
@@ -187,7 +189,7 @@
         </childnode>
         <childnode refid="30" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
@@ -198,13 +200,13 @@
       <node id="30">
         <label>cmath</label>
       </node>
-      <node id="19">
+      <node id="21">
         <label>compare</label>
       </node>
-      <node id="20">
+      <node id="22">
         <label>concepts</label>
       </node>
-      <node id="21">
+      <node id="23">
         <label>cstddef</label>
       </node>
       <node id="6">
@@ -213,7 +215,7 @@
       <node id="2">
         <label>format</label>
       </node>
-      <node id="22">
+      <node id="24">
         <label>functional</label>
       </node>
       <node id="14">
@@ -228,7 +230,7 @@
       <node id="32">
         <label>optional</label>
       </node>
-      <node id="25">
+      <node id="19">
         <label>stdexcept</label>
       </node>
       <node id="3">
@@ -237,7 +239,7 @@
       <node id="4">
         <label>string_view</label>
       </node>
-      <node id="23">
+      <node id="25">
         <label>type_traits</label>
       </node>
       <node id="15">

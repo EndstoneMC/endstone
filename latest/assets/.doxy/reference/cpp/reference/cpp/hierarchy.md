@@ -148,6 +148,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**std::hash&lt; endstone::Nullable&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4.md) 
 * **struct** [**std::hash&lt; endstone::SocketAddress &gt;**](structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4.md) 
 * **struct** [**std::hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md) 
+* **struct** [**std::owner\_less&lt; endstone::WeakReference&lt; T &gt; &gt;**](structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4.md) 
 * **class** **std::enable_shared_from_this< Object >**    
     * **class** [**endstone::Object**](classendstone_1_1Object.md)     
         * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 

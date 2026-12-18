@@ -4,9 +4,9 @@
     <compoundname>endstone::PermissionAttachmentInfo</compoundname>
     <includes refid="permission__attachment__info_8h" local="no">endstone/permissions/permission_attachment_info.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classendstone_1_1PermissionAttachmentInfo_1a907fac41b75442d3404accb03975db3e" prot="private" static="no" mutable="no">
-        <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
-        <definition>Permissible&amp; endstone::PermissionAttachmentInfo::permissible_</definition>
+      <memberdef kind="variable" id="classendstone_1_1PermissionAttachmentInfo_1a63d52a4bb1ba7a5443ee32cb77f90bd4" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1WeakReference" kindref="compound">WeakReference</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt;</type>
+        <definition>WeakReference&lt;Permissible&gt; endstone::PermissionAttachmentInfo::permissible_</definition>
         <argsstring></argsstring>
         <name>permissible_</name>
         <qualifiedname>endstone::PermissionAttachmentInfo::permissible_</qualifiedname>
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="69" column="17" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="69" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="76" column="19" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PermissionAttachmentInfo_1a472332baaa5daea1b3f47b39d389cdee" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="70" column="17" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="70" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="77" column="17" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PermissionAttachmentInfo_1a282b5379dcf99b577e3c0f494c830668" prot="private" static="no" mutable="no">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="71" column="14" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="71" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="78" column="14" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PermissionAttachmentInfo_1ad177fca025ea8803a4e5eef40a96f50f" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -58,18 +58,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="72" column="10" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="72" bodyend="-1"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="79" column="10" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="79" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1ae154ae9f551a0f1aba7caf534dd8bade" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1a669e5c684a40ef298f4a0d294a296463" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PermissionAttachmentInfo::PermissionAttachmentInfo</definition>
-        <argsstring>(Permissible &amp;permissible, std::string permission, const Nullable&lt; PermissionAttachment &gt; &amp;attachment, bool value)</argsstring>
+        <argsstring>(const NotNull&lt; Permissible &gt; &amp;permissible, std::string permission, const Nullable&lt; PermissionAttachment &gt; &amp;attachment, bool value)</argsstring>
         <name>PermissionAttachmentInfo</name>
         <qualifiedname>endstone::PermissionAttachmentInfo::PermissionAttachmentInfo</qualifiedname>
         <param>
-          <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &amp;</type>
           <declname>permissible</declname>
         </param>
         <param>
@@ -90,11 +90,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="33" column="5" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="33" bodyend="37"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="34" column="5" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="34" bodyend="38"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1aed4a895ddc1289a4b6325ef965d08518" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &amp;</type>
-        <definition>Permissible &amp; endstone::PermissionAttachmentInfo::getPermissible</definition>
+      <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1ab9820b3b5715e9126838de99730a2b29" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt;</type>
+        <definition>NotNull&lt; Permissible &gt; endstone::PermissionAttachmentInfo::getPermissible</definition>
         <argsstring>() const</argsstring>
         <name>getPermissible</name>
         <qualifiedname>endstone::PermissionAttachmentInfo::getPermissible</qualifiedname>
@@ -104,11 +104,20 @@
 <para>Gets the permissible this is attached to</para>
 <para><simplesect kind="return"><para><ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> this permission is for </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the permissible this permission is for no longer exists </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="44" column="18" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="44" bodyend="44"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="46" column="14" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="46" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1aab0ecc028e2335689a99a4c8af4d631c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -126,7 +135,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="51" column="18" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="51" bodyend="51"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="58" column="18" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="58" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1af1269270c20dcf9baec61daba8d2d4ca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1PermissionAttachment" kindref="compound">PermissionAttachment</ref> &gt;</type>
@@ -144,7 +153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="59" column="15" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="59" bodyend="59"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="66" column="15" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="66" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PermissionAttachmentInfo_1a86e337719e9f2625f7a8a1760c630ecb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -162,7 +171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/permissions/permission_attachment_info.h" line="66" column="11" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="66" bodyend="66"/>
+        <location file="include/endstone/permissions/permission_attachment_info.h" line="73" column="11" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="73" bodyend="73"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -170,16 +179,16 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/permissions/permission_attachment_info.h" line="30" column="1" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="30" bodyend="73"/>
+    <location file="include/endstone/permissions/permission_attachment_info.h" line="31" column="1" bodyfile="include/endstone/permissions/permission_attachment_info.h" bodystart="31" bodyend="80"/>
     <listofallmembers>
       <member refid="classendstone_1_1PermissionAttachmentInfo_1a282b5379dcf99b577e3c0f494c830668" prot="private" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>attachment_</name></member>
       <member refid="classendstone_1_1PermissionAttachmentInfo_1af1269270c20dcf9baec61daba8d2d4ca" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>getAttachment</name></member>
-      <member refid="classendstone_1_1PermissionAttachmentInfo_1aed4a895ddc1289a4b6325ef965d08518" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>getPermissible</name></member>
+      <member refid="classendstone_1_1PermissionAttachmentInfo_1ab9820b3b5715e9126838de99730a2b29" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>getPermissible</name></member>
       <member refid="classendstone_1_1PermissionAttachmentInfo_1aab0ecc028e2335689a99a4c8af4d631c" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>getPermission</name></member>
       <member refid="classendstone_1_1PermissionAttachmentInfo_1a86e337719e9f2625f7a8a1760c630ecb" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>getValue</name></member>
-      <member refid="classendstone_1_1PermissionAttachmentInfo_1a907fac41b75442d3404accb03975db3e" prot="private" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>permissible_</name></member>
+      <member refid="classendstone_1_1PermissionAttachmentInfo_1a63d52a4bb1ba7a5443ee32cb77f90bd4" prot="private" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>permissible_</name></member>
       <member refid="classendstone_1_1PermissionAttachmentInfo_1a472332baaa5daea1b3f47b39d389cdee" prot="private" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>permission_</name></member>
-      <member refid="classendstone_1_1PermissionAttachmentInfo_1ae154ae9f551a0f1aba7caf534dd8bade" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>PermissionAttachmentInfo</name></member>
+      <member refid="classendstone_1_1PermissionAttachmentInfo_1a669e5c684a40ef298f4a0d294a296463" prot="public" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>PermissionAttachmentInfo</name></member>
       <member refid="classendstone_1_1PermissionAttachmentInfo_1ad177fca025ea8803a4e5eef40a96f50f" prot="private" virt="non-virtual"><scope>endstone::PermissionAttachmentInfo</scope><name>value_</name></member>
     </listofallmembers>
   </compounddef>

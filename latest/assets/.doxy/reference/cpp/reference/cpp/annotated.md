@@ -227,4 +227,5 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**hash&lt; endstone::Nullable&lt; T &gt; &gt;**](structstd_1_1hash_3_01endstone_1_1Nullable_3_01T_01_4_01_4.md)     
     * **struct** [**hash&lt; endstone::SocketAddress &gt;**](structstd_1_1hash_3_01endstone_1_1SocketAddress_01_4.md)     
     * **struct** [**hash&lt; endstone::UUID &gt;**](structstd_1_1hash_3_01endstone_1_1UUID_01_4.md)     
+    * **struct** [**owner\_less&lt; endstone::WeakReference&lt; T &gt; &gt;**](structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4.md)     
 

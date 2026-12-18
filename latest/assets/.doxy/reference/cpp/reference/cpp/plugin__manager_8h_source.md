@@ -92,18 +92,18 @@ public:
 
     virtual void recalculatePermissionDefaults(const NotNull<Permission> &perm) = 0;
 
-    virtual void subscribeToPermission(std::string permission, Permissible &permissible) = 0;
+    virtual void subscribeToPermission(std::string permission, const NotNull<Permissible> &permissible) = 0;
 
-    virtual void unsubscribeFromPermission(std::string permission, Permissible &permissible) = 0;
+    virtual void unsubscribeFromPermission(std::string permission, const NotNull<Permissible> &permissible) = 0;
 
-    [[nodiscard]] virtual std::unordered_set<Permissible *> getPermissionSubscriptions(
+    [[nodiscard]] virtual std::unordered_set<NotNull<Permissible>> getPermissionSubscriptions(
         std::string permission) const = 0;
 
-    virtual void subscribeToDefaultPerms(PermissionLevel level, Permissible &permissible) = 0;
+    virtual void subscribeToDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible) = 0;
 
-    virtual void unsubscribeFromDefaultPerms(PermissionLevel level, Permissible &permissible) = 0;
+    virtual void unsubscribeFromDefaultPerms(PermissionLevel level, const NotNull<Permissible> &permissible) = 0;
 
-    [[nodiscard]] virtual std::unordered_set<Permissible *> getDefaultPermSubscriptions(
+    [[nodiscard]] virtual std::unordered_set<NotNull<Permissible>> getDefaultPermSubscriptions(
         PermissionLevel level) const = 0;
 
     [[nodiscard]] virtual std::unordered_set<NotNull<Permission>> getPermissions() const = 0;

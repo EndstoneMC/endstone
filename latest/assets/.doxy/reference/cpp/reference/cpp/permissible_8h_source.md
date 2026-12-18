@@ -49,11 +49,11 @@ public:
 
     [[nodiscard]] virtual bool isPermissionSet(std::string name) const = 0;
 
-    [[nodiscard]] virtual bool isPermissionSet(const Permission &perm) const = 0;
+    [[nodiscard]] virtual bool isPermissionSet(const NotNull<Permission> &perm) const = 0;
 
     [[nodiscard]] virtual bool hasPermission(std::string name) const = 0;
 
-    [[nodiscard]] virtual bool hasPermission(const Permission &perm) const = 0;
+    [[nodiscard]] virtual bool hasPermission(const NotNull<Permission> &perm) const = 0;
 
     virtual NotNull<PermissionAttachment> addAttachment(const NotNull<Plugin> &plugin, const std::string &name,
                                                         bool value) = 0;

@@ -43,7 +43,7 @@ using PermissionRemovedExecutor = std::function<void(const PermissionAttachment 
 
 class PermissionAttachment : public Object {
 public:
-    PermissionAttachment(const NotNull<Plugin> &plugin, Permissible &permissible)
+    PermissionAttachment(const NotNull<Plugin> &plugin, const NotNull<Permissible> &permissible)
         : permissible_(permissible), plugin_(plugin)
     {
     }
@@ -59,7 +59,12 @@ public:
 
     [[nodiscard]] PermissionRemovedExecutor getRemovalCallback() const { return removed_; }
 
-    [[nodiscard]] Permissible &getPermissible() const { return permissible_; }
+    [[nodiscard]] NotNull<Permissible> getPermissible() const
+    {
+        const auto permissible = permissible_.get();
+        Preconditions::checkState(permissible != nullptr, "Permissible no longer present.");
+        return permissible.value();
+    }
 
     [[nodiscard]] std::unordered_map<std::string, bool> getPermissions() const { return permissions_; }
 
@@ -67,24 +72,32 @@ public:
     {
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         permissions_[name] = value;
-        permissible_.recalculatePermissions();
+        if (const auto permissible = permissible_.get()) {
+            permissible->recalculatePermissions();
+        }
     }
 
-    void setPermission(Permission &perm, bool value) { setPermission(perm.getName(), value); }
+    void setPermission(const NotNull<Permission> &perm, bool value) { setPermission(perm->getName(), value); }
 
     void unsetPermission(std::string name)
     {
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
         permissions_.erase(name);
-        permissible_.recalculatePermissions();
+        if (const auto permissible = permissible_.get()) {
+            permissible->recalculatePermissions();
+        }
     }
 
-    void unsetPermission(Permission &perm) { unsetPermission(perm.getName()); }
+    void unsetPermission(const NotNull<Permission> &perm) { unsetPermission(perm->getName()); }
 
     bool remove()
     {
+        const auto permissible = permissible_.get();
+        if (permissible == nullptr) {
+            return false;
+        }
         try {
-            permissible_.removeAttachment(*this);
+            permissible->removeAttachment(*this);
             return true;
         }
         catch (const std::invalid_argument &) {
@@ -95,7 +108,7 @@ public:
 private:
     PermissionRemovedExecutor removed_;
     std::unordered_map<std::string, bool> permissions_;
-    Permissible &permissible_;
+    WeakReference<Permissible> permissible_;
     WeakReference<Plugin> plugin_;
 };
 

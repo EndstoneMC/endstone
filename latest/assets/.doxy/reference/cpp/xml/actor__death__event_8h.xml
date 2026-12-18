@@ -24,15 +24,15 @@
         </childnode>
         <childnode refid="30" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="25">
+      <node id="19">
         <label>endstone/check.h</label>
         <link refid="check_8h_source"/>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
@@ -62,7 +62,7 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -76,7 +76,7 @@
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="36">
@@ -86,13 +86,13 @@
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="37">
         <label>endstone/event/event.h</label>
         <link refid="event_8h_source"/>
-        <childnode refid="26" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -120,7 +120,7 @@
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
@@ -160,7 +160,7 @@
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
@@ -174,29 +174,31 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
       </node>
       <node id="27">
         <label>endstone/permissions/permission_level.h</label>
         <link refid="permission__level_8h_source"/>
       </node>
-      <node id="19">
+      <node id="21">
         <label>endstone/util/pointers.h</label>
         <link refid="pointers_8h_source"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
         <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
@@ -218,7 +220,7 @@
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -229,13 +231,13 @@
       <node id="31">
         <label>cmath</label>
       </node>
-      <node id="20">
+      <node id="22">
         <label>compare</label>
       </node>
-      <node id="21">
+      <node id="23">
         <label>concepts</label>
       </node>
-      <node id="22">
+      <node id="24">
         <label>cstddef</label>
       </node>
       <node id="9">
@@ -244,7 +246,7 @@
       <node id="5">
         <label>format</label>
       </node>
-      <node id="23">
+      <node id="25">
         <label>functional</label>
       </node>
       <node id="2">
@@ -259,7 +261,7 @@
       <node id="33">
         <label>optional</label>
       </node>
-      <node id="26">
+      <node id="20">
         <label>stdexcept</label>
       </node>
       <node id="6">
@@ -268,7 +270,7 @@
       <node id="7">
         <label>string_view</label>
       </node>
-      <node id="24">
+      <node id="26">
         <label>type_traits</label>
       </node>
       <node id="16">

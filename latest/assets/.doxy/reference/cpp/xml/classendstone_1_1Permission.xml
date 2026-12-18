@@ -246,9 +246,9 @@
         </inbodydescription>
         <location file="include/endstone/permissions/permission.h" line="100" column="10" bodyfile="include/endstone/permissions/permission.h" bodystart="100" bodyend="100"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permission_1a61a4cbfb72b192e44a695e268c7e6aa6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> * &gt;</type>
-        <definition>std::unordered_set&lt; Permissible * &gt; endstone::Permission::getPermissibles</definition>
+      <memberdef kind="function" id="classendstone_1_1Permission_1a37d49f4649a5fcda90d19d925bc22dfc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::unordered_set&lt; NotNull&lt; <ref refid="classendstone_1_1Permissible" kindref="compound">Permissible</ref> &gt; &gt;</type>
+        <definition>std::unordered_set&lt; NotNull&lt; Permissible &gt; &gt; endstone::Permission::getPermissibles</definition>
         <argsstring>() const</argsstring>
         <name>getPermissibles</name>
         <qualifiedname>endstone::Permission::getPermissibles</qualifiedname>
@@ -324,14 +324,14 @@
         </inbodydescription>
         <location file="include/endstone/permissions/permission.h" line="143" column="13" bodyfile="include/endstone/permissions/permission.h" bodystart="143" bodyend="155"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permission_1abce4255512cee5e3a6c8932cece8aa0a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1Permission_1a59a2ad55cffa3f1097cf7054d26e4676" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void endstone::Permission::addParent</definition>
-        <argsstring>(Permission &amp;perm, bool value) const</argsstring>
+        <argsstring>(const NotNull&lt; Permission &gt; &amp;perm, bool value) const</argsstring>
         <name>addParent</name>
         <qualifiedname>endstone::Permission::addParent</qualifiedname>
         <param>
-          <type>Permission &amp;</type>
+          <type>const NotNull&lt; Permission &gt; &amp;</type>
           <declname>perm</declname>
         </param>
         <param>
@@ -408,7 +408,7 @@
     <location file="include/endstone/permissions/permission.h" line="36" column="1" bodyfile="include/endstone/permissions/permission.h" bodystart="36" bodyend="174"/>
     <listofallmembers>
       <member refid="classendstone_1_1Permission_1a0e1cbd76f8a82788903c4685353fd36f" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
-      <member refid="classendstone_1_1Permission_1abce4255512cee5e3a6c8932cece8aa0a" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
+      <member refid="classendstone_1_1Permission_1a59a2ad55cffa3f1097cf7054d26e4676" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>addParent</name></member>
       <member refid="classendstone_1_1Permission_1ad529bf3a412dac6d4ecd993786aeb2e5" prot="private" virt="non-virtual"><scope>endstone::Permission</scope><name>children_</name></member>
       <member refid="classendstone_1_1Permission_1a5c738f9da8b8ba26ad2270b8945b542f" prot="private" virt="non-virtual"><scope>endstone::Permission</scope><name>default_value_</name></member>
       <member refid="classendstone_1_1Permission_1a03f4834144ee871a3c6610d2e52dbc9b" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>DefaultPermission</name></member>
@@ -417,7 +417,7 @@
       <member refid="classendstone_1_1Permission_1ab667964641734328e6882b4391d0b5d1" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>getDefault</name></member>
       <member refid="classendstone_1_1Permission_1a8760bb7006bbd320ee75f80c786f414c" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>getDescription</name></member>
       <member refid="classendstone_1_1Permission_1ad3c9f16d5737c0bd1ffca96d069eb18e" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>getName</name></member>
-      <member refid="classendstone_1_1Permission_1a61a4cbfb72b192e44a695e268c7e6aa6" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>getPermissibles</name></member>
+      <member refid="classendstone_1_1Permission_1a37d49f4649a5fcda90d19d925bc22dfc" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>getPermissibles</name></member>
       <member refid="classendstone_1_1Permission_1adee44b76a17eb5dbd3157ded8289be3f" prot="private" virt="non-virtual"><scope>endstone::Permission</scope><name>name_</name></member>
       <member refid="classendstone_1_1Permission_1a74535a5712de35b6a88927ac33f0b25b" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>Permission</name></member>
       <member refid="classendstone_1_1Permission_1ab086181413bdb79b6eefe7848a65300e" prot="public" virt="non-virtual"><scope>endstone::Permission</scope><name>recalculatePermissibles</name></member>

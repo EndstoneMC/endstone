@@ -80,12 +80,12 @@ Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 | ---: | :--- |
 |   | [**Permission**](#function-permission) (std::string name, std::string description="", [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) default\_value=DefaultPermission, std::unordered\_map&lt; std::string, bool &gt; children={}) <br> |
 |  NotNull&lt; Permission &gt; | [**addParent**](#function-addparent-12) (std::string name, bool value) <br> |
-|  void | [**addParent**](#function-addparent-22) (Permission & perm, bool value) const<br> |
+|  void | [**addParent**](#function-addparent-22) (const NotNull&lt; Permission &gt; & perm, bool value) const<br> |
 |  std::unordered\_map&lt; std::string, bool &gt; & | [**getChildren**](#function-getchildren) () <br> |
 |  [**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) | [**getDefault**](#function-getdefault) () const<br> |
 |  std::string | [**getDescription**](#function-getdescription) () const<br> |
 |  std::string | [**getName**](#function-getname) () const<br> |
-|  std::unordered\_set&lt; [**Permissible**](classendstone_1_1Permissible.md) \* &gt; | [**getPermissibles**](#function-getpermissibles) () const<br> |
+|  std::unordered\_set&lt; NotNull&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; &gt; | [**getPermissibles**](#function-getpermissibles) () const<br> |
 |  void | [**recalculatePermissibles**](#function-recalculatepermissibles) () <br> |
 |  void | [**setDefault**](#function-setdefault) ([**PermissionDefault**](namespaceendstone.md#enum-permissiondefault) value) <br> |
 |  void | [**setDescription**](#function-setdescription) (std::string value) <br> |
@@ -235,7 +235,7 @@ Parent permission it created or loaded
 
 ```C++
 inline void endstone::Permission::addParent (
-    Permission & perm,
+    const NotNull< Permission > & perm,
     bool value
 ) const
 ```
@@ -373,7 +373,7 @@ Fully qualified name
 ### function getPermissibles 
 
 ```C++
-inline std::unordered_set< Permissible * > endstone::Permission::getPermissibles () const
+inline std::unordered_set< NotNull< Permissible > > endstone::Permission::getPermissibles () const
 ```
 
 

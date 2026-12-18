@@ -331,6 +331,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**overloaded**](structendstone_1_1overloaded.md)
 ([**endstone**](namespaceendstone.md))
+* [**owner\_less&lt; endstone::WeakReference&lt; T &gt; &gt;**](structstd_1_1owner__less_3_01endstone_1_1WeakReference_3_01T_01_4_01_4.md)
+([**std**](namespacestd.md))
 
 
 ## p

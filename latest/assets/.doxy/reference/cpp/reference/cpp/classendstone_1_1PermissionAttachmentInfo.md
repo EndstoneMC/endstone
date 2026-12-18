@@ -52,9 +52,9 @@ _Holds information on a permission and which_ [_**PermissionAttachment**_](class
 
 | Type | Name |
 | ---: | :--- |
-|   | [**PermissionAttachmentInfo**](#function-permissionattachmentinfo) ([**Permissible**](classendstone_1_1Permissible.md) & permissible, std::string permission, const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment, bool value) <br> |
+|   | [**PermissionAttachmentInfo**](#function-permissionattachmentinfo) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; & permissible, std::string permission, const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; & attachment, bool value) <br> |
 |  [**Nullable**](classendstone_1_1Nullable.md)&lt; [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &gt; | [**getAttachment**](#function-getattachment) () const<br> |
-|  [**Permissible**](classendstone_1_1Permissible.md) & | [**getPermissible**](#function-getpermissible) () const<br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Permissible**](classendstone_1_1Permissible.md) &gt; | [**getPermissible**](#function-getpermissible) () const<br> |
 |  std::string | [**getPermission**](#function-getpermission) () const<br> |
 |  bool | [**getValue**](#function-getvalue) () const<br> |
 
@@ -94,7 +94,7 @@ _Holds information on a permission and which_ [_**PermissionAttachment**_](class
 
 ```C++
 inline endstone::PermissionAttachmentInfo::PermissionAttachmentInfo (
-    Permissible & permissible,
+    const NotNull < Permissible > & permissible,
     std::string permission,
     const Nullable < PermissionAttachment > & attachment,
     bool value
@@ -138,7 +138,7 @@ Attachment
 ### function getPermissible 
 
 ```C++
-inline Permissible & endstone::PermissionAttachmentInfo::getPermissible () const
+inline NotNull < Permissible > endstone::PermissionAttachmentInfo::getPermissible () const
 ```
 
 
@@ -152,6 +152,13 @@ Gets the permissible this is attached to
 
 [**Permissible**](classendstone_1_1Permissible.md) this permission is for 
 
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if the permissible this permission is for no longer exists 
 
 
 
