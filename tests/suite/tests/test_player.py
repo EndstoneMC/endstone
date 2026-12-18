@@ -4,6 +4,7 @@ import numpy
 from endstone_test.bot.login import SKIN_ID, SKIN_PIXEL, SKIN_SIZE
 
 from endstone import GameMode
+from endstone.form import MessageForm
 from endstone.level import Dimension
 from endstone.scoreboard import Criteria
 
@@ -77,3 +78,11 @@ def test_vanilla_score_is_read_back_for_the_player(server, bot):
 
 def test_player_is_in_the_overworld(server, bot):
     assert server.get_player(bot.name).dimension.type == Dimension.Type.OVERWORLD
+
+
+def test_close_form_runs_the_close_callback(server, bot):
+    closed = []
+    player = server.get_player(bot.name)
+    player.send_form(MessageForm(on_close=lambda player: closed.append(player.name)))
+    player.close_form()
+    assert closed == [bot.name]

@@ -17,10 +17,12 @@
 #include <algorithm>
 #include <functional>
 #include <memory>
+#include <ranges>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
+#include <vector>
 
 #include <magic_enum/magic_enum.hpp>
 #include <nlohmann/json.hpp>
@@ -658,6 +660,9 @@ void EndstonePlayer::closeForm()
 {
     if (deferToServerThread([](EndstonePlayer &player) { player.closeForm(); })) {
         return;
+    }
+    for (const auto form_id : forms_ | std::views::keys | std::ranges::to<std::vector>()) {
+        onFormClose(form_id, PlayerFormCloseReason::UserClosed);
     }
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::ClientboundCloseScreen);
     getHandle().sendNetworkPacket(*packet);
