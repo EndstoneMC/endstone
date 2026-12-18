@@ -2621,6 +2621,8 @@ For latest updates join the chat on
             
                 
             
+                
+            
         </ul>
     </nav>
     
@@ -4293,6 +4295,8 @@ For latest updates join the chat on
             
                 
             
+                
+            
         </ul>
     </nav>
     
@@ -5953,6 +5957,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li>Added <code>Server.is_primary_thread</code>, <code>Logger.log</code>, <code>PluginManager.add_permission</code>, <code>ItemMeta.has_conflicting_enchant</code>, <code>MapCanvas.get_base_pixel_color</code>, <code>MapRenderer.is_contextual</code>, <code>BlockType.AIR</code> and <code>ItemType.AIR</code> to Python.</li>
 <li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, a reference to an <code>Object</code> converts to either implicitly, handles of related types convert to each other and compare, and <code>Nullable::value()</code> returns a <code>NotNull</code>.</li>
+<li>Added <code>Dimension::getId()</code> and <code>Dimension.id</code>, the dimension's namespaced identifier, such as <code>"minecraft:overworld"</code>, with constants such as <code>Dimension::Overworld</code>.</li>
 <li>Added a unified <code>Object::as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code> casting API, also on <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code>, where <code>as&lt;T&gt;()</code> on a handle returns a <code>Nullable&lt;T&gt;</code> that shares ownership.</li>
 <li>Added <code>PlayerToggleSneakEvent</code> and <code>PlayerToggleSprintEvent</code>, fired when a player starts or stops sneaking or sprinting, with the new state in <code>is_sneaking</code> and <code>is_sprinting</code> (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/452" title="GitHub Issue: squidfunk/mkdocs-material #452">#452</a>).</li>
 </ul>
@@ -5964,8 +5969,11 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><strong>BREAKING</strong>: <code>BlockPlaceEvent.block</code> is now the placed block, and <code>block_placed_state</code> and <code>block_replaced</code> become <code>block_placed</code> and <code>block_replaced_state</code>.</li>
 <li><strong>BREAKING</strong>: <code>ActorExplodeEvent.block_list</code> and <code>BlockExplodeEvent.block_list</code> are live lists that edit the event in place and can no longer be assigned.</li>
 <li><strong>BREAKING</strong>: <code>PlayerJumpEvent</code> no longer extends <code>PlayerMoveEvent</code>, and its <code>to_location</code> is read-only; code that sets <code>to_location</code> or handles a jump as a <code>PlayerMoveEvent</code> must change.</li>
-<li><strong>BREAKING</strong>: <code>Dimension::Type</code> and <code>Dimension.Type</code> are replaced by the namespaced <code>DimensionId</code>, such as <code>Dimension::Overworld</code>, and <code>Dimension::getType()</code> and <code>Dimension.type</code> by <code>Dimension::getId()</code> and <code>Dimension.id</code>, a string such as <code>"minecraft:overworld"</code> in Python.</li>
 <li><code>Player.close_form()</code> now runs the close callbacks of the forms it closes.</li>
+</ul>
+<h3 id="deprecated">Deprecated<a class="headerlink" href="#deprecated" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Dimension::Type</code>, <code>Dimension::getType()</code>, <code>Dimension.Type</code> and <code>Dimension.type</code> are deprecated and will be removed in 0.13.0; use <code>Dimension::getId()</code> and <code>Dimension.id</code> instead.</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>

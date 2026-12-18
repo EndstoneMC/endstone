@@ -229,7 +229,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="86" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="156" bodyend="159"/>
+        <location file="include/endstone/level/location.h" line="86" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="177" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a5ba25937640328506266b859ef860a64" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -703,7 +703,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="279" column="12" bodyfile="include/endstone/level/dimension.h" bodystart="161" bodyend="170"/>
+        <location file="include/endstone/level/location.h" line="279" column="12" bodyfile="include/endstone/level/dimension.h" bodystart="182" bodyend="191"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a253139f4781dfc8a8ee7c1363d7745a0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -721,7 +721,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="281" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="172" bodyend="180"/>
+        <location file="include/endstone/level/location.h" line="281" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="193" bodyend="201"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1a1c5847e442cdbfcdef7cde89d3a36c89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>
@@ -757,7 +757,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/location.h" line="291" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="182" bodyend="190"/>
+        <location file="include/endstone/level/location.h" line="291" column="14" bodyfile="include/endstone/level/dimension.h" bodystart="203" bodyend="211"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Location_1aa25ef6378594a6a4565558d7859328ed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location &amp;</type>

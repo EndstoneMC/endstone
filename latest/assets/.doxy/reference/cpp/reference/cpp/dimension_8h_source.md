@@ -44,6 +44,13 @@ using DimensionId = Identifier<class Dimension>;
 
 class Dimension {
 public:
+    enum class Type {
+        Overworld = 0,
+        Nether = 1,
+        TheEnd = 2,
+        Custom = 999
+    };
+
     static inline const auto Overworld = DimensionId::minecraft("overworld");
 
     static inline const auto Nether = DimensionId::minecraft("nether");
@@ -53,6 +60,8 @@ public:
     virtual ~Dimension() = default;
 
     [[nodiscard]] virtual std::string getName() const = 0;
+
+    [[nodiscard]] virtual Type getType() const = 0;
 
     [[nodiscard]] virtual DimensionId getId() const = 0;
 

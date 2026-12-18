@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="deprecated" kind="page">
+    <compoundname>deprecated</compoundname>
+    <title>Deprecated List</title>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><variablelist>
+<varlistentry><term>Member <ref refid="classendstone_1_1Dimension_1a9d9baf77525291924f80c682cc3d012c" kindref="member">endstone::Dimension::getType</ref>  () const =0</term></varlistentry>
+<listitem><para><anchor id="deprecated_1_deprecated000002"/>Use <ref refid="classendstone_1_1Dimension_1a3789147f11d07882e8a6d9d2b484838d" kindref="member">getId()</ref> instead. Will be removed in 0.13.0. </para>
+</listitem>
+<varlistentry><term>Member <ref refid="classendstone_1_1Dimension_1a5dbe2e9365112e8c0f883978fae1356b" kindref="member">endstone::Dimension::Type</ref>  </term></varlistentry>
+<listitem><para><anchor id="deprecated_1_deprecated000001"/>Use <ref refid="classendstone_1_1Dimension_1a3789147f11d07882e8a6d9d2b484838d" kindref="member">getId()</ref> instead. Will be removed in 0.13.0. </para>
+</listitem>
+</variablelist>
+</para>
+    </detaileddescription>
+    <location file="deprecated"/>
+  </compounddef>
+</doxygen>

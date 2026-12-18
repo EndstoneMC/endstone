@@ -28,6 +28,11 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 
 
 
+## Public Types
+
+| Type | Name |
+| ---: | :--- |
+| enum  | [**Type**](#enum-type)  <br>_Represents various dimension types._  |
 
 
 
@@ -70,6 +75,7 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the level to which this dimension belongs._  |
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; &gt; | [**getLoadedChunks**](#function-getloadedchunks) () = 0<br>_Gets a list of all loaded Chunks._  |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the name of this dimension._  |
+| virtual [**Type**](classendstone_1_1Dimension.md#enum-type) | [**getType**](#function-gettype) () const = 0<br>_Gets the type of this dimension._  |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; | [**spawnActor**](#function-spawnactor) ([**Location**](classendstone_1_1Location.md) location, std::string type) = 0<br>_Creates an actor at the given_ [_**Location**_](classendstone_1_1Location.md) _._ |
 | virtual  | [**~Dimension**](#function-dimension) () = default<br> |
 
@@ -100,6 +106,37 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 
 
 
+## Public Types Documentation
+
+
+
+
+### enum Type 
+
+_Represents various dimension types._ 
+```C++
+enum endstone::Dimension::Type {
+    Overworld = 0,
+    Nether = 1,
+    TheEnd = 2,
+    Custom = 999
+};
+```
+
+
+
+
+
+**Deprecated**
+
+Use [**getId()**](classendstone_1_1Dimension.md#function-getid) instead. Will be removed in 0.13.0. 
+
+
+
+
+        
+
+<hr>
 ## Public Static Attributes Documentation
 
 
@@ -477,6 +514,40 @@ virtual std::string endstone::Dimension::getName () const = 0
 **Returns:**
 
 Name of this dimension 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getType 
+
+_Gets the type of this dimension._ 
+```C++
+virtual Type endstone::Dimension::getType () const = 0
+```
+
+
+
+
+
+**Deprecated**
+
+Use [**getId()**](classendstone_1_1Dimension.md#function-getid) instead. Will be removed in 0.13.0.
+
+
+
+
+
+
+**Returns:**
+
+[**Type**](classendstone_1_1Dimension.md#enum-type) of this dimension 
 
 
 
