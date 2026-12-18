@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
 - Fixed a block or block state kept by a plugin reading freed memory once its dimension unloaded.
+- Fixed the server crashing on a broadcast after a plugin kept a `Player` past their quit.
 - Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
 - Fixed `Player.scoreboard` returning the main scoreboard during `PlayerQuitEvent` for a player given their own.
 

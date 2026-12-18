@@ -131,6 +131,9 @@ void EndstonePlayer::sendMessage(const Message &message) const
     if (deferToServerThread([message](EndstonePlayer &player) { player.sendMessage(message); })) {
         return;
     }
+    if (!tryGetHandle()) {
+        return;
+    }
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
     auto &pk = static_cast<TextPacket &>(*packet);
     std::visit(
@@ -207,7 +210,11 @@ UUID EndstonePlayer::getUniqueId() const
 
 bool EndstonePlayer::isOp() const
 {
-    return getHandle().getCommandPermissionLevel() > CommandPermissionLevel::Any;
+    const auto *handle = tryGetHandle();
+    if (!handle) {
+        return last_op_status_;
+    }
+    return handle->getCommandPermissionLevel() > CommandPermissionLevel::Any;
 }
 
 void EndstonePlayer::setOp(bool value)
@@ -895,6 +902,7 @@ void EndstonePlayer::initFromConnectionRequest(std::variant<std::reference_wrapp
 void EndstonePlayer::disconnect()
 {
     online_ = false;
+    perm_->clearPermissions();
     server_.removePlayerBoard(*this);
 }
 

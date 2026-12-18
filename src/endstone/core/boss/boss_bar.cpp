@@ -277,12 +277,15 @@ void EndstoneBossBar::resend(Player &player, ActorUniqueID boss_id)
 
 void EndstoneBossBar::send(BossEventUpdateType event_type, Player &player)
 {
-    auto &handle = static_cast<EndstonePlayer &>(player).getHandle();
-    if (!actor_id_.isValid()) {
-        actor_id_ = handle.getLevel().getNewUniqueID();
-        actor_runtime_id_ = handle.getLevel().getNextRuntimeID();
+    auto *handle = static_cast<EndstonePlayer &>(player).tryGetHandle();
+    if (!handle) {
+        return;
     }
-    sendBossEvent(handle, event_type, {actor_id_, actor_runtime_id_, title_, progress_, color_, style_});
+    if (!actor_id_.isValid()) {
+        actor_id_ = handle->getLevel().getNewUniqueID();
+        actor_runtime_id_ = handle->getLevel().getNextRuntimeID();
+    }
+    sendBossEvent(*handle, event_type, {actor_id_, actor_runtime_id_, title_, progress_, color_, style_});
 }
 
 void EndstoneBossBar::broadcast(BossEventUpdateType event_type)

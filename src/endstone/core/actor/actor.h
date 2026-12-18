@@ -234,12 +234,14 @@ public:
 
     Handle &getHandle() const
     {
-        auto *ptr = handle_.tryUnwrap<Handle>(/*include_removed*/ true);
+        auto *ptr = tryGetHandle();
         if (!ptr) {
             throw std::runtime_error("Trying to access an actor that is no longer valid.");
         }
         return *ptr;
     }
+
+    Handle *tryGetHandle() const { return handle_.tryUnwrap<Handle>(/*include_removed*/ true); }
 
 protected:
     EndstoneServer &server_;

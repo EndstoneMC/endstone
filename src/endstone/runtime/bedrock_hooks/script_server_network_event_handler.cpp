@@ -101,13 +101,17 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
     if (e.getMessage() != original_message || e.getPlayer() != original_player) {
         player = &static_cast<endstone::core::EndstonePlayer &>(*e.getPlayer()).getHandle();
         for (const auto &recipient : e.getRecipients()) {
+            auto *recipient_handle = static_cast<endstone::core::EndstonePlayer &>(*recipient).tryGetHandle();
+            if (!recipient_handle) {
+                continue;
+            }
             auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::Text);
             auto &pk = static_cast<TextPacket &>(*packet);
             pk.payload = {
                 .xuid = player->getXuid(),
                 .platform_id = player->getPlatformOnlineId(),
                 .body = TextPacketPayload::AuthorAndMessage{TextPacketType::Chat, player->getName(), e.getMessage()}};
-            static_cast<endstone::core::EndstonePlayer &>(*recipient).getHandle().sendNetworkPacket(*packet);
+            recipient_handle->sendNetworkPacket(*packet);
         }
         server.getLogger().info(message);
         return CANCEL;
