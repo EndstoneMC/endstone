@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed the close callbacks of a player's open forms never running when the player quit.
 - Fixed an event kept by a plugin past its handler reading freed memory.
 - Fixed an `Identifier` built from a temporary string reading freed memory.
 - Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.

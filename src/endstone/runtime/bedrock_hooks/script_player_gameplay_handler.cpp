@@ -91,6 +91,7 @@ bool handleEvent(const PlayerDisconnectEvent &event)
         const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
         if (endstone_player->isOnline()) {
+            endstone_player->closeForm();
             endstone::Message quit_message = endstone::Translatable{
                 endstone::ColorFormat::Yellow + "%multiplayer.player.left", {endstone_player->getName()}};
             auto e = EndstoneEventFactory::call<endstone::PlayerQuitEvent>(endstone_player, quit_message);
