@@ -82,6 +82,7 @@ public:
             {"minecraft:filled_map", &Map},
             {"minecraft:writable_book", &WritableBook},
             {"minecraft:written_book", &Book},
+            {"minecraft:crossbow", &Crossbow},
         };
         if (const auto it = look_up.find(type); it != look_up.end()) {
             return *it->second;
@@ -95,5 +96,6 @@ private:
     static ItemMetaDetails Map;
     static ItemMetaDetails WritableBook;
     static ItemMetaDetails Book;
+    static ItemMetaDetails Crossbow;
 };
 }  // namespace endstone::core

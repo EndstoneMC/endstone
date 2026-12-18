@@ -132,6 +132,12 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def_property("generation", &BookMeta::getGeneration, &BookMeta::setGeneration,
                       "Gets or sets the generation of the book.");
 
+    py::class_<CrossbowMeta, ItemMeta, py::smart_holder>(m, "CrossbowMeta", "Represents the metadata for a crossbow.")
+        .def_property_readonly("has_charged_projectile", &CrossbowMeta::hasChargedProjectile,
+                               "Returns whether the crossbow has a charged projectile.")
+        .def_property("charged_projectile", &CrossbowMeta::getChargedProjectile, &CrossbowMeta::setChargedProjectile,
+                      "Gets or sets the charged projectile. Set to None to clear.");
+
     py::class_<ItemFactory>(m, "ItemFactory")
         .def("get_item_meta", &ItemFactory::getItemMeta, py::arg("type"),
              "This creates a new item meta for the item type.")
