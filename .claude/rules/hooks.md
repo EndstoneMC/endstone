@@ -43,7 +43,7 @@ paths:
 
 ## Inside a detour
 
-- Carry hook context in an entt component (the empty flag components in `src/endstone/core/entity/components/flag_components.h` for one bit) or in the hook file's anonymous namespace beside its only user.
+- Carry hook context in a field of `EndstoneActorComponent`, or of `EndstoneServerPlayerComponent` for player-only state, or in the hook file's anonymous namespace beside its only user. Both are attached with the actor's Endstone wrapper: take the wrapper before reading one with `getComponent`. Name every entt component Endstone defines with the `Endstone` prefix.
 - Build an event after `server.getEndstonePluginManager().isEventRegistered<EventType>()` returns true, and otherwise call the original at once. Place the check before building the event (handle lookups, `Block` allocations, address formatting) and after any work the hook needs regardless (patching an outbound packet, refreshing a cached value). Construct the event on the stack and dispatch it with `server.getPluginManager().callEvent(event)`, `server` being `endstone::core::EndstoneServer::getInstance()`.
 - Fire where Paper fires, after BDS validates and before it mutates, so a cancel prevents the effect. For an interaction, wrap its callback and fire when it runs.
 - Fire once per action the server accepts, on the transition of a held flag. Return the state after BDS's checks from the getters.

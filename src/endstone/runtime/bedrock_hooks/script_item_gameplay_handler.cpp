@@ -16,7 +16,6 @@
 
 #include <iostream>
 
-#include "endstone/core/entity/components/block_place_override_component.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
@@ -47,17 +46,17 @@ bool handleEvent(ItemUseEvent &event)
 // Swaps in the block a BlockPlaceEvent listener set, now that Bedrock has placed its own.
 void handleEvent(const ItemUsedOnEvent &event)
 {
-    using endstone::core::BlockPlaceOverrideComponent;
+    using endstone::core::EndstoneServerPlayerComponent;
     auto *player = WeakEntityRef(event.actor).tryUnwrap<::Player>();
     if (!player) {
         return;
     }
-    const auto *component = player->tryGetComponent<BlockPlaceOverrideComponent>();
-    if (!component) {
+    auto &state = player->getEntity().getComponent<EndstoneServerPlayerComponent>();
+    if (!state.block_place_override) {
         return;
     }
-    const auto [pos, placed, block] = *component;
-    player->addOrRemoveComponent<BlockPlaceOverrideComponent>(false);
+    const auto [pos, placed, block] = *state.block_place_override;
+    state.block_place_override.reset();
     auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
     if (&block_source.getBlock(pos) == placed) {
         block_source.setBlock(pos, *block, BlockType::UPDATE_ALL, nullptr, {});

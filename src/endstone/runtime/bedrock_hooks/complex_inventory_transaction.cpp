@@ -17,7 +17,7 @@
 #include <utility>
 
 #include "bedrock/world/actor/player/player.h"
-#include "endstone/core/entity/components/inventory_transaction_restore_component.h"
+#include "endstone/core/player.h"
 #include "endstone/runtime/hook.h"
 
 namespace {
@@ -42,13 +42,13 @@ void restore(Player &player, int slot, const ItemStack &drop)
 
 InventoryTransactionError ComplexInventoryTransaction::handle(Player &player, bool is_sender_authority) const
 {
-    using endstone::core::InventoryTransactionRestoreComponent;
-    ++player.getEntity().getOrAddComponent<InventoryTransactionRestoreComponent>().depth;
+    using endstone::core::EndstoneServerPlayerComponent;
+    ++player.getEntity().getComponent<EndstoneServerPlayerComponent>().inventory_transaction_depth;
     auto result = ENDSTONE_HOOK_CALL_ORIGINAL(&ComplexInventoryTransaction::handle, this, player, is_sender_authority);
-    auto *state = player.tryGetComponent<InventoryTransactionRestoreComponent>();
-    if (state && --state->depth == 0) {
-        auto restores = std::move(state->pending_restores);
-        player.addOrRemoveComponent<InventoryTransactionRestoreComponent>(false);
+    auto &state = player.getEntity().getComponent<EndstoneServerPlayerComponent>();
+    if (--state.inventory_transaction_depth == 0) {
+        auto restores = std::move(state.inventory_transaction_pending_restores);
+        state.inventory_transaction_pending_restores.clear();
         if (result == InventoryTransactionError::NoError) {
             for (const auto &[slot, drop] : restores) {
                 restore(player, slot, drop);

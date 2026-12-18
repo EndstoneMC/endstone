@@ -15,7 +15,7 @@
 #include "bedrock/world/inventory/transaction/inventory_transaction.h"
 
 #include "bedrock/world/actor/player/player.h"
-#include "endstone/core/entity/components/inventory_transaction_restore_component.h"
+#include "endstone/core/player.h"
 #include "endstone/runtime/hook.h"
 
 /*
@@ -49,8 +49,8 @@ InventoryTransactionError InventoryTransaction::executeWorldInteraction(void *, 
         if (!player.drop(drop, randomly)) {
             const auto slot = player.getSelectedItemSlot();
             player.getEntity()
-                .getOrAddComponent<endstone::core::InventoryTransactionRestoreComponent>()
-                .pending_restores.emplace_back(slot, drop);
+                .getComponent<endstone::core::EndstoneServerPlayerComponent>()
+                .inventory_transaction_pending_restores.emplace_back(slot, drop);
         }
         result = InventoryTransactionError::NoError;
     }

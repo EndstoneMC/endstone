@@ -39,6 +39,7 @@ class EndstoneActor;
 
 struct EndstoneActorComponent {
     std::shared_ptr<Actor> actor;
+    bool internal_remove = false;
 };
 
 class ActorPermissibleBase {

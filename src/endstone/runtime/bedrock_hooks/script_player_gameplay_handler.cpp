@@ -26,7 +26,6 @@
 #include "endstone/color_format.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/damage/damage_source.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/json.h"
@@ -90,7 +89,9 @@ bool handleEvent(const PlayerDisconnectEvent &event)
         const auto &server = endstone::core::EndstoneServer::getInstance();
         const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
         endstone_player->disconnect();
-        if (player->hasComponent<endstone::core::InternalLoginCancelledFlagComponent>()) {
+        if (player->getEntity()
+                .getComponent<endstone::core::EndstoneServerPlayerComponent>()
+                .internal_login_cancelled) {
             return true;
         }
 

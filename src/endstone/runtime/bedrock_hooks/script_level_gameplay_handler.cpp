@@ -18,7 +18,6 @@
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/events/level_events.h"
 #include "endstone/core/actor/actor.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/server.h"
 #include "endstone/event/actor/actor_spawn_event.h"
 #include "endstone/event/weather/thunder_change_event.h"
@@ -33,7 +32,7 @@ bool handleEvent(const LevelAddedActorEvent &event)
         endstone::ActorSpawnEvent e{actor->getEndstoneActor()};
         server.getPluginManager().callEvent(e);
         if (e.isCancelled()) {
-            actor->addOrRemoveComponent<endstone::core::InternalRemoveFlagComponent>(true);
+            actor->getEntity().getComponent<endstone::core::EndstoneActorComponent>().internal_remove = true;
             actor->despawn();
         }
     }

@@ -27,7 +27,6 @@
 #include "bedrock/network/packet/disconnect_packet.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/shared_constants.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/player.h"
 #include "endstone/core/proxy/endgate.h"
 #include "endstone/core/server.h"
@@ -44,12 +43,14 @@ void ServerNetworkHandler::disconnectClientWithMessage(const NetworkIdentifier &
     const auto &server = endstone::core::EndstoneServer::getInstance();
     auto disconnect_message = message;
     if (auto *player = getServerPlayer(id, sub_id)) {
-        if (player->hasComponent<endstone::core::InternalDisconnectFlagComponent>()) {
-            player->addOrRemoveComponent<endstone::core::InternalDisconnectFlagComponent>(false);
+        const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
+        if (auto &state = player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>();
+            state.internal_disconnect) {
+            state.internal_disconnect = false;
         }
         else {
             auto kick_message = getI18n().get(message, nullptr);
-            endstone::PlayerKickEvent e{player->getEndstoneActor<endstone::core::EndstonePlayer>(), kick_message};
+            endstone::PlayerKickEvent e{endstone_player, kick_message};
             server.getPluginManager().callEvent(e);
             if (e.isCancelled()) {
                 return;
@@ -88,7 +89,9 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
     endstone::PlayerLoginEvent e{endstone_player};
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {
-        server_player.addOrRemoveComponent<endstone::core::InternalLoginCancelledFlagComponent>(true);
+        server_player.getEntity()
+            .getComponent<endstone::core::EndstoneServerPlayerComponent>()
+            .internal_login_cancelled = true;
         const auto identifier = server_player.getPersistentComponent<UserEntityIdentifierComponent>();
         disconnect(identifier->getNetworkId(), identifier->getSubClientId(), e.getKickMessage());
     }
@@ -150,10 +153,8 @@ ServerPlayer *ServerNetworkHandler::getServerPlayer(const NetworkIdentifier &id,
 void ServerNetworkHandler::disconnect(NetworkIdentifier const &network_id, SubClientId sub_client_id,
                                       std::string const &reason)
 {
-    // Add InternalDisconnectFlagComponent to indicate this is an intended disconnect by us internally
-    // to avoid calling PlayerKickEvent
     if (auto *player = getServerPlayer(network_id, sub_client_id)) {
-        player->addOrRemoveComponent<endstone::core::InternalDisconnectFlagComponent>(true);
+        player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_disconnect = true;
     }
     disconnectClientWithMessage(network_id, sub_client_id, Connection::DisconnectFailReason::NoReason, reason,
                                 std::nullopt);

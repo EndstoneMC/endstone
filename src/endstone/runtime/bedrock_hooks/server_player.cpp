@@ -18,7 +18,6 @@
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "bedrock/world/level/portal_forcer.h"
 #include "endstone/core/actor/actor.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/level/dimension.h"
 #include "endstone/core/level/location.h"
 #include "endstone/core/player.h"
@@ -66,7 +65,7 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     const Vec3 target{to.getX(), to.getY(), to.getZ()};
     if (!finds_exit_portal) {
         if (target_id == request.from_dimension_id) {
-            addOrRemoveComponent<endstone::core::InternalTeleportFlagComponent>(true);
+            getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
         }
         player->teleport(to);
         return;
@@ -100,7 +99,7 @@ void ServerPlayer::changeDimension(DimensionType to_id)
     transition.portal_entrance_position = entrance;
     transition.portal_entrance_dimension = target_id;
     if (target_id == request.from_dimension_id) {
-        addOrRemoveComponent<endstone::core::InternalTeleportFlagComponent>(true);
+        getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
         teleportTo(entrance, true, 3, 1, false);
         return;
     }

@@ -44,6 +44,18 @@ public:
     }
 
     template <typename Component>
+    const Component &getComponent() const
+    {
+        return entt_registry_.get<Component>(entity_);
+    }
+
+    template <typename Component>
+    Component &getComponent()
+    {
+        return entt_registry_.get<Component>(entity_);
+    }
+
+    template <typename Component>
     const Component *tryGetComponent() const
     {
         return entt_registry_.try_get<Component>(entity_);

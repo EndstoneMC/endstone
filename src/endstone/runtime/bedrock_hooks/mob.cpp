@@ -22,7 +22,6 @@
 #include "endstone/actor/mob.h"
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/damage/damage_source.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/server.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_knockback_event.h"

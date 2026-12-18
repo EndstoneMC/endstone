@@ -40,7 +40,6 @@
 #include "endstone/block/block.h"
 #include "endstone/color_format.h"
 #include "endstone/core/boss/boss_bar.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/core/skin.h"
@@ -261,7 +260,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         PlayerJumpEvent e{endstone_player, from, to};
         plugin_manager.callEvent(e);
         if (e.isCancelled()) {
-            player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
+            player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
             auto destination = e.getFrom();
             destination.setDimension(endstone_player->getDimension());
             endstone_player->teleport(destination);
@@ -275,7 +274,8 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         plugin_manager.callEvent(e);
         if (e.isCancelled() || !e.getTo().isDimensionLoaded()) {
             if (delta_angle.lengthSquared() > 0.0F) {
-                player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
+                player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport =
+                    true;
                 endstone_player->teleport(from);
             }
             else {
@@ -293,7 +293,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
             return;
         }
         if (to != e.getTo()) {
-            player->addOrRemoveComponent<InternalTeleportFlagComponent>(true);
+            player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().internal_teleport = true;
             endstone_player->teleport(e.getTo());
             return;
         }

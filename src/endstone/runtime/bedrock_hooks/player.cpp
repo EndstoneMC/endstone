@@ -21,7 +21,6 @@
 #include "bedrock/world/level/block/bed_block.h"
 #include "endstone/core/actor/item.h"
 #include "endstone/core/block/block.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
@@ -35,17 +34,18 @@
 
 void Player::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int entity_type, bool keep_velocity)
 {
+    const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
     // Do not call PlayerTeleportEvent if EndstonePlayer::teleport was called internally
     // - (for example, when PlayerMoveEvent is cancelled).
-    if (hasComponent<endstone::core::InternalTeleportFlagComponent>()) {
-        addOrRemoveComponent<endstone::core::InternalTeleportFlagComponent>(false);
+    if (auto &state = getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>();
+        state.internal_teleport) {
+        state.internal_teleport = false;
         ENDSTONE_HOOK_CALL_ORIGINAL(&Player::teleportTo, this, pos, should_stop_riding, cause, entity_type,
                                     keep_velocity);
         return;
     }
 
     const auto &server = endstone::core::EndstoneServer::getInstance();
-    const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
     const endstone::Location to{player->getDimension(), pos.x, pos.y, pos.z, getRotation().x, getRotation().y};
     endstone::PlayerTeleportEvent e{player, player->getLocation(), to};
     server.getPluginManager().callEvent(e);

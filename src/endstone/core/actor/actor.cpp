@@ -43,6 +43,7 @@ std::shared_ptr<endstone::Actor> Actor::getEndstoneActor0() const
     auto &server = endstone::core::EndstoneServer::getInstance();
     if (auto *player = Player::tryGetFromEntity(self->entity_context_); player) {
         component.actor = std::make_shared<endstone::core::EndstonePlayer>(server, *player);
+        entity_context_.getOrAddComponent<endstone::core::EndstoneServerPlayerComponent>();
         component.actor->recalculatePermissions();
     }
     else if (auto *mob = Mob::tryGetFromEntity(self->entity_context_); mob) {

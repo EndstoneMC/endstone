@@ -16,15 +16,20 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <variant>
+#include <vector>
 
 #include <nlohmann/json.hpp>
 
 #include "bedrock/network/connection_request.h"
 #include "bedrock/network/sub_client_connection_request.h"
 #include "bedrock/world/events/player_events.h"
+#include "bedrock/world/item/item_stack.h"
+#include "bedrock/world/level/block_pos.h"
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/inventory/player_inventory.h"
 #include "endstone/core/util/uuid.h"
@@ -32,11 +37,27 @@
 #include "endstone/util/pointers.h"
 #include "permissions/permissible_base.h"
 
+class Block;
 class Packet;
 class Player;
 class ServerNetworkHandler;
 
 namespace endstone::core {
+
+struct EndstoneServerPlayerComponent {
+    struct BlockPlaceOverride {
+        BlockPos pos;
+        const ::Block *placed;
+        const ::Block *block;
+    };
+
+    bool internal_teleport = false;
+    bool internal_disconnect = false;
+    bool internal_login_cancelled = false;
+    int inventory_transaction_depth = 0;
+    std::vector<std::pair<int, ItemStack>> inventory_transaction_pending_restores;
+    std::optional<BlockPlaceOverride> block_place_override;
+};
 
 class EndstonePlayer : public EndstoneMobBase<Player, ::Player> {
 public:

@@ -15,9 +15,9 @@
 #include "bedrock/scripting/event_handlers/script_actor_gameplay_handler.h"
 
 #include "bedrock/world/actor/actor.h"
+#include "endstone/core/actor/actor.h"
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/damage/damage_source.h"
-#include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/server.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_death_event.h"
@@ -44,13 +44,15 @@ bool handleEvent(const ActorRemovedEvent &event)
             return true;
         }
 
-        if (actor->hasComponent<endstone::core::InternalRemoveFlagComponent>()) {
+        const auto endstone_actor = actor->getEndstoneActor();
+        if (auto &state = actor->getEntity().getComponent<endstone::core::EndstoneActorComponent>();
+            state.internal_remove) {
             // Don't call if the entity is removed before it is even spawned (when the spawn event is cancelled)
-            actor->addOrRemoveComponent<endstone::core::InternalRemoveFlagComponent>(false);
+            state.internal_remove = false;
             return true;
         }
 
-        endstone::ActorRemoveEvent e{actor->getEndstoneActor()};
+        endstone::ActorRemoveEvent e{endstone_actor};
         endstone::core::EndstoneServer::getInstance().getPluginManager().callEvent(e);
     }
     return true;
