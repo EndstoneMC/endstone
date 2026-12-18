@@ -3026,7 +3026,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-asplayer"><strong>asPlayer</strong></a> () override const<br><em>Gets a</em> <a href="../classendstone_1_1CommandSender/"><em><strong>CommandSender</strong></em></a> <em>as</em><a href="../classendstone_1_1Player/"><em><strong>Player</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::unordered_set&lt; <a href="../classendstone_1_1PermissionAttachmentInfo/"><strong>PermissionAttachmentInfo</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::unordered_set&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1PermissionAttachmentInfo/"><strong>PermissionAttachmentInfo</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#function-geteffectivepermissions"><strong>getEffectivePermissions</strong></a> () override const<br><em>Gets a set containing all the permissions currently in effect by this object.</em></td>
 </tr>
 <tr>
@@ -3154,7 +3154,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="../classendstone_1_1Permissible/#function-ascommandsender"><strong>asCommandSender</strong></a> () const = 0<br><em>Casts a</em> <a href="../classendstone_1_1Permissible/"><em><strong>Permissible</strong></em></a> <em>as</em><a href="../classendstone_1_1CommandSender/"><em><strong>CommandSender</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::unordered_set&lt; <a href="../classendstone_1_1PermissionAttachmentInfo/"><strong>PermissionAttachmentInfo</strong></a> * &gt;</td>
+<td style="text-align: right;">virtual std::unordered_set&lt; NotNull&lt; <a href="../classendstone_1_1PermissionAttachmentInfo/"><strong>PermissionAttachmentInfo</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Permissible/#function-geteffectivepermissions"><strong>getEffectivePermissions</strong></a> () const = 0<br><em>Gets a set containing all the permissions currently in effect by this object.</em></td>
 </tr>
 <tr>
@@ -3302,7 +3302,7 @@ For latest updates join the chat on
 
 <h3 id="function-geteffectivepermissions">function getEffectivePermissions<a class="headerlink" href="#function-geteffectivepermissions" title="Permanent link">&para;</a></h3>
 <p><em>Gets a set containing all the permissions currently in effect by this object.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PermissionAttachmentInfo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">CommandSenderWrapper</span><span class="o">::</span><span class="n">getEffectivePermissions</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">PermissionAttachmentInfo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">CommandSenderWrapper</span><span class="o">::</span><span class="n">getEffectivePermissions</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div></p>
 <p><strong>Returns:</strong></p>
 <p>Set of currently effective permissions </p>

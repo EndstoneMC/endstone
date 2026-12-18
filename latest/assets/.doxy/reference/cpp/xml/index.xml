@@ -582,7 +582,7 @@
     <member refid="classendstone_1_1CommandSenderWrapper_1a41da81dd6d6586549813e94212a0dfb5" kind="function"><name>addAttachment</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a39eb753513fc2ccb27c17ef36c206974" kind="function"><name>removeAttachment</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a02337d177f390cee414977a16b3e07bd" kind="function"><name>recalculatePermissions</name></member>
-    <member refid="classendstone_1_1CommandSenderWrapper_1aeeb41c929000b7f74f64d289d509edba" kind="function"><name>getEffectivePermissions</name></member>
+    <member refid="classendstone_1_1CommandSenderWrapper_1a893d19787c52ca9ab9ae43663c158d2e" kind="function"><name>getEffectivePermissions</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a1ad4a226bbf1e73d89839d743585b678" kind="function"><name>asConsole</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a6bcf6c6209c022c36c8d7d923a55f8f2" kind="function"><name>asBlock</name></member>
     <member refid="classendstone_1_1CommandSenderWrapper_1a44729e5299e551a8058e457a60c64900" kind="function"><name>asActor</name></member>
@@ -1577,7 +1577,7 @@
     <member refid="classendstone_1_1Permissible_1a6ce9d01057a83805d6f3ce2de9b2e62e" kind="function"><name>addAttachment</name></member>
     <member refid="classendstone_1_1Permissible_1ae37664b7432df0193daa60c88e9a16eb" kind="function"><name>removeAttachment</name></member>
     <member refid="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" kind="function"><name>recalculatePermissions</name></member>
-    <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" kind="function"><name>getEffectivePermissions</name></member>
+    <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" kind="function"><name>getEffectivePermissions</name></member>
     <member refid="classendstone_1_1Permissible_1a49323c37f310044720678e27513b44dc" kind="function"><name>asCommandSender</name></member>
   </compound>
   <compound refid="classendstone_1_1Permission" kind="class"><name>endstone::Permission</name>

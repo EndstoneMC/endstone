@@ -64,7 +64,7 @@ public:
 
     virtual void recalculatePermissions() = 0;
 
-    [[nodiscard]] virtual std::unordered_set<PermissionAttachmentInfo *> getEffectivePermissions() const = 0;
+    [[nodiscard]] virtual std::unordered_set<NotNull<PermissionAttachmentInfo>> getEffectivePermissions() const = 0;
 
     [[nodiscard]] virtual CommandSender *asCommandSender() const = 0;
 };

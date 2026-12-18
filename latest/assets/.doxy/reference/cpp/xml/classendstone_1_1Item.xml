@@ -286,7 +286,7 @@
       <member refid="classendstone_1_1Actor_1acbd7afe34e58507083765ae5d27ff9c0" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>asMob</name></member>
       <member refid="classendstone_1_1CommandSender_1a13a510a2f1e21138d8dfa9f9c898e136" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>asPlayer</name></member>
       <member refid="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>getDimension</name></member>
-      <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>getEffectivePermissions</name></member>
+      <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1Actor_1a78059bed5b1a6b23bfb2be9ac6ae81a3" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>getId</name></member>
       <member refid="classendstone_1_1Item_1aecc6e7de84c65dbe99809fc47c1284e6" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>getItemStack</name></member>
       <member refid="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" prot="public" virt="pure-virtual"><scope>endstone::Item</scope><name>getLevel</name></member>

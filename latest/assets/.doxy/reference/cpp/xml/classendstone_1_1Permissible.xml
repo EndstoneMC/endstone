@@ -328,13 +328,13 @@
         </inbodydescription>
         <location file="include/endstone/permissions/permissible.h" line="115" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::unordered_set&lt; <ref refid="classendstone_1_1PermissionAttachmentInfo" kindref="compound">PermissionAttachmentInfo</ref> * &gt;</type>
-        <definition>virtual std::unordered_set&lt; PermissionAttachmentInfo * &gt; endstone::Permissible::getEffectivePermissions</definition>
+      <memberdef kind="function" id="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::unordered_set&lt; NotNull&lt; <ref refid="classendstone_1_1PermissionAttachmentInfo" kindref="compound">PermissionAttachmentInfo</ref> &gt; &gt;</type>
+        <definition>virtual std::unordered_set&lt; NotNull&lt; PermissionAttachmentInfo &gt; &gt; endstone::Permissible::getEffectivePermissions</definition>
         <argsstring>() const =0</argsstring>
         <name>getEffectivePermissions</name>
         <qualifiedname>endstone::Permissible::getEffectivePermissions</qualifiedname>
-        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1aeeb41c929000b7f74f64d289d509edba">getEffectivePermissions</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a893d19787c52ca9ab9ae43663c158d2e">getEffectivePermissions</reimplementedby>
         <briefdescription>
 <para>Gets a set containing all the permissions currently in effect by this object. </para>
         </briefdescription>
@@ -459,7 +459,7 @@
       <member refid="classendstone_1_1Permissible_1aa11722d67725b024ff499e1beb14d5b3" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1Permissible_1a6ce9d01057a83805d6f3ce2de9b2e62e" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1Permissible_1a49323c37f310044720678e27513b44dc" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>asCommandSender</name></member>
-      <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getEffectivePermissions</name></member>
+      <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1Permissible_1a6d78baa46215c951dc25cb5e55af085c" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>getPermissionLevel</name></member>
       <member refid="classendstone_1_1Permissible_1ade03215666f81be410f2b058fa2c158b" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>hasPermission</name></member>
       <member refid="classendstone_1_1Permissible_1af0f63d64c914da1e0d3b29a5083c423d" prot="public" virt="pure-virtual"><scope>endstone::Permissible</scope><name>hasPermission</name></member>
