@@ -28,7 +28,7 @@
     <member refid="classendstone_1_1Actor_1a7cfff436cf3ddabdb1f28f744234f218" kind="function"><name>isOnGround</name></member>
     <member refid="classendstone_1_1Actor_1a07d1ec2bc5458fbd0c4d60711e4ddcd1" kind="function"><name>isInWater</name></member>
     <member refid="classendstone_1_1Actor_1a876f9f220c4628b15556f2b50b103928" kind="function"><name>isInLava</name></member>
-    <member refid="classendstone_1_1Actor_1aff1ed8218696acc7009bf7ce5a5069a2" kind="function"><name>getLevel</name></member>
+    <member refid="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" kind="function"><name>getLevel</name></member>
     <member refid="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" kind="function"><name>getDimension</name></member>
     <member refid="classendstone_1_1Actor_1a857512cc626e30cb57d03cacae88dd9f" kind="function"><name>setRotation</name></member>
     <member refid="classendstone_1_1Actor_1aecfec6af43ddcb9ab2dfa1d23e2b0b82" kind="function"><name>teleport</name></member>
@@ -407,7 +407,7 @@
     <member refid="classendstone_1_1Chunk_1ac9753b865a92b8ce919a9a71d82b61d7" kind="function"><name>~Chunk</name></member>
     <member refid="classendstone_1_1Chunk_1a8f8d55f6c6a9a27772da990c6aa533b1" kind="function"><name>getX</name></member>
     <member refid="classendstone_1_1Chunk_1aa41c6ad331470b359dc503a9542f6637" kind="function"><name>getZ</name></member>
-    <member refid="classendstone_1_1Chunk_1ad6b110bcd41022ffbf923d732debbb93" kind="function"><name>getLevel</name></member>
+    <member refid="classendstone_1_1Chunk_1a6b4f680fb0850f68b3f1346c2385a87a" kind="function"><name>getLevel</name></member>
     <member refid="classendstone_1_1Chunk_1aadc09bebf53d22748a3f49252e6a3487" kind="function"><name>getDimension</name></member>
   </compound>
   <compound refid="classendstone_1_1ChunkEvent" kind="class"><name>endstone::ChunkEvent</name>
@@ -658,7 +658,7 @@
     <member refid="classendstone_1_1Dimension_1a24406b7020898c1be0ce62e57ffce62d" kind="function"><name>~Dimension</name></member>
     <member refid="classendstone_1_1Dimension_1a3cd59f6145706ead47d173255a10a39d" kind="function"><name>getName</name></member>
     <member refid="classendstone_1_1Dimension_1a9d9baf77525291924f80c682cc3d012c" kind="function"><name>getType</name></member>
-    <member refid="classendstone_1_1Dimension_1a541fd7f166a3d746dde92b57e4843f6a" kind="function"><name>getLevel</name></member>
+    <member refid="classendstone_1_1Dimension_1a90e7eedd293faaad2a8258cfe098c736" kind="function"><name>getLevel</name></member>
     <member refid="classendstone_1_1Dimension_1a9a60248ada9c48f83f80a321117df649" kind="function"><name>getBlockAt</name></member>
     <member refid="classendstone_1_1Dimension_1af49fd1baeaf70f37fa4e7e6ec99c27e3" kind="function"><name>getBlockAt</name></member>
     <member refid="classendstone_1_1Dimension_1a444efcebbf833e779384449f781a10c6" kind="function"><name>getHighestBlockYAt</name></member>
@@ -1190,9 +1190,9 @@
     <member refid="classendstone_1_1Level_1a353a8752c7825d35373287ede5e4019a" kind="function"><name>getSeed</name></member>
   </compound>
   <compound refid="classendstone_1_1LevelEvent" kind="class"><name>endstone::LevelEvent</name>
-    <member refid="classendstone_1_1LevelEvent_1ab3a3f5c2858709f045ea2195567b7892" kind="variable"><name>level_</name></member>
-    <member refid="classendstone_1_1LevelEvent_1a75f2817cfb11480dedbf70c1d3ddc162" kind="function"><name>LevelEvent</name></member>
-    <member refid="classendstone_1_1LevelEvent_1ac3be77ffb5a5416fe0c6b138ac01a709" kind="function"><name>getLevel</name></member>
+    <member refid="classendstone_1_1LevelEvent_1a329076649228da5470f978931dacf2e7" kind="variable"><name>level_</name></member>
+    <member refid="classendstone_1_1LevelEvent_1a7d3ddf54ce5a2babcbb9eca8484e5d55" kind="function"><name>LevelEvent</name></member>
+    <member refid="classendstone_1_1LevelEvent_1af737364dca0f6e4c9cea78364626860d" kind="function"><name>getLevel</name></member>
   </compound>
   <compound refid="classendstone_1_1ListTag" kind="class"><name>endstone::ListTag</name>
     <member refid="classendstone_1_1ListTag_1a74f3034e0b1eee2fc7b34bf78e93cbba" kind="typedef"><name>value_type</name></member>
@@ -2426,7 +2426,7 @@
   <compound refid="classendstone_1_1ThunderChangeEvent" kind="class"><name>endstone::ThunderChangeEvent</name>
     <member refid="classendstone_1_1ThunderChangeEvent_1aaaba13b478e077148ec46fda6a9e50ee" kind="variable"><name>to_</name></member>
     <member refid="classendstone_1_1ThunderChangeEvent_1adfd71a1b139dfe7494a9c9bf35d65d33" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1ThunderChangeEvent_1a45cd6ad4d14162e864c3307bf02299c6" kind="function"><name>ThunderChangeEvent</name></member>
+    <member refid="classendstone_1_1ThunderChangeEvent_1af99977ffee208bb4c13373814c532e61" kind="function"><name>ThunderChangeEvent</name></member>
     <member refid="classendstone_1_1ThunderChangeEvent_1a1f20d7ce8209c6817797bca7b2e1db5c" kind="function"><name>~ThunderChangeEvent</name></member>
     <member refid="classendstone_1_1ThunderChangeEvent_1ae3e78b8cabe8c813b36f186c3573c476" kind="function"><name>toThunderState</name></member>
   </compound>
@@ -2565,15 +2565,15 @@
   <compound refid="classendstone_1_1WeatherChangeEvent" kind="class"><name>endstone::WeatherChangeEvent</name>
     <member refid="classendstone_1_1WeatherChangeEvent_1a2bde9420885bad855573e4557f771a8d" kind="variable"><name>to_</name></member>
     <member refid="classendstone_1_1WeatherChangeEvent_1a247413fd1f2105fc8ef62d3fffae4f76" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1WeatherChangeEvent_1a70879686a9719e31e6bf74e78652f192" kind="function"><name>WeatherChangeEvent</name></member>
+    <member refid="classendstone_1_1WeatherChangeEvent_1a28b8717a3124e31bfd0a9f4ca8e82ba0" kind="function"><name>WeatherChangeEvent</name></member>
     <member refid="classendstone_1_1WeatherChangeEvent_1a2654b155b5ca461dd93f90348142c3f3" kind="function"><name>~WeatherChangeEvent</name></member>
     <member refid="classendstone_1_1WeatherChangeEvent_1a6f1a7f2b0be3478b85737c52f35da02e" kind="function"><name>toWeatherState</name></member>
   </compound>
   <compound refid="classendstone_1_1WeatherEvent" kind="class"><name>endstone::WeatherEvent</name>
-    <member refid="classendstone_1_1WeatherEvent_1adb82c6d960c79dfe381ef94b8ef07b85" kind="variable"><name>level_</name></member>
-    <member refid="classendstone_1_1WeatherEvent_1a5016b66f28a6173b04490eedc800c809" kind="function"><name>WeatherEvent</name></member>
+    <member refid="classendstone_1_1WeatherEvent_1a4d7e06548a939f24a32acacfb303d794" kind="variable"><name>level_</name></member>
+    <member refid="classendstone_1_1WeatherEvent_1ad41d52fdf1692a3f9843e924b3c19dcf" kind="function"><name>WeatherEvent</name></member>
     <member refid="classendstone_1_1WeatherEvent_1a2fd933d4e6cb075fcfaeccf58344b742" kind="function"><name>~WeatherEvent</name></member>
-    <member refid="classendstone_1_1WeatherEvent_1a41c387efbe3a36881832bddf69b90691" kind="function"><name>getLevel</name></member>
+    <member refid="classendstone_1_1WeatherEvent_1a27a838f3b79f2c1717400818551f8a1b" kind="function"><name>getLevel</name></member>
   </compound>
   <compound refid="classendstone_1_1WritableBookMeta" kind="class"><name>endstone::WritableBookMeta</name>
     <member refid="classendstone_1_1WritableBookMeta_1a778ade876436bcd7dc30d4d2a44729bf" kind="function"><name>hasPages</name></member>

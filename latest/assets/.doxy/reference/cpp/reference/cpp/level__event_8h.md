@@ -12,6 +12,7 @@
 
 * `#include "endstone/event/event.h"`
 * `#include "endstone/level/level.h"`
+* `#include "endstone/util/pointers.h"`
 
 
 

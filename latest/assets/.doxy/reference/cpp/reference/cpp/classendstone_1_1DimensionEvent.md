@@ -104,8 +104,8 @@ See [endstone::LevelEvent](classendstone_1_1LevelEvent.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**LevelEvent**](classendstone_1_1LevelEvent.md#function-levelevent) ([**Level**](classendstone_1_1Level.md) & level) <br> |
-|  [**Level**](classendstone_1_1Level.md) & | [**getLevel**](classendstone_1_1LevelEvent.md#function-getlevel) () const<br> |
+|   | [**LevelEvent**](classendstone_1_1LevelEvent.md#function-levelevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & level) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & | [**getLevel**](classendstone_1_1LevelEvent.md#function-getlevel) () const<br> |
 
 
 ## Public Functions inherited from endstone::Event

@@ -26,18 +26,19 @@
 
 #include "endstone/event/event.h"
 #include "endstone/level/level.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class WeatherEvent : public Event {
 public:
-    explicit WeatherEvent(Level &level) : level_(level) {};
+    explicit WeatherEvent(const NotNull<Level> &level) : level_(level) {};
     ~WeatherEvent() override = default;
 
-    [[nodiscard]] Level &getLevel() const { return level_; }
+    [[nodiscard]] const NotNull<Level> &getLevel() const { return level_; }
 
 private:
-    Level &level_;
+    NotNull<Level> level_;
 };
 
 }  // namespace endstone

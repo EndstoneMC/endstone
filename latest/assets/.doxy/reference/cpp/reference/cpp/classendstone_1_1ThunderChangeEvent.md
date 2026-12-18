@@ -94,7 +94,7 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (ThunderChangeEvent) <br> |
-|   | [**ThunderChangeEvent**](#function-thunderchangeevent) ([**Level**](classendstone_1_1Level.md) & level, bool to) <br> |
+|   | [**ThunderChangeEvent**](#function-thunderchangeevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & level, bool to) <br> |
 |  bool | [**toThunderState**](#function-tothunderstate) () const<br> |
 |   | [**~ThunderChangeEvent**](#function-thunderchangeevent) () override<br> |
 
@@ -224,7 +224,7 @@ endstone::ThunderChangeEvent::ENDSTONE_EVENT (
 
 ```C++
 inline endstone::ThunderChangeEvent::ThunderChangeEvent (
-    Level & level,
+    const NotNull < Level > & level,
     bool to
 ) 
 ```

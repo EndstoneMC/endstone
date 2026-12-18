@@ -94,7 +94,7 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (WeatherChangeEvent) <br> |
-|   | [**WeatherChangeEvent**](#function-weatherchangeevent) ([**Level**](classendstone_1_1Level.md) & level, const bool to) <br> |
+|   | [**WeatherChangeEvent**](#function-weatherchangeevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & level, const bool to) <br> |
 |  bool | [**toWeatherState**](#function-toweatherstate) () const<br> |
 |   | [**~WeatherChangeEvent**](#function-weatherchangeevent) () override<br> |
 
@@ -224,7 +224,7 @@ endstone::WeatherChangeEvent::ENDSTONE_EVENT (
 
 ```C++
 inline endstone::WeatherChangeEvent::WeatherChangeEvent (
-    Level & level,
+    const NotNull < Level > & level,
     const bool to
 ) 
 ```

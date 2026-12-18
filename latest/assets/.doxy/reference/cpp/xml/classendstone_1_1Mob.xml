@@ -219,7 +219,7 @@
       <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1Mob_1a082c0e3f266fc07386b6892b8af08b5f" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getHealth</name></member>
       <member refid="classendstone_1_1Actor_1a78059bed5b1a6b23bfb2be9ac6ae81a3" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getId</name></member>
-      <member refid="classendstone_1_1Actor_1aff1ed8218696acc7009bf7ce5a5069a2" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getLevel</name></member>
+      <member refid="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getLevel</name></member>
       <member refid="classendstone_1_1Actor_1a32d24d587443d4107786096fda5322fb" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getLocation</name></member>
       <member refid="classendstone_1_1Mob_1a4efbe682a6adc265c113e1ef77b752fb" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getMaxHealth</name></member>
       <member refid="classendstone_1_1CommandSender_1acf20807a70561a571e20d4ee3791d69e" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getName</name></member>

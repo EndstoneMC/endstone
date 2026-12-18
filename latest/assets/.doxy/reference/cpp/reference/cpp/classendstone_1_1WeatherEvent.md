@@ -74,8 +74,8 @@ Inherited by the following classes: [endstone::Cancellable](classendstone_1_1Can
 
 | Type | Name |
 | ---: | :--- |
-|   | [**WeatherEvent**](#function-weatherevent) ([**Level**](classendstone_1_1Level.md) & level) <br> |
-|  [**Level**](classendstone_1_1Level.md) & | [**getLevel**](#function-getlevel) () const<br> |
+|   | [**WeatherEvent**](#function-weatherevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & level) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & | [**getLevel**](#function-getlevel) () const<br> |
 |   | [**~WeatherEvent**](#function-weatherevent) () override<br> |
 
 
@@ -156,7 +156,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::WeatherEvent::WeatherEvent (
-    Level & level
+    const NotNull < Level > & level
 ) 
 ```
 
@@ -170,7 +170,7 @@ inline explicit endstone::WeatherEvent::WeatherEvent (
 ### function getLevel 
 
 ```C++
-inline Level & endstone::WeatherEvent::getLevel () const
+inline const NotNull < Level > & endstone::WeatherEvent::getLevel () const
 ```
 
 

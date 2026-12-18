@@ -53,7 +53,7 @@ _Represents a chunk of blocks._
 | Type | Name |
 | ---: | :--- |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const = 0<br>_Gets the dimension containing this chunk._  |
-| virtual [**Level**](classendstone_1_1Level.md) & | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the level containing this chunk._  |
+| virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the level containing this chunk._  |
 | virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the X-coordinate of this chunk._  |
 | virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the Z-coordinate of this chunk._  |
 | virtual  | [**~Chunk**](#function-chunk) () = default<br> |
@@ -119,7 +119,7 @@ Parent [**Dimension**](classendstone_1_1Dimension.md)
 
 _Gets the level containing this chunk._ 
 ```C++
-virtual Level & endstone::Chunk::getLevel () const = 0
+virtual NotNull < Level > endstone::Chunk::getLevel () const = 0
 ```
 
 

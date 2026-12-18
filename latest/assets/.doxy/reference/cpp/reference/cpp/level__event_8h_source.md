@@ -26,17 +26,18 @@
 
 #include "endstone/event/event.h"
 #include "endstone/level/level.h"
+#include "endstone/util/pointers.h"
 
 namespace endstone {
 
 class LevelEvent : public Event {
 public:
-    explicit LevelEvent(Level &level) : level_(level) {};
+    explicit LevelEvent(const NotNull<Level> &level) : level_(level) {};
 
-    [[nodiscard]] Level &getLevel() const { return level_; }
+    [[nodiscard]] const NotNull<Level> &getLevel() const { return level_; }
 
 private:
-    Level &level_;
+    NotNull<Level> level_;
 };
 
 }  // namespace endstone

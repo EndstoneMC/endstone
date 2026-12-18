@@ -30,11 +30,12 @@
 #include <vector>
 
 #include "endstone/actor/actor.h"
+#include "endstone/object.h"
 #include "endstone/util/pointers.h"
 
 namespace endstone {
 
-class Level {
+class Level : public Object {
 public:
     virtual ~Level() = default;
 

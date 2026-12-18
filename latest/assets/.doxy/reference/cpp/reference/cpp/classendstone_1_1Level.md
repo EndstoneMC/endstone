@@ -14,6 +14,27 @@ _Represents a level, which may contain actors, chunks and blocks._
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -52,14 +73,49 @@ _Represents a level, which may contain actors, chunks and blocks._
 
 | Type | Name |
 | ---: | :--- |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; &gt; | [**getActors**](#function-getactors) () const = 0<br>_Get a list of all actors in this level._  |
-| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) (std::string name) const = 0<br>_Gets the dimension with the given name._  |
-| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; &gt; | [**getDimensions**](#function-getdimensions) () const = 0<br>_Gets a list of all dimensions within this level._  |
+| virtual std::vector&lt; NotNull&lt; [**Actor**](classendstone_1_1Actor.md) &gt; &gt; | [**getActors**](#function-getactors) () const = 0<br>_Get a list of all actors in this level._  |
+| virtual Nullable&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) (std::string name) const = 0<br>_Gets the dimension with the given name._  |
+| virtual std::vector&lt; NotNull&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; &gt; | [**getDimensions**](#function-getdimensions) () const = 0<br>_Gets a list of all dimensions within this level._  |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the unique name of this level._  |
 | virtual std::int64\_t | [**getSeed**](#function-getseed) () const = 0<br>_Gets the Seed for this level._  |
 | virtual int | [**getTime**](#function-gettime) () const = 0<br>_Gets the relative in-game time of this level._  |
 | virtual void | [**setTime**](#function-settime) (int time) = 0<br>_Sets the relative in-game time on the server._  |
 | virtual  | [**~Level**](#function-level) () = default<br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -97,7 +153,7 @@ _Represents a level, which may contain actors, chunks and blocks._
 
 _Get a list of all actors in this level._ 
 ```C++
-virtual std::vector< NotNull < Actor > > endstone::Level::getActors () const = 0
+virtual std::vector< NotNull< Actor > > endstone::Level::getActors () const = 0
 ```
 
 
@@ -122,7 +178,7 @@ A List of all actors currently residing in this level
 
 _Gets the dimension with the given name._ 
 ```C++
-virtual Nullable < Dimension > endstone::Level::getDimension (
+virtual Nullable< Dimension > endstone::Level::getDimension (
     std::string name
 ) const = 0
 ```
@@ -156,7 +212,7 @@ The [**Dimension**](classendstone_1_1Dimension.md) with the given name, or an em
 
 _Gets a list of all dimensions within this level._ 
 ```C++
-virtual std::vector< NotNull < Dimension > > endstone::Level::getDimensions () const = 0
+virtual std::vector< NotNull< Dimension > > endstone::Level::getDimensions () const = 0
 ```
 
 

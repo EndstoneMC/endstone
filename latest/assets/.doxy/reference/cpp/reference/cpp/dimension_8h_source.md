@@ -52,7 +52,7 @@ public:
 
     [[nodiscard]] virtual Type getType() const = 0;
 
-    [[nodiscard]] virtual Level &getLevel() const = 0;
+    [[nodiscard]] virtual NotNull<Level> getLevel() const = 0;
 
     [[nodiscard]] virtual NotNull<Block> getBlockAt(int x, int y, int z) const = 0;
 

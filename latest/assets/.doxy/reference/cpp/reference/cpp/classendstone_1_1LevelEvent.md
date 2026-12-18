@@ -74,8 +74,8 @@ Inherited by the following classes: [endstone::DimensionEvent](classendstone_1_1
 
 | Type | Name |
 | ---: | :--- |
-|   | [**LevelEvent**](#function-levelevent) ([**Level**](classendstone_1_1Level.md) & level) <br> |
-|  [**Level**](classendstone_1_1Level.md) & | [**getLevel**](#function-getlevel) () const<br> |
+|   | [**LevelEvent**](#function-levelevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & level) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; & | [**getLevel**](#function-getlevel) () const<br> |
 
 
 ## Public Functions inherited from endstone::Event
@@ -155,7 +155,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::LevelEvent::LevelEvent (
-    Level & level
+    const NotNull < Level > & level
 ) 
 ```
 
@@ -169,7 +169,7 @@ inline explicit endstone::LevelEvent::LevelEvent (
 ### function getLevel 
 
 ```C++
-inline Level & endstone::LevelEvent::getLevel () const
+inline const NotNull < Level > & endstone::LevelEvent::getLevel () const
 ```
 
 

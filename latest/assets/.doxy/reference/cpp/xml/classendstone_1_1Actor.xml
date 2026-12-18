@@ -170,9 +170,9 @@
         </inbodydescription>
         <location file="include/endstone/actor/actor.h" line="98" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Actor_1aff1ed8218696acc7009bf7ce5a5069a2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Level" kindref="compound">Level</ref> &amp;</type>
-        <definition>virtual Level &amp; endstone::Actor::getLevel</definition>
+      <memberdef kind="function" id="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Level" kindref="compound">Level</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Level &gt; endstone::Actor::getLevel</definition>
         <argsstring>() const =0</argsstring>
         <name>getLevel</name>
         <qualifiedname>endstone::Actor::getLevel</qualifiedname>
@@ -186,7 +186,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor.h" line="105" column="20"/>
+        <location file="include/endstone/actor/actor.h" line="105" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt;</type>
@@ -753,7 +753,7 @@ Note that if the actor is affected by AI, it may override this rotation.</para>
       <member refid="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getDimension</name></member>
       <member refid="classendstone_1_1Permissible_1ad9307f3eef07e6e03a55b4fe9aab9be6" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1Actor_1a78059bed5b1a6b23bfb2be9ac6ae81a3" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getId</name></member>
-      <member refid="classendstone_1_1Actor_1aff1ed8218696acc7009bf7ce5a5069a2" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getLevel</name></member>
+      <member refid="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getLevel</name></member>
       <member refid="classendstone_1_1Actor_1a32d24d587443d4107786096fda5322fb" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getLocation</name></member>
       <member refid="classendstone_1_1CommandSender_1acf20807a70561a571e20d4ee3791d69e" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getName</name></member>
       <member refid="classendstone_1_1Actor_1a7bac2e604ceb3d48c3fbc6a628f6eaec" prot="public" virt="pure-virtual"><scope>endstone::Actor</scope><name>getNameTag</name></member>

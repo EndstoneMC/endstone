@@ -1755,7 +1755,7 @@
       <member refid="classendstone_1_1Mob_1a082c0e3f266fc07386b6892b8af08b5f" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getHealth</name></member>
       <member refid="classendstone_1_1Actor_1a78059bed5b1a6b23bfb2be9ac6ae81a3" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getId</name></member>
       <member refid="classendstone_1_1Player_1aad8a415455bf2fc1aff188329c311eea" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getInventory</name></member>
-      <member refid="classendstone_1_1Actor_1aff1ed8218696acc7009bf7ce5a5069a2" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLevel</name></member>
+      <member refid="classendstone_1_1Actor_1add8ae1b6226689c4224c42f07c13b934" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLevel</name></member>
       <member refid="classendstone_1_1Player_1a8ffda8f3cdcb8d689f55821a1006dc05" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLocale</name></member>
       <member refid="classendstone_1_1Actor_1a32d24d587443d4107786096fda5322fb" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getLocation</name></member>
       <member refid="classendstone_1_1Mob_1a4efbe682a6adc265c113e1ef77b752fb" prot="public" virt="pure-virtual"><scope>endstone::Player</scope><name>getMaxHealth</name></member>

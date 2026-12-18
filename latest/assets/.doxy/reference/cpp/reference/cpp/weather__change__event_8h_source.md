@@ -34,7 +34,7 @@ namespace endstone {
 class WeatherChangeEvent : public Cancellable<WeatherEvent> {
 public:
     ENDSTONE_EVENT(WeatherChangeEvent);
-    WeatherChangeEvent(Level &level, const bool to) : Cancellable(level), to_(to) {}
+    WeatherChangeEvent(const NotNull<Level> &level, const bool to) : Cancellable(level), to_(to) {}
     ~WeatherChangeEvent() override = default;
 
     [[nodiscard]] bool toWeatherState() const { return to_; }

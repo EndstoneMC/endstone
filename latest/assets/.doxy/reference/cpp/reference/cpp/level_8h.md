@@ -15,6 +15,7 @@
 * `#include <string>`
 * `#include <vector>`
 * `#include "endstone/actor/actor.h"`
+* `#include "endstone/object.h"`
 * `#include "endstone/util/pointers.h"`
 
 
