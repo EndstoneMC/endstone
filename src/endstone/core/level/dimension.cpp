@@ -21,6 +21,7 @@
 
 #include "bedrock/entity/components/actor_owner_component.h"
 #include "bedrock/world/level/block/bedrock_block_names.h"
+#include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/level/chunk.h"
 #include "endstone/core/level/level.h"
@@ -34,6 +35,20 @@ EndstoneDimension::EndstoneDimension(WeakRef<::Dimension> dimension, EndstoneLev
 std::string EndstoneDimension::getName() const
 {
     return getHandle().getName();
+}
+
+Dimension::Type EndstoneDimension::getType() const
+{
+    switch (getHandle().getDimensionId().value) {
+    case VanillaDimensions::Overworld.value:
+        return Type::Overworld;
+    case VanillaDimensions::Nether.value:
+        return Type::Nether;
+    case VanillaDimensions::TheEnd.value:
+        return Type::TheEnd;
+    default:
+        return Type::Custom;
+    }
 }
 
 DimensionId EndstoneDimension::getId() const

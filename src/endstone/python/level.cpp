@@ -35,6 +35,14 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
         .def("__repr__", [](const Chunk &self) { return std::format("{}", self); })
         .def("__str__", [](const Chunk &self) { return std::format("{}", self); });
 
+    py::native_enum<Dimension::Type>(dimension, "Type", "enum.Enum",
+                                     "Represents various dimension types. [Warning] Deprecated: Use id instead.")
+        .value("OVERWORLD", Dimension::Type::Overworld)
+        .value("NETHER", Dimension::Type::Nether)
+        .value("THE_END", Dimension::Type::TheEnd)
+        .value("CUSTOM", Dimension::Type::Custom)
+        .finalize();
+
     dimension
         .def_property_readonly_static(
             "OVERWORLD", [](const py::object &) { return Dimension::Overworld; }, "The overworld dimension.")
@@ -43,6 +51,16 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
         .def_property_readonly_static(
             "THE_END", [](const py::object &) { return Dimension::TheEnd; }, "The end dimension.")
         .def_property_readonly("name", &Dimension::getName, "Gets the name of this dimension")
+        .def_property_readonly(
+            "type",
+            [](const Dimension &self) {
+                PyErr_WarnEx(PyExc_FutureWarning,
+                             "The dimension.type property is deprecated and will be removed from endstone in 0.13.0. "
+                             "Use dimension.id instead.",
+                             1);
+                return self.getType();
+            },
+            "Gets the type of this dimension. [Warning] Deprecated: Use id instead.")
         .def_property_readonly("id", &Dimension::getId, "Gets the identifier of this dimension")
         .def_property_readonly("level", &Dimension::getLevel, "Gets the level to which this dimension belongs")
         .def("get_block_at", py::overload_cast<Location>(&Dimension::getBlockAt, py::const_),

@@ -38,6 +38,18 @@ using DimensionId = Identifier<class Dimension>;
 class Dimension {
 public:
     /**
+     * @brief Represents various dimension types.
+     *
+     * @deprecated Use getId() instead. Will be removed in 0.13.0.
+     */
+    enum class Type {
+        Overworld = 0,
+        Nether = 1,
+        TheEnd = 2,
+        Custom = 999
+    };
+
+    /**
      * @brief The overworld dimension.
      */
     static inline const auto Overworld = DimensionId::minecraft("overworld");
@@ -60,6 +72,15 @@ public:
      * @return Name of this dimension
      */
     [[nodiscard]] virtual std::string getName() const = 0;
+
+    /**
+     * @brief Gets the type of this dimension
+     *
+     * @deprecated Use getId() instead. Will be removed in 0.13.0.
+     *
+     * @return Type of this dimension
+     */
+    [[nodiscard]] virtual Type getType() const = 0;
 
     /**
      * @brief Gets the identifier of this dimension

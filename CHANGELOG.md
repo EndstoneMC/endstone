@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added `Server.is_primary_thread`, `Logger.log`, `PluginManager.add_permission`, `ItemMeta.has_conflicting_enchant`, `MapCanvas.get_base_pixel_color`, `MapRenderer.is_contextual`, `BlockType.AIR` and `ItemType.AIR` to Python.
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
+- Added `Dimension::getId()` and `Dimension.id`, the dimension's namespaced identifier, such as `"minecraft:overworld"`, with constants such as `Dimension::Overworld`.
 - Added a unified `Object::as<T>()` and `is<T>()` casting API, also on `NotNull<T>` and `Nullable<T>`, where `as<T>()` on a handle returns a `Nullable<T>` that shares ownership.
 - Added `PlayerToggleSneakEvent` and `PlayerToggleSprintEvent`, fired when a player starts or stops sneaking or sprinting, with the new state in `is_sneaking` and `is_sprinting` (#452).
 
@@ -22,8 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `BlockPlaceEvent.block` is now the placed block, and `block_placed_state` and `block_replaced` become `block_placed` and `block_replaced_state`.
 - **BREAKING**: `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` are live lists that edit the event in place and can no longer be assigned.
 - **BREAKING**: `PlayerJumpEvent` no longer extends `PlayerMoveEvent`, and its `to_location` is read-only; code that sets `to_location` or handles a jump as a `PlayerMoveEvent` must change.
-- **BREAKING**: `Dimension::Type` and `Dimension.Type` are replaced by the namespaced `DimensionId`, such as `Dimension::Overworld`, and `Dimension::getType()` and `Dimension.type` by `Dimension::getId()` and `Dimension.id`, a string such as `"minecraft:overworld"` in Python.
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
+
+### Deprecated
+
+- `Dimension::Type`, `Dimension::getType()`, `Dimension.Type` and `Dimension.type` are deprecated and will be removed in 0.13.0; use `Dimension::getId()` and `Dimension.id` instead.
 
 ### Removed
 

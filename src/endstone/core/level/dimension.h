@@ -25,6 +25,7 @@ public:
     explicit EndstoneDimension(WeakRef<::Dimension> dimension, EndstoneLevel &level);
     ~EndstoneDimension() override = default;
     [[nodiscard]] std::string getName() const override;
+    [[nodiscard]] Type getType() const override;
     [[nodiscard]] DimensionId getId() const override;
     [[nodiscard]] NotNull<Level> getLevel() const override;
     [[nodiscard]] NotNull<Block> getBlockAt(int x, int y, int z) const override;
