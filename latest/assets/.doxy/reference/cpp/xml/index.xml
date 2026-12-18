@@ -926,16 +926,16 @@
   </compound>
   <compound refid="classendstone_1_1HandlerList" kind="class"><name>endstone::HandlerList</name>
     <member refid="classendstone_1_1HandlerList_1ab763f006b235b0de384c00307a837f67" kind="variable"><name>mtx_</name></member>
-    <member refid="classendstone_1_1HandlerList_1a8ebae5034335dcd8e90a35ae275c0149" kind="variable"><name>handlers_</name></member>
-    <member refid="classendstone_1_1HandlerList_1afc239493838e073f517bfeeaf769e5fa" kind="variable"><name>handlerslots_</name></member>
+    <member refid="classendstone_1_1HandlerList_1a3481fe923ab336c7f8ecdd07be59b66d" kind="variable"><name>handlers_</name></member>
+    <member refid="classendstone_1_1HandlerList_1a822191914c33b6f1b0d7d57f33ef2580" kind="variable"><name>handlerslots_</name></member>
     <member refid="classendstone_1_1HandlerList_1a232dbfba6d8ceeb53735a41578bddefd" kind="variable"><name>event_</name></member>
     <member refid="classendstone_1_1HandlerList_1abc3c311d2c072cde29bff7fe6ae1d2e0" kind="function"><name>HandlerList</name></member>
-    <member refid="classendstone_1_1HandlerList_1a50d2d7c76f9ba242911830509e66b79b" kind="function"><name>registerHandler</name></member>
-    <member refid="classendstone_1_1HandlerList_1a41c7bad6eba1637ed6a51869b35f99d7" kind="function"><name>registerAll</name></member>
-    <member refid="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" kind="function"><name>unregister</name></member>
-    <member refid="classendstone_1_1HandlerList_1a0add2cae51ad5d7fc1da5277c97f2838" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1HandlerList_1aa8ef04c96002494fa985729b4aa905b9" kind="function"><name>registerHandler</name></member>
+    <member refid="classendstone_1_1HandlerList_1af14811b03376b74e7ed2c63e07f00130" kind="function"><name>registerAll</name></member>
+    <member refid="classendstone_1_1HandlerList_1abbb411ac32a8c358f26a2a7c1765740c" kind="function"><name>unregister</name></member>
+    <member refid="classendstone_1_1HandlerList_1a74174f4209780e773a882ee4ff244f01" kind="function"><name>unregister</name></member>
     <member refid="classendstone_1_1HandlerList_1a60ca2f071683e43f5d601d886cc3a622" kind="function"><name>bake</name></member>
-    <member refid="classendstone_1_1HandlerList_1a063d80b8d00235a8bda812049966b75c" kind="function"><name>getRegisteredListeners</name></member>
+    <member refid="classendstone_1_1HandlerList_1a6a1cb4265057cefef313b14d76c35701" kind="function"><name>getRegisteredListeners</name></member>
     <member refid="classendstone_1_1HandlerList_1a9e77a274a58ca44f9a1db70e6de9dd15" kind="function"><name>hasListeners</name></member>
     <member refid="classendstone_1_1HandlerList_1af3997de99ccf69844284a80285af0138" kind="function"><name>bakeLocked</name></member>
   </compound>

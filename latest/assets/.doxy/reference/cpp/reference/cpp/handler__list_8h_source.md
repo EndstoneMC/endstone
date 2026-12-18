@@ -43,38 +43,38 @@ public:
     {
         for (const auto priority : {EventPriority::Lowest, EventPriority::Low, EventPriority::Normal,
                                     EventPriority::High, EventPriority::Highest, EventPriority::Monitor}) {
-            handlerslots_.emplace(priority, std::vector<std::shared_ptr<EventHandler>>{});
+            handlerslots_.emplace(priority, std::vector<NotNull<EventHandler>>{});
         }
     }
 
-    bool registerHandler(const std::shared_ptr<EventHandler> &handler)
+    bool registerHandler(const NotNull<EventHandler> &handler)
     {
         if (handler->getEventType() != event_) {
             return false;
         }
 
-        std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
+        std::shared_ptr<const std::vector<NotNull<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
         baked = std::move(handlers_);
         handlerslots_.at(handler->getPriority()).push_back(handler);
         return true;
     }
 
-    void registerAll(const std::vector<std::shared_ptr<EventHandler>> &handlers)
+    void registerAll(const std::vector<NotNull<EventHandler>> &handlers)
     {
         for (const auto &handler : handlers) {
             registerHandler(handler);
         }
     }
 
-    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const EventHandler &handler)
+    [[nodiscard]] std::vector<NotNull<EventHandler>> unregister(const NotNull<EventHandler> &handler)
     {
-        std::vector<std::shared_ptr<EventHandler>> removed;
-        std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
+        std::vector<NotNull<EventHandler>> removed;
+        std::shared_ptr<const std::vector<NotNull<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
-        auto &list = handlerslots_.at(handler.getPriority());
+        auto &list = handlerslots_.at(handler->getPriority());
         for (auto i = list.begin(); i != list.end(); ++i) {
-            if (i->get() == &handler) {
+            if (*i == handler) {
                 removed.push_back(std::move(*i));
                 list.erase(i);
                 baked = std::move(handlers_);
@@ -84,10 +84,10 @@ public:
         return removed;
     }
 
-    [[nodiscard]] std::vector<std::shared_ptr<EventHandler>> unregister(const NotNull<Plugin> &plugin)
+    [[nodiscard]] std::vector<NotNull<EventHandler>> unregister(const NotNull<Plugin> &plugin)
     {
-        std::vector<std::shared_ptr<EventHandler>> removed;
-        std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> baked;
+        std::vector<NotNull<EventHandler>> removed;
+        std::shared_ptr<const std::vector<NotNull<EventHandler>>> baked;
         std::lock_guard lock(mtx_);
         for (auto &[priority, list] : handlerslots_) {
             for (auto i = list.begin(); i != list.end();) {
@@ -112,7 +112,7 @@ public:
         bakeLocked();
     }
 
-    [[nodiscard]] NotNull<const std::vector<std::shared_ptr<EventHandler>>> getRegisteredListeners() const
+    [[nodiscard]] NotNull<const std::vector<NotNull<EventHandler>>> getRegisteredListeners() const
     {
         std::lock_guard lock(mtx_);
         bakeLocked();
@@ -136,16 +136,16 @@ private:
         if (handlers_) {
             return;
         }
-        std::vector<std::shared_ptr<EventHandler>> entries;
+        std::vector<NotNull<EventHandler>> entries;
         for (const auto &[priority, list] : handlerslots_) {
             entries.insert(entries.end(), list.begin(), list.end());
         }
-        handlers_ = std::make_shared<const std::vector<std::shared_ptr<EventHandler>>>(std::move(entries));
+        handlers_ = std::make_shared<const std::vector<NotNull<EventHandler>>>(std::move(entries));
     }
 
     mutable std::mutex mtx_;
-    mutable std::shared_ptr<const std::vector<std::shared_ptr<EventHandler>>> handlers_;
-    std::map<EventPriority, std::vector<std::shared_ptr<EventHandler>>> handlerslots_;
+    mutable std::shared_ptr<const std::vector<NotNull<EventHandler>>> handlers_;
+    std::map<EventPriority, std::vector<NotNull<EventHandler>>> handlerslots_;
     std::string event_;
 };
 

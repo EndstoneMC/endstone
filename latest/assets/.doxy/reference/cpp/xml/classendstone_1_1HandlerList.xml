@@ -18,9 +18,9 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="180" column="24" bodyfile="include/endstone/event/handler_list.h" bodystart="180" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1HandlerList_1a8ebae5034335dcd8e90a35ae275c0149" prot="private" static="no" mutable="yes">
-        <type>std::shared_ptr&lt; const std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &gt;</type>
-        <definition>std::shared_ptr&lt;const std::vector&lt;std::shared_ptr&lt;EventHandler&gt; &gt; &gt; endstone::HandlerList::handlers_</definition>
+      <memberdef kind="variable" id="classendstone_1_1HandlerList_1a3481fe923ab336c7f8ecdd07be59b66d" prot="private" static="no" mutable="yes">
+        <type>std::shared_ptr&lt; const std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &gt;</type>
+        <definition>std::shared_ptr&lt;const std::vector&lt;NotNull&lt;EventHandler&gt; &gt; &gt; endstone::HandlerList::handlers_</definition>
         <argsstring></argsstring>
         <name>handlers_</name>
         <qualifiedname>endstone::HandlerList::handlers_</qualifiedname>
@@ -32,9 +32,9 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="181" column="29" bodyfile="include/endstone/event/handler_list.h" bodystart="181" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1HandlerList_1afc239493838e073f517bfeeaf769e5fa" prot="private" static="no" mutable="no">
-        <type>std::map&lt; <ref refid="namespaceendstone_1acf7f444050737b9ee9b7084c0ff5b342" kindref="member">EventPriority</ref>, std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &gt;</type>
-        <definition>std::map&lt;EventPriority, std::vector&lt;std::shared_ptr&lt;EventHandler&gt; &gt; &gt; endstone::HandlerList::handlerslots_</definition>
+      <memberdef kind="variable" id="classendstone_1_1HandlerList_1a822191914c33b6f1b0d7d57f33ef2580" prot="private" static="no" mutable="no">
+        <type>std::map&lt; <ref refid="namespaceendstone_1acf7f444050737b9ee9b7084c0ff5b342" kindref="member">EventPriority</ref>, std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &gt;</type>
+        <definition>std::map&lt;EventPriority, std::vector&lt;NotNull&lt;EventHandler&gt; &gt; &gt; endstone::HandlerList::handlerslots_</definition>
         <argsstring></argsstring>
         <name>handlerslots_</name>
         <qualifiedname>endstone::HandlerList::handlerslots_</qualifiedname>
@@ -91,14 +91,14 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="40" column="14" bodyfile="include/endstone/event/handler_list.h" bodystart="40" bodyend="46"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1HandlerList_1a50d2d7c76f9ba242911830509e66b79b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1HandlerList_1aa8ef04c96002494fa985729b4aa905b9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool endstone::HandlerList::registerHandler</definition>
-        <argsstring>(const std::shared_ptr&lt; EventHandler &gt; &amp;handler)</argsstring>
+        <argsstring>(const NotNull&lt; EventHandler &gt; &amp;handler)</argsstring>
         <name>registerHandler</name>
         <qualifiedname>endstone::HandlerList::registerHandler</qualifiedname>
         <param>
-          <type>const std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &amp;</type>
           <declname>handler</declname>
         </param>
         <briefdescription>
@@ -122,14 +122,14 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="54" column="10" bodyfile="include/endstone/event/handler_list.h" bodystart="54" bodyend="65"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1HandlerList_1a41c7bad6eba1637ed6a51869b35f99d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1HandlerList_1af14811b03376b74e7ed2c63e07f00130" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void endstone::HandlerList::registerAll</definition>
-        <argsstring>(const std::vector&lt; std::shared_ptr&lt; EventHandler &gt; &gt; &amp;handlers)</argsstring>
+        <argsstring>(const std::vector&lt; NotNull&lt; EventHandler &gt; &gt; &amp;handlers)</argsstring>
         <name>registerAll</name>
         <qualifiedname>endstone::HandlerList::registerAll</qualifiedname>
         <param>
-          <type>const std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &amp;</type>
+          <type>const std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &amp;</type>
           <declname>handlers</declname>
         </param>
         <briefdescription>
@@ -151,14 +151,14 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="72" column="10" bodyfile="include/endstone/event/handler_list.h" bodystart="72" bodyend="77"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt;</type>
-        <definition>std::vector&lt; std::shared_ptr&lt; EventHandler &gt; &gt; endstone::HandlerList::unregister</definition>
-        <argsstring>(const EventHandler &amp;handler)</argsstring>
+      <memberdef kind="function" id="classendstone_1_1HandlerList_1abbb411ac32a8c358f26a2a7c1765740c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt;</type>
+        <definition>std::vector&lt; NotNull&lt; EventHandler &gt; &gt; endstone::HandlerList::unregister</definition>
+        <argsstring>(const NotNull&lt; EventHandler &gt; &amp;handler)</argsstring>
         <name>unregister</name>
         <qualifiedname>endstone::HandlerList::unregister</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &amp;</type>
           <declname>handler</declname>
         </param>
         <briefdescription>
@@ -182,9 +182,9 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="85" column="18" bodyfile="include/endstone/event/handler_list.h" bodystart="85" bodyend="100"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1HandlerList_1a0add2cae51ad5d7fc1da5277c97f2838" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt;</type>
-        <definition>std::vector&lt; std::shared_ptr&lt; EventHandler &gt; &gt; endstone::HandlerList::unregister</definition>
+      <memberdef kind="function" id="classendstone_1_1HandlerList_1a74174f4209780e773a882ee4ff244f01" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt;</type>
+        <definition>std::vector&lt; NotNull&lt; EventHandler &gt; &gt; endstone::HandlerList::unregister</definition>
         <argsstring>(const NotNull&lt; Plugin &gt; &amp;plugin)</argsstring>
         <name>unregister</name>
         <qualifiedname>endstone::HandlerList::unregister</qualifiedname>
@@ -228,9 +228,9 @@
         </inbodydescription>
         <location file="include/endstone/event/handler_list.h" line="133" column="10" bodyfile="include/endstone/event/handler_list.h" bodystart="133" bodyend="137"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1HandlerList_1a063d80b8d00235a8bda812049966b75c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; const std::vector&lt; std::shared_ptr&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &gt;</type>
-        <definition>NotNull&lt; const std::vector&lt; std::shared_ptr&lt; EventHandler &gt; &gt; &gt; endstone::HandlerList::getRegisteredListeners</definition>
+      <memberdef kind="function" id="classendstone_1_1HandlerList_1a6a1cb4265057cefef313b14d76c35701" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; const std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1EventHandler" kindref="compound">EventHandler</ref> &gt; &gt; &gt;</type>
+        <definition>NotNull&lt; const std::vector&lt; NotNull&lt; EventHandler &gt; &gt; &gt; endstone::HandlerList::getRegisteredListeners</definition>
         <argsstring>() const</argsstring>
         <name>getRegisteredListeners</name>
         <qualifiedname>endstone::HandlerList::getRegisteredListeners</qualifiedname>
@@ -291,16 +291,16 @@
       <member refid="classendstone_1_1HandlerList_1a60ca2f071683e43f5d601d886cc3a622" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>bake</name></member>
       <member refid="classendstone_1_1HandlerList_1af3997de99ccf69844284a80285af0138" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>bakeLocked</name></member>
       <member refid="classendstone_1_1HandlerList_1a232dbfba6d8ceeb53735a41578bddefd" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>event_</name></member>
-      <member refid="classendstone_1_1HandlerList_1a063d80b8d00235a8bda812049966b75c" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>getRegisteredListeners</name></member>
+      <member refid="classendstone_1_1HandlerList_1a6a1cb4265057cefef313b14d76c35701" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>getRegisteredListeners</name></member>
       <member refid="classendstone_1_1HandlerList_1abc3c311d2c072cde29bff7fe6ae1d2e0" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>HandlerList</name></member>
-      <member refid="classendstone_1_1HandlerList_1a8ebae5034335dcd8e90a35ae275c0149" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>handlers_</name></member>
-      <member refid="classendstone_1_1HandlerList_1afc239493838e073f517bfeeaf769e5fa" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>handlerslots_</name></member>
+      <member refid="classendstone_1_1HandlerList_1a3481fe923ab336c7f8ecdd07be59b66d" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>handlers_</name></member>
+      <member refid="classendstone_1_1HandlerList_1a822191914c33b6f1b0d7d57f33ef2580" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>handlerslots_</name></member>
       <member refid="classendstone_1_1HandlerList_1a9e77a274a58ca44f9a1db70e6de9dd15" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>hasListeners</name></member>
       <member refid="classendstone_1_1HandlerList_1ab763f006b235b0de384c00307a837f67" prot="private" virt="non-virtual"><scope>endstone::HandlerList</scope><name>mtx_</name></member>
-      <member refid="classendstone_1_1HandlerList_1a41c7bad6eba1637ed6a51869b35f99d7" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>registerAll</name></member>
-      <member refid="classendstone_1_1HandlerList_1a50d2d7c76f9ba242911830509e66b79b" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>registerHandler</name></member>
-      <member refid="classendstone_1_1HandlerList_1a5f9a46efacaf798f18d005ca26af9e55" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
-      <member refid="classendstone_1_1HandlerList_1a0add2cae51ad5d7fc1da5277c97f2838" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
+      <member refid="classendstone_1_1HandlerList_1af14811b03376b74e7ed2c63e07f00130" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>registerAll</name></member>
+      <member refid="classendstone_1_1HandlerList_1aa8ef04c96002494fa985729b4aa905b9" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>registerHandler</name></member>
+      <member refid="classendstone_1_1HandlerList_1abbb411ac32a8c358f26a2a7c1765740c" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
+      <member refid="classendstone_1_1HandlerList_1a74174f4209780e773a882ee4ff244f01" prot="public" virt="non-virtual"><scope>endstone::HandlerList</scope><name>unregister</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

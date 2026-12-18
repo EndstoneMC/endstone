@@ -54,12 +54,12 @@ _A list of event handlers. Should be instantiated on a per-event basis._
 | ---: | :--- |
 |   | [**HandlerList**](#function-handlerlist) (std::string event) <br> |
 |  void | [**bake**](#function-bake) () const<br> |
-|  [**NotNull**](classendstone_1_1NotNull.md)&lt; const std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; &gt; | [**getRegisteredListeners**](#function-getregisteredlisteners) () const<br> |
+|  [**NotNull**](classendstone_1_1NotNull.md)&lt; const std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; &gt; | [**getRegisteredListeners**](#function-getregisteredlisteners) () const<br> |
 |  bool | [**hasListeners**](#function-haslisteners) () const<br> |
-|  void | [**registerAll**](#function-registerall) (const std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; & handlers) <br> |
-|  bool | [**registerHandler**](#function-registerhandler) (const std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; & handler) <br> |
-|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-12) (const [**EventHandler**](classendstone_1_1EventHandler.md) & handler) <br> |
-|  std::vector&lt; std::shared\_ptr&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) <br> |
+|  void | [**registerAll**](#function-registerall) (const std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; & handlers) <br> |
+|  bool | [**registerHandler**](#function-registerhandler) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; & handler) <br> |
+|  std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; & handler) <br> |
+|  std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**EventHandler**](classendstone_1_1EventHandler.md) &gt; &gt; | [**unregister**](#function-unregister-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Plugin**](classendstone_1_1Plugin.md) &gt; & plugin) <br> |
 
 
 
@@ -142,7 +142,7 @@ Bake the handler slots to the handler array - does nothing if not necessary
 ### function getRegisteredListeners 
 
 ```C++
-inline NotNull < const std::vector< std::shared_ptr< EventHandler > > > endstone::HandlerList::getRegisteredListeners () const
+inline NotNull < const std::vector< NotNull < EventHandler > > > endstone::HandlerList::getRegisteredListeners () const
 ```
 
 
@@ -197,7 +197,7 @@ whether this handler list has any handlers
 
 ```C++
 inline void endstone::HandlerList::registerAll (
-    const std::vector< std::shared_ptr< EventHandler > > & handlers
+    const std::vector< NotNull < EventHandler > > & handlers
 ) 
 ```
 
@@ -226,7 +226,7 @@ Register a collection of new handlers in this handler list
 
 ```C++
 inline bool endstone::HandlerList::registerHandler (
-    const std::shared_ptr< EventHandler > & handler
+    const NotNull < EventHandler > & handler
 ) 
 ```
 
@@ -261,8 +261,8 @@ whether the handler was registered, false if it handles a different event
 ### function unregister [1/2]
 
 ```C++
-inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
-    const EventHandler & handler
+inline std::vector< NotNull < EventHandler > > endstone::HandlerList::unregister (
+    const NotNull < EventHandler > & handler
 ) 
 ```
 
@@ -297,7 +297,7 @@ the handlers this list no longer holds, for the caller to release once it holds 
 ### function unregister [2/2]
 
 ```C++
-inline std::vector< std::shared_ptr< EventHandler > > endstone::HandlerList::unregister (
+inline std::vector< NotNull < EventHandler > > endstone::HandlerList::unregister (
     const NotNull < Plugin > & plugin
 ) 
 ```
