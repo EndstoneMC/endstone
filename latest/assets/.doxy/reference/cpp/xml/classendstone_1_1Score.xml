@@ -101,9 +101,9 @@
         </inbodydescription>
         <location file="include/endstone/scoreboard/score.h" line="60" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Score_1a15ddb09b97449ea2805cc1b68ad1231a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="classendstone_1_1Objective" kindref="compound">Objective</ref> &amp;</type>
-        <definition>virtual Objective &amp; endstone::Score::getObjective</definition>
+      <memberdef kind="function" id="classendstone_1_1Score_1acdd8e2d74ec5b6b5de377f655d8445b9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Objective" kindref="compound">Objective</ref> &gt;</type>
+        <definition>virtual NotNull&lt; Objective &gt; endstone::Score::getObjective</definition>
         <argsstring>() const =0</argsstring>
         <name>getObjective</name>
         <qualifiedname>endstone::Score::getObjective</qualifiedname>
@@ -117,7 +117,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/scoreboard/score.h" line="67" column="24"/>
+        <location file="include/endstone/scoreboard/score.h" line="67" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Score_1a3420f791278f66fd5977d9bcd64a580b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1Scoreboard" kindref="compound">Scoreboard</ref> &gt;</type>
@@ -146,7 +146,7 @@
     <location file="include/endstone/scoreboard/score.h" line="29" column="1" bodyfile="include/endstone/scoreboard/score.h" bodystart="29" bodyend="75"/>
     <listofallmembers>
       <member refid="classendstone_1_1Score_1ad4f90b17d4d35334a1732bf428649368" prot="public" virt="pure-virtual"><scope>endstone::Score</scope><name>getEntry</name></member>
-      <member refid="classendstone_1_1Score_1a15ddb09b97449ea2805cc1b68ad1231a" prot="public" virt="pure-virtual"><scope>endstone::Score</scope><name>getObjective</name></member>
+      <member refid="classendstone_1_1Score_1acdd8e2d74ec5b6b5de377f655d8445b9" prot="public" virt="pure-virtual"><scope>endstone::Score</scope><name>getObjective</name></member>
       <member refid="classendstone_1_1Score_1a3420f791278f66fd5977d9bcd64a580b" prot="public" virt="pure-virtual"><scope>endstone::Score</scope><name>getScoreboard</name></member>
       <member refid="classendstone_1_1Score_1a43ca786522b2afb317fe5d372b6fc59c" prot="public" virt="pure-virtual"><scope>endstone::Score</scope><name>getValue</name></member>
       <member refid="classendstone_1_1Score_1a1bdd66c862ca7134a12b4abbcc81c52e" prot="public" virt="pure-virtual"><scope>endstone::Score</scope><name>isScoreSet</name></member>

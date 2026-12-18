@@ -46,7 +46,7 @@ public:
 
     [[nodiscard]] virtual bool isScoreSet() const = 0;
 
-    [[nodiscard]] virtual Objective &getObjective() const = 0;
+    [[nodiscard]] virtual NotNull<Objective> getObjective() const = 0;
 
     [[nodiscard]] virtual Nullable<Scoreboard> getScoreboard() const = 0;
 };
