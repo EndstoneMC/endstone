@@ -355,10 +355,10 @@
     <member refid="classendstone_1_1BookMeta_1a0575b8edcc2727899e4e44fcc941e737ab028302606d3dcce368a38da653d1d3b" kind="enumvalue"><name>CopyOfOriginal</name></member>
     <member refid="classendstone_1_1BookMeta_1a0575b8edcc2727899e4e44fcc941e737a85ea8fafde61a221012d107d97171871" kind="enumvalue"><name>CopyOfCopy</name></member>
     <member refid="classendstone_1_1BookMeta_1a8ecca25a84dbcdcc05131d5aa52b0792" kind="function"><name>hasTitle</name></member>
-    <member refid="classendstone_1_1BookMeta_1ad3ccd6d94c0ccca6f27161bd66a7865d" kind="function"><name>getTitle</name></member>
-    <member refid="classendstone_1_1BookMeta_1aaf83599af609f13ffcff2529058f82a5" kind="function"><name>setTitle</name></member>
+    <member refid="classendstone_1_1BookMeta_1a1d5ed474b36429b54411bec32d77b350" kind="function"><name>getTitle</name></member>
+    <member refid="classendstone_1_1BookMeta_1a9dbbafcaa5848e7f8a19eabbafa1c880" kind="function"><name>setTitle</name></member>
     <member refid="classendstone_1_1BookMeta_1a998af616da38d1fae1540ed543a50858" kind="function"><name>hasAuthor</name></member>
-    <member refid="classendstone_1_1BookMeta_1a04ea1998ed105347d0c6424104963835" kind="function"><name>getAuthor</name></member>
+    <member refid="classendstone_1_1BookMeta_1a1d33805438fd1ebdf0166e6a3165fceb" kind="function"><name>getAuthor</name></member>
     <member refid="classendstone_1_1BookMeta_1a23263421a05082ce203afb1e454f8a30" kind="function"><name>setAuthor</name></member>
     <member refid="classendstone_1_1BookMeta_1a8c94e32c426cf5b285e89cfd752db167" kind="function"><name>hasGeneration</name></member>
     <member refid="classendstone_1_1BookMeta_1af1d15866a2ba5d5a3465ef4cb7720468" kind="function"><name>getGeneration</name></member>

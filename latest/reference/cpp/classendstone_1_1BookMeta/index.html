@@ -2868,7 +2868,7 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">virtual std::string</td>
+<td style="text-align: right;">virtual std::optional&lt; std::string &gt;</td>
 <td style="text-align: left;"><a href="#function-getauthor"><strong>getAuthor</strong></a> () const = 0<br><em>Gets the author of the book.</em></td>
 </tr>
 <tr>
@@ -2876,7 +2876,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-getgeneration"><strong>getGeneration</strong></a> () const = 0<br><em>Gets the generation of the book.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::string</td>
+<td style="text-align: right;">virtual std::optional&lt; std::string &gt;</td>
 <td style="text-align: left;"><a href="#function-gettitle"><strong>getTitle</strong></a> () const = 0<br><em>Gets the title of the book.</em></td>
 </tr>
 <tr>
@@ -2900,7 +2900,7 @@ For latest updates join the chat on
 <td style="text-align: left;"><a href="#function-setgeneration"><strong>setGeneration</strong></a> (std::optional&lt; <a href="./#enum-generation"><strong>Generation</strong></a> &gt; generation) = 0<br><em>Sets the generation of the book. Removes generation when given std::nullopt.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual void</td>
+<td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="#function-settitle"><strong>setTitle</strong></a> (std::optional&lt; std::string &gt; title) = 0<br><em>Sets the title of the book.</em></td>
 </tr>
 </tbody>
@@ -2949,7 +2949,7 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="../classendstone_1_1WritableBookMeta/#function-setpages-22"><strong>setPages</strong></a> (std::vector&lt; std::string &gt; pages) = 0<br><em>Maximum 50 pages with 256 characters per page.</em></td>
+<td style="text-align: left;"><a href="../classendstone_1_1WritableBookMeta/#function-setpages-22"><strong>setPages</strong></a> (std::vector&lt; std::string &gt; pages) = 0<br><em>Maximum 50 pages with 256 bytes per page.</em></td>
 </tr>
 </tbody>
 </table>
@@ -3110,12 +3110,12 @@ For latest updates join the chat on
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-getauthor">function getAuthor<a class="headerlink" href="#function-getauthor" title="Permanent link">&para;</a></h3>
 <p><em>Gets the author of the book.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BookMeta</span><span class="o">::</span><span class="n">getAuthor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BookMeta</span><span class="o">::</span><span class="n">getAuthor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Note:</strong></p>
 <p>Plugins should check that <a href="./#function-hasauthor"><strong>hasAuthor()</strong></a> returns true before calling this method.</p>
 <p><strong>Returns:</strong></p>
-<p>the author of the book </p>
+<p>the author of the book, or std::nullopt if it has none </p>
 <hr>
 
 <h3 id="function-getgeneration">function getGeneration<a class="headerlink" href="#function-getgeneration" title="Permanent link">&para;</a></h3>
@@ -3130,12 +3130,12 @@ For latest updates join the chat on
 
 <h3 id="function-gettitle">function getTitle<a class="headerlink" href="#function-gettitle" title="Permanent link">&para;</a></h3>
 <p><em>Gets the title of the book.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BookMeta</span><span class="o">::</span><span class="n">getTitle</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BookMeta</span><span class="o">::</span><span class="n">getTitle</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Note:</strong></p>
 <p>Plugins should check that <a href="./#function-hastitle"><strong>hasTitle()</strong></a> returns true before calling this method.</p>
 <p><strong>Returns:</strong></p>
-<p>the title of the book </p>
+<p>the title of the book, or std::nullopt if it has none </p>
 <hr>
 
 <h3 id="function-hasauthor">function hasAuthor<a class="headerlink" href="#function-hasauthor" title="Permanent link">&para;</a></h3>
@@ -3188,12 +3188,12 @@ For latest updates join the chat on
 
 <h3 id="function-settitle">function setTitle<a class="headerlink" href="#function-settitle" title="Permanent link">&para;</a></h3>
 <p><em>Sets the title of the book.</em> 
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BookMeta</span><span class="o">::</span><span class="n">setTitle</span><span class="w"> </span><span class="p">(</span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BookMeta</span><span class="o">::</span><span class="n">setTitle</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">title</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div></p>
 <p><strong>Note:</strong></p>
-<p>Limited to 16 characters. Removes title when given std::nullopt.</p>
+<p>Limited to 16 bytes. Removes title when given std::nullopt.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>title</code> the title to set</li>

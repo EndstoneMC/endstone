@@ -62,9 +62,9 @@
         </inbodydescription>
         <location file="include/endstone/inventory/meta/book_meta.h" line="51" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BookMeta_1ad3ccd6d94c0ccca6f27161bd66a7865d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::string</type>
-        <definition>virtual std::string endstone::BookMeta::getTitle</definition>
+      <memberdef kind="function" id="classendstone_1_1BookMeta_1a1d5ed474b36429b54411bec32d77b350" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>virtual std::optional&lt; std::string &gt; endstone::BookMeta::getTitle</definition>
         <argsstring>() const =0</argsstring>
         <name>getTitle</name>
         <qualifiedname>endstone::BookMeta::getTitle</qualifiedname>
@@ -74,17 +74,17 @@
         <detaileddescription>
 <para><simplesect kind="note"><para>Plugins should check that <ref refid="classendstone_1_1BookMeta_1a8ecca25a84dbcdcc05131d5aa52b0792" kindref="member">hasTitle()</ref> returns true before calling this method.</para>
 </simplesect>
-<simplesect kind="return"><para>the title of the book </para>
+<simplesect kind="return"><para>the title of the book, or std::nullopt if it has none </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/meta/book_meta.h" line="60" column="26"/>
+        <location file="include/endstone/inventory/meta/book_meta.h" line="60" column="28"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BookMeta_1aaf83599af609f13ffcff2529058f82a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
-        <type>void</type>
-        <definition>virtual void endstone::BookMeta::setTitle</definition>
+      <memberdef kind="function" id="classendstone_1_1BookMeta_1a9dbbafcaa5848e7f8a19eabbafa1c880" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::BookMeta::setTitle</definition>
         <argsstring>(std::optional&lt; std::string &gt; title)=0</argsstring>
         <name>setTitle</name>
         <qualifiedname>endstone::BookMeta::setTitle</qualifiedname>
@@ -96,7 +96,7 @@
 <para>Sets the title of the book. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="note"><para>Limited to 16 characters. Removes title when given std::nullopt.</para>
+<para><simplesect kind="note"><para>Limited to 16 bytes. Removes title when given std::nullopt.</para>
 </simplesect>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -133,9 +133,9 @@
         </inbodydescription>
         <location file="include/endstone/inventory/meta/book_meta.h" line="78" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1BookMeta_1a04ea1998ed105347d0c6424104963835" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type>std::string</type>
-        <definition>virtual std::string endstone::BookMeta::getAuthor</definition>
+      <memberdef kind="function" id="classendstone_1_1BookMeta_1a1d33805438fd1ebdf0166e6a3165fceb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>virtual std::optional&lt; std::string &gt; endstone::BookMeta::getAuthor</definition>
         <argsstring>() const =0</argsstring>
         <name>getAuthor</name>
         <qualifiedname>endstone::BookMeta::getAuthor</qualifiedname>
@@ -145,13 +145,13 @@
         <detaileddescription>
 <para><simplesect kind="note"><para>Plugins should check that <ref refid="classendstone_1_1BookMeta_1a998af616da38d1fae1540ed543a50858" kindref="member">hasAuthor()</ref> returns true before calling this method.</para>
 </simplesect>
-<simplesect kind="return"><para>the author of the book </para>
+<simplesect kind="return"><para>the author of the book, or std::nullopt if it has none </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/meta/book_meta.h" line="87" column="26"/>
+        <location file="include/endstone/inventory/meta/book_meta.h" line="87" column="28"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1BookMeta_1a23263421a05082ce203afb1e454f8a30" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -322,7 +322,7 @@
       <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::BookMeta</scope><name>as</name></member>
       <member refid="classendstone_1_1ItemMeta_1a27dd5152563e8c36b309a66f1bcf9bb4" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>clone</name></member>
       <member refid="classendstone_1_1BookMeta_1a0575b8edcc2727899e4e44fcc941e737" prot="public" virt="non-virtual"><scope>endstone::BookMeta</scope><name>Generation</name></member>
-      <member refid="classendstone_1_1BookMeta_1a04ea1998ed105347d0c6424104963835" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getAuthor</name></member>
+      <member refid="classendstone_1_1BookMeta_1a1d33805438fd1ebdf0166e6a3165fceb" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getAuthor</name></member>
       <member refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getClassInfo</name></member>
       <member refid="classendstone_1_1ItemMeta_1a3892649cd822bf85b603d6a2b64b7ebd" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getDamage</name></member>
       <member refid="classendstone_1_1ItemMeta_1a612f7b82c6ece41678ed8881acab96ee" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getDisplayName</name></member>
@@ -335,7 +335,7 @@
       <member refid="classendstone_1_1WritableBookMeta_1a207196509c31e42333531d547b0f1af0" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getPageCount</name></member>
       <member refid="classendstone_1_1WritableBookMeta_1a488476c1a3cd831188fdeb8f8ae26d3d" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getPages</name></member>
       <member refid="classendstone_1_1ItemMeta_1ad8d3243a6a5621568ef2f4ce505c42d7" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getRepairCost</name></member>
-      <member refid="classendstone_1_1BookMeta_1ad3ccd6d94c0ccca6f27161bd66a7865d" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getTitle</name></member>
+      <member refid="classendstone_1_1BookMeta_1a1d5ed474b36429b54411bec32d77b350" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>getTitle</name></member>
       <member refid="classendstone_1_1BookMeta_1a998af616da38d1fae1540ed543a50858" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>hasAuthor</name></member>
       <member refid="classendstone_1_1ItemMeta_1af5939a3ac6202136120dcab179c8e9d6" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>hasConflictingEnchant</name></member>
       <member refid="classendstone_1_1ItemMeta_1ae2ded35522da3ad4a77ca127cd78d938" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>hasDamage</name></member>
@@ -361,7 +361,7 @@
       <member refid="classendstone_1_1WritableBookMeta_1a8ac8922569392b56172011e714c38b37" prot="public" virt="non-virtual"><scope>endstone::BookMeta</scope><name>setPages</name></member>
       <member refid="classendstone_1_1WritableBookMeta_1af78248585a392637bb362107854f5d87" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>setPages</name></member>
       <member refid="classendstone_1_1ItemMeta_1a5377c0928c991a4e9ea1294b1f38bc1d" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>setRepairCost</name></member>
-      <member refid="classendstone_1_1BookMeta_1aaf83599af609f13ffcff2529058f82a5" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>setTitle</name></member>
+      <member refid="classendstone_1_1BookMeta_1a9dbbafcaa5848e7f8a19eabbafa1c880" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>setTitle</name></member>
       <member refid="classendstone_1_1ItemMeta_1a4cd10bea89892329e54fec6ffc67a137" prot="public" virt="pure-virtual"><scope>endstone::BookMeta</scope><name>setUnbreakable</name></member>
       <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::BookMeta</scope><name>~Object</name></member>
     </listofallmembers>

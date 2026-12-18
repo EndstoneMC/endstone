@@ -118,15 +118,15 @@ Inherits the following classes: [endstone::WritableBookMeta](classendstone_1_1Wr
 
 | Type | Name |
 | ---: | :--- |
-| virtual std::string | [**getAuthor**](#function-getauthor) () const = 0<br>_Gets the author of the book._  |
+| virtual std::optional&lt; std::string &gt; | [**getAuthor**](#function-getauthor) () const = 0<br>_Gets the author of the book._  |
 | virtual std::optional&lt; [**Generation**](classendstone_1_1BookMeta.md#enum-generation) &gt; | [**getGeneration**](#function-getgeneration) () const = 0<br>_Gets the generation of the book._  |
-| virtual std::string | [**getTitle**](#function-gettitle) () const = 0<br>_Gets the title of the book._  |
+| virtual std::optional&lt; std::string &gt; | [**getTitle**](#function-gettitle) () const = 0<br>_Gets the title of the book._  |
 | virtual bool | [**hasAuthor**](#function-hasauthor) () const = 0<br>_Checks for the existence of an author in the book._  |
 | virtual bool | [**hasGeneration**](#function-hasgeneration) () const = 0<br>_Checks for the existence of generation level in the book._  |
 | virtual bool | [**hasTitle**](#function-hastitle) () const = 0<br>_Checks for the existence of a title in the book._  |
 | virtual void | [**setAuthor**](#function-setauthor) (std::optional&lt; std::string &gt; author) = 0<br>_Sets the author of the book. Removes author when given std::nullopt._  |
 | virtual void | [**setGeneration**](#function-setgeneration) (std::optional&lt; [**Generation**](classendstone_1_1BookMeta.md#enum-generation) &gt; generation) = 0<br>_Sets the generation of the book. Removes generation when given std::nullopt._  |
-| virtual void | [**setTitle**](#function-settitle) (std::optional&lt; std::string &gt; title) = 0<br>_Sets the title of the book._  |
+| virtual bool | [**setTitle**](#function-settitle) (std::optional&lt; std::string &gt; title) = 0<br>_Sets the title of the book._  |
 
 
 ## Public Functions inherited from endstone::WritableBookMeta
@@ -143,7 +143,7 @@ See [endstone::WritableBookMeta](classendstone_1_1WritableBookMeta.md)
 | virtual bool | [**hasPages**](classendstone_1_1WritableBookMeta.md#function-haspages) () const = 0<br>_Checks for the existence of pages in the book._  |
 | virtual void | [**setPage**](classendstone_1_1WritableBookMeta.md#function-setpage) (int page, std::string data) = 0<br>_Sets the specified page in the book. Pages of the book must be contiguous._  |
 |  void | [**setPages**](classendstone_1_1WritableBookMeta.md#function-setpages-12) (Args &&... pages) <br>_Clears the existing book pages, and sets the book to use the provided pages._  |
-| virtual void | [**setPages**](classendstone_1_1WritableBookMeta.md#function-setpages-22) (std::vector&lt; std::string &gt; pages) = 0<br>_Maximum 50 pages with 256 characters per page._  |
+| virtual void | [**setPages**](classendstone_1_1WritableBookMeta.md#function-setpages-22) (std::vector&lt; std::string &gt; pages) = 0<br>_Maximum 50 pages with 256 bytes per page._  |
 
 
 ## Public Functions inherited from endstone::ItemMeta
@@ -325,7 +325,7 @@ enum endstone::BookMeta::Generation {
 
 _Gets the author of the book._ 
 ```C++
-virtual std::string endstone::BookMeta::getAuthor () const = 0
+virtual std::optional< std::string > endstone::BookMeta::getAuthor () const = 0
 ```
 
 
@@ -341,7 +341,7 @@ Plugins should check that [**hasAuthor()**](classendstone_1_1BookMeta.md#functio
 
 **Returns:**
 
-the author of the book 
+the author of the book, or std::nullopt if it has none 
 
 
 
@@ -389,7 +389,7 @@ the generation of the book
 
 _Gets the title of the book._ 
 ```C++
-virtual std::string endstone::BookMeta::getTitle () const = 0
+virtual std::optional< std::string > endstone::BookMeta::getTitle () const = 0
 ```
 
 
@@ -405,7 +405,7 @@ Plugins should check that [**hasTitle()**](classendstone_1_1BookMeta.md#function
 
 **Returns:**
 
-the title of the book 
+the title of the book, or std::nullopt if it has none 
 
 
 
@@ -550,7 +550,7 @@ virtual void endstone::BookMeta::setGeneration (
 
 _Sets the title of the book._ 
 ```C++
-virtual void endstone::BookMeta::setTitle (
+virtual bool endstone::BookMeta::setTitle (
     std::optional< std::string > title
 ) = 0
 ```
@@ -561,7 +561,7 @@ virtual void endstone::BookMeta::setTitle (
 
 **Note:**
 
-Limited to 16 characters. Removes title when given std::nullopt.
+Limited to 16 bytes. Removes title when given std::nullopt.
 
 
 

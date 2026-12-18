@@ -40,13 +40,13 @@ public:
 
     [[nodiscard]] virtual bool hasTitle() const = 0;
 
-    [[nodiscard]] virtual std::string getTitle() const = 0;
+    [[nodiscard]] virtual std::optional<std::string> getTitle() const = 0;
 
-    virtual void setTitle(std::optional<std::string> title) = 0;
+    virtual bool setTitle(std::optional<std::string> title) = 0;
 
     [[nodiscard]] virtual bool hasAuthor() const = 0;
 
-    [[nodiscard]] virtual std::string getAuthor() const = 0;
+    [[nodiscard]] virtual std::optional<std::string> getAuthor() const = 0;
 
     virtual void setAuthor(std::optional<std::string> author) = 0;
 

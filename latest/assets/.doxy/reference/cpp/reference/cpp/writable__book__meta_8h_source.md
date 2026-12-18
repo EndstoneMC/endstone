@@ -24,7 +24,9 @@
 
 #pragma once
 
+#include <concepts>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "endstone/inventory/meta/item_meta.h"
@@ -43,7 +45,7 @@ public:
     template <std::convertible_to<std::string>... Args>
     void setPages(Args &&...pages)
     {
-        setPages(std::vector<std::string>{&pages...});
+        setPages(std::vector<std::string>{std::forward<Args>(pages)...});
     }
 
     virtual void setPages(std::vector<std::string> pages) = 0;
@@ -51,7 +53,7 @@ public:
     template <std::convertible_to<std::string>... Args>
     void addPage(Args &&...pages)
     {
-        addPage(std::vector<std::string>{&pages...});
+        addPage(std::vector<std::string>{std::forward<Args>(pages)...});
     }
 
     virtual void addPage(std::vector<std::string> pages) = 0;
