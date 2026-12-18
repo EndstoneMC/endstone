@@ -29,8 +29,8 @@ public:
     void setType(std::string type) override;
     void setType(std::string type, bool apply_physics) override;
     [[nodiscard]] NotNull<BlockData> getData() const override;
-    void setData(const BlockData &data) override;
-    void setData(const BlockData &data, bool apply_physics) override;
+    void setData(const NotNull<BlockData> &data) override;
+    void setData(const NotNull<BlockData> &data, bool apply_physics) override;
     NotNull<Block> getRelative(int offset_x, int offset_y, int offset_z) override;
     NotNull<Block> getRelative(BlockFace face) override;
     NotNull<Block> getRelative(BlockFace face, int distance) override;

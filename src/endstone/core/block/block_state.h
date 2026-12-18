@@ -29,7 +29,7 @@ public:
     [[nodiscard]] std::string getType() const override;
     void setType(std::string type) override;
     [[nodiscard]] NotNull<BlockData> getData() const override;
-    void setData(const BlockData &data) override;
+    void setData(const NotNull<BlockData> &data) override;
     [[nodiscard]] NotNull<Dimension> getDimension() const override;
     [[nodiscard]] int getX() const override;
     [[nodiscard]] int getY() const override;

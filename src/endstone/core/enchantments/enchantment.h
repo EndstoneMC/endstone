@@ -25,7 +25,7 @@ public:
     [[nodiscard]] std::string getTranslationKey() const override;
     [[nodiscard]] int getMaxLevel() const override;
     [[nodiscard]] int getStartLevel() const override;
-    [[nodiscard]] bool conflictsWith(const Enchantment &other) const override;
+    [[nodiscard]] bool conflictsWith(const NotNull<Enchantment> &other) const override;
     [[nodiscard]] bool canEnchantItem(const ItemStack &item) const override;
 
     [[nodiscard]] const Enchant &getHandle() const;

@@ -387,8 +387,7 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &of
         .def_property_readonly("id", &Skin::getId, "Get the Skin ID.")
         .def_property_readonly("image", &Skin::getImage, "Get the Skin image.", py::return_value_policy::reference)
         .def_property_readonly("cape_id", &Skin::getCapeId, "Get the Cape ID.")
-        .def_property_readonly("cape_image", &Skin::getCapeImage, "Get the Cape image.",
-                               py::return_value_policy::reference);
+        .def_property_readonly("cape_image", &Skin::getCapeImage, "Get the Cape image.");
 
     offline_player  //
         .def_property_readonly("name", &OfflinePlayer::getName, "Returns the name of this player")

@@ -19,12 +19,12 @@
 #include "endstone/core/server.h"
 
 namespace endstone::core {
-EndstoneMapMeta::EndstoneMapMeta(const ItemMeta *meta) : EndstoneItemMetaBase(meta)
+EndstoneMapMeta::EndstoneMapMeta(const Nullable<ItemMeta> &meta) : EndstoneItemMetaBase(meta)
 {
     if (!meta || !meta->as<MapMeta>()) {
         return;
     }
-    auto *m = static_cast<const EndstoneMapMeta *>(meta);
+    const auto m = meta.as<EndstoneMapMeta>();
     map_id_ = m->map_id_;
     display_players_ = m->display_players_;
 }

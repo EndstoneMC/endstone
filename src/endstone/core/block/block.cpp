@@ -43,7 +43,7 @@ void EndstoneBlock::setType(std::string type)
 void EndstoneBlock::setType(std::string type, bool apply_physics)
 {
     const auto &server = EndstoneServer::getInstance();
-    return setData(*server.createBlockData(type), apply_physics);
+    return setData(server.createBlockData(type), apply_physics);
 }
 
 NotNull<BlockData> EndstoneBlock::getData() const
@@ -51,14 +51,14 @@ NotNull<BlockData> EndstoneBlock::getData() const
     return std::make_shared<EndstoneBlockData>(getMinecraftBlock());
 }
 
-void EndstoneBlock::setData(const BlockData &data)
+void EndstoneBlock::setData(const NotNull<BlockData> &data)
 {
-    return setData(std::move(data), true);
+    return setData(data, true);
 }
 
-void EndstoneBlock::setData(const BlockData &data, bool apply_physics)
+void EndstoneBlock::setData(const NotNull<BlockData> &data, bool apply_physics)
 {
-    const ::Block &block = static_cast<const EndstoneBlockData &>(data).getHandle();
+    const ::Block &block = data.as<EndstoneBlockData>()->getHandle();
     if (apply_physics) {
         block_source_.get().setBlock(block_pos_, block, BlockType::UPDATE_NEIGHBORS | BlockType::UPDATE_CLIENTS,
                                      nullptr, nullptr);

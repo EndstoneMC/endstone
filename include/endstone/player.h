@@ -479,7 +479,7 @@ public:
      *
      * @param map The map to send
      */
-    virtual void sendMap(MapView &map) = 0;
+    virtual void sendMap(const NotNull<MapView> &map) = 0;
 };
 
 }  // namespace endstone

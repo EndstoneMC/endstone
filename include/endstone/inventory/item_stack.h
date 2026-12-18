@@ -178,7 +178,7 @@ public:
      * @param meta new ItemMeta, or null to indicate meta data be cleared.
      * @return True if successfully applied ItemMeta
      */
-    bool setItemMeta(ItemMeta *meta) { return impl_->setItemMeta(meta); }
+    bool setItemMeta(const Nullable<ItemMeta> &meta) { return impl_->setItemMeta(meta); }
 
 private:
     friend class core::EndstoneItemStack;
@@ -198,7 +198,7 @@ private:
         [[nodiscard]] virtual bool isSimilar(const Impl &other) const = 0;
         [[nodiscard]] virtual Nullable<ItemMeta> getItemMeta() const = 0;
         [[nodiscard]] virtual bool hasItemMeta() const = 0;
-        virtual bool setItemMeta(const ItemMeta *meta) = 0;
+        virtual bool setItemMeta(const Nullable<ItemMeta> &meta) = 0;
         [[nodiscard]] virtual CompoundTag getNbt() const = 0;
         virtual void setNbt(const CompoundTag &nbt) = 0;
     };

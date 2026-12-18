@@ -22,7 +22,7 @@
 namespace endstone::core {
 class EndstoneMapMeta : public EndstoneItemMetaBase<MapMeta> {
 public:
-    explicit EndstoneMapMeta(const ItemMeta *meta);
+    explicit EndstoneMapMeta(const Nullable<ItemMeta> &meta);
     explicit EndstoneMapMeta(const ::CompoundTag &tag);
     [[nodiscard]] bool hasMapId() const override;
     [[nodiscard]] MapId getMapId() const override;

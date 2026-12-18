@@ -148,10 +148,10 @@ Nullable<ItemMeta> EndstoneItemStack::getItemMeta() const
 
 bool EndstoneItemStack::hasItemMeta() const
 {
-    return hasItemMeta(&item_) && !EndstoneItemFactory::instance().equals(getItemMeta().get(), nullptr);
+    return hasItemMeta(&item_) && !EndstoneItemFactory::instance().equals(getItemMeta(), nullptr);
 }
 
-bool EndstoneItemStack::setItemMeta(const ItemMeta *meta)
+bool EndstoneItemStack::setItemMeta(const Nullable<ItemMeta> &meta)
 {
     return setItemMeta(&item_, meta);
 }
@@ -212,7 +212,7 @@ bool EndstoneItemStack::hasItemMeta(const ItemStackBase *item)
     return item != nullptr && !item->isNull() && item->getUserData() != nullptr && !item->getUserData()->isEmpty();
 }
 
-bool EndstoneItemStack::setItemMeta(ItemStackBase *item, const ItemMeta *meta)
+bool EndstoneItemStack::setItemMeta(ItemStackBase *item, const Nullable<ItemMeta> &meta)
 {
     if (item == nullptr || item->isNull()) {
         return false;
@@ -228,7 +228,7 @@ bool EndstoneItemStack::setItemMeta(ItemStackBase *item, const ItemMeta *meta)
         return false;
     }
 
-    const auto item_meta = EndstoneItemFactory::instance().asMetaFor(meta, type);
+    const auto item_meta = EndstoneItemFactory::instance().asMetaFor(meta.value(), type);
     if (!item_meta) {
         return true;
     }

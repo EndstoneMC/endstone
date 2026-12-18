@@ -24,12 +24,12 @@ public:
     static EndstoneItemFactory &instance();
 
     [[nodiscard]] Nullable<ItemMeta> getItemMeta(ItemTypeId type) const override;
-    [[nodiscard]] bool isApplicable(const ItemMeta *meta, ItemTypeId type) const override;
-    [[nodiscard]] bool equals(const ItemMeta *meta1, const ItemMeta *meta2) const override;
-    [[nodiscard]] Nullable<ItemMeta> asMetaFor(const ItemMeta *meta, ItemTypeId type) const override;
+    [[nodiscard]] bool isApplicable(const Nullable<ItemMeta> &meta, ItemTypeId type) const override;
+    [[nodiscard]] bool equals(const Nullable<ItemMeta> &meta1, const Nullable<ItemMeta> &meta2) const override;
+    [[nodiscard]] Nullable<ItemMeta> asMetaFor(const NotNull<ItemMeta> &meta, ItemTypeId type) const override;
 
 private:
-    [[nodiscard]] Nullable<ItemMeta> getItemMeta(const ItemTypeId &type, const ItemMeta *meta) const;
+    [[nodiscard]] Nullable<ItemMeta> getItemMeta(const ItemTypeId &type, const Nullable<ItemMeta> &meta) const;
 };
 
 }  // namespace endstone::core

@@ -46,12 +46,12 @@ class EndstoneItemMetaBase : public Interface, public ItemMetaExtras {
 public:
     using InterfaceType = Interface;
 
-    explicit EndstoneItemMetaBase(const ItemMeta *meta)
+    explicit EndstoneItemMetaBase(const Nullable<ItemMeta> &meta)
     {
-        if (meta == nullptr) {
+        if (!meta) {
             return;
         }
-        auto *m = static_cast<const EndstoneItemMetaBase *>(meta);
+        const auto m = meta.as<EndstoneItemMetaBase>();
         display_name_ = m->display_name_;
         lore_ = m->lore_;
         enchantments_ = m->enchantments_;
@@ -168,7 +168,7 @@ public:
             if (!enchant) {
                 continue;
             }
-            if (enchant->conflictsWith(*ench)) {
+            if (enchant->conflictsWith(ench.value())) {
                 return true;
             }
         }

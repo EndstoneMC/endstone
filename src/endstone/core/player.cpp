@@ -670,16 +670,16 @@ void EndstonePlayer::sendPacket(int packet_id, std::string_view payload) const
     getHandle().sendNetworkPacket(pk);
 }
 
-void EndstonePlayer::sendMap(MapView &map)
+void EndstonePlayer::sendMap(const NotNull<MapView> &map)
 {
-    if (deferToServerThread([id = map.getId()](EndstonePlayer &player) {
+    if (deferToServerThread([id = map->getId()](EndstonePlayer &player) {
             if (const auto view = player.server_.getMap(id)) {
-                player.sendMap(*view);
+                player.sendMap(view.value());
             }
         })) {
         return;
     }
-    auto &handle = static_cast<EndstoneMapView &>(map).getHandle();
+    auto &handle = map.as<EndstoneMapView>()->getHandle();
     auto packet = MinecraftPackets::createPacket(MinecraftPacketIds::MapData);
     auto &pk = static_cast<ClientboundMapItemDataPacket &>(*packet);
     pk.payload.map_id = handle.getMapId();

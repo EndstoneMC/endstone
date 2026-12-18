@@ -252,7 +252,7 @@ public:
      * @param other The enchantment to check against
      * @return True if there is a conflict.
      */
-    [[nodiscard]] virtual bool conflictsWith(const Enchantment &other) const = 0;
+    [[nodiscard]] virtual bool conflictsWith(const NotNull<Enchantment> &other) const = 0;
 
     /**
      * @brief Checks if this Enchantment may be applied to the given ItemStack.

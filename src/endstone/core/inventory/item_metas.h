@@ -39,7 +39,7 @@ public:
                 details.from_item_stack_ = [](const ::ItemStackBase &) -> Nullable<ItemMeta> {
                     return nullptr;
                 };
-                details.from_item_meta_ = [](ItemTypeId, const ItemMeta *) -> Nullable<ItemMeta> {
+                details.from_item_meta_ = [](ItemTypeId, const Nullable<ItemMeta> &) -> Nullable<ItemMeta> {
                     return nullptr;
                 };
             }
@@ -50,7 +50,7 @@ public:
                     const auto *tag = stack.hasUserData() ? stack.getUserData() : empty_tag.get();
                     return std::make_shared<T>(*tag);
                 };
-                details.from_item_meta_ = [](ItemTypeId, const ItemMeta *meta) -> Nullable<ItemMeta> {
+                details.from_item_meta_ = [](ItemTypeId, const Nullable<ItemMeta> &meta) -> Nullable<ItemMeta> {
                     return std::make_shared<T>(meta);
                 };
             }
@@ -62,7 +62,7 @@ public:
             return from_item_stack_(item);
         }
 
-        [[nodiscard]] Nullable<ItemMeta> fromItemMeta(const ItemTypeId &type, const ItemMeta *meta) const
+        [[nodiscard]] Nullable<ItemMeta> fromItemMeta(const ItemTypeId &type, const Nullable<ItemMeta> &meta) const
         {
             return from_item_meta_(type, meta);
         }
@@ -72,7 +72,7 @@ public:
     private:
         std::type_index meta_type_{typeid(void)};
         std::function<Nullable<ItemMeta>(const ::ItemStackBase &)> from_item_stack_;
-        std::function<Nullable<ItemMeta>(ItemTypeId, const ItemMeta *)> from_item_meta_;
+        std::function<Nullable<ItemMeta>(ItemTypeId, const Nullable<ItemMeta> &)> from_item_meta_;
     };
 
     static ItemMetaDetails &getItemMetaDetails(const ItemTypeId &type)

@@ -38,7 +38,7 @@ public:
     [[nodiscard]] bool isSimilar(const Impl &other) const override;
     [[nodiscard]] Nullable<ItemMeta> getItemMeta() const override;
     [[nodiscard]] bool hasItemMeta() const override;
-    bool setItemMeta(const ItemMeta *meta) override;
+    bool setItemMeta(const Nullable<ItemMeta> &meta) override;
     [[nodiscard]] CompoundTag getNbt() const override;
     void setNbt(const CompoundTag &nbt) override;
 
@@ -47,7 +47,7 @@ public:
     static const ItemType &getType(const ItemStackBase *item);
     static Nullable<ItemMeta> getItemMeta(const ItemStackBase *item);
     static bool hasItemMeta(const ItemStackBase *item);
-    static bool setItemMeta(ItemStackBase *item, const ItemMeta *meta);
+    static bool setItemMeta(ItemStackBase *item, const Nullable<ItemMeta> &meta);
 
 private:
     void adjustTagForItemMeta(ItemTypeId old_type);

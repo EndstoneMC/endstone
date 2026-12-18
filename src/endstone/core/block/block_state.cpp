@@ -58,9 +58,9 @@ NotNull<BlockData> EndstoneBlockState::getData() const
     return std::make_shared<EndstoneBlockData>(*block_);
 }
 
-void EndstoneBlockState::setData(const BlockData &data)
+void EndstoneBlockState::setData(const NotNull<BlockData> &data)
 {
-    block_ = &static_cast<const EndstoneBlockData &>(data).getHandle();
+    block_ = &data.as<EndstoneBlockData>()->getHandle();
 }
 
 NotNull<Dimension> EndstoneBlockState::getDimension() const
@@ -104,7 +104,7 @@ bool EndstoneBlockState::update(bool force, bool apply_physics)
     if (block->getType() != getType() && !force) {
         return false;
     }
-    block->setData(*getData(), apply_physics);
+    block->setData(getData(), apply_physics);
     return true;
 }
 

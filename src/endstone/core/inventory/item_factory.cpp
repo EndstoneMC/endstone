@@ -15,6 +15,7 @@
 #include "endstone/core/inventory/item_factory.h"
 
 #include "bedrock/world/item/item_instance.h"
+#include "endstone/check.h"
 #include "endstone/core/inventory/item_metas.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/inventory/meta/item_meta.h"
@@ -31,9 +32,9 @@ Nullable<ItemMeta> EndstoneItemFactory::getItemMeta(const ItemTypeId type) const
     return getItemMeta(type, nullptr);
 }
 
-bool EndstoneItemFactory::isApplicable(const ItemMeta *meta, const ItemTypeId type) const
+bool EndstoneItemFactory::isApplicable(const Nullable<ItemMeta> &meta, const ItemTypeId type) const
 {
-    if (meta == nullptr) {
+    if (!meta) {
         return false;
     }
     return meta->getExtras().applicableTo(type);
@@ -46,26 +47,27 @@ static bool equals0(const ItemMeta &meta1, const ItemMeta &meta2)
     return e1.equalsCommon(meta2) && e1.notUncommon(meta2) && e2.notUncommon(meta1);
 }
 
-bool EndstoneItemFactory::equals(const ItemMeta *meta1, const ItemMeta *meta2) const
+bool EndstoneItemFactory::equals(const Nullable<ItemMeta> &meta1, const Nullable<ItemMeta> &meta2) const
 {
-    if (meta1 == meta2 || (meta1 == nullptr && meta2 == nullptr)) {
+    if (meta1 == meta2) {
         return true;
     }
-    if (meta1 == nullptr) {
+    if (!meta1) {
         return meta2->getExtras().isEmpty();
     }
-    if (meta2 == nullptr) {
+    if (!meta2) {
         return meta1->getExtras().isEmpty();
     }
     return equals0(*meta1, *meta2);
 }
 
-Nullable<ItemMeta> EndstoneItemFactory::asMetaFor(const ItemMeta *meta, ItemTypeId type) const
+Nullable<ItemMeta> EndstoneItemFactory::asMetaFor(const NotNull<ItemMeta> &meta, ItemTypeId type) const
 {
+    Preconditions::checkArgument(meta != nullptr, "ItemMeta cannot be null");
     return getItemMeta(type, meta);
 }
 
-Nullable<ItemMeta> EndstoneItemFactory::getItemMeta(const ItemTypeId &type, const ItemMeta *meta) const
+Nullable<ItemMeta> EndstoneItemFactory::getItemMeta(const ItemTypeId &type, const Nullable<ItemMeta> &meta) const
 {
     return EndstoneItemMetas::getItemMetaDetails(type).fromItemMeta(type, meta);
 }
