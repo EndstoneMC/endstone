@@ -15,11 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **BREAKING**: Replaced `asPlayer()`, `asMob()`, `asConsole()`, `asPluginCommand()`, `ItemMeta::getType()` and the other `asXxx()` casts with `as<T>()` and `is<T>()`; in Python, use `isinstance()` as before.
-- **BREAKING**: C++ `Scheduler::getPendingTasks()` returns `NotNull<Task>` handles instead of raw pointers.
-- **BREAKING**: C++ `Player::getInventory()` and `Player::getEnderChest()` return `NotNull` handles instead of references.
-- **BREAKING**: C++ `Identifier` now owns its text, so constants such as `Enchantment::Protection` are no longer `constexpr`.
+- **BREAKING**: The C++ API passes and returns objects as `NotNull` and `Nullable` handles instead of raw pointers and references.
 - **BREAKING**: `Permission.children` is a live mapping instead of a `dict` copy, so editing it and calling `recalculate_permissibles()` takes effect; wrap it in `dict()` where a real `dict` is needed.
-- **BREAKING**: C++ `PluginManager::callEvent()` takes a `NotNull<Event>` and `registerEvent()` executors receive one, so a plugin can keep an event after its handler returns.
 - **BREAKING**: `BlockPlaceEvent.block` is now the placed block, and `block_placed_state` and `block_replaced` become `block_placed` and `block_replaced_state`.
 - **BREAKING**: `ActorExplodeEvent.block_list` and `BlockExplodeEvent.block_list` are live lists that edit the event in place and can no longer be assigned.
 
@@ -29,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed an event kept by a plugin past its handler reading freed memory.
+- Fixed an `Identifier` built from a temporary string reading freed memory.
 - Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
 - Fixed a block or block state kept by a plugin reading freed memory once its dimension unloaded.
 - Fixed the server crashing on a broadcast after a plugin kept a `Player` past their quit.
