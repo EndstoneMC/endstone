@@ -311,6 +311,14 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
                       "Gets or sets the message to send to all online players for this skin change.");
     bind_event<PlayerTeleportEvent, PlayerMoveEvent>(
         m, "PlayerTeleportEvent", "Called when a player is teleported from one location to another.");
+    bind_event<PlayerToggleSneakEvent, PlayerEvent>(m, "PlayerToggleSneakEvent",
+                                                    "Called when a player toggles their sneaking state.")
+        .def_property_readonly("is_sneaking", &PlayerToggleSneakEvent::isSneaking,
+                               "Returns whether the player is now sneaking or not.");
+    bind_event<PlayerToggleSprintEvent, PlayerEvent>(m, "PlayerToggleSprintEvent",
+                                                     "Called when a player toggles their sprinting state.")
+        .def_property_readonly("is_sprinting", &PlayerToggleSprintEvent::isSprinting,
+                               "Gets whether the player is now sprinting or not.");
     bind_event<PlayerPortalEvent, PlayerTeleportEvent>(m, "PlayerPortalEvent", R"doc(
     Called when a player is about to teleport because it is in contact with a portal.
 

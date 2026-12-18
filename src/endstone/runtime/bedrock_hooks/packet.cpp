@@ -51,6 +51,8 @@
 #include "endstone/event/player/player_jump_event.h"
 #include "endstone/event/player/player_move_event.h"
 #include "endstone/event/player/player_skin_change_event.h"
+#include "endstone/event/player/player_toggle_sneak_event.h"
+#include "endstone/event/player/player_toggle_sprint_event.h"
 #include "endstone/runtime/hook.h"
 
 namespace endstone::core {
@@ -215,6 +217,25 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         }
     }
 
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    const auto &plugin_manager = server.getEndstonePluginManager();
+    if (plugin_manager.isEventRegistered<PlayerToggleSprintEvent>()) {
+        if (packet.getInput(PlayerAuthInputPacket::InputData::StartSprinting) && !player->isSprinting()) {
+            EndstoneEventFactory::call<PlayerToggleSprintEvent>(endstone_player, true);
+        }
+        if (packet.getInput(PlayerAuthInputPacket::InputData::StopSprinting) && player->isSprinting()) {
+            EndstoneEventFactory::call<PlayerToggleSprintEvent>(endstone_player, false);
+        }
+    }
+    if (plugin_manager.isEventRegistered<PlayerToggleSneakEvent>()) {
+        if (packet.getInput(PlayerAuthInputPacket::InputData::StartSneaking) && !player->isSneaking()) {
+            EndstoneEventFactory::call<PlayerToggleSneakEvent>(endstone_player, true);
+        }
+        if (packet.getInput(PlayerAuthInputPacket::InputData::StopSneaking) && player->isSneaking()) {
+            EndstoneEventFactory::call<PlayerToggleSneakEvent>(endstone_player, false);
+        }
+    }
+
     auto &actions = packet.payload.player_block_actions.actions_;
     for (auto it = actions.begin(); it != actions.end();) {
         const auto &action = *it;
@@ -232,8 +253,6 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
         ++it;
     }
 
-    const auto &server = endstone::core::EndstoneServer::getInstance();
-    const auto &plugin_manager = server.getEndstonePluginManager();
     const bool jump_registered = plugin_manager.isEventRegistered<PlayerJumpEvent>();
     const bool move_registered = plugin_manager.isEventRegistered<PlayerMoveEvent>();
     if (!jump_registered && !move_registered) {
