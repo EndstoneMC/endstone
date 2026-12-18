@@ -242,6 +242,13 @@ public:
     virtual void setFlying(bool value) = 0;
 
     /**
+     * @brief Checks to see if this player is currently crawling or not.
+     *
+     * @return True if the player is crawling, else false.
+     */
+    [[nodiscard]] virtual bool isCrawling() const = 0;
+
+    /**
      * @brief Gets the current allowed speed that a client can fly.
      *
      * @return The current allowed speed, default is 0.05.

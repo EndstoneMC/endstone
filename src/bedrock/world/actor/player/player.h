@@ -184,6 +184,7 @@ public:
     // Abilities
     [[nodiscard]] LayeredAbilities &getAbilities();
     [[nodiscard]] LayeredAbilities const &getAbilities() const;
+    [[nodiscard]] bool isCrawling() const;
     [[nodiscard]] bool isEmoting() const;
     [[nodiscard]] bool isFlying() const;
     [[nodiscard]] bool isEquipmentHidden() const;

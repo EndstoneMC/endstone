@@ -67,6 +67,7 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holde
 
     mob.def_property_readonly("is_gliding", &Mob::isGliding,
                               "Checks to see if an actor is gliding, such as using an Elytra.")
+        .def_property_readonly("is_swimming", &Mob::isSwimming, "Checks to see if an actor is swimming.")
         .def_property("health", &Mob::getHealth, &Mob::setHealth,
                       "Gets or sets the entity's health from 0 to its max possible value, where 0 is dead.")
         .def_property("max_health", &Mob::getMaxHealth, &Mob::setMaxHealth,

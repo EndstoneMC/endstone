@@ -113,6 +113,7 @@ public:
     void setAllowFlight(bool flight) override;
     [[nodiscard]] bool isFlying() const override;
     void setFlying(bool value) override;
+    [[nodiscard]] bool isCrawling() const override;
     [[nodiscard]] float getFlySpeed() const override;
     void setFlySpeed(float value) const override;
     [[nodiscard]] float getWalkSpeed() const override;

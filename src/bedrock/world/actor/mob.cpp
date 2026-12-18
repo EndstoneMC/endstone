@@ -36,6 +36,11 @@ bool Mob::isGliding() const
     return getStatusFlag(ActorFlags::GLIDING);
 }
 
+bool Mob::isSwimming() const
+{
+    return getStatusFlag(ActorFlags::SWIMMING);
+}
+
 bool Mob::isSprinting() const
 {
     return getStatusFlag(ActorFlags::SPRINTING);

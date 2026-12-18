@@ -111,6 +111,14 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
                       "Gets or sets the location that this actor moved from.")
         .def_property("to_location", &ActorTeleportEvent::getTo, &ActorTeleportEvent::setTo,
                       "Gets or sets the location that this actor moved to.");
+    bind_event<ActorToggleGlideEvent, ActorEvent<Mob>>(
+        m, "ActorToggleGlideEvent", "Called when an Actor's gliding state is toggled with an elytra.")
+        .def_property_readonly("is_gliding", &ActorToggleGlideEvent::isGliding,
+                               "Whether the actor is now gliding or has stopped gliding.");
+    bind_event<ActorToggleSwimEvent, ActorEvent<Mob>>(m, "ActorToggleSwimEvent",
+                                                      "Called when an Actor's swimming state is toggled.")
+        .def_property_readonly("is_swimming", &ActorToggleSwimEvent::isSwimming,
+                               "Whether the actor is now swimming or has stopped swimming.");
 
     // Block events
     bind_event<BlockEvent, Event>(m, "BlockEvent", "Represents an Block-related event")
@@ -337,6 +345,14 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
     bind_event<PlayerPickupItemEvent, PlayerEvent, ICancellable>(
         m, "PlayerPickupItemEvent", "Called when a player picks an item up from the ground.")
         .def_property_readonly("item", &PlayerPickupItemEvent::getItem, "Gets the Item picked up by the entity.");
+    bind_event<PlayerToggleCrawlEvent, PlayerEvent>(m, "PlayerToggleCrawlEvent",
+                                                    "Called when a player toggles their crawling state.")
+        .def_property_readonly("is_crawling", &PlayerToggleCrawlEvent::isCrawling,
+                               "Whether the player is trying to start or stop crawling.");
+    bind_event<PlayerToggleFlightEvent, PlayerEvent>(m, "PlayerToggleFlightEvent",
+                                                     "Called when a player toggles their flying state.")
+        .def_property_readonly("is_flying", &PlayerToggleFlightEvent::isFlying,
+                               "Whether the player is trying to start or stop flying.");
 
     // Server events
     bind_event<ServerEvent, Event>(m, "ServerEvent", "Represents a server-related event");

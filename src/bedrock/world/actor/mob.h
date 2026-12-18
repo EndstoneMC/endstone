@@ -91,6 +91,7 @@ public:
     static Mob *tryGetFromEntity(EntityContext &entity, bool include_removed = false);
 
     [[nodiscard]] bool isGliding() const;
+    [[nodiscard]] bool isSwimming() const;
     [[nodiscard]] bool isSprinting() const;
     void setYBodyRotation(float rotation);
     int getNoActionTime() const;

@@ -435,6 +435,7 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &of
                       "Gets or sets the players current experience level.")
         .def_property_readonly("total_exp", &Player::getTotalExp, "Gets the players total experience points.")
         .def_property("is_flying", &Player::isFlying, &Player::setFlying, "If the player is currently flying or not.")
+        .def_property_readonly("is_crawling", &Player::isCrawling, "If the player is currently crawling or not.")
         .def_property("allow_flight", &Player::getAllowFlight, &Player::setAllowFlight,
                       "If the Player is allowed to fly via jump key double-tap.")
         .def_property("fly_speed", &Player::getFlySpeed, &Player::setFlySpeed,
