@@ -44,9 +44,6 @@ public:
     void setCancelled(bool cancel) override { EventType::cancelled_ = cancel; }
 
     void cancel() final { setCancelled(true); }
-
-private:
-    [[nodiscard]] bool isCancellable() const final { return true; }
 };
 }  // namespace endstone
 ```

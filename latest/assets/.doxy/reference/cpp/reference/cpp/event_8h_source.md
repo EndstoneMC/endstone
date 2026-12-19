@@ -50,7 +50,6 @@ public:
     [[nodiscard]] bool isAsynchronous() const { return async_; }
 
 private:
-    [[nodiscard]] virtual bool isCancellable() const { return false; }
     [[nodiscard]] virtual bool isCancelled() const { return false; }
 
     template <class T>
