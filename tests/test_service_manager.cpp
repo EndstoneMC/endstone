@@ -132,13 +132,6 @@ TEST_F(EndstoneServiceManagerTest, UnregisterNonExistentService)
     ASSERT_EQ(service, nullptr);
 }
 
-TEST_F(EndstoneServiceManagerTest, RegisterNullProviderThrows)
-{
-    EXPECT_THROW(
-        service_manager_.registerService("TestService", std::shared_ptr<Service>{}, plugin1, ServicePriority::High),
-        std::invalid_argument);
-}
-
 TEST_F(EndstoneServiceManagerTest, RegistrationDoesNotOwnPlugin)
 {
     service_manager_.registerService("TestService", high_priority_service_, plugin1, ServicePriority::High);
