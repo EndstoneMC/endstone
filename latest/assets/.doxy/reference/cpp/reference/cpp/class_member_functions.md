@@ -501,7 +501,7 @@
 * **isBanned** ([**endstone::BanList**](classendstone_1_1BanList.md), [**endstone::IpBanList**](classendstone_1_1IpBanList.md), [**endstone::PlayerBanList**](classendstone_1_1PlayerBanList.md))
 * **isVisible** ([**endstone::BossBar**](classendstone_1_1BossBar.md), [**endstone::MapCursor**](classendstone_1_1MapCursor.md))
 * **isCancellable** ([**endstone::Cancellable**](classendstone_1_1Cancellable.md), [**endstone::Event**](classendstone_1_1Event.md))
-* **isCancelled** ([**endstone::Cancellable**](classendstone_1_1Cancellable.md), [**endstone::ICancellable**](classendstone_1_1ICancellable.md), [**endstone::Task**](classendstone_1_1Task.md))
+* **isCancelled** ([**endstone::Cancellable**](classendstone_1_1Cancellable.md), [**endstone::Event**](classendstone_1_1Event.md), [**endstone::ICancellable**](classendstone_1_1ICancellable.md), [**endstone::Task**](classendstone_1_1Task.md))
 * **info** ([**endstone::ClassInfo**](classendstone_1_1ClassInfo.md), [**endstone::Logger**](classendstone_1_1Logger.md))
 * **isInstanceOf** ([**endstone::Command**](classendstone_1_1Command.md), [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md), [**endstone::Level**](classendstone_1_1Level.md), [**endstone::MapView**](classendstone_1_1MapView.md), [**endstone::Object**](classendstone_1_1Object.md), [**endstone::Permission**](classendstone_1_1Permission.md), [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md), [**endstone::Plugin**](classendstone_1_1Plugin.md), [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md), [**endstone::Scoreboard**](classendstone_1_1Scoreboard.md))
 * **isRegistered** ([**endstone::Command**](classendstone_1_1Command.md))
