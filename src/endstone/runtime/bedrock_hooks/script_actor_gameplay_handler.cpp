@@ -17,9 +17,11 @@
 #include "bedrock/world/actor/actor.h"
 #include "endstone/core/actor/actor.h"
 #include "endstone/core/actor/mob.h"
+#include "endstone/core/block/block.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/server.h"
+#include "endstone/event/actor/actor_change_block_event.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_death_event.h"
 #include "endstone/event/actor/actor_dismount_event.h"
@@ -94,6 +96,23 @@ bool handleEvent(const ActorStopRidingEvent &event)
                                                                       vehicle->getEndstoneActor(), cancellable);
     return !e->isCancelled();
 }
+
+bool handleEvent(const ActorGriefingBlockEvent &event)
+{
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    if (!server.getEndstonePluginManager().isEventRegistered<endstone::ActorChangeBlockEvent>()) {
+        return true;
+    }
+
+    auto *actor = WeakEntityRef(event.actor_context).tryUnwrap<::Actor>();
+    if (!actor || !event.block_source_handle || !*event.block_source_handle) {
+        return true;
+    }
+
+    auto e = EndstoneEventFactory::call<endstone::ActorChangeBlockEvent>(
+        actor->getEndstoneActor(), endstone::core::EndstoneBlock::at(**event.block_source_handle, event.pos));
+    return !e->isCancelled();
+}
 }  // namespace
 
 HandlerResult ScriptActorGameplayHandler::handleEvent1(const ActorGameplayEvent<void> &event)
@@ -116,7 +135,8 @@ GameplayHandlerResult<CoordinatorResult> ScriptActorGameplayHandler::handleEvent
 {
     auto visitor = [&](auto &&arg) -> GameplayHandlerResult<CoordinatorResult> {
         using T = std::decay_t<decltype(arg)>;
-        if constexpr (std::is_same_v<T, Details::ValueOrRef<const ActorStopRidingEvent>>) {
+        if constexpr (std::is_same_v<T, Details::ValueOrRef<const ActorStopRidingEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<const ActorGriefingBlockEvent>>) {
             if (!handleEvent(arg.value())) {
                 return {HandlerResult::BypassListeners, CoordinatorResult::Cancel};
             }

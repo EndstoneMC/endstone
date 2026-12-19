@@ -99,6 +99,11 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                                py::return_value_policy::reference_internal,
                                "Returns the list of blocks that would have been removed or were removed from the "
                                "explosion event.");
+    bind_event<ActorChangeBlockEvent, ActorEvent<Actor>, ICancellable>(
+        m, "ActorChangeBlockEvent",
+        "Called when any Actor changes a block and a more specific event is not available.\n\nIt is not called for "
+        "falling blocks landing or for sheep eating grass.")
+        .def_property_readonly("block", &ActorChangeBlockEvent::getBlock, "Gets the block the actor is changing.");
     bind_event<ActorDismountEvent, ActorEvent<Actor>, ICancellable>(m, "ActorDismountEvent",
                                                                     "Called when an Actor stops riding another Actor.")
         .def_property_readonly("dismounted", &ActorDismountEvent::getDismounted,
