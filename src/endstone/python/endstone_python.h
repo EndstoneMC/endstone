@@ -14,6 +14,11 @@
 
 #pragma once
 
+#include <format>
+#include <string>
+#include <string_view>
+#include <utility>
+
 #include <pybind11/chrono.h>
 #include <pybind11/functional.h>
 #include <pybind11/native_enum.h>
@@ -29,3 +34,20 @@
 
 template <typename... Ts>
 struct type_list {};
+
+namespace endstone::python {
+template <typename Class>
+Class def_registry_type(Class cls)
+{
+    using T = typename Class::type;
+    auto name = cls.attr("__name__").template cast<std::string>();
+    cls.def("__str__", [](const T &self) { return std::string(self.getId()); })
+        .def("__repr__", [name = std::move(name)](const T &self) { return std::format("{}({})", name, self.getId()); })
+        .def("__hash__", [](const T &self) { return pybind11::hash(pybind11::str(std::string(self.getId()))); })
+        .def(pybind11::self == pybind11::self)  // NOLINT(misc-redundant-expression)
+        .def(pybind11::self != pybind11::self)  // NOLINT(misc-redundant-expression)
+        .def(pybind11::self == std::string_view())
+        .def(pybind11::self != std::string_view());
+    return cls;
+}
+}  // namespace endstone::python

@@ -36,7 +36,8 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
         .finalize();
 
     // register class handles up front so cross-references render as Python names in the stubs
-    auto block_type = py::class_<BlockType, py::smart_holder>(m, "BlockType", "Represents a block type.");
+    auto block_type =
+        def_registry_type(py::class_<BlockType, py::smart_holder>(m, "BlockType", "Represents a block type."));
     auto block_data =
         py::class_<BlockData, py::smart_holder>(m, "BlockData", "Represents the data related to a live block");
     auto block_state = py::class_<BlockState, py::smart_holder>(
@@ -52,14 +53,7 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
                                "Returns true if this BlockType has a corresponding ItemType.")
         .def("create_block_data", &BlockType::createBlockData,
              "Creates a new BlockData instance for this block type, with all properties initialized to defaults.")
-        .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.")
-        .def("__str__", &BlockType::getId)
-        .def("__repr__", [](const BlockType &self) { return std::format("BlockType({})", self.getId()); })
-        .def("__hash__", [](const BlockType &self) { return py::hash(py::str(std::string(self.getId()))); })
-        .def(py::self == py::self)
-        .def(py::self != py::self)
-        .def(py::self == std::string_view())
-        .def(py::self != std::string_view());
+        .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.");
 
     block_data.def_property_readonly("type", &BlockData::getType, "Get the block type represented by this block data.")
         .def_property_readonly("block_states", &BlockData::getBlockStates, "Gets the block states for this block.")

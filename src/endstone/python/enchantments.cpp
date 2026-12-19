@@ -22,7 +22,7 @@ namespace endstone::python {
 
 void init_enchantments(py::module_ &m)
 {
-    py::class_<Enchantment, py::smart_holder>(m, "Enchantment")
+    def_registry_type(py::class_<Enchantment, py::smart_holder>(m, "Enchantment"))
         .def_property_readonly_static("PROTECTION", [](const py::object &) { return Enchantment::Protection; })
         .def_property_readonly_static("FIRE_PROTECTION", [](const py::object &) { return Enchantment::FireProtection; })
         .def_property_readonly_static("FEATHER_FALLING", [](const py::object &) { return Enchantment::FeatherFalling; })
@@ -83,13 +83,7 @@ void init_enchantments(py::module_ &m)
         .def("can_enchant_item", &Enchantment::canEnchantItem, py::arg("item"),
              "Checks if this Enchantment may be applied to the given ItemStack.\n\nThis does not check if it conflicts "
              "with any enchantments already applied to the item.")
-        .def_static("get", &Enchantment::get, py::arg("name"), "Attempts to get the Enchantment with the given name.")
-        .def("__str__", &Enchantment::getId)
-        .def("__hash__", [](const Enchantment &self) { return py::hash(py::str(std::string(self.getId()))); })
-        .def(py::self == py::self)
-        .def(py::self != py::self)
-        .def(py::self == std::string_view())
-        .def(py::self != std::string_view());
+        .def_static("get", &Enchantment::get, py::arg("name"), "Attempts to get the Enchantment with the given name.");
 }
 
 }  // namespace endstone::python

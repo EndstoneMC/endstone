@@ -66,6 +66,29 @@ PYBIND11_MODULE(_python, m)  // NOLINT(*-use-anonymous-namespace)
     py::options options;
     options.disable_enum_members_docstring();
 
+    py::class_<Identifier<void>>(
+        m, "Identifier",
+        "Represents a string based identifier which consists of two components - a namespace and a key.")
+        .def(py::init<std::string_view>(), py::arg("id"),
+             "Create an identifier from a string such as `namespace:key`, using the `minecraft` namespace when none is "
+             "given.")
+        .def(py::init<std::string_view, std::string_view>(), py::arg("namespace_"), py::arg("key"),
+             "Create an identifier in a specific namespace.")
+        .def_property_readonly(
+            "namespace", [](const Identifier<void> &self) { return self.getNamespace(); },
+            "The namespace of this identifier.")
+        .def_property_readonly(
+            "key", [](const Identifier<void> &self) { return self.getKey(); }, "The key of this identifier.")
+        .def("__str__", [](const Identifier<void> &self) { return std::format("{}", self); })
+        .def("__repr__", [](const Identifier<void> &self) { return std::format("Identifier({})", self); })
+        .def("__hash__", [](const Identifier<void> &self) { return py::hash(py::str(std::format("{}", self))); })
+        .def(py::self == py::self)  // NOLINT(misc-redundant-expression)
+        .def(py::self != py::self)  // NOLINT(misc-redundant-expression)
+        .def(py::self == std::string_view())
+        .def(py::self != std::string_view())
+        .def_static(
+            "__class_getitem__", [](const py::object &) { return py::type::of<Identifier<void>>(); }, py::arg("item"));
+
     // Submodules
     auto m_actor =
         m.def_submodule("actor", "Classes relating to actors (entities) that can exist in a world, including all "

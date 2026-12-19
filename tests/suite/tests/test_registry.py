@@ -1,5 +1,6 @@
 import pytest
 
+from endstone import Identifier
 from endstone.block import BlockType
 from endstone.enchantments import Enchantment
 from endstone.inventory import ItemType
@@ -61,3 +62,33 @@ def test_registry_type_equals_and_hashes_like_its_id(registry_type, short_name, 
     assert entry != registry_type.get(f"minecraft:{other}")
     assert hash(entry) == hash(f"minecraft:{short_name}")
     assert {f"minecraft:{short_name}": 1}[entry] == 1
+
+
+def test_registry_type_id_is_an_identifier():
+    entry = ItemType.get("minecraft:diamond")
+    assert isinstance(entry.id, Identifier)
+    assert entry.id.namespace == "minecraft"
+    assert entry.id.key == "diamond"
+    assert str(entry.id) == "minecraft:diamond"
+
+
+def test_identifier_equals_and_hashes_like_its_string():
+    identifier = Identifier("minecraft", "diamond")
+    assert identifier == Identifier("diamond")
+    assert identifier == "minecraft:diamond"
+    assert identifier == "diamond"
+    assert identifier != "minecraft:stone"
+    assert identifier != Identifier("custom", "diamond")
+    assert repr(identifier) == "Identifier(minecraft:diamond)"
+    assert str(identifier) == "minecraft:diamond"
+    assert hash(identifier) == hash("minecraft:diamond")
+    assert {"minecraft:diamond": 1}[identifier] == 1
+
+
+def test_registry_accepts_an_identifier(server):
+    registry = server.get_registry(ItemType)
+    identifier = Identifier("minecraft:diamond")
+    assert identifier in registry
+    assert registry.get(identifier) == ItemType.get("minecraft:diamond")
+    assert registry[identifier] == registry.get_or_throw("diamond")
+    assert Identifier("minecraft:not_an_item") not in registry

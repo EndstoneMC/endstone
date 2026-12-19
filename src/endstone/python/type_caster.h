@@ -254,13 +254,25 @@ public:
     PYBIND11_TYPE_CASTER(endstone::Color, const_name("tuple[int, ...]"));
 };
 
+template <>
+class type_caster<endstone::Identifier<void>> : public type_caster_base<endstone::Identifier<void>> {};
+
 template <typename T>
 class type_caster<endstone::Identifier<T>> {
+    using value_conv = make_caster<T>;
+    using identifier_conv = make_caster<endstone::Identifier<void>>;
+
 public:
     explicit type_caster() : value("") {}
     // Python -> C++
     bool load(handle src, bool convert)
     {
+        identifier_conv identifier_caster;
+        if (identifier_caster.load(src, false)) {
+            const auto &identifier = cast_op<const endstone::Identifier<void> &>(identifier_caster);
+            value = endstone::Identifier<T>(identifier.getNamespace(), identifier.getKey());
+            return true;
+        }
         make_caster<std::string_view> str_caster;
         if (!str_caster.load(src, convert)) {
             return false;
@@ -275,13 +287,14 @@ public:
     }
 
     // C++ -> Python
-    static handle cast(endstone::Identifier<T> src, return_value_policy policy, handle parent)
+    static handle cast(const endstone::Identifier<T> &src, return_value_policy /* policy */, handle parent)
     {
-        make_caster<std::string> str_caster;
-        return str_caster.cast(src, policy, parent);
+        return identifier_conv::cast(endstone::Identifier<void>(src.getNamespace(), src.getKey()),
+                                     return_value_policy::move, parent);
     }
 
-    PYBIND11_TYPE_CASTER(endstone::Identifier<T>, const_name(PYBIND11_STRING_NAME));
+    PYBIND11_TYPE_CASTER(endstone::Identifier<T>,
+                         const_name("endstone.Identifier[") + value_conv::name + io_name("] | str", "]"));
 };
 
 template <>
