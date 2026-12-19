@@ -698,7 +698,8 @@ def scan_pdb(pdb_path: Path, config: dict) -> dict[str, int]:
     "are resolved by name from the PDB via DbgHelp; names it can't pin uniquely "
     "fall back to a byte-pattern scan of the PE (read next to the PDB, or downloaded).",
 )
-def main(inputs: tuple[Path, ...], pdb_path: Path | None) -> None:
+@click.option("--dry-run", is_flag=True, help="Report how many signatures resolve without writing the headers.")
+def main(inputs: tuple[Path, ...], pdb_path: Path | None, dry_run: bool) -> None:
     if not inputs:
         inputs = DEFAULT_CONFIGS
         logger.info("No config given; scanning default configs: windows.toml, linux.toml")
@@ -747,6 +748,10 @@ def main(inputs: tuple[Path, ...], pdb_path: Path | None) -> None:
             group_by_scope[get_scope(name)][name] = offset
 
         output_file = OUTPUT_DIR / f"{platform}.h"
+        if dry_run:
+            logger.info(f"Dry run: not writing {output_file}")
+            continue
+
         write_symbols_header(output_file, platform, version, group_by_scope)
         logger.info(f"Wrote {output_file}")
 
