@@ -56,12 +56,12 @@ _Represents a captured state of a block, which will not update automatically._ [
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; | [**getData**](#function-getdata) () const = 0<br>_Gets the data for this block state._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Dimension**](classendstone_1_1Dimension.md) &gt; | [**getDimension**](#function-getdimension) () const = 0<br>_Gets the dimension which contains the block represented by this block state._  |
 | virtual [**Location**](classendstone_1_1Location.md) | [**getLocation**](#function-getlocation) () const = 0<br>_Gets the location of this block state._  |
-| virtual std::string | [**getType**](#function-gettype) () const = 0<br>_Gets the type of this block state._  |
+| virtual const [**BlockType**](classendstone_1_1BlockType.md) & | [**getType**](#function-gettype) () const = 0<br>_Gets the type of this block state._  |
 | virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block state._  |
 | virtual int | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block state._  |
 | virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block state._  |
 | virtual void | [**setData**](#function-setdata) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; & data) = 0<br>_Sets the data for this block state._  |
-| virtual void | [**setType**](#function-settype) (std::string type) = 0<br>_Sets the type of this block state._  |
+| virtual void | [**setType**](#function-settype) ([**Identifier**](classendstone_1_1Identifier.md)&lt; [**BlockType**](classendstone_1_1BlockType.md) &gt; type) = 0<br>_Sets the type of this block state._  |
 | virtual bool | [**update**](#function-update-13) () = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
 | virtual bool | [**update**](#function-update-23) (bool force) = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
 | virtual bool | [**update**](#function-update-33) (bool force, bool apply\_physics) = 0<br>_Attempts to update the block represented by this state, setting it to the new values as defined by this state._  |
@@ -210,7 +210,7 @@ the location
 
 _Gets the type of this block state._ 
 ```C++
-virtual std::string endstone::BlockState::getType () const = 0
+virtual const BlockType & endstone::BlockState::getType () const = 0
 ```
 
 
@@ -338,7 +338,7 @@ virtual void endstone::BlockState::setData (
 _Sets the type of this block state._ 
 ```C++
 virtual void endstone::BlockState::setType (
-    std::string type
+    Identifier < BlockType > type
 ) = 0
 ```
 

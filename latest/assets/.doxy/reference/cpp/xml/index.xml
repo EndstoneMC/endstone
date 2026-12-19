@@ -231,9 +231,9 @@
   </compound>
   <compound refid="classendstone_1_1Block" kind="class"><name>endstone::Block</name>
     <member refid="classendstone_1_1Block_1a8a7ea0b990c4c610f75cf53bd5c6647b" kind="function"><name>~Block</name></member>
-    <member refid="classendstone_1_1Block_1a990361ef55dd7f6c01bf463d0c4206ef" kind="function"><name>getType</name></member>
-    <member refid="classendstone_1_1Block_1a14bfc4111312b3f9355f0d0f56205242" kind="function"><name>setType</name></member>
-    <member refid="classendstone_1_1Block_1a2dc49fca3aceebd374fefa0c1744a9fd" kind="function"><name>setType</name></member>
+    <member refid="classendstone_1_1Block_1aeaba4f4bba5f4d96265c8b127c2e10b3" kind="function"><name>getType</name></member>
+    <member refid="classendstone_1_1Block_1a5940af6b161b465821cf7db355ff56d3" kind="function"><name>setType</name></member>
+    <member refid="classendstone_1_1Block_1a490782c661c44766906a74d7af08ffe5" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1Block_1a1336cd5af537a282743ed8facdd52e2e" kind="function"><name>getData</name></member>
     <member refid="classendstone_1_1Block_1ad583cfe2312abe511a355107da555ae2" kind="function"><name>setData</name></member>
     <member refid="classendstone_1_1Block_1ac0418c0a5fda9c2461dd40ecb0ffd598" kind="function"><name>setData</name></member>
@@ -269,7 +269,7 @@
   </compound>
   <compound refid="classendstone_1_1BlockData" kind="class"><name>endstone::BlockData</name>
     <member refid="classendstone_1_1BlockData_1afe42c3c7cc62c74f14f95c02e58c576e" kind="function"><name>~BlockData</name></member>
-    <member refid="classendstone_1_1BlockData_1ae7f0727945267d32623e5f76a48bbc09" kind="function"><name>getType</name></member>
+    <member refid="classendstone_1_1BlockData_1a1008eb16a0230f25fbb2fdd702a2eec9" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1BlockData_1a5900334feb32d7de14feec816c40f023" kind="function"><name>getBlockStates</name></member>
     <member refid="classendstone_1_1BlockData_1a7993d0ad6b7bdffea9d3a8e76734b179" kind="function"><name>getRuntimeId</name></member>
   </compound>
@@ -331,8 +331,8 @@
   <compound refid="classendstone_1_1BlockState" kind="class"><name>endstone::BlockState</name>
     <member refid="classendstone_1_1BlockState_1a7e3b8131f58cbb0ba1cd3338d8b90c12" kind="function"><name>~BlockState</name></member>
     <member refid="classendstone_1_1BlockState_1a810aa69e187b4a5d953aee70f3a1025b" kind="function"><name>getBlock</name></member>
-    <member refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" kind="function"><name>getType</name></member>
-    <member refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" kind="function"><name>setType</name></member>
+    <member refid="classendstone_1_1BlockState_1aae3431979452c2b71ba615ecaa110615" kind="function"><name>getType</name></member>
+    <member refid="classendstone_1_1BlockState_1a7fc70689b8e69f431583aab3c754da06" kind="function"><name>setType</name></member>
     <member refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" kind="function"><name>getData</name></member>
     <member refid="classendstone_1_1BlockState_1abce0ce6fcf3598db340fe5cc338522b7" kind="function"><name>setData</name></member>
     <member refid="classendstone_1_1BlockState_1a761183a7cef8831563b40ca0da0081ed" kind="function"><name>getDimension</name></member>
@@ -1053,18 +1053,18 @@
     <member refid="classendstone_1_1Inventory_1aeedcbd8059f5a27145dca19df020ca14" kind="function"><name>removeItem</name></member>
     <member refid="classendstone_1_1Inventory_1a854a21745cff37e51e07e3f108782e8e" kind="function"><name>getContents</name></member>
     <member refid="classendstone_1_1Inventory_1a8dd3167ae044f0c6cbfc9d3621683dc7" kind="function"><name>setContents</name></member>
-    <member refid="classendstone_1_1Inventory_1a621dd957d66ba16baf072ccc5e3ac55a" kind="function"><name>contains</name></member>
+    <member refid="classendstone_1_1Inventory_1a595ae2e02e00efd899e463eb7d247d46" kind="function"><name>contains</name></member>
     <member refid="classendstone_1_1Inventory_1a5c25510c8e1b29286608bc04b42512dc" kind="function"><name>contains</name></member>
     <member refid="classendstone_1_1Inventory_1afdc19f459553b5b6fa058600e9aea8f1" kind="function"><name>contains</name></member>
-    <member refid="classendstone_1_1Inventory_1a780dcea7873db6b997799f1a65cda982" kind="function"><name>containsAtLeast</name></member>
+    <member refid="classendstone_1_1Inventory_1a2dd3e9c6030806332cc387e74b2c7d35" kind="function"><name>containsAtLeast</name></member>
     <member refid="classendstone_1_1Inventory_1a1ad7af2b4f4e7ae60e1c9067e8e0af29" kind="function"><name>containsAtLeast</name></member>
-    <member refid="classendstone_1_1Inventory_1a60495dd646805843ec639e18dc8d2970" kind="function"><name>all</name></member>
+    <member refid="classendstone_1_1Inventory_1a40fb402ca005c071835ab8e67b108abd" kind="function"><name>all</name></member>
     <member refid="classendstone_1_1Inventory_1a824c3d6e2d9fa00f6d903819565b5cdd" kind="function"><name>all</name></member>
-    <member refid="classendstone_1_1Inventory_1a7e262d30e950644ab36e84ad346e83d6" kind="function"><name>first</name></member>
+    <member refid="classendstone_1_1Inventory_1ad6b2d9446c17e5cc26d01514722bacae" kind="function"><name>first</name></member>
     <member refid="classendstone_1_1Inventory_1afd3997dd60d7f4f0649aa4280f05bc24" kind="function"><name>first</name></member>
     <member refid="classendstone_1_1Inventory_1a26fb3d2b14213b78a13a0cc46d9a6128" kind="function"><name>firstEmpty</name></member>
     <member refid="classendstone_1_1Inventory_1ade31b1be3db4e11cadda1767a419c62c" kind="function"><name>isEmpty</name></member>
-    <member refid="classendstone_1_1Inventory_1a6a34081f5a017d312d4aa43f5c94c197" kind="function"><name>remove</name></member>
+    <member refid="classendstone_1_1Inventory_1a36ece95c78e49f1692947cd2c78a5d1c" kind="function"><name>remove</name></member>
     <member refid="classendstone_1_1Inventory_1af3402b278d0775d48a56593bf49ee52e" kind="function"><name>remove</name></member>
     <member refid="classendstone_1_1Inventory_1a367187fb26cad50974f6a01f0df9e86c" kind="function"><name>clear</name></member>
     <member refid="classendstone_1_1Inventory_1afc114b9f2e5c05fb1e1388963b8c86e8" kind="function"><name>clear</name></member>
@@ -2334,8 +2334,8 @@
     <member refid="classendstone_1_1Server_1a1a8387bc10d12e8b2895fa29654ded55" kind="function"><name>getStartTime</name></member>
     <member refid="classendstone_1_1Server_1a7d8f691e99cf80aa30ecbb4cac90fdcc" kind="function"><name>createBossBar</name></member>
     <member refid="classendstone_1_1Server_1a82d7a14309acb162511c84399b6d7211" kind="function"><name>createBossBar</name></member>
-    <member refid="classendstone_1_1Server_1a3b0c19084854a6b4925da81befecf163" kind="function"><name>createBlockData</name></member>
-    <member refid="classendstone_1_1Server_1a5b366c5ce76a0c5dc4da7c1b0a842f7a" kind="function"><name>createBlockData</name></member>
+    <member refid="classendstone_1_1Server_1adb3876882c6b00ee2e7907c9b3f9d3d3" kind="function"><name>createBlockData</name></member>
+    <member refid="classendstone_1_1Server_1a87bfffbae327d5acf6821476504b4e47" kind="function"><name>createBlockData</name></member>
     <member refid="classendstone_1_1Server_1a6aabbee05ed99ba41702ae926c6374b2" kind="function"><name>getBanList</name></member>
     <member refid="classendstone_1_1Server_1a8ab4971ec939f666bf3b98d1a80c7af3" kind="function"><name>getIpBanList</name></member>
     <member refid="classendstone_1_1Server_1a846007f57bf27a84e78f49b218c2fa7c" kind="function"><name>getServiceManager</name></member>

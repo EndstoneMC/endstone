@@ -40,9 +40,9 @@ public:
 
     [[nodiscard]] virtual NotNull<Block> getBlock() const = 0;
 
-    [[nodiscard]] virtual std::string getType() const = 0;
+    [[nodiscard]] virtual const BlockType &getType() const = 0;
 
-    virtual void setType(std::string type) = 0;
+    virtual void setType(Identifier<BlockType> type) = 0;
 
     [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
 

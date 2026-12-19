@@ -60,14 +60,14 @@ _Represents a block._ [More...](#detailed-description)
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-13) (int offset\_x, int offset\_y, int offset\_z) = 0<br>_Gets the block at the given offsets._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-23) ([**BlockFace**](namespaceendstone.md#enum-blockface) face) = 0<br>_Gets the block at the given face._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Block**](classendstone_1_1Block.md) &gt; | [**getRelative**](#function-getrelative-33) ([**BlockFace**](namespaceendstone.md#enum-blockface) face, int distance) = 0<br>_Gets the block at the given distance of the given face._  |
-| virtual std::string | [**getType**](#function-gettype) () const = 0<br>_Get the type of the block._  |
+| virtual const [**BlockType**](classendstone_1_1BlockType.md) & | [**getType**](#function-gettype) () const = 0<br>_Get the type of the block._  |
 | virtual int | [**getX**](#function-getx) () const = 0<br>_Gets the x-coordinate of this block._  |
 | virtual int | [**getY**](#function-gety) () const = 0<br>_Gets the y-coordinate of this block._  |
 | virtual int | [**getZ**](#function-getz) () const = 0<br>_Gets the z-coordinate of this block._  |
 | virtual void | [**setData**](#function-setdata-12) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; & data) = 0<br>_Sets the complete data for this block._  |
 | virtual void | [**setData**](#function-setdata-22) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**BlockData**](classendstone_1_1BlockData.md) &gt; & data, bool apply\_physics) = 0<br>_Sets the complete data for this block._  |
-| virtual void | [**setType**](#function-settype-12) (std::string type) = 0<br>_Sets the type of this block._  |
-| virtual void | [**setType**](#function-settype-22) (std::string type, bool apply\_physics) = 0<br>_Sets the type of this block._  |
+| virtual void | [**setType**](#function-settype-12) ([**Identifier**](classendstone_1_1Identifier.md)&lt; [**BlockType**](classendstone_1_1BlockType.md) &gt; type) = 0<br>_Sets the type of this block._  |
+| virtual void | [**setType**](#function-settype-22) ([**Identifier**](classendstone_1_1Identifier.md)&lt; [**BlockType**](classendstone_1_1BlockType.md) &gt; type, bool apply\_physics) = 0<br>_Sets the type of this block._  |
 | virtual  | [**~Block**](#function-block) () = default<br> |
 
 
@@ -352,12 +352,9 @@ virtual NotNull < Block > endstone::Block::getRelative (
 
 _Get the type of the block._ 
 ```C++
-virtual std::string endstone::Block::getType () const = 0
+virtual const BlockType & endstone::Block::getType () const = 0
 ```
 
-
-
-This method returns the type of the block as a string, for example, minecraft:acacia\_stairs.
 
 
 
@@ -512,7 +509,7 @@ virtual void endstone::Block::setData (
 _Sets the type of this block._ 
 ```C++
 virtual void endstone::Block::setType (
-    std::string type
+    Identifier < BlockType > type
 ) = 0
 ```
 
@@ -539,7 +536,7 @@ virtual void endstone::Block::setType (
 _Sets the type of this block._ 
 ```C++
 virtual void endstone::Block::setType (
-    std::string type,
+    Identifier < BlockType > type,
     bool apply_physics
 ) = 0
 ```

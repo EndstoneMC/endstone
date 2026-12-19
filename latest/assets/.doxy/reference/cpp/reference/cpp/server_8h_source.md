@@ -39,6 +39,7 @@
 #include "endstone/block/block_data.h"
 #include "endstone/boss/boss_bar.h"
 #include "endstone/check.h"
+#include "endstone/identifier.h"
 #include "endstone/lang/language.h"
 #include "endstone/level/level.h"
 #include "endstone/logger.h"
@@ -52,6 +53,7 @@
 
 namespace endstone {
 
+class BlockType;
 class ConsoleCommandSender;
 class Enchantment;
 class ItemFactory;
@@ -158,9 +160,10 @@ public:
     [[nodiscard]] virtual NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
                                                          std::vector<BarFlag> flags) const = 0;
 
-    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(Identifier<BlockType> type) const = 0;
 
-    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type, BlockStates block_states) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(Identifier<BlockType> type,
+                                                             BlockStates block_states) const = 0;
 
     [[nodiscard]] virtual PlayerBanList &getBanList() const = 0;
 

@@ -24,6 +24,7 @@
 * `#include "endstone/block/block_data.h"`
 * `#include "endstone/boss/boss_bar.h"`
 * `#include "endstone/check.h"`
+* `#include "endstone/identifier.h"`
 * `#include "endstone/lang/language.h"`
 * `#include "endstone/level/level.h"`
 * `#include "endstone/logger.h"`

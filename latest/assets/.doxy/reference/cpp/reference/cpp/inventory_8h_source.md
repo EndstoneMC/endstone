@@ -31,6 +31,7 @@
 #include <utility>
 #include <vector>
 
+#include "endstone/identifier.h"
 #include "endstone/util/result.h"
 
 namespace endstone {
@@ -69,21 +70,21 @@ public:
 
     virtual void setContents(std::vector<std::optional<ItemStack>> items) = 0;
 
-    [[nodiscard]] virtual bool contains(const std::string &type) const = 0;
+    [[nodiscard]] virtual bool contains(Identifier<ItemType> type) const = 0;
 
     [[nodiscard]] virtual bool contains(const ItemStack &item) const = 0;
 
     [[nodiscard]] virtual bool contains(const ItemStack &item, int amount) const = 0;
 
-    [[nodiscard]] virtual bool containsAtLeast(const std::string &type, int amount) const = 0;
+    [[nodiscard]] virtual bool containsAtLeast(Identifier<ItemType> type, int amount) const = 0;
 
     [[nodiscard]] virtual bool containsAtLeast(const ItemStack &item, int amount) const = 0;
 
-    [[nodiscard]] virtual std::unordered_map<int, ItemStack> all(const std::string &type) const = 0;
+    [[nodiscard]] virtual std::unordered_map<int, ItemStack> all(Identifier<ItemType> type) const = 0;
 
     [[nodiscard]] virtual std::unordered_map<int, ItemStack> all(const ItemStack &item) const = 0;
 
-    [[nodiscard]] virtual int first(const std::string &type) const = 0;
+    [[nodiscard]] virtual int first(Identifier<ItemType> type) const = 0;
 
     [[nodiscard]] virtual int first(const ItemStack &item) const = 0;
 
@@ -91,7 +92,7 @@ public:
 
     [[nodiscard]] virtual bool isEmpty() const = 0;
 
-    virtual void remove(const std::string &type) = 0;
+    virtual void remove(Identifier<ItemType> type) = 0;
 
     virtual void remove(const ItemStack &item) = 0;
 

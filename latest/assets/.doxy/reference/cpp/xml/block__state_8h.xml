@@ -25,9 +25,11 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -63,55 +65,67 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>endstone/check.h</label>
         <link refid="check_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
       </node>
       <node id="15">
+        <label>endstone/identifier.h</label>
+        <link refid="identifier_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
         <label>endstone/level/location.h</label>
         <link refid="location_8h_source"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
-      <node id="28">
+      <node id="29">
         <label>endstone/object.h</label>
         <link refid="object_8h_source"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
         <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -126,46 +140,46 @@
         <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="21">
         <label>endstone/util/pointers.h</label>
         <link refid="pointers_8h_source"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
         <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
         <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="32">
         <label>endstone/util/result.h</label>
         <link refid="result_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
       </node>
-      <node id="33">
+      <node id="34">
         <label>endstone/util/vector.h</label>
         <link refid="vector_8h_source"/>
-        <childnode refid="34" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
@@ -174,31 +188,31 @@
         <label>endstone/variant.h</label>
         <link refid="variant_8h_source"/>
       </node>
-      <node id="34">
+      <node id="35">
         <label>algorithm</label>
       </node>
-      <node id="16">
+      <node id="18">
         <label>cmath</label>
       </node>
-      <node id="20">
+      <node id="22">
         <label>compare</label>
       </node>
-      <node id="21">
+      <node id="23">
         <label>concepts</label>
       </node>
-      <node id="22">
+      <node id="24">
         <label>cstddef</label>
       </node>
       <node id="7">
         <label>cstdint</label>
       </node>
-      <node id="29">
+      <node id="30">
         <label>cstring</label>
       </node>
       <node id="2">
         <label>format</label>
       </node>
-      <node id="23">
+      <node id="16">
         <label>functional</label>
       </node>
       <node id="11">
@@ -207,16 +221,16 @@
       <node id="3">
         <label>memory</label>
       </node>
-      <node id="32">
+      <node id="33">
         <label>nonstd/expected.hpp</label>
       </node>
-      <node id="17">
+      <node id="19">
         <label>numbers</label>
       </node>
-      <node id="18">
+      <node id="20">
         <label>optional</label>
       </node>
-      <node id="27">
+      <node id="28">
         <label>stdexcept</label>
       </node>
       <node id="4">
@@ -225,16 +239,16 @@
       <node id="12">
         <label>string_view</label>
       </node>
-      <node id="24">
+      <node id="25">
         <label>type_traits</label>
       </node>
-      <node id="30">
+      <node id="31">
         <label>typeinfo</label>
       </node>
       <node id="8">
         <label>unordered_map</label>
       </node>
-      <node id="25">
+      <node id="26">
         <label>utility</label>
       </node>
       <node id="9">
@@ -293,9 +307,9 @@
 <codeline lineno="38"><highlight class="normal"></highlight></codeline>
 <codeline lineno="44" refid="classendstone_1_1BlockState_1a810aa69e187b4a5d953aee70f3a1025b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;Block&gt;</ref><sp/><ref refid="classendstone_1_1BlockState_1a810aa69e187b4a5d953aee70f3a1025b" kindref="member">getBlock</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="51" refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" kindref="member">getType</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="51" refid="classendstone_1_1BlockState_1aae3431979452c2b71ba615ecaa110615" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1BlockType" kindref="compound">BlockType</ref><sp/>&amp;<ref refid="classendstone_1_1BlockState_1aae3431979452c2b71ba615ecaa110615" kindref="member">getType</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="52"><highlight class="normal"></highlight></codeline>
-<codeline lineno="58" refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1BlockState_1aa88e548ecca5594b29a7cc309a65266f" kindref="member">setType</ref>(std::string<sp/>type)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="58" refid="classendstone_1_1BlockState_1a7fc70689b8e69f431583aab3c754da06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1BlockState_1a7fc70689b8e69f431583aab3c754da06" kindref="member">setType</ref>(<ref refid="classendstone_1_1Identifier" kindref="compound">Identifier&lt;BlockType&gt;</ref><sp/>type)<sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="59"><highlight class="normal"></highlight></codeline>
 <codeline lineno="65" refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull&lt;BlockData&gt;</ref><sp/><ref refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" kindref="member">getData</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight></codeline>
@@ -327,7 +341,7 @@
 <codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>format(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Type<sp/>&amp;val,<sp/>FormatContext<sp/>&amp;ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
 <codeline lineno="150"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
 <codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::format_to(ctx.out(),<sp/></highlight><highlight class="stringliteral">&quot;BlockState(pos=BlockPos(x={},<sp/>y={},<sp/>z={}),<sp/>type={},<sp/>data={})&quot;</highlight><highlight class="normal">,<sp/>val.<ref refid="classendstone_1_1BlockState_1a465f89196adeb9f1cb76b1425f8b1856" kindref="member">getX</ref>(),</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>val.<ref refid="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" kindref="member">getY</ref>(),<sp/>val.<ref refid="classendstone_1_1BlockState_1a1d4ccdc3539f2d549ef3d98393bb89af" kindref="member">getZ</ref>(),<sp/>val.<ref refid="classendstone_1_1BlockState_1ae5c5fbb7989498006f3e7e48d76e10cf" kindref="member">getType</ref>(),<sp/>*val.<ref refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" kindref="member">getData</ref>());</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>val.<ref refid="classendstone_1_1BlockState_1a26cb455d3bb6d9ab6f703d1df14c9232" kindref="member">getY</ref>(),<sp/>val.<ref refid="classendstone_1_1BlockState_1a1d4ccdc3539f2d549ef3d98393bb89af" kindref="member">getZ</ref>(),<sp/>val.<ref refid="classendstone_1_1BlockState_1aae3431979452c2b71ba615ecaa110615" kindref="member">getType</ref>(),<sp/>*val.<ref refid="classendstone_1_1BlockState_1ac00635bd4fa22ed632cb783e620673c1" kindref="member">getData</ref>());</highlight></codeline>
 <codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="154"><highlight class="normal">};</highlight></codeline>
     </programlisting>

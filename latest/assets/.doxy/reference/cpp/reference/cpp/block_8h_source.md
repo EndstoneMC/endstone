@@ -30,6 +30,7 @@
 
 #include "endstone/block/block_data.h"
 #include "endstone/block/block_face.h"
+#include "endstone/identifier.h"
 #include "endstone/level/location.h"
 #include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
@@ -38,17 +39,19 @@ namespace endstone {
 
 class BlockState;
 
+class BlockType;
+
 class Dimension;
 
 class Block {
 public:
     virtual ~Block() = default;
 
-    [[nodiscard]] virtual std::string getType() const = 0;
+    [[nodiscard]] virtual const BlockType &getType() const = 0;
 
-    virtual void setType(std::string type) = 0;
+    virtual void setType(Identifier<BlockType> type) = 0;
 
-    virtual void setType(std::string type, bool apply_physics) = 0;
+    virtual void setType(Identifier<BlockType> type, bool apply_physics) = 0;
 
     [[nodiscard]] virtual NotNull<BlockData> getData() const = 0;
 

@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="34" column="13"/>
+        <location file="include/endstone/inventory/inventory.h" line="35" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1aeb95253ae2eaa18839b05b3612a7007e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="40" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="41" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1ae57598046e6b5df98a7710d91953a823" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -53,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="47" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="48" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a818b387144f3f655ed738ae4e318842f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::optional&lt; <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
@@ -84,7 +84,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="56" column="28"/>
+        <location file="include/endstone/inventory/inventory.h" line="57" column="28"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a6cdce67aedf9110c19d2b126771a5b9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -125,7 +125,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="64" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="65" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a4b1a78b08dfbdd2203ea223900ff05b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unordered_map&lt; int, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
@@ -160,7 +160,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="78" column="32"/>
+        <location file="include/endstone/inventory/inventory.h" line="79" column="32"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a291a4db7eea5fad04b4d17e9ca5691fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unordered_map&lt; int, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
@@ -195,7 +195,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="92" column="32"/>
+        <location file="include/endstone/inventory/inventory.h" line="93" column="32"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a1f227c8814ff5a471c566e830a9e40c5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -245,7 +245,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="108" column="10" bodyfile="include/endstone/inventory/inventory.h" bodystart="108" bodyend="111"/>
+        <location file="include/endstone/inventory/inventory.h" line="109" column="10" bodyfile="include/endstone/inventory/inventory.h" bodystart="109" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1aeedcbd8059f5a27145dca19df020ca14" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -295,7 +295,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="126" column="10" bodyfile="include/endstone/inventory/inventory.h" bodystart="126" bodyend="129"/>
+        <location file="include/endstone/inventory/inventory.h" line="127" column="10" bodyfile="include/endstone/inventory/inventory.h" bodystart="127" bodyend="130"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a854a21745cff37e51e07e3f108782e8e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; std::optional&lt; <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt; &gt;</type>
@@ -313,7 +313,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="136" column="26"/>
+        <location file="include/endstone/inventory/inventory.h" line="137" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a8dd3167ae044f0c6cbfc9d3621683dc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -342,16 +342,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="144" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="145" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1a621dd957d66ba16baf072ccc5e3ac55a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1a595ae2e02e00efd899e463eb7d247d46" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
         <definition>virtual bool endstone::Inventory::contains</definition>
-        <argsstring>(const std::string &amp;type) const =0</argsstring>
+        <argsstring>(Identifier&lt; ItemType &gt; type) const =0</argsstring>
         <name>contains</name>
         <qualifiedname>endstone::Inventory::contains</qualifiedname>
         <param>
-          <type>const std::string &amp;</type>
+          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1ItemType" kindref="compound">ItemType</ref> &gt;</type>
           <declname>type</declname>
         </param>
         <briefdescription>
@@ -373,7 +373,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="153" column="19"/>
+        <location file="include/endstone/inventory/inventory.h" line="154" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a5c25510c8e1b29286608bc04b42512dc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -406,7 +406,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="163" column="19"/>
+        <location file="include/endstone/inventory/inventory.h" line="164" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1afdc19f459553b5b6fa058600e9aea8f1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -451,16 +451,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="175" column="19"/>
+        <location file="include/endstone/inventory/inventory.h" line="176" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1a780dcea7873db6b997799f1a65cda982" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1a2dd3e9c6030806332cc387e74b2c7d35" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
         <definition>virtual bool endstone::Inventory::containsAtLeast</definition>
-        <argsstring>(const std::string &amp;type, int amount) const =0</argsstring>
+        <argsstring>(Identifier&lt; ItemType &gt; type, int amount) const =0</argsstring>
         <name>containsAtLeast</name>
         <qualifiedname>endstone::Inventory::containsAtLeast</qualifiedname>
         <param>
-          <type>const std::string &amp;</type>
+          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1ItemType" kindref="compound">ItemType</ref> &gt;</type>
           <declname>type</declname>
         </param>
         <param>
@@ -494,7 +494,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="186" column="19"/>
+        <location file="include/endstone/inventory/inventory.h" line="187" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a1ad7af2b4f4e7ae60e1c9067e8e0af29" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -537,16 +537,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="197" column="19"/>
+        <location file="include/endstone/inventory/inventory.h" line="198" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1a60495dd646805843ec639e18dc8d2970" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1a40fb402ca005c071835ab8e67b108abd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unordered_map&lt; int, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
         <definition>virtual std::unordered_map&lt; int, ItemStack &gt; endstone::Inventory::all</definition>
-        <argsstring>(const std::string &amp;type) const =0</argsstring>
+        <argsstring>(Identifier&lt; ItemType &gt; type) const =0</argsstring>
         <name>all</name>
         <qualifiedname>endstone::Inventory::all</qualifiedname>
         <param>
-          <type>const std::string &amp;</type>
+          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1ItemType" kindref="compound">ItemType</ref> &gt;</type>
           <declname>type</declname>
         </param>
         <briefdescription>
@@ -569,7 +569,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="209" column="33"/>
+        <location file="include/endstone/inventory/inventory.h" line="210" column="33"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a824c3d6e2d9fa00f6d903819565b5cdd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::unordered_map&lt; int, <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &gt;</type>
@@ -603,16 +603,16 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="223" column="33"/>
+        <location file="include/endstone/inventory/inventory.h" line="224" column="33"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1a7e262d30e950644ab36e84ad346e83d6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1ad6b2d9446c17e5cc26d01514722bacae" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
         <definition>virtual int endstone::Inventory::first</definition>
-        <argsstring>(const std::string &amp;type) const =0</argsstring>
+        <argsstring>(Identifier&lt; ItemType &gt; type) const =0</argsstring>
         <name>first</name>
         <qualifiedname>endstone::Inventory::first</qualifiedname>
         <param>
-          <type>const std::string &amp;</type>
+          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1ItemType" kindref="compound">ItemType</ref> &gt;</type>
           <declname>type</declname>
         </param>
         <briefdescription>
@@ -634,7 +634,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="232" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="233" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1afd3997dd60d7f4f0649aa4280f05bc24" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -665,7 +665,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="241" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="242" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a26fb3d2b14213b78a13a0cc46d9a6128" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -683,7 +683,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="248" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="249" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1ade31b1be3db4e11cadda1767a419c62c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -701,16 +701,16 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="256" column="19"/>
+        <location file="include/endstone/inventory/inventory.h" line="257" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1Inventory_1a6a34081f5a017d312d4aa43f5c94c197" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="classendstone_1_1Inventory_1a36ece95c78e49f1692947cd2c78a5d1c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
         <definition>virtual void endstone::Inventory::remove</definition>
-        <argsstring>(const std::string &amp;type)=0</argsstring>
+        <argsstring>(Identifier&lt; ItemType &gt; type)=0</argsstring>
         <name>remove</name>
         <qualifiedname>endstone::Inventory::remove</qualifiedname>
         <param>
-          <type>const std::string &amp;</type>
+          <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1ItemType" kindref="compound">ItemType</ref> &gt;</type>
           <declname>type</declname>
         </param>
         <briefdescription>
@@ -730,7 +730,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="263" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="264" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1af3402b278d0775d48a56593bf49ee52e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -761,7 +761,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="272" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="273" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1a367187fb26cad50974f6a01f0df9e86c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -790,7 +790,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="279" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="280" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Inventory_1afc114b9f2e5c05fb1e1388963b8c86e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -805,7 +805,7 @@ The returned map contains entries where, the key is the slot index, and the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/inventory/inventory.h" line="284" column="18"/>
+        <location file="include/endstone/inventory/inventory.h" line="285" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -825,20 +825,20 @@ The returned map contains entries where, the key is the slot index, and the valu
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="include/endstone/inventory/inventory.h" line="32" column="1" bodyfile="include/endstone/inventory/inventory.h" bodystart="32" bodyend="285"/>
+    <location file="include/endstone/inventory/inventory.h" line="33" column="1" bodyfile="include/endstone/inventory/inventory.h" bodystart="33" bodyend="286"/>
     <listofallmembers>
       <member refid="classendstone_1_1Inventory_1a4b1a78b08dfbdd2203ea223900ff05b7" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>addItem</name></member>
       <member refid="classendstone_1_1Inventory_1a1f227c8814ff5a471c566e830a9e40c5" prot="public" virt="non-virtual"><scope>endstone::Inventory</scope><name>addItem</name></member>
-      <member refid="classendstone_1_1Inventory_1a60495dd646805843ec639e18dc8d2970" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>all</name></member>
+      <member refid="classendstone_1_1Inventory_1a40fb402ca005c071835ab8e67b108abd" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>all</name></member>
       <member refid="classendstone_1_1Inventory_1a824c3d6e2d9fa00f6d903819565b5cdd" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>all</name></member>
       <member refid="classendstone_1_1Inventory_1a367187fb26cad50974f6a01f0df9e86c" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>clear</name></member>
       <member refid="classendstone_1_1Inventory_1afc114b9f2e5c05fb1e1388963b8c86e8" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>clear</name></member>
-      <member refid="classendstone_1_1Inventory_1a621dd957d66ba16baf072ccc5e3ac55a" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>contains</name></member>
+      <member refid="classendstone_1_1Inventory_1a595ae2e02e00efd899e463eb7d247d46" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>contains</name></member>
       <member refid="classendstone_1_1Inventory_1a5c25510c8e1b29286608bc04b42512dc" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>contains</name></member>
       <member refid="classendstone_1_1Inventory_1afdc19f459553b5b6fa058600e9aea8f1" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>contains</name></member>
-      <member refid="classendstone_1_1Inventory_1a780dcea7873db6b997799f1a65cda982" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>containsAtLeast</name></member>
+      <member refid="classendstone_1_1Inventory_1a2dd3e9c6030806332cc387e74b2c7d35" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>containsAtLeast</name></member>
       <member refid="classendstone_1_1Inventory_1a1ad7af2b4f4e7ae60e1c9067e8e0af29" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>containsAtLeast</name></member>
-      <member refid="classendstone_1_1Inventory_1a7e262d30e950644ab36e84ad346e83d6" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>first</name></member>
+      <member refid="classendstone_1_1Inventory_1ad6b2d9446c17e5cc26d01514722bacae" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>first</name></member>
       <member refid="classendstone_1_1Inventory_1afd3997dd60d7f4f0649aa4280f05bc24" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>first</name></member>
       <member refid="classendstone_1_1Inventory_1a26fb3d2b14213b78a13a0cc46d9a6128" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>firstEmpty</name></member>
       <member refid="classendstone_1_1Inventory_1a854a21745cff37e51e07e3f108782e8e" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>getContents</name></member>
@@ -846,7 +846,7 @@ The returned map contains entries where, the key is the slot index, and the valu
       <member refid="classendstone_1_1Inventory_1ae57598046e6b5df98a7710d91953a823" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>getMaxStackSize</name></member>
       <member refid="classendstone_1_1Inventory_1aeb95253ae2eaa18839b05b3612a7007e" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>getSize</name></member>
       <member refid="classendstone_1_1Inventory_1ade31b1be3db4e11cadda1767a419c62c" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>isEmpty</name></member>
-      <member refid="classendstone_1_1Inventory_1a6a34081f5a017d312d4aa43f5c94c197" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>remove</name></member>
+      <member refid="classendstone_1_1Inventory_1a36ece95c78e49f1692947cd2c78a5d1c" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>remove</name></member>
       <member refid="classendstone_1_1Inventory_1af3402b278d0775d48a56593bf49ee52e" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>remove</name></member>
       <member refid="classendstone_1_1Inventory_1a291a4db7eea5fad04b4d17e9ca5691fc" prot="public" virt="pure-virtual"><scope>endstone::Inventory</scope><name>removeItem</name></member>
       <member refid="classendstone_1_1Inventory_1aeedcbd8059f5a27145dca19df020ca14" prot="public" virt="non-virtual"><scope>endstone::Inventory</scope><name>removeItem</name></member>
