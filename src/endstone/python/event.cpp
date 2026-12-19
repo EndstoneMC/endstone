@@ -385,8 +385,11 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
 
     For an end portal, `to_location` will initially be the exact destination.
 )doc");
-    bind_event<PlayerPickupExperienceEvent, PlayerEvent, ICancellable>(
-        m, "PlayerPickupExperienceEvent", "Called when a player is attempting to pick up an experience orb.")
+    bind_event<PlayerPickupExperienceEvent, PlayerEvent, ICancellable>(m, "PlayerPickupExperienceEvent", R"doc(
+    Called when a player is attempting to pick up an experience orb.
+
+    Cancelling the event cancels picking up the experience orb, leaving it in the world.
+)doc")
         .def_property_readonly("experience_orb", &PlayerPickupExperienceEvent::getExperienceOrb,
                                "The experience orb that the player is picking up.");
     bind_event<PlayerPickupItemEvent, PlayerEvent, ICancellable>(

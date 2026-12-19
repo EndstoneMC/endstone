@@ -55,6 +55,7 @@ struct EndstoneServerPlayerComponent {
     bool internal_teleport = false;
     bool internal_disconnect = false;
     ExperienceOrb *touching_experience_orb = nullptr;
+    bool experience_orb_pickup_cancelled = false;
     int inventory_transaction_depth = 0;
     std::vector<std::pair<int, ItemStack>> inventory_transaction_pending_restores;
     std::optional<BlockPlaceOverride> block_place_override;

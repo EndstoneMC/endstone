@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 85> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 86> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -19,6 +19,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 85> symbol
     {"_Z7getI18nv", 141978752},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 192107280},
+    {"_ZN5Actor6removeEv", 192061856},
     // ActorFactory
     {"_ZN12ActorFactory18createSpawnedActorERK25ActorDefinitionIdentifierP5ActorRK4Vec3RK4Vec2", 183011024},
     // BedrockLog::LogDetails

@@ -935,6 +935,18 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F6 48 89 FB 4C 8B BE ? ? ? ? 49 8B 07 4C 89 FF FF 90 ? ? ? ? 84 C0 0F 85"
 
 [[signatures]]
+name = "_ZN5Actor6removeEv"
+relative = false
+extra = 0
+# 1. locate `_ZN13ExperienceOrb11playerTouchER6Player` as its entry does; its address is slot 39 of
+#    `_ZTV13ExperienceOrb`
+# 2. this function is slot 12 (+0x60) of that vtable in 1.26.70; ExperienceOrb does not override it
+# 3. confirm: the cancel path of ExperienceOrb::playerTouch calls this slot (`call [rax+60h]` at 0xbddadf9)
+# 4. identity: the 1.26.70 .symtab symbol `_ZN5Actor6removeEv` is at 0xb7015f0
+# function prologue
+pattern = "41 57 41 56 41 55 41 54 53 48 83 EC ? 80 BF ? ? ? ? ? 0F 85 ? ? ? ? 48 89 FB 48 8B 4F ? 8B 47"
+
+[[signatures]]
 name = "_ZN16PistonBlockActor4tickER11BlockSource"
 relative = false
 extra = 0

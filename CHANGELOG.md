@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `Dimension::getId()` and `Dimension.id`, the dimension's namespaced identifier, such as `"minecraft:overworld"`, with constants such as `Dimension::Overworld`.
 - Added `Identifier` to Python, so a plugin can read the `namespace` and `key` of an id such as `BlockType.id`, with a string or the registry entry itself accepted wherever an id is, such as `ItemStack(item_type)`, and an entry comparing equal to its `Identifier` constant.
 - Added `PlayerExpChangeEvent`, called when a player gains experience from an experience orb, with the orb in `source` and the `amount` left after mending, which a plugin can change (#498).
-- Added `PlayerPickupExperienceEvent`, called when a player is about to pick up an experience orb, with the orb in `experience_orb`, which a plugin can cancel.
+- Added `PlayerPickupExperienceEvent`, called when a player is about to pick up an experience orb, with the orb in `experience_orb`, which a plugin can cancel to leave the orb in the world.
 - Added `PlayerLevelChangeEvent`, called when a player's experience level changes, with the `old_level` and `new_level`.
 - Added a unified `Object::as<T>()` and `is<T>()` casting API, also on `NotNull<T>` and `Nullable<T>`, where `as<T>()` on a handle returns a `Nullable<T>` that shares ownership.
 - Added `PlayerToggleSneakEvent` and `PlayerToggleSprintEvent`, fired when a player starts or stops sneaking or sprinting, with the new state in `is_sneaking` and `is_sprinting` (#452).

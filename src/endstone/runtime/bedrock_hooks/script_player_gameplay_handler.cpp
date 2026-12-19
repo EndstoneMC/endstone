@@ -154,14 +154,15 @@ bool handleEvent(const PlayerGetExperienceOrbEvent &event)
     }
 
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
-        const auto *orb =
-            player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().touching_experience_orb;
+        auto &state = player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>();
+        const auto *orb = state.touching_experience_orb;
         if (orb == nullptr) {
             return true;
         }
         auto e = EndstoneEventFactory::call<endstone::PlayerPickupExperienceEvent>(
             player->getEndstoneActor<endstone::core::EndstonePlayer>(), orb->getEndstoneActor());
         if (e->isCancelled()) {
+            state.experience_orb_pickup_cancelled = true;
             return false;
         }
     }

@@ -22,6 +22,8 @@ namespace endstone {
 
 /**
  * @brief Called when a player is attempting to pick up an experience orb.
+ *
+ * Cancelling the event cancels picking up the experience orb, leaving it in the world.
  */
 class PlayerPickupExperienceEvent final : public Cancellable<PlayerEvent> {
 public:

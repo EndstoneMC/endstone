@@ -49,3 +49,22 @@ async def test_cancelled_pickup_gives_the_bot_no_experience(env, server, bot):
             await env.until(lambda: attempts)
             await env.idle(20)
     assert server.get_player(bot.name).total_exp == before
+
+
+@pytest.mark.max_ticks(100)
+async def test_cancelled_pickup_keeps_the_orb_until_a_later_touch_collects_it(env, server, bot):
+    attempts = []
+    before = server.get_player(bot.name).total_exp
+
+    def cancel(event):
+        event.cancel()
+        attempts.append(event)
+
+    with _survival_bot(server, bot):
+        with listen(PlayerPickupExperienceEvent, cancel):
+            env.spawn(XP_ORB, SPAWN)
+            await env.until(lambda: attempts)
+            await env.idle(20)
+            env.assert_entity_present_in_area(XP_ORB)
+        await env.until(lambda: server.get_player(bot.name).total_exp > before)
+    env.assert_entity_present_in_area(XP_ORB, is_present=False)

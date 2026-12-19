@@ -1034,6 +1034,18 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 48 89 D7 48 89 CE 48 8B 9A ? ? ? ? 48 8B 03 48 8B 80 ? ? ? ? 48 89 D9 FF 15"
 
 [[signatures]]
+name = "?remove@Actor@@UEAAXXZ"
+relative = false
+extra = 0
+# 1. locate ExperienceOrb::playerTouch as its entry does; its address is slot 38 of the ExperienceOrb vtable,
+#    the vtable the ExperienceOrb constructor stores (RVA 0xb9b0890 in 1.26.70)
+# 2. this function is slot 11 (+0x58) of that vtable in 1.26.70; ExperienceOrb does not override it
+# 3. confirm: the cancel path of ExperienceOrb::playerTouch calls this slot (`call [rax+58h]` at 0x466d99a)
+# 4. identity: the 1.26.70 PDB public `?remove@Actor@@UEAAXXZ` is at RVA 0x1761db0
+# function prologue
+pattern = "55 41 57 41 56 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 80 B9 ? ? ? ? ? 0F 85 ? ? ? ? 48 89 CE 48 8B 51"
+
+[[signatures]]
 name = "?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z"
 relative = false
 extra = 0

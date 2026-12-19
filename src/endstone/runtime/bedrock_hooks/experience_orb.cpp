@@ -18,10 +18,28 @@
 #include "endstone/core/player.h"
 #include "endstone/runtime/hook.h"
 
+namespace {
+thread_local Player *touching_player = nullptr;
+}  // namespace
+
 void ExperienceOrb::playerTouch(Player &player)
 {
     auto &state = player.getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>();
     state.touching_experience_orb = this;
+    touching_player = &player;
     ENDSTONE_HOOK_CALL_ORIGINAL(&ExperienceOrb::playerTouch, this, player);
+    touching_player = nullptr;
     state.touching_experience_orb = nullptr;
+    state.experience_orb_pickup_cancelled = false;
+}
+
+void Actor::remove()
+{
+    if (touching_player != nullptr) {
+        const auto &state = touching_player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>();
+        if (state.touching_experience_orb == this && state.experience_orb_pickup_cancelled) {
+            return;
+        }
+    }
+    ENDSTONE_HOOK_CALL_ORIGINAL(&Actor::remove, this);
 }
