@@ -86,7 +86,10 @@ def test_dispatched_vanilla_command_label_is_normalised(server):
     try:
         assert server.dispatch_command(server.command_sender, f"/SCOREBOARD   objectives add {objective} dummy")
         assert server.scoreboard.get_objective(objective) is not None
-        assert not server.dispatch_command(server.command_sender, f"scoreboard objectives add {objective} dummy")
+        errors = []
+        sender = CommandSenderWrapper(server.command_sender, on_error=errors.append)
+        assert server.dispatch_command(sender, f"scoreboard objectives add {objective} dummy")
+        assert len(errors) == 1
         assert server.dispatch_command(server.command_sender, f"scoreboard objectives remove {objective}")
         assert server.scoreboard.get_objective(objective) is None
     finally:
@@ -126,3 +129,13 @@ def test_block_and_block_states_arrive_as_arguments(server, command_line, expect
     with executor_set(server, "blockcommand") as recorder:
         assert server.dispatch_command(server.command_sender, command_line)
     assert recorder.seen == [expected]
+
+
+async def test_dispatch_as_a_player_without_the_permission_returns_false_and_sends_nothing(env, server, bot):
+    player = server.get_player(bot.name)
+    assert not player.is_op
+    seen = len(bot.messages)
+    assert not server.dispatch_command(player, "seed")
+    await env.idle(5)
+    replies = ("commands.seed.success", "commands.generic.unknown")
+    assert [packet for packet in bot.messages[seen:] if any(reply in repr(packet.body) for reply in replies)] == []

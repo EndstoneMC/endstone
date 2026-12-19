@@ -42,10 +42,8 @@
 #include "endstone/core/command/defaults/version_command.h"
 #include "endstone/core/command/minecraft_command_adapter.h"
 #include "endstone/core/command/minecraft_command_wrapper.h"
-#include "endstone/core/event/event_factory.h"
 #include "endstone/core/permissions/default_permissions.h"
 #include "endstone/core/server.h"
-#include "endstone/event/command/unknown_command_event.h"
 
 namespace endstone::core {
 
@@ -126,59 +124,54 @@ bool EndstoneCommandMap::dispatch(const NotNull<CommandSender> &sender, std::str
     auto name = args[0];
     std::ranges::transform(name, name.begin(), [](unsigned char c) { return std::tolower(c); });
     const auto command = getCommand(name);
-    if (!command) {
-        const auto event = EndstoneEventFactory::call<UnknownCommandEvent>(
-            sender, command_line, Message{Translatable("commands.generic.unknown", {args[0]})});
-        if (const auto message = event->getMessage()) {
-            sender->sendErrorMessage(*message);
-        }
+    if (!command || !command->testPermissionSilently(sender)) {
         return false;
     }
 
     if (!attached_) {
         try {
-            return command->execute(sender, std::vector(args.begin() + 1, args.end()));
+            (void)command->execute(sender, std::vector(args.begin() + 1, args.end()));
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
             sender->sendErrorMessage("An internal error occurred while attempting to perform this command");
-            return false;
         }
+        return true;
     }
 
     if (!custom_commands_.contains(name)) {
         // This is a vanilla command
         try {
-            return static_cast<const MinecraftCommandWrapper &>(*command).dispatch(
+            (void)static_cast<const MinecraftCommandWrapper &>(*command).dispatch(
                 sender, name + command_line.substr(args[0].size()));
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
             sender->sendErrorMessage("An internal error occurred while attempting to perform this command");
-            return false;
         }
+        return true;
     }
     else {
         // This is a custom command
         const auto command_origin = MinecraftCommandWrapper::getCommandOrigin(sender);
         if (!command_origin) {
             sender->sendErrorMessage("Unsupported sender type!");
-            return false;
+            return true;
         }
         const auto compiled = getHandle().parseCommand(  //
             HashedString{command_line}, *command_origin, CurrentCmdVersion::Latest,
             [&sender](auto const &err) { sender->sendErrorMessage(err); });
         if (!compiled) {
-            return false;
+            return true;
         }
         try {
-            return command->execute(sender, static_cast<const MinecraftCommandAdapter &>(*compiled).args_);
+            (void)command->execute(sender, static_cast<const MinecraftCommandAdapter &>(*compiled).args_);
         }
         catch (const std::exception &e) {
             server_.getLogger().error("Unhandled exception executing '{}': {}", command_line, e.what());
             sender->sendErrorMessage("An internal error occurred while attempting to perform this command");
-            return false;
         }
+        return true;
     }
 }
 

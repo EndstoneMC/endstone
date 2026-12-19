@@ -136,7 +136,7 @@ public:
      *
      * @param sender the apparent sender of the command
      * @param command_line the command + arguments.
-     * @return true if execution is successful, false otherwise
+     * @return returns false if no target is found
      */
     [[nodiscard]] virtual bool dispatchCommand(const NotNull<CommandSender> &sender,
                                                std::string command_line) const = 0;

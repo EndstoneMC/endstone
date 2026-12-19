@@ -67,7 +67,7 @@ public:
      *
      * @param sender The command's sender
      * @param command_line command + arguments. Example: "/test abc 123"
-     * @return true if execution is successful, false otherwise
+     * @return returns false if no target is found, true otherwise.
      */
     virtual bool dispatch(const NotNull<CommandSender> &sender, std::string command_line) const = 0;
 
