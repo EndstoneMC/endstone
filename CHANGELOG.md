@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the server crashing on a broadcast after a plugin kept a `Player` past their quit.
 - Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
 - Fixed `Player.scoreboard` returning the main scoreboard during `PlayerQuitEvent` for a player given their own.
+- Fixed command blocks receiving broadcasts and appearing in `BroadcastMessageEvent.recipients`.
 
 ## [0.11.18] - 2026-12-16
 

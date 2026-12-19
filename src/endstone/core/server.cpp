@@ -55,6 +55,7 @@
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 #include "bedrock/world/scores/server_scoreboard.h"
 #include "endstone/color_format.h"
+#include "endstone/command/block_command_sender.h"
 #include "endstone/command/plugin_command.h"
 #include "endstone/core/ban/ip_ban_list.h"
 #include "endstone/core/ban/player_ban_list.h"
@@ -784,7 +785,8 @@ void EndstoneServer::broadcast(const Message &message, const std::string &permis
 {
     std::unordered_set<NotNull<CommandSender>> recipients;
     for (const auto &permissible : getPluginManager().getPermissionSubscriptions(permission)) {
-        if (const auto sender = permissible.as<CommandSender>(); sender && sender->hasPermission(permission)) {
+        if (const auto sender = permissible.as<CommandSender>();
+            sender && !sender.is<BlockCommandSender>() && sender->hasPermission(permission)) {
             recipients.insert(sender.value());
         }
     }
