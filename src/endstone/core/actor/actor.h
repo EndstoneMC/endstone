@@ -31,6 +31,10 @@
 
 class Actor;
 
+namespace endstone {
+class PlayerPickupExperienceEvent;
+}
+
 namespace endstone::core {
 
 class EndstoneLevel;
@@ -40,6 +44,7 @@ class EndstoneActor;
 struct EndstoneActorComponent {
     std::shared_ptr<Actor> actor;
     bool internal_remove = false;
+    Nullable<PlayerPickupExperienceEvent> pickup_event;
 };
 
 class ActorPermissibleBase {

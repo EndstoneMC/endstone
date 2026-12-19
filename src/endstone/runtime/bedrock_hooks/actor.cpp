@@ -23,6 +23,7 @@
 #include "endstone/core/player.h"
 #include "endstone/event/actor/actor_remove_event.h"
 #include "endstone/event/actor/actor_teleport_event.h"
+#include "endstone/event/player/player_pickup_experience_event.h"
 #include "endstone/runtime/hook.h"
 
 using endstone::core::EndstoneActor;
@@ -50,4 +51,13 @@ void Actor::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int 
     }
     ENDSTONE_HOOK_CALL_ORIGINAL(&Actor::teleportTo, this, position, should_stop_riding, cause, entity_type,
                                 keep_velocity);
+}
+
+void Actor::remove()
+{
+    if (const auto *component = getEntity().tryGetComponent<EndstoneActorComponent>();
+        component && component->pickup_event && component->pickup_event->isCancelled()) {
+        return;
+    }
+    ENDSTONE_HOOK_CALL_ORIGINAL(&Actor::remove, this);
 }

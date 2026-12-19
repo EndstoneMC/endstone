@@ -25,6 +25,7 @@
 #include "bedrock/world/actor/item/experience_orb.h"
 #include "bedrock/world/actor/item/item_actor.h"
 #include "endstone/color_format.h"
+#include "endstone/core/actor/actor.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
@@ -155,14 +156,14 @@ bool handleEvent(const PlayerGetExperienceOrbEvent &event)
 
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
         auto &state = player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>();
-        const auto *orb = state.touching_experience_orb;
+        auto *orb = state.touching_experience_orb;
         if (orb == nullptr) {
             return true;
         }
         auto e = EndstoneEventFactory::call<endstone::PlayerPickupExperienceEvent>(
             player->getEndstoneActor<endstone::core::EndstonePlayer>(), orb->getEndstoneActor());
+        orb->getEntity().getComponent<endstone::core::EndstoneActorComponent>().pickup_event = e;
         if (e->isCancelled()) {
-            state.experience_orb_pickup_cancelled = true;
             return false;
         }
     }
