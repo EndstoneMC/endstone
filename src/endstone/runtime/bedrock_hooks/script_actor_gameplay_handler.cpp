@@ -24,6 +24,7 @@
 #include "endstone/event/actor/actor_death_event.h"
 #include "endstone/event/actor/actor_dismount_event.h"
 #include "endstone/event/actor/actor_remove_event.h"
+#include "endstone/event/actor/actor_spawn_event.h"
 #include "endstone/runtime/vtable_hook.h"
 
 using endstone::core::EndstoneEventFactory;
@@ -48,10 +49,9 @@ bool handleEvent(const ActorRemovedEvent &event)
         }
 
         const auto endstone_actor = actor->getEndstoneActor();
-        if (auto &state = actor->getEntity().getComponent<endstone::core::EndstoneActorComponent>();
-            state.internal_remove) {
+        if (const auto &state = actor->getEntity().getComponent<endstone::core::EndstoneActorComponent>();
+            state.spawn_event && state.spawn_event->isCancelled()) {
             // Don't call if the entity is removed before it is even spawned (when the spawn event is cancelled)
-            state.internal_remove = false;
             return true;
         }
 

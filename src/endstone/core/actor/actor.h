@@ -32,8 +32,9 @@
 class Actor;
 
 namespace endstone {
+class ActorSpawnEvent;
 class PlayerPickupExperienceEvent;
-}
+}  // namespace endstone
 
 namespace endstone::core {
 
@@ -43,7 +44,7 @@ class EndstoneActor;
 
 struct EndstoneActorComponent {
     std::shared_ptr<Actor> actor;
-    bool internal_remove = false;
+    Nullable<ActorSpawnEvent> spawn_event;
     Nullable<PlayerPickupExperienceEvent> pickup_event;
 };
 

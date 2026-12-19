@@ -32,10 +32,12 @@ bool handleEvent(const LevelAddedActorEvent &event)
 {
     if (auto *actor = WeakEntityRef(event.actor).tryUnwrap<::Actor>(); actor && !actor->isPlayer()) {
         auto e = EndstoneEventFactory::call<endstone::ActorSpawnEvent>(actor->getEndstoneActor());
+        auto &component = actor->getEntity().getComponent<endstone::core::EndstoneActorComponent>();
+        component.spawn_event = e;
         if (e->isCancelled()) {
-            actor->getEntity().getComponent<endstone::core::EndstoneActorComponent>().internal_remove = true;
             actor->despawn();
         }
+        component.spawn_event = nullptr;
     }
     return true;
 }
