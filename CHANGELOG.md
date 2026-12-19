@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed `ByteArrayTag` storing the wrong bytes when built from a stepped or reversed `memoryview` through `buffer` (#634).
 - Fixed console lines being lost when more than 15 arrived at once (#629).
+- Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
 
 ## [0.11.18] - 2026-12-16
 

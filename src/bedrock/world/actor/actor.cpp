@@ -515,8 +515,8 @@ const ItemStack &Actor::getArmor(ArmorSlot slot) const
 bool Actor::isCreative() const
 {
     if (const auto *component = tryGetComponent<ActorGameTypeComponent>()) {
-        return component->game_type == GameType::Creative || (component->game_type == GameType::WorldDefault &&
-                                                              getLevel().getDefaultGameType() == GameType::Creative);
+        return component->game_type == GameType::Creative ||
+               (component->game_type == GameType::Default && getLevel().getDefaultGameType() == GameType::Creative);
     }
     return false;
 }
@@ -524,8 +524,8 @@ bool Actor::isCreative() const
 bool Actor::isSpectator() const
 {
     if (const auto *component = tryGetComponent<ActorGameTypeComponent>()) {
-        return component->game_type == GameType::Spectator || (component->game_type == GameType::WorldDefault &&
-                                                               getLevel().getDefaultGameType() == GameType::Spectator);
+        return component->game_type == GameType::Spectator ||
+               (component->game_type == GameType::Default && getLevel().getDefaultGameType() == GameType::Spectator);
     }
     return false;
 }
