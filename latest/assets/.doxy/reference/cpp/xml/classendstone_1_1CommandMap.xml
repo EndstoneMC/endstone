@@ -217,7 +217,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>true if execution is successful, false otherwise </para>
+<simplesect kind="return"><para>returns false if no target is found, true otherwise. </para>
 </simplesect>
 </para>
         </detaileddescription>

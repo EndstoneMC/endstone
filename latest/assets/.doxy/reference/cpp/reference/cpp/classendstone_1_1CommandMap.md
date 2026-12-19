@@ -180,7 +180,7 @@ virtual bool endstone::CommandMap::dispatch (
 
 **Returns:**
 
-true if execution is successful, false otherwise 
+returns false if no target is found, true otherwise. 
 
 
 
