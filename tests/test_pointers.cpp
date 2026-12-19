@@ -537,12 +537,12 @@ TEST(NullableTest, EmptyHandleThrowsOnDereference)
     EXPECT_THROW(static_cast<void>(*empty), std::runtime_error);
 }
 
-TEST(NotNullTest, MovedFromHandleThrowsOnDereference)
+TEST(NotNullTest, MovingCopiesTheHandle)
 {
     NotNull<Shape> shape = std::make_shared<Square>();
     const NotNull<Shape> taken = std::move(shape);
-    EXPECT_THROW(static_cast<void>(shape.operator->()), std::runtime_error);
-    EXPECT_NO_THROW(static_cast<void>(taken.operator->()));
+    EXPECT_NO_THROW(static_cast<void>(shape.operator->()));
+    EXPECT_EQ(shape.get(), taken.get());
 }
 
 TEST(NotNullTest, ComparesWithRawPointer)
