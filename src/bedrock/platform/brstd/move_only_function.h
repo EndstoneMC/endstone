@@ -14,6 +14,9 @@
 
 #pragma once
 
+#include <cstddef>
+
+#include "bedrock/bedrock.h"
 #include "bedrock/platform/brstd/detail/function.h"
 
 namespace brstd {
@@ -22,6 +25,8 @@ class move_only_function
     : public detail::function::function_invoke<detail::function::DerivedType::MoveOnly, Signature, false> {
 public:
     using detail::function::function_invoke<detail::function::DerivedType::MoveOnly, Signature, false>::operator();
+    using detail::function::function_invoke<detail::function::DerivedType::MoveOnly, Signature, false>::operator bool;
+    move_only_function(std::nullptr_t) {}
     template <typename F>
     move_only_function(F &&f)
         requires(!std::is_same_v<move_only_function, std::remove_cvref_t<F>>)
@@ -30,3 +35,5 @@ public:
     }
 };
 }  // namespace brstd
+
+BEDROCK_STATIC_ASSERT_SIZE(brstd::move_only_function<void() &&>, 64, 64);

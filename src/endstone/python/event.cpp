@@ -356,6 +356,11 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
         .def_property("quit_message", &PlayerQuitEvent::getQuitMessage, &PlayerQuitEvent::setQuitMessage,
                       "Gets or sets the quit message to send to all online players.");
     bind_event<PlayerRespawnEvent, PlayerEvent>(m, "PlayerRespawnEvent", "Called when a player respawns.");
+    bind_event<PlayerShearActorEvent, PlayerEvent, ICancellable>(m, "PlayerShearActorEvent",
+                                                                 "Called when a player shears an actor.")
+        .def_property_readonly("actor", &PlayerShearActorEvent::getActor, "Gets the actor the player is shearing.")
+        .def_property_readonly("item", &PlayerShearActorEvent::getItem, "Gets the item used to shear the actor.")
+        .def_property_readonly("hand", &PlayerShearActorEvent::getHand, "Gets the hand used to shear the actor.");
     bind_event<PlayerSkinChangeEvent, PlayerEvent, ICancellable>(m, "PlayerSkinChangeEvent",
                                                                  "Called when a player changes their skin.")
         .def_property_readonly("new_skin", &PlayerSkinChangeEvent::getNewSkin, "Gets the player's new skin.")

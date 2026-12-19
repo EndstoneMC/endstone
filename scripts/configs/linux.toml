@@ -608,6 +608,23 @@ extra = 0
 pattern = "48 8B 8F ? ? ? ? F3 0F 10 8F ? ? ? ? 48 85 C9"
 
 [[signatures]]
+name = "_ZN17InteractComponent15_runInteractionER5ActorRK22InteractionDescriptionR6Player8HandSlot"
+relative = false
+extra = 0
+# 1. find bytes "4A 34 52 A3" = the InteractComponent type hash. Of the functions that reference it, exactly one
+#    also contains `add <r>, 0x140` (sizeof(InteractionDescription)) - the one that looks InteractComponent up on
+#    the Actor and walks its InteractionDescription vector inline
+# 2. the single direct `call` in that loop is _runInteraction (~0x5ba): rdi is the returned Interaction, rsi
+#    `this`, rdx the Actor& owner, rcx the InteractionDescription& and r8 the Player&
+# 3. confirm against the Windows build, whose PDB names it: both open with the cooldown checks
+#    `cmp dword ptr [rcx], 0` on the InteractionDescription and `cmp word ptr [this], 0` on `this`
+# 4. identity: the 1.26.70 .symtab symbol
+#    `_ZN17InteractComponent15_runInteractionER5ActorRK22InteractionDescriptionR6Player8HandSlot` is at 0x6adafd0
+#    (st_size 0x5ba)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 44 89 CD 4D 89 C4 49 89 CF 49 89 D5 49 89 F6 48 89 FB 83 39 00 7E ? 66 41 83 3E 00"
+
+[[signatures]]
 name = "_ZNK4Item12readUserDataER13ItemStackBaseR10IDataInputR20ReadOnlyBinaryStream"
 relative = false
 extra = 0

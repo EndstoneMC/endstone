@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 84> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 85> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -65,6 +65,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 84> symbol
     {"?explode@Explosion@@QEAA_NAEAVIRandom@@@Z", 14274224},
     // FurnaceBlockActor
     {"?getItemBurnDuration@FurnaceBlockActor@@SAMAEBVItem@@M@Z", 110288496},
+    // InteractComponent
+    {"?_runInteraction@InteractComponent@@AEAA?AVInteraction@@AEAVActor@@AEBVInteractionDescription@@AEAVPlayer@@W4HandSlot@@@Z", 35165232},
     // InventoryTransaction
     {"?executeWorldInteraction@InventoryTransaction@@SA?AW4InventoryTransactionError@@PEAXAEAVPlayer@@AEBVInventoryAction@@@Z", 45272720},
     // Item
