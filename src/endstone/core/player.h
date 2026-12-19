@@ -38,6 +38,7 @@
 #include "permissions/permissible_base.h"
 
 class Block;
+class ExperienceOrb;
 class Packet;
 class Player;
 class ServerNetworkHandler;
@@ -53,6 +54,7 @@ struct EndstoneServerPlayerComponent {
 
     bool internal_teleport = false;
     bool internal_disconnect = false;
+    ExperienceOrb *touching_experience_orb = nullptr;
     int inventory_transaction_depth = 0;
     std::vector<std::pair<int, ItemStack>> inventory_transaction_pending_restores;
     std::optional<BlockPlaceOverride> block_place_override;

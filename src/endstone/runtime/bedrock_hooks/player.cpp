@@ -17,6 +17,7 @@
 #include <iostream>
 
 #include "bedrock/world/actor/actor_data_ids.h"
+#include "bedrock/world/actor/item/experience_orb.h"
 #include "bedrock/world/actor/item/item_actor.h"
 #include "bedrock/world/level/block/bed_block.h"
 #include "endstone/core/actor/item.h"
@@ -28,6 +29,7 @@
 #include "endstone/event/player/player_bed_enter_event.h"
 #include "endstone/event/player/player_bed_leave_event.h"
 #include "endstone/event/player/player_drop_item_event.h"
+#include "endstone/event/player/player_exp_change_event.h"
 #include "endstone/event/player/player_item_consume_event.h"
 #include "endstone/event/player/player_pickup_item_event.h"
 #include "endstone/event/player/player_teleport_event.h"
@@ -79,6 +81,19 @@ void Player::completeUsingItem()
     }
 
     ENDSTONE_HOOK_CALL_ORIGINAL(&Player::completeUsingItem, this);
+}
+
+void Player::addExperience(int amount)
+{
+    auto &server = endstone::core::EndstoneServer::getInstance();
+    auto *orb = getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().touching_experience_orb;
+    if (orb == nullptr || !server.getEndstonePluginManager().isEventRegistered<endstone::PlayerExpChangeEvent>()) {
+        ENDSTONE_HOOK_CALL_ORIGINAL(&Player::addExperience, this, amount);
+        return;
+    }
+    auto e = EndstoneEventFactory::call<endstone::PlayerExpChangeEvent>(
+        getEndstoneActor<endstone::core::EndstonePlayer>(), orb->getEndstoneActor(), amount);
+    ENDSTONE_HOOK_CALL_ORIGINAL(&Player::addExperience, this, e->getAmount());
 }
 
 bool Player::drop(const ItemStack &item, bool randomly)

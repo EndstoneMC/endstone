@@ -231,6 +231,12 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
         .def_property_readonly("emote_id", &PlayerEmoteEvent::getEmoteId, "Gets the emote piece ID")
         .def_property("is_muted", &PlayerEmoteEvent::isMuted, &PlayerEmoteEvent::setMuted,
                       "Gets or sets the muted state for the emote.");
+    bind_event<PlayerExpChangeEvent, PlayerEvent>(m, "PlayerExpChangeEvent",
+                                                  "Called when a player's experience changes naturally.")
+        .def_property_readonly("source", &PlayerExpChangeEvent::getSource,
+                               "The source that provided the experience, or `None` if there is none.")
+        .def_property("amount", &PlayerExpChangeEvent::getAmount, &PlayerExpChangeEvent::setAmount,
+                      "Gets or sets the amount of experience the player will receive.");
     bind_event<PlayerGameModeChangeEvent, PlayerEvent, ICancellable>(
         m, "PlayerGameModeChangeEvent", "Called when the GameMode of the player is changed.")
         .def_property_readonly("new_game_mode", &PlayerGameModeChangeEvent::getNewGameMode,

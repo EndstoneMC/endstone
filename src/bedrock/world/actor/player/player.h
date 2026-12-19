@@ -120,7 +120,7 @@ public:
     virtual void emitCriticalHitParticles(Actor const &, int) = 0;
     [[nodiscard]] virtual IMinecraftEventing *getEventing() const = 0;
     [[nodiscard]] virtual Social::LocalUserId getUserId() const = 0;
-    virtual void addExperience(int) = 0;
+    ENDSTONE_HOOK virtual void addExperience(int amount);
     virtual void addLevels(int) = 0;
     virtual void setContainerData(IContainerManager &, int, int) = 0;
     virtual void slotChanged(IContainerManager &, Container &, int, ItemStack const &, ItemStack const &, bool) = 0;

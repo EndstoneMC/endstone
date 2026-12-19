@@ -907,6 +907,17 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 8C 24 ? ? ? ? 48 89 D5 49 89 F6 48 89 FB"
 
 [[signatures]]
+name = "_ZN13ExperienceOrb11playerTouchER6Player"
+relative = false
+extra = 0
+# 1. no unique string: the "Damage" tag name it reads has many xrefs. Locate it as the only caller of
+#    EnchantUtils::getRandomDamagedItemWithMending
+# 2. it is slot 39 (+0x138) of `_ZTV13ExperienceOrb` in 1.26.70
+# 3. identity: the 1.26.70 .symtab symbol `_ZN13ExperienceOrb11playerTouchER6Player` is at 0xbdda780 (st_size 0x78a)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F6 48 89 FB 4C 8B BE ? ? ? ? 49 8B 07 4C 89 FF FF 90 ? ? ? ? 84 C0 0F 85"
+
+[[signatures]]
 name = "_ZN16PistonBlockActor4tickER11BlockSource"
 relative = false
 extra = 0
@@ -930,6 +941,18 @@ extra = 0
 # 3. walk up to the prologue
 # 4. identity: the 1.26.70 .symtab symbol `_ZN6Player10teleportToERK4Vec3biib` is at 0xc0fe880 (st_size 0x3f3)
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 45 89 CC 45 89 C6 89 CD 41 89 D5"
+
+[[signatures]]
+name = "_ZN6Player13addExperienceEi"
+relative = false
+extra = 0
+# 1. find bytes "33 20 50 6C 61 79 65 72 20 74 65 6C 65 70 6F 72 74 54 6F 00" = "3 Player teleportTo\0" (unique); its
+#    lone data xref (a validateVec3Position label arg) is a `lea` inside Player::teleportTo
+# 2. walk up to its prologue; that address is slot 22 of `_ZTV6Player` and `_ZTV12ServerPlayer` in 1.26.70
+# 3. addExperience is slot 216 (+0x6c0), 194 slots above teleportTo and 100 above drop, in both vtables
+# 4. identity: the 1.26.70 .symtab symbol `_ZN6Player13addExperienceEi` is at 0xc127990 (st_size 0x3f3)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 89 F5 48 89 FB 48 8D 35 ? ? ? ? E8 ? ? ? ? F3 0F 2A D5"
 
 [[signatures]]
 name = "_ZN6Player14stopSleepInBedEbb"

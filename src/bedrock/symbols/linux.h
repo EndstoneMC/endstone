@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 84> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -59,6 +59,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbol
     // Dimension
     {"_ZN9Dimension28_createChunkBuildOrderPolicyEv", 214375424},
     {"_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE", 214391312},
+    // ExperienceOrb
+    {"_ZN13ExperienceOrb11playerTouchER6Player", 199242672},
     // Explosion
     {"_ZN9Explosion7explodeER7IRandom", 213280160},
     // FurnaceBlockActor
@@ -115,6 +117,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbol
     {"_ZN16PistonBlockActor4tickER11BlockSource", 219157504},
     // Player
     {"_ZN6Player10teleportToERK4Vec3biib", 202536112},
+    {"_ZN6Player13addExperienceEi", 202704320},
     {"_ZN6Player14stopSleepInBedEbb", 202546976},
     {"_ZN6Player15startSleepInBedERK8BlockPosbf", 202542592},
     {"_ZN6Player17completeUsingItemEv", 202566320},

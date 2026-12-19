@@ -892,6 +892,20 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 66 0F 7F B5 B0 01 00 00"
 
 [[signatures]]
+name = "?addExperience@Player@@UEAAXH@Z"
+relative = false
+extra = 0
+# 1. find bytes "33 20 50 6C 61 79 65 72 20 74 65 6C 65 70 6F 72 74 54 6F 00" = "3 Player teleportTo\0" (unique); its
+#    lone data xref (a validateVec3Position label arg) is a `lea` inside Player::teleportTo
+# 2. walk up to its prologue; that address is slot 21 of the Player vtable and of the ServerPlayer vtable in 1.26.70
+# 3. addExperience is slot 215 (+0x6b8), 194 slots above teleportTo and 100 above drop, in both vtables
+# 4. confirm the body: it reads Player::EXPERIENCE through Actor::getAttribute, derives the level cost from the level
+#    (`2*L+7` below 15, `5*L-38` up to 30, else `9*L-158`, selected by `L/15`), and loops over the virtual addLevels
+# 5. identity: the 1.26.70 PDB public `?addExperience@Player@@UEAAXH@Z` is at RVA 0x173abb0 (size 0x419)
+# function prologue
+pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 89 D7 48 89 CE"
+
+[[signatures]]
 name = "?completeUsingItem@Player@@QEAAXXZ"
 relative = false
 extra = 0
@@ -990,6 +1004,19 @@ extra = 0
 # 3. walk up to the prologue
 # 4. identity: the 1.26.70 PDB public `?teleportTo@Player@@UEAAXAEBVVec3@@_NHH1@Z` is at RVA 0x1717ef0
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD ? ? 00 00"
+
+[[signatures]]
+name = "?playerTouch@ExperienceOrb@@UEAAXAEAVPlayer@@@Z"
+relative = false
+extra = 0
+# 1. no unique string: the "Damage" tag name it reads has 49 xrefs. Locate it as the only caller of
+#    EnchantUtils::getRandomDamagedItemWithMending (one code xref, the E8 call at +0x299 of this function)
+# 2. it is slot 38 (+0x130) of the ExperienceOrb vtable in 1.26.70, the vtable the ExperienceOrb constructor stores
+# 3. confirm the body: the mending path picks a damaged held or armor item, reads its int tag "Damage", calls
+#    ItemStackBase::setDamageValue and matches the item against the hand and armor containers
+# 4. identity: the 1.26.70 PDB procedure record `ExperienceOrb::playerTouch` is at RVA 0x466d2b0 (size 0x7c4)
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 48 89 D7 48 89 CE 48 8B 9A ? ? ? ? 48 8B 03 48 8B 80 ? ? ? ? 48 89 D9 FF 15"
 
 [[signatures]]
 name = "?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z"
