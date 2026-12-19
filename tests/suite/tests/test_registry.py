@@ -3,7 +3,7 @@ import pytest
 from endstone import Identifier
 from endstone.block import BlockType
 from endstone.enchantments import Enchantment
-from endstone.inventory import ItemType
+from endstone.inventory import ItemStack, ItemType
 
 
 @pytest.mark.parametrize(
@@ -92,3 +92,17 @@ def test_registry_accepts_an_identifier(server):
     assert registry.get(identifier) == ItemType.get("minecraft:diamond")
     assert registry[identifier] == registry.get_or_throw("diamond")
     assert Identifier("minecraft:not_an_item") not in registry
+
+
+def test_item_stack_accepts_an_item_type():
+    stack = ItemStack(ItemType.get("minecraft:diamond"), 3)
+    assert stack.type == ItemType.get("minecraft:diamond")
+    assert stack.amount == 3
+
+
+def test_registry_type_equals_its_identifier_constant():
+    air = ItemType.get("minecraft:air")
+    assert air == ItemType.AIR
+    assert ItemType.AIR == air
+    assert air != Identifier("minecraft:diamond")
+    assert BlockType.get("minecraft:air") == BlockType.AIR

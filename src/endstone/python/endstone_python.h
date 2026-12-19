@@ -47,7 +47,15 @@ Class def_registry_type(Class cls)
         .def(pybind11::self == pybind11::self)  // NOLINT(misc-redundant-expression)
         .def(pybind11::self != pybind11::self)  // NOLINT(misc-redundant-expression)
         .def(pybind11::self == std::string_view())
-        .def(pybind11::self != std::string_view());
+        .def(pybind11::self != std::string_view())
+        .def(
+            "__eq__",
+            [](const T &self, const Identifier<void> &id) { return std::string(self.getId()) == std::string(id); },
+            pybind11::is_operator())
+        .def(
+            "__ne__",
+            [](const T &self, const Identifier<void> &id) { return std::string(self.getId()) != std::string(id); },
+            pybind11::is_operator());
     return cls;
 }
 }  // namespace endstone::python

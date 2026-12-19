@@ -273,6 +273,17 @@ public:
             value = endstone::Identifier<T>(identifier.getNamespace(), identifier.getKey());
             return true;
         }
+        if constexpr (
+            requires { sizeof(T); } &&
+            requires(const T &entry) {
+                { entry.getId() } -> std::convertible_to<endstone::Identifier<T>>;
+            }) {
+            value_conv entry_caster;
+            if (entry_caster.load(src, false)) {
+                value = cast_op<const T &>(entry_caster).getId();
+                return true;
+            }
+        }
         make_caster<std::string_view> str_caster;
         if (!str_caster.load(src, convert)) {
             return false;

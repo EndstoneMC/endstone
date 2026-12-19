@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `Server.is_primary_thread`, `Logger.log`, `PluginManager.add_permission`, `ItemMeta.has_conflicting_enchant`, `MapCanvas.get_base_pixel_color`, `MapRenderer.is_contextual`, `BlockType.AIR` and `ItemType.AIR` to Python.
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
 - Added `Dimension::getId()` and `Dimension.id`, the dimension's namespaced identifier, such as `"minecraft:overworld"`, with constants such as `Dimension::Overworld`.
-- Added `Identifier` to Python, so a plugin can read the `namespace` and `key` of an id such as `BlockType.id`, with a string still accepted wherever an id is.
+- Added `Identifier` to Python, so a plugin can read the `namespace` and `key` of an id such as `BlockType.id`, with a string or the registry entry itself accepted wherever an id is, such as `ItemStack(item_type)`, and an entry comparing equal to its `Identifier` constant.
 - Added `PlayerExpChangeEvent`, called when a player gains experience from an experience orb, with the orb in `source` and the `amount` left after mending, which a plugin can change (#498).
 - Added `PlayerPickupExperienceEvent`, called when a player is about to pick up an experience orb, with the orb in `experience_orb`, which a plugin can cancel.
 - Added `PlayerLevelChangeEvent`, called when a player's experience level changes, with the `old_level` and `new_level`.
