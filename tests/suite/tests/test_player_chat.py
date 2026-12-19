@@ -70,3 +70,19 @@ async def test_recipient_removed_from_the_event_does_not_receive_the_chat(env, s
         await env.until(lambda: attempts)
         await env.idle(20)
     assert _broadcast_to_bot(bot) == []
+
+
+@pytest.mark.max_ticks(100)
+async def test_recipients_update_rejects_a_non_player(env, server, bot):
+    raised = []
+
+    def update(event):
+        try:
+            event.recipients.update([object()])
+        except TypeError:
+            raised.append(True)
+
+    with listen(PlayerChatEvent, update):
+        bot.chat(MESSAGE)
+        await env.until(lambda: raised)
+    assert raised == [True]

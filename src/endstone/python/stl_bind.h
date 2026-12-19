@@ -224,6 +224,14 @@ pybind11::class_<Set, holder_type> bind_set(pybind11::handle scope, std::string 
         }
         return py::detail::cast_op<T>(std::move(caster));
     };
+    const auto load = [name, try_load](const py::handle &value) {
+        auto item = try_load(value);
+        if (!item.has_value()) {
+            throw py::type_error(py::cast<std::string>(py::str("{} cannot hold an object of type {}")
+                                                           .format(name, py::type::handle_of(value).attr("__name__"))));
+        }
+        return std::move(*item);
+    };
     auto cls = py::class_<Set, holder_type>(scope, name.c_str(), std::forward<Args>(args)...);
     cls.def("__len__", [](const Set &self) { return self.size(); })
         .def(
@@ -287,10 +295,10 @@ pybind11::class_<Set, holder_type> bind_set(pybind11::handle scope, std::string 
             },
             py::arg("other"))
         .def("update",
-             [snapshot](Set &self, const py::args &others) {
+             [snapshot, load](Set &self, const py::args &others) {
                  for (const auto &other : others) {
                      for (const auto &value : snapshot(other)) {
-                         self.insert(py::cast<T>(value));
+                         self.insert(load(value));
                      }
                  }
              })
@@ -316,9 +324,9 @@ pybind11::class_<Set, holder_type> bind_set(pybind11::handle scope, std::string 
              })
         .def(
             "symmetric_difference_update",
-            [snapshot](Set &self, const py::object &other) {
+            [snapshot, load](Set &self, const py::object &other) {
                 for (const auto &value : snapshot(other)) {
-                    const auto item = py::cast<T>(value);
+                    const auto item = load(value);
                     if (self.erase(item) == 0) {
                         self.insert(item);
                     }
