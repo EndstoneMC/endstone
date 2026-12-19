@@ -107,6 +107,7 @@ async def test_inventories_kept_after_the_player_left_raise(env, server, bot):
     inventory = player.inventory
     ender_chest = player.ender_chest
     await env.leave_bot(bot)
+    await env.idle(5)
     with pytest.raises(RuntimeError, match="no longer valid"):
         inventory.get_item(0)
     with pytest.raises(RuntimeError, match="no longer valid"):
