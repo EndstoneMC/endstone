@@ -29,6 +29,11 @@ Inherits the following classes: [endstone::PlayerEvent](classendstone_1_1PlayerE
 
 
 
+## Public Types
+
+| Type | Name |
+| ---: | :--- |
+| enum  | [**RespawnReason**](#enum-respawnreason)  <br> |
 
 
 
@@ -94,7 +99,8 @@ Inherits the following classes: [endstone::PlayerEvent](classendstone_1_1PlayerE
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (PlayerRespawnEvent) <br> |
-|   | [**PlayerRespawnEvent**](#function-playerrespawnevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player) <br> |
+|   | [**PlayerRespawnEvent**](#function-playerrespawnevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, [**RespawnReason**](classendstone_1_1PlayerRespawnEvent.md#enum-respawnreason) reason) <br> |
+|  [**RespawnReason**](classendstone_1_1PlayerRespawnEvent.md#enum-respawnreason) | [**getRespawnReason**](#function-getrespawnreason) () const<br> |
 |   | [**~PlayerRespawnEvent**](#function-playerrespawnevent) () override<br> |
 
 
@@ -210,6 +216,28 @@ See [endstone::PlayerEvent](classendstone_1_1PlayerEvent.md)
 
 
 
+## Public Types Documentation
+
+
+
+
+### enum RespawnReason 
+
+```C++
+enum endstone::PlayerRespawnEvent::RespawnReason {
+    Death,
+    EndPortal
+};
+```
+
+
+
+An enum to specify the reason a respawn event was called. 
+
+
+        
+
+<hr>
 ## Public Functions Documentation
 
 
@@ -233,13 +261,41 @@ endstone::PlayerRespawnEvent::ENDSTONE_EVENT (
 ### function PlayerRespawnEvent 
 
 ```C++
-inline explicit endstone::PlayerRespawnEvent::PlayerRespawnEvent (
-    const NotNull < Player > & player
+inline endstone::PlayerRespawnEvent::PlayerRespawnEvent (
+    const NotNull < Player > & player,
+    RespawnReason reason
 ) 
 ```
 
 
 
+
+<hr>
+
+
+
+### function getRespawnReason 
+
+```C++
+inline RespawnReason endstone::PlayerRespawnEvent::getRespawnReason () const
+```
+
+
+
+Gets the reason this respawn event was called.
+
+
+
+
+**Returns:**
+
+the reason the event was called 
+
+
+
+
+
+        
 
 <hr>
 

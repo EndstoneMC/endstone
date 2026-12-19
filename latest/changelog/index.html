@@ -5976,6 +5976,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>PlayerEditBookEvent</code>, called when a player edits or signs a book and quill, so a plugin can change the edit with <code>new_book_meta</code> and <code>is_signing</code> or cancel it (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/486" title="GitHub Issue: squidfunk/mkdocs-material #486">#486</a>).</li>
 <li>Added assignment to <code>ItemStack.item_meta</code>, which raises <code>ValueError</code> when the metadata does not fit the item type, where <code>set_item_meta()</code> returns <code>False</code>.</li>
 <li>Added <code>BlockData::getTranslationKey()</code> and <code>BlockData.translation_key</code>, the key a client uses to show a block's name in its own language, which differs between a block's colours and variants (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/336" title="GitHub Issue: squidfunk/mkdocs-material #336">#336</a>).</li>
+<li>Added <code>PlayerRespawnEvent.respawn_reason</code>, so a plugin can tell a respawn after death from a player returning through the End exit portal (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/352" title="GitHub Issue: squidfunk/mkdocs-material #352">#352</a>).</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
