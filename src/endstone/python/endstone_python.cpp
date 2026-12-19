@@ -15,12 +15,14 @@
 #include "endstone_python.h"
 
 #include <format>
+#include <unordered_set>
 #include <utility>
 
 #include "bedrock/shared_constants.h"
 #include "endstone/detail.h"
 #include "endstone/endstone.hpp"
 #include "registry.h"
+#include "stl_bind.h"
 #include "type_caster.h"
 
 namespace py = pybind11;
@@ -391,6 +393,9 @@ void init_server(py::class_<Server> &server)
 void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &offline_player,
                  py::class_<Player, Mob, OfflinePlayer, py::smart_holder> &player)
 {
+    python::bind_set<std::unordered_set<NotNull<Player>>>(
+        m, "PlayerSet", "A mutable set of players, backed by the event that owns it.");
+
     py::class_<Skin>(m, "Skin", "Represents a player skin.")
         .def(py::init<std::string, Image, std::optional<std::string>, std::optional<Image>>(), py::arg("id"),
              py::arg("image"), py::arg("cape_id") = py::none(), py::arg("cape_image") = py::none())

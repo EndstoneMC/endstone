@@ -427,6 +427,9 @@ constexpr auto opaque_container_name()
         return const_name("dict[") + make_caster<typename Container::key_type>::name + const_name(", ") +
                make_caster<typename Container::mapped_type>::name + const_name("]");
     }
+    else if constexpr (requires { typename Container::key_type; }) {
+        return const_name("set[") + make_caster<typename Container::value_type>::name + const_name("]");
+    }
     else {
         return const_name("list[") + make_caster<typename Container::value_type>::name + const_name("]");
     }
@@ -446,3 +449,5 @@ constexpr auto opaque_container_name()
 
 ENDSTONE_PYTHON_MAKE_OPAQUE(std::vector<endstone::NotNull<endstone::Block>>)
 ENDSTONE_PYTHON_MAKE_OPAQUE(std::unordered_map<std::string, bool>)
+ENDSTONE_PYTHON_MAKE_OPAQUE(std::unordered_set<endstone::NotNull<endstone::Player>>)
+ENDSTONE_PYTHON_MAKE_OPAQUE(std::unordered_set<endstone::NotNull<endstone::CommandSender>>)

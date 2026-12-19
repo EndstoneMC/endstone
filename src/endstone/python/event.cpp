@@ -210,7 +210,8 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
                       "Gets or sets the player that this message will display as")
         .def_property("format", &PlayerChatEvent::getFormat, &PlayerChatEvent::setFormat,
                       "Sets the format to use to display this chat message")
-        .def_property_readonly("recipients", &PlayerChatEvent::getRecipients,
+        .def_property_readonly("recipients", py::overload_cast<>(&PlayerChatEvent::getRecipients),
+                               py::return_value_policy::reference_internal,
                                "Gets a set of recipients that this chat message will be displayed to");
     bind_event<PlayerCommandEvent, PlayerEvent, ICancellable>(m, "PlayerCommandEvent",
                                                               "Called whenever a player runs a command.")
@@ -398,7 +399,7 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
         m, "BroadcastMessageEvent", "Event triggered for server broadcast messages such as from Server.broadcast")
         .def_property("message", &BroadcastMessageEvent::getMessage, &BroadcastMessageEvent::setMessage,
                       "Gets or sets the message to broadcast.")
-        .def_property_readonly("recipients", &BroadcastMessageEvent::getRecipients,
+        .def_property_readonly("recipients", py::overload_cast<>(&BroadcastMessageEvent::getRecipients),
                                py::return_value_policy::reference_internal,
                                "Gets a set of recipients that this broadcast message will be displayed to.");
     bind_event<MapInitializeEvent, ServerEvent>(m, "MapInitializeEvent", "Called when a map is initialized.")

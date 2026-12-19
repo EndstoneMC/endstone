@@ -53,3 +53,20 @@ async def test_event_kept_past_its_handler_still_reads(env, server, bot):
     assert kept[0].message == MESSAGE
     assert kept[0].event_name == "PlayerChatEvent"
     assert not kept[0].is_cancelled
+
+
+@pytest.mark.max_ticks(100)
+async def test_recipient_removed_from_the_event_does_not_receive_the_chat(env, server, bot):
+    attempts = []
+
+    def drop_bot(event):
+        for recipient in list(event.recipients):
+            if recipient.name == bot.name:
+                event.recipients.discard(recipient)
+        attempts.append(event)
+
+    with listen(PlayerChatEvent, drop_bot):
+        bot.chat(MESSAGE)
+        await env.until(lambda: attempts)
+        await env.idle(20)
+    assert _broadcast_to_bot(bot) == []

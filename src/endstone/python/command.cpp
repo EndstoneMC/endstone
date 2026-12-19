@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <unordered_set>
+
 #include "endstone_python.h"
+#include "stl_bind.h"
 
 namespace py = pybind11;
 
@@ -43,6 +46,9 @@ Command createCommand(const std::string &name, const std::optional<std::string> 
 
 void init_command(py::module &m, py::class_<CommandSender, Permissible, py::smart_holder> &command_sender)
 {
+    python::bind_set<std::unordered_set<NotNull<CommandSender>>>(
+        m, "CommandSenderSet", "A mutable set of command senders, backed by the event that owns it.");
+
     command_sender
         .def(
             "send_message", [](const CommandSender &self, const Message &message) { self.sendMessage(message); },

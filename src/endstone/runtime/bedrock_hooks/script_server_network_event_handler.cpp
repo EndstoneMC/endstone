@@ -16,6 +16,7 @@
 
 #include <format>
 #include <memory>
+#include <unordered_set>
 
 #include "bedrock/network/packet/text_packet.h"
 #include "endstone/core/player.h"
@@ -48,21 +49,23 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
 
     const auto &server = endstone::core::EndstoneServer::getInstance();
     // populate recipient list
-    std::optional<std::vector<endstone::NotNull<endstone::Player>>> recipients = std::nullopt;
+    std::unordered_set<endstone::NotNull<endstone::Player>> original_recipients;
     if (event.targets.has_value()) {
-        std::vector<endstone::NotNull<endstone::Player>> r;
         for (const auto &weak_ref : event.targets.value()) {
             if (const auto *receipt = WeakEntityRef(weak_ref).tryUnwrap<::Player>(); receipt) {
-                r.emplace_back(receipt->getEndstoneActor<endstone::core::EndstonePlayer>());
+                original_recipients.emplace(receipt->getEndstoneActor<endstone::core::EndstonePlayer>());
             }
         }
-        recipients = r;
+    }
+    else {
+        const auto players = server.getOnlinePlayers();
+        original_recipients.insert(players.begin(), players.end());
     }
 
     // call endstone's chat event before the script api
     const auto original_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
     const auto original_message = event.message;
-    auto e = std::make_shared<endstone::PlayerChatEvent>(original_player, event.message, recipients);
+    auto e = std::make_shared<endstone::PlayerChatEvent>(original_player, event.message, original_recipients);
     auto original_format = e->getFormat();
 
     server.getPluginManager().callEvent(e);
@@ -98,8 +101,10 @@ GameplayHandlerResult<CoordinatorResult> handleEvent(ChatEvent &event,
         return CANCEL;
     }
 
-    // Message or sender has been changed, send new text messages and cancel the original event to avoid double sending
-    if (e->getMessage() != original_message || e->getPlayer() != original_player) {
+    // Message, sender or recipients have been changed, send new text messages and cancel the original event to avoid
+    // double sending
+    if (e->getMessage() != original_message || e->getPlayer() != original_player ||
+        e->getRecipients() != original_recipients) {
         player = &static_cast<endstone::core::EndstonePlayer &>(*e->getPlayer()).getHandle();
         for (const auto &recipient : e->getRecipients()) {
             auto *recipient_handle = static_cast<endstone::core::EndstonePlayer &>(*recipient).tryGetHandle();

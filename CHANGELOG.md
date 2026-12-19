@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `PlayerJumpEvent` no longer extends `PlayerMoveEvent`, and its `to_location` is read-only; code that sets `to_location` or handles a jump as a `PlayerMoveEvent` must change.
 - **BREAKING**: `BookMeta::getTitle()` and `getAuthor()` return `std::optional<std::string>`, empty when the book has none.
 - **BREAKING**: `CrossbowMeta` holds one charged projectile, read and set with `getChargedProjectile()` and `setChargedProjectile()` in place of the list methods.
+- **BREAKING**: `PlayerChatEvent.recipients` is a live set instead of a list copy, and `BroadcastMessageEvent.recipients` is live too, so adding or removing a player changes who receives the message.
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
 
 ### Deprecated

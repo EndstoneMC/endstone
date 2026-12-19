@@ -35,5 +35,7 @@
         def __iter__(self) -> typing.Iterator[_T]: ...
         def __contains__(self, key: str) -> bool: ...
 
+^endstone\.PlayerSet$:
+^endstone\.command\.CommandSenderSet$:
 ^endstone\.permissions\.PermissionMap$:
 ^endstone\.permissions\.(KeysView|ValuesView|ItemsView)$:

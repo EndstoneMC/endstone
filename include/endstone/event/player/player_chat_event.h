@@ -14,10 +14,9 @@
 
 #pragma once
 
-#include <optional>
 #include <string>
+#include <unordered_set>
 #include <utility>
-#include <vector>
 
 #include "endstone/event/cancellable.h"
 #include "endstone/event/player/player_event.h"
@@ -31,7 +30,7 @@ class PlayerChatEvent final : public Cancellable<PlayerEvent> {
 public:
     ENDSTONE_EVENT(PlayerChatEvent);
     explicit PlayerChatEvent(const NotNull<Player> &player, std::string message,
-                             std::optional<std::vector<NotNull<Player>>> recipients, std::string format = "<{0}> {1}")
+                             std::unordered_set<NotNull<Player>> recipients, std::string format = "<{0}> {1}")
         : Cancellable(player), message_(std::move(message)), format_(std::move(format)),
           recipients_(std::move(recipients))
     {
@@ -76,22 +75,25 @@ public:
     void setFormat(std::string format) { format_ = std::move(format); }
 
     /**
-     * @brief Gets a set of recipients that this chat message will be displayed to
+     * @brief Gets a set of recipients that this chat message will be displayed to.
      *
      * @return All Players who will see this chat message
      */
-    [[nodiscard]] std::vector<NotNull<Player>> getRecipients() const
-    {
-        if (!recipients_) {
-            recipients_ = player_->getServer().getOnlinePlayers();
-        }
-        return recipients_.value();
-    }
+    [[nodiscard]] const std::unordered_set<NotNull<Player>> &getRecipients() const { return recipients_; }
+
+    /**
+     * @brief Gets a set of recipients that this chat message will be displayed to.
+     *
+     * The set returned is mutable.
+     *
+     * @return All Players who will see this chat message
+     */
+    [[nodiscard]] std::unordered_set<NotNull<Player>> &getRecipients() { return recipients_; }
 
 private:
     std::string message_;
     std::string format_;
-    mutable std::optional<std::vector<NotNull<Player>>> recipients_;
+    std::unordered_set<NotNull<Player>> recipients_;
 };
 
 }  // namespace endstone
