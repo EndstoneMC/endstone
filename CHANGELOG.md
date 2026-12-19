@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `BookMeta` and `WritableBookMeta`, so a plugin can read and write a book's pages, title, author and generation.
 - Added `CrossbowMeta`, so a plugin can read, set and clear a crossbow's charged projectile.
 - Added `PlayerEditBookEvent`, called when a player edits or signs a book and quill, so a plugin can change the edit with `new_book_meta` and `is_signing` or cancel it (#486).
+- Added assignment to `ItemStack.item_meta`, which raises `ValueError` when the metadata does not fit the item type, where `set_item_meta()` returns `False`.
 
 ### Changed
 

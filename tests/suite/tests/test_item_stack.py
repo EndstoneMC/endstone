@@ -53,3 +53,19 @@ def test_map_meta_with_a_map_id_is_not_applicable_to_a_sword():
     meta.map_id = 1
     assert not ItemStack("minecraft:diamond_sword").set_item_meta(meta)
     assert ItemStack("minecraft:filled_map").set_item_meta(meta)
+
+
+def test_assigning_item_meta_applies_it():
+    item = ItemStack("minecraft:filled_map")
+    meta = item.item_meta
+    meta.map_id = 1
+    item.item_meta = meta
+    assert item.item_meta.map_id == 1
+
+
+def test_assigning_item_meta_of_another_item_type_raises():
+    meta = ItemStack("minecraft:filled_map").item_meta
+    meta.map_id = 1
+    item = ItemStack("minecraft:diamond_sword")
+    with pytest.raises(ValueError, match="not applicable"):
+        item.item_meta = meta

@@ -175,7 +175,15 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
                                "Get the maximum stack size for this item.")
         .def("is_similar", &ItemStack::isSimilar, py::arg("other"),
              "Checks if the two stacks are equal, but does not consider stack size (amount).")
-        .def_property_readonly("item_meta", &ItemStack::getItemMeta, "Gets a copy of the ItemMeta of this ItemStack.")
+        .def_property(
+            "item_meta", &ItemStack::getItemMeta,
+            [](ItemStack &self, const Nullable<ItemMeta> &meta) {
+                if (!self.setItemMeta(meta)) {
+                    throw std::invalid_argument(
+                        std::format("The item meta is not applicable to item type: {}.", self.getType()));
+                }
+            },
+            "Gets a copy of the ItemMeta of this ItemStack, or sets it and raises if it is not applicable.")
         .def("set_item_meta", &ItemStack::setItemMeta, py::arg("meta"), "Set the ItemMeta of this ItemStack.")
         .def_property("nbt", &ItemStack::getNbt, &ItemStack::setNbt,
                       "Gets or sets the NBT compound tag of this item stack.")
