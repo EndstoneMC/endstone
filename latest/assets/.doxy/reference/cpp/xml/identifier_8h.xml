@@ -94,6 +94,10 @@
         <label>include/endstone/event/player/player_drop_item_event.h</label>
         <link refid="player__drop__item__event_8h_source"/>
       </node>
+      <node id="27">
+        <label>include/endstone/event/player/player_edit_book_event.h</label>
+        <link refid="player__edit__book__event_8h_source"/>
+      </node>
       <node id="20">
         <label>include/endstone/event/player/player_interact_event.h</label>
         <link refid="player__interact__event_8h_source"/>
@@ -142,7 +146,7 @@
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="27">
+      <node id="28">
         <label>include/endstone/inventory/item_type.h</label>
         <link refid="item__type_8h_source"/>
         <childnode refid="14" relation="include">
@@ -153,6 +157,8 @@
       <node id="26">
         <label>include/endstone/inventory/meta/book_meta.h</label>
         <link refid="book__meta_8h_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
       </node>
       <node id="23">
         <label>include/endstone/inventory/meta/crossbow_meta.h</label>
@@ -203,7 +209,7 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
