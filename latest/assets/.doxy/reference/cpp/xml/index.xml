@@ -392,6 +392,7 @@
     <member refid="classendstone_1_1BroadcastMessageEvent_1abded73e5b43b74bb3e0698691e4e34e6" kind="function"><name>getMessage</name></member>
     <member refid="classendstone_1_1BroadcastMessageEvent_1a38fe78c4c7758c30f1e08d930417c276" kind="function"><name>setMessage</name></member>
     <member refid="classendstone_1_1BroadcastMessageEvent_1a28e25da8dde9c4579916b42a15de789d" kind="function"><name>getRecipients</name></member>
+    <member refid="classendstone_1_1BroadcastMessageEvent_1afeb291a66ee64bf550e7e21e4725c2a9" kind="function"><name>getRecipients</name></member>
   </compound>
   <compound refid="classendstone_1_1Button" kind="class"><name>endstone::Button</name>
     <member refid="classendstone_1_1Button_1a89d06cea424f4d0282c06acae4278f2c" kind="typedef"><name>OnClickCallback</name></member>
@@ -1760,15 +1761,16 @@
   <compound refid="classendstone_1_1PlayerChatEvent" kind="class"><name>endstone::PlayerChatEvent</name>
     <member refid="classendstone_1_1PlayerChatEvent_1a5a2fadea22a0df7dcfd1e3229ace5414" kind="variable"><name>message_</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1a6f547117792397c1aa4dfeed946d6452" kind="variable"><name>format_</name></member>
-    <member refid="classendstone_1_1PlayerChatEvent_1a3470781fbfb1ed6b65bf1d2c7d4a956a" kind="variable"><name>recipients_</name></member>
+    <member refid="classendstone_1_1PlayerChatEvent_1a5cfa46f872a496787f83361b7216d185" kind="variable"><name>recipients_</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1a6d8d09a5415905191c0f75b4e029b4c2" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1PlayerChatEvent_1aa8b9d60b8ed71b3799887a0b20313da5" kind="function"><name>PlayerChatEvent</name></member>
+    <member refid="classendstone_1_1PlayerChatEvent_1a1ea8dfcb11e15acf68654dc934de0fea" kind="function"><name>PlayerChatEvent</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1a6aaa932d6bf8d004a1aa67f9332587e3" kind="function"><name>getMessage</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1a6911b50e5f63878d746bdda07d8fcd58" kind="function"><name>setMessage</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1aea5a8c8a3b8d7560d23595c347cc3866" kind="function"><name>setPlayer</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1a4ca2281553851adb20356f1d15fff91e" kind="function"><name>getFormat</name></member>
     <member refid="classendstone_1_1PlayerChatEvent_1a16bf30f1143a3b116ce865bbc8dedc62" kind="function"><name>setFormat</name></member>
-    <member refid="classendstone_1_1PlayerChatEvent_1a0ebe3e02a238f8920996b80efc5b994d" kind="function"><name>getRecipients</name></member>
+    <member refid="classendstone_1_1PlayerChatEvent_1a4c6aa63c50fa9042758bc01f643002a6" kind="function"><name>getRecipients</name></member>
+    <member refid="classendstone_1_1PlayerChatEvent_1ac9347b9358419c553ec8b36f30ed6f99" kind="function"><name>getRecipients</name></member>
   </compound>
   <compound refid="classendstone_1_1PlayerCommandEvent" kind="class"><name>endstone::PlayerCommandEvent</name>
     <member refid="classendstone_1_1PlayerCommandEvent_1a956ce601de67c62197ef0c5fe92f8f62" kind="variable"><name>command_</name></member>

@@ -96,7 +96,8 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 |   | [**BroadcastMessageEvent**](#function-broadcastmessageevent) (bool async, Message message, std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; &gt; recipients) <br> |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (BroadcastMessageEvent) <br> |
 |  const Message & | [**getMessage**](#function-getmessage) () const<br> |
-|  const std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; &gt; & | [**getRecipients**](#function-getrecipients) () const<br> |
+|  const std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; &gt; & | [**getRecipients**](#function-getrecipients-12) () const<br> |
+|  std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**CommandSender**](classendstone_1_1CommandSender.md) &gt; &gt; & | [**getRecipients**](#function-getrecipients-22) () <br>_Gets a set of recipients that this broadcast message will be displayed to._  |
 |  void | [**setMessage**](#function-setmessage) (Message message) <br> |
 
 
@@ -272,7 +273,7 @@ Message to broadcast
 
 
 
-### function getRecipients 
+### function getRecipients [1/2]
 
 ```C++
 inline const std::unordered_set< NotNull < CommandSender > > & endstone::BroadcastMessageEvent::getRecipients () const
@@ -281,6 +282,34 @@ inline const std::unordered_set< NotNull < CommandSender > > & endstone::Broadca
 
 
 Gets a set of recipients that this broadcast message will be displayed to.
+
+
+
+
+**Returns:**
+
+All CommandSenders who will see this broadcast message 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getRecipients [2/2]
+
+_Gets a set of recipients that this broadcast message will be displayed to._ 
+```C++
+inline std::unordered_set< NotNull < CommandSender > > & endstone::BroadcastMessageEvent::getRecipients () 
+```
+
+
+
+The set returned is mutable.
 
 
 

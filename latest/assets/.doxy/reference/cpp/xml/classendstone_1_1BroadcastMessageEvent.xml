@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/broadcast_message_event.h" line="63" column="13" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="63" bodyend="-1"/>
+        <location file="include/endstone/event/server/broadcast_message_event.h" line="72" column="13" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1BroadcastMessageEvent_1a3e6a858e9f65ef66661441d7ccd8b611" prot="private" static="no" mutable="no">
         <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt; &gt;</type>
@@ -31,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/server/broadcast_message_event.h" line="64" column="24" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="64" bodyend="-1"/>
+        <location file="include/endstone/event/server/broadcast_message_event.h" line="73" column="24" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="73" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -143,6 +143,25 @@
         </inbodydescription>
         <location file="include/endstone/event/server/broadcast_message_event.h" line="60" column="31" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="60" bodyend="60"/>
       </memberdef>
+      <memberdef kind="function" id="classendstone_1_1BroadcastMessageEvent_1afeb291a66ee64bf550e7e21e4725c2a9" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1CommandSender" kindref="compound">CommandSender</ref> &gt; &gt; &amp;</type>
+        <definition>std::unordered_set&lt; NotNull&lt; CommandSender &gt; &gt; &amp; endstone::BroadcastMessageEvent::getRecipients</definition>
+        <argsstring>()</argsstring>
+        <name>getRecipients</name>
+        <qualifiedname>endstone::BroadcastMessageEvent::getRecipients</qualifiedname>
+        <briefdescription>
+<para>Gets a set of recipients that this broadcast message will be displayed to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The set returned is mutable.</para>
+<para><simplesect kind="return"><para>All CommandSenders who will see this broadcast message </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/server/broadcast_message_event.h" line="69" column="25" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="69" bodyend="69"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para><ref refid="classendstone_1_1Event" kindref="compound">Event</ref> triggered for server broadcast messages such as from <ref refid="classendstone_1_1Server_1aad0acb0f58d11256a696ecdc04287331" kindref="member">Server::broadcast</ref>. </para>
@@ -210,7 +229,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/server/broadcast_message_event.h" line="33" column="1" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="33" bodyend="65"/>
+    <location file="include/endstone/event/server/broadcast_message_event.h" line="33" column="1" bodyfile="include/endstone/event/server/broadcast_message_event.h" bodystart="33" bodyend="74"/>
     <listofallmembers>
       <member refid="classendstone_1_1BroadcastMessageEvent_1ad9fb559ad33c39b37f7d6380d591b80e" prot="public" virt="non-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>BroadcastMessageEvent</name></member>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::BroadcastMessageEvent</scope><name>cancel</name></member>
@@ -221,6 +240,7 @@
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1BroadcastMessageEvent_1abded73e5b43b74bb3e0698691e4e34e6" prot="public" virt="non-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>getMessage</name></member>
       <member refid="classendstone_1_1BroadcastMessageEvent_1a28e25da8dde9c4579916b42a15de789d" prot="public" virt="non-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>getRecipients</name></member>
+      <member refid="classendstone_1_1BroadcastMessageEvent_1afeb291a66ee64bf550e7e21e4725c2a9" prot="public" virt="non-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>getRecipients</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::BroadcastMessageEvent</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1BroadcastMessageEvent_1a9f539177fb40c385c04031b2a966b4a4" prot="private" virt="non-virtual"><scope>endstone::BroadcastMessageEvent</scope><name>message_</name></member>

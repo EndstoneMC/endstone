@@ -2681,9 +2681,22 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#function-getrecipients" class="md-nav__link">
+    <a href="#function-getrecipients-12" class="md-nav__link">
       <span class="md-ellipsis">
-        function getRecipients
+        function getRecipients [&frac12;]
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#function-getrecipients-22" class="md-nav__link">
+      <span class="md-ellipsis">
+        function getRecipients [2/2]
       </span>
     </a>
 
@@ -2773,7 +2786,11 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">const std::unordered_set&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &gt; &amp;</td>
-<td style="text-align: left;"><a href="#function-getrecipients"><strong>getRecipients</strong></a> () const<br></td>
+<td style="text-align: left;"><a href="#function-getrecipients-12"><strong>getRecipients</strong></a> () const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::unordered_set&lt; <a href="../classendstone_1_1NotNull/"><strong>NotNull</strong></a>&lt; <a href="../classendstone_1_1CommandSender/"><strong>CommandSender</strong></a> &gt; &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-getrecipients-22"><strong>getRecipients</strong></a> () <br><em>Gets a set of recipients that this broadcast message will be displayed to.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2860,7 +2877,7 @@ For latest updates join the chat on
 <p>Message to broadcast </p>
 <hr>
 
-<h3 id="function-getrecipients">function getRecipients<a class="headerlink" href="#function-getrecipients" title="Permanent link">&para;</a></h3>
+<h3 id="function-getrecipients-12">function getRecipients [&frac12;]<a class="headerlink" href="#function-getrecipients-12" title="Permanent link">&para;</a></h3>
 <div class="language-C++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CommandSender</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BroadcastMessageEvent</span><span class="o">::</span><span class="n">getRecipients</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </span></code></pre></div>
 <p>Gets a set of recipients that this broadcast message will be displayed to.</p>
@@ -2868,10 +2885,19 @@ For latest updates join the chat on
 <p>All CommandSenders who will see this broadcast message </p>
 <hr>
 
+<h3 id="function-getrecipients-22">function getRecipients [2/2]<a class="headerlink" href="#function-getrecipients-22" title="Permanent link">&para;</a></h3>
+<p><em>Gets a set of recipients that this broadcast message will be displayed to.</em> 
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotNull</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CommandSender</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BroadcastMessageEvent</span><span class="o">::</span><span class="n">getRecipients</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>The set returned is mutable.</p>
+<p><strong>Returns:</strong></p>
+<p>All CommandSenders who will see this broadcast message </p>
+<hr>
+
 <h3 id="function-setmessage">function setMessage<a class="headerlink" href="#function-setmessage" title="Permanent link">&para;</a></h3>
-<div class="language-C++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BroadcastMessageEvent</span><span class="o">::</span><span class="n">setMessage</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">Message</span><span class="w"> </span><span class="n">message</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="language-C++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">endstone</span><span class="o">::</span><span class="n">BroadcastMessageEvent</span><span class="o">::</span><span class="n">setMessage</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">Message</span><span class="w"> </span><span class="n">message</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
 </span></code></pre></div>
 <p>Set the message to broadcast.</p>
 <p><strong>Parameters:</strong></p>

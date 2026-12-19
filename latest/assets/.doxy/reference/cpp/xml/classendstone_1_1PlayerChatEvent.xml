@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="92" column="17" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="92" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="94" column="17" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1PlayerChatEvent_1a6f547117792397c1aa4dfeed946d6452" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -31,11 +31,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="93" column="17" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="93" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="95" column="17" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="95" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classendstone_1_1PlayerChatEvent_1a3470781fbfb1ed6b65bf1d2c7d4a956a" prot="private" static="no" mutable="yes">
-        <type>std::optional&lt; std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt; &gt;</type>
-        <definition>std::optional&lt;std::vector&lt;NotNull&lt;Player&gt; &gt; &gt; endstone::PlayerChatEvent::recipients_</definition>
+      <memberdef kind="variable" id="classendstone_1_1PlayerChatEvent_1a5cfa46f872a496787f83361b7216d185" prot="private" static="no" mutable="no">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt;</type>
+        <definition>std::unordered_set&lt;NotNull&lt;Player&gt; &gt; endstone::PlayerChatEvent::recipients_</definition>
         <argsstring></argsstring>
         <name>recipients_</name>
         <qualifiedname>endstone::PlayerChatEvent::recipients_</qualifiedname>
@@ -45,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="94" column="27" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="94" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="96" column="24" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="96" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -64,12 +64,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="32" column="5"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="31" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1aa8b9d60b8ed71b3799887a0b20313da5" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a1ea8dfcb11e15acf68654dc934de0fea" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
         <definition>endstone::PlayerChatEvent::PlayerChatEvent</definition>
-        <argsstring>(const NotNull&lt; Player &gt; &amp;player, std::string message, std::optional&lt; std::vector&lt; NotNull&lt; Player &gt; &gt; &gt; recipients, std::string format=&quot;&lt;{0}&gt; {1}&quot;)</argsstring>
+        <argsstring>(const NotNull&lt; Player &gt; &amp;player, std::string message, std::unordered_set&lt; NotNull&lt; Player &gt; &gt; recipients, std::string format=&quot;&lt;{0}&gt; {1}&quot;)</argsstring>
         <name>PlayerChatEvent</name>
         <qualifiedname>endstone::PlayerChatEvent::PlayerChatEvent</qualifiedname>
         <param>
@@ -81,7 +81,7 @@
           <declname>message</declname>
         </param>
         <param>
-          <type>std::optional&lt; std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt; &gt;</type>
+          <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt;</type>
           <declname>recipients</declname>
         </param>
         <param>
@@ -95,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="33" column="14" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="33" bodyend="38"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="32" column="14" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="32" bodyend="37"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a6aaa932d6bf8d004a1aa67f9332587e3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -113,7 +113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="45" column="18" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="45" bodyend="45"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="44" column="18" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="44" bodyend="44"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a6911b50e5f63878d746bdda07d8fcd58" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -142,7 +142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="52" column="10" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="52" bodyend="52"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="51" column="10" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="51" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1aea5a8c8a3b8d7560d23595c347cc3866" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -171,7 +171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="59" column="10" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="59" bodyend="59"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="58" column="10" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="58" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a4ca2281553851adb20356f1d15fff91e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -190,7 +190,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="68" column="18" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="68" bodyend="68"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="67" column="18" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="67" bodyend="67"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a16bf30f1143a3b116ce865bbc8dedc62" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -219,11 +219,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="76" column="10" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="76" bodyend="76"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="75" column="10" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="75" bodyend="75"/>
       </memberdef>
-      <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a0ebe3e02a238f8920996b80efc5b994d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt;</type>
-        <definition>std::vector&lt; NotNull&lt; Player &gt; &gt; endstone::PlayerChatEvent::getRecipients</definition>
+      <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1a4c6aa63c50fa9042758bc01f643002a6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt; &amp;</type>
+        <definition>const std::unordered_set&lt; NotNull&lt; Player &gt; &gt; &amp; endstone::PlayerChatEvent::getRecipients</definition>
         <argsstring>() const</argsstring>
         <name>getRecipients</name>
         <qualifiedname>endstone::PlayerChatEvent::getRecipients</qualifiedname>
@@ -237,7 +237,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_chat_event.h" line="83" column="18" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="83" bodyend="89"/>
+        <location file="include/endstone/event/player/player_chat_event.h" line="82" column="31" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="82" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1PlayerChatEvent_1ac9347b9358419c553ec8b36f30ed6f99" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::unordered_set&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &gt; &amp;</type>
+        <definition>std::unordered_set&lt; NotNull&lt; Player &gt; &gt; &amp; endstone::PlayerChatEvent::getRecipients</definition>
+        <argsstring>()</argsstring>
+        <name>getRecipients</name>
+        <qualifiedname>endstone::PlayerChatEvent::getRecipients</qualifiedname>
+        <briefdescription>
+<para>Gets a set of recipients that this chat message will be displayed to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The set returned is mutable.</para>
+<para><simplesect kind="return"><para>All Players who will see this chat message </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/player/player_chat_event.h" line="91" column="25" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="91" bodyend="91"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -312,7 +331,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/player/player_chat_event.h" line="30" column="1" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="30" bodyend="95"/>
+    <location file="include/endstone/event/player/player_chat_event.h" line="29" column="1" bodyfile="include/endstone/event/player/player_chat_event.h" bodystart="29" bodyend="97"/>
     <listofallmembers>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PlayerChatEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1PlayerChatEvent_1a6d8d09a5415905191c0f75b4e029b4c2" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>ENDSTONE_EVENT</name></member>
@@ -324,16 +343,17 @@
       <member refid="classendstone_1_1PlayerChatEvent_1a4ca2281553851adb20356f1d15fff91e" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>getFormat</name></member>
       <member refid="classendstone_1_1PlayerChatEvent_1a6aaa932d6bf8d004a1aa67f9332587e3" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>getMessage</name></member>
       <member refid="classendstone_1_1PlayerEvent_1abad8f8bca3e2be851c4b37075adf2cbc" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>getPlayer</name></member>
-      <member refid="classendstone_1_1PlayerChatEvent_1a0ebe3e02a238f8920996b80efc5b994d" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>getRecipients</name></member>
+      <member refid="classendstone_1_1PlayerChatEvent_1a4c6aa63c50fa9042758bc01f643002a6" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>getRecipients</name></member>
+      <member refid="classendstone_1_1PlayerChatEvent_1ac9347b9358419c553ec8b36f30ed6f99" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>getRecipients</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::PlayerChatEvent</scope><name>isCancelled</name></member>
       <member refid="classendstone_1_1PlayerChatEvent_1a5a2fadea22a0df7dcfd1e3229ace5414" prot="private" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>message_</name></member>
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1PlayerEvent_1ae0f8240e8c7c3a66281295c43b1d522a" prot="protected" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>player_</name></member>
-      <member refid="classendstone_1_1PlayerChatEvent_1aa8b9d60b8ed71b3799887a0b20313da5" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>PlayerChatEvent</name></member>
+      <member refid="classendstone_1_1PlayerChatEvent_1a1ea8dfcb11e15acf68654dc934de0fea" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>PlayerChatEvent</name></member>
       <member refid="classendstone_1_1PlayerEvent_1afee42449de6752241c5472a38f7d94a9" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>PlayerEvent</name></member>
-      <member refid="classendstone_1_1PlayerChatEvent_1a3470781fbfb1ed6b65bf1d2c7d4a956a" prot="private" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>recipients_</name></member>
+      <member refid="classendstone_1_1PlayerChatEvent_1a5cfa46f872a496787f83361b7216d185" prot="private" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>recipients_</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::PlayerChatEvent</scope><name>setCancelled</name></member>
       <member refid="classendstone_1_1PlayerChatEvent_1a16bf30f1143a3b116ce865bbc8dedc62" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>setFormat</name></member>
       <member refid="classendstone_1_1PlayerChatEvent_1a6911b50e5f63878d746bdda07d8fcd58" prot="public" virt="non-virtual"><scope>endstone::PlayerChatEvent</scope><name>setMessage</name></member>

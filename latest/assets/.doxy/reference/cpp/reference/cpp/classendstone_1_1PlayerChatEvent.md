@@ -94,10 +94,11 @@ Inherits the following classes: [endstone::Cancellable](classendstone_1_1Cancell
 | Type | Name |
 | ---: | :--- |
 |   | [**ENDSTONE\_EVENT**](#function-endstone_event) (PlayerChatEvent) <br> |
-|   | [**PlayerChatEvent**](#function-playerchatevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, std::string message, std::optional&lt; std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; &gt; recipients, std::string format="&lt;{0}&gt; {1}") <br> |
+|   | [**PlayerChatEvent**](#function-playerchatevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player, std::string message, std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; recipients, std::string format="&lt;{0}&gt; {1}") <br> |
 |  std::string | [**getFormat**](#function-getformat) () const<br>_Gets the format to use to display this chat message._  |
 |  std::string | [**getMessage**](#function-getmessage) () const<br>_Gets the message that the player is attempting to send._  |
-|  std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; | [**getRecipients**](#function-getrecipients) () const<br>_Gets a set of recipients that this chat message will be displayed to._  |
+|  const std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; & | [**getRecipients**](#function-getrecipients-12) () const<br>_Gets a set of recipients that this chat message will be displayed to._  |
+|  std::unordered\_set&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; & | [**getRecipients**](#function-getrecipients-22) () <br>_Gets a set of recipients that this chat message will be displayed to._  |
 |  void | [**setFormat**](#function-setformat) (std::string format) <br>_Sets the format to use to display this chat message._  |
 |  void | [**setMessage**](#function-setmessage) (std::string message) <br>_Sets the message that the player will send._  |
 |  void | [**setPlayer**](#function-setplayer) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; & player) <br>_Sets the player that this message will display as._  |
@@ -230,7 +231,7 @@ endstone::PlayerChatEvent::ENDSTONE_EVENT (
 inline explicit endstone::PlayerChatEvent::PlayerChatEvent (
     const NotNull < Player > & player,
     std::string message,
-    std::optional< std::vector< NotNull < Player > > > recipients,
+    std::unordered_set< NotNull < Player > > recipients,
     std::string format="<{0}> {1}"
 ) 
 ```
@@ -295,13 +296,41 @@ Message the player is attempting to send
 
 
 
-### function getRecipients 
+### function getRecipients [1/2]
 
 _Gets a set of recipients that this chat message will be displayed to._ 
 ```C++
-inline std::vector< NotNull < Player > > endstone::PlayerChatEvent::getRecipients () const
+inline const std::unordered_set< NotNull < Player > > & endstone::PlayerChatEvent::getRecipients () const
 ```
 
+
+
+
+
+**Returns:**
+
+All Players who will see this chat message 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getRecipients [2/2]
+
+_Gets a set of recipients that this chat message will be displayed to._ 
+```C++
+inline std::unordered_set< NotNull < Player > > & endstone::PlayerChatEvent::getRecipients () 
+```
+
+
+
+The set returned is mutable.
 
 
 

@@ -5980,6 +5980,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><strong>BREAKING</strong>: <code>PlayerJumpEvent</code> no longer extends <code>PlayerMoveEvent</code>, and its <code>to_location</code> is read-only; code that sets <code>to_location</code> or handles a jump as a <code>PlayerMoveEvent</code> must change.</li>
 <li><strong>BREAKING</strong>: <code>BookMeta::getTitle()</code> and <code>getAuthor()</code> return <code>std::optional&lt;std::string&gt;</code>, empty when the book has none.</li>
 <li><strong>BREAKING</strong>: <code>CrossbowMeta</code> holds one charged projectile, read and set with <code>getChargedProjectile()</code> and <code>setChargedProjectile()</code> in place of the list methods.</li>
+<li><strong>BREAKING</strong>: <code>PlayerChatEvent.recipients</code> is a live set instead of a list copy, and <code>BroadcastMessageEvent.recipients</code> is live too, so adding or removing a player changes who receives the message.</li>
 <li><code>Player.close_form()</code> now runs the close callbacks of the forms it closes.</li>
 </ul>
 <h3 id="deprecated">Deprecated<a class="headerlink" href="#deprecated" title="Permanent link">&para;</a></h3>
