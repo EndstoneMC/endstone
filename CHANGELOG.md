@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `ActorDismountEvent`, so a plugin can see and stop an actor dismounting.
 - Added `PlayerShearActorEvent`, triggered when a player shears an actor and cancellable to keep the actor from being sheared.
 - Added support for custom Python events: a plugin subclasses `Event`, adds `Cancellable` to let listeners cancel it, and calls it through `PluginManager.call_event`.
 - Added `Player::sendActionBar` and `Player.send_action_bar`, so a plugin can show a player a message above the hotbar.

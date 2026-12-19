@@ -99,6 +99,14 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                                py::return_value_policy::reference_internal,
                                "Returns the list of blocks that would have been removed or were removed from the "
                                "explosion event.");
+    bind_event<ActorDismountEvent, ActorEvent<Actor>, ICancellable>(m, "ActorDismountEvent",
+                                                                    "Called when an Actor stops riding another Actor.")
+        .def_property_readonly("dismounted", &ActorDismountEvent::getDismounted,
+                               "Gets the actor which will no longer be ridden.")
+        .def_property_readonly("is_cancellable", &ActorDismountEvent::isCancellable,
+                               "Gets whether this dismount can be cancelled.\n\nDismounts the server carries out "
+                               "regardless, such as when the actor is destroyed or switches vehicles, ignore "
+                               "cancellation.");
     bind_event<ActorKnockbackEvent, ActorEvent<Mob>, ICancellable>(m, "ActorKnockbackEvent",
                                                                    "Called when a living entity receives knockback.")
         .def_property_readonly("source", &ActorKnockbackEvent::getSource,

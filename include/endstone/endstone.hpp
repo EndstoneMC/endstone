@@ -59,6 +59,7 @@ static_assert(_ITERATOR_DEBUG_LEVEL == 0,
 #include "enchantments/enchantment.h"
 #include "event/actor/actor_damage_event.h"
 #include "event/actor/actor_death_event.h"
+#include "event/actor/actor_dismount_event.h"
 #include "event/actor/actor_event.h"
 #include "event/actor/actor_explode_event.h"
 #include "event/actor/actor_knockback_event.h"

@@ -19,8 +19,10 @@
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
+#include "endstone/core/server.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_death_event.h"
+#include "endstone/event/actor/actor_dismount_event.h"
 #include "endstone/event/actor/actor_remove_event.h"
 #include "endstone/runtime/vtable_hook.h"
 
@@ -73,6 +75,25 @@ bool handleEvent(::ActorBeforeHurtEvent &event)
     }
     return true;
 }
+
+bool handleEvent(const ActorStopRidingEvent &event)
+{
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    if (!server.getEndstonePluginManager().isEventRegistered<endstone::ActorDismountEvent>()) {
+        return true;
+    }
+
+    auto *passenger = WeakEntityRef(event.passenger).tryUnwrap<::Actor>();
+    auto *vehicle = WeakEntityRef(event.vehicle).tryUnwrap<::Actor>();
+    if (!passenger || !vehicle) {
+        return true;
+    }
+
+    const bool cancellable = !event.actor_is_being_destroyed && !event.switching_vehicles;
+    auto e = EndstoneEventFactory::call<endstone::ActorDismountEvent>(passenger->getEndstoneActor(),
+                                                                      vehicle->getEndstoneActor(), cancellable);
+    return !e->isCancelled();
+}
 }  // namespace
 
 HandlerResult ScriptActorGameplayHandler::handleEvent1(const ActorGameplayEvent<void> &event)
@@ -86,6 +107,21 @@ HandlerResult ScriptActorGameplayHandler::handleEvent1(const ActorGameplayEvent<
             }
         }
         return ENDSTONE_VHOOK_CALL_ORIGINAL(&ScriptActorGameplayHandler::handleEvent1, this, event);
+    };
+    return event.visit(visitor);
+}
+
+GameplayHandlerResult<CoordinatorResult> ScriptActorGameplayHandler::handleEvent3(
+    const ActorGameplayEvent<CoordinatorResult> &event)
+{
+    auto visitor = [&](auto &&arg) -> GameplayHandlerResult<CoordinatorResult> {
+        using T = std::decay_t<decltype(arg)>;
+        if constexpr (std::is_same_v<T, Details::ValueOrRef<const ActorStopRidingEvent>>) {
+            if (!handleEvent(arg.value())) {
+                return {HandlerResult::BypassListeners, CoordinatorResult::Cancel};
+            }
+        }
+        return ENDSTONE_VHOOK_CALL_ORIGINAL(&ScriptActorGameplayHandler::handleEvent3, this, event);
     };
     return event.visit(visitor);
 }
