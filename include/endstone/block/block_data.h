@@ -44,6 +44,13 @@ public:
     [[nodiscard]] virtual const BlockType &getType() const = 0;
 
     /**
+     * @brief Get the translation key, suitable for use in a translation component.
+     *
+     * @return the translation key
+     */
+    [[nodiscard]] virtual std::string getTranslationKey() const = 0;
+
+    /**
      * @brief Gets the block states, which when passed into a method such as Server::createBlockData(type, block_states)
      * will unambiguously recreate this instance.
      *

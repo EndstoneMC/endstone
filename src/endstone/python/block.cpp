@@ -58,6 +58,8 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
     block_data
         .def_property_readonly("type", &BlockData::getType, py::return_value_policy::reference,
                                "Get the block type represented by this block data.")
+        .def_property_readonly("translation_key", &BlockData::getTranslationKey,
+                               "Get the translation key, suitable for use in a translation component.")
         .def_property_readonly("block_states", &BlockData::getBlockStates, "Gets the block states for this block.")
         .def_property_readonly("runtime_id", &BlockData::getRuntimeId, "Gets the runtime id for this block.")
         .def("__str__", [](const BlockData &self) { return std::format("{}", self); });

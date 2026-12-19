@@ -26,6 +26,11 @@ const BlockType &EndstoneBlockData::getType() const
     return *BlockType::get(block_.getBlockType().getName().getStringView());
 }
 
+std::string EndstoneBlockData::getTranslationKey() const
+{
+    return block_.getBlockType().buildDescriptionId(block_);
+}
+
 BlockStates EndstoneBlockData::getBlockStates() const
 {
     BlockStates result;
