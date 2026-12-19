@@ -6,6 +6,10 @@ from endstone_test import listen, run_command
 from endstone.event import PlayerBedEnterEvent
 
 BED = (3, 1, 3)
+ZOMBIE = "minecraft:zombie"
+ZOMBIE_POS = (5, 1, 5)
+ZOMBIE_TAG = "suite_bed_zombie"
+WORLD_DIFFICULTY = "easy"
 OCCUPIED_BED = 'minecraft:bed ["head_piece_bit"=true,"occupied_bit"=true]'
 
 
@@ -54,3 +58,32 @@ async def test_cancelled_bed_enter_leaves_the_bed_free(env, server, bot):
             await env.until(lambda: attempts)
             await env.idle(20)
         env.assert_block_present(OCCUPIED_BED, BED, is_present=False)
+
+
+@pytest.mark.max_ticks(100)
+async def test_survival_player_is_refused_a_bed_near_a_monster(env, server, bot):
+    entered = []
+
+    def record(event):
+        entered.append(event)
+
+    assert run_command(f"gamemode survival {bot.name}")
+    assert run_command("difficulty normal")
+    try:
+        with _bed_at_midnight(env):
+            zombie = env.spawn(ZOMBIE, ZOMBIE_POS)
+            assert zombie is not None
+            assert zombie.add_scoreboard_tag(ZOMBIE_TAG)
+            try:
+                await env.until(lambda: bot.block_runtime_id(BED) is not None)
+                bot.selected_slot_index = 0
+                with listen(PlayerBedEnterEvent, record):
+                    bot.interact_with_block(BED, direction=1)
+                    await env.idle(20)
+                env.assert_block_present(OCCUPIED_BED, BED, is_present=False)
+            finally:
+                run_command(f"kill @e[tag={ZOMBIE_TAG}]")
+    finally:
+        assert run_command(f"difficulty {WORLD_DIFFICULTY}")
+        assert run_command(f"gamemode creative {bot.name}")
+    assert entered == []

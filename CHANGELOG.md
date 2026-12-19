@@ -69,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
 - Fixed `Player.scoreboard` returning the main scoreboard during `PlayerQuitEvent` for a player given their own.
 - Fixed command blocks receiving broadcasts and appearing in `BroadcastMessageEvent.recipients`.
+- Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
 
 ## [0.11.18] - 2026-12-16
 
