@@ -5955,6 +5955,8 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h2 id="unreleased"><a href="https://github.com/EndstoneMC/endstone/compare/v0.11.18...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Added <code>ActorDismountEvent</code>, so a plugin can see and stop an actor dismounting.</li>
+<li>Added <code>ActorChangeBlockEvent</code>, so a plugin can see and stop an actor changing a block.</li>
 <li>Added <code>PlayerShearActorEvent</code>, triggered when a player shears an actor and cancellable to keep the actor from being sheared.</li>
 <li>Added support for custom Python events: a plugin subclasses <code>Event</code>, adds <code>Cancellable</code> to let listeners cancel it, and calls it through <code>PluginManager.call_event</code>.</li>
 <li>Added <code>Player::sendActionBar</code> and <code>Player.send_action_bar</code>, so a plugin can show a player a message above the hotbar.</li>

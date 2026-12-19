@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1ActorDismountEvent" kind="class" language="C++" prot="public">
+    <compoundname>endstone::ActorDismountEvent</compoundname>
+    <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; ActorEvent&lt; Actor &gt; &gt;</basecompoundref>
+    <includes refid="actor__dismount__event_8h" local="no">endstone/event/actor/actor_dismount_event.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1ActorDismountEvent_1a76a8aa4fc64ee15415454f6565c654e0" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt;</type>
+        <definition>NotNull&lt;Actor&gt; endstone::ActorDismountEvent::dismounted_</definition>
+        <argsstring></argsstring>
+        <name>dismounted_</name>
+        <qualifiedname>endstone::ActorDismountEvent::dismounted_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="60" column="13" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorDismountEvent_1a8f5b1c3f91830bdbe7d0dfe1e3890d8b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool endstone::ActorDismountEvent::cancellable_</definition>
+        <argsstring></argsstring>
+        <name>cancellable_</name>
+        <qualifiedname>endstone::ActorDismountEvent::cancellable_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="61" column="10" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1ActorDismountEvent_1a3652ba918777eca55b8ee901f50cfd3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>endstone::ActorDismountEvent::ENDSTONE_EVENT</definition>
+        <argsstring>(ActorDismountEvent)</argsstring>
+        <name>ENDSTONE_EVENT</name>
+        <qualifiedname>endstone::ActorDismountEvent::ENDSTONE_EVENT</qualifiedname>
+        <param>
+          <type>ActorDismountEvent</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="27" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ActorDismountEvent_1ae7b0382200274bbd9fcda704c6df6194" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::ActorDismountEvent::ActorDismountEvent</definition>
+        <argsstring>(const NotNull&lt; Actor &gt; &amp;actor, const NotNull&lt; Actor &gt; &amp;dismounted, bool cancellable=true)</argsstring>
+        <name>ActorDismountEvent</name>
+        <qualifiedname>endstone::ActorDismountEvent::ActorDismountEvent</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &amp;</type>
+          <declname>actor</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &amp;</type>
+          <declname>dismounted</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>cancellable</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="29" column="14" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="29" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ActorDismountEvent_1ab26ee3977548283e6bc46aedbb266a4c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void endstone::ActorDismountEvent::setCancelled</definition>
+        <argsstring>(bool cancel) override</argsstring>
+        <name>setCancelled</name>
+        <qualifiedname>endstone::ActorDismountEvent::setCancelled</qualifiedname>
+        <reimplements refid="classendstone_1_1ICancellable_1a348a8d847632c98e42510134d82086ef">setCancelled</reimplements>
+        <param>
+          <type>bool</type>
+          <declname>cancel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="34" column="10" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="34" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ActorDismountEvent_1a74968cffbb98dc5083fe80b477984b1d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::ActorDismountEvent::isCancellable</definition>
+        <argsstring>() const</argsstring>
+        <name>isCancellable</name>
+        <qualifiedname>endstone::ActorDismountEvent::isCancellable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets whether this dismount can be cancelled.</para>
+<para>Dismounts the server carries out regardless, such as when the actor is destroyed or switches vehicles, ignore cancellation.</para>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if cancelling this event will keep the actor mounted </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="50" column="11" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ActorDismountEvent_1a8ee9f677a5467b1fc8c415633d920a73" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &amp;</type>
+        <definition>const NotNull&lt; Actor &gt; &amp; endstone::ActorDismountEvent::getDismounted</definition>
+        <argsstring>() const</argsstring>
+        <name>getDismounted</name>
+        <qualifiedname>endstone::ActorDismountEvent::getDismounted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets the actor which will no longer be ridden.</para>
+<para><simplesect kind="return"><para>dismounted actor </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/actor/actor_dismount_event.h" line="57" column="20" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="57" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Called when an <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> stops riding another <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref>. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>endstone::ActorDismountEvent</label>
+        <link refid="classendstone_1_1ActorDismountEvent"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::ActorEvent&lt; Actor &gt;</label>
+        <link refid="classendstone_1_1ActorEvent"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::Cancellable&lt; ActorEvent&lt; Actor &gt; &gt;</label>
+        <link refid="classendstone_1_1Cancellable"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Event</label>
+        <link refid="classendstone_1_1Event"/>
+      </node>
+      <node id="5">
+        <label>endstone::ICancellable</label>
+        <link refid="classendstone_1_1ICancellable"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>endstone::ActorDismountEvent</label>
+        <link refid="classendstone_1_1ActorDismountEvent"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::ActorEvent&lt; Actor &gt;</label>
+        <link refid="classendstone_1_1ActorEvent"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::Cancellable&lt; ActorEvent&lt; Actor &gt; &gt;</label>
+        <link refid="classendstone_1_1Cancellable"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Event</label>
+        <link refid="classendstone_1_1Event"/>
+      </node>
+      <node id="5">
+        <label>endstone::ICancellable</label>
+        <link refid="classendstone_1_1ICancellable"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/event/actor/actor_dismount_event.h" line="25" column="1" bodyfile="include/endstone/event/actor/actor_dismount_event.h" bodystart="25" bodyend="62"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1ActorDismountEvent_1ae7b0382200274bbd9fcda704c6df6194" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>ActorDismountEvent</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a6a5b746c518c92c1b7898f9f5839fc04" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>ActorEvent</name></member>
+      <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::ActorDismountEvent</scope><name>cancel</name></member>
+      <member refid="classendstone_1_1ActorDismountEvent_1a8f5b1c3f91830bdbe7d0dfe1e3890d8b" prot="private" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>cancellable_</name></member>
+      <member refid="classendstone_1_1ActorDismountEvent_1a76a8aa4fc64ee15415454f6565c654e0" prot="private" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>dismounted_</name></member>
+      <member refid="classendstone_1_1ActorDismountEvent_1a3652ba918777eca55b8ee901f50cfd3a" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>ENDSTONE_EVENT</name></member>
+      <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>Event</name></member>
+      <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>Event</name></member>
+      <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>Event</name></member>
+      <member refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>getActor</name></member>
+      <member refid="classendstone_1_1ActorDismountEvent_1a8ee9f677a5467b1fc8c415633d920a73" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>getDismounted</name></member>
+      <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::ActorDismountEvent</scope><name>getEventName</name></member>
+      <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>isAsynchronous</name></member>
+      <member refid="classendstone_1_1ActorDismountEvent_1a74968cffbb98dc5083fe80b477984b1d" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>isCancellable</name></member>
+      <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" prot="public" virt="virtual"><scope>endstone::ActorDismountEvent</scope><name>isCancelled</name></member>
+      <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>operator=</name></member>
+      <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>operator=</name></member>
+      <member refid="classendstone_1_1ActorDismountEvent_1ab26ee3977548283e6bc46aedbb266a4c" prot="public" virt="virtual"><scope>endstone::ActorDismountEvent</scope><name>setCancelled</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a9fff5524effc04e99bb28d49a9b37b6f" prot="public" virt="non-virtual"><scope>endstone::ActorDismountEvent</scope><name>~ActorEvent</name></member>
+      <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::ActorDismountEvent</scope><name>~Event</name></member>
+      <member refid="classendstone_1_1ICancellable_1ab6d311fcaa18971f69a1b23f5a856301" prot="public" virt="virtual"><scope>endstone::ActorDismountEvent</scope><name>~ICancellable</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

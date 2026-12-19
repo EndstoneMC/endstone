@@ -173,11 +173,19 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ActorChangeBlockEvent/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ActorDamageEvent/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ActorDeathEvent/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ActorDismountEvent/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1501,6 +1509,14 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/actor__change__block__event_8h/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/actor__change__block__event_8h_source/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/actor__damage__event_8h/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -1514,6 +1530,14 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/actor__death__event_8h_source/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/actor__dismount__event_8h/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/actor__dismount__event_8h_source/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>

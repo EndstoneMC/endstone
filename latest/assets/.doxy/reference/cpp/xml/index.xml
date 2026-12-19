@@ -47,6 +47,12 @@
     <member refid="classendstone_1_1Actor_1a29bb3fe504b2b2bffd749a0d9ef1ed92" kind="function"><name>getScoreTag</name></member>
     <member refid="classendstone_1_1Actor_1adeec376304cd5900f6c848f9e946320e" kind="function"><name>setScoreTag</name></member>
   </compound>
+  <compound refid="classendstone_1_1ActorChangeBlockEvent" kind="class"><name>endstone::ActorChangeBlockEvent</name>
+    <member refid="classendstone_1_1ActorChangeBlockEvent_1aa1d9843800f8b7f8ba0a4c95e272c372" kind="variable"><name>block_</name></member>
+    <member refid="classendstone_1_1ActorChangeBlockEvent_1af4f2135519524cee1426932ba4721995" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1ActorChangeBlockEvent_1a23c7fd17adb558b0e176b89a6cad8fe8" kind="function"><name>ActorChangeBlockEvent</name></member>
+    <member refid="classendstone_1_1ActorChangeBlockEvent_1ae28dbfd8f976ac0b753f97c451a55dfb" kind="function"><name>getBlock</name></member>
+  </compound>
   <compound refid="classendstone_1_1ActorDamageEvent" kind="class"><name>endstone::ActorDamageEvent</name>
     <member refid="classendstone_1_1ActorDamageEvent_1a505ba996d03990811efe184334f78c8f" kind="variable"><name>damage_source_</name></member>
     <member refid="classendstone_1_1ActorDamageEvent_1a867187c57a779cad0f19459222377320" kind="variable"><name>damage_</name></member>
@@ -61,6 +67,15 @@
     <member refid="classendstone_1_1ActorDeathEvent_1a2c2b7162128bb50eae25b3c924a80207" kind="function"><name>ENDSTONE_EVENT</name></member>
     <member refid="classendstone_1_1ActorDeathEvent_1aad25f9336ecc16d7b760c5ada43d3e24" kind="function"><name>ActorDeathEvent</name></member>
     <member refid="classendstone_1_1ActorDeathEvent_1aaa61495ca94ba27cdc149b9ea1d30b2e" kind="function"><name>getDamageSource</name></member>
+  </compound>
+  <compound refid="classendstone_1_1ActorDismountEvent" kind="class"><name>endstone::ActorDismountEvent</name>
+    <member refid="classendstone_1_1ActorDismountEvent_1a76a8aa4fc64ee15415454f6565c654e0" kind="variable"><name>dismounted_</name></member>
+    <member refid="classendstone_1_1ActorDismountEvent_1a8f5b1c3f91830bdbe7d0dfe1e3890d8b" kind="variable"><name>cancellable_</name></member>
+    <member refid="classendstone_1_1ActorDismountEvent_1a3652ba918777eca55b8ee901f50cfd3a" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1ActorDismountEvent_1ae7b0382200274bbd9fcda704c6df6194" kind="function"><name>ActorDismountEvent</name></member>
+    <member refid="classendstone_1_1ActorDismountEvent_1ab26ee3977548283e6bc46aedbb266a4c" kind="function"><name>setCancelled</name></member>
+    <member refid="classendstone_1_1ActorDismountEvent_1a74968cffbb98dc5083fe80b477984b1d" kind="function"><name>isCancellable</name></member>
+    <member refid="classendstone_1_1ActorDismountEvent_1a8ee9f677a5467b1fc8c415633d920a73" kind="function"><name>getDismounted</name></member>
   </compound>
   <compound refid="classendstone_1_1ActorEvent" kind="class"><name>endstone::ActorEvent</name>
     <member refid="classendstone_1_1ActorEvent_1ad44ede38a423c374d4f7256ea7cc3d3b" kind="variable"><name>actor_</name></member>
@@ -2936,9 +2951,13 @@
   </compound>
   <compound refid="enchantment_8h" kind="file"><name>enchantment.h</name>
   </compound>
+  <compound refid="actor__change__block__event_8h" kind="file"><name>actor_change_block_event.h</name>
+  </compound>
   <compound refid="actor__damage__event_8h" kind="file"><name>actor_damage_event.h</name>
   </compound>
   <compound refid="actor__death__event_8h" kind="file"><name>actor_death_event.h</name>
+  </compound>
+  <compound refid="actor__dismount__event_8h" kind="file"><name>actor_dismount_event.h</name>
   </compound>
   <compound refid="actor__event_8h" kind="file"><name>actor_event.h</name>
   </compound>
