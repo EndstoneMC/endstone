@@ -45,6 +45,8 @@ public:
 
     [[nodiscard]] virtual const BlockType &getType() const = 0;
 
+    [[nodiscard]] virtual std::string getTranslationKey() const = 0;
+
     [[nodiscard]] virtual BlockStates getBlockStates() const = 0;
 
     [[nodiscard]] virtual std::uint32_t getRuntimeId() const = 0;
