@@ -22,6 +22,7 @@
 #include "bedrock/network/packet/update_player_game_type_packet.h"
 #include "bedrock/server/server_instance.h"
 #include "bedrock/world/actor/actor.h"
+#include "bedrock/world/actor/item/experience_orb.h"
 #include "bedrock/world/actor/item/item_actor.h"
 #include "endstone/color_format.h"
 #include "endstone/core/block/block.h"
@@ -40,6 +41,7 @@
 #include "endstone/event/player/player_game_mode_change_event.h"
 #include "endstone/event/player/player_interact_actor_event.h"
 #include "endstone/event/player/player_interact_event.h"
+#include "endstone/event/player/player_pickup_experience_event.h"
 #include "endstone/event/player/player_quit_event.h"
 #include "endstone/event/player/player_respawn_event.h"
 #include "endstone/runtime/vtable_hook.h"
@@ -144,6 +146,28 @@ bool handleEvent(const PlayerDimensionChangeAfterEvent &event)
     return true;
 }
 
+bool handleEvent(const PlayerGetExperienceOrbEvent &event)
+{
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    if (!server.getEndstonePluginManager().isEventRegistered<endstone::PlayerPickupExperienceEvent>()) {
+        return true;
+    }
+
+    if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
+        const auto *orb =
+            player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().touching_experience_orb;
+        if (orb == nullptr) {
+            return true;
+        }
+        auto e = EndstoneEventFactory::call<endstone::PlayerPickupExperienceEvent>(
+            player->getEndstoneActor<endstone::core::EndstonePlayer>(), orb->getEndstoneActor());
+        if (e->isCancelled()) {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
@@ -233,7 +257,8 @@ GameplayHandlerResult<CoordinatorResult> ScriptPlayerGameplayHandler::handleEven
     auto visitor = [&](auto &&arg) -> GameplayHandlerResult<CoordinatorResult> {
         using T = std::decay_t<decltype(arg)>;
         if constexpr (std::is_same_v<T, Details::ValueOrRef<const PlayerInteractWithBlockBeforeEvent>> ||
-                      std::is_same_v<T, Details::ValueOrRef<const PlayerInteractWithEntityBeforeEvent>>) {
+                      std::is_same_v<T, Details::ValueOrRef<const PlayerInteractWithEntityBeforeEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<const PlayerGetExperienceOrbEvent>>) {
             if (!handleEvent(arg.value())) {
                 return {HandlerResult::BypassListeners, CoordinatorResult::Cancel};
             }
