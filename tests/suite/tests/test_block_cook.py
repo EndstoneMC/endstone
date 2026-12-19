@@ -5,7 +5,7 @@ from endstone_test import listen, run_command
 
 from endstone.event import BlockCookEvent
 
-CAMPFIRE = (4, 1, 0)
+CAMPFIRE = (8, 1, 8)
 COOKING_TICKS = 600
 
 
