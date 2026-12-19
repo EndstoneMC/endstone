@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `PlayerEditBookEvent`, called when a player edits or signs a book and quill, so a plugin can change the edit with `new_book_meta` and `is_signing` or cancel it (#486).
 - Added assignment to `ItemStack.item_meta`, which raises `ValueError` when the metadata does not fit the item type, where `set_item_meta()` returns `False`.
 - Added `BlockData::getTranslationKey()` and `BlockData.translation_key`, the key a client uses to show a block's name in its own language, which differs between a block's colours and variants (#336).
+- Added `PlayerRespawnEvent.respawn_reason`, so a plugin can tell a respawn after death from a player returning through the End exit portal (#352).
 
 ### Changed
 

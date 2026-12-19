@@ -129,8 +129,10 @@ bool handleEvent(const PlayerFormCloseEvent &event)
 bool handleEvent(const ::PlayerRespawnEvent &event)
 {
     if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
+        const auto reason = player->isRespawningFromTheEnd() ? endstone::PlayerRespawnEvent::RespawnReason::EndPortal
+                                                             : endstone::PlayerRespawnEvent::RespawnReason::Death;
         EndstoneEventFactory::call<endstone::PlayerRespawnEvent>(
-            player->getEndstoneActor<endstone::core::EndstonePlayer>());
+            player->getEndstoneActor<endstone::core::EndstonePlayer>(), reason);
     }
     return true;
 }

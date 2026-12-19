@@ -23,9 +23,33 @@ namespace endstone {
  */
 class PlayerRespawnEvent : public PlayerEvent {
 public:
+    /**
+     * An enum to specify the reason a respawn event was called.
+     */
+    enum class RespawnReason {
+        /**
+         * When the player dies and presses the respawn button.
+         */
+        Death,
+        /**
+         * When the player exits the end through the end portal.
+         */
+        EndPortal,
+    };
+
     ENDSTONE_EVENT(PlayerRespawnEvent);
-    explicit PlayerRespawnEvent(const NotNull<Player> &player) : PlayerEvent(player) {}
+    PlayerRespawnEvent(const NotNull<Player> &player, RespawnReason reason) : PlayerEvent(player), reason_(reason) {}
     ~PlayerRespawnEvent() override = default;
+
+    /**
+     * Gets the reason this respawn event was called.
+     *
+     * @return the reason the event was called
+     */
+    [[nodiscard]] RespawnReason getRespawnReason() const { return reason_; }
+
+private:
+    RespawnReason reason_;
 };
 
 }  // namespace endstone

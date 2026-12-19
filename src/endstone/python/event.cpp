@@ -368,7 +368,18 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
     bind_event<PlayerQuitEvent, PlayerEvent>(m, "PlayerQuitEvent", "Called when a player leaves a server.")
         .def_property("quit_message", &PlayerQuitEvent::getQuitMessage, &PlayerQuitEvent::setQuitMessage,
                       "Gets or sets the quit message to send to all online players.");
-    bind_event<PlayerRespawnEvent, PlayerEvent>(m, "PlayerRespawnEvent", "Called when a player respawns.");
+    auto player_respawn_event =
+        bind_event<PlayerRespawnEvent, PlayerEvent>(m, "PlayerRespawnEvent", "Called when a player respawns.");
+    py::native_enum<PlayerRespawnEvent::RespawnReason>(player_respawn_event, "RespawnReason", "enum.Enum",
+                                                       "An enum to specify the reason a respawn event was called.")
+        .value("DEATH", PlayerRespawnEvent::RespawnReason::Death,
+               "When the player dies and presses the respawn button.")
+        .value("END_PORTAL", PlayerRespawnEvent::RespawnReason::EndPortal,
+               "When the player exits the end through the end portal.")
+        .export_values()
+        .finalize();
+    player_respawn_event.def_property_readonly("respawn_reason", &PlayerRespawnEvent::getRespawnReason,
+                                               "Gets the reason this respawn event was called.");
     bind_event<PlayerShearActorEvent, PlayerEvent, ICancellable>(m, "PlayerShearActorEvent",
                                                                  "Called when a player shears an actor.")
         .def_property_readonly("actor", &PlayerShearActorEvent::getActor, "Gets the actor the player is shearing.")
