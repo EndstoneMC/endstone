@@ -39,6 +39,18 @@ public:
     [[nodiscard]] virtual bool applicableTo(ItemTypeId type) const = 0;
     [[nodiscard]] virtual bool equalsCommon(const ItemMeta &meta) const = 0;
     [[nodiscard]] virtual bool notUncommon(const ItemMeta &meta) const = 0;
+
+private:
+    template <typename Interface>
+        requires std::is_base_of_v<ItemMeta, Interface>
+    friend class EndstoneItemMetaBase;
+
+    std::string display_name_;
+    std::vector<std::string> lore_;
+    std::unordered_map<std::string, int> enchantments_;
+    int repair_cost_ = 0;
+    int damage_ = 0;
+    bool unbreakable_ = false;
 };
 
 template <typename Interface>
@@ -52,13 +64,13 @@ public:
         if (!meta) {
             return;
         }
-        const auto m = meta.cast<EndstoneItemMetaBase>();
-        display_name_ = m->display_name_;
-        lore_ = m->lore_;
-        enchantments_ = m->enchantments_;
-        repair_cost_ = m->repair_cost_;
-        damage_ = m->damage_;
-        unbreakable_ = m->unbreakable_;
+        const auto &m = meta->getExtras();
+        display_name_ = m.display_name_;
+        lore_ = m.lore_;
+        enchantments_ = m.enchantments_;
+        repair_cost_ = m.repair_cost_;
+        damage_ = m.damage_;
+        unbreakable_ = m.unbreakable_;
     }
 
     explicit EndstoneItemMetaBase(const ::CompoundTag &tag)
@@ -247,14 +259,14 @@ public:
 
     [[nodiscard]] bool equalsCommon(const ItemMeta &meta) const override
     {
-        const auto &that = static_cast<const EndstoneItemMetaBase &>(meta);
-        return (hasDisplayName() ? that.hasDisplayName() && display_name_ == that.display_name_
-                                 : !that.hasDisplayName())                                                            //
-            && (hasEnchants() ? that.hasEnchants() && enchantments_ == that.enchantments_ : !that.hasEnchants())      //
+        const auto &that = meta.getExtras();
+        return (hasDisplayName() ? meta.hasDisplayName() && display_name_ == that.display_name_
+                                 : !meta.hasDisplayName())                                                            //
+            && (hasEnchants() ? meta.hasEnchants() && enchantments_ == that.enchantments_ : !meta.hasEnchants())      //
             && (lore_ == that.lore_)                                                                                  //
-            && (hasRepairCost() ? that.hasRepairCost() && repair_cost_ == that.repair_cost_ : !that.hasRepairCost())  //
-            && (isUnbreakable() == that.isUnbreakable())                                                              //
-            && (hasDamage() ? that.hasDamage() && damage_ == that.damage_ : !that.hasDamage());                       //
+            && (hasRepairCost() ? meta.hasRepairCost() && repair_cost_ == that.repair_cost_ : !meta.hasRepairCost())  //
+            && (isUnbreakable() == meta.isUnbreakable())                                                              //
+            && (hasDamage() ? meta.hasDamage() && damage_ == that.damage_ : !meta.hasDamage());                       //
     }
 
     [[nodiscard]] bool notUncommon(const ItemMeta &meta) const override { return true; }
@@ -323,13 +335,6 @@ private:
         }
         tag.put(ItemStackBase::TAG_ENCHANTS, std::move(list));
     }
-
-    std::string display_name_;
-    std::vector<std::string> lore_;
-    std::unordered_map<std::string, int> enchantments_;
-    int repair_cost_ = 0;
-    int damage_ = 0;
-    bool unbreakable_ = false;
 };
 
 class EndstoneItemMeta : public EndstoneItemMetaBase<ItemMeta> {

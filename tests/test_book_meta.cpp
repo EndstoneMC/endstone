@@ -289,4 +289,37 @@ TEST(BookMetaTest, CopyingAWrittenBookKeepsEveryField)
     EXPECT_TRUE(copy.equalsCommon(*written));
     EXPECT_EQ(copy.getGeneration(), BookMeta::Generation::CopyOfCopy);
 }
+
+TEST(BookMetaTest, WrittenAndWritableBooksCompareTheirCommonFields)
+{
+    EndstoneBookMeta written{nullptr};
+    EndstoneWritableBookMeta writable{nullptr};
+    EXPECT_TRUE(written.equalsCommon(writable));
+    EXPECT_TRUE(writable.equalsCommon(written));
+    written.setDisplayName("name");
+    EXPECT_FALSE(written.equalsCommon(writable));
+    EXPECT_FALSE(writable.equalsCommon(written));
+    writable.setDisplayName("name");
+    EXPECT_TRUE(written.equalsCommon(writable));
+    writable.setRepairCost(3);
+    EXPECT_FALSE(written.equalsCommon(writable));
+    EXPECT_FALSE(writable.equalsCommon(written));
+}
+
+TEST(BookMetaTest, WritableBookCopiesCommonFieldsFromWrittenBook)
+{
+    const auto written = std::make_shared<EndstoneBookMeta>(nullptr);
+    written->setDisplayName("name");
+    written->setLore(std::vector<std::string>{"a", "b"});
+    written->setRepairCost(2);
+    written->setDamage(5);
+    written->setUnbreakable(true);
+    EndstoneWritableBookMeta writable{written};
+    EXPECT_EQ(writable.getDisplayName(), "name");
+    EXPECT_EQ(writable.getLore(), (std::vector<std::string>{"a", "b"}));
+    EXPECT_EQ(writable.getRepairCost(), 2);
+    EXPECT_EQ(writable.getDamage(), 5);
+    EXPECT_TRUE(writable.isUnbreakable());
+    EXPECT_TRUE(written->equalsCommon(writable));
+}
 }  // namespace endstone::core
