@@ -162,6 +162,7 @@ public:
     void disconnect();
     void updateAbilities() const;
     void checkOpStatus();
+    void checkLevelChange();
 
 private:
     friend class ::ServerNetworkHandler;
@@ -183,6 +184,7 @@ private:
     std::unordered_map<std::uint32_t, FormVariant> forms_;
     bool online_ = false;
     bool last_op_status_ = false;
+    int old_level_ = -1;
 };
 
 }  // namespace endstone::core

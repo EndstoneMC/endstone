@@ -1060,6 +1060,7 @@ void EndstoneServer::tick(std::uint64_t current_tick, const std::function<void()
     tick_function();
     for (const auto &p : getOnlinePlayers()) {
         static_cast<EndstonePlayer &>(*p).checkOpStatus();
+        static_cast<EndstonePlayer &>(*p).checkLevelChange();
     }
     if (current_tick % SharedConstants::TicksPerSecond == 0) {
         ServerListPing ping{getServer().server_name_, level_->getName(),

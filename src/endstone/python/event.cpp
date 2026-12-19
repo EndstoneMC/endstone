@@ -304,6 +304,11 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
                                                            "Called when a player gets kicked from the server")
         .def_property("reason", &PlayerKickEvent::getReason, &PlayerKickEvent::setReason,
                       "Gets or sets the reason why the player is getting kicked");
+    bind_event<PlayerLevelChangeEvent, PlayerEvent>(m, "PlayerLevelChangeEvent",
+                                                    "Called when a player's level changes.")
+        .def_property_readonly("old_level", &PlayerLevelChangeEvent::getOldLevel, "The old level of the player.")
+        .def_property_readonly("new_level", &PlayerLevelChangeEvent::getNewLevel,
+                               "The new (current) level of the player.");
     bind_event<PlayerLoginEvent, PlayerEvent, ICancellable>(m, "PlayerLoginEvent",
                                                             "Called when a player attempts to login in.")
         .def_property("kick_message", &PlayerLoginEvent::getKickMessage, &PlayerLoginEvent::setKickMessage,

@@ -59,6 +59,7 @@
 #include "endstone/core/util/socket_address.h"
 #include "endstone/core/util/uuid.h"
 #include "endstone/event/player/player_join_event.h"
+#include "endstone/event/player/player_level_change_event.h"
 #include "endstone/form/action_form.h"
 #include "endstone/form/message_form.h"
 
@@ -949,6 +950,22 @@ void EndstonePlayer::checkOpStatus()
         recalculatePermissions();
         updateCommands();
         last_op_status_ = isOp();
+    }
+}
+
+void EndstonePlayer::checkLevelChange()
+{
+    const auto level = getHandle().getPlayerLevel();
+    if (old_level_ == -1) {
+        old_level_ = level;
+    }
+    if (old_level_ == level) {
+        return;
+    }
+    const auto old_level = old_level_;
+    old_level_ = level;
+    if (server_.getEndstonePluginManager().isEventRegistered<PlayerLevelChangeEvent>()) {
+        EndstoneEventFactory::call<PlayerLevelChangeEvent>(*this, old_level, level);
     }
 }
 }  // namespace endstone::core
