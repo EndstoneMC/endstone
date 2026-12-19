@@ -8,6 +8,7 @@
     <derivedcompoundref refid="classendstone_1_1PlayerDimensionChangeEvent" prot="public" virt="non-virtual">endstone::PlayerDimensionChangeEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerExpChangeEvent" prot="public" virt="non-virtual">endstone::PlayerExpChangeEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerJoinEvent" prot="public" virt="non-virtual">endstone::PlayerJoinEvent</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1PlayerLevelChangeEvent" prot="public" virt="non-virtual">endstone::PlayerLevelChangeEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerQuitEvent" prot="public" virt="non-virtual">endstone::PlayerQuitEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerRespawnEvent" prot="public" virt="non-virtual">endstone::PlayerRespawnEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerToggleCrawlEvent" prot="public" virt="non-virtual">endstone::PlayerToggleCrawlEvent</derivedcompoundref>
@@ -207,6 +208,12 @@
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="27">
+        <label>endstone::PlayerLevelChangeEvent</label>
+        <link refid="classendstone_1_1PlayerLevelChangeEvent"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="17">
         <label>endstone::PlayerLoginEvent</label>
         <link refid="classendstone_1_1PlayerLoginEvent"/>
@@ -231,13 +238,13 @@
         <childnode refid="19" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="27">
+      <node id="28">
         <label>endstone::PlayerQuitEvent</label>
         <link refid="classendstone_1_1PlayerQuitEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="28">
+      <node id="29">
         <label>endstone::PlayerRespawnEvent</label>
         <link refid="classendstone_1_1PlayerRespawnEvent"/>
         <childnode refid="1" relation="public-inheritance">
@@ -255,25 +262,25 @@
         <childnode refid="18" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="29">
+      <node id="30">
         <label>endstone::PlayerToggleCrawlEvent</label>
         <link refid="classendstone_1_1PlayerToggleCrawlEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="30">
+      <node id="31">
         <label>endstone::PlayerToggleFlightEvent</label>
         <link refid="classendstone_1_1PlayerToggleFlightEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="31">
+      <node id="32">
         <label>endstone::PlayerToggleSneakEvent</label>
         <link refid="classendstone_1_1PlayerToggleSneakEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="32">
+      <node id="33">
         <label>endstone::PlayerToggleSprintEvent</label>
         <link refid="classendstone_1_1PlayerToggleSprintEvent"/>
         <childnode refid="1" relation="public-inheritance">

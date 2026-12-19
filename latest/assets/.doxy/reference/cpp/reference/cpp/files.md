@@ -111,6 +111,7 @@ Here is a list of all files with brief descriptions:
                 * **file** [**player\_join\_event.h**](player__join__event_8h.md)     
                 * **file** [**player\_jump\_event.h**](player__jump__event_8h.md)     
                 * **file** [**player\_kick\_event.h**](player__kick__event_8h.md)     
+                * **file** [**player\_level\_change\_event.h**](player__level__change__event_8h.md)     
                 * **file** [**player\_login\_event.h**](player__login__event_8h.md)     
                 * **file** [**player\_move\_event.h**](player__move__event_8h.md)     
                 * **file** [**player\_pickup\_item\_event.h**](player__pickup__item__event_8h.md)     

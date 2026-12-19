@@ -405,6 +405,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**PlayerKickEvent**](classendstone_1_1PlayerKickEvent.md)
 ([**endstone**](namespaceendstone.md))
+* [**PlayerLevelChangeEvent**](classendstone_1_1PlayerLevelChangeEvent.md)
+([**endstone**](namespaceendstone.md))
 * [**PlayerLoginEvent**](classendstone_1_1PlayerLoginEvent.md)
 ([**endstone**](namespaceendstone.md))
 * [**PlayerMoveEvent**](classendstone_1_1PlayerMoveEvent.md)
