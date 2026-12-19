@@ -33,6 +33,7 @@ class TestDimension : public endstone::Dimension {
 public:
     MOCK_METHOD(std::string, getName, (), (const, override));
     MOCK_METHOD(Type, getType, (), (const, override));
+    MOCK_METHOD(endstone::DimensionId, getId, (), (const, override));
     MOCK_METHOD(endstone::NotNull<endstone::Level>, getLevel, (), (const, override));
     MOCK_METHOD(endstone::NotNull<endstone::Block>, getBlockAt, (int, int, int), (const, override));
     MOCK_METHOD(endstone::NotNull<endstone::Block>, getBlockAt, (Location), (const, override));
