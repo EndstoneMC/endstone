@@ -291,6 +291,13 @@ public:
     void virtual setScoreboard(const NotNull<Scoreboard> &scoreboard) = 0;
 
     /**
+     * @brief Sends an Action Bar message to the client.
+     *
+     * @param message The message to send
+     */
+    virtual void sendActionBar(std::string message) const = 0;
+
+    /**
      * @brief Sends this player a popup message
      *
      * @param message Message to be displayed

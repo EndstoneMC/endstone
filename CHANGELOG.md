@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `Player::sendActionBar` and `Player.send_action_bar`, so a plugin can show a player a message above the hotbar.
 - Added `Server.is_primary_thread`, `Logger.log`, `PluginManager.add_permission`, `ItemMeta.has_conflicting_enchant`, `MapCanvas.get_base_pixel_color`, `MapRenderer.is_contextual`, `BlockType.AIR` and `ItemType.AIR` to Python.
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
 - Added `Dimension::getId()` and `Dimension.id`, the dimension's namespaced identifier, such as `"minecraft:overworld"`, with constants such as `Dimension::Overworld`.

@@ -422,6 +422,8 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &of
              py::arg("pitch") = 1.0, "Play a sound for a player at the location.")
         .def("stop_sound", &Player::stopSound, py::arg("sound"), "Stop the specified sound from playing.")
         .def("stop_all_sounds", &Player::stopAllSounds, "Stop all sounds from playing.")
+        .def("send_action_bar", &Player::sendActionBar, py::arg("message"),
+             "Sends an Action Bar message to the client.")
         .def("send_popup", &Player::sendPopup, py::arg("message"), "Sends this player a popup message")
         .def("send_tip", &Player::sendTip, py::arg("message"), "Sends this player a tip message")
         .def("send_toast", &Player::sendToast, py::arg("title"), py::arg("content"),

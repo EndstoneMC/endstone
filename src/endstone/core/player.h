@@ -122,6 +122,7 @@ public:
     void setWalkSpeed(float value) const override;
     [[nodiscard]] NotNull<Scoreboard> getScoreboard() const override;
     void setScoreboard(const NotNull<Scoreboard> &scoreboard) override;
+    void sendActionBar(std::string message) const override;
     void sendPopup(std::string message) const override;
     void sendTip(std::string message) const override;
     void sendToast(std::string title, std::string content) const override;
