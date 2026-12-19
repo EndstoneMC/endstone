@@ -42,16 +42,14 @@ public:
     }
 
 private:
-    [[nodiscard]] bool isCancellable() const override
-    {
-        py::gil_scoped_acquire gil;
-        return py::isinstance(self(), py::module_::import("endstone.event").attr("Cancellable"));
-    }
-
     [[nodiscard]] bool isCancelled() const override
     {
         py::gil_scoped_acquire gil;
-        return py::getattr(self(), "is_cancelled", py::bool_(false)).cast<bool>();
+        const auto obj = self();
+        if (!py::isinstance(obj, py::module_::import("endstone.event").attr("Cancellable"))) {
+            return false;
+        }
+        return py::getattr(obj, "is_cancelled", py::bool_(false)).cast<bool>();
     }
 
     [[nodiscard]] py::object self() const

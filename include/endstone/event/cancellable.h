@@ -53,8 +53,5 @@ public:
      * plugins.
      */
     void cancel() final { setCancelled(true); }
-
-private:
-    [[nodiscard]] bool isCancellable() const final { return true; }
 };
 }  // namespace endstone

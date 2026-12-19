@@ -94,6 +94,22 @@ def test_ignore_cancelled_skips_the_handler_of_a_cancelled_event(server):
     assert results == ["low"]
 
 
+def test_ignore_cancelled_does_not_skip_a_non_cancellable_event_with_is_cancelled_set(server):
+    results = []
+
+    class TestEvent(Event):
+        is_cancelled = True
+
+    class Listener:
+        @event_handler(ignore_cancelled=True)
+        def on_custom(self, event: TestEvent):
+            results.append("ran")
+
+    environment.plugin.register_events(Listener())
+    server.plugin_manager.call_event(TestEvent())
+    assert results == ["ran"]
+
+
 def test_default_handler_still_runs_for_a_cancelled_event(server):
     results = []
 
