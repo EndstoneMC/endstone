@@ -23,7 +23,9 @@ _listener_error = None
 
 def run_command(command):
     server = plugin.server
-    return server.dispatch_command(server.command_sender, command)
+    errors = []
+    sender = CommandSenderWrapper(server.command_sender, on_error=errors.append)
+    return server.dispatch_command(sender, command) and not errors
 
 
 def add_ticking_area():
@@ -42,8 +44,9 @@ def is_area_loaded():
 def _command_messages(command):
     server = plugin.server
     messages = []
-    sender = CommandSenderWrapper(server.command_sender, on_message=messages.append)
-    if not server.dispatch_command(sender, command):
+    errors = []
+    sender = CommandSenderWrapper(server.command_sender, on_message=messages.append, on_error=errors.append)
+    if not server.dispatch_command(sender, command) or errors:
         raise RuntimeError(f"command failed: {command}")
     return messages
 

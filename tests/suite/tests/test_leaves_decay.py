@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import LeavesDecayEvent
 
@@ -10,10 +10,10 @@ VANILLA_RANDOM_TICK_SPEED = 1
 
 
 @pytest.fixture
-def fast_random_ticks(server):
-    assert server.dispatch_command(server.command_sender, f"gamerule randomtickspeed {FAST_RANDOM_TICK_SPEED}")
+def fast_random_ticks():
+    assert run_command(f"gamerule randomtickspeed {FAST_RANDOM_TICK_SPEED}")
     yield
-    server.dispatch_command(server.command_sender, f"gamerule randomtickspeed {VANILLA_RANDOM_TICK_SPEED}")
+    run_command(f"gamerule randomtickspeed {VANILLA_RANDOM_TICK_SPEED}")
 
 
 def place_decaying_leaves(env, server):

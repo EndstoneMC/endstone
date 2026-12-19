@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import PlayerDimensionChangeEvent
 from endstone.level import Dimension
@@ -10,7 +10,7 @@ from endstone.level import Dimension
     [("the_end", Dimension.THE_END), ("nether", Dimension.NETHER)],
 )
 async def test_teleport_to_another_dimension_fires_the_event_with_both_dimensions(
-    env, server, bot, command_dimension, dimension
+    env, bot, command_dimension, dimension
 ):
     changes = []
 
@@ -19,9 +19,7 @@ async def test_teleport_to_another_dimension_fires_the_event_with_both_dimension
 
     env.assert_in_dimension(bot.name, Dimension.OVERWORLD)
     with listen(PlayerDimensionChangeEvent, record):
-        assert server.dispatch_command(
-            server.command_sender, f"execute in {command_dimension} run teleport {bot.name} 0 64 0"
-        )
+        assert run_command(f"execute in {command_dimension} run teleport {bot.name} 0 64 0")
         await env.until(lambda: changes)
         await env.until(lambda: env.assert_in_dimension(bot.name, dimension))
     assert changes == [(bot.name, Dimension.OVERWORLD, dimension)]

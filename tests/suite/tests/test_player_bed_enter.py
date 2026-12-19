@@ -1,7 +1,7 @@
 import contextlib
 
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import PlayerBedEnterEvent
 
@@ -9,21 +9,16 @@ BED = (3, 1, 3)
 OCCUPIED_BED = 'minecraft:bed ["head_piece_bit"=true,"occupied_bit"=true]'
 
 
-def _run(server, command):
-    if not server.dispatch_command(server.command_sender, command):
-        raise RuntimeError(f"command failed: {command}")
-
-
 @contextlib.contextmanager
-def _bed_at_midnight(env, server):
-    _run(server, "time set midnight")
+def _bed_at_midnight(env):
+    assert run_command("time set midnight")
     try:
-        _run(server, "gamerule dodaylightcycle false")
+        assert run_command("gamerule dodaylightcycle false")
         env.set_block_type("minecraft:bed", BED)
         yield
     finally:
-        _run(server, "gamerule dodaylightcycle true")
-        _run(server, "time set day")
+        assert run_command("gamerule dodaylightcycle true")
+        assert run_command("time set day")
 
 
 @pytest.mark.max_ticks(100)
@@ -33,7 +28,7 @@ async def test_right_clicking_a_bed_at_night_fires_the_event_and_sleeps(env, ser
     def record(event):
         entered.append((event.player.name, event.bed.type))
 
-    with _bed_at_midnight(env, server):
+    with _bed_at_midnight(env):
         await env.until(lambda: bot.block_runtime_id(BED) is not None)
         bot.selected_slot_index = 0
         with listen(PlayerBedEnterEvent, record):
@@ -51,7 +46,7 @@ async def test_cancelled_bed_enter_leaves_the_bed_free(env, server, bot):
         event.cancel()
         attempts.append(event)
 
-    with _bed_at_midnight(env, server):
+    with _bed_at_midnight(env):
         await env.until(lambda: bot.block_runtime_id(BED) is not None)
         bot.selected_slot_index = 0
         with listen(PlayerBedEnterEvent, cancel):

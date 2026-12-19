@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import PlayerTeleportEvent
 from endstone.level import Dimension, Location
@@ -12,9 +12,9 @@ def _near(position, world_pos):
     return abs(position[0] - world_pos[0]) < 1 and abs(position[2] - world_pos[2]) < 1
 
 
-def _teleport(server, bot, world_pos):
+def _teleport(bot, world_pos):
     x, y, z = world_pos
-    assert server.dispatch_command(server.command_sender, f"teleport {bot.name} {x} {y} {z}")
+    assert run_command(f"teleport {bot.name} {x} {y} {z}")
 
 
 async def test_teleport_command_fires_event_with_from_and_to(env, server, bot):
@@ -32,7 +32,7 @@ async def test_teleport_command_fires_event_with_from_and_to(env, server, bot):
         )
 
     with listen(PlayerTeleportEvent, record):
-        _teleport(server, bot, target)
+        _teleport(bot, target)
         await env.until(lambda: _near(bot.position, target))
     assert len(teleports) == 1
     name, from_xz, to_xz = teleports[0]
@@ -51,7 +51,7 @@ async def test_cancelled_teleport_keeps_the_bot_in_place(env, server, bot):
         cancelled.append(event)
 
     with listen(PlayerTeleportEvent, cancel):
-        _teleport(server, bot, target)
+        _teleport(bot, target)
         await env.until(lambda: cancelled)
         await env.idle(20)
     assert _near(bot.position, start)
@@ -69,7 +69,7 @@ async def test_changed_teleport_destination_sends_the_bot_there(env, server, bot
         event.to_location = destination
 
     with listen(PlayerTeleportEvent, redirect):
-        _teleport(server, bot, target)
+        _teleport(bot, target)
         await env.until(lambda: _near(bot.position, other))
         await env.idle(20)
     assert _near(bot.position, other)
@@ -94,9 +94,9 @@ async def test_changed_teleport_dimension_sends_the_bot_there(env, server, bot):
 
     try:
         with listen(PlayerTeleportEvent, redirect):
-            _teleport(server, bot, target)
+            _teleport(bot, target)
             await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.NETHER))
     finally:
         x, y, z = home
-        server.dispatch_command(server.command_sender, f"execute in overworld run teleport {bot.name} {x} {y} {z}")
+        run_command(f"execute in overworld run teleport {bot.name} {x} {y} {z}")
         await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.OVERWORLD))

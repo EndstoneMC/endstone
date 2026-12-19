@@ -1,5 +1,5 @@
 import bedrock_protocol as bp
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import PacketReceiveEvent, PacketSendEvent
 
@@ -18,9 +18,9 @@ def _decode(bot, packet_class, payload):
     return bot.codec.decode(packet_class, bytes(payload))
 
 
-def _teleport(server, bot, world_pos):
+def _teleport(bot, world_pos):
     x, y, z = world_pos
-    assert server.dispatch_command(server.command_sender, f"teleport {bot.name} {x} {y} {z}")
+    assert run_command(f"teleport {bot.name} {x} {y} {z}")
 
 
 async def test_receive_event_carries_the_auth_input_the_bot_sent(env, server, bot):
@@ -65,7 +65,7 @@ async def test_send_event_carries_the_move_packet_the_bot_decodes(env, server, b
             sent.append(_decode(bot, move_player, event.payload))
 
     with listen(PacketSendEvent, record):
-        _teleport(server, bot, target)
+        _teleport(bot, target)
         await env.until(lambda: _near(bot.position, target))
     assert len(sent) == 1
     assert sent[0].player_id == bot.runtime_id
@@ -90,7 +90,7 @@ async def test_cancelled_send_keeps_the_packet_from_the_bot(env, server, bot):
             dropped.append(event.packet_id)
 
     with listen(PacketSendEvent, drop):
-        _teleport(server, bot, target)
+        _teleport(bot, target)
         await env.until(lambda: move_player.ID in dropped)
         await env.idle(20)
         assert _near(bot.position, start)

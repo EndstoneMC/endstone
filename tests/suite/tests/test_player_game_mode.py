@@ -1,10 +1,10 @@
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone import GameMode
 from endstone.event import PlayerGameModeChangeEvent
 
 
-def test_gamemode_command_fires_the_event_with_the_new_mode(env, server, bot):
+def test_gamemode_command_fires_the_event_with_the_new_mode(env, bot):
     changes = []
 
     def record(event):
@@ -12,14 +12,14 @@ def test_gamemode_command_fires_the_event_with_the_new_mode(env, server, bot):
 
     try:
         with listen(PlayerGameModeChangeEvent, record):
-            assert server.dispatch_command(server.command_sender, f"gamemode survival {bot.name}")
+            assert run_command(f"gamemode survival {bot.name}")
         assert changes == [(bot.name, GameMode.SURVIVAL)]
         env.assert_game_mode(bot.name, GameMode.SURVIVAL)
     finally:
-        server.dispatch_command(server.command_sender, f"gamemode creative {bot.name}")
+        run_command(f"gamemode creative {bot.name}")
 
 
-def test_cancelled_game_mode_change_keeps_the_bot_creative(env, server, bot):
+def test_cancelled_game_mode_change_keeps_the_bot_creative(env, bot):
     cancelled = []
 
     def cancel(event):
@@ -28,8 +28,8 @@ def test_cancelled_game_mode_change_keeps_the_bot_creative(env, server, bot):
 
     try:
         with listen(PlayerGameModeChangeEvent, cancel):
-            server.dispatch_command(server.command_sender, f"gamemode survival {bot.name}")
+            run_command(f"gamemode survival {bot.name}")
         assert cancelled
         env.assert_game_mode(bot.name, GameMode.CREATIVE)
     finally:
-        server.dispatch_command(server.command_sender, f"gamemode creative {bot.name}")
+        run_command(f"gamemode creative {bot.name}")

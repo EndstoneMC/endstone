@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import ActorRemoveEvent, ActorSpawnEvent
 
@@ -9,7 +9,7 @@ PIG_TAG = "suite_remove_pig"
 
 
 @pytest.mark.max_ticks(300)
-async def test_killed_mob_fires_the_event_once_it_is_removed(env, server):
+async def test_killed_mob_fires_the_event_once_it_is_removed(env):
     pig = env.spawn(PIG, POS)
     assert pig is not None
     assert pig.add_scoreboard_tag(PIG_TAG)
@@ -20,7 +20,7 @@ async def test_killed_mob_fires_the_event_once_it_is_removed(env, server):
             removed.append(event.actor.runtime_id)
 
     with listen(ActorRemoveEvent, record):
-        assert server.dispatch_command(server.command_sender, f"kill @e[tag={PIG_TAG}]")
+        assert run_command(f"kill @e[tag={PIG_TAG}]")
         await env.until(lambda: removed)
     assert removed == [pig.runtime_id]
     env.assert_entity_present(PIG, POS, search_distance=3, is_present=False)
@@ -48,7 +48,7 @@ async def test_cancelled_spawn_does_not_fire_the_event(env):
 
 
 @pytest.mark.max_ticks(300)
-async def test_actor_kept_past_removal_raises_instead_of_crashing(env, server):
+async def test_actor_kept_past_removal_raises_instead_of_crashing(env):
     pig = env.spawn(PIG, POS)
     assert pig is not None
     assert pig.add_scoreboard_tag(PIG_TAG)
@@ -59,7 +59,7 @@ async def test_actor_kept_past_removal_raises_instead_of_crashing(env, server):
             kept.append(event.actor)
 
     with listen(ActorRemoveEvent, keep):
-        assert server.dispatch_command(server.command_sender, f"kill @e[tag={PIG_TAG}]")
+        assert run_command(f"kill @e[tag={PIG_TAG}]")
         await env.until(lambda: kept)
         await env.idle(20)
     with pytest.raises(RuntimeError, match="no longer valid"):

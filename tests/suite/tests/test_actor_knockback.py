@@ -1,4 +1,4 @@
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import ActorKnockbackEvent
 from endstone.util import Vector
@@ -18,22 +18,20 @@ def spawn_tagged(env, pos, tag):
     return mob
 
 
-def spawn_pair(env, server):
+def spawn_pair(env):
     pig = spawn_tagged(env, POS, PIG_TAG)
     damager = spawn_tagged(env, DAMAGER_POS, DAMAGER_TAG)
     for tag in (PIG_TAG, DAMAGER_TAG):
-        assert server.dispatch_command(server.command_sender, f"effect @e[tag={tag}] slowness 60 255 true")
+        assert run_command(f"effect @e[tag={tag}] slowness 60 255 true")
     return pig, damager
 
 
-def hit_pig(server):
-    return server.dispatch_command(
-        server.command_sender, f"damage @e[tag={PIG_TAG}] 1 entity_attack entity @e[tag={DAMAGER_TAG}]"
-    )
+def hit_pig():
+    return run_command(f"damage @e[tag={PIG_TAG}] 1 entity_attack entity @e[tag={DAMAGER_TAG}]")
 
 
 async def test_damage_by_an_entity_fires_the_event_with_the_damager(env, server):
-    pig, damager = spawn_pair(env, server)
+    pig, damager = spawn_pair(env)
     knockbacks = []
 
     def record(event):
@@ -41,19 +39,19 @@ async def test_damage_by_an_entity_fires_the_event_with_the_damager(env, server)
             knockbacks.append(event.source.runtime_id)
 
     with listen(ActorKnockbackEvent, record):
-        assert hit_pig(server)
+        assert hit_pig()
         await env.until(lambda: knockbacks)
     assert knockbacks == [damager.runtime_id]
 
 
 async def test_unchanged_knockback_moves_the_mob_out_of_its_cell(env, server):
-    spawn_pair(env, server)
-    assert hit_pig(server)
+    spawn_pair(env)
+    assert hit_pig()
     await env.until(lambda: env.assert_entity_present(PIG, POS, is_present=False))
 
 
 async def test_cancelled_knockback_keeps_the_mob_in_place(env, server):
-    pig, damager = spawn_pair(env, server)
+    pig, damager = spawn_pair(env)
     cancelled = []
 
     def cancel(event):
@@ -62,14 +60,14 @@ async def test_cancelled_knockback_keeps_the_mob_in_place(env, server):
             cancelled.append(event)
 
     with listen(ActorKnockbackEvent, cancel):
-        assert hit_pig(server)
+        assert hit_pig()
         await env.until(lambda: cancelled)
     await env.idle(KNOCKBACK_TICKS)
     env.assert_entity_present(PIG, POS)
 
 
 async def test_zeroed_knockback_keeps_the_mob_in_place(env, server):
-    pig, damager = spawn_pair(env, server)
+    pig, damager = spawn_pair(env)
     zeroed = []
 
     def zero(event):
@@ -78,13 +76,13 @@ async def test_zeroed_knockback_keeps_the_mob_in_place(env, server):
             zeroed.append(event)
 
     with listen(ActorKnockbackEvent, zero):
-        assert hit_pig(server)
+        assert hit_pig()
         await env.until(lambda: zeroed)
     await env.idle(KNOCKBACK_TICKS)
     env.assert_entity_present(PIG, POS)
 
 
-async def test_damage_without_a_damager_fires_no_knockback(env, server):
+async def test_damage_without_a_damager_fires_no_knockback(env):
     pig = spawn_tagged(env, POS, PIG_TAG)
     knockbacks = []
 
@@ -93,6 +91,6 @@ async def test_damage_without_a_damager_fires_no_knockback(env, server):
             knockbacks.append(event)
 
     with listen(ActorKnockbackEvent, record):
-        assert server.dispatch_command(server.command_sender, f"damage @e[tag={PIG_TAG}] 1 magic")
+        assert run_command(f"damage @e[tag={PIG_TAG}] 1 magic")
         await env.idle(KNOCKBACK_TICKS)
     assert knockbacks == []

@@ -1,28 +1,24 @@
 import contextlib
 
 import pytest
+from endstone_test import run_command
 
 from endstone.inventory import ItemStack
 
 
-def _run(server, command):
-    if not server.dispatch_command(server.command_sender, command):
-        raise RuntimeError(f"command failed: {command}")
-
-
 @contextlib.contextmanager
 def _empty_inventory(server, bot):
-    server.dispatch_command(server.command_sender, f"clear {bot.name}")
+    run_command(f"clear {bot.name}")
     try:
         yield server.get_player(bot.name).inventory
     finally:
-        server.dispatch_command(server.command_sender, f"clear {bot.name}")
+        run_command(f"clear {bot.name}")
 
 
 async def test_vanilla_give_shows_in_the_inventory(env, server, bot):
     with _empty_inventory(server, bot) as inventory:
         assert inventory.is_empty
-        _run(server, f"give {bot.name} diamond 3")
+        assert run_command(f"give {bot.name} diamond 3")
         env.assert_player_has_item(bot.name, "diamond", quantity=3)
         item = inventory.get_item(0)
         assert (item.type, item.amount) == ("minecraft:diamond", 3)
@@ -70,7 +66,7 @@ async def test_set_item_to_none_empties_the_slot_for_vanilla(env, server, bot):
 
 async def test_iterating_visits_every_slot(server, bot):
     with _empty_inventory(server, bot) as inventory:
-        _run(server, f"replaceitem entity {bot.name} slot.hotbar 3 diamond 2")
+        assert run_command(f"replaceitem entity {bot.name} slot.hotbar 3 diamond 2")
         items = list(inventory)
         assert len(items) == inventory.size == 36
         assert (items[3].type, items[3].amount) == ("minecraft:diamond", 2)
@@ -93,7 +89,7 @@ async def test_indexing_past_the_end_raises_index_error(server, bot):
 async def test_vanilla_main_hand_item_shows_in_item_in_main_hand(server, bot):
     with _empty_inventory(server, bot) as inventory:
         assert inventory.item_in_main_hand is None
-        _run(server, f"replaceitem entity {bot.name} slot.weapon.mainhand 0 diamond_sword 1")
+        assert run_command(f"replaceitem entity {bot.name} slot.weapon.mainhand 0 diamond_sword 1")
         item = inventory.item_in_main_hand
         assert (item.type, item.amount) == ("minecraft:diamond_sword", 1)
 
@@ -101,7 +97,7 @@ async def test_vanilla_main_hand_item_shows_in_item_in_main_hand(server, bot):
 async def test_vanilla_off_hand_item_shows_in_item_in_off_hand(server, bot):
     with _empty_inventory(server, bot) as inventory:
         assert inventory.item_in_off_hand is None
-        _run(server, f"replaceitem entity {bot.name} slot.weapon.offhand 0 shield 1")
+        assert run_command(f"replaceitem entity {bot.name} slot.weapon.offhand 0 shield 1")
         item = inventory.item_in_off_hand
         assert (item.type, item.amount) == ("minecraft:shield", 1)
 

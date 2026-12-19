@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import PlayerLevelChangeEvent
 
@@ -14,8 +14,8 @@ async def test_xp_command_fires_the_event_with_the_old_and_new_level(env, server
 
     try:
         with listen(PlayerLevelChangeEvent, record):
-            assert server.dispatch_command(server.command_sender, f"xp 5L {bot.name}")
+            assert run_command(f"xp 5L {bot.name}")
             await env.until(lambda: changes)
         assert changes == [(bot.name, start, start + 5)]
     finally:
-        server.dispatch_command(server.command_sender, f"xp -5L {bot.name}")
+        run_command(f"xp -5L {bot.name}")

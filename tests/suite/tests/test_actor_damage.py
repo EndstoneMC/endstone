@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import ActorDamageEvent
 
@@ -16,8 +16,8 @@ def spawn_tagged_pig(env):
     return pig
 
 
-def damage_pig(server, amount, cause):
-    return server.dispatch_command(server.command_sender, f"damage @e[tag={PIG_TAG}] {amount} {cause}")
+def damage_pig(amount, cause):
+    return run_command(f"damage @e[tag={PIG_TAG}] {amount} {cause}")
 
 
 @pytest.mark.parametrize("cause", ["fall", "magic", "contact"])
@@ -30,7 +30,7 @@ def test_damage_fires_the_event_with_amount_and_cause(env, server, cause):
             damaged.append((event.damage, event.damage_source.type))
 
     with listen(ActorDamageEvent, record):
-        assert damage_pig(server, 4, cause)
+        assert damage_pig(4, cause)
     assert damaged == [(4.0, cause)]
 
 
@@ -44,7 +44,7 @@ async def test_cancelled_lethal_damage_keeps_the_mob_alive(env, server):
             cancelled.append(event)
 
     with listen(ActorDamageEvent, cancel):
-        damage_pig(server, 100, "magic")
+        damage_pig(100, "magic")
     assert cancelled
     await env.idle(SURVIVAL_TICKS)
     env.assert_entity_present_in_area(PIG)
@@ -60,7 +60,7 @@ async def test_reduced_damage_keeps_the_mob_alive(env, server):
             reduced.append(event)
 
     with listen(ActorDamageEvent, reduce):
-        damage_pig(server, 100, "magic")
+        damage_pig(100, "magic")
     assert reduced
     await env.idle(SURVIVAL_TICKS)
     env.assert_entity_present_in_area(PIG)
@@ -76,6 +76,6 @@ async def test_raised_damage_kills_the_mob(env, server):
             raised.append(event)
 
     with listen(ActorDamageEvent, raise_damage):
-        assert damage_pig(server, 1, "magic")
+        assert damage_pig(1, "magic")
     assert raised
     await env.until(lambda: env.assert_entity_present_in_area(PIG, is_present=False))

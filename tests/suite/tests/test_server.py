@@ -1,4 +1,5 @@
 import pytest
+from endstone_test import run_command
 
 from endstone.cli import _properties as properties
 from endstone.level import Dimension
@@ -26,10 +27,10 @@ def test_setmaxplayers_command_sets_max_players(server):
     original = server.max_players
     wanted = 5 if original != 5 else 6
     try:
-        assert server.dispatch_command(server.command_sender, f"setmaxplayers {wanted}")
+        assert run_command(f"setmaxplayers {wanted}")
         assert server.max_players == wanted
     finally:
-        assert server.dispatch_command(server.command_sender, f"setmaxplayers {original}")
+        assert run_command(f"setmaxplayers {original}")
 
 
 def test_server_matches_its_server_properties(server):

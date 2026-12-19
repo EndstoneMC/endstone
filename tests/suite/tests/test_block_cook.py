@@ -1,7 +1,7 @@
 import contextlib
 
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import BlockCookEvent
 
@@ -9,20 +9,15 @@ CAMPFIRE = (4, 1, 0)
 COOKING_TICKS = 600
 
 
-def _run(server, command):
-    if not server.dispatch_command(server.command_sender, command):
-        raise RuntimeError(f"command failed: {command}")
-
-
 @contextlib.contextmanager
-def _bot_holding_raw_cod(env, server, bot):
-    server.dispatch_command(server.command_sender, f"clear {bot.name}")
+def _bot_holding_raw_cod(env, bot):
+    run_command(f"clear {bot.name}")
     try:
-        _run(server, f"give {bot.name} minecraft:cod 1")
+        assert run_command(f"give {bot.name} minecraft:cod 1")
         env.set_block_type("minecraft:campfire", CAMPFIRE)
         yield
     finally:
-        server.dispatch_command(server.command_sender, f"clear {bot.name}")
+        run_command(f"clear {bot.name}")
 
 
 async def _ready_to_click(env, bot):
@@ -38,7 +33,7 @@ async def test_cooking_fires_the_event_and_drops_an_item(env, server, bot):
     def record(event):
         cooked.append((event.block.type, event.source.type, event.result.type))
 
-    with _bot_holding_raw_cod(env, server, bot):
+    with _bot_holding_raw_cod(env, bot):
         await _ready_to_click(env, bot)
         with listen(BlockCookEvent, record):
             bot.use_item_on_block(CAMPFIRE, direction=1)
@@ -55,7 +50,7 @@ async def test_cancelled_cooking_drops_no_item(env, server, bot):
         event.cancel()
         attempts.append(event)
 
-    with _bot_holding_raw_cod(env, server, bot):
+    with _bot_holding_raw_cod(env, bot):
         await _ready_to_click(env, bot)
         with listen(BlockCookEvent, cancel):
             bot.use_item_on_block(CAMPFIRE, direction=1)

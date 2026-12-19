@@ -1,15 +1,15 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import PlayerJumpEvent
 
 GROUND = (0, 1, 0)
 
 
-def _assert_player_on_ground(env, server, bot):
+def _assert_player_on_ground(env, bot):
     x, y, z = env.world_block_location(GROUND)
     selector = f'@a[name="{bot.name}",x={x},y={y},z={z},dy=0.2,r=1.5]'
-    if not server.dispatch_command(server.command_sender, f"testfor {selector}"):
+    if not run_command(f"testfor {selector}"):
         raise AssertionError(f"expected {bot.name} on the ground at world {x} {y} {z}")
 
 
@@ -42,4 +42,4 @@ async def test_cancelled_jump_leaves_the_player_on_the_ground(env, server, bot):
         bot.jump()
         await env.until(lambda: attempts)
         await env.idle(20)
-        _assert_player_on_ground(env, server, bot)
+        _assert_player_on_ground(env, bot)

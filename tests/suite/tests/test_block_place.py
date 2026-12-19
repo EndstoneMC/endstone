@@ -1,7 +1,7 @@
 import contextlib
 
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import BlockPlaceEvent
 
@@ -9,20 +9,15 @@ TARGET = (3, 1, 3)
 PLACED = (3, 2, 3)
 
 
-def _run(server, command):
-    if not server.dispatch_command(server.command_sender, command):
-        raise RuntimeError(f"command failed: {command}")
-
-
 @contextlib.contextmanager
-def _holding_dirt(env, server, bot):
-    server.dispatch_command(server.command_sender, f"clear {bot.name}")
+def _holding_dirt(env, bot):
+    run_command(f"clear {bot.name}")
     try:
-        _run(server, f"give {bot.name} minecraft:dirt 1")
+        assert run_command(f"give {bot.name} minecraft:dirt 1")
         env.set_block_type("minecraft:stone", TARGET)
         yield
     finally:
-        server.dispatch_command(server.command_sender, f"clear {bot.name}")
+        run_command(f"clear {bot.name}")
 
 
 async def _ready_to_click(env, bot):
@@ -38,7 +33,7 @@ async def test_place_fires_the_event_and_places_the_block(env, server, bot):
     def record(event):
         placed.append((event.player.name, event.block_placed.type, event.block_against.type))
 
-    with _holding_dirt(env, server, bot):
+    with _holding_dirt(env, bot):
         await _ready_to_click(env, bot)
         with listen(BlockPlaceEvent, record):
             bot.use_item_on_block(TARGET, direction=1)
@@ -55,7 +50,7 @@ async def test_place_keeps_the_block_the_listener_set(env, server, bot):
         event.block.set_type("minecraft:gold_block")
         placed.append(event.block.type)
 
-    with _holding_dirt(env, server, bot):
+    with _holding_dirt(env, bot):
         await _ready_to_click(env, bot)
         with listen(BlockPlaceEvent, replace):
             bot.use_item_on_block(TARGET, direction=1)
@@ -72,7 +67,7 @@ async def test_cancelled_place_leaves_the_block_absent(env, server, bot):
         event.cancel()
         attempts.append(event)
 
-    with _holding_dirt(env, server, bot):
+    with _holding_dirt(env, bot):
         await _ready_to_click(env, bot)
         with listen(BlockPlaceEvent, cancel):
             bot.use_item_on_block(TARGET, direction=1)
