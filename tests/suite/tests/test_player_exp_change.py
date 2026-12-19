@@ -5,12 +5,14 @@ from endstone_test import listen, run_command
 
 from endstone.event import PlayerExpChangeEvent
 
-SPAWN = (0, 1, 0)
+SPAWN = (8, 1, 8)
 XP_ORB = "minecraft:xp_orb"
 
 
 @contextlib.contextmanager
-def _survival_bot(bot):
+def _survival_bot(env, bot):
+    x, y, z = env.world_block_location(SPAWN)
+    run_command(f"teleport {bot.name} {x} {y} {z}")
     run_command(f"gamemode survival {bot.name}")
     try:
         yield
@@ -27,7 +29,7 @@ async def test_orb_pickup_fires_the_event_and_a_changed_amount_is_gained(env, se
         received.append((event.player.name, event.amount, event.source.runtime_id))
         event.amount = event.amount * 2
 
-    with _survival_bot(bot):
+    with _survival_bot(env, bot):
         with listen(PlayerExpChangeEvent, double):
             orb_id = env.spawn(XP_ORB, SPAWN).runtime_id
             await env.until(lambda: received)
