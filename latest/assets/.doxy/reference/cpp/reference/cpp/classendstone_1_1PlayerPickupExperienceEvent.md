@@ -8,7 +8,7 @@
 
 
 
-_Called when a player is attempting to pick up an experience orb._ 
+_Called when a player is attempting to pick up an experience orb._ [More...](#detailed-description)
 
 * `#include <endstone/event/player/player_pickup_experience_event.h>`
 
@@ -199,6 +199,13 @@ See [endstone::ICancellable](classendstone_1_1ICancellable.md)
 
 
 
+## Detailed Description
+
+
+Cancelling the event cancels picking up the experience orb, leaving it in the world. 
+
+
+    
 ## Public Functions Documentation
 
 

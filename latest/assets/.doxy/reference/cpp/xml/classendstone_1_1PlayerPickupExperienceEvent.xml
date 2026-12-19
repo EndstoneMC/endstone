@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="43" column="13" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="43" bodyend="-1"/>
+        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="45" column="13" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="45" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="28" column="5"/>
+        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="30" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerPickupExperienceEvent_1af25a0e340bbb8f1347cd8716c04f4cbb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="30" column="5" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="30" bodyend="33"/>
+        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="32" column="5" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="32" bodyend="35"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1PlayerPickupExperienceEvent_1a87c26532a73ad24521f907f871cabaeb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Actor" kindref="compound">Actor</ref> &gt; &amp;</type>
@@ -76,13 +76,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="40" column="20" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="40" bodyend="40"/>
+        <location file="include/endstone/event/player/player_pickup_experience_event.h" line="42" column="20" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="42" bodyend="42"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Called when a player is attempting to pick up an experience orb. </para>
     </briefdescription>
     <detaileddescription>
+<para>Cancelling the event cancels picking up the experience orb, leaving it in the world. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
@@ -151,7 +152,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/event/player/player_pickup_experience_event.h" line="26" column="1" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="26" bodyend="44"/>
+    <location file="include/endstone/event/player/player_pickup_experience_event.h" line="28" column="1" bodyfile="include/endstone/event/player/player_pickup_experience_event.h" bodystart="28" bodyend="46"/>
     <listofallmembers>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::PlayerPickupExperienceEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1PlayerPickupExperienceEvent_1a5812aad0d9d35528b5afb37830fd4618" prot="public" virt="non-virtual"><scope>endstone::PlayerPickupExperienceEvent</scope><name>ENDSTONE_EVENT</name></member>
