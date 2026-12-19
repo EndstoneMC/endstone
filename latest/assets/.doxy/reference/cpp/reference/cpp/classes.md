@@ -411,6 +411,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**PlayerMoveEvent**](classendstone_1_1PlayerMoveEvent.md)
 ([**endstone**](namespaceendstone.md))
+* [**PlayerPickupExperienceEvent**](classendstone_1_1PlayerPickupExperienceEvent.md)
+([**endstone**](namespaceendstone.md))
 * [**PlayerPickupItemEvent**](classendstone_1_1PlayerPickupItemEvent.md)
 ([**endstone**](namespaceendstone.md))
 * [**PlayerPortalEvent**](classendstone_1_1PlayerPortalEvent.md)

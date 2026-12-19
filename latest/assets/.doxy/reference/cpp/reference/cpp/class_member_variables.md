@@ -121,6 +121,7 @@
 * **executor\_** ([**endstone::EventHandler**](classendstone_1_1EventHandler.md), [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md))
 * **elements\_** ([**endstone::ListTag**](classendstone_1_1ListTag.md))
 * **emote\_id\_** ([**endstone::PlayerEmoteEvent**](classendstone_1_1PlayerEmoteEvent.md))
+* **experience\_orb\_** ([**endstone::PlayerPickupExperienceEvent**](classendstone_1_1PlayerPickupExperienceEvent.md))
 * **enabled\_** ([**endstone::Plugin**](classendstone_1_1Plugin.md))
 * **end** ([**endstone::detail::JoinView**](structendstone_1_1detail_1_1JoinView.md))
 
