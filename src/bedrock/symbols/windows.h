@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 86> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -150,6 +150,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 86> symbol
     {"?_broadcastMove@ServerPlayerBroadcastMoveSystem@@SAXAEAVActorOwnerComponent@@@Z", 110488192},
     // ServerScoreboard
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9384112},
+    // ShareableComponent
+    {"?getCountToPickUp@ShareableComponent@@QEBAHAEBVActor@@AEBVItemStack@@@Z", 117816384},
     // VanillaWaypointManager
     {"?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z", 74088864},
     // WeatherManager

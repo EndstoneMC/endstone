@@ -14,17 +14,23 @@
 
 #include "bedrock/scripting/event_handlers/script_actor_gameplay_handler.h"
 
+#include <algorithm>
+
+#include "bedrock/entity/components/shareable_component.h"
 #include "bedrock/world/actor/actor.h"
 #include "endstone/core/actor/actor.h"
+#include "endstone/core/actor/item.h"
 #include "endstone/core/actor/mob.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
+#include "endstone/core/inventory/player_inventory.h"
 #include "endstone/core/server.h"
 #include "endstone/event/actor/actor_change_block_event.h"
 #include "endstone/event/actor/actor_damage_event.h"
 #include "endstone/event/actor/actor_death_event.h"
 #include "endstone/event/actor/actor_dismount_event.h"
+#include "endstone/event/actor/actor_pickup_item_event.h"
 #include "endstone/event/actor/actor_remove_event.h"
 #include "endstone/event/actor/actor_spawn_event.h"
 #include "endstone/runtime/vtable_hook.h"
@@ -113,6 +119,38 @@ bool handleEvent(const ActorGriefingBlockEvent &event)
         actor->getEndstoneActor(), endstone::core::EndstoneBlock::at(**event.block_source_handle, event.pos));
     return !e->isCancelled();
 }
+
+bool handleEvent(::ActorBeforeAcquireItemEvent &event)
+{
+    if ((event.acquire_method != ItemAcquisitionMethod::PickedUp &&
+         event.acquire_method != ItemAcquisitionMethod::Fishing) ||
+        !event.item.hasCategory(ActorCategory::Item)) {
+        return true;
+    }
+    if (!endstone::core::EndstoneServer::getInstance()
+             .getEndstonePluginManager()
+             .isEventRegistered<endstone::ActorPickupItemEvent>()) {
+        return true;
+    }
+
+    const auto item = event.item.getEndstoneActor<endstone::core::EndstoneItem>();
+    const auto &stack = item->getHandle().getItemStack();
+    const int count = stack.getCount();
+    int taken = event.amount_acquired;
+    if (auto *player = ::Player::tryGetFromEntity(event.actor.getEntity())) {
+        taken = player->isCreative() ? count : endstone::core::EndstonePlayerInventory(*player).canHold(stack);
+        if (taken <= 0) {
+            return true;
+        }
+    }
+    else if (const auto *shareable = event.actor.tryGetComponent<ShareableComponent>()) {
+        taken = shareable->getCountToPickUp(event.actor, stack);
+    }
+    taken = std::clamp(taken, 0, count);
+    const auto mob = event.actor.getEndstoneActor<endstone::core::EndstoneMob>();
+    const auto e = EndstoneEventFactory::call<endstone::ActorPickupItemEvent>(mob, item, count - taken);
+    return !e->isCancelled();
+}
 }  // namespace
 
 HandlerResult ScriptActorGameplayHandler::handleEvent1(const ActorGameplayEvent<void> &event)
@@ -151,7 +189,8 @@ GameplayHandlerResult<CoordinatorResult> ScriptActorGameplayHandler::handleEvent
 {
     auto visitor = [&](auto &&arg) -> GameplayHandlerResult<CoordinatorResult> {
         using T = std::decay_t<decltype(arg)>;
-        if constexpr (std::is_same_v<T, Details::ValueOrRef<::ActorBeforeHurtEvent>>) {
+        if constexpr (std::is_same_v<T, Details::ValueOrRef<::ActorBeforeHurtEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<::ActorBeforeAcquireItemEvent>>) {
             if (!handleEvent(arg.value())) {
                 return {HandlerResult::BypassListeners, CoordinatorResult::Cancel};
             }

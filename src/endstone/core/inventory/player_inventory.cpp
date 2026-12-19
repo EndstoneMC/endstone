@@ -14,10 +14,12 @@
 
 #include "endstone/core/inventory/player_inventory.h"
 
+#include <algorithm>
 #include <stdexcept>
 #include <unordered_map>
 
 #include "bedrock/network/packet/inventory_slot_packet.h"
+#include "bedrock/world/inventory/filling_container.h"
 #include "endstone/core/inventory/item_stack.h"
 
 namespace endstone::core {
@@ -34,6 +36,39 @@ namespace endstone::core {
         throw std::runtime_error("Trying to access an inventory that is no longer valid.");
     }
     return *player;
+}
+
+int EndstonePlayerInventory::canHold(const ::ItemStack &item) const
+{
+    const auto &inventory = getHandle();
+    int remains = item.getCount();
+    for (int slot = 0; slot < FillingContainer::SURVIVAL_INVENTORY_SIZE; ++slot) {
+        const auto &item_in_slot = inventory.getItem(slot);
+        if (!item_in_slot) {
+            return item.getCount();
+        }
+
+        if (item.sameItem(item_in_slot, ::ItemStackBase::COMPARISONOPTIONS_RELEVANTUSERDATA) &&
+            item_in_slot.getCount() < item_in_slot.getMaxStackSize() &&
+            inventory.getMaxStackSize() > item_in_slot.getCount() && item.isStackable(item_in_slot)) {
+            remains -=
+                std::min<int>(item_in_slot.getMaxStackSize(), inventory.getMaxStackSize()) - item_in_slot.getCount();
+        }
+        if (remains <= 0) {
+            return item.getCount();
+        }
+    }
+
+    const auto &player = getPlayer();
+    if (player.canStackInOffhand(item)) {
+        const auto &offhand = player.getOffhandSlot();
+        remains -= offhand.getMaxStackSize() - offhand.getCount();
+    }
+    if (remains <= 0) {
+        return item.getCount();
+    }
+
+    return item.getCount() - remains;
 }
 
 int EndstonePlayerInventory::getSize() const

@@ -41,6 +41,12 @@ protected:
     ItemStackBase &operator=(const ItemStackBase &);
 
 public:
+    struct ComparisonOptions {
+        bool compare_aux;
+        bool compare_relevant_user_data;
+        bool compare_damage;
+    };
+
     virtual ~ItemStackBase();
     virtual void reinit(Item const &, int, int) = 0;
     virtual void reinit(Block const &, int) = 0;
@@ -55,6 +61,9 @@ public:
     bool operator==(const ItemStackBase &) const;
     bool operator!=(const ItemStackBase &) const;
     [[nodiscard]] bool matchesItem(const ItemStackBase &) const;
+    [[nodiscard]] bool sameItem(const ItemStackBase &other, const ComparisonOptions &options) const;
+    [[nodiscard]] bool isStackable() const;
+    [[nodiscard]] bool isStackable(const ItemStackBase &other) const;
     void set(int count);
     [[nodiscard]] bool hasTag(const ItemTag &tag) const;
     [[nodiscard]] bool hasUserData() const;
@@ -72,6 +81,9 @@ public:
     [[nodiscard]] const BlockType *getBlockType() const;
     [[nodiscard]] bool isValid_DeprecatedSeeComment() const;
     [[nodiscard]] std::uint8_t getMaxStackSize() const;
+    [[nodiscard]] bool isDamageableItem() const;
+    [[nodiscard]] bool isDamaged() const;
+    [[nodiscard]] bool isUnbreakable() const;
     [[nodiscard]] std::int16_t getDamageValue() const;
     [[nodiscard]] bool hasDamageValue() const;
     void removeDamageValue();
@@ -102,6 +114,7 @@ public:
     static const std::string TAG_STORE_CAN_PLACE_ON;
     static const std::string TAG_STORE_CAN_DESTROY;
     static const std::string TAG_CHARGED_ITEM;
+    static const ComparisonOptions COMPARISONOPTIONS_RELEVANTUSERDATA;
     static constexpr int ID_MASK = 0xffff;
     static constexpr int ENCHANT_MASK = 0x8000;
     static constexpr int AUX_VALUE_MASK = 0x7fff;

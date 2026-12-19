@@ -66,6 +66,8 @@ public:
     [[nodiscard]] int getHeldItemSlot() const override;
     void setHeldItemSlot(int slot) override;
 
+    [[nodiscard]] int canHold(const ::ItemStack &item) const;
+
 protected:
     [[nodiscard]] ::Container &getHandle() const override;
 

@@ -1398,3 +1398,18 @@ extra = 0
 # 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
 # function prologue
 pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"
+
+[[signatures]]
+name = "_ZNK18ShareableComponent16getCountToPickUpERK5ActorRK9ItemStack"
+relative = false
+extra = 0
+# 1. find bytes "9F CB FF DD" (type hash 0xDDFFCB9F of the 48-byte ShareableComponent); the hit with the full
+#    hash-table probe sits in PickupItemsGoal::tick (vtable _ZTV15PickupItemsGoal, the 0x1711-byte slot)
+# 2. in that function the mob's ShareableComponent lookup keeps the component's address when present; its only call
+#    that receives it as this, with the mob and the ground item stack, before the shareable item lookup is
+#    getCountToPickUp
+# 3. confirm as on Windows: reads the entries of this ShareableComponent, matches the stack with
+#    ItemDescriptor::sameItem and returns the smallest of the stack count, the entry's maxAmount (+0x18), or the
+#    component's mAllItemMaxAmount (+0x24) when none matches, minus the carried count, and the entry's pickupLimit
+#    (+0x1c), the last two only when set
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 48 89 D3 48 89 74 24 ? 49 89 FF 0F B6 42"

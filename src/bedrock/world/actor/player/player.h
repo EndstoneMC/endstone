@@ -174,6 +174,7 @@ public:
     void setBedRespawnPosition(const BlockPos &);
     bool setSpawnBlockRespawnPosition(const BlockPos &, DimensionType);
     bool canSleep() const;
+    [[nodiscard]] bool canStackInOffhand(const ItemStack &item) const;
     void stopGliding();
     [[nodiscard]] const SerializedSkinRef &getSkin() const;
     SerializedSkinRef &getSkin();

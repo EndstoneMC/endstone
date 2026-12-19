@@ -118,6 +118,11 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                                "Get the source actor that has caused knockback to the defender, if exists.")
         .def_property("knockback", &ActorKnockbackEvent::getKnockback, &ActorKnockbackEvent::setKnockback,
                       "Gets or sets the knockback that will be applied to the entity.");
+    bind_event<ActorPickupItemEvent, ActorEvent<Mob>, ICancellable>(
+        m, "ActorPickupItemEvent", "Called when an Actor picks an item up from the ground.")
+        .def_property_readonly("item", &ActorPickupItemEvent::getItem, "Gets the Item picked up by the actor.")
+        .def_property_readonly("remaining", &ActorPickupItemEvent::getRemaining,
+                               "Gets the amount remaining on the ground, if any.");
     bind_event<ActorRemoveEvent, ActorEvent<Actor>>(m, "ActorRemoveEvent", "Called when an Actor is removed.");
     bind_event<ActorSpawnEvent, ActorEvent<Actor>, ICancellable>(m, "ActorSpawnEvent",
                                                                  "Called when an Actor is spawned into a world.");

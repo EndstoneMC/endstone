@@ -175,6 +175,16 @@ bool Player::canSleep() const
     return isAlive();
 }
 
+bool Player::canStackInOffhand(const ItemStack &item) const
+{
+    const auto &offhand = getOffhandSlot();
+    if (!offhand.ItemStackBase::operator bool() ||
+        !offhand.sameItem(item, ItemStackBase::COMPARISONOPTIONS_RELEVANTUSERDATA)) {
+        return false;
+    }
+    return offhand.getCount() < item.getMaxStackSize() && offhand.isStackable(item) && !item.isDamaged();
+}
+
 void Player::stopGliding()
 {
     setStatusFlag(ActorFlags::GLIDING, false);

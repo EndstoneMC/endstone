@@ -278,6 +278,49 @@ bool ItemStackBase::matchesItem(const ItemStackBase &other) const  // NOLINT(*-n
     return true;
 }
 
+bool ItemStackBase::sameItem(const ItemStackBase &other, const ComparisonOptions &options) const
+{
+    if (item_.isNull() || other.item_.get() != item_.get()) {
+        return false;
+    }
+    if (options.compare_aux && aux_value_ != other.aux_value_) {
+        return false;
+    }
+    if (options.compare_relevant_user_data && !item_->hasSameRelevantUserData(*this, other)) {
+        return false;
+    }
+    if (!options.compare_damage) {
+        return true;
+    }
+    return getDamageValue() == other.getDamageValue();
+}
+
+bool ItemStackBase::isStackable() const
+{
+    if (item_.isNull()) {
+        return true;
+    }
+    if (getMaxStackSize() < 2) {
+        return false;
+    }
+    return !isDamageableItem() || !isDamaged();
+}
+
+bool ItemStackBase::isStackable(const ItemStackBase &other) const
+{
+    if (item_.get() != other.item_.get()) {
+        return false;
+    }
+    if (!other.isStackable()) {
+        return false;
+    }
+    if (!other.item_.isNull() && other.item_->isStackedByData() && getAuxValue() != other.getAuxValue()) {
+        return false;
+    }
+    return hasSameUserData(other) && can_destroy_hash_ == other.can_destroy_hash_ &&
+           can_place_on_hash_ == other.can_place_on_hash_ && blocking_tick_.tick_id == other.blocking_tick_.tick_id;
+}
+
 void ItemStackBase::set(const int count)
 {
     auto max_stack_size = -1;
@@ -424,6 +467,21 @@ std::uint8_t ItemStackBase::getMaxStackSize() const
         return -1;
     }
     return item_->getMaxStackSize(getDescriptor());
+}
+
+bool ItemStackBase::isDamageableItem() const
+{
+    return !item_.isNull() && item_->isDamageable() && !isUnbreakable();
+}
+
+bool ItemStackBase::isDamaged() const
+{
+    return isDamageableItem() && getDamageValue() > 0;
+}
+
+bool ItemStackBase::isUnbreakable() const
+{
+    return !item_.isNull() && user_data_ && user_data_->getBoolean(TAG_UNBREAKABLE);
 }
 
 std::int16_t ItemStackBase::getDamageValue() const
@@ -706,3 +764,4 @@ const std::string ItemStackBase::TAG_UNBREAKABLE = "Unbreakable";
 const std::string ItemStackBase::TAG_STORE_CAN_PLACE_ON = "CanPlaceOn";
 const std::string ItemStackBase::TAG_STORE_CAN_DESTROY = "CanDestroy";
 const std::string ItemStackBase::TAG_CHARGED_ITEM = "chargedItem";
+const ItemStackBase::ComparisonOptions ItemStackBase::COMPARISONOPTIONS_RELEVANTUSERDATA = {false, true, false};

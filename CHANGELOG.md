@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added assignment to `ItemStack.item_meta`, which raises `ValueError` when the metadata does not fit the item type, where `set_item_meta()` returns `False`.
 - Added `BlockData::getTranslationKey()` and `BlockData.translation_key`, the key a client uses to show a block's name in its own language, which differs between a block's colours and variants (#336).
 - Added `PlayerRespawnEvent.respawn_reason`, so a plugin can tell a respawn after death from a player returning through the End exit portal (#352).
+- Added `ActorPickupItemEvent`, so a plugin can see and stop a mob or a player picking up an item.
 
 ### Changed
 

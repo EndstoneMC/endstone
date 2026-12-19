@@ -1398,3 +1398,20 @@ extra = 0
 # 4. identity: the same body and caller chain as the Linux entry
 # function prologue
 pattern = "56 57 48 83 EC 38 48 89 D6 48 8D 05 ? ? ? ? 48 89 44 24 28 48 89 54 24 30 48 8B BA A0 00 00 00"
+
+[[signatures]]
+name = "?getCountToPickUp@ShareableComponent@@QEBAHAEBVActor@@AEBVItemStack@@@Z"
+relative = false
+extra = 0
+# 1. find the RTTI name "PickupItemsGoal"; its vtable's tick (the large function that sends
+#    ActorBeforeAcquireItemEvent through EventCoordinatorPimpl<ActorEventListener>::_processEvent) looks up the
+#    mob's 48-byte ShareableComponent (type hash 0xDDFFCB9F), and when the mob has it makes one call before
+#    PickupItemsGoal::_getShareableItem, passing that component as this, the mob and the ground item stack: that call
+#    is getCountToPickUp
+# 2. confirm the body: it reads the entries of this ShareableComponent and finds the first whose descriptor matches
+#    the stack (ItemDescriptor::sameItem), taking that entry's maxAmount (+0x18), or the component's
+#    mAllItemMaxAmount (+0x24) when none matches, and the entry's pickupLimit (+0x1c). Starting from the stack count,
+#    it takes the smaller of that and the max amount minus what the actor already carries
+#    (ContainerComponent::countItemsOfType, or the matching stack in ActorEquipment::getHandContainer), then the
+#    smaller of that and the pickup limit, each only when set; it writes nothing
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 4C 89 C6 48 89 55 ? 48 89 CB 45 0F B6 68"

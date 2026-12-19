@@ -293,6 +293,7 @@ class ServerParticleManager;
 class ServerPlayer;
 struct ServerPlayerBroadcastMoveSystem;
 class ServerPlayerSleepManager;
+struct Shareable;
 struct SnapshotFilenameAndLength;
 struct SoundEventIdentifier;
 class SoundPlayerInterface;
