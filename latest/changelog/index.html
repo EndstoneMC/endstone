@@ -5972,6 +5972,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>BookMeta</code> and <code>WritableBookMeta</code>, so a plugin can read and write a book's pages, title, author and generation.</li>
 <li>Added <code>CrossbowMeta</code>, so a plugin can read, set and clear a crossbow's charged projectile.</li>
 <li>Added <code>PlayerEditBookEvent</code>, called when a player edits or signs a book and quill, so a plugin can change the edit with <code>new_book_meta</code> and <code>is_signing</code> or cancel it (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/486" title="GitHub Issue: squidfunk/mkdocs-material #486">#486</a>).</li>
+<li>Added assignment to <code>ItemStack.item_meta</code>, which raises <code>ValueError</code> when the metadata does not fit the item type, where <code>set_item_meta()</code> returns <code>False</code>.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
