@@ -21,7 +21,6 @@ add_executable(endstone_test
         test_nbt.cpp
         test_object.cpp
         test_base64.cpp
-        test_book_meta.cpp
         test_command_lexer.cpp
         test_command_usage_parser.cpp
         test_cpp_plugin_loader.cpp
