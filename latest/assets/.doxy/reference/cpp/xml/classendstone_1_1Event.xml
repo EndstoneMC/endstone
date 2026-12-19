@@ -263,7 +263,7 @@
         <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="14">
+      <node id="15">
         <label>endstone::ActorDeathEvent</label>
         <link refid="classendstone_1_1ActorDeathEvent"/>
         <childnode refid="10" relation="public-inheritance">
@@ -275,7 +275,7 @@
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="18">
+      <node id="19">
         <label>endstone::ActorEvent&lt; ActorType &gt;</label>
         <link refid="classendstone_1_1ActorEvent"/>
         <childnode refid="1" relation="public-inheritance">
@@ -305,6 +305,12 @@
         <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="14">
+        <label>endstone::ActorPickupItemEvent</label>
+        <link refid="classendstone_1_1ActorPickupItemEvent"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="9">
         <label>endstone::ActorRemoveEvent</label>
         <link refid="classendstone_1_1ActorRemoveEvent"/>
@@ -323,88 +329,88 @@
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="16">
+      <node id="17">
         <label>endstone::ActorToggleGlideEvent</label>
         <link refid="classendstone_1_1ActorToggleGlideEvent"/>
         <childnode refid="10" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="17">
+      <node id="18">
         <label>endstone::ActorToggleSwimEvent</label>
         <link refid="classendstone_1_1ActorToggleSwimEvent"/>
         <childnode refid="10" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>endstone::BlockBreakEvent</label>
         <link refid="classendstone_1_1BlockBreakEvent"/>
-        <childnode refid="20" relation="public-inheritance">
+        <childnode refid="21" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>endstone::BlockCookEvent</label>
         <link refid="classendstone_1_1BlockCookEvent"/>
-        <childnode refid="20" relation="public-inheritance">
+        <childnode refid="21" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="19">
+      <node id="20">
         <label>endstone::BlockEvent</label>
         <link refid="classendstone_1_1BlockEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="23">
+      <node id="24">
         <label>endstone::BlockExplodeEvent</label>
         <link refid="classendstone_1_1BlockExplodeEvent"/>
-        <childnode refid="20" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>endstone::BlockFormEvent</label>
-        <link refid="classendstone_1_1BlockFormEvent"/>
-        <childnode refid="25" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="24">
-        <label>endstone::BlockFromToEvent</label>
-        <link refid="classendstone_1_1BlockFromToEvent"/>
-        <childnode refid="20" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="25">
-        <label>endstone::BlockGrowEvent</label>
-        <link refid="classendstone_1_1BlockGrowEvent"/>
-        <childnode refid="20" relation="public-inheritance">
+        <childnode refid="21" relation="public-inheritance">
         </childnode>
       </node>
       <node id="27">
-        <label>endstone::BlockPistonEvent</label>
-        <link refid="classendstone_1_1BlockPistonEvent"/>
-        <childnode refid="20" relation="public-inheritance">
+        <label>endstone::BlockFormEvent</label>
+        <link refid="classendstone_1_1BlockFormEvent"/>
+        <childnode refid="26" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>endstone::BlockFromToEvent</label>
+        <link refid="classendstone_1_1BlockFromToEvent"/>
+        <childnode refid="21" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>endstone::BlockGrowEvent</label>
+        <link refid="classendstone_1_1BlockGrowEvent"/>
+        <childnode refid="21" relation="public-inheritance">
         </childnode>
       </node>
       <node id="28">
-        <label>endstone::BlockPistonExtendEvent</label>
-        <link refid="classendstone_1_1BlockPistonExtendEvent"/>
-        <childnode refid="27" relation="public-inheritance">
+        <label>endstone::BlockPistonEvent</label>
+        <link refid="classendstone_1_1BlockPistonEvent"/>
+        <childnode refid="21" relation="public-inheritance">
         </childnode>
       </node>
       <node id="29">
-        <label>endstone::BlockPistonRetractEvent</label>
-        <link refid="classendstone_1_1BlockPistonRetractEvent"/>
-        <childnode refid="27" relation="public-inheritance">
+        <label>endstone::BlockPistonExtendEvent</label>
+        <link refid="classendstone_1_1BlockPistonExtendEvent"/>
+        <childnode refid="28" relation="public-inheritance">
         </childnode>
       </node>
       <node id="30">
-        <label>endstone::BlockPlaceEvent</label>
-        <link refid="classendstone_1_1BlockPlaceEvent"/>
-        <childnode refid="20" relation="public-inheritance">
+        <label>endstone::BlockPistonRetractEvent</label>
+        <link refid="classendstone_1_1BlockPistonRetractEvent"/>
+        <childnode refid="28" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="73">
+      <node id="31">
+        <label>endstone::BlockPlaceEvent</label>
+        <link refid="classendstone_1_1BlockPlaceEvent"/>
+        <childnode refid="21" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="74">
         <label>endstone::BroadcastMessageEvent</label>
         <link refid="classendstone_1_1BroadcastMessageEvent"/>
-        <childnode refid="72" relation="public-inheritance">
+        <childnode refid="73" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
@@ -419,353 +425,353 @@
         <childnode refid="10" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="20">
+      <node id="21">
         <label>endstone::Cancellable&lt; BlockEvent &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
-        <childnode refid="19" relation="public-inheritance">
+        <childnode refid="20" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="38">
+      <node id="39">
         <label>endstone::Cancellable&lt; PlayerEvent &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
-        <childnode refid="37" relation="public-inheritance">
+        <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="72">
+      <node id="73">
         <label>endstone::Cancellable&lt; ServerEvent &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
-        <childnode refid="71" relation="public-inheritance">
+        <childnode refid="72" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="85">
+      <node id="86">
         <label>endstone::Cancellable&lt; WeatherEvent &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
-        <childnode refid="84" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="34">
-        <label>endstone::ChunkEvent</label>
-        <link refid="classendstone_1_1ChunkEvent"/>
-        <childnode refid="33" relation="public-inheritance">
+        <childnode refid="85" relation="public-inheritance">
         </childnode>
       </node>
       <node id="35">
-        <label>endstone::ChunkLoadEvent</label>
-        <link refid="classendstone_1_1ChunkLoadEvent"/>
+        <label>endstone::ChunkEvent</label>
+        <link refid="classendstone_1_1ChunkEvent"/>
         <childnode refid="34" relation="public-inheritance">
         </childnode>
       </node>
       <node id="36">
-        <label>endstone::ChunkUnloadEvent</label>
-        <link refid="classendstone_1_1ChunkUnloadEvent"/>
-        <childnode refid="34" relation="public-inheritance">
+        <label>endstone::ChunkLoadEvent</label>
+        <link refid="classendstone_1_1ChunkLoadEvent"/>
+        <childnode refid="35" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="33">
+      <node id="37">
+        <label>endstone::ChunkUnloadEvent</label>
+        <link refid="classendstone_1_1ChunkUnloadEvent"/>
+        <childnode refid="35" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="34">
         <label>endstone::DimensionEvent</label>
         <link refid="classendstone_1_1DimensionEvent"/>
-        <childnode refid="32" relation="public-inheritance">
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="1">
         <label>endstone::Event</label>
         <link refid="classendstone_1_1Event"/>
       </node>
-      <node id="31">
+      <node id="32">
         <label>endstone::LeavesDecayEvent</label>
         <link refid="classendstone_1_1LeavesDecayEvent"/>
-        <childnode refid="20" relation="public-inheritance">
+        <childnode refid="21" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="32">
+      <node id="33">
         <label>endstone::LevelEvent</label>
         <link refid="classendstone_1_1LevelEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="79">
+      <node id="80">
         <label>endstone::MapInitializeEvent</label>
         <link refid="classendstone_1_1MapInitializeEvent"/>
-        <childnode refid="71" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="74">
-        <label>endstone::PacketReceiveEvent</label>
-        <link refid="classendstone_1_1PacketReceiveEvent"/>
         <childnode refid="72" relation="public-inheritance">
         </childnode>
       </node>
       <node id="75">
+        <label>endstone::PacketReceiveEvent</label>
+        <link refid="classendstone_1_1PacketReceiveEvent"/>
+        <childnode refid="73" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="76">
         <label>endstone::PacketSendEvent</label>
         <link refid="classendstone_1_1PacketSendEvent"/>
-        <childnode refid="72" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="39">
-        <label>endstone::PlayerBedEnterEvent</label>
-        <link refid="classendstone_1_1PlayerBedEnterEvent"/>
-        <childnode refid="38" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="60">
-        <label>endstone::PlayerBedLeaveEvent</label>
-        <link refid="classendstone_1_1PlayerBedLeaveEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <childnode refid="73" relation="public-inheritance">
         </childnode>
       </node>
       <node id="40">
-        <label>endstone::PlayerChatEvent</label>
-        <link refid="classendstone_1_1PlayerChatEvent"/>
+        <label>endstone::PlayerBedEnterEvent</label>
+        <link refid="classendstone_1_1PlayerBedEnterEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>endstone::PlayerBedLeaveEvent</label>
+        <link refid="classendstone_1_1PlayerBedLeaveEvent"/>
         <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="41">
-        <label>endstone::PlayerCommandEvent</label>
-        <link refid="classendstone_1_1PlayerCommandEvent"/>
-        <childnode refid="38" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="15">
-        <label>endstone::PlayerDeathEvent</label>
-        <link refid="classendstone_1_1PlayerDeathEvent"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="61">
-        <label>endstone::PlayerDimensionChangeEvent</label>
-        <link refid="classendstone_1_1PlayerDimensionChangeEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerChatEvent</label>
+        <link refid="classendstone_1_1PlayerChatEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="42">
-        <label>endstone::PlayerDropItemEvent</label>
-        <link refid="classendstone_1_1PlayerDropItemEvent"/>
+        <label>endstone::PlayerCommandEvent</label>
+        <link refid="classendstone_1_1PlayerCommandEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>endstone::PlayerDeathEvent</label>
+        <link refid="classendstone_1_1PlayerDeathEvent"/>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>endstone::PlayerDimensionChangeEvent</label>
+        <link refid="classendstone_1_1PlayerDimensionChangeEvent"/>
         <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="43">
-        <label>endstone::PlayerEditBookEvent</label>
-        <link refid="classendstone_1_1PlayerEditBookEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <label>endstone::PlayerDropItemEvent</label>
+        <link refid="classendstone_1_1PlayerDropItemEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="44">
-        <label>endstone::PlayerEmoteEvent</label>
-        <link refid="classendstone_1_1PlayerEmoteEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <label>endstone::PlayerEditBookEvent</label>
+        <link refid="classendstone_1_1PlayerEditBookEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="37">
+      <node id="45">
+        <label>endstone::PlayerEmoteEvent</label>
+        <link refid="classendstone_1_1PlayerEmoteEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="38">
         <label>endstone::PlayerEvent</label>
         <link refid="classendstone_1_1PlayerEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="62">
+      <node id="63">
         <label>endstone::PlayerExpChangeEvent</label>
         <link refid="classendstone_1_1PlayerExpChangeEvent"/>
-        <childnode refid="37" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="45">
-        <label>endstone::PlayerGameModeChangeEvent</label>
-        <link refid="classendstone_1_1PlayerGameModeChangeEvent"/>
         <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="46">
-        <label>endstone::PlayerInteractActorEvent</label>
-        <link refid="classendstone_1_1PlayerInteractActorEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <label>endstone::PlayerGameModeChangeEvent</label>
+        <link refid="classendstone_1_1PlayerGameModeChangeEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="47">
-        <label>endstone::PlayerInteractEvent</label>
-        <link refid="classendstone_1_1PlayerInteractEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <label>endstone::PlayerInteractActorEvent</label>
+        <link refid="classendstone_1_1PlayerInteractActorEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="48">
-        <label>endstone::PlayerItemConsumeEvent</label>
-        <link refid="classendstone_1_1PlayerItemConsumeEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <label>endstone::PlayerInteractEvent</label>
+        <link refid="classendstone_1_1PlayerInteractEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="49">
-        <label>endstone::PlayerItemHeldEvent</label>
-        <link refid="classendstone_1_1PlayerItemHeldEvent"/>
-        <childnode refid="38" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="63">
-        <label>endstone::PlayerJoinEvent</label>
-        <link refid="classendstone_1_1PlayerJoinEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerItemConsumeEvent</label>
+        <link refid="classendstone_1_1PlayerItemConsumeEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="50">
-        <label>endstone::PlayerJumpEvent</label>
-        <link refid="classendstone_1_1PlayerJumpEvent"/>
+        <label>endstone::PlayerItemHeldEvent</label>
+        <link refid="classendstone_1_1PlayerItemHeldEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>endstone::PlayerJoinEvent</label>
+        <link refid="classendstone_1_1PlayerJoinEvent"/>
         <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="51">
-        <label>endstone::PlayerKickEvent</label>
-        <link refid="classendstone_1_1PlayerKickEvent"/>
-        <childnode refid="38" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="64">
-        <label>endstone::PlayerLevelChangeEvent</label>
-        <link refid="classendstone_1_1PlayerLevelChangeEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerJumpEvent</label>
+        <link refid="classendstone_1_1PlayerJumpEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="52">
-        <label>endstone::PlayerLoginEvent</label>
-        <link refid="classendstone_1_1PlayerLoginEvent"/>
+        <label>endstone::PlayerKickEvent</label>
+        <link refid="classendstone_1_1PlayerKickEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>endstone::PlayerLevelChangeEvent</label>
+        <link refid="classendstone_1_1PlayerLevelChangeEvent"/>
         <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="53">
-        <label>endstone::PlayerMoveEvent</label>
-        <link refid="classendstone_1_1PlayerMoveEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <label>endstone::PlayerLoginEvent</label>
+        <link refid="classendstone_1_1PlayerLoginEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="56">
-        <label>endstone::PlayerPickupExperienceEvent</label>
-        <link refid="classendstone_1_1PlayerPickupExperienceEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+      <node id="54">
+        <label>endstone::PlayerMoveEvent</label>
+        <link refid="classendstone_1_1PlayerMoveEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="57">
-        <label>endstone::PlayerPickupItemEvent</label>
-        <link refid="classendstone_1_1PlayerPickupItemEvent"/>
-        <childnode refid="38" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="55">
-        <label>endstone::PlayerPortalEvent</label>
-        <link refid="classendstone_1_1PlayerPortalEvent"/>
-        <childnode refid="54" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="65">
-        <label>endstone::PlayerQuitEvent</label>
-        <link refid="classendstone_1_1PlayerQuitEvent"/>
-        <childnode refid="37" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="66">
-        <label>endstone::PlayerRespawnEvent</label>
-        <link refid="classendstone_1_1PlayerRespawnEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerPickupExperienceEvent</label>
+        <link refid="classendstone_1_1PlayerPickupExperienceEvent"/>
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
       <node id="58">
-        <label>endstone::PlayerShearActorEvent</label>
-        <link refid="classendstone_1_1PlayerShearActorEvent"/>
+        <label>endstone::PlayerPickupItemEvent</label>
+        <link refid="classendstone_1_1PlayerPickupItemEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>endstone::PlayerPortalEvent</label>
+        <link refid="classendstone_1_1PlayerPortalEvent"/>
+        <childnode refid="55" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>endstone::PlayerQuitEvent</label>
+        <link refid="classendstone_1_1PlayerQuitEvent"/>
+        <childnode refid="38" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>endstone::PlayerRespawnEvent</label>
+        <link refid="classendstone_1_1PlayerRespawnEvent"/>
         <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="59">
+        <label>endstone::PlayerShearActorEvent</label>
+        <link refid="classendstone_1_1PlayerShearActorEvent"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="60">
         <label>endstone::PlayerSkinChangeEvent</label>
         <link refid="classendstone_1_1PlayerSkinChangeEvent"/>
-        <childnode refid="38" relation="public-inheritance">
+        <childnode refid="39" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="54">
+      <node id="55">
         <label>endstone::PlayerTeleportEvent</label>
         <link refid="classendstone_1_1PlayerTeleportEvent"/>
-        <childnode refid="53" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="67">
-        <label>endstone::PlayerToggleCrawlEvent</label>
-        <link refid="classendstone_1_1PlayerToggleCrawlEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <childnode refid="54" relation="public-inheritance">
         </childnode>
       </node>
       <node id="68">
-        <label>endstone::PlayerToggleFlightEvent</label>
-        <link refid="classendstone_1_1PlayerToggleFlightEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerToggleCrawlEvent</label>
+        <link refid="classendstone_1_1PlayerToggleCrawlEvent"/>
+        <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="69">
-        <label>endstone::PlayerToggleSneakEvent</label>
-        <link refid="classendstone_1_1PlayerToggleSneakEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerToggleFlightEvent</label>
+        <link refid="classendstone_1_1PlayerToggleFlightEvent"/>
+        <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="70">
-        <label>endstone::PlayerToggleSprintEvent</label>
-        <link refid="classendstone_1_1PlayerToggleSprintEvent"/>
-        <childnode refid="37" relation="public-inheritance">
+        <label>endstone::PlayerToggleSneakEvent</label>
+        <link refid="classendstone_1_1PlayerToggleSneakEvent"/>
+        <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="80">
-        <label>endstone::PluginDisableEvent</label>
-        <link refid="classendstone_1_1PluginDisableEvent"/>
-        <childnode refid="71" relation="public-inheritance">
+      <node id="71">
+        <label>endstone::PlayerToggleSprintEvent</label>
+        <link refid="classendstone_1_1PlayerToggleSprintEvent"/>
+        <childnode refid="38" relation="public-inheritance">
         </childnode>
       </node>
       <node id="81">
-        <label>endstone::PluginEnableEvent</label>
-        <link refid="classendstone_1_1PluginEnableEvent"/>
-        <childnode refid="71" relation="public-inheritance">
+        <label>endstone::PluginDisableEvent</label>
+        <link refid="classendstone_1_1PluginDisableEvent"/>
+        <childnode refid="72" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="76">
-        <label>endstone::ScriptMessageEvent</label>
-        <link refid="classendstone_1_1ScriptMessageEvent"/>
+      <node id="82">
+        <label>endstone::PluginEnableEvent</label>
+        <link refid="classendstone_1_1PluginEnableEvent"/>
         <childnode refid="72" relation="public-inheritance">
         </childnode>
       </node>
       <node id="77">
-        <label>endstone::ServerCommandEvent</label>
-        <link refid="classendstone_1_1ServerCommandEvent"/>
-        <childnode refid="72" relation="public-inheritance">
+        <label>endstone::ScriptMessageEvent</label>
+        <link refid="classendstone_1_1ScriptMessageEvent"/>
+        <childnode refid="73" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="71">
+      <node id="78">
+        <label>endstone::ServerCommandEvent</label>
+        <link refid="classendstone_1_1ServerCommandEvent"/>
+        <childnode refid="73" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="72">
         <label>endstone::ServerEvent</label>
         <link refid="classendstone_1_1ServerEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="78">
+      <node id="79">
         <label>endstone::ServerListPingEvent</label>
         <link refid="classendstone_1_1ServerListPingEvent"/>
-        <childnode refid="72" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="82">
-        <label>endstone::ServerLoadEvent</label>
-        <link refid="classendstone_1_1ServerLoadEvent"/>
-        <childnode refid="71" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="86">
-        <label>endstone::ThunderChangeEvent</label>
-        <link refid="classendstone_1_1ThunderChangeEvent"/>
-        <childnode refid="85" relation="public-inheritance">
+        <childnode refid="73" relation="public-inheritance">
         </childnode>
       </node>
       <node id="83">
+        <label>endstone::ServerLoadEvent</label>
+        <link refid="classendstone_1_1ServerLoadEvent"/>
+        <childnode refid="72" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>endstone::ThunderChangeEvent</label>
+        <link refid="classendstone_1_1ThunderChangeEvent"/>
+        <childnode refid="86" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="84">
         <label>endstone::UnknownCommandEvent</label>
         <link refid="classendstone_1_1UnknownCommandEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="87">
+      <node id="88">
         <label>endstone::WeatherChangeEvent</label>
         <link refid="classendstone_1_1WeatherChangeEvent"/>
-        <childnode refid="85" relation="public-inheritance">
+        <childnode refid="86" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="84">
+      <node id="85">
         <label>endstone::WeatherEvent</label>
         <link refid="classendstone_1_1WeatherEvent"/>
         <childnode refid="1" relation="public-inheritance">

@@ -11,6 +11,7 @@
     <includedby refid="actor__dismount__event_8h" local="yes">include/endstone/event/actor/actor_dismount_event.h</includedby>
     <includedby refid="actor__explode__event_8h" local="yes">include/endstone/event/actor/actor_explode_event.h</includedby>
     <includedby refid="actor__knockback__event_8h" local="yes">include/endstone/event/actor/actor_knockback_event.h</includedby>
+    <includedby refid="actor__pickup__item__event_8h" local="yes">include/endstone/event/actor/actor_pickup_item_event.h</includedby>
     <includedby refid="actor__remove__event_8h" local="yes">include/endstone/event/actor/actor_remove_event.h</includedby>
     <includedby refid="actor__spawn__event_8h" local="yes">include/endstone/event/actor/actor_spawn_event.h</includedby>
     <includedby refid="actor__teleport__event_8h" local="yes">include/endstone/event/actor/actor_teleport_event.h</includedby>
@@ -323,6 +324,8 @@
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
       </node>
       <node id="7">
         <label>include/endstone/event/actor/actor_explode_event.h</label>
@@ -333,22 +336,26 @@
         <link refid="actor__knockback__event_8h_source"/>
       </node>
       <node id="9">
+        <label>include/endstone/event/actor/actor_pickup_item_event.h</label>
+        <link refid="actor__pickup__item__event_8h_source"/>
+      </node>
+      <node id="10">
         <label>include/endstone/event/actor/actor_remove_event.h</label>
         <link refid="actor__remove__event_8h_source"/>
       </node>
-      <node id="10">
+      <node id="11">
         <label>include/endstone/event/actor/actor_spawn_event.h</label>
         <link refid="actor__spawn__event_8h_source"/>
       </node>
-      <node id="11">
+      <node id="12">
         <label>include/endstone/event/actor/actor_teleport_event.h</label>
         <link refid="actor__teleport__event_8h_source"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>include/endstone/event/actor/actor_toggle_glide_event.h</label>
         <link refid="actor__toggle__glide__event_8h_source"/>
       </node>
-      <node id="13">
+      <node id="14">
         <label>include/endstone/event/actor/actor_toggle_swim_event.h</label>
         <link refid="actor__toggle__swim__event_8h_source"/>
       </node>

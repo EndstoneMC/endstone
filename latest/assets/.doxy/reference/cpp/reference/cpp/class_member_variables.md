@@ -174,6 +174,7 @@
 
 ## i
 
+* **item\_** ([**endstone::ActorPickupItemEvent**](classendstone_1_1ActorPickupItemEvent.md), [**endstone::PlayerInteractEvent**](classendstone_1_1PlayerInteractEvent.md), [**endstone::PlayerItemConsumeEvent**](classendstone_1_1PlayerItemConsumeEvent.md), [**endstone::PlayerPickupItemEvent**](classendstone_1_1PlayerPickupItemEvent.md), [**endstone::PlayerShearActorEvent**](classendstone_1_1PlayerShearActorEvent.md))
 * **icon\_** ([**endstone::Button**](classendstone_1_1Button.md), [**endstone::ModalForm**](classendstone_1_1ModalForm.md))
 * **info\_** ([**endstone::ClassInfo**](classendstone_1_1ClassInfo.md))
 * **Italic** ([**endstone::ColorFormat**](structendstone_1_1ColorFormat.md))
@@ -187,7 +188,6 @@
 * **id\_** ([**endstone::Identifier**](classendstone_1_1Identifier.md), [**endstone::Skin**](classendstone_1_1Skin.md))
 * **impl\_** ([**endstone::ItemStack**](classendstone_1_1ItemStack.md))
 * **is\_contextual\_** ([**endstone::MapRenderer**](classendstone_1_1MapRenderer.md))
-* **item\_** ([**endstone::PlayerInteractEvent**](classendstone_1_1PlayerInteractEvent.md), [**endstone::PlayerItemConsumeEvent**](classendstone_1_1PlayerItemConsumeEvent.md), [**endstone::PlayerPickupItemEvent**](classendstone_1_1PlayerPickupItemEvent.md), [**endstone::PlayerShearActorEvent**](classendstone_1_1PlayerShearActorEvent.md))
 * **image\_** ([**endstone::Skin**](classendstone_1_1Skin.md))
 
 
@@ -355,6 +355,7 @@
 ## r
 
 * **raw\_knockback\_** ([**endstone::ActorKnockbackEvent**](classendstone_1_1ActorKnockbackEvent.md))
+* **remaining\_** ([**endstone::ActorPickupItemEvent**](classendstone_1_1ActorPickupItemEvent.md))
 * **reason\_** ([**endstone::BanEntry**](classendstone_1_1BanEntry.md), [**endstone::PlayerKickEvent**](classendstone_1_1PlayerKickEvent.md), [**endstone::PlayerRespawnEvent**](classendstone_1_1PlayerRespawnEvent.md))
 * **result\_** ([**endstone::BlockCookEvent**](classendstone_1_1BlockCookEvent.md))
 * **replaced\_state\_** ([**endstone::BlockPlaceEvent**](classendstone_1_1BlockPlaceEvent.md))

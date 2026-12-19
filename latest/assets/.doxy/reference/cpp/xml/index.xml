@@ -104,6 +104,14 @@
     <member refid="classendstone_1_1ActorKnockbackEvent_1aa141894e58254a8afe5f28d19d7aed02" kind="function"><name>getKnockback</name></member>
     <member refid="classendstone_1_1ActorKnockbackEvent_1a4d0589c39958cc0b744f76ba1d6e7714" kind="function"><name>setKnockback</name></member>
   </compound>
+  <compound refid="classendstone_1_1ActorPickupItemEvent" kind="class"><name>endstone::ActorPickupItemEvent</name>
+    <member refid="classendstone_1_1ActorPickupItemEvent_1aa6e06ab8cd94332ddcec267bed1f7289" kind="variable"><name>item_</name></member>
+    <member refid="classendstone_1_1ActorPickupItemEvent_1ab416f0af5b77ac301754f67be0b84c2e" kind="variable"><name>remaining_</name></member>
+    <member refid="classendstone_1_1ActorPickupItemEvent_1a4a0854ba1827eeb7a97cbe1eff3dd9e6" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1ActorPickupItemEvent_1a746b13ebc9b7bd8136a667a28ce8fc1f" kind="function"><name>ActorPickupItemEvent</name></member>
+    <member refid="classendstone_1_1ActorPickupItemEvent_1a0d3dfe88782d62202c9eb984cea83aa7" kind="function"><name>getItem</name></member>
+    <member refid="classendstone_1_1ActorPickupItemEvent_1a847b089498622cbde00ee7516c725903" kind="function"><name>getRemaining</name></member>
+  </compound>
   <compound refid="classendstone_1_1ActorRemoveEvent" kind="class"><name>endstone::ActorRemoveEvent</name>
     <member refid="classendstone_1_1ActorRemoveEvent_1a853848cbbafca10075888538955a29cb" kind="function"><name>ENDSTONE_EVENT</name></member>
     <member refid="classendstone_1_1ActorRemoveEvent_1a6a5b746c518c92c1b7898f9f5839fc04" kind="function"><name>ActorEvent</name></member>
@@ -2969,6 +2977,8 @@
   <compound refid="actor__explode__event_8h" kind="file"><name>actor_explode_event.h</name>
   </compound>
   <compound refid="actor__knockback__event_8h" kind="file"><name>actor_knockback_event.h</name>
+  </compound>
+  <compound refid="actor__pickup__item__event_8h" kind="file"><name>actor_pickup_item_event.h</name>
   </compound>
   <compound refid="actor__remove__event_8h" kind="file"><name>actor_remove_event.h</name>
   </compound>

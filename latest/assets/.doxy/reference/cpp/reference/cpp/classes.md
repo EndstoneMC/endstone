@@ -22,6 +22,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**ActorKnockbackEvent**](classendstone_1_1ActorKnockbackEvent.md)
 ([**endstone**](namespaceendstone.md))
+* [**ActorPickupItemEvent**](classendstone_1_1ActorPickupItemEvent.md)
+([**endstone**](namespaceendstone.md))
 * [**ActorRemoveEvent**](classendstone_1_1ActorRemoveEvent.md)
 ([**endstone**](namespaceendstone.md))
 * [**ActorSpawnEvent**](classendstone_1_1ActorSpawnEvent.md)
