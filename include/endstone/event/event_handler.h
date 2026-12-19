@@ -75,7 +75,7 @@ public:
      */
     void callEvent(const NotNull<Event> &event) const
     {
-        if (event->isCancellable() && event->cancelled_ && isIgnoreCancelled()) {
+        if (event->isCancellable() && event->isCancelled() && isIgnoreCancelled()) {
             return;
         }
         executor_(event);

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added support for custom Python events: a plugin subclasses `Event`, adds `Cancellable` to let listeners cancel it, and calls it through `PluginManager.call_event`.
 - Added `Player::sendActionBar` and `Player.send_action_bar`, so a plugin can show a player a message above the hotbar.
 - Added `Server.is_primary_thread`, `Logger.log`, `PluginManager.add_permission`, `ItemMeta.has_conflicting_enchant`, `MapCanvas.get_base_pixel_color`, `MapRenderer.is_contextual`, `BlockType.AIR` and `ItemType.AIR` to Python.
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.

@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "event.h"
+
 #include <type_traits>
 #include <utility>
 
@@ -58,7 +60,7 @@ static auto bind_event(py::module_ &m, const char *name, Args &&...args)
     return cls;
 }
 
-void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
+void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &event)
 {
     py::native_enum<EventResult>(m, "EventResult", "enum.Enum")
         .value("DENY", EventResult::Deny)
@@ -66,7 +68,8 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
         .value("ALLOW", EventResult::Allow)
         .finalize();
 
-    event.def_property_readonly("event_name", &Event::getEventName, "Gets a user-friendly identifier for this event.")
+    event.def(py::init<bool>(), py::arg("is_async") = false)
+        .def_property_readonly("event_name", &Event::getEventName, "Gets a user-friendly identifier for this event.")
         .def_property_readonly("is_asynchronous", &Event::isAsynchronous, "Whether the event fires asynchronously.");
 
     bind_event<ICancellable>(m, "Cancellable", "Represents an event that may be cancelled by a plugin or the server.");
