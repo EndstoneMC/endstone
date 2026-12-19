@@ -106,15 +106,25 @@ public:
     void applyToItem(::CompoundTag &tag) const override
     {
         Base::applyToItem(tag);
-        tag.remove(WrittenBookItem::TAG_PAGES);
+        std::unique_ptr<::ListTag> list;
         if (IsWrittenBook || pages_.has_value()) {
-            auto list = std::make_unique<::ListTag>();
-            for (const auto &page : pages_.value_or(std::vector<std::string>{})) {
+            const auto *previous = tag.getList(WrittenBookItem::TAG_PAGES);
+            const auto &pages = pages_.value_or(std::vector<std::string>{});
+            list = std::make_unique<::ListTag>();
+            for (auto i = 0; i < static_cast<int>(pages.size()); ++i) {
+                const auto *previous_page = previous && i < previous->size() ? previous->getCompound(i) : nullptr;
+                if (previous_page && previous_page->getString(WrittenBookItem::TAG_PAGE_TEXT) == pages[i]) {
+                    list->add(previous_page->clone());
+                    continue;
+                }
                 auto page_tag = std::make_unique<::CompoundTag>();
-                page_tag->putString(WrittenBookItem::TAG_PAGE_TEXT, page);
+                page_tag->putString(WrittenBookItem::TAG_PAGE_TEXT, pages[i]);
                 page_tag->putString(WrittenBookItem::TAG_PAGE_PHOTO_NAME, "");
                 list->add(std::move(page_tag));
             }
+        }
+        tag.remove(WrittenBookItem::TAG_PAGES);
+        if (list) {
             tag.put(WrittenBookItem::TAG_PAGES, std::move(list));
         }
     }

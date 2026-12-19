@@ -226,6 +226,29 @@ void init_event(py::module_ &m, py::class_<Event, py::smart_holder> &event)
         m, "PlayerDropItemEvent", "Called when a player drops an item from their inventory")
         .def_property_readonly("item", &PlayerDropItemEvent::getItem, py::return_value_policy::reference_internal,
                                "Gets the ItemStack dropped by the player");
+    bind_event<PlayerEditBookEvent, PlayerEvent, ICancellable>(
+        m, "PlayerEditBookEvent",
+        "Called when a player edits or signs a book and quill item. If the event is cancelled, no changes are made to "
+        "the BookMeta.")
+        .def_property_readonly("previous_book_meta", &PlayerEditBookEvent::getPreviousBookMeta, R"doc(
+    The book meta currently on the book.
+
+    Note:
+        This is a copy of the book meta. You cannot use this object to change the existing book meta.
+)doc")
+        .def_property("new_book_meta", &PlayerEditBookEvent::getNewBookMeta, &PlayerEditBookEvent::setNewBookMeta,
+                      R"doc(
+    Gets or sets the book meta that will actually be added to the book.
+
+    Note:
+        Reading this gives a copy of the proposed new book meta: assign to it to change what will actually be added to
+        the book.
+)doc")
+        .def_property_readonly("slot", &PlayerEditBookEvent::getSlot,
+                               "The inventory slot number for the book item that triggered this event. This is a slot "
+                               "number in the player's inventory, where 0-8 is the hotbar.")
+        .def_property("is_signing", &PlayerEditBookEvent::isSigning, &PlayerEditBookEvent::setSigning,
+                      "Gets or sets whether the book is being signed.");
     bind_event<PlayerEmoteEvent, PlayerEvent, ICancellable>(m, "PlayerEmoteEvent",
                                                             "Called when a player uses and emote")
         .def_property_readonly("emote_id", &PlayerEmoteEvent::getEmoteId, "Gets the emote piece ID")

@@ -24,6 +24,7 @@
 #include "bedrock/entity/components/user_entity_identifier_component.h"
 #include "bedrock/network/net_event_callback.h"
 #include "bedrock/network/network_identifier.h"
+#include "bedrock/network/packet/book_edit_packet.h"
 #include "bedrock/network/packet/boss_event_packet.h"
 #include "bedrock/network/packet/correct_player_move_prediction_packet.h"
 #include "bedrock/network/packet/emote_packet.h"
@@ -36,17 +37,21 @@
 #include "bedrock/server/server_player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
 #include "bedrock/world/actor/provider/actor_offset.h"
+#include "bedrock/world/item/writable_book_item.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/block/block.h"
 #include "endstone/color_format.h"
 #include "endstone/core/boss/boss_bar.h"
 #include "endstone/core/event/event_factory.h"
+#include "endstone/core/inventory/item_factory.h"
+#include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/player.h"
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/core/skin.h"
 #include "endstone/event/actor/actor_toggle_glide_event.h"
 #include "endstone/event/actor/actor_toggle_swim_event.h"
+#include "endstone/event/player/player_edit_book_event.h"
 #include "endstone/event/player/player_emote_event.h"
 #include "endstone/event/player/player_interact_event.h"
 #include "endstone/event/player/player_item_held_event.h"
@@ -57,7 +62,10 @@
 #include "endstone/event/player/player_toggle_flight_event.h"
 #include "endstone/event/player/player_toggle_sneak_event.h"
 #include "endstone/event/player/player_toggle_sprint_event.h"
+#include "endstone/inventory/meta/book_meta.h"
+#include "endstone/inventory/meta/writable_book_meta.h"
 #include "endstone/runtime/hook.h"
+#include "endstone/variant.h"
 
 namespace endstone::core {
 
@@ -111,6 +119,126 @@ void EndstonePacketHandler::handle(MobEquipmentPacket &packet)
         return;
     }
     handle();
+}
+
+template <>
+void EndstonePacketHandler::handle(BookEditPacket &packet)
+{
+    const auto writable_book = ItemTypeId::minecraft("writable_book");
+    const auto written_book = ItemTypeId::minecraft("written_book");
+
+    auto *player = getPlayer();
+    if (player == nullptr) {
+        return;
+    }
+    const auto endstone_player = player->getEndstoneActor<EndstonePlayer>();
+    const auto inventory = endstone_player->getInventory();
+    const auto slot = packet.payload.book_slot;
+    if (slot < 0 || slot >= inventory->getSize()) {
+        handle();
+        return;
+    }
+
+    const auto item = inventory->getItem(slot);
+    if (!item || item->getType().getId() != writable_book || !player->getInventory().getItem(slot).hasUserData()) {
+        handle();
+        return;
+    }
+
+    auto &item_factory = EndstoneItemFactory::instance();
+    const auto meta = item->getItemMeta();
+    if (!meta) {
+        handle();
+        return;
+    }
+    const auto previous_book_meta = item_factory.asMetaFor(meta.value(), written_book).as<BookMeta>();
+    if (!previous_book_meta) {
+        handle();
+        return;
+    }
+
+    auto edited_book = player->getInventory().getItem(slot);
+    const auto page_of = [](const auto &action) {
+        PageContent page;
+        page.text = action.page_text;
+        page.photo_name = action.photo_name;
+        return page;
+    };
+    std::visit(overloaded{
+                   [&](const BookEditAction::ReplacePage &action) {
+                       if (action.page_index >= 0) {
+                           WritableBookItem::replacePage(edited_book, action.page_index, page_of(action));
+                       }
+                   },
+                   [&](const BookEditAction::AddPage &action) {
+                       if (action.page_index >= 0) {
+                           WritableBookItem::addPageAt(edited_book, action.page_index, page_of(action));
+                       }
+                   },
+                   [&](const BookEditAction::DeletePage &action) {
+                       WritableBookItem::deletePage(edited_book, action.page_index);
+                   },
+                   [&](const BookEditAction::SwapPages &action) {
+                       WritableBookItem::swapPages(edited_book, action.page_index, action.swap_with_index);
+                   },
+                   [&](const BookEditAction::Finalize &action) {
+                       WritableBookItem::signBook(edited_book, action.title, std::nullopt, action.author, std::nullopt,
+                                                  action.xuid);
+                   },
+               },
+               packet.payload.operation);
+    const auto edited_book_meta = EndstoneItemStack::getItemMeta(&edited_book);
+    if (!edited_book_meta) {
+        handle();
+        return;
+    }
+    const auto new_book_meta = item_factory.asMetaFor(edited_book_meta.value(), written_book).as<BookMeta>();
+    if (!new_book_meta) {
+        handle();
+        return;
+    }
+    const auto is_signing = std::holds_alternative<BookEditAction::Finalize>(packet.payload.operation);
+
+    const auto e = EndstoneEventFactory::call<PlayerEditBookEvent>(endstone_player, slot, previous_book_meta.value(),
+                                                                   new_book_meta.value(), is_signing);
+    if (e->isCancelled()) {
+        inventory->clear(slot);
+        inventory->setItem(slot, item);
+        return;
+    }
+
+    const auto result_book_meta = e->getNewBookMeta();
+    if (e->isSigning() != is_signing) {
+        auto edited_item = *item;
+        edited_item.setType(e->isSigning() ? written_book : writable_book);
+        const auto converted_meta = item_factory.asMetaFor(result_book_meta, edited_item.getType().getId());
+        if (converted_meta && edited_item.setItemMeta(converted_meta)) {
+            inventory->setItem(slot, std::move(edited_item));
+        }
+        return;
+    }
+
+    const auto meta_changed = !item_factory.equals(result_book_meta, new_book_meta);
+
+    handle();
+
+    if (!meta_changed) {
+        return;
+    }
+    auto edited_item = inventory->getItem(slot);
+    if (!edited_item) {
+        return;
+    }
+    const auto applied_meta = edited_item->getItemMeta().as<WritableBookMeta>();
+    const auto edit_applied = edited_item->getType().getId() == (is_signing ? written_book : writable_book) &&
+                              applied_meta && applied_meta->getPages() == new_book_meta->getPages();
+    if (!edit_applied) {
+        return;
+    }
+    const auto converted_meta = item_factory.asMetaFor(result_book_meta, edited_item->getType().getId());
+    if (converted_meta && edited_item->setItemMeta(converted_meta)) {
+        inventory->setItem(slot, std::move(edited_item));
+    }
 }
 
 template <>
@@ -391,6 +519,11 @@ std::shared_ptr<Packet> MinecraftPackets::createPacket(MinecraftPacketIds id)
     switch (id) {
     case MinecraftPacketIds::PlayerEquipment: {
         using Dispatcher = EndstonePacketHandlerDispatcher<MobEquipmentPacket>;
+        Dispatcher::set(&packet->handler_);
+        break;
+    }
+    case MinecraftPacketIds::BookEdit: {
+        using Dispatcher = EndstonePacketHandlerDispatcher<BookEditPacket>;
         Dispatcher::set(&packet->handler_);
         break;
     }

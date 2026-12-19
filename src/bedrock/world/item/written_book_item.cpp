@@ -14,9 +14,40 @@
 
 #include "bedrock/world/item/written_book_item.h"
 
+#include "bedrock/nbt/list_tag.h"
+#include "bedrock/world/item/item_stack_base.h"
+
 const std::string WrittenBookItem::TAG_TITLE = "title";
 const std::string WrittenBookItem::TAG_AUTHOR = "author";
 const std::string WrittenBookItem::TAG_PAGES = "pages";
 const std::string WrittenBookItem::TAG_PAGE_TEXT = "text";
 const std::string WrittenBookItem::TAG_GENERATION = "generation";
 const std::string WrittenBookItem::TAG_PAGE_PHOTO_NAME = "photoname";
+const std::string WrittenBookItem::TAG_PAGE_FILTERED_TEXT = "filteredText";
+const std::string WrittenBookItem::TAG_PAGE_FILTERED_PHOTO_NAME = "filteredPhotoname";
+
+std::vector<PageContent> WrittenBookItem::getPages(const ItemStackBase &book)
+{
+    std::vector<PageContent> result;
+    if (!book) {
+        return result;
+    }
+    const auto &name = book.getItem()->getFullItemName();
+    if (name != "minecraft:writable_book" && name != "minecraft:written_book") {
+        return result;
+    }
+    const auto *user_data = book.getUserData();
+    if (user_data == nullptr) {
+        return result;
+    }
+    const auto *pages = user_data->getList(TAG_PAGES);
+    if (pages == nullptr) {
+        return result;
+    }
+    for (auto i = 0; i < pages->size(); ++i) {
+        if (const auto *page = pages->getCompound(i)) {
+            result.push_back(PageContent::read(*page));
+        }
+    }
+    return result;
+}
