@@ -21,17 +21,17 @@ namespace endstone::core {
 
 EndstoneBlockToPlace::EndstoneBlockToPlace(const NotNull<EndstoneBlockState> &state) : state_(state) {}
 
-std::string EndstoneBlockToPlace::getType() const
+const BlockType &EndstoneBlockToPlace::getType() const
 {
     return state_->getType();
 }
 
-void EndstoneBlockToPlace::setType(std::string type)
+void EndstoneBlockToPlace::setType(BlockTypeId type)
 {
     state_->setType(std::move(type));
 }
 
-void EndstoneBlockToPlace::setType(std::string type, bool /*apply_physics*/)
+void EndstoneBlockToPlace::setType(BlockTypeId type, bool /*apply_physics*/)
 {
     state_->setType(std::move(type));
 }

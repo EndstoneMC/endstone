@@ -55,13 +55,16 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
              "Creates a new BlockData instance for this block type, with all properties initialized to defaults.")
         .def_static("get", &BlockType::get, py::arg("name"), "Attempts to get the BlockType with the given name.");
 
-    block_data.def_property_readonly("type", &BlockData::getType, "Get the block type represented by this block data.")
+    block_data
+        .def_property_readonly("type", &BlockData::getType, py::return_value_policy::reference,
+                               "Get the block type represented by this block data.")
         .def_property_readonly("block_states", &BlockData::getBlockStates, "Gets the block states for this block.")
         .def_property_readonly("runtime_id", &BlockData::getRuntimeId, "Gets the runtime id for this block.")
         .def("__str__", [](const BlockData &self) { return std::format("{}", self); });
 
     block_state.def_property_readonly("block", &BlockState::getBlock, "Gets the block represented by this block state.")
-        .def_property("type", &BlockState::getType, &BlockState::setType, "Gets or sets the type of this block state.")
+        .def_property("type", &BlockState::getType, &BlockState::setType, py::return_value_policy::reference,
+                      "Gets or sets the type of this block state.")
         .def_property("data", &BlockState::getData, &BlockState::setData, "Gets or sets the data for this block state.")
         .def_property_readonly("dimension", &BlockState::getDimension,
                                "Gets the dimension which contains the block represented by this block state.")
@@ -73,8 +76,10 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
              py::arg("apply_physics") = true, "Attempts to update the block represented by this state.")
         .def("__str__", [](const BlockState &self) { return std::format("{}", self); });
 
-    block.def_property_readonly("type", &Block::getType, "Gets or sets the type of the block.")
-        .def("set_type", py::overload_cast<std::string, bool>(&Block::setType), py::arg("type"),
+    block
+        .def_property_readonly("type", &Block::getType, py::return_value_policy::reference,
+                               "Gets or sets the type of the block.")
+        .def("set_type", py::overload_cast<BlockTypeId, bool>(&Block::setType), py::arg("type"),
              py::arg("apply_physics") = true, "Sets the type of this block")
         .def_property_readonly("data", &Block::getData, "Gets the complete data for this block")
         .def("set_data", py::overload_cast<const NotNull<BlockData> &, bool>(&Block::setData), py::arg("data"),

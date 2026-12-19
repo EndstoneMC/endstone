@@ -17,6 +17,7 @@
 #include "bedrock/world/level/block_pos.h"
 #include "bedrock/world/level/block_source.h"
 #include "endstone/block/block.h"
+#include "endstone/block/block_type.h"
 #include "endstone/util/result.h"
 
 namespace endstone::core {
@@ -25,9 +26,9 @@ class EndstoneDimension;
 class EndstoneBlock : public Block {
 public:
     EndstoneBlock(BlockSource &block_source, BlockPos block_pos);
-    [[nodiscard]] std::string getType() const override;
-    void setType(std::string type) override;
-    void setType(std::string type, bool apply_physics) override;
+    [[nodiscard]] const BlockType &getType() const override;
+    void setType(BlockTypeId type) override;
+    void setType(BlockTypeId type, bool apply_physics) override;
     [[nodiscard]] NotNull<BlockData> getData() const override;
     void setData(const NotNull<BlockData> &data) override;
     void setData(const NotNull<BlockData> &data, bool apply_physics) override;

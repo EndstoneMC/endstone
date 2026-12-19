@@ -48,14 +48,14 @@ public:
      *
      * @return block type
      */
-    [[nodiscard]] virtual std::string getType() const = 0;
+    [[nodiscard]] virtual const BlockType &getType() const = 0;
 
     /**
      * @brief Sets the type of this block state.
      *
      * @param type Block type to change this block state to
      */
-    virtual void setType(std::string type) = 0;
+    virtual void setType(Identifier<BlockType> type) = 0;
 
     /**
      * @brief Gets the data for this block state.

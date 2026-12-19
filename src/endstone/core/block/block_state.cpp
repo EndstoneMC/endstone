@@ -40,16 +40,16 @@ NotNull<Block> EndstoneBlockState::getBlock() const
     return EndstoneBlock::at(getBlockSource(), block_pos_);
 }
 
-std::string EndstoneBlockState::getType() const
+const BlockType &EndstoneBlockState::getType() const
 {
-    return std::string(block_->getName().getStringView());
+    return *BlockType::get(block_->getName().getStringView());
 }
 
-void EndstoneBlockState::setType(std::string type)
+void EndstoneBlockState::setType(BlockTypeId type)
 {
     if (getType() != type) {
         using ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor;
-        const auto block_descriptor = createBlockDescriptor(type, std::nullopt);
+        const auto block_descriptor = createBlockDescriptor(std::string(type), std::nullopt);
         auto *block = const_cast<::Block *>(block_descriptor.tryGetBlockNoLogging());
         Preconditions::checkArgument(block != nullptr, "BlockState::setType failed: unknown block type {}.", type);
         block_ = block;

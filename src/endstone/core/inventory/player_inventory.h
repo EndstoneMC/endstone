@@ -18,6 +18,7 @@
 
 #include "bedrock/world/actor/player/player.h"
 #include "endstone/core/inventory/inventory.h"
+#include "endstone/inventory/item_type.h"
 #include "endstone/inventory/player_inventory.h"
 
 namespace endstone::core {
@@ -34,18 +35,18 @@ public:
     std::unordered_map<int, ItemStack> removeItem(std::vector<ItemStack> items) override;
     [[nodiscard]] std::vector<std::optional<ItemStack>> getContents() const override;
     void setContents(std::vector<std::optional<ItemStack>> items) override;
-    [[nodiscard]] bool contains(const std::string &type) const override;
+    [[nodiscard]] bool contains(ItemTypeId type) const override;
     [[nodiscard]] bool contains(const ItemStack &item) const override;
     [[nodiscard]] bool contains(const ItemStack &item, int amount) const override;
-    [[nodiscard]] bool containsAtLeast(const std::string &type, int amount) const override;
+    [[nodiscard]] bool containsAtLeast(ItemTypeId type, int amount) const override;
     [[nodiscard]] bool containsAtLeast(const ItemStack &item, int amount) const override;
-    [[nodiscard]] std::unordered_map<int, ItemStack> all(const std::string &type) const override;
+    [[nodiscard]] std::unordered_map<int, ItemStack> all(ItemTypeId type) const override;
     [[nodiscard]] std::unordered_map<int, ItemStack> all(const ItemStack &item) const override;
-    [[nodiscard]] int first(const std::string &type) const override;
+    [[nodiscard]] int first(ItemTypeId type) const override;
     [[nodiscard]] int first(const ItemStack &item) const override;
     [[nodiscard]] int firstEmpty() const override;
     [[nodiscard]] bool isEmpty() const override;
-    void remove(const std::string &type) override;
+    void remove(ItemTypeId type) override;
     void remove(const ItemStack &item) override;
     void clear(int index) override;
     void clear() override;

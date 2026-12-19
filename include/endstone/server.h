@@ -29,6 +29,7 @@
 #include "endstone/block/block_data.h"
 #include "endstone/boss/boss_bar.h"
 #include "endstone/check.h"
+#include "endstone/identifier.h"
 #include "endstone/lang/language.h"
 #include "endstone/level/level.h"
 #include "endstone/logger.h"
@@ -42,6 +43,7 @@
 
 namespace endstone {
 
+class BlockType;
 class ConsoleCommandSender;
 class Enchantment;
 class ItemFactory;
@@ -358,7 +360,7 @@ public:
      * @param type the block type
      * @return new data instance
      */
-    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(Identifier<BlockType> type) const = 0;
 
     /**
      * @brief Creates a new BlockData instance for the specified block type, with all properties initialized to
@@ -368,7 +370,8 @@ public:
      * @param block_states block states, for example `{"old_leaf_type":"birch", "persistent_bit":true}`
      * @return new data instance
      */
-    [[nodiscard]] virtual NotNull<BlockData> createBlockData(std::string type, BlockStates block_states) const = 0;
+    [[nodiscard]] virtual NotNull<BlockData> createBlockData(Identifier<BlockType> type,
+                                                             BlockStates block_states) const = 0;
 
     /**
      * Gets the player ban list.

@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `CrossbowMeta` holds one charged projectile, read and set with `getChargedProjectile()` and `setChargedProjectile()` in place of the list methods.
 - **BREAKING**: `PlayerChatEvent.recipients` is a live set instead of a list copy, and `BroadcastMessageEvent.recipients` is live too, so adding or removing a player changes who receives the message.
 - **BREAKING**: `BlockType.id`, `ItemType.id`, `Enchantment.id`, `AttributeInstance.type` and the constants of `Attribute`, `EffectType`, `Enchantment` and `PotionType` return an `Identifier` instead of a `str`; it compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed.
+- **BREAKING**: `Block`, `BlockState` and `BlockData` return their `BlockType` from `getType()` and `.type` instead of a string; it compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed.
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
 
 ### Deprecated

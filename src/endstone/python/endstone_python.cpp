@@ -399,7 +399,7 @@ void init_server(py::class_<Server> &server)
             "Creates a boss bar instance to display to players. The progress defaults to 1.0.")
         .def(
             "create_block_data",
-            [](const Server &self, std::string type, const std::optional<BlockStates> &block_states) {
+            [](const Server &self, BlockTypeId type, const std::optional<BlockStates> &block_states) {
                 return self.createBlockData(std::move(type), block_states.value_or(BlockStates{}));
             },
             py::arg("type"), py::arg("block_states") = std::nullopt,

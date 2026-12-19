@@ -229,13 +229,13 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
              "Checks if the inventory contains any ItemStacks with the given ItemStack.\n"
              "This will only return true if both the type and the amount of the stack match.",
              py::arg("item"))
-        .def("contains", py::overload_cast<const std::string &>(&Inventory::contains, py::const_),
+        .def("contains", py::overload_cast<ItemTypeId>(&Inventory::contains, py::const_),
              "Checks if the inventory contains any ItemStacks with the given ItemType.", py::arg("type"))
         .def("contains_at_least", py::overload_cast<const ItemStack &, int>(&Inventory::containsAtLeast, py::const_),
              "Checks if the inventory contains ItemStacks matching the given ItemStack whose amounts sum to at least "
              "the minimum amount specified.",
              py::arg("item"), py::arg("amount"))
-        .def("contains_at_least", py::overload_cast<const std::string &, int>(&Inventory::containsAtLeast, py::const_),
+        .def("contains_at_least", py::overload_cast<ItemTypeId, int>(&Inventory::containsAtLeast, py::const_),
              "Checks if the inventory contains any ItemStacks with the given ItemType, adding to at least the minimum "
              "amount specified.",
              py::arg("type"), py::arg("amount"))
@@ -244,7 +244,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
              "This will only match slots if both the type and the amount of the stack match\n"
              "The returned map contains entries where, the key is the slot index, and the value is the "
              "ItemStack in that slot. If no matching ItemStack is found, an empty dict is returned.")
-        .def("all", py::overload_cast<const std::string &>(&Inventory::all, py::const_), py::arg("type"),
+        .def("all", py::overload_cast<ItemTypeId>(&Inventory::all, py::const_), py::arg("type"),
              "Finds all slots in the inventory containing any ItemStacks with the given ItemType.\n"
              "The returned map contains entries where, the key is the slot index, and the value is the "
              "ItemStack in that slot. If no matching ItemStack is found, an empty dict is returned.")
@@ -253,7 +253,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
              "This will only match slots if both the type and the amount of the stack match\n"
              "The returned map contains entries where, the key is the slot index, and the value is the "
              "ItemStack in that slot. If no matching ItemStack is found, an empty dict is returned.")
-        .def("first", py::overload_cast<const std::string &>(&Inventory::first, py::const_), py::arg("type"),
+        .def("first", py::overload_cast<ItemTypeId>(&Inventory::first, py::const_), py::arg("type"),
              "Finds the first slot in the inventory containing an ItemStack with the given ItemType.\n"
              "The returned map contains entries where, the key is the slot index, and the value is the "
              "ItemStack in that slot. If no matching ItemStack is found, an empty dict is returned.")
@@ -264,7 +264,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         .def("remove", py::overload_cast<const ItemStack &>(&Inventory::remove), py::arg("item"),
              "Removes all stacks in the inventory matching the given stack.\n"
              "This will only match a slot if both the type and the amount of the stack match")
-        .def("remove", py::overload_cast<const std::string &>(&Inventory::remove), py::arg("type"),
+        .def("remove", py::overload_cast<ItemTypeId>(&Inventory::remove), py::arg("type"),
              "Removes all stacks in the inventory matching the given ItemType.")
         .def("clear", py::overload_cast<int>(&Inventory::clear), py::arg("index"),
              "Clears out a particular slot in the index.")
@@ -293,7 +293,7 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
             "Iterates over every slot of the inventory. Empty slots are `None`.")
         .def("__contains__", py::overload_cast<const ItemStack &>(&Inventory::contains, py::const_),
              "Checks if the inventory contains any ItemStacks with the given ItemStack.", py::arg("item"))
-        .def("__contains__", py::overload_cast<const std::string &>(&Inventory::contains, py::const_),
+        .def("__contains__", py::overload_cast<ItemTypeId>(&Inventory::contains, py::const_),
              "Checks if the inventory contains any ItemStacks with the given ItemType.", py::arg("type"));
 
     py::class_<PlayerInventory, Inventory, py::smart_holder>(

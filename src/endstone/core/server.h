@@ -31,6 +31,7 @@
 #include "bedrock/resources/resource_pack_repository_interface.h"
 #include "bedrock/server/server_text_settings.h"
 #include "bedrock/shared_constants.h"
+#include "endstone/block/block_type.h"
 #include "endstone/core/command/command_map.h"
 #include "endstone/core/crash_handler.h"
 #include "endstone/core/entity/activation_range.h"
@@ -134,8 +135,8 @@ public:
     [[nodiscard]] NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style) const override;
     [[nodiscard]] NotNull<BossBar> createBossBar(std::string title, BarColor color, BarStyle style,
                                                  std::vector<BarFlag> flags) const override;
-    [[nodiscard]] NotNull<BlockData> createBlockData(std::string type) const override;
-    [[nodiscard]] NotNull<BlockData> createBlockData(std::string type, BlockStates block_states) const override;
+    [[nodiscard]] NotNull<BlockData> createBlockData(BlockTypeId type) const override;
+    [[nodiscard]] NotNull<BlockData> createBlockData(BlockTypeId type, BlockStates block_states) const override;
     [[nodiscard]] PlayerBanList &getBanList() const override;
     [[nodiscard]] IpBanList &getIpBanList() const override;
     [[nodiscard]] ServiceManager &getServiceManager() const override;

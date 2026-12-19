@@ -76,7 +76,7 @@ void EndstonePlayerInventory::setContents(std::vector<std::optional<ItemStack>> 
     return EndstoneInventory::setContents(std::move(items));
 }
 
-bool EndstonePlayerInventory::contains(const std::string &type) const
+bool EndstonePlayerInventory::contains(ItemTypeId type) const
 {
     return EndstoneInventory::contains(type);
 }
@@ -91,7 +91,7 @@ bool EndstonePlayerInventory::contains(const ItemStack &item, int amount) const
     return EndstoneInventory::contains(item, amount);
 }
 
-bool EndstonePlayerInventory::containsAtLeast(const std::string &type, int amount) const
+bool EndstonePlayerInventory::containsAtLeast(ItemTypeId type, int amount) const
 {
     return EndstoneInventory::containsAtLeast(type, amount);
 }
@@ -101,7 +101,7 @@ bool EndstonePlayerInventory::containsAtLeast(const ItemStack &item, int amount)
     return EndstoneInventory::containsAtLeast(item, amount);
 }
 
-std::unordered_map<int, ItemStack> EndstonePlayerInventory::all(const std::string &type) const
+std::unordered_map<int, ItemStack> EndstonePlayerInventory::all(ItemTypeId type) const
 {
     return EndstoneInventory::all(type);
 }
@@ -111,7 +111,7 @@ std::unordered_map<int, ItemStack> EndstonePlayerInventory::all(const ItemStack 
     return EndstoneInventory::all(item);
 }
 
-int EndstonePlayerInventory::first(const std::string &type) const
+int EndstonePlayerInventory::first(ItemTypeId type) const
 {
     return EndstoneInventory::first(type);
 }
@@ -126,7 +126,7 @@ int EndstonePlayerInventory::firstEmpty() const
     return EndstoneInventory::firstEmpty();
 }
 
-void EndstonePlayerInventory::remove(const std::string &type)
+void EndstonePlayerInventory::remove(ItemTypeId type)
 {
     return EndstoneInventory::remove(type);
 }

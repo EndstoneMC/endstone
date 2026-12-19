@@ -26,8 +26,8 @@ public:
     explicit EndstoneBlockState(const EndstoneBlock &block);
     explicit EndstoneBlockState(const NotNull<Dimension> &dimension, BlockPos block_pos, const ::Block &block);
     [[nodiscard]] NotNull<Block> getBlock() const override;
-    [[nodiscard]] std::string getType() const override;
-    void setType(std::string type) override;
+    [[nodiscard]] const BlockType &getType() const override;
+    void setType(BlockTypeId type) override;
     [[nodiscard]] NotNull<BlockData> getData() const override;
     void setData(const NotNull<BlockData> &data) override;
     [[nodiscard]] NotNull<Dimension> getDimension() const override;

@@ -66,9 +66,10 @@ public:
     MOCK_METHOD(endstone::NotNull<endstone::BossBar>, createBossBar,
                 (std::string, endstone::BarColor, endstone::BarStyle, std::vector<endstone::BarFlag>),
                 (const, override));
-    MOCK_METHOD(endstone::NotNull<endstone::BlockData>, createBlockData, (std::string), (const, override));
-    MOCK_METHOD(endstone::NotNull<endstone::BlockData>, createBlockData, (std::string, endstone::BlockStates),
+    MOCK_METHOD(endstone::NotNull<endstone::BlockData>, createBlockData, (endstone::Identifier<endstone::BlockType>),
                 (const, override));
+    MOCK_METHOD(endstone::NotNull<endstone::BlockData>, createBlockData,
+                (endstone::Identifier<endstone::BlockType>, endstone::BlockStates), (const, override));
     MOCK_METHOD(endstone::PlayerBanList &, getBanList, (), (const, override));
     MOCK_METHOD(endstone::IpBanList &, getIpBanList, (), (const, override));
 };

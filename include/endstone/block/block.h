@@ -20,6 +20,7 @@
 
 #include "endstone/block/block_data.h"
 #include "endstone/block/block_face.h"
+#include "endstone/identifier.h"
 #include "endstone/level/location.h"
 #include "endstone/util/pointers.h"
 #include "endstone/util/result.h"
@@ -27,6 +28,8 @@
 namespace endstone {
 
 class BlockState;
+
+class BlockType;
 
 class Dimension;
 
@@ -43,18 +46,16 @@ public:
     /**
      * @brief Get the type of the block.
      *
-     * This method returns the type of the block as a string, for example, minecraft:acacia_stairs.
-     *
      * @return The type of the block.
      */
-    [[nodiscard]] virtual std::string getType() const = 0;
+    [[nodiscard]] virtual const BlockType &getType() const = 0;
 
     /**
      * @brief Sets the type of this block
      *
      * @param type Material to change this block to
      */
-    virtual void setType(std::string type) = 0;
+    virtual void setType(Identifier<BlockType> type) = 0;
 
     /**
      * @brief Sets the type of this block
@@ -62,7 +63,7 @@ public:
      * @param type Material to change this block to
      * @param apply_physics False to cancel physics on the changed block.
      */
-    virtual void setType(std::string type, bool apply_physics) = 0;
+    virtual void setType(Identifier<BlockType> type, bool apply_physics) = 0;
 
     /**
      * @brief Gets the complete block data for this block

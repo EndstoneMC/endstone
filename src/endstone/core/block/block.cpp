@@ -29,20 +29,20 @@ EndstoneBlock::EndstoneBlock(BlockSource &block_source, BlockPos block_pos)
 {
 }
 
-std::string EndstoneBlock::getType() const
+const BlockType &EndstoneBlock::getType() const
 {
-    return std::string(getBlockSource().getBlock(block_pos_).getName().getStringView());
+    return *BlockType::get(getBlockSource().getBlock(block_pos_).getName().getStringView());
 }
 
-void EndstoneBlock::setType(std::string type)
+void EndstoneBlock::setType(BlockTypeId type)
 {
-    return setType(type, true);
+    return setType(std::move(type), true);
 }
 
-void EndstoneBlock::setType(std::string type, bool apply_physics)
+void EndstoneBlock::setType(BlockTypeId type, bool apply_physics)
 {
     const auto &server = EndstoneServer::getInstance();
-    return setData(server.createBlockData(type), apply_physics);
+    return setData(server.createBlockData(std::move(type)), apply_physics);
 }
 
 NotNull<BlockData> EndstoneBlock::getData() const
@@ -59,11 +59,11 @@ void EndstoneBlock::setData(const NotNull<BlockData> &data, bool apply_physics)
 {
     const ::Block &block = data.cast<EndstoneBlockData>()->getHandle();
     if (apply_physics) {
-        getBlockSource().setBlock(block_pos_, block, BlockType::UPDATE_NEIGHBORS | BlockType::UPDATE_CLIENTS, nullptr,
-                                  nullptr);
+        getBlockSource().setBlock(block_pos_, block, ::BlockType::UPDATE_NEIGHBORS | ::BlockType::UPDATE_CLIENTS,
+                                  nullptr, nullptr);
     }
     else {
-        getBlockSource().setBlock(block_pos_, block, BlockType::UPDATE_CLIENTS, nullptr, nullptr);  // NETWORK
+        getBlockSource().setBlock(block_pos_, block, ::BlockType::UPDATE_CLIENTS, nullptr, nullptr);  // NETWORK
     }
 }
 

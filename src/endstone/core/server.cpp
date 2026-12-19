@@ -919,12 +919,12 @@ NotNull<BossBar> EndstoneServer::createBossBar(std::string title, BarColor color
     return EndstoneBossBar::create(std::move(title), color, style, flags);
 }
 
-NotNull<BlockData> EndstoneServer::createBlockData(std::string type) const
+NotNull<BlockData> EndstoneServer::createBlockData(BlockTypeId type) const
 {
-    return createBlockData(type, {});
+    return createBlockData(std::move(type), {});
 }
 
-NotNull<BlockData> EndstoneServer::createBlockData(std::string type, BlockStates block_states) const
+NotNull<BlockData> EndstoneServer::createBlockData(BlockTypeId type, BlockStates block_states) const
 {
     std::unordered_map<std::string, std::variant<int, std::string, bool>> states;
     for (const auto &state : block_states) {
@@ -933,7 +933,8 @@ NotNull<BlockData> EndstoneServer::createBlockData(std::string type, BlockStates
                    }},
                    state.second);
     }
-    const auto block_descriptor = ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(type, states);
+    const auto block_descriptor =
+        ScriptModuleMinecraft::ScriptBlockUtils::createBlockDescriptor(std::string(type), states);
     const auto *block = block_descriptor.tryGetBlockNoLogging();
     Preconditions::checkArgument(block != nullptr, "Block type {} cannot be found in the registry.", type);
     return std::make_shared<EndstoneBlockData>(const_cast<::Block &>(*block));

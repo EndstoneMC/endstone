@@ -23,9 +23,9 @@ class EndstoneBlockToPlace : public Block {
 public:
     explicit EndstoneBlockToPlace(const NotNull<EndstoneBlockState> &state);
 
-    [[nodiscard]] std::string getType() const override;
-    void setType(std::string type) override;
-    void setType(std::string type, bool apply_physics) override;
+    [[nodiscard]] const BlockType &getType() const override;
+    void setType(BlockTypeId type) override;
+    void setType(BlockTypeId type, bool apply_physics) override;
     [[nodiscard]] NotNull<BlockData> getData() const override;
     void setData(const NotNull<BlockData> &data) override;
     void setData(const NotNull<BlockData> &data, bool apply_physics) override;
