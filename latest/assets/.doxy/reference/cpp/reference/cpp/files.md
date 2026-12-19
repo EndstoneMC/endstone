@@ -119,6 +119,7 @@ Here is a list of all files with brief descriptions:
                 * **file** [**player\_portal\_event.h**](player__portal__event_8h.md)     
                 * **file** [**player\_quit\_event.h**](player__quit__event_8h.md)     
                 * **file** [**player\_respawn\_event.h**](player__respawn__event_8h.md)     
+                * **file** [**player\_shear\_actor\_event.h**](player__shear__actor__event_8h.md)     
                 * **file** [**player\_skin\_change\_event.h**](player__skin__change__event_8h.md)     
                 * **file** [**player\_teleport\_event.h**](player__teleport__event_8h.md)     
                 * **file** [**player\_toggle\_crawl\_event.h**](player__toggle__crawl__event_8h.md)     
