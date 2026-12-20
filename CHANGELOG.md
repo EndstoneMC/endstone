@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `PlayerPickupArrowEvent`, so a plugin can see and stop a player picking up an arrow or a trident.
 - Added `ActorDismountEvent`, so a plugin can see and stop an actor dismounting.
 - Added `ActorChangeBlockEvent`, so a plugin can see and stop an actor changing a block.
 - Added `PlayerShearActorEvent`, triggered when a player shears an actor and cancellable to keep the actor from being sheared.

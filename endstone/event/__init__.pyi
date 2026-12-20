@@ -77,6 +77,7 @@ __all__ = [
     "PlayerLevelChangeEvent",
     "PlayerLoginEvent",
     "PlayerMoveEvent",
+    "PlayerPickupArrowEvent",
     "PlayerPickupExperienceEvent",
     "PlayerPickupItemEvent",
     "PlayerPortalEvent",
@@ -1622,6 +1623,33 @@ class PlayerPortalEvent(PlayerTeleportEvent):
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
         """
+
+class PlayerPickupArrowEvent(PlayerEvent, Cancellable):
+    """Called when a player picks up an arrow from the ground."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def arrow(self) -> Actor:
+        """Gets the arrow being picked up by the player."""
 
 class PlayerPickupExperienceEvent(PlayerEvent, Cancellable):
     """

@@ -414,6 +414,10 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
 
     For an end portal, `to_location` will initially be the exact destination.
 )doc");
+    bind_event<PlayerPickupArrowEvent, PlayerEvent, ICancellable>(
+        m, "PlayerPickupArrowEvent", "Called when a player picks up an arrow from the ground.")
+        .def_property_readonly("arrow", &PlayerPickupArrowEvent::getArrow,
+                               "Gets the arrow being picked up by the player.");
     bind_event<PlayerPickupExperienceEvent, PlayerEvent, ICancellable>(m, "PlayerPickupExperienceEvent", R"doc(
     Called when a player is attempting to pick up an experience orb.
 

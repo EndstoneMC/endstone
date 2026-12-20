@@ -19,11 +19,13 @@
 #include "bedrock/world/actor/actor_data_ids.h"
 #include "bedrock/world/actor/item/experience_orb.h"
 #include "bedrock/world/actor/item/item_actor.h"
+#include "bedrock/world/actor/projectile/thrown_trident.h"
 #include "bedrock/world/level/block/bed_block.h"
 #include "endstone/core/actor/item.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_stack.h"
+#include "endstone/core/inventory/player_inventory.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/event/player/player_bed_enter_event.h"
@@ -31,6 +33,7 @@
 #include "endstone/event/player/player_drop_item_event.h"
 #include "endstone/event/player/player_exp_change_event.h"
 #include "endstone/event/player/player_item_consume_event.h"
+#include "endstone/event/player/player_pickup_arrow_event.h"
 #include "endstone/event/player/player_pickup_item_event.h"
 #include "endstone/event/player/player_teleport_event.h"
 #include "endstone/runtime/hook.h"
@@ -120,6 +123,30 @@ bool Player::take(Actor &actor, int unknown, int favored_slot)
         const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
         const auto item = actor.getEndstoneActor<endstone::core::EndstoneItem>();
         auto e = EndstoneEventFactory::call<endstone::PlayerPickupItemEvent>(player, item);
+        if (e->isCancelled()) {
+            return false;
+        }
+    }
+    else if (actor.hasType(ActorType::AbstractArrow)) {
+        if (!endstone::core::EndstoneServer::getInstance()
+                 .getEndstonePluginManager()
+                 .isEventRegistered<endstone::PlayerPickupArrowEvent>()) {
+            return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::take, this, actor, unknown, favored_slot);
+        }
+        ItemStack stack;
+        if (actor.hasType(ActorType::Trident)) {
+            const auto &trident = static_cast<ThrownTrident &>(actor).trident;
+            stack = trident.isNull() ? ItemStack("minecraft:trident") : trident;
+        }
+        else {
+            const auto aux = actor.entity_data.getInt8(static_cast<SynchedActorData::ID>(ActorDataIDs::CUSTOM_DISPLAY));
+            stack = ItemStack("minecraft:arrow", 1, aux);
+        }
+        if (!isCreative() && endstone::core::EndstonePlayerInventory(*this).canHold(stack) <= 0) {
+            return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::take, this, actor, unknown, favored_slot);
+        }
+        const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
+        auto e = EndstoneEventFactory::call<endstone::PlayerPickupArrowEvent>(player, actor.getEndstoneActor());
         if (e->isCancelled()) {
             return false;
         }
