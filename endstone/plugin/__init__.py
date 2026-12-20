@@ -84,11 +84,17 @@ class Plugin(_Plugin):
             event_cls = params[0].annotation
             priority = getattr(func, "_priority")
             ignore_cancelled = getattr(func, "_ignore_cancelled")
+            executor = func
             if event_cls.__module__.startswith("endstone."):
                 event_name = event_cls.__name__
             else:
                 event_name = f"{event_cls.__module__}.{event_cls.__qualname__}"
-            self.server.plugin_manager.register_event(event_name, func, priority, self, ignore_cancelled)
+
+                def executor(event, func=func, event_cls=event_cls):
+                    if type(event) is event_cls:
+                        func(event)
+
+            self.server.plugin_manager.register_event(event_name, executor, priority, self, ignore_cancelled)
 
     @property
     def config(self) -> dict:
