@@ -709,6 +709,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1PlayerPickupArrowEvent/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1PlayerPickupExperienceEvent/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -1954,6 +1958,14 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/player__move__event_8h_source/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/player__pickup__arrow__event_8h/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/player__pickup__arrow__event_8h_source/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

@@ -1977,6 +1977,12 @@
     <member refid="classendstone_1_1PlayerMoveEvent_1a4b864f9dd1062d0f2ab64af81b20513e" kind="function"><name>getTo</name></member>
     <member refid="classendstone_1_1PlayerMoveEvent_1a98f462d71a7ea0f3f0fc42203fb91a2d" kind="function"><name>setTo</name></member>
   </compound>
+  <compound refid="classendstone_1_1PlayerPickupArrowEvent" kind="class"><name>endstone::PlayerPickupArrowEvent</name>
+    <member refid="classendstone_1_1PlayerPickupArrowEvent_1ae064a1102fac4f0efa0d258b551e4683" kind="variable"><name>arrow_</name></member>
+    <member refid="classendstone_1_1PlayerPickupArrowEvent_1a31587bd06e361188e400c4f1567267d0" kind="function"><name>ENDSTONE_EVENT</name></member>
+    <member refid="classendstone_1_1PlayerPickupArrowEvent_1a312fb90c5b7e91449f8add5d94d1030f" kind="function"><name>PlayerPickupArrowEvent</name></member>
+    <member refid="classendstone_1_1PlayerPickupArrowEvent_1a08925c7d72368c4f8159eff2288f9e28" kind="function"><name>getArrow</name></member>
+  </compound>
   <compound refid="classendstone_1_1PlayerPickupExperienceEvent" kind="class"><name>endstone::PlayerPickupExperienceEvent</name>
     <member refid="classendstone_1_1PlayerPickupExperienceEvent_1a052a861b120b54415a4e2038721fa737" kind="variable"><name>experience_orb_</name></member>
     <member refid="classendstone_1_1PlayerPickupExperienceEvent_1a5812aad0d9d35528b5afb37830fd4618" kind="function"><name>ENDSTONE_EVENT</name></member>
@@ -3080,6 +3086,8 @@
   <compound refid="player__login__event_8h" kind="file"><name>player_login_event.h</name>
   </compound>
   <compound refid="player__move__event_8h" kind="file"><name>player_move_event.h</name>
+  </compound>
+  <compound refid="player__pickup__arrow__event_8h" kind="file"><name>player_pickup_arrow_event.h</name>
   </compound>
   <compound refid="player__pickup__experience__event_8h" kind="file"><name>player_pickup_experience_event.h</name>
   </compound>
