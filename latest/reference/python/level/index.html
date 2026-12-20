@@ -1618,19 +1618,6 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#endstone.level.Dimension.CUSTOM" class="md-nav__link">
-      <span class="md-ellipsis">
-        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;CUSTOM
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-                
-            
-                
-                    <li class="md-nav__item">
     <a href="#endstone.level.Dimension.NETHER" class="md-nav__link">
       <span class="md-ellipsis">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;NETHER
@@ -1673,6 +1660,19 @@ For latest updates join the chat on
     <a href="#endstone.level.Dimension.actors" class="md-nav__link">
       <span class="md-ellipsis">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;actors
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#endstone.level.Dimension.id" class="md-nav__link">
+      <span class="md-ellipsis">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;id
       </span>
     </a>
 
@@ -3465,19 +3465,6 @@ For latest updates join the chat on
             
                 
                     <li class="md-nav__item">
-    <a href="#endstone.level.Dimension.CUSTOM" class="md-nav__link">
-      <span class="md-ellipsis">
-        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;CUSTOM
-      </span>
-    </a>
-
-    <!-- Table of contents list -->
-    
-</li>
-                
-            
-                
-                    <li class="md-nav__item">
     <a href="#endstone.level.Dimension.NETHER" class="md-nav__link">
       <span class="md-ellipsis">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;NETHER
@@ -3520,6 +3507,19 @@ For latest updates join the chat on
     <a href="#endstone.level.Dimension.actors" class="md-nav__link">
       <span class="md-ellipsis">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;actors
+      </span>
+    </a>
+
+    <!-- Table of contents list -->
+    
+</li>
+                
+            
+                
+                    <li class="md-nav__item">
+    <a href="#endstone.level.Dimension.id" class="md-nav__link">
+      <span class="md-ellipsis">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;id
       </span>
     </a>
 
@@ -4470,7 +4470,7 @@ For latest updates join the chat on
             <td><code><a class="autorefs autorefs-internal" title="            Type (endstone.level.Dimension.Type)" href="#endstone.level.Dimension.Type">Type</a></code></td>
             <td>
               <div class="doc-md-description">
-                <p>Represents various dimension types.</p>
+                <p>Represents various dimension types. [Warning] Deprecated: Use id instead.</p>
               </div>
             </td>
           </tr>
@@ -4546,22 +4546,6 @@ For latest updates join the chat on
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CUSTOM
-
-
-  
-      class-attribute
-      instance-attribute
-   (endstone.level.Dimension.CUSTOM)" href="#endstone.level.Dimension.CUSTOM">CUSTOM</a></code></td>
-            <td>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
             <td><code><a class="autorefs autorefs-internal" title="            NETHER
 
 
@@ -4573,7 +4557,7 @@ For latest updates join the chat on
             </td>
             <td>
               <div class="doc-md-description">
-                
+                <p>The nether dimension.</p>
               </div>
             </td>
           </tr>
@@ -4589,7 +4573,7 @@ For latest updates join the chat on
             </td>
             <td>
               <div class="doc-md-description">
-                
+                <p>The overworld dimension.</p>
               </div>
             </td>
           </tr>
@@ -4605,7 +4589,7 @@ For latest updates join the chat on
             </td>
             <td>
               <div class="doc-md-description">
-                
+                <p>The end dimension.</p>
               </div>
             </td>
           </tr>
@@ -4622,6 +4606,22 @@ For latest updates join the chat on
             <td>
               <div class="doc-md-description">
                 <p>Get a list of all actors in this dimension</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            id
+
+
+  
+      property
+   (endstone.level.Dimension.id)" href="#endstone.level.Dimension.id">id</a></code></td>
+            <td>
+                  <code><span title="endstone.Identifier">Identifier</span>[<a class="autorefs autorefs-internal" title="            Dimension (endstone.level.Dimension)" href="#endstone.level.Dimension">Dimension</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Gets the identifier of this dimension</p>
               </div>
             </td>
           </tr>
@@ -4685,7 +4685,7 @@ For latest updates join the chat on
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Gets the type of this dimension</p>
+                <p>Gets the type of this dimension. [Warning] Deprecated: Use id instead.</p>
               </div>
             </td>
           </tr>
@@ -4707,35 +4707,6 @@ For latest updates join the chat on
 
 
 
-<h4 id="endstone.level.Dimension.CUSTOM" class="doc doc-heading">
-<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">CUSTOM</span>
-
-
-  <span class="doc doc-labels">
-      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
-      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
-  </span>
-
-<a href="#endstone.level.Dimension.CUSTOM" class="headerlink" title="Permanent link">&para;</a></h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">CUSTOM</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            Type (endstone.level.Dimension.Type)" href="#endstone.level.Dimension.Type">Type</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-internal" title="            CUSTOM
-
-
-  
-      class-attribute
-      instance-attribute
-   (endstone.level.Dimension.Type.CUSTOM)" href="#endstone.level.Dimension.Type.CUSTOM">CUSTOM</a></span>
-</span></code></pre></div>
-
-    <div class="doc doc-contents ">
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-attribute">
-
-
-
 <h4 id="endstone.level.Dimension.NETHER" class="doc doc-heading">
 <code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">NETHER</span>
 
@@ -4746,16 +4717,12 @@ For latest updates join the chat on
   </span>
 
 <a href="#endstone.level.Dimension.NETHER" class="headerlink" title="Permanent link">&para;</a></h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">NETHER</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            Type (endstone.level.Dimension.Type)" href="#endstone.level.Dimension.Type">Type</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-internal" title="            NETHER
-
-
-  
-      class-attribute
-      instance-attribute
-   (endstone.level.Dimension.Type.NETHER)" href="#endstone.level.Dimension.Type.NETHER">NETHER</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">NETHER</span> <span class="o">=</span> <span class="s1">'minecraft:nether'</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
+
+        <p>The nether dimension.</p>
 
     </div>
 
@@ -4775,16 +4742,12 @@ For latest updates join the chat on
   </span>
 
 <a href="#endstone.level.Dimension.OVERWORLD" class="headerlink" title="Permanent link">&para;</a></h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">OVERWORLD</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            Type (endstone.level.Dimension.Type)" href="#endstone.level.Dimension.Type">Type</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-internal" title="            OVERWORLD
-
-
-  
-      class-attribute
-      instance-attribute
-   (endstone.level.Dimension.Type.OVERWORLD)" href="#endstone.level.Dimension.Type.OVERWORLD">OVERWORLD</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">OVERWORLD</span> <span class="o">=</span> <span class="s1">'minecraft:overworld'</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
+
+        <p>The overworld dimension.</p>
 
     </div>
 
@@ -4804,16 +4767,12 @@ For latest updates join the chat on
   </span>
 
 <a href="#endstone.level.Dimension.THE_END" class="headerlink" title="Permanent link">&para;</a></h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">THE_END</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            Type (endstone.level.Dimension.Type)" href="#endstone.level.Dimension.Type">Type</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-internal" title="            THE_END
-
-
-  
-      class-attribute
-      instance-attribute
-   (endstone.level.Dimension.Type.THE_END)" href="#endstone.level.Dimension.Type.THE_END">THE_END</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">THE_END</span> <span class="o">=</span> <span class="s1">'minecraft:the_end'</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
+
+        <p>The end dimension.</p>
 
     </div>
 
@@ -4838,6 +4797,30 @@ For latest updates join the chat on
     <div class="doc doc-contents ">
 
         <p>Get a list of all actors in this dimension</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="endstone.level.Dimension.id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#endstone.level.Dimension.id" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">id</span><span class="p">:</span> <span class="n"><span title="endstone.Identifier">Identifier</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Dimension (endstone.level.Dimension)" href="#endstone.level.Dimension">Dimension</a></span><span class="p">]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the identifier of this dimension</p>
 
     </div>
 
@@ -4933,7 +4916,7 @@ For latest updates join the chat on
 
     <div class="doc doc-contents ">
 
-        <p>Gets the type of this dimension</p>
+        <p>Gets the type of this dimension. [Warning] Deprecated: Use id instead.</p>
 
     </div>
 
@@ -4958,7 +4941,7 @@ For latest updates join the chat on
 
 
 
-        <p>Represents various dimension types.</p>
+        <p>Represents various dimension types. [Warning] Deprecated: Use id instead.</p>
 
 
 
@@ -5255,7 +5238,7 @@ For latest updates join the chat on
 
 
 <a href="#endstone.level.Dimension.spawn_actor" class="headerlink" title="Permanent link">&para;</a></h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">spawn_actor</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            Location (endstone.level.Location)" href="#endstone.level.Location">Location</a></span><span class="p">,</span> <span class="nb">type</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Actor (endstone.actor.Actor)" href="../actor/#endstone.actor.Actor">Actor</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">spawn_actor</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            Location (endstone.level.Location)" href="#endstone.level.Location">Location</a></span><span class="p">,</span> <span class="nb">type</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Actor (endstone.actor.Actor)" href="../actor/#endstone.actor.Actor">Actor</a></span> <span class="o">|</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
