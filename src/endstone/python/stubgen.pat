@@ -6,7 +6,6 @@
 ^endstone\.__prefix__$:
     \import typing
     \from ._version import __version__
-    \export __version__, Identifier, Registry
     _T = typing.TypeVar("_T")
 
 # The three concrete registries are presented as one generic Registry below.
@@ -30,35 +29,23 @@
             """
         @typing.overload
         def __init__(self, namespace_: str, key: str) -> None:
-            """
-            Create an identifier in a specific namespace.
-            """
+            """Create an identifier in a specific namespace."""
         @property
         def namespace(self) -> str:
-            """
-            The namespace of this identifier.
-            """
+            """The namespace of this identifier."""
         @property
         def key(self) -> str:
-            """
-            The key of this identifier.
-            """
+            """The key of this identifier."""
         def __eq__(self, other: object) -> bool: ...
         def __ne__(self, other: object) -> bool: ...
         def __hash__(self) -> int: ...
     class Registry(typing.Generic[_T]):
-        """
-        Presents a registry
-        """
+        """Presents a registry"""
         def get(self, key: Identifier[_T] | str) -> _T | None:
-            """
-            Get the object by its key.
-            """
+            """Get the object by its key."""
             ...
         def get_or_throw(self, key: Identifier[_T] | str) -> _T:
-            """
-            Get the object by its key or throw if missing.
-            """
+            """Get the object by its key or throw if missing."""
             ...
         def __getitem__(self, key: Identifier[_T] | str) -> _T: ...
         def __iter__(self) -> typing.Iterator[_T]: ...

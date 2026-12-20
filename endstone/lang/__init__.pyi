@@ -12,15 +12,11 @@ class Translatable:
     def __init__(self, text: str, params: list[str] | None = None) -> None: ...
     @property
     def text(self) -> str:
-        """
-        Get the text to be translated.
-        """
+        """Get the text to be translated."""
 
     @property
     def params(self) -> list[str]:
-        """
-        Get the translation parameters.
-        """
+        """Get the translation parameters."""
 
     def __str__(self) -> str: ...
     def __repr__(self) -> str: ...
@@ -37,12 +33,8 @@ class Language:
 
     @typing.overload
     def translate(self, translatable: Translatable, locale: str | None = None) -> str:
-        """
-        Translates a Translatable object into a specific locale.
-        """
+        """Translates a Translatable object into a specific locale."""
 
     @property
     def locale(self) -> str:
-        """
-        Gets the current locale.
-        """
+        """Gets the current locale."""

@@ -8,7 +8,7 @@ import numpy
 
 from endstone.actor import Mob
 from endstone.ban import IpBanList, PlayerBanList
-from endstone.block import BlockData
+from endstone.block import BlockData, BlockType
 from endstone.boss import BarColor, BarFlag, BarStyle, BossBar
 from endstone.command import CommandSender, ConsoleCommandSender
 from endstone.form import ActionForm, MessageForm, ModalForm
@@ -50,6 +50,7 @@ from ._version import __version__
 __all__ = [
     "ColorFormat",
     "GameMode",
+    "Identifier",
     "Logger",
     "OfflinePlayer",
     "Player",
@@ -85,142 +86,98 @@ __all__ = [
 _T = typing.TypeVar("_T")
 
 class Server:
-    """
-    Represents a server implementation.
-    """
+    """Represents a server implementation."""
     @property
     def name(self) -> str:
-        """
-        Gets the name of this server implementation.
-        """
+        """Gets the name of this server implementation."""
 
     @property
     def version(self) -> str:
-        """
-        Gets the version of this server implementation.
-        """
+        """Gets the version of this server implementation."""
 
     @property
     def minecraft_version(self) -> str:
-        """
-        Gets the Minecraft version that this server is running.
-        """
+        """Gets the Minecraft version that this server is running."""
 
     @property
     def protocol_version(self) -> int:
-        """
-        Gets the network protocol version that this server supports.
-        """
+        """Gets the network protocol version that this server supports."""
 
     @property
     def logger(self) -> Logger:
-        """
-        Returns the primary logger associated with this server instance.
-        """
+        """Returns the primary logger associated with this server instance."""
 
     @property
     def language(self) -> Language:
-        """
-        Gets the current language interface used by the server.
-        """
+        """Gets the current language interface used by the server."""
 
     @property
     def plugin_manager(self) -> PluginManager:
-        """
-        Gets the plugin manager for interfacing with plugins.
-        """
+        """Gets the plugin manager for interfacing with plugins."""
 
-    def get_plugin_command(self, name: str) -> PluginCommand:
-        """
-        Gets a PluginCommand with the given name or alias.
-        """
+    def get_plugin_command(self, name: str) -> PluginCommand | None:
+        """Gets a PluginCommand with the given name or alias."""
 
     @property
     def command_sender(self) -> ConsoleCommandSender:
-        """
-        Gets a CommandSender for this server.
-        """
+        """Gets a CommandSender for this server."""
 
     def dispatch_command(self, sender: CommandSender, command_line: str) -> bool:
-        """
-        Dispatches a command on this server, and executes it if found.
-        """
+        """Dispatches a command on this server, and executes it if found."""
+
+    @property
+    def is_primary_thread(self) -> bool:
+        """Checks the current thread against the expected primary server thread."""
 
     @property
     def scheduler(self) -> Scheduler:
-        """
-        Gets the scheduler for managing scheduled events.
-        """
+        """Gets the scheduler for managing scheduled events."""
 
     @property
     def service_manager(self) -> ServiceManager:
-        """
-        Gets the service manager.
-        """
+        """Gets the service manager."""
 
     def get_registry(self, type: typing.Type[_T]) -> Registry[_T]:
-        """
-        Returns the registry for all the enchantments.
-        """
+        """Returns the registry for all the enchantments."""
 
     @property
     def level(self) -> Level | None:
-        """
-        Gets the server level.
-        """
+        """Gets the server level."""
 
     @property
     def online_players(self) -> list[Player]:
-        """
-        Gets a list of all currently online players.
-        """
+        """Gets a list of all currently online players."""
 
     @property
     def max_players(self) -> int:
-        """
-        The maximum amount of players which can login to this server.
-        """
+        """The maximum amount of players which can login to this server."""
 
     @max_players.setter
     def max_players(self, arg1: int) -> None: ...
     @typing.overload
-    def get_player(self, name: str) -> Player:
-        """
-        Gets the player with the exact given name, case insensitive.
-        """
+    def get_player(self, name: str) -> Player | None:
+        """Gets the player with the exact given name, case insensitive."""
 
     @typing.overload
-    def get_player(self, unique_id: uuid.UUID) -> Player:
-        """
-        Gets the player with the given UUID.
-        """
+    def get_player(self, unique_id: uuid.UUID) -> Player | None:
+        """Gets the player with the given UUID."""
 
     @property
     def online_mode(self) -> bool:
-        """
-        Gets whether the Server is in online mode or not.
-        """
+        """Gets whether the Server is in online mode or not."""
 
     @property
     def port(self) -> int:
-        """
-        Get the game port that the server runs on.
-        """
+        """Get the game port that the server runs on."""
 
     def shutdown(self) -> None:
-        """
-        Shutdowns the server, stopping everything.
-        """
+        """Shutdowns the server, stopping everything."""
 
     def reload(self) -> None:
-        """
-        Reloads the server configuration, functions, scripts and plugins.
-        """
+        """Reloads the server configuration, functions, scripts and plugins."""
 
     def reload_data(self) -> None:
-        """
-        Reload only the Minecraft data for the server.
-        """
+        """Reload only the Minecraft data for the server."""
 
     def broadcast(self, message: str | Translatable, permission: str) -> None:
         """
@@ -234,62 +191,42 @@ class Server:
 
     @property
     def item_factory(self) -> ItemFactory:
-        """
-        Gets the instance of the item factory (for ItemMeta).
-        """
+        """Gets the instance of the item factory (for ItemMeta)."""
 
     @property
     def scoreboard(self) -> Scoreboard | None:
-        """
-        Gets the primary Scoreboard controlled by the server.
-        """
+        """Gets the primary Scoreboard controlled by the server."""
 
     def create_scoreboard(self) -> Scoreboard:
-        """
-        Creates a new Scoreboard to be tracked by the server.
-        """
+        """Creates a new Scoreboard to be tracked by the server."""
 
     @property
     def current_mspt(self) -> float:
-        """
-        Gets the current milliseconds per tick (MSPT).
-        """
+        """Gets the current milliseconds per tick (MSPT)."""
 
     @property
     def average_mspt(self) -> float:
-        """
-        Gets the average milliseconds per tick (MSPT).
-        """
+        """Gets the average milliseconds per tick (MSPT)."""
 
     @property
     def current_tps(self) -> float:
-        """
-        Gets the current ticks per second (TPS).
-        """
+        """Gets the current ticks per second (TPS)."""
 
     @property
     def average_tps(self) -> float:
-        """
-        Gets the average ticks per second (TPS).
-        """
+        """Gets the average ticks per second (TPS)."""
 
     @property
     def current_tick_usage(self) -> float:
-        """
-        Gets the current tick usage of the server.
-        """
+        """Gets the current tick usage of the server."""
 
     @property
     def average_tick_usage(self) -> float:
-        """
-        Gets the average tick usage of the server.
-        """
+        """Gets the average tick usage of the server."""
 
     @property
     def start_time(self) -> datetime.datetime:
-        """
-        Gets the start time of the server.
-        """
+        """Gets the start time of the server."""
 
     def create_boss_bar(
         self, title: str, color: BarColor, style: BarStyle, flags: list[BarFlag] | None = None
@@ -299,7 +236,9 @@ class Server:
         """
 
     def create_block_data(
-        self, type: str, block_states: collections.abc.Mapping[str, bool | str | int] | None = None
+        self,
+        type: Identifier[BlockType] | str,
+        block_states: collections.abc.Mapping[str, bool | str | int] | None = None,
     ) -> BlockData:
         """
         Creates a new BlockData instance for the specified block type, with all properties initialized to defaults, except for those provided.
@@ -307,25 +246,17 @@ class Server:
 
     @property
     def ban_list(self) -> PlayerBanList:
-        """
-        Gets the player ban list.
-        """
+        """Gets the player ban list."""
 
     @property
     def ip_ban_list(self) -> IpBanList:
-        """
-        Gets the IP ban list.
-        """
+        """Gets the IP ban list."""
 
     def get_map(self, id: int) -> MapView | None:
-        """
-        Gets the map from the given map ID.
-        """
+        """Gets the map from the given map ID."""
 
     def create_map(self, dimension: Dimension) -> MapView:
-        """
-        Create a new map with an automatically assigned ID.
-        """
+        """Create a new map with an automatically assigned ID."""
 
 class OfflinePlayer:
     """
@@ -333,122 +264,83 @@ class OfflinePlayer:
     """
     @property
     def name(self) -> str:
-        """
-        Returns the name of this player
-        """
+        """Returns the name of this player"""
 
     @property
     def unique_id(self) -> uuid.UUID:
-        """
-        Returns the UUID of this player
-        """
+        """Returns the UUID of this player"""
 
 class Player(Mob, OfflinePlayer):
-    """
-    Represents a player.
-    """
+    """Represents a player."""
     @property
     def name(self) -> str:
-        """
-        Returns the name of this player
-        """
+        """Returns the name of this player"""
 
     @property
     def unique_id(self) -> uuid.UUID:
-        """
-        Returns the UUID of this player
-        """
+        """Returns the UUID of this player"""
 
     @property
     def is_op(self) -> bool:
-        """
-        The operator status of this playerall
-        """
+        """The operator status of this playerall"""
 
     @is_op.setter
     def is_op(self, arg1: bool) -> None: ...
     @property
     def xuid(self) -> str:
-        """
-        Returns the Xbox User ID (XUID) of this player
-        """
+        """Returns the Xbox User ID (XUID) of this player"""
 
     @property
     def address(self) -> SocketAddress:
-        """
-        Gets the socket address of this player
-        """
+        """Gets the socket address of this player"""
 
     def transfer(self, host: str, port: int = 19132) -> None:
-        """
-        Transfers the player to another server.
-        """
+        """Transfers the player to another server."""
 
     def kick(self, message: str) -> None:
-        """
-        Kicks player with custom kick message.
-        """
+        """Kicks player with custom kick message."""
 
     def perform_command(self, command: str) -> bool:
-        """
-        Makes the player perform the given command.
-        """
+        """Makes the player perform the given command."""
 
     @property
     def is_sneaking(self) -> bool:
-        """
-        Gets or sets the sneak mode of the player
-        """
+        """Gets or sets the sneak mode of the player"""
 
     @is_sneaking.setter
     def is_sneaking(self, arg1: bool) -> None: ...
     @property
     def is_sprinting(self) -> bool:
-        """
-        Gets or sets whether the player is sprinting or not.
-        """
+        """Gets or sets whether the player is sprinting or not."""
 
     @is_sprinting.setter
     def is_sprinting(self, arg1: bool) -> None: ...
     def play_sound(self, location: Location, sound: str, volume: float = 1.0, pitch: float = 1.0) -> None:
-        """
-        Play a sound for a player at the location.
-        """
+        """Play a sound for a player at the location."""
 
     def stop_sound(self, sound: str) -> None:
-        """
-        Stop the specified sound from playing.
-        """
+        """Stop the specified sound from playing."""
 
     def stop_all_sounds(self) -> None:
-        """
-        Stop all sounds from playing.
-        """
+        """Stop all sounds from playing."""
+
+    def send_action_bar(self, message: str) -> None:
+        """Sends an Action Bar message to the client."""
 
     def send_popup(self, message: str) -> None:
-        """
-        Sends this player a popup message
-        """
+        """Sends this player a popup message"""
 
     def send_tip(self, message: str) -> None:
-        """
-        Sends this player a tip message
-        """
+        """Sends this player a tip message"""
 
     def send_toast(self, title: str, content: str) -> None:
-        """
-        Sends this player a toast notification.
-        """
+        """Sends this player a toast notification."""
 
     def give_exp(self, amount: int) -> None:
-        """
-        Gives the player the amount of experience specified.
-        """
+        """Gives the player the amount of experience specified."""
 
     def give_exp_levels(self, amount: int) -> None:
-        """
-        Gives the player the amount of experience levels specified.
-        """
+        """Gives the player the amount of experience levels specified."""
 
     @property
     def exp_progress(self) -> float:
@@ -460,55 +352,45 @@ class Player(Mob, OfflinePlayer):
     def exp_progress(self, arg1: float) -> None: ...
     @property
     def exp_level(self) -> int:
-        """
-        Gets or sets the players current experience level.
-        """
+        """Gets or sets the players current experience level."""
 
     @exp_level.setter
     def exp_level(self, arg1: int) -> None: ...
     @property
     def total_exp(self) -> int:
-        """
-        Gets the players total experience points.
-        """
+        """Gets the players total experience points."""
 
     @property
     def is_flying(self) -> bool:
-        """
-        If the player is currently flying or not.
-        """
+        """If the player is currently flying or not."""
 
     @is_flying.setter
     def is_flying(self, arg1: bool) -> None: ...
     @property
+    def is_crawling(self) -> bool:
+        """If the player is currently crawling or not."""
+
+    @property
     def allow_flight(self) -> bool:
-        """
-        If the Player is allowed to fly via jump key double-tap.
-        """
+        """If the Player is allowed to fly via jump key double-tap."""
 
     @allow_flight.setter
     def allow_flight(self, arg1: bool) -> None: ...
     @property
     def fly_speed(self) -> float:
-        """
-        Gets or sets the current allowed speed that a client can fly.
-        """
+        """Gets or sets the current allowed speed that a client can fly."""
 
     @fly_speed.setter
     def fly_speed(self, arg1: float) -> None: ...
     @property
     def walk_speed(self) -> float:
-        """
-        Gets or sets the current allowed speed that a client can walk.
-        """
+        """Gets or sets the current allowed speed that a client can walk."""
 
     @walk_speed.setter
     def walk_speed(self, arg1: float) -> None: ...
     @property
     def scoreboard(self) -> Scoreboard:
-        """
-        Gets or sets the player's visible Scoreboard.
-        """
+        """Gets or sets the player's visible Scoreboard."""
 
     @scoreboard.setter
     def scoreboard(self, arg1: Scoreboard) -> None: ...
@@ -526,80 +408,54 @@ class Player(Mob, OfflinePlayer):
     def spawn_particle(self, name: str, location: Location, molang_variables_json: str | None = None) -> None: ...
     @typing.overload
     def spawn_particle(self, name: str, x: float, y: float, z: float, molang_variables_json: str | None = None) -> None:
-        """
-        Spawns the particle at the target location.
-        """
+        """Spawns the particle at the target location."""
 
     @property
     def ping(self) -> int:
-        """
-        Gets the player's average ping in milliseconds.
-        """
+        """Gets the player's average ping in milliseconds."""
 
     def update_commands(self) -> None:
-        """
-        Send the list of commands to the client.
-        """
+        """Send the list of commands to the client."""
 
     @property
     def game_mode(self) -> GameMode:
-        """
-        The player's current game mode.
-        """
+        """The player's current game mode."""
 
     @game_mode.setter
     def game_mode(self, arg1: GameMode) -> None: ...
     @property
     def inventory(self) -> PlayerInventory:
-        """
-        Get the player's inventory.
-        """
+        """Get the player's inventory."""
 
     @property
     def ender_chest(self) -> Inventory:
-        """
-        Get the player's EnderChest inventory.
-        """
+        """Get the player's EnderChest inventory."""
 
     @property
     def locale(self) -> str:
-        """
-        Get the player's current locale.
-        """
+        """Get the player's current locale."""
 
     @property
     def device_os(self) -> str:
-        """
-        Get the player's current device's operation system (OS).
-        """
+        """Get the player's current device's operation system (OS)."""
 
     @property
     def device_id(self) -> str:
-        """
-        Get the player's current device id.
-        """
+        """Get the player's current device id."""
 
     @property
     def game_version(self) -> str:
-        """
-        Get the player's current game version.
-        """
+        """Get the player's current game version."""
 
     @property
     def skin(self) -> Skin:
-        """
-        Get the player's skin.
-        """
+        """Get the player's skin."""
 
     def send_form(self, form: MessageForm | ActionForm | ModalForm) -> None:
-        """
-        Sends a form to the player.
-        """
+        """Sends a form to the player."""
 
     def close_form(self) -> None:
-        """
-        Closes the forms that are currently open for the player.
-        """
+        """Closes the forms that are currently open for the player."""
 
     def send_map(self, map: MapView) -> None:
         """
@@ -609,14 +465,10 @@ class Player(Mob, OfflinePlayer):
         """
 
     def send_packet(self, packet_id: int, payload: bytes) -> None:
-        """
-        Sends a packet to the player.
-        """
+        """Sends a packet to the player."""
 
 class ColorFormat:
-    """
-    All supported color and format codes.
-    """
+    """All supported color and format codes."""
 
     BLACK = "§0"
     DARK_BLUE = "§1"
@@ -652,9 +504,7 @@ class ColorFormat:
     RESET = "§r"
 
 class GameMode(enum.Enum):
-    """
-    Represents the various type of game modes that Players may have.
-    """
+    """Represents the various type of game modes that Players may have."""
 
     SURVIVAL = 0
     CREATIVE = 1
@@ -662,13 +512,9 @@ class GameMode(enum.Enum):
     SPECTATOR = 3
 
 class Logger:
-    """
-    Logger class which can format and output varies levels of logs.
-    """
+    """Logger class which can format and output varies levels of logs."""
     class Level(enum.IntEnum):
-        """
-        Specifies the log level.
-        """
+        """Specifies the log level."""
 
         TRACE = 0
         DEBUG = 1
@@ -684,55 +530,38 @@ class Logger:
     ERROR = Level.ERROR
     CRITICAL = Level.CRITICAL
     def set_level(self, level: Level) -> None:
-        """
-        Set the logging level for this Logger instance.
-        """
+        """Set the logging level for this Logger instance."""
 
     def is_enabled_for(self, level: Level) -> bool:
-        """
-        Check if the Logger instance is enabled for the given log Level.
-        """
+        """Check if the Logger instance is enabled for the given log Level."""
+
+    def log(self, level: Level, message: str) -> None:
+        """Log a message at the given level."""
 
     def trace(self, message: str) -> None:
-        """
-        Log a message at the TRACE level.
-        """
+        """Log a message at the TRACE level."""
 
     def debug(self, message: str) -> None:
-        """
-        Log a message at the DEBUG level.
-        """
+        """Log a message at the DEBUG level."""
 
     def info(self, message: str) -> None:
-        """
-        Log a message at the INFO level.
-        """
+        """Log a message at the INFO level."""
 
     def warning(self, message: str) -> None:
-        """
-        Log a message at the WARNING level.
-        """
+        """Log a message at the WARNING level."""
 
     def error(self, message: str) -> None:
-        """
-        Log a message at the ERROR level.
-        """
+        """Log a message at the ERROR level."""
 
     def critical(self, message: str) -> None:
-        """
-        Log a message at the CRITICAL level.
-        """
+        """Log a message at the CRITICAL level."""
 
     @property
     def name(self) -> str:
-        """
-        Get the name of this Logger instance.
-        """
+        """Get the name of this Logger instance."""
 
 class Skin:
-    """
-    Represents a player skin.
-    """
+    """Represents a player skin."""
     def __init__(
         self,
         id: str,
@@ -742,44 +571,52 @@ class Skin:
     ) -> None: ...
     @property
     def id(self) -> str:
-        """
-        Get the Skin ID.
-        """
+        """Get the Skin ID."""
 
     @property
     def image(self) -> numpy.ndarray[numpy.uint8]:
-        """
-        Get the Skin image.
-        """
+        """Get the Skin image."""
 
     @property
     def cape_id(self) -> str | None:
-        """
-        Get the Cape ID.
-        """
+        """Get the Cape ID."""
 
     @property
-    def cape_image(self) -> numpy.ndarray[numpy.uint8]:
-        """
-        Get the Cape image.
-        """
+    def cape_image(self) -> numpy.ndarray[numpy.uint8] | None:
+        """Get the Cape image."""
 
 __minecraft_version__ = "26.71"
 
+class Identifier(typing.Generic[_T]):
+    """
+    Represents a string based identifier which consists of two components - a namespace and a key.
+    """
+    @typing.overload
+    def __init__(self, id: str) -> None:
+        """
+        Create an identifier from a string such as `namespace:key`, using the `minecraft` namespace when none is given.
+        """
+    @typing.overload
+    def __init__(self, namespace_: str, key: str) -> None:
+        """Create an identifier in a specific namespace."""
+    @property
+    def namespace(self) -> str:
+        """The namespace of this identifier."""
+    @property
+    def key(self) -> str:
+        """The key of this identifier."""
+    def __eq__(self, other: object) -> bool: ...
+    def __ne__(self, other: object) -> bool: ...
+    def __hash__(self) -> int: ...
+
 class Registry(typing.Generic[_T]):
-    """
-    Presents a registry
-    """
-    def get(self, key: str) -> _T | None:
-        """
-        Get the object by its key.
-        """
+    """Presents a registry"""
+    def get(self, key: Identifier[_T] | str) -> _T | None:
+        """Get the object by its key."""
         ...
-    def get_or_throw(self, key: str) -> _T:
-        """
-        Get the object by its key or throw if missing.
-        """
+    def get_or_throw(self, key: Identifier[_T] | str) -> _T:
+        """Get the object by its key or throw if missing."""
         ...
-    def __getitem__(self, key: str) -> _T: ...
+    def __getitem__(self, key: Identifier[_T] | str) -> _T: ...
     def __iter__(self) -> typing.Iterator[_T]: ...
-    def __contains__(self, key: str) -> bool: ...
+    def __contains__(self, key: Identifier[_T] | str) -> bool: ...

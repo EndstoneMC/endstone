@@ -1,15 +1,11 @@
-"""
-Classes relating to potion effects.
-"""
+"""Classes relating to potion effects."""
 
 __all__ = [
     "PotionType",
 ]
 
 class PotionType:
-    """
-    All potion types.
-    """
+    """All potion types."""
 
     WATER = "minecraft:potion_type:water"
     MUNDANE = "minecraft:potion_type:mundane"

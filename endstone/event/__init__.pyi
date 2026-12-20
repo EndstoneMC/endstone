@@ -1,6 +1,4 @@
-"""
-Classes relating to handling triggered code executions.
-"""
+"""Classes relating to handling triggered code executions."""
 
 import enum
 import typing
@@ -10,7 +8,7 @@ from endstone.actor import Actor, Item, Mob
 from endstone.block import Block, BlockFace, BlockState
 from endstone.command import CommandSender
 from endstone.damage import DamageSource
-from endstone.inventory import EquipmentSlot, ItemStack
+from endstone.inventory import BookMeta, EquipmentSlot, ItemStack
 from endstone.lang import Translatable
 from endstone.level import Chunk, Dimension, Level, Location
 from endstone.map import MapView
@@ -18,14 +16,19 @@ from endstone.plugin import Plugin
 from endstone.util import SocketAddress, Vector
 
 __all__ = [
+    "ActorChangeBlockEvent",
     "ActorDamageEvent",
     "ActorDeathEvent",
+    "ActorDismountEvent",
     "ActorEvent",
     "ActorExplodeEvent",
     "ActorKnockbackEvent",
+    "ActorPickupItemEvent",
     "ActorRemoveEvent",
     "ActorSpawnEvent",
     "ActorTeleportEvent",
+    "ActorToggleGlideEvent",
+    "ActorToggleSwimEvent",
     "BlockBreakEvent",
     "BlockCookEvent",
     "BlockEvent",
@@ -59,8 +62,10 @@ __all__ = [
     "PlayerDeathEvent",
     "PlayerDimensionChangeEvent",
     "PlayerDropItemEvent",
+    "PlayerEditBookEvent",
     "PlayerEmoteEvent",
     "PlayerEvent",
+    "PlayerExpChangeEvent",
     "PlayerGameModeChangeEvent",
     "PlayerInteractActorEvent",
     "PlayerInteractEvent",
@@ -69,14 +74,21 @@ __all__ = [
     "PlayerJoinEvent",
     "PlayerJumpEvent",
     "PlayerKickEvent",
+    "PlayerLevelChangeEvent",
     "PlayerLoginEvent",
     "PlayerMoveEvent",
+    "PlayerPickupExperienceEvent",
     "PlayerPickupItemEvent",
     "PlayerPortalEvent",
     "PlayerQuitEvent",
     "PlayerRespawnEvent",
+    "PlayerShearActorEvent",
     "PlayerSkinChangeEvent",
     "PlayerTeleportEvent",
+    "PlayerToggleCrawlEvent",
+    "PlayerToggleFlightEvent",
+    "PlayerToggleSneakEvent",
+    "PlayerToggleSprintEvent",
     "PluginDisableEvent",
     "PluginEnableEvent",
     "ScriptMessageEvent",
@@ -85,6 +97,7 @@ __all__ = [
     "ServerListPingEvent",
     "ServerLoadEvent",
     "ThunderChangeEvent",
+    "UnknownCommandEvent",
     "WeatherChangeEvent",
     "WeatherEvent",
     "event_handler",
@@ -101,9 +114,7 @@ class EventPriority(enum.IntEnum):
     """
 
     LOW = 1
-    """
-    Event call is of low importance
-    """
+    """Event call is of low importance"""
 
     NORMAL = 2
     """
@@ -111,9 +122,7 @@ class EventPriority(enum.IntEnum):
     """
 
     HIGH = 3
-    """
-    Event call is of high importance
-    """
+    """Event call is of high importance"""
 
     HIGHEST = 4
     """
@@ -126,20 +135,15 @@ class EventPriority(enum.IntEnum):
     """
 
 class Event:
-    """
-    Represents an event.
-    """
+    """Represents an event."""
+    def __init__(self, is_async: bool = False) -> None: ...
     @property
     def event_name(self) -> str:
-        """
-        Gets a user-friendly identifier for this event.
-        """
+        """Gets a user-friendly identifier for this event."""
 
     @property
     def is_asynchronous(self) -> bool:
-        """
-        Whether the event fires asynchronously.
-        """
+        """Whether the event fires asynchronously."""
 
 class EventResult(enum.Enum):
     DENY = 0
@@ -147,9 +151,7 @@ class EventResult(enum.Enum):
     ALLOW = 2
 
 class Cancellable:
-    """
-    Represents an event that may be cancelled by a plugin or the server.
-    """
+    """Represents an event that may be cancelled by a plugin or the server."""
     @property
     def cancelled(self) -> bool:
         """
@@ -172,29 +174,19 @@ class Cancellable:
         """
 
 class ActorEvent(Event):
-    """
-    Represents an Actor-related event.
-    """
+    """Represents an Actor-related event."""
     @property
     def actor(self) -> Actor:
-        """
-        Returns the Actor involved in this event
-        """
+        """Returns the Actor involved in this event"""
 
 class MobEvent(Event):
-    """
-    Represents an Mob-related event.
-    """
+    """Represents an Mob-related event."""
     @property
     def actor(self) -> Mob:
-        """
-        Returns the Mob involved in this event
-        """
+        """Returns the Mob involved in this event"""
 
 class ActorDamageEvent(MobEvent, Cancellable):
-    """
-    Called when an Actor is damaged.
-    """
+    """Called when an Actor is damaged."""
     @property
     def cancelled(self) -> bool:
         """
@@ -218,37 +210,25 @@ class ActorDamageEvent(MobEvent, Cancellable):
 
     @property
     def damage(self) -> float:
-        """
-        Gets or sets the amount of damage caused by the event
-        """
+        """Gets or sets the amount of damage caused by the event"""
 
     @damage.setter
     def damage(self, arg1: float) -> None: ...
     @property
     def damage_source(self) -> DamageSource:
-        """
-        Gets the source of damage.
-        """
+        """Gets the source of damage."""
 
 class ActorDeathEvent(MobEvent):
-    """
-    Called when an Actor dies.
-    """
+    """Called when an Actor dies."""
     @property
     def damage_source(self) -> DamageSource:
-        """
-        Gets the source of damage which caused the death.
-        """
+        """Gets the source of damage which caused the death."""
 
 class PlayerDeathEvent(ActorDeathEvent):
-    """
-    Called when a player dies
-    """
+    """Called when a player dies"""
     @property
     def player(self) -> Player:
-        """
-        Gets the Player that is breaking the block involved in this event.
-        """
+        """Returns the player involved in this event."""
 
     @property
     def death_message(self) -> str | Translatable | None:
@@ -260,9 +240,7 @@ class PlayerDeathEvent(ActorDeathEvent):
     def death_message(self, arg1: str | Translatable | None) -> None: ...
 
 class ActorExplodeEvent(ActorEvent, Cancellable):
-    """
-    Called when an Actor explodes.
-    """
+    """Called when an Actor explodes."""
     @property
     def cancelled(self) -> bool:
         """
@@ -286,22 +264,19 @@ class ActorExplodeEvent(ActorEvent, Cancellable):
 
     @property
     def location(self) -> Location:
-        """
-        Returns the location where the explosion happened.
-        """
+        """Returns the location where the explosion happened."""
 
     @property
     def block_list(self) -> list[Block]:
         """
-        Gets or sets the list of blocks that would have been removed or were removed from the explosion event.
+        Returns the list of blocks that would have been removed or were removed from the explosion event.
         """
 
-    @block_list.setter
-    def block_list(self, arg1: list[Block]) -> None: ...
-
-class ActorKnockbackEvent(MobEvent, Cancellable):
+class ActorChangeBlockEvent(ActorEvent, Cancellable):
     """
-    Called when a living entity receives knockback.
+    Called when any Actor changes a block and a more specific event is not available.
+
+    It is not called for falling blocks landing or for sheep eating grass.
     """
     @property
     def cancelled(self) -> bool:
@@ -325,29 +300,116 @@ class ActorKnockbackEvent(MobEvent, Cancellable):
         """
 
     @property
-    def source(self) -> Actor:
+    def block(self) -> Block:
+        """Gets the block the actor is changing."""
+
+class ActorDismountEvent(ActorEvent, Cancellable):
+    """Called when an Actor stops riding another Actor."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def dismounted(self) -> Actor:
+        """Gets the actor which will no longer be ridden."""
+
+    @property
+    def is_cancellable(self) -> bool:
+        """
+        Gets whether this dismount can be cancelled.
+
+        Dismounts the server carries out regardless, such as when the actor is destroyed or switches vehicles, ignore cancellation.
+        """
+
+class ActorKnockbackEvent(MobEvent, Cancellable):
+    """Called when a living entity receives knockback."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def source(self) -> Actor | None:
         """
         Get the source actor that has caused knockback to the defender, if exists.
         """
 
     @property
     def knockback(self) -> Vector:
-        """
-        Gets or sets the knockback that will be applied to the entity.
-        """
+        """Gets or sets the knockback that will be applied to the entity."""
 
     @knockback.setter
     def knockback(self, arg1: Vector) -> None: ...
 
+class ActorPickupItemEvent(MobEvent, Cancellable):
+    """Called when an Actor picks an item up from the ground."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def item(self) -> Item:
+        """Gets the Item picked up by the actor."""
+
+    @property
+    def remaining(self) -> int:
+        """Gets the amount remaining on the ground, if any."""
+
 class ActorRemoveEvent(ActorEvent):
-    """
-    Called when an Actor is removed.
-    """
+    """Called when an Actor is removed."""
 
 class ActorSpawnEvent(ActorEvent, Cancellable):
-    """
-    Called when an Actor is spawned into a world.
-    """
+    """Called when an Actor is spawned into a world."""
     @property
     def cancelled(self) -> bool:
         """
@@ -396,35 +458,37 @@ class ActorTeleportEvent(ActorEvent, Cancellable):
 
     @property
     def from_location(self) -> Location:
-        """
-        Gets or sets the location that this actor moved from.
-        """
+        """Gets or sets the location that this actor moved from."""
 
     @from_location.setter
     def from_location(self, arg1: Location) -> None: ...
     @property
     def to_location(self) -> Location:
-        """
-        Gets or sets the location that this actor moved to.
-        """
+        """Gets or sets the location that this actor moved to."""
 
     @to_location.setter
     def to_location(self, arg1: Location) -> None: ...
 
+class ActorToggleGlideEvent(MobEvent):
+    """Called when an Actor's gliding state is toggled with an elytra."""
+    @property
+    def is_gliding(self) -> bool:
+        """Whether the actor is now gliding or has stopped gliding."""
+
+class ActorToggleSwimEvent(MobEvent):
+    """Called when an Actor's swimming state is toggled."""
+    @property
+    def is_swimming(self) -> bool:
+        """Whether the actor is now swimming or has stopped swimming."""
+
 class BlockEvent(Event):
-    """
-    Represents an Block-related event
-    """
+    """Represents an Block-related event"""
     @property
     def block(self) -> Block:
-        """
-        Gets the block involved in this event.
-        """
+        """Gets the block involved in this event."""
 
 class BlockBreakEvent(BlockEvent, Cancellable):
-    """
-    Called when a block is broken by a player.
-    """
+    """Called when a block is broken by a player."""
     @property
     def cancelled(self) -> bool:
         """
@@ -448,14 +512,10 @@ class BlockBreakEvent(BlockEvent, Cancellable):
 
     @property
     def player(self) -> Player:
-        """
-        Gets the Player that is breaking the block involved in this event.
-        """
+        """Gets the Player that is breaking the block involved in this event."""
 
 class BlockExplodeEvent(BlockEvent, Cancellable):
-    """
-    Called when a block explodes.
-    """
+    """Called when a block explodes."""
     @property
     def cancelled(self) -> bool:
         """
@@ -480,16 +540,11 @@ class BlockExplodeEvent(BlockEvent, Cancellable):
     @property
     def block_list(self) -> list[Block]:
         """
-        Gets or sets the list of blocks that would have been removed or were removed from the explosion event.
+        Returns the list of blocks that would have been removed or were removed from the explosion event.
         """
 
-    @block_list.setter
-    def block_list(self, arg1: list[Block]) -> None: ...
-
 class BlockCookEvent(BlockEvent, Cancellable):
-    """
-    Called when an ItemStack is successfully cooked in a block.
-    """
+    """Called when an ItemStack is successfully cooked in a block."""
     @property
     def cancelled(self) -> bool:
         """
@@ -513,15 +568,11 @@ class BlockCookEvent(BlockEvent, Cancellable):
 
     @property
     def source(self) -> ItemStack:
-        """
-        Gets the smelted ItemStack for this event
-        """
+        """Gets the smelted ItemStack for this event"""
 
     @property
     def result(self) -> ItemStack:
-        """
-        Gets or sets the resultant ItemStack for this event
-        """
+        """Gets or sets the resultant ItemStack for this event"""
 
     @result.setter
     def result(self, arg1: ItemStack) -> None: ...
@@ -554,9 +605,7 @@ class BlockGrowEvent(BlockEvent, Cancellable):
 
     @property
     def new_state(self) -> BlockState:
-        """
-        Gets the state of the block where it will form or spread to.
-        """
+        """Gets the state of the block where it will form or spread to."""
 
 class BlockFormEvent(BlockGrowEvent):
     """
@@ -612,14 +661,10 @@ class BlockFromToEvent(BlockEvent, Cancellable):
 
     @property
     def to_block(self) -> Block:
-        """
-        Gets the faced Block.
-        """
+        """Gets the faced Block."""
 
 class BlockPistonEvent(BlockEvent, Cancellable):
-    """
-    Called when a piston block is triggered
-    """
+    """Called when a piston block is triggered"""
     @property
     def cancelled(self) -> bool:
         """
@@ -643,14 +688,10 @@ class BlockPistonEvent(BlockEvent, Cancellable):
 
     @property
     def direction(self) -> BlockFace:
-        """
-        Return the direction in which the piston will operate.
-        """
+        """Return the direction in which the piston will operate."""
 
 class BlockPistonExtendEvent(BlockPistonEvent):
-    """
-    Called when a piston extends.
-    """
+    """Called when a piston extends."""
     @property
     def cancelled(self) -> bool:
         """
@@ -673,9 +714,7 @@ class BlockPistonExtendEvent(BlockPistonEvent):
         """
 
 class BlockPistonRetractEvent(BlockPistonEvent):
-    """
-    Called when a piston retracts.
-    """
+    """Called when a piston retracts."""
     @property
     def cancelled(self) -> bool:
         """
@@ -698,9 +737,7 @@ class BlockPistonRetractEvent(BlockPistonEvent):
         """
 
 class BlockPlaceEvent(BlockEvent, Cancellable):
-    """
-    Called when a block is placed by a player.
-    """
+    """Called when a block is placed by a player."""
     @property
     def cancelled(self) -> bool:
         """
@@ -724,27 +761,19 @@ class BlockPlaceEvent(BlockEvent, Cancellable):
 
     @property
     def player(self) -> Player:
-        """
-        Gets the player who placed the block involved in this event.
-        """
+        """Gets the player who placed the block involved in this event."""
 
     @property
-    def block_placed_state(self) -> BlockState:
-        """
-        Gets the BlockState for the block which was placed.
-        """
+    def block_placed(self) -> Block:
+        """Gets the block placed."""
 
     @property
-    def block_replaced(self) -> Block:
-        """
-        Gets the block which was replaced.
-        """
+    def block_replaced_state(self) -> BlockState:
+        """Gets the BlockState for the block which was replaced."""
 
     @property
     def block_against(self) -> Block:
-        """
-        Gets the block that this block was placed against
-        """
+        """Gets the block that this block was placed against"""
 
 class LeavesDecayEvent(BlockEvent, Cancellable):
     """
@@ -773,59 +802,56 @@ class LeavesDecayEvent(BlockEvent, Cancellable):
         """
 
 class LevelEvent(Event):
-    """
-    Represents events within a level
-    """
+    """Represents events within a level"""
     @property
     def level(self) -> Level:
-        """
-        Gets the level primarily involved with this event
-        """
+        """Gets the level primarily involved with this event"""
 
 class DimensionEvent(LevelEvent):
-    """
-    Represents events within a dimension
-    """
+    """Represents events within a dimension"""
     @property
     def dimension(self) -> Dimension:
-        """
-        Gets the dimension primarily involved with this event
-        """
+        """Gets the dimension primarily involved with this event"""
 
 class ChunkEvent(DimensionEvent):
-    """
-    Represents a Chunk related event
-    """
+    """Represents a Chunk related event"""
     @property
     def chunk(self) -> Chunk:
-        """
-        Gets the chunk being loaded/unloaded
-        """
+        """Gets the chunk being loaded/unloaded"""
 
 class ChunkLoadEvent(ChunkEvent):
-    """
-    Called when a chunk is loaded
-    """
+    """Called when a chunk is loaded"""
 
 class ChunkUnloadEvent(ChunkEvent):
-    """
-    Called when a chunk is unloaded
-    """
+    """Called when a chunk is unloaded"""
+
+class UnknownCommandEvent(Event):
+    """Called when a command sender executes a command that is not defined."""
+    @property
+    def sender(self) -> CommandSender:
+        """The command sender."""
+
+    @property
+    def command_line(self) -> str:
+        """The command that was sent."""
+
+    @property
+    def message(self) -> str | Translatable | None:
+        """
+        Gets or sets the message that will be returned, or `None` if no message will be sent.
+        """
+
+    @message.setter
+    def message(self, arg1: str | Translatable | None) -> None: ...
 
 class PlayerEvent(Event):
-    """
-    Represents a player related event
-    """
+    """Represents a player related event"""
     @property
     def player(self) -> Player:
-        """
-        Returns the player involved in this event.
-        """
+        """Returns the player involved in this event."""
 
 class PlayerBedEnterEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player is almost about to enter the bed.
-    """
+    """Called when a player is almost about to enter the bed."""
     @property
     def cancelled(self) -> bool:
         """
@@ -849,24 +875,16 @@ class PlayerBedEnterEvent(PlayerEvent, Cancellable):
 
     @property
     def bed(self) -> Block:
-        """
-        Returns the bed block involved in this event.
-        """
+        """Returns the bed block involved in this event."""
 
 class PlayerBedLeaveEvent(PlayerEvent):
-    """
-    Called when a player is leaving a bed.
-    """
+    """Called when a player is leaving a bed."""
     @property
     def bed(self) -> Block:
-        """
-        Returns the bed block involved in this event.
-        """
+        """Returns the bed block involved in this event."""
 
 class PlayerChatEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player sends a chat message.
-    """
+    """Called when a player sends a chat message."""
     @property
     def cancelled(self) -> bool:
         """
@@ -890,38 +908,28 @@ class PlayerChatEvent(PlayerEvent, Cancellable):
 
     @property
     def message(self) -> str:
-        """
-        Gets or sets the message that the player will send.
-        """
+        """Gets or sets the message that the player will send."""
 
     @message.setter
     def message(self, arg1: str) -> None: ...
     @property
     def player(self) -> Player:
-        """
-        Gets or sets the player that this message will display as
-        """
+        """Gets or sets the player that this message will display as"""
 
     @player.setter
     def player(self, arg1: Player) -> None: ...
     @property
     def format(self) -> str:
-        """
-        Sets the format to use to display this chat message
-        """
+        """Sets the format to use to display this chat message"""
 
     @format.setter
     def format(self, arg1: str) -> None: ...
     @property
-    def recipients(self) -> list[Player]:
-        """
-        Gets a set of recipients that this chat message will be displayed to
-        """
+    def recipients(self) -> set[Player]:
+        """Gets a set of recipients that this chat message will be displayed to"""
 
 class PlayerCommandEvent(PlayerEvent, Cancellable):
-    """
-    Called whenever a player runs a command.
-    """
+    """Called whenever a player runs a command."""
     @property
     def cancelled(self) -> bool:
         """
@@ -945,33 +953,23 @@ class PlayerCommandEvent(PlayerEvent, Cancellable):
 
     @property
     def command(self) -> str:
-        """
-        Gets or sets the command that the player will send.
-        """
+        """Gets or sets the command that the player will send."""
 
     @command.setter
     def command(self, arg1: str) -> None: ...
 
 class PlayerDimensionChangeEvent(PlayerEvent):
-    """
-    Called when a player switches to another dimension.
-    """
+    """Called when a player switches to another dimension."""
     @property
     def from_dimension(self) -> Dimension:
-        """
-        Gets the dimension the player is switching from.
-        """
+        """Gets the dimension the player is switching from."""
 
     @property
     def to_dimension(self) -> Dimension:
-        """
-        Gets the dimension the player is switching to.
-        """
+        """Gets the dimension the player is switching to."""
 
 class PlayerDropItemEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player drops an item from their inventory
-    """
+    """Called when a player drops an item from their inventory"""
     @property
     def cancelled(self) -> bool:
         """
@@ -995,14 +993,69 @@ class PlayerDropItemEvent(PlayerEvent, Cancellable):
 
     @property
     def item(self) -> ItemStack:
+        """Gets the ItemStack dropped by the player"""
+
+class PlayerEditBookEvent(PlayerEvent, Cancellable):
+    """
+    Called when a player edits or signs a book and quill item. If the event is cancelled, no changes are made to the BookMeta.
+    """
+    @property
+    def cancelled(self) -> bool:
         """
-        Gets the ItemStack dropped by the player
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
         """
 
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def previous_book_meta(self) -> BookMeta:
+        """
+        The book meta currently on the book.
+
+        Note:
+            This is a copy of the book meta. You cannot use this object to change the existing book meta.
+        """
+
+    @property
+    def new_book_meta(self) -> BookMeta:
+        """
+        Gets or sets the book meta that will actually be added to the book.
+
+        Note:
+            Reading this gives a copy of the proposed new book meta: assign to it to change what will actually be added to
+            the book.
+        """
+
+    @new_book_meta.setter
+    def new_book_meta(self, arg1: BookMeta) -> None: ...
+    @property
+    def slot(self) -> int:
+        """
+        The inventory slot number for the book item that triggered this event. This is a slot number in the player's inventory, where 0-8 is the hotbar.
+        """
+
+    @property
+    def is_signing(self) -> bool:
+        """Gets or sets whether the book is being signed."""
+
+    @is_signing.setter
+    def is_signing(self, arg1: bool) -> None: ...
+
 class PlayerEmoteEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player uses and emote
-    """
+    """Called when a player uses and emote"""
     @property
     def cancelled(self) -> bool:
         """
@@ -1026,23 +1079,30 @@ class PlayerEmoteEvent(PlayerEvent, Cancellable):
 
     @property
     def emote_id(self) -> str:
-        """
-        Gets the emote piece ID
-        """
+        """Gets the emote piece ID"""
 
     @property
     def is_muted(self) -> bool:
-        """
-        Gets or sets the muted state for the emote.
-        """
+        """Gets or sets the muted state for the emote."""
 
     @is_muted.setter
     def is_muted(self, arg1: bool) -> None: ...
 
+class PlayerExpChangeEvent(PlayerEvent):
+    """Called when a player's experience changes naturally."""
+    @property
+    def source(self) -> Actor | None:
+        """The source that provided the experience, or `None` if there is none."""
+
+    @property
+    def amount(self) -> int:
+        """Gets or sets the amount of experience the player will receive."""
+
+    @amount.setter
+    def amount(self, arg1: int) -> None: ...
+
 class PlayerGameModeChangeEvent(PlayerEvent, Cancellable):
-    """
-    Called when the GameMode of the player is changed.
-    """
+    """Called when the GameMode of the player is changed."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1066,9 +1126,7 @@ class PlayerGameModeChangeEvent(PlayerEvent, Cancellable):
 
     @property
     def new_game_mode(self) -> GameMode:
-        """
-        Gets the GameMode the player is switched to.
-        """
+        """Gets the GameMode the player is switched to."""
 
 class PlayerInteractEvent(PlayerEvent, Cancellable):
     """
@@ -1107,45 +1165,31 @@ class PlayerInteractEvent(PlayerEvent, Cancellable):
     RIGHT_CLICK_AIR = Action.RIGHT_CLICK_AIR
     @property
     def action(self) -> Action:
-        """
-        Returns the action type of interaction
-        """
+        """Returns the action type of interaction"""
 
     @property
     def has_item(self) -> bool:
-        """
-        Check if this event involved an item
-        """
+        """Check if this event involved an item"""
 
     @property
     def item(self) -> ItemStack | None:
-        """
-        Returns the item in hand represented by this event
-        """
+        """Returns the item in hand represented by this event"""
 
     @property
     def has_block(self) -> bool:
-        """
-        Check if this event involved a block
-        """
+        """Check if this event involved a block"""
 
     @property
-    def block(self) -> Block:
-        """
-        Returns the clicked block
-        """
+    def block(self) -> Block | None:
+        """Returns the clicked block"""
 
     @property
     def block_face(self) -> BlockFace:
-        """
-        Returns the face of the block that was clicked
-        """
+        """Returns the face of the block that was clicked"""
 
     @property
     def clicked_position(self) -> Vector | None:
-        """
-        Gets the exact position on the block the player interacted with.
-        """
+        """Gets the exact position on the block the player interacted with."""
 
 class PlayerInteractActorEvent(PlayerEvent, Cancellable):
     """
@@ -1174,9 +1218,7 @@ class PlayerInteractActorEvent(PlayerEvent, Cancellable):
 
     @property
     def actor(self) -> Actor:
-        """
-        Gets the actor that was right-clicked by the player.
-        """
+        """Gets the actor that was right-clicked by the player."""
 
 class PlayerItemConsumeEvent(PlayerEvent, Cancellable):
     """
@@ -1205,20 +1247,14 @@ class PlayerItemConsumeEvent(PlayerEvent, Cancellable):
 
     @property
     def item(self) -> ItemStack:
-        """
-        Gets the item that is being consumed.
-        """
+        """Gets the item that is being consumed."""
 
     @property
     def hand(self) -> EquipmentSlot:
-        """
-        Get the hand used to consume the item.
-        """
+        """Get the hand used to consume the item."""
 
 class PlayerItemHeldEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player changes their currently held item.
-    """
+    """Called when a player changes their currently held item."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1242,33 +1278,23 @@ class PlayerItemHeldEvent(PlayerEvent, Cancellable):
 
     @property
     def new_slot(self) -> int:
-        """
-        Gets the new held slot index
-        """
+        """Gets the new held slot index"""
 
     @property
     def previous_slot(self) -> int:
-        """
-        Gets the previous held slot index.
-        """
+        """Gets the previous held slot index."""
 
 class PlayerJoinEvent(PlayerEvent):
-    """
-    Called when a player joins a server
-    """
+    """Called when a player joins a server"""
     @property
     def join_message(self) -> str | Translatable | None:
-        """
-        Gets or sets the join message to send to all online players.
-        """
+        """Gets or sets the join message to send to all online players."""
 
     @join_message.setter
     def join_message(self, arg1: str | Translatable | None) -> None: ...
 
 class PlayerKickEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player gets kicked from the server
-    """
+    """Called when a player gets kicked from the server"""
     @property
     def cancelled(self) -> bool:
         """
@@ -1292,17 +1318,23 @@ class PlayerKickEvent(PlayerEvent, Cancellable):
 
     @property
     def reason(self) -> str:
-        """
-        Gets or sets the reason why the player is getting kicked
-        """
+        """Gets or sets the reason why the player is getting kicked"""
 
     @reason.setter
     def reason(self, arg1: str) -> None: ...
 
+class PlayerLevelChangeEvent(PlayerEvent):
+    """Called when a player's level changes."""
+    @property
+    def old_level(self) -> int:
+        """The old level of the player."""
+
+    @property
+    def new_level(self) -> int:
+        """The new (current) level of the player."""
+
 class PlayerLoginEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player attempts to login in.
-    """
+    """Called when a player attempts to login in."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1326,17 +1358,13 @@ class PlayerLoginEvent(PlayerEvent, Cancellable):
 
     @property
     def kick_message(self) -> str:
-        """
-        Gets or sets kick message to display if event is cancelled
-        """
+        """Gets or sets kick message to display if event is cancelled"""
 
     @kick_message.setter
     def kick_message(self, arg1: str) -> None: ...
 
 class PlayerMoveEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player moves.
-    """
+    """Called when a player moves."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1381,9 +1409,12 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
     @to_location.setter
     def to_location(self, arg1: Location) -> None: ...
 
-class PlayerJumpEvent(PlayerMoveEvent):
+class PlayerJumpEvent(PlayerEvent, Cancellable):
     """
     Called when a player jumps.
+
+    If this event is cancelled, the player will be moved back to the location given by `from_location`. This will not
+    call an event.
     """
     @property
     def cancelled(self) -> bool:
@@ -1406,28 +1437,93 @@ class PlayerJumpEvent(PlayerMoveEvent):
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
         """
 
+    @property
+    def from_location(self) -> Location:
+        """
+        Gets or sets the location that this player jumped from.
+
+        Raises:
+            ValueError: If the location assigned has no dimension.
+        """
+
+    @from_location.setter
+    def from_location(self, arg1: Location) -> None: ...
+    @property
+    def to_location(self) -> Location:
+        """
+        Gets the location that this player jumped to.
+
+        This information is based on what the client sends, it typically has little relation to the arc of the jump at any
+        given point.
+        """
+
 class PlayerQuitEvent(PlayerEvent):
-    """
-    Called when a player leaves a server.
-    """
+    """Called when a player leaves a server."""
     @property
     def quit_message(self) -> str | Translatable | None:
-        """
-        Gets or sets the quit message to send to all online players.
-        """
+        """Gets or sets the quit message to send to all online players."""
 
     @quit_message.setter
     def quit_message(self, arg1: str | Translatable | None) -> None: ...
 
 class PlayerRespawnEvent(PlayerEvent):
-    """
-    Called when a player respawns.
-    """
+    """Called when a player respawns."""
+    class RespawnReason(enum.Enum):
+        """An enum to specify the reason a respawn event was called."""
+
+        DEATH = 0
+        """When the player dies and presses the respawn button."""
+
+        END_PORTAL = 1
+        """When the player exits the end through the end portal."""
+
+    DEATH = RespawnReason.DEATH
+    """When the player dies and presses the respawn button."""
+
+    END_PORTAL = RespawnReason.END_PORTAL
+    """When the player exits the end through the end portal."""
+
+    @property
+    def respawn_reason(self) -> RespawnReason:
+        """Gets the reason this respawn event was called."""
+
+class PlayerShearActorEvent(PlayerEvent, Cancellable):
+    """Called when a player shears an actor."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def actor(self) -> Actor:
+        """Gets the actor the player is shearing."""
+
+    @property
+    def item(self) -> ItemStack:
+        """Gets the item used to shear the actor."""
+
+    @property
+    def hand(self) -> EquipmentSlot:
+        """Gets the hand used to shear the actor."""
 
 class PlayerSkinChangeEvent(PlayerEvent, Cancellable):
-    """
-    Called when a player changes their skin.
-    """
+    """Called when a player changes their skin."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1451,9 +1547,7 @@ class PlayerSkinChangeEvent(PlayerEvent, Cancellable):
 
     @property
     def new_skin(self) -> Skin:
-        """
-        Gets the player's new skin.
-        """
+        """Gets the player's new skin."""
 
     @property
     def skin_change_message(self) -> str | Translatable | None:
@@ -1465,9 +1559,7 @@ class PlayerSkinChangeEvent(PlayerEvent, Cancellable):
     def skin_change_message(self, arg1: str | Translatable | None) -> None: ...
 
 class PlayerTeleportEvent(PlayerMoveEvent):
-    """
-    Called when a player is teleported from one location to another.
-    """
+    """Called when a player is teleported from one location to another."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1488,6 +1580,18 @@ class PlayerTeleportEvent(PlayerMoveEvent):
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
         """
+
+class PlayerToggleSneakEvent(PlayerEvent):
+    """Called when a player toggles their sneaking state."""
+    @property
+    def is_sneaking(self) -> bool:
+        """Returns whether the player is now sneaking or not."""
+
+class PlayerToggleSprintEvent(PlayerEvent):
+    """Called when a player toggles their sprinting state."""
+    @property
+    def is_sprinting(self) -> bool:
+        """Gets whether the player is now sprinting or not."""
 
 class PlayerPortalEvent(PlayerTeleportEvent):
     """
@@ -1519,9 +1623,11 @@ class PlayerPortalEvent(PlayerTeleportEvent):
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
         """
 
-class PlayerPickupItemEvent(PlayerEvent, Cancellable):
+class PlayerPickupExperienceEvent(PlayerEvent, Cancellable):
     """
-    Called when a player picks an item up from the ground.
+    Called when a player is attempting to pick up an experience orb.
+
+    Cancelling the event cancels picking up the experience orb, leaving it in the world.
     """
     @property
     def cancelled(self) -> bool:
@@ -1545,15 +1651,50 @@ class PlayerPickupItemEvent(PlayerEvent, Cancellable):
         """
 
     @property
-    def item(self) -> Item:
+    def experience_orb(self) -> Actor:
+        """The experience orb that the player is picking up."""
+
+class PlayerPickupItemEvent(PlayerEvent, Cancellable):
+    """Called when a player picks an item up from the ground."""
+    @property
+    def cancelled(self) -> bool:
         """
-        Gets the Item picked up by the entity.
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
         """
 
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def item(self) -> Item:
+        """Gets the Item picked up by the entity."""
+
+class PlayerToggleCrawlEvent(PlayerEvent):
+    """Called when a player toggles their crawling state."""
+    @property
+    def is_crawling(self) -> bool:
+        """Whether the player is trying to start or stop crawling."""
+
+class PlayerToggleFlightEvent(PlayerEvent):
+    """Called when a player toggles their flying state."""
+    @property
+    def is_flying(self) -> bool:
+        """Whether the player is trying to start or stop flying."""
+
 class ServerEvent(Event):
-    """
-    Represents a server-related event
-    """
+    """Represents a server-related event"""
 
 class BroadcastMessageEvent(ServerEvent, Cancellable):
     """
@@ -1582,9 +1723,7 @@ class BroadcastMessageEvent(ServerEvent, Cancellable):
 
     @property
     def message(self) -> str | Translatable:
-        """
-        Gets or sets the message to broadcast.
-        """
+        """Gets or sets the message to broadcast."""
 
     @message.setter
     def message(self, arg1: str | Translatable) -> None: ...
@@ -1595,19 +1734,13 @@ class BroadcastMessageEvent(ServerEvent, Cancellable):
         """
 
 class MapInitializeEvent(ServerEvent):
-    """
-    Called when a map is initialized.
-    """
+    """Called when a map is initialized."""
     @property
     def map(self) -> MapView:
-        """
-        Gets the map initialized in this event.
-        """
+        """Gets the map initialized in this event."""
 
 class PacketReceiveEvent(ServerEvent, Cancellable):
-    """
-    Called when the server receives a packet from a connected client.
-    """
+    """Called when the server receives a packet from a connected client."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1631,20 +1764,16 @@ class PacketReceiveEvent(ServerEvent, Cancellable):
 
     @property
     def packet_id(self) -> int:
-        """
-        Gets the ID of the packet.
-        """
+        """Gets the ID of the packet."""
 
     @property
     def payload(self) -> bytes:
-        """
-        Gets or sets the raw packet data **excluding** the header.
-        """
+        """Gets or sets the raw packet data **excluding** the header."""
 
     @payload.setter
     def payload(self, arg1: bytes) -> None: ...
     @property
-    def player(self) -> Player:
+    def player(self) -> Player | None:
         """
         Gets the player involved in this event
         NOTE: This may return None if the packet is sent before the player completes the login process.
@@ -1652,9 +1781,7 @@ class PacketReceiveEvent(ServerEvent, Cancellable):
 
     @property
     def address(self) -> SocketAddress:
-        """
-        Gets the network address to which this packet is being sent.
-        """
+        """Gets the network address to which this packet is being sent."""
 
     @property
     def sub_client_id(self) -> int:
@@ -1663,9 +1790,7 @@ class PacketReceiveEvent(ServerEvent, Cancellable):
         """
 
 class PacketSendEvent(ServerEvent, Cancellable):
-    """
-    Called when the server sends a packet to a connected client.
-    """
+    """Called when the server sends a packet to a connected client."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1689,20 +1814,16 @@ class PacketSendEvent(ServerEvent, Cancellable):
 
     @property
     def packet_id(self) -> int:
-        """
-        Gets the ID of the packet.
-        """
+        """Gets the ID of the packet."""
 
     @property
     def payload(self) -> bytes:
-        """
-        Gets or sets the raw packet data **excluding** the header.
-        """
+        """Gets or sets the raw packet data **excluding** the header."""
 
     @payload.setter
     def payload(self, arg1: bytes) -> None: ...
     @property
-    def player(self) -> Player:
+    def player(self) -> Player | None:
         """
         Gets the player involved in this event
         NOTE: This may return None if the packet is sent before the player completes the login process.
@@ -1710,9 +1831,7 @@ class PacketSendEvent(ServerEvent, Cancellable):
 
     @property
     def address(self) -> SocketAddress:
-        """
-        Gets the network address to which this packet is being sent.
-        """
+        """Gets the network address to which this packet is being sent."""
 
     @property
     def sub_client_id(self) -> int:
@@ -1721,23 +1840,17 @@ class PacketSendEvent(ServerEvent, Cancellable):
         """
 
 class PluginEnableEvent(ServerEvent):
-    """
-    Called when a plugin is enabled.
-    """
+    """Called when a plugin is enabled."""
     @property
     def plugin(self) -> Plugin: ...
 
 class PluginDisableEvent(ServerEvent):
-    """
-    Called when a plugin is disabled.
-    """
+    """Called when a plugin is disabled."""
     @property
     def plugin(self) -> Plugin: ...
 
 class ScriptMessageEvent(ServerEvent, Cancellable):
-    """
-    Called when a message is sent by `/scriptevent` command
-    """
+    """Called when a message is sent by `/scriptevent` command"""
     @property
     def cancelled(self) -> bool:
         """
@@ -1761,26 +1874,18 @@ class ScriptMessageEvent(ServerEvent, Cancellable):
 
     @property
     def message_id(self) -> str:
-        """
-        Get the message id to send.
-        """
+        """Get the message id to send."""
 
     @property
     def message(self) -> str:
-        """
-        Get the message to send.
-        """
+        """Get the message to send."""
 
     @property
     def sender(self) -> CommandSender:
-        """
-        Gets the command sender who initiated the command.
-        """
+        """Gets the command sender who initiated the command."""
 
 class ServerCommandEvent(ServerEvent, Cancellable):
-    """
-    Called when the console runs a command, early in the process.
-    """
+    """Called when the console runs a command, early in the process."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1804,23 +1909,17 @@ class ServerCommandEvent(ServerEvent, Cancellable):
 
     @property
     def sender(self) -> CommandSender:
-        """
-        Get the command sender.
-        """
+        """Get the command sender."""
 
     @property
     def command(self) -> str:
-        """
-        Gets or sets the command that the server will execute
-        """
+        """Gets or sets the command that the server will execute"""
 
     @command.setter
     def command(self, arg1: str) -> None: ...
 
 class ServerListPingEvent(ServerEvent, Cancellable):
-    """
-    Called when a server ping is coming in.
-    """
+    """Called when a server ping is coming in."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1844,39 +1943,29 @@ class ServerListPingEvent(ServerEvent, Cancellable):
 
     @property
     def address(self) -> SocketAddress:
-        """
-        Get the address the ping is coming from.
-        """
+        """Get the address the ping is coming from."""
 
     @property
     def server_guid(self) -> str:
-        """
-        Get or set the unique identifier of the server.
-        """
+        """Get or set the unique identifier of the server."""
 
     @server_guid.setter
     def server_guid(self, arg1: str) -> None: ...
     @property
     def local_port(self) -> int:
-        """
-        Get or set the local port of the server.
-        """
+        """Get or set the local port of the server."""
 
     @local_port.setter
     def local_port(self, arg1: int) -> None: ...
     @property
     def motd(self) -> str:
-        """
-        Gets or sets the message of the day message.
-        """
+        """Gets or sets the message of the day message."""
 
     @motd.setter
     def motd(self, arg1: str) -> None: ...
     @property
     def network_protocol_version(self) -> int:
-        """
-        Get the network protocol version of this server
-        """
+        """Get the network protocol version of this server"""
 
     @property
     def minecraft_version_network(self) -> str:
@@ -1888,41 +1977,31 @@ class ServerListPingEvent(ServerEvent, Cancellable):
     def minecraft_version_network(self, arg1: str) -> None: ...
     @property
     def num_players(self) -> int:
-        """
-        Gets or sets the number of players online.
-        """
+        """Gets or sets the number of players online."""
 
     @num_players.setter
     def num_players(self, arg1: int) -> None: ...
     @property
     def max_players(self) -> int:
-        """
-        Gets or sets the maximum number of players allowed.
-        """
+        """Gets or sets the maximum number of players allowed."""
 
     @max_players.setter
     def max_players(self, arg1: int) -> None: ...
     @property
     def level_name(self) -> str:
-        """
-        Gets or sets the level name.
-        """
+        """Gets or sets the level name."""
 
     @level_name.setter
     def level_name(self, arg1: str) -> None: ...
     @property
     def game_mode(self) -> GameMode:
-        """
-        Gets or sets the current game mode.
-        """
+        """Gets or sets the current game mode."""
 
     @game_mode.setter
     def game_mode(self, arg1: GameMode) -> None: ...
 
 class ServerLoadEvent(ServerEvent):
-    """
-    Called when either the server startup or reload has completed.
-    """
+    """Called when either the server startup or reload has completed."""
     class LoadType(enum.Enum):
         STARTUP = 0
         RELOAD = 1
@@ -1933,19 +2012,13 @@ class ServerLoadEvent(ServerEvent):
     def type(self) -> LoadType: ...
 
 class WeatherEvent(Event):
-    """
-    Represents a weather-related event
-    """
+    """Represents a weather-related event"""
     @property
     def level(self) -> Level:
-        """
-        Returns the Level where this event is occurring
-        """
+        """Returns the Level where this event is occurring"""
 
 class ThunderChangeEvent(WeatherEvent, Cancellable):
-    """
-    Called when the thunder state in a world is changing.
-    """
+    """Called when the thunder state in a world is changing."""
     @property
     def cancelled(self) -> bool:
         """
@@ -1969,14 +2042,10 @@ class ThunderChangeEvent(WeatherEvent, Cancellable):
 
     @property
     def to_thunder_state(self) -> bool:
-        """
-        Gets the state of thunder that the world is being set to
-        """
+        """Gets the state of thunder that the world is being set to"""
 
 class WeatherChangeEvent(WeatherEvent, Cancellable):
-    """
-    Called when the weather (rain) state in a world is changing.
-    """
+    """Called when the weather (rain) state in a world is changing."""
     @property
     def cancelled(self) -> bool:
         """
@@ -2000,9 +2069,7 @@ class WeatherChangeEvent(WeatherEvent, Cancellable):
 
     @property
     def to_weather_state(self) -> bool:
-        """
-        Gets the state of weather that the world is being set to
-        """
+        """Gets the state of weather that the world is being set to"""
 
 def event_handler(
     func=None, *, priority: EventPriority = EventPriority.NORMAL, ignore_cancelled: bool = False

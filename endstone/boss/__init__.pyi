@@ -25,99 +25,67 @@ class BarColor(enum.Enum):
 
 class BarFlag(enum.Enum):
     DARKEN_SKY = 0
-    """
-    Darkens the sky like during fighting a wither.
-    """
+    """Darkens the sky like during fighting a wither."""
 
     CREATE_FOG = 1
-    """
-    Creates fog around the world.
-    """
+    """Creates fog around the world."""
 
 class BarStyle(enum.Enum):
     SOLID = 0
-    """
-    Makes the boss bar solid (no segments)
-    """
+    """Makes the boss bar solid (no segments)"""
 
     SEGMENTED_6 = 1
-    """
-    Splits the boss bar into 6 segments
-    """
+    """Splits the boss bar into 6 segments"""
 
     SEGMENTED_10 = 2
-    """
-    Splits the boss bar into 10 segments
-    """
+    """Splits the boss bar into 10 segments"""
 
     SEGMENTED_12 = 3
-    """
-    Splits the boss bar into 12 segments
-    """
+    """Splits the boss bar into 12 segments"""
 
     SEGMENTED_20 = 4
-    """
-    Splits the boss bar into 20 segments
-    """
+    """Splits the boss bar into 20 segments"""
 
 class BossBar:
-    """
-    Represents a boss bar that is displayed to players.
-    """
+    """Represents a boss bar that is displayed to players."""
     @property
     def title(self) -> str:
-        """
-        The title of this boss bar.
-        """
+        """The title of this boss bar."""
 
     @title.setter
     def title(self, arg1: str) -> None: ...
     @property
     def color(self) -> BarColor:
-        """
-        The color of this boss bar.
-        """
+        """The color of this boss bar."""
 
     @color.setter
     def color(self, arg1: BarColor) -> None: ...
     @property
     def style(self) -> BarStyle:
-        """
-        The style of this boss bar.
-        """
+        """The style of this boss bar."""
 
     @style.setter
     def style(self, arg1: BarStyle) -> None: ...
     @property
     def progress(self) -> float:
-        """
-        The progress of the bar between 0.0 and 1.0.
-        """
+        """The progress of the bar between 0.0 and 1.0."""
 
     @progress.setter
     def progress(self, arg1: float) -> None: ...
     @property
     def is_visible(self) -> bool:
-        """
-        If the boss bar is displayed to attached players.
-        """
+        """If the boss bar is displayed to attached players."""
 
     @is_visible.setter
     def is_visible(self, arg1: bool) -> None: ...
     def has_flag(self, flag: BarFlag) -> bool:
-        """
-        Checks whether this boss bar has the passed flag set.
-        """
+        """Checks whether this boss bar has the passed flag set."""
 
     def add_flag(self, flag: BarFlag) -> None:
-        """
-        Adds an optional flag to this boss bar.
-        """
+        """Adds an optional flag to this boss bar."""
 
     def remove_flag(self, flag: BarFlag) -> None:
-        """
-        Removes an existing flag on this boss bar.
-        """
+        """Removes an existing flag on this boss bar."""
 
     def add_player(self, player: Player) -> None:
         """
@@ -130,12 +98,8 @@ class BossBar:
         """
 
     def remove_all(self) -> None:
-        """
-        Removes all players from this boss bar.
-        """
+        """Removes all players from this boss bar."""
 
     @property
     def players(self) -> list[Player]:
-        """
-        Returns all players viewing this boss bar.
-        """
+        """Returns all players viewing this boss bar."""

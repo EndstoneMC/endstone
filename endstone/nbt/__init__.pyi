@@ -1,6 +1,4 @@
-"""
-Classes relating to the NBT data format.
-"""
+"""Classes relating to the NBT data format."""
 
 import collections.abc
 import typing

@@ -85,6 +85,7 @@ addopts = ["--ignore=tests/suite"]
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["src/endstone/python/stubgen.py"]
 lint.extend-select = ["I", "E", "F"]
 format.line-ending = "lf"
 

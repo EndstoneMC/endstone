@@ -1,304 +1,1539 @@
 #!/usr/bin/env python3
-# /// script
-# requires-python = ">=3.11"
-# dependencies = [
-#     "griffe>=2.1,<3",
-# ]
-# ///
+# pyright: strict
 
 """
-stubgen.py: pybind11 stub generation tool (griffe-backed)
+stubgen.py: pybind11 stub generation tool, adapted from nanobind's
 
-This is a rewrite of nanobind's ``stubgen.py``. It keeps nanobind's overall
-design -- a ``StubGen`` class with ``put_*`` methods that walk a module and
-emit ``.pyi`` text *directly* into a buffer, but replaces nanobind's object
-introspection with griffe.
+This file provides both an API (``nanobind.stubgen.StubGen``) and a command
+line interface to generate stubs for pybind11 extensions.
+
+To generate stubs on the command line, invoke the stub generator with a module
+name, which will place the newly generated ``.pyi`` file directly into the
+module folder.
+
+```
+python -m nanobind.stubgen -m <module name>
+```
+
+Specify ``-o <filename>`` or ``-O <path>`` to redirect the output somewhere
+else in case this is not desired.
+
+To programmatically generate stubs, construct an instance of the ``StubGen``
+class and repeatedly call ``.put()`` to register modules or contents within the
+modules (specific methods, classes, etc.). Afterwards, the ``.get()`` method
+returns a string containing the stub declarations.
+
+```
+from nanobind.stubgen import StubGen
+import my_module
+
+sg = StubGen()
+sg.put(my_module)
+print(sg.get())
+```
+
+Internals:
+----------
+
+The implementation of stubgen performs a DFS traversal of the loaded module and
+directly generates the stub in lockstep. There are no ASTs or other
+intermediate data structures to keep things as simple as possible. Every kind
+of object that could be encountered (functions, properties, values, types) has
+a corresponding ``put_..`` method, along with the main ``put()`` entry point
+that dispatches to the others as appropriate.
+
+Internally, stub generation converts pybind11 overload chains into '@overload'
+declarations that can be understood by the 'typing' module. The implementation
+reads the signatures that pybind11 writes at the top of each function's
+docstring.
+
+(Note that for now, the StubGen API is considered experimental and not subject
+ to the semantic versioning policy used by the nanobind project.)
 """
 
 import argparse
-import ast
+import builtins
+import enum
+from inspect import Signature, Parameter, signature, ismodule
 import io
+import textwrap
+import importlib
+import importlib.machinery
+import importlib.util
+import types
+import typing
+from dataclasses import dataclass
+from typing import Dict, Sequence, List, Optional, Set, Tuple, cast, Generator, Any, Callable, Union, Protocol, Literal
+from pathlib import Path
 import re
 import sys
-import textwrap
-from dataclasses import dataclass
-from pathlib import Path
-from re import Pattern
-from typing import List, Optional
 
-import griffe
-from griffe import (
-    Alias,
-    Attribute,
-    Class,
-    Extension,
-    Function,
-    Inspector,
-    Kind,
-    Module,
-    Object,
-    ObjectNode,
-    ParameterKind,
-)
+from re import Match, Pattern
 
-# Various standard attributes found in modules, classes, etc.
-SKIP_LIST = {
-    "__doc__",
-    "__module__",
-    "__name__",
-    "__new__",
-    "__builtins__",
-    "__cached__",
-    "__path__",
-    "__spec__",
-    "__loader__",
-    "__package__",
-    "__class__",
-    "__class_getitem__",
-    "__orig_bases__",
-    "__file__",
-    "__dict__",
-    "__weakref__",
-    "__format__",
-    "__firstlineno__",
-    "__static_attributes__",
-    "__annotations__",
-    "__annotate__",
+if sys.version_info < (3, 11):
+    try:
+        import typing_extensions
+    except ImportError:
+        raise RuntimeError(
+            "stubgen.py requires the 'typing_extensions' package on Python <3.11"
+        )
+else:
+    typing_extensions = None
+
+SKIP_LIST = [
+    # Various standard attributes found in modules, classes, etc.
+    "__doc__", "__module__", "__name__", "__new__", "__builtins__",
+    "__cached__", "__path__", "__version__", "__spec__", "__loader__",
+    "__package__", "__nb_signature__", "__class_getitem__", "__orig_bases__",
+    "__file__", "__dict__", "__weakref__", "__format__", "__nb_enum__",
+    "__firstlineno__", "__static_attributes__", "__annotations__", "__annotate__",
     "__annotate_func__",
-    "__qualname__",
-    "_pybind11_conduit_v1_",
-    # Auto-generated enum attributes synthesized by type checkers.
-    "_new_member_",
-    "_use_args_",
-    "_member_names_",
-    "_member_map_",
-    "_value2member_map_",
-    "_hashable_values_",
-    "_unhashable_values_",
-    "_unhashable_values_map_",
-    "_value_repr_",
-    "_generate_next_value_",
+
+    # Auto-generated enum attributes. Type checkers synthesize these, so they
+    # shouldn't appear in the stubs.
+    "_new_member_", "_use_args_", "_member_names_", "_member_map_",
+    "_value2member_map_", "_hashable_values_", "_unhashable_values_",
+    "_unhashable_values_map_", "_value_repr_",
+]
+
+# Interpreter-internal types.
+TYPES_TYPES = {
+    getattr(types, name): name for name in [
+        "MethodDescriptorType",
+        "MemberDescriptorType",
+        "ModuleType",
+    ]
 }
 
-# pybind11 native-enum value repr, e.g. <GameMode.ADVENTURE: 2>.
-_ENUM_RE = re.compile(r"<(?P<enum>\w+(?:\.\w+)+): (?P<value>-?\d+)>")
+# Type of an entry of the tuple that ``pybind11_signature()`` returns.
+# It stores a function signature string and docstring.
+# (signature_str, doc_str)
+NbFunctionSignature = Tuple[str, Optional[str]]
 
-# A pybind11 docstring signature line: "[N. ][name](args)[ -> ret]".
-_PYBIND_SIG_RE = re.compile(
-    r"^\s*(?:(?P<num>\d+)\.\s+)?(?P<name>[A-Za-z_]\w*)?\((?P<args>.*)\)\s*(?:->\s*(?P<ret>.+?))?\s*$"
-)
+# Type of an entry of the ``__nb_signature__`` tuple of nanobind getters and setters.
+NbGetterSetterSignature = Tuple[str, str]
 
-
-# An enum-member default in a pybind11 signature: "<annotation> = <Enum.MEMBER: N>".
-_ENUM_DEFAULT_RE = re.compile(r"(?P<ann>[\w.]+)(?P<eq> = )<(?P<enum>\w+(?:\.\w+)+): -?\d+>")
-
-
-def _elevate_enum_default(m: "re.Match[str]") -> str:
-    # Rebind a bare enum default to its parameter's fully-qualified type, so
-    # simplify() shortens it like any other in-package name (nanobind arrives
-    # here via type_str, which fully-qualifies the default before simplifying).
-    ann, enum = m.group("ann"), m.group("enum")
-    cls, _, member = enum.rpartition(".")
-    if ann.rpartition(".")[2] == cls:
-        return f"{ann}{m.group('eq')}{ann}.{member}"
-    return f"{ann}{m.group('eq')}{enum}"
-
-
-def _clean_sig_args(name: Optional[str], args: str) -> str:
-    args = _ENUM_DEFAULT_RE.sub(_elevate_enum_default, args)
-    args = _ENUM_RE.sub(r"\g<enum>", args)
-    if name is None:
-        return re.sub(r"^arg0:\s*[\w.]+(?:\[[^:]*\])?", "self", args)
-    return re.sub(r"^self:\s*[\w.]+(?:\[[^:]*\])?", "self", args)
-
-
-def _valid_sig(sig: str) -> bool:
-    # pybind11 docstrings can carry non-Python types (e.g. C++ "endstone::Foo").
-    try:
-        ast.parse(f"def _{sig[4:]}: ...")
-        return True
-    except SyntaxError:
-        return False
-
-
-def is_private(name: str) -> bool:
-    return len(name) > 2 and ((name[0] == "_" and name[1] != "_") or (name[-1] == "_" and name[-2] != "_"))
-
-
-def _local_class_names(mod: Module) -> set:
-    # Classes defined in the module, including nested ones. pybind11 refers to
-    # same-module classes/enums by short name, so these must never be imported.
-    names: set = set()
-    stack = [mod]
-    while stack:
-        obj = stack.pop()
-        for name, member in obj.members.items():
-            if not isinstance(member, Alias) and member.kind == Kind.CLASS:
-                names.add(name)
-                stack.append(member)
-    return names
-
-
-def _extract_signatures(docstring) -> Optional[List[tuple]]:
-    """Parse pybind11 signature(s) from a docstring, mirroring nanobind's __nb_signature__.
-
-    Returns a list of (sig, doc) where sig is "def (args) -> ret"; pybind11
-    inlines default values into the signature text.
+class NamedObject(Protocol):
     """
-    lines = docstring.lines
-    if not lines:
-        return None
-    head = _PYBIND_SIG_RE.match(lines[0])
-    if head is None:
-        return None
-    if len(lines) >= 2 and lines[1].strip() == "Overloaded function.":
-        entries: List[tuple] = []
-        doc_start = 2
-        for i in range(2, len(lines)):
-            m = _PYBIND_SIG_RE.match(lines[i])
-            if m and m.group("ret") and m.group("num") == str(len(entries) + 1):
-                if entries:
-                    entries[-1] = (entries[-1][0], "\n".join(lines[doc_start:i]).strip() or None)
-                sig = f"def ({_clean_sig_args(m.group('name'), m.group('args'))}) -> {m.group('ret').strip()}"
-                if not _valid_sig(sig):
-                    raise ValueError(f"unparseable signature {sig[4:]!r}")
-                entries.append((sig, None))
-                doc_start = i + 1
-        if not entries:
-            return None
-        entries[-1] = (entries[-1][0], "\n".join(lines[doc_start:]).strip() or None)
-        return entries
-    if head.group("ret") is None:
-        return None
-    sig = f"def ({_clean_sig_args(head.group('name'), head.group('args'))}) -> {head.group('ret').strip()}"
-    if not _valid_sig(sig):
-        raise ValueError(f"unparseable signature {sig[4:]!r}")
-    return [(sig, "\n".join(lines[1:]).strip() or None)]
+    Typing protocol representing an object with __name__ and __module__ members
+    """
+    __module__: str
+    __name__: str
+
+class NbFunction(Protocol):
+    """
+    Typing protocol representing a nanobind function with its __nb_signature__ property
+    """
+    __module__: Literal["nanobind"]
+    __name__: Literal["nb_func", "nb_method"]
+    __nb_signature__: Tuple[NbFunctionSignature, ...]
+    __call__: Callable[..., Any]
 
 
-class Pybind11Support(Extension):
-    """Umbrella griffe extension for pybind11 quirks"""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.errors: List[str] = []
-
-    def on_module_instance(self, *, node, mod: Module, agent, **kwargs) -> None:
-        """Force griffe to inspect pybind11 submodules that share the parent's binary."""
-        if not isinstance(node, ObjectNode) or not isinstance(agent, Inspector):
-            return
-        for child in node.children:
-            if child.alias_target_path is None or not child.is_module:
-                continue
-            if child.alias_target_path != f"{agent.current.path}.{child.name}":
-                continue
-            if getattr(child.obj, "__file__", None) == getattr(node.obj, "__file__", None):
-                delattr(child.obj, "__file__")
-
-    def on_members(self, *, node, obj: Object, agent, **kwargs) -> None:
-        """Restore ``__dict__`` (definition) order; griffe's ``getmembers`` sorts alphabetically."""
-        if not isinstance(node, ObjectNode) or not isinstance(agent, Inspector):
-            return
-        ordered = {}
-        for k in node.obj.__dict__:
-            if k in obj.members:
-                ordered[k] = obj.members.pop(k)
-        obj.members.update(ordered)
-
-    def on_attribute_instance(self, *, node, attr: Attribute, agent, **kwargs) -> None:
-        """Strip inherited docstrings and attach property setters/deleters."""
-        if not isinstance(node, ObjectNode) or not isinstance(agent, Inspector):
-            return
-        # Drop docstrings inherited from the value's type.
-        if attr.docstring is not None and attr.docstring.value == type(node.obj).__doc__:
-            attr.docstring = None
-        # griffe records only the getter; rebuild setter/deleter from the descriptor.
-        if "property" not in attr.labels:
-            return
-        fget = getattr(node.obj, "fget", None)
-        if fget is not None and fget.__doc__:
-            m = _PYBIND_SIG_RE.match(fget.__doc__.splitlines()[0])
-            if m is not None and m.group("ret"):
-                # Keep the fully-qualified string; assigning attr.annotation lets
-                # griffe round-trip it (str -> Expr -> str) and drop the module
-                # prefix, so a cross-module type like endstone._python.command.Command
-                # would collapse to a bare, unresolved "Command".
-                attr._pybind11_annotation_ = m.group("ret").strip()
-        if fset := getattr(node.obj, "fset", None):
-            fset_node = ObjectNode(fset, node.name, node)
-            attr.setter = Function(name=node.name, docstring=agent._get_docstring(fset_node), parent=agent.current)
-            attr.labels.add("writable")
-            agent.extensions.call("on_instance", node=fset_node, obj=attr.setter, agent=agent)
-            agent.extensions.call("on_function_instance", node=fset_node, func=attr.setter, agent=agent)
-        if fdel := getattr(node.obj, "fdel", None):
-            fdel_node = ObjectNode(fdel, node.name, node)
-            attr.deleter = Function(name=node.name, docstring=agent._get_docstring(fdel_node), parent=agent.current)
-            attr.labels.add("deletable")
-            agent.extensions.call("on_instance", node=fdel_node, obj=attr.deleter, agent=agent)
-            agent.extensions.call("on_function_instance", node=fdel_node, func=attr.deleter, agent=agent)
-
-    def on_function_instance(self, *, node, func: Function, agent, **kwargs) -> None:
-        """Parse the docstring signature(s) into func._pybind11_signature_ (see __nb_signature__)."""
-        if not isinstance(node, ObjectNode) or not isinstance(agent, Inspector):
-            return
-        if not func.docstring:
-            return
-        try:
-            sigs = _extract_signatures(func.docstring)
-        except ValueError as e:
-            self.errors.append(f"{func.path}: {e}")
-            return
-        if sigs is not None:
-            func._pybind11_signature_ = sigs
-            func.docstring = None
+@typing.runtime_checkable
+class NbGetterSetter(Protocol):
+    __nb_signature__: Tuple[NbGetterSetterSignature, ...]
 
 
-def load(module_name: str) -> Module:
-    """Load a module into a griffe tree with the pybind11 loading plumbing."""
-    support = Pybind11Support()
-    module = griffe.load(module_name, extensions=griffe.load_extensions(support))
-    # Hooks collect errors here rather than raise; griffe mangles exceptions
-    # thrown inside a hook into a generic ImportError.
-    if support.errors:
-        raise ValueError(f"{module_name}:\n  " + "\n  ".join(support.errors))
-    if not isinstance(module, Module):
-        raise ValueError(f"{module_name!r} is not a module")
-    return module
+class NbStaticProperty(Protocol):
+    """Typing protocol representing a nanobind static property"""
+    __module__: Literal["nanobind"]
+    __name__: Literal["nb_static_property"]
+    fget: NbGetterSetter
+    fset: NbGetterSetter
 
 
-# --------------------------------------------------------------------------- #
-#  Pattern files                                                               #
-# --------------------------------------------------------------------------- #
+class NbType(Protocol):
+    """typing protocol representing a nanobind type object"""
+    __module__: Literal["nanobind"]
+    __name__: Literal["nb_type"]
+    __bases__: Tuple[Any, ...]
 
 
 @dataclass
 class ReplacePattern:
+    """
+    A compiled query (regular expression) and replacement pattern. Patterns can
+    be loaded using the ``load_pattern_file()`` function defined below
+    """
+
+    # A replacement patterns as produced by ``load_pattern_file()`` below
     query: Pattern[str]
     lines: List[str]
     matches: int
 
 
+def create_subdirectory_for_module(module: types.ModuleType) -> bool:
+    """
+    When creating stubs recursively, prefer putting information directly
+    into a ``submodule.pyi`` file unless the submodule has sub-submodules,
+    or is defined in a nested directory (e.g. ``submodule/__init__.py``).
+    In those two cases, put the stubs into ``submodule/__init__.pyi``
+    """
+
+    for child in module.__dict__.values():
+        if ismodule(child):
+            parent_name, _, _ = child.__name__.rpartition(".")
+            if parent_name == module.__name__:
+                return True
+
+    return hasattr(module, '__file__') \
+        and module.__file__ is not None \
+        and module.__file__.endswith('__init__.py')
+
+
+def is_pybind11_function(fn: object) -> bool:
+    record = type(getattr(fn, "__self__", None))
+    return isinstance(fn, types.BuiltinFunctionType) \
+        and record.__module__ == "pybind11_builtins" \
+        and record.__name__.startswith("pybind11_detail_function_record_")
+
+
+pybind11_enum_default = re.compile(r"(?P<ann>[\w.]+) = <(?P<cls>\w+)\.(?P<name>\w+): -?\d+>")
+
+
+def pybind11_enum_defaults(sig_str: str) -> str:
+    def member(m: Match[str]) -> str:
+        ann = m.group("ann")
+        if ann.rpartition(".")[2] != m.group("cls"):
+            return m.group(0)
+        return f"{ann} = {ann}.{m.group('name')}"
+
+    return pybind11_enum_default.sub(member, sig_str)
+
+
+def pybind11_signature(fn: object) -> Tuple[NbFunctionSignature, ...]:
+    lines = cast(str, fn.__doc__).split("\n")
+    if lines[1:2] != ["Overloaded function."]:
+        doc = "\n".join(lines[1:])
+        return ((pybind11_enum_defaults("def " + lines[0]), doc if doc.strip() else None),)
+
+    name = cast(NamedObject, fn).__name__
+    heads: List[int] = []
+    for i, line in enumerate(lines):
+        if line.startswith(f"{len(heads) + 1}. {name}("):
+            heads.append(i)
+
+    sigs: List[NbFunctionSignature] = []
+    for k, i in enumerate(heads):
+        end = heads[k + 1] if k + 1 < len(heads) else len(lines)
+        doc = "\n".join(lines[i + 1 : end])
+        sigs.append((pybind11_enum_defaults("def " + lines[i].partition(" ")[2]), doc if doc.strip() else None))
+    return tuple(sigs)
+
+
+class StubGen:
+    def __init__(
+        self,
+        module: types.ModuleType,
+        recursive: bool = False,
+        include_docstrings: bool = True,
+        include_private: bool = False,
+        include_internal_imports: bool = True,
+        include_external_imports: bool = False,
+        max_expr_length: int = 50,
+        patterns: Optional[List[ReplacePattern]] = None,
+        quiet: bool = True,
+        output_file: Optional[Path] = None
+    ) -> None:
+        # Module to check for name conflicts when adding helper imports
+        self.module = module
+
+        # Include docstrings in the generated stub?
+        self.include_docstrings = include_docstrings
+
+        # Recurse into submodules?
+        self.recursive = recursive
+
+        # Include private members that start or end with a single underscore?
+        self.include_private = include_private
+
+        # Include types and functions imported from the same package (but a different module)
+        self.include_internal_imports = include_internal_imports
+
+        # Include types and functions imported from external packages?
+        self.include_external_imports = include_external_imports
+
+        # Maximal length (in characters) before an expression gets abbreviated as '...'
+        self.max_expr_length = max_expr_length
+
+        # Replacement patterns as produced by ``load_pattern_file()`` below
+        self.patterns = patterns if patterns is not None else []
+
+        # Set this to ``True`` if output to stdout is unacceptable
+        self.quiet = quiet
+
+        # Target filename, only needed for recursive stub generation
+        self.output_file = output_file
+
+        # ---------- Internal fields ----------
+
+        # Current depth / indentation level
+        self.depth = 0
+
+        # Output buffer
+        self._output = io.StringIO()
+
+        # A stack to avoid infinite recursion
+        self.stack: List[object] = []
+
+        # An identifier associated with the top element of the stack
+        self.prefix = module.__name__
+
+        # Import bindings accumulated during stub generation
+        # Maps local name -> (module, member or None, export)
+        self.bindings: Dict[str, Tuple[str, Optional[str], bool]] = {}
+
+        # Modules referenced by qualified names in signatures ('import a.b')
+        self.module_refs: Set[str] = set()
+
+        # ---------- Regular expressions ----------
+
+        # Reject matches that continue an identifier or dotted name
+        sep_before = r"(?<![\w.])"
+
+        # Reject matches followed by a '.' (part of a longer dotted name)
+        sep_after = r"(?!\.)"
+
+        # Regexp matching a Python identifier
+        identifier = r"[^\d\W]\w*"
+
+        # Precompile RE a sequence of identifiers separated by periods
+        self.id_seq = re.compile(
+            sep_before
+            + "((?:"
+            + identifier
+            + r"\.)+)("
+            + identifier
+            + r")\b"
+            + sep_after
+        )
+
+        # Types which moved from typing.* to collections.abc in Python 3.9
+        self.abc_re = re.compile(
+            'typing.(AsyncGenerator|AsyncIterable|AsyncIterator|Awaitable|Callable|'
+            'Collection|Container|Coroutine|Generator|Hashable|ItemsView|'
+            'Iterable|Iterator|KeysView|Mapping|MappingView|MutableMapping|'
+            'MutableSequence|MutableSet|Sequence|ValuesView)'
+        )
+
+    @property
+    def output(self) -> str:
+        """Get the current output as a string."""
+        return self._output.getvalue()
+
+    def write(self, s: str) -> None:
+        """Append raw characters to the output"""
+        self._output.write(s)
+
+    def write_ln(self, line: str) -> None:
+        """Append an indented line"""
+        if len(line) != 0 and not line.isspace():
+            self._output.write("    " * self.depth + line)
+        self._output.write("\n")
+
+    def _replace_tail(self, num_chars: int, replacement: str) -> None:
+        """Remove the last num_chars from output and append replacement."""
+        self._output.seek(self._output.tell() - num_chars)
+        self._output.truncate()
+        self._output.write(replacement)
+
+    def format_docstr(self, docstr: str, depth: int) -> str:
+        """Format a single or multi-line docstring with given indentation"""
+        docstr = textwrap.dedent(docstr).strip()
+        # Escape whatever could terminate or corrupt the triple-quoted string
+        docstr = docstr.replace("\\", "\\\\").replace('"""', '\\"\\"\\"')
+        if docstr.endswith('"'):
+            docstr = docstr[:-1] + '\\"'
+        if len(docstr) > 70 or "\n" in docstr:
+            docstr = "\n" + docstr + "\n"
+        docstr = f'"""{docstr}"""\n'
+        return textwrap.indent(docstr, "    " * depth)
+
+    def put_docstr(self, docstr: str) -> None:
+        """Append an indented single or multi-line docstring"""
+        self.write(self.format_docstr(docstr, self.depth))
+
+    def put_nb_overload(
+        self,
+        fn: NbFunction,
+        sig: NbFunctionSignature,
+        name: Optional[str] = None,
+        is_classmethod: bool = False,
+        is_staticmethod: bool = False,
+    ) -> None:
+        """
+        The ``put_nb_func()`` repeatedly calls this method to render the
+        individual method overloads.
+        """
+        sig_str, docstr = cast(str, sig[0]), cast(str, sig[1])
+
+        # Label anonymous functions
+        if sig_str.startswith("def (") and name is not None:
+            sig_str = "def " + name + sig_str[4:]
+
+        # Simplify type names present in the signature
+        paren = sig_str.find("(")
+        sig_str = sig_str[:paren] + self.simplify_types(sig_str[paren:])
+
+        if is_classmethod or (self.depth > 0 and not is_staticmethod):
+            # Rewrite the first parameter to just 'cls' or 'self'. Its annotation
+            # may contain commas, so scan for its end at bracket depth zero.
+            pos = paren = sig_str.index("(") + 1
+            depth = 0
+            for pos in range(paren, len(sig_str)):
+                c = sig_str[pos]
+                if depth == 0 and c in ",)":
+                    break
+                depth += (c in "([{") - (c in ")]}")
+            sig_str = sig_str[:paren] + ("cls" if is_classmethod else "self") + sig_str[pos:]
+        elif is_staticmethod:
+            self.write_ln("@staticmethod")
+
+        if not docstr or not self.include_docstrings:
+            for s in sig_str.split("\n"):
+                self.write_ln(s)
+            self._replace_tail(1, ": ...\n")
+        else:
+            docstr = textwrap.dedent(docstr)
+            for s in sig_str.split("\n"):
+                self.write_ln(s)
+            self._replace_tail(1, ":\n")
+            self.depth += 1
+            self.put_docstr(docstr)
+            self.depth -= 1
+        self.write("\n")
+
+    def put_nb_func(
+        self, fn: NbFunction, name: Optional[str] = None, is_classmethod: bool = False,
+        is_staticmethod: bool = False,
+    ) -> None:
+        """Append a pybind11 function binding to the stub"""
+        sigs = pybind11_signature(fn)
+        count = len(sigs)
+        assert count > 0
+        if count == 1:
+            # No overloads write directly
+            self.put_nb_overload(fn, sigs[0], name, is_classmethod=is_classmethod,
+                                 is_staticmethod=is_staticmethod)
+        else:
+            # Render an @overload-decorated chain. When several overloads share
+            # a docstring, keep it only on the last one: type checkers resolve
+            # to the first non-empty docstring regardless of position, while
+            # tools that read the final declaration (e.g. sphinx-autoapi) expect
+            # it there. This also avoids duplicating the text.
+            overload = self.bind("typing", "overload")
+            last_idx: Dict[str, int] = {}
+            for i, s in enumerate(sigs):
+                if s[1] is not None:
+                    last_idx[s[1]] = i
+            for i, s in enumerate(sigs):
+                docstr = s[1]
+                if docstr is not None and last_idx[docstr] != i:
+                    s = (s[0], None)
+                self.write_ln(f"@{overload}")
+                self.put_nb_overload(fn, s, name, is_classmethod=is_classmethod,
+                                     is_staticmethod=is_staticmethod)
+
+    def put_function(self, fn: Callable[..., Any], name: Optional[str] = None, parent: Optional[object] = None):
+        """Append a function of an arbitrary type to the stub"""
+        # A pybind11 class without a bound constructor exposes a '__init__'
+        # wrapper descriptor for its error-raising default 'tp_init'. Skip it.
+        if name == "__init__" and isinstance(fn, types.WrapperDescriptorType) \
+                and type(parent).__name__ == "pybind11_type":
+            return
+
+        fn_module = getattr(fn, "__module__", None)
+        fn_name = getattr(fn, "__name__", None)
+
+        # Check if this function is an alias from *another* module
+        if name and fn_module and fn_module != self.module.__name__:
+            self.put_value(fn, name)
+            return
+
+        # Check if this function is an alias from the *same* module
+        if name and fn_name and name != fn_name:
+            self.write_ln(f"{name} = {fn_name}\n")
+            return
+
+        # Unwrap staticmethod/classmethod descriptors.
+        if is_staticmethod := isinstance(fn, staticmethod):
+            fn = fn.__func__
+        if is_classmethod := isinstance(fn, classmethod):
+            self.write_ln("@classmethod")
+            fn = fn.__func__
+        if type(fn).__name__ == "instancemethod":
+            fn = fn.__func__
+
+        # Special handling for pybind11 functions with overloads.
+        if is_pybind11_function(fn):
+            fn = cast(NbFunction, fn)
+            self.put_nb_func(fn, name, is_classmethod=is_classmethod, is_staticmethod=is_staticmethod)
+            return
+
+        if is_staticmethod:
+            self.write_ln("@staticmethod")
+
+        if name is None:
+            name = fn.__name__
+            assert name
+
+        overloads: Sequence[Callable[..., Any]] = []
+        if hasattr(fn, "__module__"):
+            if typing_extensions:
+                overloads = typing_extensions.get_overloads(fn)
+            else:
+                overloads = typing.get_overloads(fn)
+
+        if not overloads:
+            overloads = [fn]
+
+        for i, fno in enumerate(overloads):
+            if len(overloads) > 1:
+                overload = self.bind("typing", "overload")
+                self.write_ln(f"@{overload}")
+
+            try:
+                sig = signature(fno)
+            except ValueError:
+                sig = None
+
+            if sig is not None:
+                sig_str = f"{name}{self.signature_str(sig)}"
+            else:
+                # If inspect.signature fails, use a maximally permissive type.
+                any_type = self.bind("typing", "Any")
+                sig_str = f"{name}(*args, **kwargs) -> {any_type}"
+
+            # Potentially copy docstring from the implementation function
+            docstr = fno.__doc__
+            if i == 0 and not docstr and fn.__doc__:
+                docstr = fn.__doc__
+
+            if not docstr or not self.include_docstrings:
+                self.write_ln("def " + sig_str + ": ...")
+            else:
+                self.write_ln("def " + sig_str + ":")
+                self.depth += 1
+                self.put_docstr(docstr)
+                self.depth -= 1
+            self.write("\n")
+
+    def put_property(self, prop: property, name: Optional[str]):
+        """Append a Python 'property' object"""
+        fget, fset = prop.fget, prop.fset
+
+        if fget is None:
+            # A stub cannot express a property without a getter. Emit a plain
+            # attribute annotated with the setter's argument type if available.
+            tp_str = None
+            if isinstance(fset, NbGetterSetter):
+                # Capture 'T' in a setter signature 'def name(self, value: T, /) -> None'
+                m = re.search(r",\s*\w+\s*:\s*(.+?)(?:,\s*/\s*)?\)\s*->",
+                              fset.__nb_signature__[0][0])
+                tp_str = self.simplify_types(m.group(1)) if m else None
+            elif fset is not None:
+                try:
+                    ann = list(signature(fset).parameters.values())[1].annotation
+                    if ann is not Parameter.empty:
+                        tp_str = self.type_str(ann)
+                except (ValueError, TypeError, IndexError):
+                    pass
+            if tp_str is None:
+                tp_str = self.bind("typing", "Any")
+            self.write_ln(f"{name}: {tp_str}")
+            if prop.__doc__ and self.include_docstrings:
+                self.put_docstr(prop.__doc__)
+            self.write("\n")
+            return
+
+        self.write_ln("@property")
+        if is_pybind11_function(fget):
+            fget = cast(NbFunction, fget)
+            self.put_nb_overload(fget, (pybind11_signature(fget)[0][0], prop.__doc__ or None), name)
+        else:
+            self.put(fget, name=name)
+        if fset:
+            self.write_ln(f"@{name}.setter")
+            docstrings_backup = self.include_docstrings
+            if isinstance(fget, NbGetterSetter) and isinstance(fset, NbGetterSetter):
+                doc1 = fget.__nb_signature__[0][1]
+                doc2 = fset.__nb_signature__[0][1]
+                if doc1 and doc2 and doc1 == doc2:
+                    self.include_docstrings = False
+            self.put(prop.fset, name=name)
+            self.include_docstrings = docstrings_backup
+
+    def put_nb_static_property(
+        self,
+        name: Optional[str],
+        prop: NbStaticProperty,
+        parent: Optional[object] = None,
+    ):
+        """Append a 'nb_static_property' object"""
+        # Read-only static properties are annotated as 'Final', which a type
+        # checker forbids redeclaring in a subclass. If a base class already
+        # declares a static property of the same name, the subclass inherits
+        # it, so skip re-emitting it here (it would add nothing typing-wise).
+        if prop.fset is None and isinstance(parent, type) and any(
+            isinstance(base.__dict__.get(name), type(prop))
+            for base in parent.__mro__[1:]
+        ):
+            return
+
+        getter_sig = pybind11_signature(prop.fget)[0][0]
+        pos = getter_sig.find(") -> ")
+        if pos == -1:
+            raise RuntimeError(f"Static property '{name}' ({getter_sig}) has an invalid signature!")
+        tp = self.simplify_types(getter_sig[pos + 5 :])
+        # 'Final' at class scope already implies 'ClassVar', and per PEP 591
+        # the two must not be combined (e.g. 'ClassVar[Final[int]]' is invalid).
+        if prop.fset is None:
+            tp = f"{self.bind('typing', 'Final')}[{tp}]"
+        else:
+            tp = f"{self.bind('typing', 'ClassVar')}[{tp}]"
+        self.write_ln(f"{name}: {tp} = ...")
+        if prop.__doc__ and self.include_docstrings:
+            self.put_docstr(prop.__doc__)
+        self.write("\n")
+
+    def put_type(self, tp: NbType, name: Optional[str]):
+        """Append a 'nb_type' type object"""
+        tp_name, tp_mod_name = tp.__name__, tp.__module__
+        mod_name = self.module.__name__
+
+        if name and (name != tp_name or mod_name != tp_mod_name):
+            same_module = tp_mod_name == mod_name
+            same_toplevel_module = tp_mod_name.split(".")[0] == mod_name.split(".")[0]
+
+            if same_module:
+                # This is an alias of a type in the same module or same top-level module
+                if sys.version_info >= (3, 10, 0):
+                    alias_tp = self.bind("typing", "TypeAlias")
+                else:
+                    alias_tp = self.bind("typing_extensions", "TypeAlias")
+                self.write_ln(f"{name}: {alias_tp} = {tp.__qualname__}\n")
+            elif self.include_external_imports or (same_toplevel_module and self.include_internal_imports):
+                # Import from a different module
+                self.put_value(tp, name)
+        else:
+            docstr = tp.__doc__
+            tp_dict = dict(tp.__dict__)
+
+            self.write_ln(f"class {tp_name}:")
+            bases: Tuple[Any, ...] = getattr(tp, "__orig_bases__", tp.__bases__)
+            tp_bases = [self.type_str(base) for base in bases
+                        if (getattr(base, "__module__", None), getattr(base, "__qualname__", None))
+                        != ("pybind11_builtins", "pybind11_object")]
+
+            if tp_bases and tp_bases != ["object"]:
+                self._replace_tail(2, "(")
+                for i, base in enumerate(tp_bases):
+                    if i:
+                        self.write(", ")
+                    self.write(base)
+                self.write("):\n")
+
+            self.depth += 1
+            output_pos = self._output.tell()
+            if docstr and self.include_docstrings:
+                self.put_docstr(docstr)
+                if len(tp_dict):
+                    self.write("\n")
+            self.apply_pattern(self.prefix + ".__prefix__", None)
+            for k, v in tp_dict.items():
+                self.put(v, k, tp)
+            self.apply_pattern(self.prefix + ".__suffix__", None)
+            if output_pos == self._output.tell():
+                self.write_ln("pass\n")
+            self.depth -= 1
+
+    def is_function(self, tp: type) -> bool:
+        """
+        Test if this is one of the many types of built-in functions supported
+        by Python, or if it is a nanobind ``nb_func``.
+        """
+        return (
+            issubclass(tp, types.FunctionType)
+            or issubclass(tp, types.BuiltinFunctionType)
+            or issubclass(tp, types.WrapperDescriptorType)
+            or issubclass(tp, staticmethod)
+            or issubclass(tp, classmethod)
+            or (tp.__module__ == "builtins" and tp.__name__ == "instancemethod")
+            or (tp.__module__ == "nanobind" and tp.__name__ in ("nb_func", "nb_method"))
+        )
+
+    def put_value(self, value: object, name: str, parent: Optional[object] = None, abbrev: bool = True) -> None:
+        """
+        Render a ``name: type = value`` assignment at the module, class, or
+        enum scope.
+
+        The parameter ``abbrev`` indicates if it is acceptable to reduce very
+        long expressions to ``...``.
+        """
+        tp = type(value)
+
+        # Ignore module imports of non-type values like 'from typing import Optional'
+        if (
+            not self.include_external_imports
+            and tp.__module__ == "typing"
+            and str(value) == f"typing.{name}"
+        ):
+            return
+
+        if tp.__module__ == '__future__':
+            return
+
+        if isinstance(value, enum.Enum) and isinstance(parent, type) and issubclass(tp, parent):
+            # This is an entry of an enumeration
+            self.write_ln(f"{name} = {value._value_!r}")
+            doc = vars(value).get("__doc__")
+            if doc and self.include_docstrings:
+                self.put_docstr(doc)
+            self.write("\n")
+        elif self.is_function(tp) or isinstance(value, type):
+            named_value = cast(NamedObject, value)
+            same_toplevel_module = named_value.__module__.split(".")[0] == self.module.__name__.split(".")[0]
+
+            if self.include_external_imports or (same_toplevel_module and self.include_internal_imports):
+                # This is a function or a type, import it from its actual source
+                self.bind(named_value.__module__, named_value.__name__, name, export=True)
+        else:
+            value_str = self.expr_str(value, abbrev)
+
+            if value_str is None:
+                value_str = "..."
+
+            # Catch a few different typing.* constructs
+            if self.is_type_var(tp):
+                annotation = ""
+            elif typing.get_origin(value):
+                if sys.version_info >= (3, 10, 0):
+                    annotation = ": " + self.bind("typing", "TypeAlias")
+                else:
+                    annotation = ": " + self.bind("typing_extensions", "TypeAlias")
+            else:
+                annotation = f": {self.type_str(tp)}"
+
+            self.write_ln(f"{name}{annotation} = {value_str}\n")
+
+    def is_type_var(self, tp: type) -> bool:
+        if issubclass(tp, typing.TypeVar):
+            return True
+        if issubclass(tp, typing.ParamSpec):
+            return True
+        if sys.version_info >= (3, 11) and issubclass(tp, typing.TypeVarTuple):
+            return True
+        if typing_extensions is not None:
+            if issubclass(
+                tp,
+                (
+                    typing_extensions.TypeVar,
+                    typing_extensions.ParamSpec,
+                    typing_extensions.TypeVarTuple
+                )
+            ):
+                return True
+        return False
+
+
+    def simplify_types(self, s: str) -> str:
+        """
+        Process types that occur within a signature string ``s`` and simplify
+        them. This function applies the following rules:
+
+        - "local_module.X" -> "X"
+
+        - "other_module.X" -> "other_module.X"
+          (with "import other_module" added at top)
+
+        - "builtins.X" -> "X"
+
+        - "NoneType" -> "None"
+
+        - "collections.abc.X" -> "X"
+          (with "from collections.abc import X" added at top)
+
+        - "typing.X" -> "X"
+          (with "from typing import X" added at top, potentially
+           changed to 'collections.abc' on newer Python versions)
+        """
+
+        if sys.version_info >= (3, 13):
+            s = s.replace("typing_extensions.CapsuleType", "types.CapsuleType")
+
+        s = self.abc_re.sub(r'collections.abc.\1', s)
+
+        # Process other type names and add suitable import statements
+        def process_general(m: Match[str]) -> str:
+            def is_valid_module(module_name: str) -> bool:
+                try:
+                    return importlib.util.find_spec(module_name) is not None
+                except ValueError:
+                    # An already-imported module without a spec (e.g. __main__)
+                    return True
+                except ModuleNotFoundError:
+                    return False
+
+            full_name, mod_name, cls_name = m.group(0), m.group(1)[:-1], m.group(2)
+
+            if mod_name == "builtins":
+                # Simplify builtins
+                return cls_name if cls_name != "NoneType" else "None"
+
+            # Resolve module aliases (e.g. "import numpy as np"), which reach
+            # this point when PEP 563 turns annotations into strings
+            head, sep, tail = mod_name.partition(".")
+            head_mod = getattr(self.module, head, None)
+            if ismodule(head_mod) and head_mod.__name__ != head:
+                mod_name = head_mod.__name__ + sep + tail
+                full_name = mod_name + "." + cls_name
+
+            # Strip the module prefix from local classes, but only when the
+            # first segment is an actual runtime attribute (lazy modules)
+            mod_prefix = self.module.__name__ + "."
+            if full_name.startswith(mod_prefix) and \
+                    (result := full_name[len(mod_prefix) :]).split(".")[0] in self.module.__dict__:
+                return result
+            elif mod_name in ("typing", "typing_extensions", "collections.abc"):
+                # Import frequently-occurring typing classes and ABCs directly
+                return self.bind(mod_name, cls_name)
+            else:
+                # Handle nested names. While mod_name isn't a valid module, then
+                # move the last segment of the name from mod_name to cls_name
+                # and try again until we have the right partition.
+                search_mod_name = mod_name
+                search_cls_name = cls_name
+                while search_mod_name:
+                    if is_valid_module(search_mod_name):
+                        mod_name = search_mod_name
+                        cls_name = search_cls_name
+                        break
+                    search_mod_name, _, symbol = search_mod_name.rpartition(".")
+                    search_cls_name = f"{symbol}.{search_cls_name}"
+
+                # Import the module and reference the contained class by name
+                self.bind(mod_name)
+                return full_name
+
+        s = self.id_seq.sub(process_general, s)
+
+        return s
+
+    def apply_pattern(self, query: str, value: object) -> bool:
+        """
+        Check if ``value`` matches an entry of a pattern file. Applies the
+        pattern and returns ``True`` in that case, otherwise returns ``False``.
+        """
+
+        match: Optional[Match[str]] = None
+        pattern: Optional[ReplacePattern] = None
+
+        for pattern in self.patterns:
+            match = pattern.query.search(query)
+            if match:
+                break
+
+        if not match or not pattern:
+            return False
+
+        # '\doc' markers are consumed in order, one per overload
+        doc_index = 0
+
+        for line in pattern.lines:
+            ls = line.strip()
+            if ls == "\\doc":
+                # Docstring reference
+                fn = getattr(value, "__func__", value)
+                doc: Optional[str] = None
+                if is_pybind11_function(fn):
+                    sigs = pybind11_signature(fn)
+                    if doc_index < len(sigs):
+                        doc = sigs[doc_index][1]
+                    # Patterns with fewer markers than overloads fall back
+                    # to the first non-empty docstring
+                    if not doc:
+                        for tp_i in sigs:
+                            doc = tp_i[1]
+                            if doc:
+                                break
+                    doc_index += 1
+                elif value is None:
+                    # '__[pre/suf]fix__' have no object to copy from
+                    raise RuntimeError(
+                        "'\\doc' can only be used in patterns that replace "
+                        "an object with a docstring")
+                else:
+                    doc = getattr(value, "__doc__", None)
+                self.depth += 1
+                if doc and self.include_docstrings:
+                    self.put_docstr(doc)
+                else:
+                    self.write_ln("pass")
+                self.depth -= 1
+                continue
+            elif ls.startswith("\\from "):
+                items = ls[5:].split(" import ")
+                if len(items) != 2:
+                    raise RuntimeError(f"Could not parse import declaration {ls}")
+                for item in items[1].strip("()").split(","):
+                    item_list = item.split(" as ")
+                    import_module, import_name = (
+                        items[0].strip(),
+                        item_list[0].strip(),
+                    )
+                    import_as = item_list[1].strip() if len(item_list) > 1 else None
+                    self.bind(import_module, import_name, import_as)
+                continue
+            elif ls.startswith("\\import "):
+                # inline module imports like "\import A, B as b"
+                mod_list = ls[7:].split(",")
+                for mod in mod_list:
+                    items = mod.split(" as ")
+                    if len(items) == 1:
+                        modname, as_name = items[0].strip(), None
+                    elif len(items) == 2:
+                        modname, as_name = [i.strip() for i in items]
+                    else:
+                        raise RuntimeError(f"Could not parse import declaration {mod}")
+                    if as_name:
+                        self.bind(modname, name=as_name)
+                    else:
+                        self.bind(modname)
+                continue
+
+            groups = match.groups()
+            for i in reversed(range(len(groups))):
+                # Non-participating groups substitute as an empty string
+                line = line.replace(f"\\{i+1}", groups[i] or "")
+            for k, v in match.groupdict().items():
+                line = line.replace(f"\\{k}", v or "")
+            self.write_ln(line)
+
+        # Success, pattern was applied
+        pattern.matches += 1
+        return True
+
+    def put(self, value: object, name: Optional[str] = None, parent: Optional[object] = None) -> None:
+        old_prefix = self.prefix
+
+        if any(value is v for v in self.stack):
+            # Avoid infinite recursion due to cycles ('is' since '==' may be overloaded)
+            return
+
+        try:
+            self.stack.append(value)
+            self.prefix = self.prefix + (("." + name) if name else "")
+
+            # Check if an entry in a provided pattern file matches
+            if self.apply_pattern(self.prefix, value):
+                return
+
+            # Exclude various standard elements found in modules, classes, etc.
+            if name in SKIP_LIST:
+                return
+
+            # Exclude the capsule in which pybind11 keeps a module-local type's info
+            if name and name.startswith("__pybind11_module_local_v"):
+                return
+
+            is_type_alias = typing.get_origin(value) or (
+                isinstance(value, type)
+                and (value.__name__ != name or value.__module__ != self.module.__name__)
+            )
+
+            # Ignore private members unless the user requests their inclusion
+            if (
+                not self.include_private
+                and name
+                and not is_type_alias
+                and len(name) > 1
+                and (
+                    (name[0] == "_" and name[1] != "_")
+                    or (name[-1] == "_" and name[-2] != "_")
+                )
+            ):
+                return
+
+            tp = type(value)
+            tp_mod, tp_name = tp.__module__, tp.__name__
+
+            if ismodule(value):
+                if len(self.stack) != 1:
+                    value_name_s = value.__name__.split(".")
+                    module_name_s = self.module.__name__.split(".")
+                    if not self.include_external_imports and value_name_s[0] != module_name_s[0]:
+                        return
+
+                    # Skip bindings of ancestor modules, which the import
+                    # machinery plants into submodule namespaces
+                    if module_name_s[: len(value_name_s)] == value_name_s:
+                        return
+
+                    # Bind the module so that it stays accessible through this stub
+                    self.bind(value.__name__, name=name, export=True)
+
+                    in_recursive_mode = self.recursive and self.output_file is not None
+
+                    # If the user requested this, generate recursive stub files as well
+                    if in_recursive_mode and value_name_s[:-1] == module_name_s and self.output_file:
+                        if create_subdirectory_for_module(value):
+                            # Create a new subdirectory and start with an __init__.pyi file there
+                            dir_name = self.output_file.parents[0] / value_name_s[-1]
+                            dir_name.mkdir(parents=False, exist_ok=True)
+                            output_file = dir_name / '__init__.pyi'
+                        else:
+                            output_file = self.output_file.parents[0] / (value_name_s[-1] + '.pyi')
+
+                        sg = StubGen(
+                            module=value,
+                            recursive=self.recursive,
+                            include_docstrings=self.include_docstrings,
+                            include_private=self.include_private,
+                            include_external_imports=self.include_external_imports,
+                            include_internal_imports=self.include_internal_imports,
+                            max_expr_length=self.max_expr_length,
+                            patterns=self.patterns,
+                            output_file=output_file,
+                            quiet=self.quiet
+                        )
+
+                        sg.put(value)
+                        output_file = output_file.resolve()
+
+                        if not self.quiet:
+                            print(f'  - writing stub "{output_file}" ..')
+
+                        with open(output_file, "w", encoding='utf-8') as f:
+                            f.write(sg.get())
+                    return
+                else:
+                    self.apply_pattern(self.prefix + ".__prefix__", None)
+                    # using value.__dict__ rather than inspect.getmembers to
+                    # preserve insertion order. Copy it: emitting a member may
+                    # import a submodule, which binds an attribute here.
+                    for name, child in list(value.__dict__.items()):
+                        self.put(child, name=name, parent=value)
+                    self.apply_pattern(self.prefix + ".__suffix__", None)
+            elif self.is_function(tp):
+                value = cast(NbFunction, value)
+                self.put_function(value, name, parent)
+            elif issubclass(tp, type):
+                value = cast(NbType, value)
+                self.put_type(value, name)
+            elif tp_mod == "pybind11_builtins":
+                if tp_name == "pybind11_static_property":
+                    value = cast(NbStaticProperty, value)
+                    self.put_nb_static_property(name, value, parent)
+            elif tp_mod == "builtins":
+                if tp is property:
+                    value = cast(property, value)
+                    self.put_property(value, name)
+                else:
+                    assert name is not None
+                    abbrev = name != "__all__"
+                    self.put_value(value, name, parent, abbrev=abbrev)
+            else:
+                assert name is not None
+                self.put_value(value, name, parent)
+        finally:
+            self.stack.pop()
+            self.prefix = old_prefix
+
+    def bind(
+        self,
+        module: str,
+        member: Optional[str] = None,
+        name: Optional[str] = None,
+        export: bool = False,
+    ) -> str:
+        """
+        Register an import needed by the stub and return the local name that
+        refers to the imported object.
+
+        - ``module``: the source module. ``bind(module)`` alone records a
+          plain reference (``import a.b``) that resolves qualified names.
+        - ``member``: an object within ``module`` (``from m import x``).
+          When None, the binding refers to the module itself.
+        - ``name``: the desired local name. When None, it is derived from
+          ``member``, prefixing underscores to dodge conflicting names.
+        - ``export``: declares the name to be part of the module interface.
+          The binding then renders with the redundant re-export alias
+          (``x as x``) required by PEP 484.
+
+        Members of ``builtins`` need no import and keep their name.
+        """
+        if module == "builtins" and member and (not name or name == member):
+            return member
+
+        if member is None and name is None:
+            self.module_refs.add(module)
+            return module
+
+        local = name
+        if local is None:
+            assert member is not None
+            # Find a conflict-free local name, dodging attributes of the
+            # stubbed module that refer to something else
+            local = member
+            while True:
+                prev = self.bindings.get(local, None)
+                if prev is not None:
+                    # Reuse a matching previous binding, keeping its export flag
+                    if prev[:2] == (module, member):
+                        export = export or prev[2]
+                        break
+                elif not hasattr(self.module, local):
+                    break
+                else:
+                    # A module attribute of the same name is acceptable if
+                    # it refers to the same object
+                    try:
+                        if getattr(importlib.import_module(module), member) \
+                                is getattr(self.module, local):
+                            break
+                    except ImportError:
+                        pass
+                # Prefix with an underscore
+                local = "_" + local
+        else:
+            prev = self.bindings.get(local, None)
+            if prev is not None:
+                if prev[:2] == (module, member):
+                    export = export or prev[2]
+                elif not self.quiet:
+                    print(f"  - warning: the import of '{local}' shadows a "
+                          f"previous import from '{prev[0]}'.")
+
+        self.bindings[local] = (module, member, export)
+        return local
+
+    def expr_str(self, e: Any, abbrev: bool = True) -> Optional[str]:
+        """
+        Attempt to convert a value into valid Python syntax that regenerates
+        that value. When ``abbrev`` is True, the implementation gives up and
+        returns ``None`` when the expression is considered to be too
+        complicated.
+        """
+        tp = type(e)
+        if issubclass(tp, enum.Enum):
+            return self.type_str(tp) + '.' + e._name_
+        elif issubclass(tp, (int, type(None), type(builtins.Ellipsis))):
+            s = repr(e)
+            if len(s) < self.max_expr_length or not abbrev:
+                return s
+        elif issubclass(tp, float):
+            s = repr(e)
+            if "inf" in s or "nan" in s:
+                s = f"float('{s}')"
+            if len(s) < self.max_expr_length or not abbrev:
+                return s
+        elif issubclass(tp, type) or typing.get_origin(e):
+            return self.type_str(e)
+        elif issubclass(tp, typing.ForwardRef):
+            return f'"{e.__forward_arg__}"'
+        elif issubclass(tp, typing.ParamSpec) \
+            or (typing_extensions is not None and issubclass(tp, typing_extensions.ParamSpec)):
+            tv = self.bind(tp.__module__, "ParamSpec")
+            return f'{tv}("{e.__name__}")'
+        elif (sys.version_info >= (3, 11) and issubclass(tp, typing.TypeVarTuple)) \
+            or (typing_extensions is not None and issubclass(tp, typing_extensions.TypeVarTuple)):
+            tv = self.bind(tp.__module__, "TypeVarTuple")
+            s = f'{tv}("{e.__name__}"'
+            if sys.version_info >= (3, 13):
+                v = e.__default__
+                if v is not typing.NoDefault:
+                    v = self.expr_str(v, abbrev=False)
+                    if v is None:
+                        return None
+                    s += ", default=" + v
+            return s + ')'
+        elif issubclass(tp, typing.TypeVar):
+            tv = self.bind("typing", "TypeVar")
+            s = f'{tv}("{e.__name__}"'
+            for v in getattr(e, "__constraints__", ()):
+                v = self.type_str(v)
+                assert v
+                s += ", " + v
+            if v := getattr(e, "__bound__", None):
+                v = self.type_str(v)
+                assert v
+                s += ", bound=" + v
+            for k in ["contravariant", "covariant", "infer_variance"]:
+                v = getattr(e, f"__{k}__", None)
+                if v:
+                    v = self.expr_str(v, abbrev=False)
+                    if v is None:
+                        return None
+                    s += f", {k}=" + v
+            if sys.version_info >= (3, 13):
+                v = e.__default__
+                if v is not typing.NoDefault:
+                    v = self.expr_str(v, abbrev=False)
+                    if v is None:
+                        return None
+                    s += ", default=" + v
+            s += ")"
+            return s
+        elif issubclass(tp, str):
+            s = repr(e)
+            if len(s) < self.max_expr_length or not abbrev:
+                return s
+        elif issubclass(tp, list) or issubclass(tp, tuple):
+            e = [self.expr_str(v, abbrev) for v in e]
+            if None in e:
+                return None
+            if issubclass(tp, list):
+                s = "[" + ", ".join(e) + "]"
+            else:
+                s = "(" + ", ".join(e) + ")"
+            if len(s) < self.max_expr_length or not abbrev:
+                return s
+        elif issubclass(tp, dict):
+            e = [
+                (self.expr_str(k, abbrev), self.expr_str(v, abbrev))
+                for k, v in e.items()
+            ]
+            s = "{"
+            for i, (k, v) in enumerate(e):
+                if k is None or v is None:
+                    return None
+                s += k + " : " + v
+                if i + 1 < len(e):
+                    s += ", "
+            s += "}"
+            if len(s) < self.max_expr_length or not abbrev:
+                return s
+            pass
+        return None
+
+    def signature_str(self, s: Signature) -> str:
+        """Convert an inspect.Signature to into valid Python syntax"""
+        posonly_sep, kwonly_sep = False, True
+        params: List[str] = []
+
+        # Logic for placing '*' and '/' based on the
+        # signature.Signature implementation
+        for param in s.parameters.values():
+            kind = param.kind
+
+            if kind == Parameter.POSITIONAL_ONLY:
+                posonly_sep = True
+            elif posonly_sep:
+                params.append("/")
+                posonly_sep = False
+
+            if kind == Parameter.VAR_POSITIONAL:
+                kwonly_sep = False
+            elif kind == Parameter.KEYWORD_ONLY and kwonly_sep:
+                params.append("*")
+                kwonly_sep = False
+            params.append(self.param_str(param))
+
+        if posonly_sep:
+            params.append("/")
+
+        result = f"({', '.join(params)})"
+        if s.return_annotation != Signature.empty:
+            result += " -> " + self.type_str(s.return_annotation)
+        return result
+
+    def param_str(self, p: Parameter) -> str:
+        result = ""
+        if p.kind == Parameter.VAR_POSITIONAL:
+            result += "*"
+        elif p.kind == Parameter.VAR_KEYWORD:
+            result += "**"
+        result += p.name
+        has_type = p.annotation != Parameter.empty
+        has_def = p.default != Parameter.empty
+
+        if has_type:
+            result += ": " + self.type_str(p.annotation)
+        if has_def:
+            result += " = " if has_type else "="
+            p_default_str = self.expr_str(p.default)
+            if p_default_str is None:
+                # self.expr_str(p.default) could return None in some rare cases,
+                # e.g. p.default is a nanobind object. If so, use ellipsis as a placeholder.
+                p_default_str = "..."
+            assert p_default_str
+            result += p_default_str
+        return result
+
+    def type_str(self, tp: Union[List[Any], Tuple[Any, ...], Dict[Any, Any], Any]) -> str:
+        """Attempt to convert a type into a Python expression which reproduces it"""
+        origin, args = typing.get_origin(tp), typing.get_args(tp)
+
+        if isinstance(tp, str):
+            result = tp
+        elif isinstance(tp, typing.TypeVar):
+            return tp.__name__
+        elif isinstance(tp, typing.ForwardRef):
+            return repr(tp.__forward_arg__)
+        elif isinstance(tp, list):
+            list_gen: Generator[str, None, None] = (self.type_str(a) for a in tp)
+            return "[" + ", ".join(list_gen) + "]"
+        elif isinstance(tp, tuple):
+            tuple_gen: Generator[str, None, None] = (self.type_str(a) for a in tp)
+            return "(" + ", ".join(tuple_gen) + ")"
+        elif isinstance(tp, dict):
+            dict_gen: Generator[str, None, None] = (repr(k) + ": " + self.type_str(v) for k, v in tp.items())
+            return (
+                "{"
+                + ", ".join(dict_gen)
+                + "}"
+            )
+        elif origin and args:
+            args_gen: Generator[str, None, None] = (self.type_str(a) for a in args)
+            result = (
+                self.type_str(origin)
+                + "["
+                + ", ".join(args_gen)
+                + "]"
+            )
+        elif tp in TYPES_TYPES:
+            result = f"types.{TYPES_TYPES[tp]}"
+        elif tp is Ellipsis:
+            result = "..."
+        elif isinstance(tp, type):
+            result = tp.__module__ + "." + tp.__qualname__
+        else:
+            result = repr(tp)
+        return self.simplify_types(result)
+
+    def check_party(self, module: str) -> Literal[0, 1, 2]:
+        """
+        Check source of module
+        0 = From stdlib
+        1 = From 3rd party package
+        2 = From the package being built
+        """
+        top = module.split(".")[0]
+        if top == self.module.__name__.split(".")[0]:
+            return 2
+        elif top in getattr(sys, "stdlib_module_names", ()):
+            return 0
+        else:
+            return 1
+
+    def get(self) -> str:
+        """Generate the final stub output"""
+        s = ""
+
+        # Potentially add a module docstring
+        doc = getattr(self.module, '__doc__', None)
+        if self.include_docstrings and doc:
+            s += self.format_docstr(doc, 0) + "\n"
+
+        # Derive import statements from the binding table. Bindings of dotted
+        # modules use the 'from <parent> import <child>' form, which can also
+        # express a re-export ('as <child>'). Plain module references and
+        # bindings of top-level modules render as 'import' statements.
+        import_lines: Dict[str, List[str]] = {}
+        from_imports: Dict[str, List[str]] = {}
+
+        for local, (module, member, export) in self.bindings.items():
+            if member is None:
+                source, _, symbol = module.rpartition(".")
+                if not source:
+                    alias = "" if local == module and not export else f" as {local}"
+                    import_lines.setdefault(module, []).append(f"import {module}{alias}")
+                    continue
+            else:
+                source, symbol = module, member
+            item = symbol if local == symbol and not export else f"{symbol} as {local}"
+            from_imports.setdefault(source, []).append(item)
+
+        for ref in self.module_refs:
+            # A binding of the same top-level module already provides the name
+            b = self.bindings.get(ref, None)
+            if b is None or b[:2] != (ref, None):
+                import_lines.setdefault(ref, []).append(f"import {ref}")
+
+        sources = sorted(set(import_lines) | set(from_imports),
+                         key=lambda m: (self.check_party(m), m))
+        last_party = None
+
+        for source in sources:
+            party = self.check_party(source)
+            if party != last_party:
+                if last_party is not None:
+                    s += "\n"
+                last_party = party
+
+            for line in sorted(import_lines.get(source, [])):
+                s += line + "\n"
+
+            items = sorted(from_imports.get(source, []))
+            if items:
+                items_v0 = ", ".join(items)
+                items_v0 = f"from {source} import {items_v0}\n"
+                items_v1 = "(\n    " + ",\n    ".join(items) + "\n)"
+                items_v1 = f"from {source} import {items_v1}\n"
+                s += items_v0 if len(items_v0) <= 70 else items_v1
+
+        # Separate the import block from the module contents
+        if s:
+            s += "\n\n"
+
+        # Append the main generated stub
+        s += self.output
+
+        return s.rstrip() + "\n"
+
+def parse_options(args: List[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="python -m nanobind.stubgen",
+        description="Generate stubs for pybind11-based extensions.",
+    )
+
+    parser.add_argument(
+        "-o",
+        "--output-file",
+        metavar="FILE",
+        dest="output_file",
+        default=None,
+        help="write generated stubs to the specified file",
+    )
+
+    parser.add_argument(
+        "-O",
+        "--output-dir",
+        metavar="PATH",
+        dest="output_dir",
+        default=None,
+        help="write generated stubs to the specified directory",
+    )
+
+    parser.add_argument(
+        "-i",
+        "--import",
+        action="append",
+        metavar="PATH",
+        dest="imports",
+        default=[],
+        help="add the directory to the Python import path (can specify multiple times)",
+    )
+
+    parser.add_argument(
+        "-m",
+        "--module",
+        action="append",
+        metavar="MODULE",
+        dest="modules",
+        default=[],
+        help="generate a stub for the specified module (can specify multiple times)",
+    )
+
+    parser.add_argument(
+        "-r",
+        "--recursive",
+        default=False,
+        action="store_true",
+        dest="recursive",
+        help="recursively process submodules",
+    )
+
+    parser.add_argument(
+        "-M",
+        "--marker-file",
+        action="append",
+        metavar="FILE",
+        dest="marker_file",
+        default=[],
+        help="generate a marker file (usually named 'py.typed', can specify multiple times)",
+    )
+
+    parser.add_argument(
+        "-p",
+        "--pattern-file",
+        action="append",
+        metavar="FILE",
+        dest="pattern_file",
+        default=[],
+        help="apply the given patterns to the generated stub (see the docs for "
+             "syntax, can specify multiple times)",
+    )
+
+    parser.add_argument(
+        "-P",
+        "--include-private",
+        dest="include_private",
+        default=False,
+        action="store_true",
+        help="include private members (with single leading or trailing underscore)",
+    )
+
+    parser.add_argument(
+        "-D",
+        "--exclude-docstrings",
+        dest="include_docstrings",
+        default=True,
+        action="store_false",
+        help="exclude docstrings from the generated stub",
+    )
+
+    parser.add_argument(
+        "--exclude-values",
+        dest="exclude_values",
+        default=False,
+        action="store_true",
+        help="force the use of ... for values",
+    )
+
+    parser.add_argument(
+        "-q",
+        "--quiet",
+        default=False,
+        action="store_true",
+        help="do not generate any output in the absence of failures",
+    )
+
+    opt = parser.parse_args(args)
+    if len(opt.modules) == 0:
+        parser.error("At least one module must be specified.")
+    if len(opt.modules) > 1 and opt.output_file:
+        parser.error(
+            "The -o option can only be specified when a single module is being processed."
+        )
+    if opt.recursive and opt.output_file:
+        parser.error(
+            "The -o option is not compatible with recursive stub generation (-r)."
+        )
+    return opt
+
+
 def load_pattern_file(fname: str) -> List[ReplacePattern]:
-    """Load a pattern file; see nanobind's stubgen docs for the syntax."""
-    with open(fname, "r", encoding="utf-8") as f:
+    """
+    Load a pattern file from disk and return a list of pattern instances that
+    includes precompiled versions of all of the contained regular expressions.
+    """
+
+    with open(fname, "r", encoding='utf-8') as f:
         f_lines = f.readlines()
 
     patterns: List[ReplacePattern] = []
 
-    def add_pattern(query: str, lines: List[str]) -> None:
+    def add_pattern(query: str, lines: List[str]):
+        # Exactly 1 empty line at the end
         while lines and (lines[-1].isspace() or len(lines[-1]) == 0):
             lines.pop()
         lines.append("")
+
+        # Identify deletions (replacement by only whitespace)
         if all((p.isspace() or len(p) == 0 for p in lines)):
             lines = []
         patterns.append(ReplacePattern(re.compile(query[:-1]), lines, 0))
 
-    lines: List[str] = []
-    query, dedent = None, 0
+    lines: List[str]
+    lines, query, dedent = [], None, 0
     for i, line in enumerate(f_lines):
         line = line.rstrip()
+
         if line.startswith("#"):
             continue
+
         if len(line) == 0 or line[0].isspace():
             if not lines:
                 stripped = line.lstrip()
@@ -309,728 +1544,121 @@ def load_pattern_file(fname: str) -> List[ReplacePattern]:
                 lines.append(s2 if len(s2) > len(s1) else s1)
         else:
             if not line.endswith(":"):
-                raise Exception(f'Cannot parse line {i + 1} of pattern file "{fname}"')
+                raise Exception(f'Cannot parse line {i+1} of pattern file "{fname}"')
+
             if query:
                 add_pattern(query, lines)
             query = line
             lines = []
+
     if query:
         add_pattern(query, lines)
+
     return patterns
 
 
-# --------------------------------------------------------------------------- #
-#  Renderer                                                                    #
-# --------------------------------------------------------------------------- #
-
-# A run of dotted identifiers, e.g. ``endstone._python.command.CommandSender``.
-# group(1) = leading "a.b.c." (with trailing dot), group(2) = final "Name".
-_SEP_BEFORE = r"(?<![\\B\.])"
-_SEP_AFTER = r"(?![\\B\.])"
-_IDENT = r"[^\d\W]\w*"
-_ID_SEQ = re.compile(_SEP_BEFORE + "((?:" + _IDENT + r"\.)+)(" + _IDENT + r")\b" + _SEP_AFTER)
-
-
-class StubGen:
-    """Render one griffe ``Module`` to ``.pyi`` text.
-
-    ``top`` is the package root (used for import resolution / same-package
-    detection); ``mod`` is the specific module whose body we render.
-    """
-
-    def __init__(
-        self,
-        top: Module,
-        mod: Module,
-        *,
-        include_docstrings: bool = True,
-        include_private: bool = False,
-        include_values: bool = True,
-        patterns: Optional[List[ReplacePattern]] = None,
-        rename: Optional[tuple[str, str]] = None,
-        aliases: Optional[dict[str, str]] = None,
-        quiet: bool = True,
-    ) -> None:
-        self.top = top
-        self.mod = mod
-        self.include_docstrings = include_docstrings
-        self.include_private = include_private
-        self.include_values = include_values
-        self.patterns = patterns or []
-        self.rename = rename
-        self.aliases = aliases or {}
-        self.quiet = quiet
-
-        self.depth = 0
-        self._output = io.StringIO()
-
-        # Fully-qualified path of the object currently being rendered; a nested
-        # type is emitted by its short name within its enclosing scope (see
-        # _process_name). Mirrors nanobind's StubGen.prefix.
-        self.prefix = mod.path
-
-        # Imports discovered while rendering the body.
-        # ``import <module>`` entries (module -> optional alias):
-        self._import_modules: dict[str, Optional[str]] = {}
-        # ``from <module> import <name>`` entries (module -> {name: bound name}):
-        self._import_from: dict[str, dict[str, str]] = {}
-        # Names already bound by an import, so two modules cannot claim the same one.
-        self._bound: dict[str, str] = {}
-
-        self._local_names = _local_class_names(mod)
-
-        # Names declared via the pattern file's \export directive.
-        self._extra_exports: List[str] = []
-
-    # ---- output primitives ----
-
-    def write(self, s: str) -> None:
-        self._output.write(s)
-
-    def write_ln(self, line: str = "") -> None:
-        if line and not line.isspace():
-            self._output.write("    " * self.depth + line)
-        self._output.write("\n")
-
-    def _replace_tail(self, num_chars: int, replacement: str) -> None:
-        self._output.seek(self._output.tell() - num_chars)
-        self._output.truncate()
-        self._output.write(replacement)
-
-    def format_docstr(self, docstr: str, depth: int) -> str:
-        # Always the expanded block form (ruff stub style).
-        docstr = textwrap.dedent(docstr).strip()
-        raw = ""
-        if "''" in docstr or "\\" in docstr:
-            docstr = docstr.replace("''", "\\'\\'")
-            raw = "r"
-        return textwrap.indent(f'{raw}"""\n{docstr}\n"""\n', "    " * depth)
-
-    def put_docstr(self, docstr: str) -> None:
-        self.write(self.format_docstr(docstr, self.depth))
-
-    # ---- imports / name resolution ----
-
-    def import_object(self, module: str, name: Optional[str] = None, as_name: Optional[str] = None) -> str:
-        """Register an import, avoiding collisions with local names (mirrors nanobind).
-
-        With ``name`` None the whole module is imported; otherwise ``name`` is
-        imported from ``module``, underscore-prefixed if it would shadow a member
-        defined in this module. Returns the name actually bound in the stub.
-        """
-        if name is None:
-            self._import_modules.setdefault(module, as_name)
-            return as_name or module
-        binds = self._import_from.setdefault(module, {})
-        if name in binds:
-            return binds[name]
-        bound = as_name if as_name else name
-        if not as_name:
-            while bound in self.mod.members or self._bound.get(bound, module) != module:
-                bound = "_" + bound
-        binds[name] = bound
-        self._bound[bound] = module
-        return bound
-
-    def check_party(self, module: str) -> int:
-        """0 = stdlib, 1 = third-party, 2 = first-party (same top package)."""
-        head = module.split(".", 1)[0]
-        if head == self.top.path.split(".", 1)[0]:
-            return 2
-        if head in sys.stdlib_module_names:
-            return 0
-        return 1
-
-    def _split_internal(self, full: str) -> tuple[str, str]:
-        """Split an in-package dotted name into (module_path, qualname)."""
-        prefix = self.top.path
-        if full == prefix:
-            return prefix, ""
-        rest = full[len(prefix) + 1 :]
-        segs = rest.split(".")
-        node, mod_path, i = self.top, prefix, 0
-        while i < len(segs) and segs[i] in node.modules:
-            node = node.modules[segs[i]]
-            mod_path = node.path
-            i += 1
-        return mod_path, ".".join(segs[i:])
-
-    def _process_name(self, m: "re.Match[str]") -> str:
-        full = m.group(0)
-        # Rewritten before any import is registered, so an aliased name never
-        # drags its module into the import block.
-        if (alias := self.aliases.get(full)) is not None:
-            return alias
-        mod_name = m.group(1)[:-1]
-        cls_name = m.group(2)
-
-        if mod_name == "builtins":
-            return "None" if cls_name == "NoneType" else cls_name
-
-        prefix = self.top.path
-        if full == prefix or full.startswith(prefix + "."):
-            mod_path, qual = self._split_internal(full)
-            if mod_path == self.mod.path:
-                # Strip the enclosing-class prefix so a nested type renders by
-                # its short name within that class's body (mirrors nanobind).
-                scope = self.prefix[len(self.mod.path) + 1 :]
-                enclosing = scope.rpartition(".")[0]
-                if enclosing and qual.startswith(enclosing + "."):
-                    qual = qual[len(enclosing) + 1 :]
-                return qual or full
-            # In-package names read as short names; everything else stays qualified.
-            head, _, nested = qual.partition(".")
-            bound = self.import_object(mod_path, head)
-            return f"{bound}.{nested}" if nested else bound
-
-        # A same-module class/enum referenced by short name (pybind11 drops the
-        # package prefix, e.g. RenderType.INTEGER) is already in scope; keep bare.
-        if full.split(".", 1)[0] in self._local_names:
-            return full
-
-        self.import_object(mod_name)
-        return full
-
-    def simplify(self, s: str) -> str:
-        """Rewrite dotted names in a rendered type string and register imports."""
-        if self.rename is not None:
-            s = s.replace(self.rename[0], self.rename[1])
-        return _ID_SEQ.sub(self._process_name, s)
-
-    def type_str(self, annotation) -> str:
-        if annotation is None:
-            return "None"
-        return self.simplify(str(annotation))
-
-    def any_type(self) -> str:
-        self.import_object("typing")
-        return "typing.Any"
-
-    def _render_value(self, value, owner=None) -> str:
-        # Rendered verbatim; simplify() must not touch a literal (a dotted
-        # substring like 'minecraft:player.hunger' would import a bogus module).
-        s = str(value)
-        # pybind11 native-enum value, e.g. <GameMode.ADVENTURE: 2>.
-        if m := _ENUM_RE.fullmatch(s):
-            qualified, number = m.group("enum"), m.group("value")
-            enum_class = qualified.rsplit(".", 1)[0]
-            # Member definition -> its int value; a reference -> the enum name.
-            if (
-                owner is not None
-                and owner.parent is not None
-                and owner.parent.kind == Kind.CLASS
-                and owner.parent.name == enum_class
-            ):
-                return number
-            return self.simplify(qualified)
-        # An opaque repr, or a value suppressed via --exclude-values -- but keep
-        # enum members, which nanobind never abbreviates.
-        enum_member = (
-            owner is not None
-            and owner.parent is not None
-            and owner.parent.kind == Kind.CLASS
-            and any("enum." in str(b) for b in owner.parent.bases)
-        )
-        if (not self.include_values and not enum_member) or "<" in s or ">" in s or "\n" in s:
-            return "..."
-        return s
-
-    # ---- dispatch ----
-
-    def apply_pattern(self, query: str, obj) -> Optional[ReplacePattern]:
-        """Apply the first pattern-file entry whose query matches (mirrors nanobind)."""
-        match = None
-        pattern = None
-        for pattern in self.patterns:
-            match = pattern.query.search(query)
-            if match:
-                break
-        if not match or not pattern:
-            return None
-        for line in pattern.lines:
-            ls = line.strip()
-            if ls == "\\doc":
-                doc = None
-                sigs = getattr(obj, "_pybind11_signature_", None)
-                if sigs:
-                    for s in sigs:
-                        doc = s[1]
-                        if doc:
-                            break
-                elif obj is not None and getattr(obj, "docstring", None) is not None:
-                    doc = obj.docstring.value
-                self.depth += 1
-                if doc and self.include_docstrings:
-                    self.put_docstr(doc)
-                else:
-                    self.write_ln("...")
-                self.depth -= 1
-                continue
-            elif ls.startswith("\\from "):
-                items = ls[5:].split(" import ")
-                if len(items) != 2:
-                    raise RuntimeError(f"Could not parse import declaration {ls}")
-                for item in items[1].strip("()").split(","):
-                    item_list = item.split(" as ")
-                    import_module, import_name = items[0].strip(), item_list[0].strip()
-                    import_as = item_list[1].strip() if len(item_list) > 1 else None
-                    self.import_object(import_module, import_name, import_as)
-                continue
-            elif ls.startswith("\\import "):
-                for mod in ls[7:].split(","):
-                    items = mod.split(" as ")
-                    if len(items) == 1:
-                        modname, as_name = items[0].strip(), None
-                    elif len(items) == 2:
-                        modname, as_name = [i.strip() for i in items]
-                    else:
-                        raise RuntimeError(f"Could not parse import declaration {mod}")
-                    self.import_object(modname, None, as_name=as_name)
-                continue
-            elif ls.startswith("\\export "):
-                self._extra_exports.extend(n.strip() for n in ls[7:].split(","))
-                continue
-            groups = match.groups()
-            for i in reversed(range(len(groups))):
-                line = line.replace(f"\\{i + 1}", groups[i])
-            for k, v in match.groupdict().items():
-                line = line.replace(f"\\{k}", v)
-            self.write_ln(line)
-        pattern.matches += 1
-        return pattern
-
-    def put(self, obj) -> bool:
-        """Emit ``obj``; returns whether anything was written."""
-        if isinstance(obj, Alias):
-            return False
-        name = obj.name
-        if name in SKIP_LIST:
-            return False
-        if name.startswith("__pybind11"):
-            return False
-        if is_private(name) and not self.include_private:
-            return False
-        # Drop pybind11's default __init__ (carries object.__init__'s docstring).
-        if (
-            obj.kind == Kind.FUNCTION
-            and name == "__init__"
-            and obj.docstring is not None
-            and obj.docstring.value == object.__init__.__doc__
-        ):
-            return False
-
-        old_prefix = self.prefix
-        self.prefix = self.prefix + (("." + name) if name else "")
-        before = self._output.tell()
-        try:
-            if self.apply_pattern(self.prefix, obj):
-                return self._output.tell() > before
-            kind = obj.kind
-            if kind == Kind.CLASS:
-                self.put_type(obj)
-            elif kind == Kind.FUNCTION:
-                self.put_function(obj)
-            elif kind == Kind.ATTRIBUTE:
-                if "property" in obj.labels:
-                    self.put_property(obj)
-                else:
-                    self.put_value(obj)
-            # Submodules are emitted as separate files by the driver.
-        finally:
-            self.prefix = old_prefix
-        return self._output.tell() > before
-
-    # ---- class ----
-
-    def put_type(self, cls: Class) -> None:
-        # Skip pybind11 implementation-detail bases.
-        bases = [
-            self.simplify(str(b)) for b in cls.bases if str(b) not in {"object", "pybind11_builtins.pybind11_object"}
-        ]
-        header = "class " + cls.name
-        if bases:
-            header += "(" + ", ".join(bases) + ")"
-        self.write_ln(header + ":")
-
-        self.depth += 1
-        body_start = self._output.tell()
-        if cls.docstring and self.include_docstrings and cls.docstring.value:
-            self.put_docstr(cls.docstring.value)
-        self.apply_pattern(self.prefix + ".__prefix__", None)
-        for member in cls.members.values():
-            self.put(member)
-        self.apply_pattern(self.prefix + ".__suffix__", None)
-        if self._output.tell() == body_start:
-            self.write_ln("...")
-        self.depth -= 1
-        self.write("\n")
-
-    # ---- functions ----
-
-    def put_function(self, func: Function) -> None:
-        if getattr(func, "_pybind11_signature_", None):
-            self.put_py_func(func)
-        else:
-            self._put_griffe_func(func)
-
-    def put_py_func(self, func: Function) -> None:
-        sigs = func._pybind11_signature_
-        if len(sigs) == 1:
-            self.put_py_overload(func, sigs[0])
-            return
-        # Overloaded: keep a shared docstring only on its last occurrence.
-        last_idx: dict = {}
-        for i, s in enumerate(sigs):
-            if s[1] is not None:
-                last_idx[s[1]] = i
-        for i, s in enumerate(sigs):
-            if s[1] is not None and last_idx[s[1]] != i:
-                s = (s[0], None)
-            self.import_object("typing")
-            self.write_ln("@typing.overload")
-            self.put_py_overload(func, s)
-
-    def put_py_overload(self, func: Function, sig: tuple) -> None:
-        sig_str, docstr = sig[0], sig[1]
-        if sig_str.startswith("def (") and func.name:
-            sig_str = "def " + func.name + sig_str[4:]
-        paren = sig_str.find("(")
-        sig_str = sig_str[:paren] + self.simplify(sig_str[paren:])
-        if "staticmethod" in func.labels:
-            self.write_ln("@staticmethod")
-        if "classmethod" in func.labels:
-            self.write_ln("@classmethod")
-        for line in sig_str.split("\n"):
-            self.write_ln(line)
-        if not docstr or not self.include_docstrings:
-            self._replace_tail(1, ": ...\n")
-        else:
-            self._replace_tail(1, ":\n")
-            self.depth += 1
-            self.put_docstr(docstr)
-            self.depth -= 1
-        self.write("\n")
-
-    def _put_griffe_func(self, func: Function) -> None:
-        # Non-pybind functions (e.g. inherited buffer-protocol slots) whose
-        # signature griffe recovered via inspect.signature.
-        if "staticmethod" in func.labels:
-            self.write_ln("@staticmethod")
-        if "classmethod" in func.labels:
-            self.write_ln("@classmethod")
-        sig = self._signature_str(func)
-        docstr = func.docstring.value if func.docstring else None
-        if docstr and self.include_docstrings:
-            self.write_ln(f"def {func.name}{sig}:")
-            self.depth += 1
-            self.put_docstr(docstr)
-            self.depth -= 1
-        else:
-            self.write_ln(f"def {func.name}{sig}: ...")
-        self.write("\n")
-
-    def _signature_str(self, func: Function) -> str:
-        params = list(func.parameters)
-        inner = self._params_str(params) if params else "*args, **kwargs"
-        ret = self.type_str(func.returns) if func.returns is not None else self.any_type()
-        return f"({inner}) -> {ret}"
-
-    def _params_str(self, params) -> str:
-        parts: List[str] = []
-        prev = None
-        for p in params:
-            if prev == ParameterKind.positional_only and p.kind != ParameterKind.positional_only:
-                parts.append("/")
-            if p.kind == ParameterKind.keyword_only and prev != ParameterKind.keyword_only:
-                parts.append("*")
-            s = ""
-            if p.kind == ParameterKind.var_positional:
-                s += "*"
-            elif p.kind == ParameterKind.var_keyword:
-                s += "**"
-            s += p.name
-            if p.annotation is not None:
-                s += ": " + self.type_str(p.annotation)
-            if p.default is not None:
-                s += (" = " if p.annotation is not None else "=") + self._render_value(p.default)
-            parts.append(s)
-            prev = p.kind
-        if prev == ParameterKind.positional_only:
-            parts.append("/")
-        return ", ".join(parts)
-
-    # ---- properties ----
-
-    def put_property(self, attr: Attribute) -> None:
-        ann = getattr(attr, "_pybind11_annotation_", None) or attr.annotation
-        ret = self.type_str(ann) if ann is not None else self.any_type()
-        self.write_ln("@property")
-        docstr = attr.docstring.value if attr.docstring else None
-        if docstr and self.include_docstrings:
-            self.write_ln(f"def {attr.name}(self) -> {ret}:")
-            self.depth += 1
-            self.put_docstr(docstr)
-            self.depth -= 1
-        else:
-            self.write_ln(f"def {attr.name}(self) -> {ret}: ...")
-        self.write("\n")
-
-        setter = getattr(attr, "setter", None)
-        if setter is not None:
-            self.write_ln(f"@{attr.name}.setter")
-            self.put_function(setter)
-
-        deleter = getattr(attr, "deleter", None)
-        if deleter is not None:
-            self.write_ln(f"@{attr.name}.deleter")
-            self.put_function(deleter)
-
-    # ---- values / attributes ----
-
-    def put_value(self, attr: Attribute) -> None:
-        line = attr.name
-        if attr.annotation is not None:
-            line += ": " + self.type_str(attr.annotation)
-        if attr.value is not None:
-            line += " = " + self._render_value(attr.value, attr)
-        else:
-            line += " = ..."
-        self.write_ln(line)
-        # Values pack together (an enum body reads better dense); only a
-        # documented one gets a separating blank line.
-        if attr.docstring and self.include_docstrings and attr.docstring.value:
-            self.put_docstr(attr.docstring.value)
-            self.write("\n")
-
-    # ---- assembly ----
-
-    def render(self) -> None:
-        emitted: List[str] = []
-        self.apply_pattern(self.prefix + ".__prefix__", None)
-        for member in self.mod.members.values():
-            if isinstance(member, Alias) or member.kind == Kind.MODULE:
-                continue
-            if self.put(member):
-                emitted.append(member.name)
-        self.apply_pattern(self.prefix + ".__suffix__", None)
-        # A pybind11 module has no __all__, so griffe leaves exports unset;
-        # derive it from what was actually emitted (pattern-dropped members
-        # therefore drop out of __all__ too).
-        if self.mod.exports is None:
-            self.mod.exports = sorted(set(emitted) | set(self.mod.modules) | set(self._extra_exports))
-
-    def _imports_block(self) -> str:
-        groups: List[List[str]] = [[], [], []]
-        for module, alias in self._import_modules.items():
-            stmt = f"import {module} as {alias}" if alias else f"import {module}"
-            groups[self.check_party(module)].append(stmt)
-        for module, binds in self._import_from.items():
-            names = [name if bound == name else f"{name} as {bound}" for name, bound in binds.items()]
-            joined = ", ".join(sorted(names))
-            groups[self.check_party(module)].append(f"from {module} import {joined}")
-
-        chunks = []
-        for group in groups:
-            if group:
-                # bare "import X" before "from X import ..." within a group
-                bare = sorted(x for x in group if x.startswith("import "))
-                frm = sorted(x for x in group if x.startswith("from "))
-                chunks.append("\n".join(bare + frm))
-        return "\n\n".join(chunks)
-
-    def _submodule_block(self) -> str:
-        # Plain names, not the redundant "x as x" re-export form: __all__ already
-        # marks them exported, and isort splits aliased imports one per statement.
-        subs = [name for name in self.mod.modules]
-        if not subs:
-            return ""
-        if len(subs) == 1:
-            return f"from . import {subs[0]}"
-        lines = ",\n".join(f"    {s}" for s in subs)
-        return "from . import (\n" + lines + "\n)"
-
-    def get(self) -> str:
-        body = self._output.getvalue()
-
-        out = ""
-        if self.mod.docstring and self.include_docstrings and self.mod.docstring.value:
-            out += self.format_docstr(self.mod.docstring.value, 0) + "\n"
-
-        imports = self._imports_block()
-        if imports:
-            out += imports + "\n\n"
-
-        submodules = self._submodule_block()
-        if submodules:
-            out += submodules + "\n\n"
-
-        if self.mod.exports:
-            out += "__all__ = [\n"
-            for name in self.mod.exports:
-                out += f'    "{name}",\n'
-            out += "]\n\n"
-
-        out += body
-        return out.rstrip() + "\n"
-
-
-# --------------------------------------------------------------------------- #
-#  Driver / CLI                                                                #
-# --------------------------------------------------------------------------- #
-
-
-def _iter_modules(mod: Module):
-    yield mod
-    for child in mod.modules.values():
-        yield from _iter_modules(child)
-
-
-def _target_file(mod: Module, top: Module, out_dir: Path) -> Path:
-    top_parent = top.path.rsplit(".", 1)[0] if "." in top.path else ""
-    rel = mod.path[len(top_parent) + 1 :] if top_parent else mod.path
-    segs = rel.split(".")
-    if mod.modules:  # package -> its own directory + __init__.pyi
-        return out_dir.joinpath(*segs) / "__init__.pyi"
-    return out_dir.joinpath(*segs[:-1]) / (segs[-1] + ".pyi")
-
-
-def render_module(top: Module, mod: Module, opt: argparse.Namespace, patterns: List[ReplacePattern]) -> str:
-    sg = StubGen(
-        top,
-        mod,
-        include_docstrings=opt.include_docstrings,
-        include_private=opt.include_private,
-        include_values=not opt.exclude_values,
-        patterns=patterns,
-        quiet=opt.quiet,
-    )
-    sg.render()
-    return sg.get()
-
-
-def parse_options(args: List[str]) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        prog="python -m endstone.python.stubgen",
-        description="Generate stubs for pybind11 extensions (griffe-backed).",
-    )
-    parser.add_argument(
-        "-o",
-        "--output-file",
-        dest="output_file",
-        default=None,
-        metavar="FILE",
-        help="write the stub to this file (single module)",
-    )
-    parser.add_argument(
-        "-O", "--output-dir", dest="output_dir", default=None, metavar="PATH", help="write stubs under this directory"
-    )
-    parser.add_argument(
-        "-m",
-        "--module",
-        action="append",
-        dest="modules",
-        default=[],
-        metavar="MODULE",
-        help="module to generate a stub for (repeatable)",
-    )
-    parser.add_argument(
-        "-r", "--recursive", action="store_true", dest="recursive", default=False, help="recurse into submodules"
-    )
-    parser.add_argument(
-        "-p", "--pattern-file", dest="pattern_file", default=None, metavar="FILE", help="apply the given pattern file"
-    )
-    parser.add_argument(
-        "-P",
-        "--include-private",
-        action="store_true",
-        dest="include_private",
-        default=False,
-        help="include single-underscore private members",
-    )
-    parser.add_argument(
-        "-D",
-        "--exclude-docstrings",
-        action="store_false",
-        dest="include_docstrings",
-        default=True,
-        help="exclude docstrings from the generated stub",
-    )
-    parser.add_argument(
-        "-M",
-        "--marker-file",
-        action="append",
-        dest="marker_file",
-        default=[],
-        metavar="FILE",
-        help="also emit a marker file (e.g. py.typed)",
-    )
-    parser.add_argument(
-        "-i",
-        "--import",
-        action="append",
-        dest="imports",
-        default=[],
-        metavar="PATH",
-        help="add the directory to the Python import path (repeatable)",
-    )
-    parser.add_argument(
-        "--exclude-values",
-        action="store_true",
-        dest="exclude_values",
-        default=False,
-        help="force the use of ... for values",
-    )
-    parser.add_argument("-q", "--quiet", action="store_true", default=False, help="suppress progress output")
-
-    opt = parser.parse_args(args)
-    if not opt.modules:
-        parser.error("At least one module must be specified.")
-    if len(opt.modules) > 1 and opt.output_file:
-        parser.error("-o can only be used with a single module.")
-    if opt.recursive and opt.output_file:
-        parser.error("-o is not compatible with recursive stub generation (-r).")
-    return opt
-
-
 def main(args: Optional[List[str]] = None) -> None:
+    # Ensure that the current directory is on the path
+    if "" not in sys.path and "." not in sys.path:
+        sys.path.insert(0, "")
+
     opt = parse_options(sys.argv[1:] if args is None else args)
 
-    for path in opt.imports:
-        sys.path.insert(0, path)
-
-    patterns = load_pattern_file(opt.pattern_file) if opt.pattern_file else []
-
-    for i, module_name in enumerate(opt.modules):
+    patterns: List[ReplacePattern] = []
+    for pattern_file in opt.pattern_file:
         if not opt.quiet:
-            if i:
-                print()
-            print(f'Module "{module_name}" ..')
-            print("  - loading ..")
-        top = load(module_name)
+            print('Using pattern file "%s" ..' % pattern_file)
+        loaded = load_pattern_file(pattern_file)
+        if not opt.quiet:
+            print("  - loaded %i patterns.\n" % len(loaded))
+        patterns += loaded
 
-        modules = list(_iter_modules(top)) if opt.recursive else [top]
+    for i in opt.imports:
+        sys.path.insert(0, i)
+
+    for i, mod in enumerate(opt.modules):
+        if not opt.quiet:
+            if i > 0:
+                print("\n")
+            print('Module "%s" ..' % mod)
+            print("  - importing ..")
+        mod_imported = importlib.import_module(mod)
+
+        if opt.output_file:
+            file = Path(opt.output_file)
+        else:
+            file_s = getattr(mod_imported, "__file__", None)
+            if file_s is None:
+                raise Exception(
+                    'the module lacks a "__file__" attribute, hence '
+                    "stubgen cannot infer where to place the generated "
+                    "stub. You must specify the -o parameter to provide "
+                    "the name of an output file."
+                )
+            file = Path(str(file_s))
+
+            if file.suffix in importlib.machinery.EXTENSION_SUFFIXES:
+                # Splitting on "." (module nesting qualifier) handles the case
+                # of invoking stubgen on a module that's not in the current
+                # working directory - in that case, we still only want the Python
+                # module name as the stub file name, not the whole source tree
+                # hierarchy.
+                modname = mod_imported.__name__.split(".")[-1]
+                file = file.with_name(modname)
+            file = file.with_suffix(".pyi")
+
+            if opt.output_dir:
+                file = Path(opt.output_dir, file.name)
+
+            if opt.recursive and create_subdirectory_for_module(mod_imported) \
+                and file.name != '__init__.pyi':
+                    file = file.with_suffix('') / "__init__.pyi"
+
+        file.parents[0].mkdir(parents=True, exist_ok=True)
+
+        sg = StubGen(
+            module=mod_imported,
+            quiet=opt.quiet,
+            recursive=opt.recursive,
+            include_docstrings=opt.include_docstrings,
+            include_private=opt.include_private,
+            max_expr_length=0 if opt.exclude_values else 50,
+            patterns=patterns,
+            output_file=file
+        )
 
         if not opt.quiet:
-            print("  - rendering ..")
-        for mod in modules:
-            text = render_module(top, mod, opt, patterns)
+            print("  - analyzing ..")
 
-            if opt.output_file:
-                file = Path(opt.output_file)
-            elif opt.output_dir:
-                file = _target_file(mod, top, Path(opt.output_dir))
-            else:
-                file = _target_file(mod, top, Path.cwd())
+        sg.put(mod_imported)
 
-            file.parent.mkdir(parents=True, exist_ok=True)
+        if patterns:
+            total_matches = 0
+            for p in patterns:
+                if p.matches != 0:
+                    total_matches += p.matches
+                    continue
+                rule_str = str(p.query)
+                if "re.compile" in rule_str:
+                    rule_str = rule_str.replace("re.compile(", "")[:-1]
+                if not opt.quiet:
+                    print(f"  - warning: rule {rule_str} did not match any elements.")
             if not opt.quiet:
-                print(f'  - writing "{file}" ..')
-            file.write_text(text, encoding="utf-8")
+                print(f"  - applied {total_matches} patterns.")
 
-    for marker in opt.marker_file:
-        path = Path(marker)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.touch()
+        file = file.resolve()
+
+        if not opt.quiet:
+            print(f'  - writing stub "{file}" ..')
+
+        with open(file, "w", encoding='utf-8') as f:
+            f.write(sg.get())
+
+    for marker_file in opt.marker_file:
+        marker_file = Path(marker_file).resolve()
+        if not opt.quiet:
+            print(f'  - writing marker file "{marker_file}" ..')
+        marker_file.touch()
 
 
 if __name__ == "__main__":

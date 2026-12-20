@@ -1,16 +1,17 @@
-"""
-Classes relating to player inventories and item interactions.
-"""
+"""Classes relating to player inventories and item interactions."""
 
 import collections.abc
 import enum
 import typing
 
+from endstone import Identifier
 from endstone.enchantments import Enchantment
 from endstone.map import MapView
 from endstone.nbt import CompoundTag
 
 __all__ = [
+    "BookMeta",
+    "CrossbowMeta",
     "EquipmentSlot",
     "Inventory",
     "ItemFactory",
@@ -19,48 +20,37 @@ __all__ = [
     "ItemType",
     "MapMeta",
     "PlayerInventory",
+    "WritableBookMeta",
 ]
 
 class ItemStack:
-    """
-    Represents a stack of items.
-    """
-    def __init__(self, type: str, amount: int = 1, data: int = 0) -> None: ...
+    """Represents a stack of items."""
+    def __init__(self, type: Identifier[ItemType] | str, amount: int = 1, data: int = 0) -> None: ...
     @property
     def type(self) -> ItemType:
-        """
-        Gets or sets the type of this item.
-        """
+        """Gets or sets the type of this item."""
 
     @type.setter
     def type(self, arg1: str) -> None: ...
     @property
     def amount(self) -> int:
-        """
-        Gets or sets the amount of items in this stack.
-        """
+        """Gets or sets the amount of items in this stack."""
 
     @amount.setter
     def amount(self, arg1: int) -> None: ...
     @property
     def data(self) -> int:
-        """
-        Gets or sets the data for this stack of items.
-        """
+        """Gets or sets the data for this stack of items."""
 
     @data.setter
     def data(self, arg1: int) -> None: ...
     @property
     def translation_key(self) -> str:
-        """
-        Get the translation key for this item.
-        """
+        """Get the translation key for this item."""
 
     @property
     def max_stack_size(self) -> int:
-        """
-        Get the maximum stack size for this item.
-        """
+        """Get the maximum stack size for this item."""
 
     def is_similar(self, other: ItemStack) -> bool:
         """
@@ -68,21 +58,19 @@ class ItemStack:
         """
 
     @property
-    def item_meta(self) -> ItemMeta:
+    def item_meta(self) -> ItemMeta | None:
         """
-        Gets a copy of the ItemMeta of this ItemStack.
+        Gets a copy of the ItemMeta of this ItemStack, or sets it and raises if it is not applicable.
         """
 
-    def set_item_meta(self, meta: ItemMeta) -> bool:
-        """
-        Set the ItemMeta of this ItemStack.
-        """
+    @item_meta.setter
+    def item_meta(self, arg1: ItemMeta | None) -> None: ...
+    def set_item_meta(self, meta: ItemMeta | None) -> bool:
+        """Set the ItemMeta of this ItemStack."""
 
     @property
     def nbt(self) -> CompoundTag:
-        """
-        Gets or sets the NBT compound tag of this item stack.
-        """
+        """Gets or sets the NBT compound tag of this item stack."""
 
     @nbt.setter
     def nbt(self, arg1: CompoundTag) -> None: ...
@@ -98,164 +86,125 @@ class EquipmentSlot(enum.Enum):
     CHEST = 4
     HEAD = 5
     BODY = 6
-    """
-    Only for certain entities such as horses and wolves.
-    """
+    """Only for certain entities such as horses and wolves."""
 
 class ItemType:
-    """
-    Represents an item type.
-    """
-    @property
-    def id(self) -> str:
-        """
-        Return the identifier of this item type.
-        """
-
-    @property
-    def translation_key(self) -> str:
-        """
-        Get the translation key, suitable for use in a translation component.
-        """
-
-    def get_translation_key(self, data: int = 0) -> str:
-        """
-        Get the translation key, suitable for use in a translation component.
-        """
-
-    @property
-    def max_stack_size(self) -> int:
-        """
-        Gets the maximum amount of this item type that can be held in a stack.
-        """
-
-    @property
-    def max_durability(self) -> int:
-        """
-        Gets the maximum durability of this item type
-        """
-
-    def create_item_stack(self, amount: int = 1) -> ItemStack:
-        """
-        Constructs a new ItemStack with this item type.
-        """
-
-    @staticmethod
-    def get(name: str) -> ItemType | None:
-        """
-        Attempts to get the ItemType with the given name.
-        """
-
+    """Represents an item type."""
     def __str__(self) -> str: ...
+    def __repr__(self) -> str: ...
     def __hash__(self) -> int: ...
     @typing.overload
     def __eq__(self, arg0: ItemType) -> bool: ...
     @typing.overload
     def __eq__(self, arg0: str) -> bool: ...
     @typing.overload
+    def __eq__(self, arg0: Identifier) -> bool: ...
+    @typing.overload
     def __ne__(self, arg0: ItemType) -> bool: ...
     @typing.overload
     def __ne__(self, arg0: str) -> bool: ...
+    @typing.overload
+    def __ne__(self, arg0: Identifier) -> bool: ...
+
+    AIR = "minecraft:air"
+    """The identifier of the air item type."""
+
+    @property
+    def id(self) -> Identifier[ItemType]:
+        """Return the identifier of this item type."""
+
+    @property
+    def translation_key(self) -> str:
+        """Get the translation key, suitable for use in a translation component."""
+
+    def get_translation_key(self, data: int = 0) -> str:
+        """Get the translation key, suitable for use in a translation component."""
+
+    @property
+    def max_stack_size(self) -> int:
+        """Gets the maximum amount of this item type that can be held in a stack."""
+
+    @property
+    def max_durability(self) -> int:
+        """Gets the maximum durability of this item type"""
+
+    def create_item_stack(self, amount: int = 1) -> ItemStack:
+        """Constructs a new ItemStack with this item type."""
+
+    @staticmethod
+    def get(name: Identifier[ItemType] | str) -> ItemType | None:
+        """Attempts to get the ItemType with the given name."""
 
 class ItemMeta:
-    """
-    Represents the metadata of a generic item.
-    """
+    """Represents the metadata of a generic item."""
     def clone(self) -> ItemMeta:
-        """
-        Creates a clone of the current metadata.
-        """
+        """Creates a clone of the current metadata."""
 
     @property
     def has_display_name(self) -> bool:
-        """
-        Checks for existence of a display name.
-        """
+        """Checks for existence of a display name."""
 
     @property
     def display_name(self) -> str:
-        """
-        Gets or sets the display name.
-        """
+        """Gets or sets the display name."""
 
     @display_name.setter
     def display_name(self, arg1: str | None) -> None: ...
     @property
     def has_lore(self) -> bool:
-        """
-        Checks for existence of lore.
-        """
+        """Checks for existence of lore."""
 
     @property
     def lore(self) -> list[str]:
-        """
-        Gets or sets the lore for this item.
-        """
+        """Gets or sets the lore for this item."""
 
     @lore.setter
     def lore(self, arg1: list[str] | None) -> None: ...
     @property
     def has_damage(self) -> bool:
-        """
-        Checks to see if this item has damage.
-        """
+        """Checks to see if this item has damage."""
 
     @property
     def damage(self) -> int:
-        """
-        Gets or sets the damage.
-        """
+        """Gets or sets the damage."""
 
     @damage.setter
     def damage(self, arg1: int) -> None: ...
     @property
     def has_enchants(self) -> bool:
+        """Checks for the existence of any enchantments."""
+
+    def has_enchant(self, id: Identifier[Enchantment] | str) -> bool:
+        """Checks for existence of the specified enchantment."""
+
+    def has_conflicting_enchant(self, id: Identifier[Enchantment] | str) -> bool:
         """
-        Checks for the existence of any enchantments.
+        Checks if the specified enchantment conflicts with any enchantments in this ItemMeta.
         """
 
-    def has_enchant(self, id: str) -> bool:
-        """
-        Checks for existence of the specified enchantment.
-        """
-
-    def get_enchant_level(self, id: str) -> int:
-        """
-        Checks for the level of the specified enchantment.
-        """
+    def get_enchant_level(self, id: Identifier[Enchantment] | str) -> int:
+        """Checks for the level of the specified enchantment."""
 
     @property
     def enchants(self) -> dict[Enchantment, int]:
-        """
-        Returns a copy the enchantments in this ItemMeta.
-        """
+        """Returns a copy the enchantments in this ItemMeta."""
 
-    def add_enchant(self, id: str, level: int, force: bool = False) -> bool:
-        """
-        Adds the specified enchantment to this item meta.
-        """
+    def add_enchant(self, id: Identifier[Enchantment] | str, level: int, force: bool = False) -> bool:
+        """Adds the specified enchantment to this item meta."""
 
-    def remove_enchant(self, id: str) -> bool:
-        """
-        Removes the specified enchantment from this item meta.
-        """
+    def remove_enchant(self, id: Identifier[Enchantment] | str) -> bool:
+        """Removes the specified enchantment from this item meta."""
 
     def remove_enchants(self) -> None:
-        """
-        Removes all enchantments from this item meta.
-        """
+        """Removes all enchantments from this item meta."""
 
     @property
     def has_repair_cost(self) -> bool:
-        """
-        Checks to see if this item has a repair penalty.
-        """
+        """Checks to see if this item has a repair penalty."""
 
     @property
     def repair_cost(self) -> int:
-        """
-        Gets or sets the repair penalty.
-        """
+        """Gets or sets the repair penalty."""
 
     @repair_cost.setter
     def repair_cost(self, arg1: int) -> None: ...
@@ -269,14 +218,10 @@ class ItemMeta:
     def is_unbreakable(self, arg1: bool) -> None: ...
 
 class MapMeta(ItemMeta):
-    """
-    Represents the metadata for a map item.
-    """
+    """Represents the metadata for a map item."""
     @property
     def has_map_id(self) -> bool:
-        """
-        Checks for existence of a map ID number.
-        """
+        """Checks for existence of a map ID number."""
 
     @property
     def map_id(self) -> int:
@@ -288,65 +233,130 @@ class MapMeta(ItemMeta):
     def map_id(self, arg1: int) -> None: ...
     @property
     def has_map_view(self) -> bool:
-        """
-        Checks for existence of an associated map.
-        """
+        """Checks for existence of an associated map."""
 
     @property
     def map_view(self) -> MapView | None:
-        """
-        Gets or sets the map view that is associated with this map item.
-        """
+        """Gets or sets the map view that is associated with this map item."""
 
     @map_view.setter
     def map_view(self, arg1: MapView | None) -> None: ...
 
-class ItemFactory:
-    def get_item_meta(self, type: str) -> ItemMeta:
+class WritableBookMeta(ItemMeta):
+    """Represents the metadata for a writable book."""
+    @property
+    def has_pages(self) -> bool:
+        """Checks for the existence of pages in the book."""
+
+    def get_page(self, page: int) -> str:
+        """Gets the specified page in the book."""
+
+    def set_page(self, page: int, data: str) -> None:
+        """Sets the specified page in the book."""
+
+    @property
+    def pages(self) -> list[str]:
+        """Gets or sets all the pages in the book."""
+
+    @pages.setter
+    def pages(self, arg1: list[str]) -> None: ...
+    def add_page(self, *args) -> None:
+        """Adds new pages to the end of the book."""
+
+    @property
+    def page_count(self) -> int:
+        """Gets the number of pages in the book."""
+
+class BookMeta(WritableBookMeta):
+    """Represents the metadata for a written book."""
+    class Generation(enum.Enum):
+        """Represents the generation (or level of copying) of a written book."""
+
+        ORIGINAL = 0
+        """Book written into a book-and-quill. Can be copied."""
+
+        COPY_OF_ORIGINAL = 1
+        """Book that was copied from an original."""
+
+        COPY_OF_COPY = 2
+        """Book that was copied from a copy. Can't be copied."""
+
+    @property
+    def has_title(self) -> bool:
+        """Checks for the existence of a title in the book."""
+
+    @property
+    def title(self) -> str | None:
         """
-        This creates a new item meta for the item type.
+        Gets or sets the title of the book. Raises ValueError for a title longer than 16 bytes.
         """
 
-    def is_applicable(self, meta: ItemMeta, type: str) -> bool:
+    @title.setter
+    def title(self, arg1: str | None) -> None: ...
+    @property
+    def has_author(self) -> bool:
+        """Checks for the existence of an author in the book."""
+
+    @property
+    def author(self) -> str | None:
+        """Gets or sets the author of the book."""
+
+    @author.setter
+    def author(self, arg1: str | None) -> None: ...
+    @property
+    def has_generation(self) -> bool:
+        """Checks for the existence of generation level in the book."""
+
+    @property
+    def generation(self) -> Generation | None:
+        """Gets or sets the generation of the book."""
+
+    @generation.setter
+    def generation(self, arg1: Generation | None) -> None: ...
+
+class CrossbowMeta(ItemMeta):
+    """Represents the metadata for a crossbow."""
+    @property
+    def has_charged_projectile(self) -> bool:
+        """Returns whether the crossbow has a charged projectile."""
+
+    @property
+    def charged_projectile(self) -> ItemStack | None:
+        """Gets or sets the charged projectile. Set to None to clear."""
+
+    @charged_projectile.setter
+    def charged_projectile(self, arg1: ItemStack | None) -> None: ...
+
+class ItemFactory:
+    def get_item_meta(self, type: Identifier[ItemType] | str) -> ItemMeta | None:
+        """This creates a new item meta for the item type."""
+
+    def is_applicable(self, meta: ItemMeta | None, type: Identifier[ItemType] | str) -> bool:
         """
         This method checks the item meta to confirm that it is applicable (no data lost if applied) to the specified ItemStack
         """
 
-    def equals(self, meta1: ItemMeta, meta2: ItemMeta) -> bool:
-        """
-        This method is used to compare two ItemMeta objects.
-        """
+    def equals(self, meta1: ItemMeta | None, meta2: ItemMeta | None) -> bool:
+        """This method is used to compare two ItemMeta objects."""
 
-    def as_meta_for(self, meta: ItemMeta, type: str) -> ItemMeta:
-        """
-        Returns an appropriate item meta for the specified item type.
-        """
+    def as_meta_for(self, meta: ItemMeta, type: Identifier[ItemType] | str) -> ItemMeta | None:
+        """Returns an appropriate item meta for the specified item type."""
 
 class Inventory:
-    """
-    Interface to the various inventories.
-    """
+    """Interface to the various inventories."""
     @property
     def size(self) -> int:
-        """
-        Returns the size of the inventory
-        """
+        """Returns the size of the inventory"""
 
     @property
     def max_stack_size(self) -> int:
-        """
-        Returns the maximum stack size for an ItemStack in this inventory.
-        """
+        """Returns the maximum stack size for an ItemStack in this inventory."""
 
     def get_item(self, index: int) -> ItemStack | None:
-        """
-        Returns the ItemStack found in the slot at the given index
-        """
+        """Returns the ItemStack found in the slot at the given index"""
 
     def set_item(self, index: int, item: ItemStack | None) -> None:
-        """
-        Stores the ItemStack at the given index of the inventory.
-        """
+        """Stores the ItemStack at the given index of the inventory."""
 
     def add_item(self, *args) -> dict[int, ItemStack]:
         """
@@ -368,9 +378,7 @@ class Inventory:
 
     @property
     def contents(self) -> list[ItemStack | None]:
-        """
-        Returns all ItemStacks from the inventory
-        """
+        """Returns all ItemStacks from the inventory"""
 
     @contents.setter
     def contents(self, arg1: list[ItemStack | None]) -> None: ...
@@ -389,7 +397,7 @@ class Inventory:
         """
 
     @typing.overload
-    def contains(self, type: str) -> bool:
+    def contains(self, type: Identifier[ItemType] | str) -> bool:
         """
         Checks if the inventory contains any ItemStacks with the given ItemType.
         """
@@ -401,7 +409,7 @@ class Inventory:
         """
 
     @typing.overload
-    def contains_at_least(self, type: str, amount: int) -> bool:
+    def contains_at_least(self, type: Identifier[ItemType] | str, amount: int) -> bool:
         """
         Checks if the inventory contains any ItemStacks with the given ItemType, adding to at least the minimum amount specified.
         """
@@ -415,7 +423,7 @@ class Inventory:
         """
 
     @typing.overload
-    def all(self, type: str) -> dict[int, ItemStack]:
+    def all(self, type: Identifier[ItemType] | str) -> dict[int, ItemStack]:
         """
         Finds all slots in the inventory containing any ItemStacks with the given ItemType.
         The returned map contains entries where, the key is the slot index, and the value is the ItemStack in that slot. If no matching ItemStack is found, an empty dict is returned.
@@ -430,7 +438,7 @@ class Inventory:
         """
 
     @typing.overload
-    def first(self, type: str) -> int:
+    def first(self, type: Identifier[ItemType] | str) -> int:
         """
         Finds the first slot in the inventory containing an ItemStack with the given ItemType.
         The returned map contains entries where, the key is the slot index, and the value is the ItemStack in that slot. If no matching ItemStack is found, an empty dict is returned.
@@ -438,9 +446,7 @@ class Inventory:
 
     @property
     def first_empty(self) -> int:
-        """
-        Returns the first empty Slot.
-        """
+        """Returns the first empty Slot."""
 
     @property
     def is_empty(self) -> bool:
@@ -456,42 +462,28 @@ class Inventory:
         """
 
     @typing.overload
-    def remove(self, type: str) -> None:
-        """
-        Removes all stacks in the inventory matching the given ItemType.
-        """
+    def remove(self, type: Identifier[ItemType] | str) -> None:
+        """Removes all stacks in the inventory matching the given ItemType."""
 
     @typing.overload
     def clear(self, index: int) -> None:
-        """
-        Clears out a particular slot in the index.
-        """
+        """Clears out a particular slot in the index."""
 
     @typing.overload
     def clear(self) -> None:
-        """
-        Clears out the whole Inventory.
-        """
+        """Clears out the whole Inventory."""
 
     def __len__(self) -> int:
-        """
-        Returns the size of the inventory
-        """
+        """Returns the size of the inventory"""
 
     def __getitem__(self, index: int) -> ItemStack | None:
-        """
-        Returns the ItemStack found in the slot at the given index
-        """
+        """Returns the ItemStack found in the slot at the given index"""
 
     def __setitem__(self, index: int, item: ItemStack | None) -> None:
-        """
-        Stores the ItemStack at the given index of the inventory.
-        """
+        """Stores the ItemStack at the given index of the inventory."""
 
     def __iter__(self) -> collections.abc.Iterator:
-        """
-        Iterates over every slot of the inventory. Empty slots are `None`.
-        """
+        """Iterates over every slot of the inventory. Empty slots are `None`."""
 
     @typing.overload
     def __contains__(self, item: ItemStack) -> bool:
@@ -500,7 +492,7 @@ class Inventory:
         """
 
     @typing.overload
-    def __contains__(self, type: str) -> bool:
+    def __contains__(self, type: Identifier[ItemType] | str) -> bool:
         """
         Checks if the inventory contains any ItemStacks with the given ItemType.
         """
@@ -511,33 +503,25 @@ class PlayerInventory(Inventory):
     """
     @property
     def helmet(self) -> ItemStack | None:
-        """
-        Gets or sets the ItemStack in the helmet slot
-        """
+        """Gets or sets the ItemStack in the helmet slot"""
 
     @helmet.setter
     def helmet(self, arg1: ItemStack | None) -> None: ...
     @property
     def chestplate(self) -> ItemStack | None:
-        """
-        Gets or sets the ItemStack in the chestplate slot
-        """
+        """Gets or sets the ItemStack in the chestplate slot"""
 
     @chestplate.setter
     def chestplate(self, arg1: ItemStack | None) -> None: ...
     @property
     def leggings(self) -> ItemStack | None:
-        """
-        Gets or sets the ItemStack in the leg slot
-        """
+        """Gets or sets the ItemStack in the leg slot"""
 
     @leggings.setter
     def leggings(self, arg1: ItemStack | None) -> None: ...
     @property
     def boots(self) -> ItemStack | None:
-        """
-        Gets or sets the ItemStack in the boots slot
-        """
+        """Gets or sets the ItemStack in the boots slot"""
 
     @boots.setter
     def boots(self, arg1: ItemStack | None) -> None: ...
@@ -559,9 +543,7 @@ class PlayerInventory(Inventory):
     def item_in_off_hand(self, arg1: ItemStack | None) -> None: ...
     @property
     def held_item_slot(self) -> int:
-        """
-        Gets or sets the slot number of the currently held item
-        """
+        """Gets or sets the slot number of the currently held item"""
 
     @held_item_slot.setter
     def held_item_slot(self, arg1: int) -> None: ...

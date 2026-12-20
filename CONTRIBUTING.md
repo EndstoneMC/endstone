@@ -139,7 +139,7 @@ git status                 # the regenerated .pyi / __init__.py
 ```
 
 Generation needs [uv](https://docs.astral.sh/uv/) on `PATH`; the dependencies come from the script's PEP 723 header.
-Without uv it falls back to the interpreter CMake found, which then needs `griffe`, `lazy-loader` and `ruff`
+Without uv it falls back to the interpreter CMake found, which then needs `ruff`
 installed. Configure with `-DENDSTONE_GENERATE_STUBS=OFF` to skip generation entirely.
 
 The pieces of the stubs that have no pybind11 counterpart — the generic `Registry`, `Server.get_registry`, the `_T`

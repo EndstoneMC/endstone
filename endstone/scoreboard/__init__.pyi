@@ -1,6 +1,4 @@
-"""
-Classes relating to manage the client side score display system.
-"""
+"""Classes relating to manage the client side score display system."""
 
 import enum
 import typing
@@ -19,52 +17,34 @@ __all__ = [
 ]
 
 class RenderType(enum.Enum):
-    """
-    Controls the way in which an Objective is rendered on the client side.
-    """
+    """Controls the way in which an Objective is rendered on the client side."""
 
     INTEGER = 0
     HEARTS = 1
 
 class DisplaySlot(enum.Enum):
-    """
-    Locations for displaying objectives to the player
-    """
+    """Locations for displaying objectives to the player"""
 
     BELOW_NAME = 0
-    """
-    Displays the score below the player's name.
-    """
+    """Displays the score below the player's name."""
 
     PLAYER_LIST = 1
-    """
-    Displays the score in the player list on the pause screen.
-    """
+    """Displays the score in the player list on the pause screen."""
 
     SIDE_BAR = 2
-    """
-    Displays the score on the side of the player's screen.
-    """
+    """Displays the score on the side of the player's screen."""
 
 class ObjectiveSortOrder(enum.Enum):
-    """
-    Represents the sort order of objectives on a DisplaySlot.
-    """
+    """Represents the sort order of objectives on a DisplaySlot."""
 
     ASCENDING = 0
-    """
-    Sorts the objectives in the ascending order
-    """
+    """Sorts the objectives in the ascending order"""
 
     DESCENDING = 1
-    """
-    Sorts the objectives in the descending order
-    """
+    """Sorts the objectives in the descending order"""
 
 class Scoreboard:
-    """
-    Represents a scoreboard
-    """
+    """Represents a scoreboard"""
     def add_objective(
         self,
         name: str,
@@ -77,48 +57,34 @@ class Scoreboard:
         """
 
     @typing.overload
-    def get_objective(self, name: str) -> Objective:
-        """
-        Gets an Objective on this Scoreboard by name
-        """
+    def get_objective(self, name: str) -> Objective | None:
+        """Gets an Objective on this Scoreboard by name"""
 
     @typing.overload
-    def get_objective(self, slot: DisplaySlot) -> Objective:
+    def get_objective(self, slot: DisplaySlot) -> Objective | None:
         """
         Gets the Objective currently displayed in a DisplaySlot on this Scoreboard
         """
 
     @property
     def objectives(self) -> list[Objective]:
-        """
-        Gets all Objectives on this Scoreboard
-        """
+        """Gets all Objectives on this Scoreboard"""
 
     def get_objectives_by_criteria(self, criteria: Criteria.Type) -> list[Objective]:
-        """
-        Gets all Objectives of a Criteria on the Scoreboard
-        """
+        """Gets all Objectives of a Criteria on the Scoreboard"""
 
-    def get_scores(self, entry: Player | Actor | str) -> list[Score]:
-        """
-        Gets all scores for an entry on this Scoreboard
-        """
+    def get_scores(self, entry: str | Player | Actor) -> list[Score]:
+        """Gets all scores for an entry on this Scoreboard"""
 
-    def reset_scores(self, entry: Player | Actor | str) -> None:
-        """
-        Removes all scores for an entry on this Scoreboard
-        """
+    def reset_scores(self, entry: str | Player | Actor) -> None:
+        """Removes all scores for an entry on this Scoreboard"""
 
     @property
-    def entries(self) -> list[Player | Actor | str]:
-        """
-        Gets all entries tracked by this Scoreboard
-        """
+    def entries(self) -> list[str | Player | Actor]:
+        """Gets all entries tracked by this Scoreboard"""
 
     def clear_slot(self, slot: DisplaySlot) -> None:
-        """
-        Clears any objective in the specified slot
-        """
+        """Clears any objective in the specified slot"""
 
 class Objective:
     """
@@ -126,60 +92,42 @@ class Objective:
     """
     @property
     def name(self) -> str:
-        """
-        Gets the name of this Objective
-        """
+        """Gets the name of this Objective"""
 
     @property
     def display_name(self) -> str:
-        """
-        Gets or sets the name displayed to players for this objective
-        """
+        """Gets or sets the name displayed to players for this objective"""
 
     @display_name.setter
     def display_name(self, arg1: str) -> None: ...
     @property
     def criteria(self) -> Criteria:
-        """
-        Gets the criteria this objective tracks
-        """
+        """Gets the criteria this objective tracks"""
 
     @property
     def is_modifiable(self) -> bool:
-        """
-        Gets if the objective's scores can be modified directly by a plugin
-        """
+        """Gets if the objective's scores can be modified directly by a plugin"""
 
     @property
     def scoreboard(self) -> Scoreboard | None:
-        """
-        Gets the scoreboard to which this objective is attached
-        """
+        """Gets the scoreboard to which this objective is attached"""
 
     def unregister(self) -> None:
-        """
-        Unregisters this objective from the associated Scoreboard.
-        """
+        """Unregisters this objective from the associated Scoreboard."""
 
     @property
     def is_displayed(self) -> bool:
-        """
-        Gets if the objective is currently displayed in a slot.
-        """
+        """Gets if the objective is currently displayed in a slot."""
 
     @property
     def display_slot(self) -> DisplaySlot | None:
-        """
-        Gets or sets the display slot this objective is displayed at
-        """
+        """Gets or sets the display slot this objective is displayed at"""
 
     @display_slot.setter
     def display_slot(self, arg1: DisplaySlot | None) -> None: ...
     @property
     def sort_order(self) -> ObjectiveSortOrder | None:
-        """
-        Gets or sets the sort order for this objective
-        """
+        """Gets or sets the sort order for this objective"""
 
     @sort_order.setter
     def sort_order(self, arg1: ObjectiveSortOrder) -> None: ...
@@ -190,36 +138,24 @@ class Objective:
 
     @property
     def render_type(self) -> RenderType:
-        """
-        Gets the manner in which this objective will be rendered.
-        """
+        """Gets the manner in which this objective will be rendered."""
 
-    def get_score(self, entry: Player | Actor | str) -> Score:
-        """
-        Gets an entry's Score for this objective
-        """
+    def get_score(self, entry: str | Player | Actor) -> Score:
+        """Gets an entry's Score for this objective"""
 
     def __eq__(self, arg0: Objective) -> bool: ...
     def __ne__(self, arg0: Objective) -> bool: ...
 
 class Criteria:
-    """
-    Represents a scoreboard criteria.
-    """
+    """Represents a scoreboard criteria."""
     class Type(enum.Enum):
-        """
-        Represents a scoreboard criteria.
-        """
+        """Represents a scoreboard criteria."""
 
         DUMMY = 0
-        """
-        The dummy criteria. Not changed by the server.
-        """
+        """The dummy criteria. Not changed by the server."""
 
     DUMMY = Type.DUMMY
-    """
-    The dummy criteria. Not changed by the server.
-    """
+    """The dummy criteria. Not changed by the server."""
 
     @property
     def name(self) -> str: ...
@@ -229,37 +165,25 @@ class Criteria:
     def default_render_type(self) -> RenderType: ...
 
 class Score:
-    """
-    Represents a score for an objective on a scoreboard.
-    """
+    """Represents a score for an objective on a scoreboard."""
     @property
-    def entry(self) -> Player | Actor | str:
-        """
-        Gets the entry being tracked by this Score
-        """
+    def entry(self) -> str | Player | Actor:
+        """Gets the entry being tracked by this Score"""
 
     @property
     def value(self) -> int:
-        """
-        Gets or sets the current score.
-        """
+        """Gets or sets the current score."""
 
     @value.setter
     def value(self, arg1: int) -> None: ...
     @property
     def is_score_set(self) -> bool:
-        """
-        Shows if this score has been set at any point in time.
-        """
+        """Shows if this score has been set at any point in time."""
 
     @property
     def objective(self) -> Objective:
-        """
-        Gets the Objective being tracked by this Score.
-        """
+        """Gets the Objective being tracked by this Score."""
 
     @property
     def scoreboard(self) -> Scoreboard | None:
-        """
-        Gets the scoreboard for the associated objective.
-        """
+        """Gets the scoreboard for the associated objective."""

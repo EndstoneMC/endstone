@@ -1,6 +1,4 @@
-"""
-Classes relating to loading and managing plugins.
-"""
+"""Classes relating to loading and managing plugins."""
 
 import collections.abc
 import enum
@@ -38,54 +36,36 @@ class PluginLoader:
     """
     def __init__(self, server: Server) -> None: ...
     def load_plugin(self, file: str) -> Plugin | None:
-        """
-        Loads the plugin contained in the specified file
-        """
+        """Loads the plugin contained in the specified file"""
 
     def load_plugins(self, directory: str) -> list[Plugin]:
-        """
-        Loads the plugin contained within the specified directory
-        """
+        """Loads the plugin contained within the specified directory"""
 
     def enable_plugin(self, plugin: Plugin) -> None:
-        """
-        Enables the specified plugin
-        """
+        """Enables the specified plugin"""
 
     def disable_plugin(self, plugin: Plugin) -> None:
-        """
-        Disables the specified plugin
-        """
+        """Disables the specified plugin"""
 
     @property
     def plugin_file_filters(self) -> list[str]:
-        """
-        Returns a list of all filename filters expected by this PluginLoader
-        """
+        """Returns a list of all filename filters expected by this PluginLoader"""
 
     @property
     def server(self) -> Server:
-        """
-        Retrieves the Server object associated with the PluginLoader.
-        """
+        """Retrieves the Server object associated with the PluginLoader."""
 
 class PluginCommand(Command):
-    """
-    Represents a Command belonging to a Plugin
-    """
+    """Represents a Command belonging to a Plugin"""
     @property
     def executor(self) -> CommandExecutor:
-        """
-        The CommandExecutor to run when parsing this command
-        """
+        """The CommandExecutor to run when parsing this command"""
 
     @executor.setter
-    def executor(self, arg1: CommandExecutor) -> None: ...
+    def executor(self, arg1: CommandExecutor | None) -> None: ...
     @property
     def plugin(self) -> Plugin:
-        """
-        The owner of this PluginCommand
-        """
+        """The owner of this PluginCommand"""
 
 class PluginDescription:
     """
@@ -119,21 +99,15 @@ class PluginDescription:
 
     @property
     def version(self) -> str:
-        """
-        Gives the version of the plugin.
-        """
+        """Gives the version of the plugin."""
 
     @property
     def full_name(self) -> str:
-        """
-        Returns the name of a plugin, including the version.
-        """
+        """Returns the name of a plugin, including the version."""
 
     @property
     def api_version(self) -> str:
-        """
-        Gives the API version which this plugin is designed to support.
-        """
+        """Gives the API version which this plugin is designed to support."""
 
     @property
     def description(self) -> str:
@@ -143,33 +117,23 @@ class PluginDescription:
 
     @property
     def load(self) -> PluginLoadOrder:
-        """
-        Gives the phase of server startup that the plugin should be loaded.
-        """
+        """Gives the phase of server startup that the plugin should be loaded."""
 
     @property
     def authors(self) -> list[str]:
-        """
-        Gives the list of authors for the plugin.
-        """
+        """Gives the list of authors for the plugin."""
 
     @property
     def contributors(self) -> list[str]:
-        """
-        Gives the list of contributors for the plugin.
-        """
+        """Gives the list of contributors for the plugin."""
 
     @property
     def website(self) -> str:
-        """
-        Gives the plugin's or plugin's author's website.
-        """
+        """Gives the plugin's or plugin's author's website."""
 
     @property
     def prefix(self) -> str:
-        """
-        Gives the token to prefix plugin-specific logging messages with.
-        """
+        """Gives the token to prefix plugin-specific logging messages with."""
 
     @property
     def provides(self) -> list[str]:
@@ -179,9 +143,7 @@ class PluginDescription:
 
     @property
     def depend(self) -> list[str]:
-        """
-        Gives a list of other plugins that the plugin requires.
-        """
+        """Gives a list of other plugins that the plugin requires."""
 
     @property
     def soft_depend(self) -> list[str]:
@@ -197,15 +159,11 @@ class PluginDescription:
 
     @property
     def default_permission(self) -> PermissionDefault:
-        """
-        Gives the default value of permissions registered for the plugin.
-        """
+        """Gives the default value of permissions registered for the plugin."""
 
     @property
     def commands(self) -> list[Command]:
-        """
-        Gives the list of commands the plugin will register at runtime.
-        """
+        """Gives the list of commands the plugin will register at runtime."""
 
     @property
     def permissions(self) -> list[Permission]:
@@ -214,9 +172,7 @@ class PluginDescription:
         """
 
 class Plugin:
-    """
-    Represents a Plugin
-    """
+    """Represents a Plugin"""
 
     version = None
     api_version = None
@@ -269,9 +225,7 @@ class Plugin:
         """
 
     def save_config(self) -> None:
-        """
-        Saves the current configuration to the config.toml file.
-        """
+        """Saves the current configuration to the config.toml file."""
 
     def save_default_config(self) -> None:
         """
@@ -304,130 +258,84 @@ class Plugin:
         """
 
     def on_load(self) -> None:
-        """
-        Called after a plugin is loaded but before it has been enabled.
-        """
+        """Called after a plugin is loaded but before it has been enabled."""
 
     def on_enable(self) -> None:
-        """
-        Called when this plugin is enabled
-        """
+        """Called when this plugin is enabled"""
 
     def on_disable(self) -> None:
-        """
-        Called when this plugin is disabled
-        """
+        """Called when this plugin is disabled"""
 
     @property
     def logger(self) -> Logger:
-        """
-        Returns the plugin logger associated with this server's logger.
-        """
+        """Returns the plugin logger associated with this server's logger."""
 
     @property
     def plugin_loader(self) -> PluginLoader:
-        """
-        Gets the associated PluginLoader responsible for this plugin
-        """
+        """Gets the associated PluginLoader responsible for this plugin"""
 
     @property
     def server(self) -> Server:
-        """
-        Returns the Server instance currently running this plugin
-        """
+        """Returns the Server instance currently running this plugin"""
 
     @property
     def is_enabled(self) -> bool:
-        """
-        Returns a value indicating whether this plugin is currently enabled
-        """
+        """Returns a value indicating whether this plugin is currently enabled"""
 
     @property
     def name(self) -> str:
-        """
-        Returns the name of the plugin.
-        """
+        """Returns the name of the plugin."""
 
-    def get_command(self, name: str) -> PluginCommand:
-        """
-        Gets the command with the given name, specific to this plugin.
-        """
+    def get_command(self, name: str) -> PluginCommand | None:
+        """Gets the command with the given name, specific to this plugin."""
 
     @property
     def data_folder(self) -> pathlib.Path:
-        """
-        Returns the folder that the plugin data's files are located in.
-        """
+        """Returns the folder that the plugin data's files are located in."""
 
 class PluginManager:
-    """
-    Represents a plugin manager that handles all plugins from the Server
-    """
+    """Represents a plugin manager that handles all plugins from the Server"""
     def get_plugin(self, name: str) -> Plugin | None:
-        """
-        Checks if the given plugin is loaded and returns it when applicable.
-        """
+        """Checks if the given plugin is loaded and returns it when applicable."""
 
     @property
     def plugins(self) -> list[Plugin]:
-        """
-        Gets a list of all currently loaded plugins
-        """
+        """Gets a list of all currently loaded plugins"""
 
     @typing.overload
     def is_plugin_enabled(self, plugin: str) -> bool: ...
     @typing.overload
     def is_plugin_enabled(self, plugin: Plugin | None) -> bool:
-        """
-        Checks if the given plugin is enabled or not
-        """
+        """Checks if the given plugin is enabled or not"""
 
     def load_plugin(self, file: str) -> Plugin | None:
-        """
-        Loads the plugin in the specified file
-        """
+        """Loads the plugin in the specified file"""
 
     @typing.overload
     def load_plugins(self, directory: str) -> list[Plugin]:
-        """
-        Loads the plugin contained within the specified directory
-        """
+        """Loads the plugin contained within the specified directory"""
 
     @typing.overload
     def load_plugins(self, files: list[str]) -> list[Plugin]:
-        """
-        Loads the plugins in the list of the files
-        """
+        """Loads the plugins in the list of the files"""
 
     def enable_plugin(self, plugin: Plugin) -> None:
-        """
-        Enables the specified plugin
-        """
+        """Enables the specified plugin"""
 
     def enable_plugins(self) -> None:
-        """
-        Enable all the loaded plugins
-        """
+        """Enable all the loaded plugins"""
 
     def disable_plugin(self, plugin: Plugin) -> None:
-        """
-        Disables the specified plugin
-        """
+        """Disables the specified plugin"""
 
     def disable_plugins(self) -> None:
-        """
-        Disables all the loaded plugins
-        """
+        """Disables all the loaded plugins"""
 
     def clear_plugins(self) -> None:
-        """
-        Disables and removes all plugins
-        """
+        """Disables and removes all plugins"""
 
     def call_event(self, event: Event) -> None:
-        """
-        Calls an event which will be passed to plugins.
-        """
+        """Calls an event which will be passed to plugins."""
 
     def register_event(
         self,
@@ -437,14 +345,13 @@ class PluginManager:
         plugin: Plugin,
         ignore_cancelled: bool,
     ) -> None:
-        """
-        Registers the given event
-        """
+        """Registers the given event"""
 
     def get_permission(self, name: str) -> Permission | None:
-        """
-        Gets a Permission from its fully qualified name.
-        """
+        """Gets a Permission from its fully qualified name."""
+
+    def add_permission(self, perm: Permission) -> None:
+        """Adds a Permission to this plugin manager."""
 
     @typing.overload
     def remove_permission(self, perm: Permission) -> None:
@@ -454,19 +361,13 @@ class PluginManager:
 
     @typing.overload
     def remove_permission(self, name: str) -> None:
-        """
-        Removes a Permission registration from this plugin manager by name.
-        """
+        """Removes a Permission registration from this plugin manager by name."""
 
     def get_default_permissions(self, level: PermissionLevel) -> list[Permission]:
-        """
-        Gets the default permissions for the given permission level.
-        """
+        """Gets the default permissions for the given permission level."""
 
     def recalculate_permission_defaults(self, perm: Permission) -> None:
-        """
-        Recalculates the defaults for the given Permission.
-        """
+        """Recalculates the defaults for the given Permission."""
 
     def subscribe_to_permission(self, permission: str, permissible: Permissible) -> None:
         """
@@ -484,14 +385,10 @@ class PluginManager:
         """
 
     def subscribe_to_default_perms(self, level: PermissionLevel, permissible: Permissible) -> None:
-        """
-        Subscribes to the given Default permissions by permission level.
-        """
+        """Subscribes to the given Default permissions by permission level."""
 
     def unsubscribe_from_default_perms(self, level: PermissionLevel, permissible: Permissible) -> None:
-        """
-        Unsubscribes from the given Default permissions by permission level.
-        """
+        """Unsubscribes from the given Default permissions by permission level."""
 
     def get_default_perm_subscriptions(self, level: PermissionLevel) -> set[Permissible]:
         """
@@ -500,14 +397,10 @@ class PluginManager:
 
     @property
     def permissions(self) -> set[Permission]:
-        """
-        Gets a set of all registered permissions.
-        """
+        """Gets a set of all registered permissions."""
 
 class ServicePriority(enum.IntEnum):
-    """
-    Represents various priorities of a provider.
-    """
+    """Represents various priorities of a provider."""
 
     LOWEST = 0
     LOW = 1
@@ -516,9 +409,7 @@ class ServicePriority(enum.IntEnum):
     HIGHEST = 4
 
 class Service:
-    """
-    Represents a list of methods.
-    """
+    """Represents a list of methods."""
     def __init__(self) -> None: ...
 
 class ServiceManager:
@@ -526,25 +417,17 @@ class ServiceManager:
     Represent a service manager that manages services and service providers.
     """
     def register(self, name: str, provider: Service, plugin: Plugin, priority: ServicePriority) -> None:
-        """
-        Register a provider of a service.
-        """
+        """Register a provider of a service."""
 
     def unregister_all(self, plugin: Plugin) -> None:
-        """
-        Unregister all the services registered by a particular plugin.
-        """
+        """Unregister all the services registered by a particular plugin."""
 
     @typing.overload
     def unregister(self, name: str, provider: Service) -> None:
-        """
-        Unregister a particular provider for a particular service.
-        """
+        """Unregister a particular provider for a particular service."""
 
     @typing.overload
     def unregister(self, provider: Service) -> None:
-        """
-        Unregister a particular provider.
-        """
+        """Unregister a particular provider."""
 
     def load(self, name: str) -> Service | None: ...

@@ -1,15 +1,11 @@
-"""
-Classes relating to the effects that can be applied to entities.
-"""
+"""Classes relating to the effects that can be applied to entities."""
 
 __all__ = [
     "EffectType",
 ]
 
 class EffectType:
-    """
-    All effect types.
-    """
+    """All effect types."""
 
     SPEED = "minecraft:speed"
     SLOWNESS = "minecraft:slowness"

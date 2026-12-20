@@ -1,6 +1,7 @@
 import enum
 import typing
 
+from endstone import Identifier
 from endstone.actor import Actor, Item
 from endstone.block import Block
 from endstone.inventory import ItemStack
@@ -16,48 +17,34 @@ __all__ = [
 class Level:
     @property
     def name(self) -> str:
-        """
-        Gets the unique name of this level
-        """
+        """Gets the unique name of this level"""
 
     @property
     def actors(self) -> list[Actor]:
-        """
-        Get a list of all actors in this level
-        """
+        """Get a list of all actors in this level"""
 
     @property
     def time(self) -> int:
-        """
-        Gets and sets the relative in-game time on the server
-        """
+        """Gets and sets the relative in-game time on the server"""
 
     @time.setter
     def time(self, arg1: int) -> None: ...
     @property
     def dimensions(self) -> list[Dimension]:
-        """
-        Gets a list of all dimensions within this level.
-        """
+        """Gets a list of all dimensions within this level."""
 
     def get_dimension(self, name: str) -> Dimension | None:
-        """
-        Gets the dimension with the given name.
-        """
+        """Gets the dimension with the given name."""
 
     @property
     def seed(self) -> int:
-        """
-        Gets the Seed for this level.
-        """
+        """Gets the Seed for this level."""
 
 class Dimension:
-    """
-    Represents a dimension within a Level.
-    """
+    """Represents a dimension within a Level."""
     class Type(enum.Enum):
         """
-        Represents various dimension types.
+        Represents various dimension types. [Warning] Deprecated: Use id instead.
         """
 
         OVERWORLD = 0
@@ -65,39 +52,38 @@ class Dimension:
         THE_END = 2
         CUSTOM = 999
 
-    OVERWORLD = Type.OVERWORLD
-    NETHER = Type.NETHER
-    THE_END = Type.THE_END
-    CUSTOM = Type.CUSTOM
+    OVERWORLD = "minecraft:overworld"
+    """The overworld dimension."""
+
+    NETHER = "minecraft:nether"
+    """The nether dimension."""
+
+    THE_END = "minecraft:the_end"
+    """The end dimension."""
+
     @property
     def name(self) -> str:
-        """
-        Gets the name of this dimension
-        """
+        """Gets the name of this dimension"""
 
     @property
     def type(self) -> Type:
-        """
-        Gets the type of this dimension
-        """
+        """Gets the type of this dimension. [Warning] Deprecated: Use id instead."""
+
+    @property
+    def id(self) -> Identifier[Dimension]:
+        """Gets the identifier of this dimension"""
 
     @property
     def level(self) -> Level:
-        """
-        Gets the level to which this dimension belongs
-        """
+        """Gets the level to which this dimension belongs"""
 
     @typing.overload
     def get_block_at(self, location: Location) -> Block:
-        """
-        Gets the Block at the given Location
-        """
+        """Gets the Block at the given Location"""
 
     @typing.overload
     def get_block_at(self, x: int, y: int, z: int) -> Block:
-        """
-        Gets the Block at the given coordinates
-        """
+        """Gets the Block at the given coordinates"""
 
     def get_highest_block_y_at(self, x: int, z: int) -> int:
         """
@@ -106,9 +92,7 @@ class Dimension:
 
     @typing.overload
     def get_highest_block_at(self, location: Location) -> Block:
-        """
-        Gets the highest non-empty (impassable) block at the given Location.
-        """
+        """Gets the highest non-empty (impassable) block at the given Location."""
 
     @typing.overload
     def get_highest_block_at(self, x: int, z: int) -> Block:
@@ -118,90 +102,64 @@ class Dimension:
 
     @property
     def loaded_chunks(self) -> list[Chunk]:
-        """
-        Gets a list of all loaded Chunks
-        """
+        """Gets a list of all loaded Chunks"""
 
     def drop_item(self, location: Location, item: ItemStack) -> Item:
-        """
-        Drops an item at the specified Location
-        """
+        """Drops an item at the specified Location"""
 
-    def spawn_actor(self, location: Location, type: str) -> Actor:
-        """
-        Creates an actor at the given Location
-        """
+    def spawn_actor(self, location: Location, type: str) -> Actor | None:
+        """Creates an actor at the given Location"""
 
     @property
     def actors(self) -> list[Actor]:
-        """
-        Get a list of all actors in this dimension
-        """
+        """Get a list of all actors in this dimension"""
 
 class Location:
-    """
-    Represents a 3-dimensional location in a dimension within a level.
-    """
+    """Represents a 3-dimensional location in a dimension within a level."""
     def __init__(
         self, dimension: Dimension | None, x: float, y: float, z: float, pitch: float = 0.0, yaw: float = 0.0
     ) -> None: ...
     @property
     def dimension(self) -> Dimension | None:
-        """
-        The Dimension that contains this position, or None if it is not set
-        """
+        """The Dimension that contains this position, or None if it is not set"""
 
     @dimension.setter
     def dimension(self, arg1: Dimension | None) -> None: ...
     @property
     def is_dimension_loaded(self) -> bool:
-        """
-        Checks if the dimension in this location is present and loaded
-        """
+        """Checks if the dimension in this location is present and loaded"""
 
     @property
     def block(self) -> Block:
-        """
-        Gets the block at the represented location
-        """
+        """Gets the block at the represented location"""
 
     @property
     def pitch(self) -> float:
-        """
-        The pitch of this location, measured in degrees.
-        """
+        """The pitch of this location, measured in degrees."""
 
     @pitch.setter
     def pitch(self, arg1: float) -> None: ...
     @property
     def yaw(self) -> float:
-        """
-        The yaw of this location, measured in degrees.
-        """
+        """The yaw of this location, measured in degrees."""
 
     @yaw.setter
     def yaw(self, arg1: float) -> None: ...
     @property
     def x(self) -> float:
-        """
-        The x-coordinate of this location
-        """
+        """The x-coordinate of this location"""
 
     @x.setter
     def x(self, arg1: float) -> None: ...
     @property
     def y(self) -> float:
-        """
-        The y-coordinate of this location
-        """
+        """The y-coordinate of this location"""
 
     @y.setter
     def y(self, arg1: float) -> None: ...
     @property
     def z(self) -> float:
-        """
-        The z-coordinate of this location
-        """
+        """The z-coordinate of this location"""
 
     @z.setter
     def z(self, arg1: float) -> None: ...
@@ -233,25 +191,17 @@ class Location:
     def direction(self, arg1: Vector) -> Location: ...
     @property
     def length(self) -> float:
-        """
-        The magnitude of the Location
-        """
+        """The magnitude of the Location"""
 
     @property
     def length_squared(self) -> float:
-        """
-        The squared magnitude of the Location
-        """
+        """The squared magnitude of the Location"""
 
     def distance(self, other: Location) -> float:
-        """
-        The distance between this Location and another
-        """
+        """The distance between this Location and another"""
 
     def distance_squared(self, other: Location) -> float:
-        """
-        The squared distance between this Location and another
-        """
+        """The squared distance between this Location and another"""
 
     @typing.overload
     def __iadd__(self, arg0: Location) -> Location: ...
@@ -272,9 +222,7 @@ class Location:
     def __sub__(self, arg0: Vector) -> Location: ...
     def __mul__(self, arg0: float) -> Location: ...
     def zero(self) -> Location:
-        """
-        Zero this vector's components.
-        """
+        """Zero this vector's components."""
 
     def __eq__(self, arg0: Location) -> bool: ...
     def __ne__(self, arg0: Location) -> bool: ...
@@ -282,43 +230,29 @@ class Location:
     def __str__(self) -> str: ...
     @staticmethod
     def normalize_yaw(yaw: float) -> float:
-        """
-        Normalizes the given yaw angle to a value between `+/-180` degrees.
-        """
+        """Normalizes the given yaw angle to a value between `+/-180` degrees."""
 
     @staticmethod
     def normalize_pitch(pitch: float) -> float:
-        """
-        Normalizes the given pitch angle to a value between `+/-90` degrees.
-        """
+        """Normalizes the given pitch angle to a value between `+/-90` degrees."""
 
 class Chunk:
-    """
-    Represents a chunk of blocks.
-    """
+    """Represents a chunk of blocks."""
     @property
     def x(self) -> int:
-        """
-        Gets the X-coordinate of this chunk
-        """
+        """Gets the X-coordinate of this chunk"""
 
     @property
     def z(self) -> int:
-        """
-        Gets the Z-coordinate of this chunk
-        """
+        """Gets the Z-coordinate of this chunk"""
 
     @property
     def level(self) -> Level:
-        """
-        Gets the level containing this chunk
-        """
+        """Gets the level containing this chunk"""
 
     @property
     def dimension(self) -> Dimension:
-        """
-        Gets the dimension containing this chunk
-        """
+        """Gets the dimension containing this chunk"""
 
     def __repr__(self) -> str: ...
     def __str__(self) -> str: ...

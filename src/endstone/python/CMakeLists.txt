@@ -66,17 +66,17 @@ if (ENDSTONE_GENERATE_STUBS)
     set(STUBGEN_ENGINE "${CMAKE_CURRENT_SOURCE_DIR}/stubgen.py")
     set(STUBGEN_PATTERNS "${CMAKE_CURRENT_SOURCE_DIR}/stubgen.pat")
 
-    # griffe imports the extension, so it must run under the very interpreter
+    # The driver imports the extension, so it must run under the very interpreter
     # pybind11 built against.
     find_program(UV_EXECUTABLE uv)
     if (UV_EXECUTABLE)
         set(STUBGEN_COMMAND "${UV_EXECUTABLE}" run --python "${Python_EXECUTABLE}" --script "${STUBGEN_DRIVER}")
     else ()
-        execute_process(COMMAND "${Python_EXECUTABLE}" -c "import griffe, lazy_loader, ruff"
+        execute_process(COMMAND "${Python_EXECUTABLE}" -c "import ruff"
                 RESULT_VARIABLE STUBGEN_IMPORT_RESULT ERROR_VARIABLE STUBGEN_IMPORT_ERROR OUTPUT_QUIET)
         if (NOT STUBGEN_IMPORT_RESULT EQUAL 0)
             message(FATAL_ERROR
-                "Endstone: stub generation needs 'uv' on PATH, or griffe, lazy-loader and ruff importable from\n"
+                "Endstone: stub generation needs 'uv' on PATH, or ruff importable from\n"
                 "  ${Python_EXECUTABLE}\n${STUBGEN_IMPORT_ERROR}"
                 "Install them, or reconfigure with -DENDSTONE_GENERATE_STUBS=OFF."
             )
