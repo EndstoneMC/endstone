@@ -69,24 +69,14 @@ if (MSVC)
     target_sources(endstone_runtime PRIVATE windows.cpp)
     target_link_libraries(endstone_runtime PRIVATE dbghelp.lib ws2_32.lib)
     target_link_options(endstone_runtime PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
-    target_compile_options(endstone_runtime PRIVATE /O2 /DNDEBUG /Zi /Gy)
+    target_compile_options(endstone_runtime PRIVATE /O2 /DNDEBUG /Gy)
 endif ()
 if (UNIX)
     find_package(libelf REQUIRED)
     target_sources(endstone_runtime PRIVATE linux.cpp)
     target_link_libraries(endstone_runtime PRIVATE libelf::libelf)
     target_link_options(endstone_runtime PRIVATE -g -Wl,--no-undefined,--exclude-libs,ALL)
-    target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -g -fvisibility=hidden -fms-extensions)
-    if (ENDSTONE_SEPARATE_DEBUG_INFO)
-        add_custom_command(
-                TARGET endstone_runtime
-                POST_BUILD
-                COMMAND ${CMAKE_OBJCOPY} --only-keep-debug "$<TARGET_FILE:endstone_runtime>" "$<TARGET_FILE_DIR:endstone_runtime>/endstone_runtime.dbg"
-                COMMAND ${CMAKE_OBJCOPY} --strip-debug "$<TARGET_FILE:endstone_runtime>"
-                COMMAND ${CMAKE_OBJCOPY} --add-gnu-debuglink="$<TARGET_FILE_DIR:endstone_runtime>/endstone_runtime.dbg" "$<TARGET_FILE:endstone_runtime>"
-                COMMENT "Generating debug symbols and stripping binary: $<TARGET_FILE:endstone_runtime>"
-        )
-    endif ()
+    target_compile_options(endstone_runtime PRIVATE -O2 -DNDEBUG -fvisibility=hidden -fms-extensions)
 endif ()
 
 if (WIN32)
@@ -108,7 +98,4 @@ endif ()
 if (UNIX)
     install(TARGETS endstone_runtime LIBRARY DESTINATION "endstone" COMPONENT endstone_wheel OPTIONAL)
     install(FILES "${MIMALLOC_LIBRARY}" DESTINATION "endstone" RENAME "libmimalloc.so" COMPONENT endstone_wheel)
-    if (ENDSTONE_SEPARATE_DEBUG_INFO)
-        install(FILES "$<TARGET_FILE_DIR:endstone_runtime>/endstone_runtime.dbg" DESTINATION "endstone" COMPONENT endstone_wheel OPTIONAL)
-    endif ()
 endif ()

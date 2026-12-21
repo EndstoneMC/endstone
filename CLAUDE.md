@@ -28,7 +28,7 @@ uvx ruff check <files> && uvx ruff format --check <files>
 
 - Never run `conan profile detect` with this checkout's `.conan2` as the Conan home: it overwrites the shipped `.conan2/profiles/default`, a Jinja-templated profile that detects the host compiler and pins clang-cl on Windows, clang with libc++ on Linux and the Ninja generator.
 - Let `conan install` write to its default output folder, `build/RelWithDebInfo`, which the preset expects; `-of build/conan_out` crosses it with the wheel's tree.
-- The wheel builds in its own tree, `build/conan_out/build/RelWithDebInfo`, configured against the ephemeral uv venv of the PEP 517 build, to which `conan-py-build` pins `Python_EXECUTABLE`. Run `cmake --preset` only over `build/RelWithDebInfo`: a later configure of the wheel's tree fails in pybind11's `find_package(Python)`.
+- The wheel builds in its own tree, `build/conan_out/build/Release`, configured against the ephemeral uv venv of the PEP 517 build, to which `conan-py-build` pins `Python_EXECUTABLE`. Run `cmake --preset` only over `build/RelWithDebInfo`: a later configure of the wheel's tree fails in pybind11's `find_package(Python)`.
 - When `CMakeUserPresets.json` points into `build/conan_out`, the two trees are crossed: delete it and rerun `conan install .`.
 - Only `build/RelWithDebInfo`, the tree you drive by hand, builds the GTest suite; the wheel configures with `BUILD_TESTING=OFF`.
 - `pytest` imports the installed wheel: reinstall after changing the bindings or `endstone/`, or the tests import a stale `endstone`.
