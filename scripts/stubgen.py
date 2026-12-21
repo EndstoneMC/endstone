@@ -79,6 +79,9 @@ def run_source(path: Path, names: list, namespace: dict) -> dict:
         return []
 
     tree.body = [node for node in tree.body if set(defined(node)) & set(names)]
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and (doc := ast.get_docstring(node)) is not None:
+            node.body[0].value.value = doc
     exec(compile(tree, str(path), "exec"), namespace)
     return namespace
 
