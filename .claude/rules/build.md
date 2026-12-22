@@ -38,7 +38,7 @@ paths:
 ## The wheel
 
 - Let `conan-py-build` inject the Python interpreter for the wheel.
-- `[tool.conan-py-build].extra-arguments` is forwarded to `conan export-pkg`, so it holds only settings and confs, such as `-s=&:build_type=RelWithDebInfo` and `-c=tools.build:skip_test=True`.
+- `[tool.conan-py-build].extra-arguments` is forwarded to `conan export-pkg`, so it holds only settings and confs, such as `-s=&:build_type=Release` and `-c=tools.build:skip_test=True`.
 - Copy every built wheel into `wheelhouse/`, and bump `SETUPTOOLS_SCM_PRETEND_VERSION` between diagnostic builds, since pip skips a version already installed.
 - To build a wheel of a project other than Endstone, run `uv build --no-config` from a directory outside this checkout, so Endstone's `[tool.uv]` `config-settings` (`build-dir = "./build"`) stay out of it.
 - Linux wheels build in `ghcr.io/endstonemc/manylinux_2_31_x86_64_clang20`, set as `manylinux-x86_64-image` in `[tool.cibuildwheel.linux]`; its glibc 2.31 floor tags them `manylinux_2_31`.
