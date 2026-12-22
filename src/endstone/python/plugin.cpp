@@ -270,7 +270,7 @@ void init_plugin(py::module &m)
         .value("HIGHEST", ServicePriority::Highest)
         .finalize();
 
-    py::class_<Service, std::shared_ptr<Service>>(m, "Service", "Represents a list of methods.").def(py::init<>());
+    py::class_<Service, py::smart_holder>(m, "Service", "Represents a list of methods.").def(py::init<>());
 
     py::class_<ServiceManager>(m, "ServiceManager",
                                "Represent a service manager that manages services and service providers.")

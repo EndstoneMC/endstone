@@ -20,7 +20,7 @@ namespace endstone::python {
 
 void init_scheduler(py::module &m)
 {
-    py::class_<Task, std::shared_ptr<Task>>(m, "Task", "Represents a task being executed by the scheduler")
+    py::class_<Task, py::smart_holder>(m, "Task", "Represents a task being executed by the scheduler")
         .def_property_readonly("task_id", &Task::getTaskId, "Returns the task id.")
         .def_property_readonly("owner", &Task::getOwner, "Returns the Plugin that owns the task.")
         .def_property_readonly("is_sync", &Task::isSync, "Returns true if the task is run by server thread.")
