@@ -62,6 +62,15 @@ def upload_and_strip(ctx, org, project, auth_token, strip):
                     os.remove(file_path)
 
 
+def drop_libpython(ctx):
+    """Unlink the runtime from the build's libpython, since the CLI preloads the one of the running interpreter."""
+    runtime = str(Path(ctx.path) / "endstone" / "libendstone_runtime.so")
+    needed = subprocess.run(["patchelf", "--print-needed", runtime], check=True, capture_output=True, text=True)
+    for library in needed.stdout.split():
+        if library.startswith("libpython"):
+            run_command(["patchelf", "--remove-needed", library, runtime])
+
+
 def process_wheel(wheel_file, org, project, auth_token, dest_dir, strip):
     system = platform.system().lower()
 
@@ -74,6 +83,7 @@ def process_wheel(wheel_file, org, project, auth_token, dest_dir, strip):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp_wheel = Path(temp_dir) / Path(wheel_file).name
             with InWheelCtx(wheel_file, str(temp_wheel)) as ctx:
+                drop_libpython(ctx)
                 upload_and_strip(ctx, org, project, auth_token, strip)
 
             # Repair the stripped wheel

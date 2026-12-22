@@ -63,7 +63,6 @@ class EndstoneRecipe(ConanFile):
         self.requires("magic_enum/0.9.7")
         self.requires("ms-gsl/4.2.2")
         self.requires("nlohmann_json/3.12.0")
-        self.requires("pybind11/3.0.1")
         self.requires("replxx/0.0.4")
         self.requires("sentry-native/0.14.2")
         self.requires("snappy/1.2.1")

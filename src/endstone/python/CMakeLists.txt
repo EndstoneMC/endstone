@@ -4,7 +4,7 @@ project(endstone_python LANGUAGES CXX)
 set(PYBIND11_FINDPYTHON ON)
 find_package(pybind11 CONFIG REQUIRED)
 
-pybind11_add_module(_python MODULE
+pybind11_add_module(_python MODULE STABLE_ABI
         actor.cpp
         attribute.cpp
         ban.cpp
@@ -36,7 +36,7 @@ set_target_properties(_python PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED O
 
 if (WIN32)
     find_package(detours CONFIG REQUIRED)
-    pybind11_add_module(_detours MODULE _detours.cpp)
+    pybind11_add_module(_detours MODULE STABLE_ABI _detours.cpp)
     target_link_libraries(_detours PRIVATE detours::detours)
     set_target_properties(_detours PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 endif ()

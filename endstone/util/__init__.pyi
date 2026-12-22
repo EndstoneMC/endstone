@@ -18,19 +18,19 @@ class Vector:
         """The X component of the vector"""
 
     @x.setter
-    def x(self, arg1: float) -> None: ...
+    def x(self, arg0: float) -> None: ...
     @property
     def y(self) -> float:
         """The Y component of the vector"""
 
     @y.setter
-    def y(self, arg1: float) -> None: ...
+    def y(self, arg0: float) -> None: ...
     @property
     def z(self) -> float:
         """The Z component of the vector"""
 
     @z.setter
-    def z(self, arg1: float) -> None: ...
+    def z(self, arg0: float) -> None: ...
     @property
     def block_x(self) -> int:
         """

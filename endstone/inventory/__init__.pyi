@@ -31,19 +31,19 @@ class ItemStack:
         """Gets or sets the type of this item."""
 
     @type.setter
-    def type(self, arg1: str) -> None: ...
+    def type(self, arg0: str) -> None: ...
     @property
     def amount(self) -> int:
         """Gets or sets the amount of items in this stack."""
 
     @amount.setter
-    def amount(self, arg1: int) -> None: ...
+    def amount(self, arg0: int) -> None: ...
     @property
     def data(self) -> int:
         """Gets or sets the data for this stack of items."""
 
     @data.setter
-    def data(self, arg1: int) -> None: ...
+    def data(self, arg0: int) -> None: ...
     @property
     def translation_key(self) -> str:
         """Get the translation key for this item."""
@@ -64,7 +64,7 @@ class ItemStack:
         """
 
     @item_meta.setter
-    def item_meta(self, arg1: ItemMeta | None) -> None: ...
+    def item_meta(self, arg0: ItemMeta | None) -> None: ...
     def set_item_meta(self, meta: ItemMeta | None) -> bool:
         """Set the ItemMeta of this ItemStack."""
 
@@ -73,7 +73,7 @@ class ItemStack:
         """Gets or sets the NBT compound tag of this item stack."""
 
     @nbt.setter
-    def nbt(self, arg1: CompoundTag) -> None: ...
+    def nbt(self, arg0: CompoundTag) -> None: ...
     def __eq__(self, arg0: ItemStack) -> bool: ...
     def __ne__(self, arg0: ItemStack) -> bool: ...
     def __str__(self) -> str: ...
@@ -149,7 +149,7 @@ class ItemMeta:
         """Gets or sets the display name."""
 
     @display_name.setter
-    def display_name(self, arg1: str | None) -> None: ...
+    def display_name(self, arg0: str | None) -> None: ...
     @property
     def has_lore(self) -> bool:
         """Checks for existence of lore."""
@@ -159,7 +159,7 @@ class ItemMeta:
         """Gets or sets the lore for this item."""
 
     @lore.setter
-    def lore(self, arg1: list[str] | None) -> None: ...
+    def lore(self, arg0: list[str] | None) -> None: ...
     @property
     def has_damage(self) -> bool:
         """Checks to see if this item has damage."""
@@ -169,7 +169,7 @@ class ItemMeta:
         """Gets or sets the damage."""
 
     @damage.setter
-    def damage(self, arg1: int) -> None: ...
+    def damage(self, arg0: int) -> None: ...
     @property
     def has_enchants(self) -> bool:
         """Checks for the existence of any enchantments."""
@@ -207,7 +207,7 @@ class ItemMeta:
         """Gets or sets the repair penalty."""
 
     @repair_cost.setter
-    def repair_cost(self, arg1: int) -> None: ...
+    def repair_cost(self, arg0: int) -> None: ...
     @property
     def is_unbreakable(self) -> bool:
         """
@@ -215,7 +215,7 @@ class ItemMeta:
         """
 
     @is_unbreakable.setter
-    def is_unbreakable(self, arg1: bool) -> None: ...
+    def is_unbreakable(self, arg0: bool) -> None: ...
 
 class MapMeta(ItemMeta):
     """Represents the metadata for a map item."""
@@ -230,7 +230,7 @@ class MapMeta(ItemMeta):
         """
 
     @map_id.setter
-    def map_id(self, arg1: int) -> None: ...
+    def map_id(self, arg0: int) -> None: ...
     @property
     def has_map_view(self) -> bool:
         """Checks for existence of an associated map."""
@@ -240,7 +240,7 @@ class MapMeta(ItemMeta):
         """Gets or sets the map view that is associated with this map item."""
 
     @map_view.setter
-    def map_view(self, arg1: MapView | None) -> None: ...
+    def map_view(self, arg0: MapView | None) -> None: ...
 
 class WritableBookMeta(ItemMeta):
     """Represents the metadata for a writable book."""
@@ -259,7 +259,7 @@ class WritableBookMeta(ItemMeta):
         """Gets or sets all the pages in the book."""
 
     @pages.setter
-    def pages(self, arg1: list[str]) -> None: ...
+    def pages(self, arg0: list[str]) -> None: ...
     def add_page(self, *args) -> None:
         """Adds new pages to the end of the book."""
 
@@ -292,7 +292,7 @@ class BookMeta(WritableBookMeta):
         """
 
     @title.setter
-    def title(self, arg1: str | None) -> None: ...
+    def title(self, arg0: str | None) -> None: ...
     @property
     def has_author(self) -> bool:
         """Checks for the existence of an author in the book."""
@@ -302,7 +302,7 @@ class BookMeta(WritableBookMeta):
         """Gets or sets the author of the book."""
 
     @author.setter
-    def author(self, arg1: str | None) -> None: ...
+    def author(self, arg0: str | None) -> None: ...
     @property
     def has_generation(self) -> bool:
         """Checks for the existence of generation level in the book."""
@@ -312,7 +312,7 @@ class BookMeta(WritableBookMeta):
         """Gets or sets the generation of the book."""
 
     @generation.setter
-    def generation(self, arg1: Generation | None) -> None: ...
+    def generation(self, arg0: Generation | None) -> None: ...
 
 class CrossbowMeta(ItemMeta):
     """Represents the metadata for a crossbow."""
@@ -325,7 +325,7 @@ class CrossbowMeta(ItemMeta):
         """Gets or sets the charged projectile. Set to None to clear."""
 
     @charged_projectile.setter
-    def charged_projectile(self, arg1: ItemStack | None) -> None: ...
+    def charged_projectile(self, arg0: ItemStack | None) -> None: ...
 
 class ItemFactory:
     def get_item_meta(self, type: Identifier[ItemType] | str) -> ItemMeta | None:
@@ -381,7 +381,7 @@ class Inventory:
         """Returns all ItemStacks from the inventory"""
 
     @contents.setter
-    def contents(self, arg1: list[ItemStack | None]) -> None: ...
+    def contents(self, arg0: list[ItemStack | None]) -> None: ...
     @typing.overload
     def contains(self, item: ItemStack, amount: int) -> bool:
         """
@@ -506,25 +506,25 @@ class PlayerInventory(Inventory):
         """Gets or sets the ItemStack in the helmet slot"""
 
     @helmet.setter
-    def helmet(self, arg1: ItemStack | None) -> None: ...
+    def helmet(self, arg0: ItemStack | None) -> None: ...
     @property
     def chestplate(self) -> ItemStack | None:
         """Gets or sets the ItemStack in the chestplate slot"""
 
     @chestplate.setter
-    def chestplate(self, arg1: ItemStack | None) -> None: ...
+    def chestplate(self, arg0: ItemStack | None) -> None: ...
     @property
     def leggings(self) -> ItemStack | None:
         """Gets or sets the ItemStack in the leg slot"""
 
     @leggings.setter
-    def leggings(self, arg1: ItemStack | None) -> None: ...
+    def leggings(self, arg0: ItemStack | None) -> None: ...
     @property
     def boots(self) -> ItemStack | None:
         """Gets or sets the ItemStack in the boots slot"""
 
     @boots.setter
-    def boots(self, arg1: ItemStack | None) -> None: ...
+    def boots(self, arg0: ItemStack | None) -> None: ...
     @property
     def item_in_main_hand(self) -> ItemStack | None:
         """
@@ -532,7 +532,7 @@ class PlayerInventory(Inventory):
         """
 
     @item_in_main_hand.setter
-    def item_in_main_hand(self, arg1: ItemStack | None) -> None: ...
+    def item_in_main_hand(self, arg0: ItemStack | None) -> None: ...
     @property
     def item_in_off_hand(self) -> ItemStack | None:
         """
@@ -540,10 +540,10 @@ class PlayerInventory(Inventory):
         """
 
     @item_in_off_hand.setter
-    def item_in_off_hand(self, arg1: ItemStack | None) -> None: ...
+    def item_in_off_hand(self, arg0: ItemStack | None) -> None: ...
     @property
     def held_item_slot(self) -> int:
         """Gets or sets the slot number of the currently held item"""
 
     @held_item_slot.setter
-    def held_item_slot(self, arg1: int) -> None: ...
+    def held_item_slot(self, arg0: int) -> None: ...

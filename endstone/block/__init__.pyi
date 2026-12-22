@@ -222,13 +222,13 @@ class BlockState:
         """Gets or sets the type of this block state."""
 
     @type.setter
-    def type(self, arg1: Identifier[BlockType] | str) -> None: ...
+    def type(self, arg0: Identifier[BlockType] | str) -> None: ...
     @property
     def data(self) -> BlockData:
         """Gets or sets the data for this block state."""
 
     @data.setter
-    def data(self, arg1: BlockData) -> None: ...
+    def data(self, arg0: BlockData) -> None: ...
     @property
     def dimension(self) -> Dimension:
         """

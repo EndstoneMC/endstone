@@ -100,13 +100,13 @@ class Permission:
         """The default value of this permission."""
 
     @default.setter
-    def default(self, arg1: PermissionDefault) -> None: ...
+    def default(self, arg0: PermissionDefault) -> None: ...
     @property
     def description(self) -> str:
         """The brief description of this permission"""
 
     @description.setter
-    def description(self, arg1: str) -> None: ...
+    def description(self, arg0: str) -> None: ...
     @property
     def permissibles(self) -> set[Permissible]:
         """Gets a set containing every Permissible that has this permission."""
@@ -167,7 +167,7 @@ class PermissionAttachment:
         """The callback to be called when this attachment is removed."""
 
     @removal_callback.setter
-    def removal_callback(self, arg1: collections.abc.Callable[[PermissionAttachment], None]) -> None: ...
+    def removal_callback(self, arg0: collections.abc.Callable[[PermissionAttachment], None]) -> None: ...
 
 class PermissionAttachmentInfo:
     """

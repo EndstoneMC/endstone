@@ -80,31 +80,31 @@ class Command:
         """Name of this command."""
 
     @name.setter
-    def name(self, arg1: str) -> None: ...
+    def name(self, arg0: str) -> None: ...
     @property
     def description(self) -> str:
         """Brief description of this command"""
 
     @description.setter
-    def description(self, arg1: str) -> None: ...
+    def description(self, arg0: str) -> None: ...
     @property
     def aliases(self) -> list[str]:
         """List of aliases of this command"""
 
     @aliases.setter
-    def aliases(self, arg1: list[str]) -> None: ...
+    def aliases(self, arg0: list[str]) -> None: ...
     @property
     def usages(self) -> list[str]:
         """List of usages of this command"""
 
     @usages.setter
-    def usages(self, arg1: list[str]) -> None: ...
+    def usages(self, arg0: list[str]) -> None: ...
     @property
     def permissions(self) -> list[str]:
         """The permissions required by users to be able to perform this command"""
 
     @permissions.setter
-    def permissions(self, arg1: list[str]) -> None: ...
+    def permissions(self, arg0: list[str]) -> None: ...
     @property
     def is_registered(self) -> bool:
         """Returns the current registered state of this command"""

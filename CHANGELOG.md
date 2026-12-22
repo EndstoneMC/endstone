@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **BREAKING**: Endstone now requires Python 3.12 or later.
+- One wheel per platform now supports every Python version from 3.12 on.
 - **BREAKING**: Replaced `asPlayer()`, `asMob()`, `asConsole()`, `asPluginCommand()`, `ItemMeta::getType()` and the other `asXxx()` casts with `as<T>()` and `is<T>()`; in Python, use `isinstance()` as before.
 - **BREAKING**: The C++ API passes and returns objects as `NotNull` and `Nullable` handles instead of raw pointers and references.
 - **BREAKING**: `Permission.children` is a live mapping instead of a `dict` copy, so editing it and calling `recalculate_permissibles()` takes effect; wrap it in `dict()` where a real `dict` is needed.

@@ -99,7 +99,7 @@ class Objective:
         """Gets or sets the name displayed to players for this objective"""
 
     @display_name.setter
-    def display_name(self, arg1: str) -> None: ...
+    def display_name(self, arg0: str) -> None: ...
     @property
     def criteria(self) -> Criteria:
         """Gets the criteria this objective tracks"""
@@ -124,13 +124,13 @@ class Objective:
         """Gets or sets the display slot this objective is displayed at"""
 
     @display_slot.setter
-    def display_slot(self, arg1: DisplaySlot | None) -> None: ...
+    def display_slot(self, arg0: DisplaySlot | None) -> None: ...
     @property
     def sort_order(self) -> ObjectiveSortOrder | None:
         """Gets or sets the sort order for this objective"""
 
     @sort_order.setter
-    def sort_order(self, arg1: ObjectiveSortOrder) -> None: ...
+    def sort_order(self, arg0: ObjectiveSortOrder) -> None: ...
     def set_display(self, slot: DisplaySlot | None, order: ObjectiveSortOrder = ObjectiveSortOrder.ASCENDING) -> None:
         """
         Sets the display slot and sort order for this objective. This will remove it from any other display slot.
@@ -175,7 +175,7 @@ class Score:
         """Gets or sets the current score."""
 
     @value.setter
-    def value(self, arg1: int) -> None: ...
+    def value(self, arg0: int) -> None: ...
     @property
     def is_score_set(self) -> bool:
         """Shows if this score has been set at any point in time."""
