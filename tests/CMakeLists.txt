@@ -20,6 +20,7 @@ add_executable(endstone_test
         test_identifier.cpp
         test_nbt.cpp
         test_object.cpp
+        test_packet_event_filter.cpp
         test_base64.cpp
         test_command_lexer.cpp
         test_command_usage_parser.cpp

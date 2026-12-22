@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import TypeVar, overload
 
 import lazy_loader as lazy
@@ -15,14 +15,28 @@ def event_handler(__func: _F) -> _F: ...
 
 
 @overload
-def event_handler(*, priority: EventPriority = ..., ignore_cancelled: bool = ...) -> Callable[[_F], _F]: ...
+def event_handler(
+    *, priority: EventPriority = ..., ignore_cancelled: bool = ..., packet_ids: Iterable[int] | None = ...
+) -> Callable[[_F], _F]: ...
 
 
-def event_handler(func=None, *, priority: EventPriority = EventPriority.NORMAL, ignore_cancelled: bool = False):
+def event_handler(
+    func=None,
+    *,
+    priority: EventPriority = EventPriority.NORMAL,
+    ignore_cancelled: bool = False,
+    packet_ids: Iterable[int] | None = None,
+):
+    if packet_ids is not None:
+        packet_ids = tuple(packet_ids)
+        if any(type(packet_id) is not int or packet_id < 0 for packet_id in packet_ids):
+            raise ValueError("packet_ids must contain non-negative integers")
+
     def decorator(f):
-        setattr(f, "_is_event_handler", True)
-        setattr(f, "_priority", priority)
-        setattr(f, "_ignore_cancelled", ignore_cancelled)
+        f._is_event_handler = True
+        f._priority = priority
+        f._ignore_cancelled = ignore_cancelled
+        f._packet_ids = packet_ids
         return f
 
     if func:
