@@ -76,8 +76,8 @@ void init_command(py::module &m, py::class_<CommandSender, Permissible, py::smar
     py::class_<ConsoleCommandSender, CommandSender, py::smart_holder>(m, "ConsoleCommandSender",
                                                                       "Represents a console command sender.");
 
-    py::class_<Command, std::shared_ptr<Command>>(m, "Command",
-                                                  "Represents a Command, which executes various tasks upon user input")
+    py::class_<Command, py::smart_holder>(m, "Command",
+                                          "Represents a Command, which executes various tasks upon user input")
         .def(py::init(&createCommand), py::arg("name"), py::arg("description") = py::none(),
              py::arg("usages") = py::none(), py::arg("aliases") = py::none(), py::arg("permissions") = py::none())
         .def("execute", &Command::execute, py::arg("sender"), py::arg("args"),
