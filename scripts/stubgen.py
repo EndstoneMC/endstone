@@ -182,6 +182,11 @@ def make_stubgen(engine: types.ModuleType, modules: dict):
                 return super().bind(".", name, name)
             return super().bind(module, member, name, False)
 
+        def type_str(self, tp):
+            if typing.get_origin(tp) in (typing.Union, types.UnionType):
+                return " | ".join(self.type_str(arg) for arg in typing.get_args(tp))
+            return super().type_str(tp)
+
         def signature_str(self, s):
             result = super().signature_str(s)
             if s.return_annotation is s.empty:
@@ -362,6 +367,7 @@ def main() -> None:
         **vars(modules["endstone.event"]),
         "__name__": "endstone.event",
         "Callable": collections.abc.Callable,
+        "Iterable": collections.abc.Iterable,
         "TypeVar": typing.TypeVar,
         "overload": typing.overload,
     }
