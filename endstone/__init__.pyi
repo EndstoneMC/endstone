@@ -153,7 +153,7 @@ class Server:
         """The maximum amount of players which can login to this server."""
 
     @max_players.setter
-    def max_players(self, arg1: int) -> None: ...
+    def max_players(self, arg0: int) -> None: ...
     @typing.overload
     def get_player(self, name: str) -> Player | None:
         """Gets the player with the exact given name, case insensitive."""
@@ -285,7 +285,7 @@ class Player(Mob, OfflinePlayer):
         """The operator status of this playerall"""
 
     @is_op.setter
-    def is_op(self, arg1: bool) -> None: ...
+    def is_op(self, arg0: bool) -> None: ...
     @property
     def xuid(self) -> str:
         """Returns the Xbox User ID (XUID) of this player"""
@@ -308,13 +308,13 @@ class Player(Mob, OfflinePlayer):
         """Gets or sets the sneak mode of the player"""
 
     @is_sneaking.setter
-    def is_sneaking(self, arg1: bool) -> None: ...
+    def is_sneaking(self, arg0: bool) -> None: ...
     @property
     def is_sprinting(self) -> bool:
         """Gets or sets whether the player is sprinting or not."""
 
     @is_sprinting.setter
-    def is_sprinting(self, arg1: bool) -> None: ...
+    def is_sprinting(self, arg0: bool) -> None: ...
     def play_sound(self, location: Location, sound: str, volume: float = 1.0, pitch: float = 1.0) -> None:
         """Play a sound for a player at the location."""
 
@@ -349,13 +349,13 @@ class Player(Mob, OfflinePlayer):
         """
 
     @exp_progress.setter
-    def exp_progress(self, arg1: float) -> None: ...
+    def exp_progress(self, arg0: float) -> None: ...
     @property
     def exp_level(self) -> int:
         """Gets or sets the players current experience level."""
 
     @exp_level.setter
-    def exp_level(self, arg1: int) -> None: ...
+    def exp_level(self, arg0: int) -> None: ...
     @property
     def total_exp(self) -> int:
         """Gets the players total experience points."""
@@ -365,7 +365,7 @@ class Player(Mob, OfflinePlayer):
         """If the player is currently flying or not."""
 
     @is_flying.setter
-    def is_flying(self, arg1: bool) -> None: ...
+    def is_flying(self, arg0: bool) -> None: ...
     @property
     def is_crawling(self) -> bool:
         """If the player is currently crawling or not."""
@@ -375,25 +375,25 @@ class Player(Mob, OfflinePlayer):
         """If the Player is allowed to fly via jump key double-tap."""
 
     @allow_flight.setter
-    def allow_flight(self, arg1: bool) -> None: ...
+    def allow_flight(self, arg0: bool) -> None: ...
     @property
     def fly_speed(self) -> float:
         """Gets or sets the current allowed speed that a client can fly."""
 
     @fly_speed.setter
-    def fly_speed(self, arg1: float) -> None: ...
+    def fly_speed(self, arg0: float) -> None: ...
     @property
     def walk_speed(self) -> float:
         """Gets or sets the current allowed speed that a client can walk."""
 
     @walk_speed.setter
-    def walk_speed(self, arg1: float) -> None: ...
+    def walk_speed(self, arg0: float) -> None: ...
     @property
     def scoreboard(self) -> Scoreboard:
         """Gets or sets the player's visible Scoreboard."""
 
     @scoreboard.setter
-    def scoreboard(self, arg1: Scoreboard) -> None: ...
+    def scoreboard(self, arg0: Scoreboard) -> None: ...
     def send_title(self, title: str, subtitle: str, fade_in: int = 10, stay: int = 70, fade_out: int = 20) -> None:
         """
         Sends a title and a subtitle message to the player. If they are empty strings, the display will be updated as such.
@@ -422,7 +422,7 @@ class Player(Mob, OfflinePlayer):
         """The player's current game mode."""
 
     @game_mode.setter
-    def game_mode(self, arg1: GameMode) -> None: ...
+    def game_mode(self, arg0: GameMode) -> None: ...
     @property
     def inventory(self) -> PlayerInventory:
         """Get the player's inventory."""

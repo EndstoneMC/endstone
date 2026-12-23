@@ -34,6 +34,8 @@ PACKAGE = "endstone"
 # Rewritten before imports are registered, so the stubs never import these.
 ALIASES = {
     "collections.abc.Sequence": "list",
+    "typing.SupportsFloat | typing.SupportsIndex": "float",
+    "typing.SupportsInt | typing.SupportsIndex": "int",
     "typing.SupportsFloat": "float",
     "typing.SupportsInt": "int",
 }
@@ -93,9 +95,9 @@ def public_name(name: str) -> str:
 def functions_of(value: object) -> list:
     """The objects that carry the __module__ of a class member."""
     if type(value).__name__ in ("instancemethod", "staticmethod", "classmethod"):
-        return [value.__func__]
+        return [value, value.__func__]
     if isinstance(value, property) or type(value).__name__ == "pybind11_static_property":
-        return [f for f in (value.fget, value.fset) if f is not None]
+        return [getattr(f, "__func__", f) for f in (value.fget, value.fset) if f is not None]
     return [value]
 
 

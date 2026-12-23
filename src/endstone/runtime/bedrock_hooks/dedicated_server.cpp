@@ -17,39 +17,30 @@
 #include <cstdlib>
 
 #include <entt/locator/locator.hpp>
-#include <pybind11/embed.h>
+#include <pybind11/pybind11.h>
 
 #include "endstone/core/console/console.h"
-#include "endstone/core/logger_factory.h"
 #include "endstone/runtime/hook.h"
 
 namespace py = pybind11;
 
 ServerExitCode DedicatedServer::start(const std::string &session_id, const Bedrock::ActivationArguments &args)
 {
-    // Initialise an isolated Python environment to avoid installing signal handlers
-    // https://docs.python.org/3/c-api/init_config.html#init-isolated-conf
-    PyConfig config;
-    PyConfig_InitIsolatedConfig(&config);
-    config.isolated = 0;
-    config.use_environment = 1;
-    PyStatus status = PyStatus_Ok();
 #ifdef _WIN32
     wchar_t *executable = nullptr;
-    if (_wdupenv_s(&executable, nullptr, L"ENDSTONE_PYTHON_EXECUTABLE") == 0 && executable != nullptr) {
-        status = PyConfig_SetString(&config, &config.executable, executable);
-    }
-    std::free(executable);
+    _wdupenv_s(&executable, nullptr, L"ENDSTONE_PYTHON_EXECUTABLE");
 #else
-    if (const char *executable = std::getenv("ENDSTONE_PYTHON_EXECUTABLE"); executable != nullptr) {
-        status = PyConfig_SetBytesString(&config, &config.executable, executable);
-    }
+    const char *path = std::getenv("ENDSTONE_PYTHON_EXECUTABLE");
+    const wchar_t *executable = path != nullptr ? Py_DecodeLocale(path, nullptr) : nullptr;
 #endif
-    if (PyStatus_Exception(status) != 0) {
-        endstone::core::LoggerFactory::getLogger("Endstone")
-            .warning("Unable to set the Python executable: {}", status.err_msg);
+    if (executable != nullptr) {
+        PYBIND11_WARNING_PUSH
+        PYBIND11_WARNING_DISABLE_CLANG("-Wdeprecated-declarations")
+        Py_SetProgramName(executable);
+        PYBIND11_WARNING_POP
     }
-    py::initialize_interpreter(&config);
+    Py_InitializeEx(0);
+    py::module_::import("sys").attr("path").attr("insert")(0, "");
     py::module_::import("threading");  // https://github.com/pybind/pybind11/issues/2197
     py::module_::import("numpy");      // https://github.com/numpy/numpy/issues/24833
 

@@ -53,31 +53,31 @@ class BossBar:
         """The title of this boss bar."""
 
     @title.setter
-    def title(self, arg1: str) -> None: ...
+    def title(self, arg0: str) -> None: ...
     @property
     def color(self) -> BarColor:
         """The color of this boss bar."""
 
     @color.setter
-    def color(self, arg1: BarColor) -> None: ...
+    def color(self, arg0: BarColor) -> None: ...
     @property
     def style(self) -> BarStyle:
         """The style of this boss bar."""
 
     @style.setter
-    def style(self, arg1: BarStyle) -> None: ...
+    def style(self, arg0: BarStyle) -> None: ...
     @property
     def progress(self) -> float:
         """The progress of the bar between 0.0 and 1.0."""
 
     @progress.setter
-    def progress(self, arg1: float) -> None: ...
+    def progress(self, arg0: float) -> None: ...
     @property
     def is_visible(self) -> bool:
         """If the boss bar is displayed to attached players."""
 
     @is_visible.setter
-    def is_visible(self, arg1: bool) -> None: ...
+    def is_visible(self, arg0: bool) -> None: ...
     def has_flag(self, flag: BarFlag) -> bool:
         """Checks whether this boss bar has the passed flag set."""
 

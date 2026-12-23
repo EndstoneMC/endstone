@@ -56,6 +56,18 @@ if (CODE_COVERAGE AND UNIX)
     add_link_options(--coverage)
 endif ()
 
+# TODO: go back to the Conan package once a pybind11 release supports the stable ABI
+include(FetchContent)
+set(PYBIND11_FINDPYTHON ON)
+FetchContent_Declare(
+        pybind11
+        URL https://github.com/pybind/pybind11/archive/a348fd5f377ac8c89591b826122ce9720a4dbf99.tar.gz
+        URL_HASH SHA256=583239306902a882fb82f8c637d15826d8d74b7153bfd4375cb7c95747da4278
+        SYSTEM
+        OVERRIDE_FIND_PACKAGE
+)
+FetchContent_MakeAvailable(pybind11)
+
 # Implementations
 add_subdirectory(src/endstone/python)
 add_subdirectory(src/bedrock)

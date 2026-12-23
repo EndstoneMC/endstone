@@ -40,14 +40,14 @@ public:
 
         /* Now try to convert into C++ object */
         PyObject *bytes = PyObject_GetAttrString(source, "bytes");
-        if (PyBytes_GET_SIZE(bytes) != 16) {
+        if (PyBytes_Size(bytes) != 16) {
             Py_XDECREF(bytes);
             Py_XDECREF(uuid_module);
             Py_XDECREF(uuid_class);
             throw value_error("UUID bytes size must be 16");
         }
 
-        const char *bytes_data = PyBytes_AS_STRING(bytes);
+        const char *bytes_data = PyBytes_AsString(bytes);
         for (int i = 0; i < 16; i++) {
             value.data[i] = bytes_data[i];
         }

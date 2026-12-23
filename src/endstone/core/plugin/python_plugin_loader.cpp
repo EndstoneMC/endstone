@@ -14,7 +14,7 @@
 
 #include "endstone/core/plugin/python_plugin_loader.h"
 
-#include <pybind11/embed.h>
+#include <pybind11/pybind11.h>
 namespace py = pybind11;
 
 #include "endstone/core/logger_factory.h"
