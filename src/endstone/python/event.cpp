@@ -159,6 +159,12 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                                "Gets the smelted ItemStack for this event")
         .def_property("result", &BlockCookEvent::getResult, &BlockCookEvent::setResult,
                       "Gets or sets the resultant ItemStack for this event");
+    bind_event<BlockDamageAbortEvent, BlockEvent>(m, "BlockDamageAbortEvent",
+                                                  "Called when a player stops damaging a block.")
+        .def_property_readonly("player", &BlockDamageAbortEvent::getPlayer,
+                               "The player who stopped damaging the block.")
+        .def_property_readonly("item_in_hand", &BlockDamageAbortEvent::getItemInHand,
+                               "The item in the player's main hand, or None if empty.");
     bind_event<BlockGrowEvent, BlockEvent, ICancellable>(m, "BlockGrowEvent",
                                                          "Called when a block grows naturally in the world.\n"
                                                          "If a Block Grow event is cancelled, the block will not grow.")
