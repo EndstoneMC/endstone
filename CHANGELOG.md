@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed `CommandSenderWrapper` missing messages and errors from Python plugin commands (#626).
+
 ## [0.11.18] - 2026-12-16
 
 ### Added
