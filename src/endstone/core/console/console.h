@@ -27,6 +27,7 @@ public:
     [[nodiscard]] std::optional<std::string> readLine(const std::string &prompt);
     void printAbove(std::string_view message);
     void interrupt();
+    [[nodiscard]] bool isInterrupted() const { return interrupted_; }
 
     static EndstoneConsole &getInstance();
 

@@ -22,6 +22,7 @@ add_executable(endstone_test
         test_base64.cpp
         test_command_lexer.cpp
         test_command_usage_parser.cpp
+        test_console_input.cpp
         test_cpp_plugin_loader.cpp
         test_http_signaling_server.cpp
         test_intervalled_counter.cpp

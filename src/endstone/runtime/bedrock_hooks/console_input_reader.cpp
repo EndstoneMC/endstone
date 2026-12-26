@@ -15,6 +15,7 @@
 #include "bedrock/server/console_input_reader.h"
 
 #include "endstone/core/console/console.h"
+#include "endstone/runtime/console_input.h"
 #include "endstone/runtime/hook.h"
 
 using endstone::core::EndstoneConsole;
@@ -31,17 +32,13 @@ struct ThreadProxyArgs {
 void *ConsoleInputReader::run(void *arg)
 {
     auto *self = static_cast<ThreadProxyArgs *>(arg)->reader;
-    while (self->read_console_) {
-        auto line = EndstoneConsole::getInstance().readLine("> ");
-        if (!line.has_value()) {
-            break;
-        }
-        if (!line->empty()) {
-            self->console_input_.try_enqueue(line.value());
-            if (line.value() == "stop") {
-                break;
-            }
-        }
+    auto &console = EndstoneConsole::getInstance();
+    const auto reading = [&] {
+        return self->read_console_ && !console.isInterrupted();
+    };
+    if (!endstone::runtime::readConsoleInput(self->console_input_, [&] { return console.readLine("> "); }, reading)) {
+        console.printAbove("Console input stopped before a pending command could be queued.");
+        self->read_console_ = false;
     }
     return ENDSTONE_HOOK_CALL_ORIGINAL(&ConsoleInputReader::run, arg);
 }
