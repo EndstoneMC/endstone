@@ -31,6 +31,7 @@ __all__ = [
     "ActorToggleSwimEvent",
     "BlockBreakEvent",
     "BlockCookEvent",
+    "BlockDamageAbortEvent",
     "BlockEvent",
     "BlockExplodeEvent",
     "BlockFormEvent",
@@ -577,6 +578,16 @@ class BlockCookEvent(BlockEvent, Cancellable):
 
     @result.setter
     def result(self, arg1: ItemStack) -> None: ...
+
+class BlockDamageAbortEvent(BlockEvent):
+    """Called when a player stops damaging a block."""
+    @property
+    def player(self) -> Player:
+        """The player who stopped damaging the block."""
+
+    @property
+    def item_in_hand(self) -> ItemStack | None:
+        """The item in the player's main hand, or None if empty."""
 
 class BlockGrowEvent(BlockEvent, Cancellable):
     """

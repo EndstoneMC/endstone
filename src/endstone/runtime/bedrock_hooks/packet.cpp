@@ -51,6 +51,7 @@
 #include "endstone/core/skin.h"
 #include "endstone/event/actor/actor_toggle_glide_event.h"
 #include "endstone/event/actor/actor_toggle_swim_event.h"
+#include "endstone/event/block/block_damage_abort_event.h"
 #include "endstone/event/player/player_edit_book_event.h"
 #include "endstone/event/player/player_emote_event.h"
 #include "endstone/event/player/player_interact_event.h"
@@ -413,6 +414,12 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
                 it = actions.erase(it);
                 continue;
             }
+        }
+        else if (action.player_action_type == PlayerActionType::AbortDestroyBlock &&
+                 plugin_manager.isEventRegistered<BlockDamageAbortEvent>()) {
+            const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
+            EndstoneEventFactory::call<BlockDamageAbortEvent>(block, endstone_player,
+                                                              endstone_player->getInventory()->getItemInMainHand());
         }
         ++it;
     }
