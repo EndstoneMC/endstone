@@ -35,6 +35,7 @@ class Bot:
         self._thread = threading.Thread(target=self._loop.run_forever, name=f"bot-{name}", daemon=True)
         self._thread.start()
         self._ticking = asyncio.run_coroutine_threadsafe(self._join(), self._loop)
+        self._respawning = None
 
     @property
     def spawned(self):
@@ -87,6 +88,8 @@ class Bot:
         if self._loop.is_closed():
             return
         self._ticking.cancel()
+        if self._respawning is not None:
+            self._respawning.cancel()
         try:
             asyncio.run_coroutine_threadsafe(self._client.close(), self._loop).result(CLOSE_TIMEOUT_SECONDS)
         finally:
@@ -120,6 +123,10 @@ class Bot:
     def wake(self):
         self._raise_error()
         self._loop.call_soon_threadsafe(self._wake)
+
+    def respawn(self):
+        self._raise_error()
+        self._respawning = asyncio.run_coroutine_threadsafe(self._respawn(), self._loop)
 
     def move_to_location(self, location):
         self._raise_error()
@@ -272,6 +279,16 @@ class Bot:
             )
         )
 
+    async def _respawn(self):
+        await self._client.searching_for_spawn.wait()
+        self._client.queue(
+            self._client.packets["RespawnPacket"](
+                pos=bp.Vec3(x=0.0, y=0.0, z=0.0),
+                state=bp.PlayerRespawnState.CLIENT_READY_TO_SPAWN,
+                runtime_id=self._client.runtime_id,
+            )
+        )
+
     def _break_block(self, x, y, z, face):
         pos = bp.BlockPos(x=x, y=y, z=z)
         self._press_block(pos, face)
@@ -305,6 +322,9 @@ class Bot:
             error = RuntimeError(f"the server disconnected the bot: {packet.reason!r}, {packet.messages!r}")
         if error is None and self._ticking.done() and not self._ticking.cancelled():
             error = self._ticking.exception()
+        respawning = self._respawning
+        if error is None and respawning is not None and respawning.done() and not respawning.cancelled():
+            error = respawning.exception()
         if error is not None:
             raise RuntimeError(f"the bot failed: {error!r}") from error
 

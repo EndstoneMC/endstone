@@ -242,6 +242,11 @@ class Environment:
         if not run_command(command):
             raise AssertionError(f"expected {name} in dimension {dimension}")
 
+    def assert_player_alive(self, name, is_alive=True):
+        if run_command(f'testfor @p[name="{name}"]') != is_alive:
+            expected = "alive" if is_alive else "dead"
+            raise AssertionError(f"expected {name} {expected}")
+
 
 def _dispatch(name, event):
     global _listener_error

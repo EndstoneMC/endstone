@@ -30,6 +30,7 @@ class Client:
         self.pos = None
         self.rot = None
         self.teleported = False
+        self.searching_for_spawn = asyncio.Event()
         self.inventory = {}
         self.sent_deltas = []
         self.block_runtime_ids = {}
@@ -150,6 +151,36 @@ class Client:
             self.pos = packet.pos
             self.rot = packet.rot
             self.teleported = packet.reset_position == bp.PlayerPositionModeComponent.PositionMode.TELEPORT
+
+    async def _on_ChangeDimensionPacket(self, packet):
+        if not packet.respawn:
+            self.queue(
+                self.packets["PlayerActionPacket"](
+                    runtime_id=self.runtime_id,
+                    action=bp.PlayerActionType.CHANGE_DIMENSION_ACK,
+                )
+            )
+
+    async def _on_RespawnPacket(self, packet):
+        if not self.spawned.is_set():
+            return
+        if packet.state == bp.PlayerRespawnState.SEARCHING_FOR_SPAWN:
+            self.searching_for_spawn.set()
+        elif packet.state == bp.PlayerRespawnState.READY_TO_SPAWN:
+            self.searching_for_spawn.clear()
+            self.pos = packet.pos
+            self.queue(
+                self.packets["PlayerActionPacket"](
+                    runtime_id=self.runtime_id,
+                    action=bp.PlayerActionType.RESPAWN,
+                    face=-1,
+                )
+            )
+
+    async def _on_ShowCreditsPacket(self, packet):
+        show_credits = self.packets["ShowCreditsPacket"]
+        if packet.player_id == self.runtime_id and packet.credits_state == show_credits.CreditsState.START:
+            self.queue(show_credits(player_id=self.runtime_id, credits_state=show_credits.CreditsState.FINISHED))
 
     async def _on_CorrectPlayerMovePredictionPacket(self, packet):
         if packet.prediction_type == bp.RewindType.PLAYER:
