@@ -34,10 +34,11 @@
 #include "endstone/util/pointers.h"
 
 namespace endstone {
+class ActorType;
 class Level;
 class Actor : public CommandSender {
 public:
-    [[nodiscard]] virtual std::string getType() const = 0;
+    [[nodiscard]] virtual const ActorType &getType() const = 0;
 
     [[nodiscard]] virtual std::uint64_t getRuntimeId() const = 0;
 

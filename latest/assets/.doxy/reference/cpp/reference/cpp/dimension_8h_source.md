@@ -40,6 +40,7 @@
 
 namespace endstone {
 
+class ActorType;
 class Mob;
 class Player;
 
@@ -84,7 +85,7 @@ public:
 
     [[nodiscard]] virtual NotNull<Item> dropItem(Location location, const ItemStack &item) = 0;
 
-    [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, std::string type) = 0;
+    [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, Identifier<ActorType> type) = 0;
 
     [[nodiscard]] virtual std::vector<NotNull<Actor>> getActors() const = 0;
 

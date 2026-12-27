@@ -42,7 +42,7 @@ _Represents a button with text and an optional icon._
 | class | [**ActorDamageEvent**](classendstone_1_1ActorDamageEvent.md) <br>_Called when an_ [_**Actor**_](classendstone_1_1Actor.md) _is damaged._ |
 | class | [**ActorDeathEvent**](classendstone_1_1ActorDeathEvent.md) <br>_Called when an_ [_**Actor**_](classendstone_1_1Actor.md) _dies._ |
 | class | [**ActorDismountEvent**](classendstone_1_1ActorDismountEvent.md) <br> |
-| class | [**ActorEvent**](classendstone_1_1ActorEvent.md) &lt;typename ActorType&gt;<br>_Represents an Actor-related event._  |
+| class | [**ActorEvent**](classendstone_1_1ActorEvent.md) &lt;typename [**ActorType**](classendstone_1_1ActorType.md)&gt;<br>_Represents an Actor-related event._  |
 | class | [**ActorExplodeEvent**](classendstone_1_1ActorExplodeEvent.md) <br>_Called when an actor explodes._  |
 | class | [**ActorKnockbackEvent**](classendstone_1_1ActorKnockbackEvent.md) <br>_Called when a living entity receives knockback._  |
 | class | [**ActorPickupItemEvent**](classendstone_1_1ActorPickupItemEvent.md) <br> |
@@ -51,6 +51,7 @@ _Represents a button with text and an optional icon._
 | class | [**ActorTeleportEvent**](classendstone_1_1ActorTeleportEvent.md) <br>_Called when a non-player entity is teleported from one location to another._  |
 | class | [**ActorToggleGlideEvent**](classendstone_1_1ActorToggleGlideEvent.md) <br>_Called when an_ [_**Actor**_](classendstone_1_1Actor.md) _'s gliding state is toggled with an elytra._ |
 | class | [**ActorToggleSwimEvent**](classendstone_1_1ActorToggleSwimEvent.md) <br>_Called when an_ [_**Actor**_](classendstone_1_1Actor.md) _'s swimming state is toggled._ |
+| class | [**ActorType**](classendstone_1_1ActorType.md) <br> |
 | class | [**Attribute**](classendstone_1_1Attribute.md) <br>_All attribute types._  |
 | class | [**AttributeInstance**](classendstone_1_1AttributeInstance.md) <br>_Represents a mutable instance of an attribute and its associated modifiers and values._  |
 | class | [**AttributeModifier**](classendstone_1_1AttributeModifier.md) <br>_Represents an attribute modifier._  |
@@ -230,6 +231,7 @@ _Represents a button with text and an optional icon._
 
 | Type | Name |
 | ---: | :--- |
+| typedef [**Identifier**](classendstone_1_1Identifier.md)&lt; [**ActorType**](classendstone_1_1ActorType.md) &gt; | [**ActorTypeId**](#typedef-actortypeid)  <br> |
 | typedef [**Identifier**](classendstone_1_1Identifier.md)&lt; class [**Attribute**](classendstone_1_1Attribute.md) &gt; | [**AttributeId**](#typedef-attributeid)  <br> |
 | enum  | [**BarColor**](#enum-barcolor)  <br> |
 | enum  | [**BarFlag**](#enum-barflag)  <br> |
@@ -348,6 +350,19 @@ _Represents a button with text and an optional icon._
 
 ## Public Types Documentation
 
+
+
+
+### typedef ActorTypeId 
+
+```C++
+using endstone::ActorTypeId =  Identifier<ActorType>;
+```
+
+
+
+
+<hr>
 
 
 

@@ -2,7 +2,7 @@
 
 # Class endstone::ActorEvent
 
-**template &lt;typename ActorType&gt;**
+**template &lt;typename [**ActorType**](classendstone_1_1ActorType.md)&gt;**
 
 
 
@@ -75,8 +75,8 @@ Inherits the following classes: [endstone::Event](classendstone_1_1Event.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ActorEvent**](#function-actorevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; ActorType &gt; & actor) <br> |
-|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; ActorType &gt; & | [**getActor**](#function-getactor) () const<br>_Returns the_ [_**Actor**_](classendstone_1_1Actor.md) _involved in this event._ |
+|   | [**ActorEvent**](#function-actorevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ActorType**](classendstone_1_1ActorType.md) &gt; & actor) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ActorType**](classendstone_1_1ActorType.md) &gt; & | [**getActor**](#function-getactor) () const<br>_Returns the_ [_**Actor**_](classendstone_1_1Actor.md) _involved in this event._ |
 |   | [**~ActorEvent**](#function-actorevent) () override<br> |
 
 

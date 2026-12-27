@@ -19,7 +19,7 @@
     <member refid="classendstone_1_1ActionForm_1ad6432d9fec3543615bc2a79a33c846a5" kind="function"><name>setOnSubmit</name></member>
   </compound>
   <compound refid="classendstone_1_1Actor" kind="class"><name>endstone::Actor</name>
-    <member refid="classendstone_1_1Actor_1a35dbee5875715f9edd8be8b117377129" kind="function"><name>getType</name></member>
+    <member refid="classendstone_1_1Actor_1aa0f55b8bda747d969190c12da00e4fe8" kind="function"><name>getType</name></member>
     <member refid="classendstone_1_1Actor_1ab2848bd47a25fce207a1a4e6b1783ce3" kind="function"><name>getRuntimeId</name></member>
     <member refid="classendstone_1_1Actor_1a32d24d587443d4107786096fda5322fb" kind="function"><name>getLocation</name></member>
     <member refid="classendstone_1_1Actor_1a991a21714a41b82ee7785c0dbf176c3a" kind="function"><name>getVelocity</name></member>
@@ -143,6 +143,145 @@
     <member refid="classendstone_1_1ActorToggleSwimEvent_1a68e7454d0a40a7a8a1c90eb271395d85" kind="function"><name>ENDSTONE_EVENT</name></member>
     <member refid="classendstone_1_1ActorToggleSwimEvent_1a5975850e030b500a96b68e3ab0c0afc3" kind="function"><name>ActorToggleSwimEvent</name></member>
     <member refid="classendstone_1_1ActorToggleSwimEvent_1a42db5bdfd0ddbe8cdb61c1426f484496" kind="function"><name>isSwimming</name></member>
+  </compound>
+  <compound refid="classendstone_1_1ActorType" kind="class"><name>endstone::ActorType</name>
+    <member refid="classendstone_1_1ActorType_1a8b5384371f58fff5e62ed3f8150c55e5" kind="variable"><name>Allay</name></member>
+    <member refid="classendstone_1_1ActorType_1a8b3d1305f09aa508809f471c842e5748" kind="variable"><name>Armadillo</name></member>
+    <member refid="classendstone_1_1ActorType_1a653ae01f7d39d61d8849c8d5db719724" kind="variable"><name>Axolotl</name></member>
+    <member refid="classendstone_1_1ActorType_1ae648e5b0badddac1c68e3aa18837b337" kind="variable"><name>Bat</name></member>
+    <member refid="classendstone_1_1ActorType_1a801e16f567e4c7770633e54e705bb553" kind="variable"><name>Bee</name></member>
+    <member refid="classendstone_1_1ActorType_1a94234bdfb5f7aa0d0c23506eb34e4393" kind="variable"><name>Camel</name></member>
+    <member refid="classendstone_1_1ActorType_1a1e0ce702289caa93cc37f43fd46d62f3" kind="variable"><name>CamelHusk</name></member>
+    <member refid="classendstone_1_1ActorType_1a5ad51e5ab29beda8c2445117af2ac441" kind="variable"><name>Cat</name></member>
+    <member refid="classendstone_1_1ActorType_1ad97ef4988e1a929fbef826e6a72456e7" kind="variable"><name>Chicken</name></member>
+    <member refid="classendstone_1_1ActorType_1abe4f6e991c24b39cf46ac52d1579ec9f" kind="variable"><name>Cod</name></member>
+    <member refid="classendstone_1_1ActorType_1a433e5f6439ec9a047ab0211b635fd3f5" kind="variable"><name>CopperGolem</name></member>
+    <member refid="classendstone_1_1ActorType_1aa1ca68418db47893e039a0d9bed47db9" kind="variable"><name>Cow</name></member>
+    <member refid="classendstone_1_1ActorType_1ab6f7b88791c5c94944009591582b8bde" kind="variable"><name>Dolphin</name></member>
+    <member refid="classendstone_1_1ActorType_1acb74df85fa0d5cb27f3b48be640e34c9" kind="variable"><name>Donkey</name></member>
+    <member refid="classendstone_1_1ActorType_1a44e1204c810d602c0bbccbbbd105e636" kind="variable"><name>Fox</name></member>
+    <member refid="classendstone_1_1ActorType_1abddd6ac7f934c70cb47c8937218efbe7" kind="variable"><name>Frog</name></member>
+    <member refid="classendstone_1_1ActorType_1a2f61ddb757b6068197d77e4da4e54437" kind="variable"><name>GlowSquid</name></member>
+    <member refid="classendstone_1_1ActorType_1a6312b14ba90232e611d7e48b05502a54" kind="variable"><name>Goat</name></member>
+    <member refid="classendstone_1_1ActorType_1a942e42808846fc9bd3b9c5446b012655" kind="variable"><name>HappyGhast</name></member>
+    <member refid="classendstone_1_1ActorType_1a737b2ed9c5377cdbf44ac5fbad30aabc" kind="variable"><name>Hoglin</name></member>
+    <member refid="classendstone_1_1ActorType_1a34dfe94cc48d653540bff752fe90a169" kind="variable"><name>Horse</name></member>
+    <member refid="classendstone_1_1ActorType_1aedac433c2d488392bbc85fae17a5b119" kind="variable"><name>IronGolem</name></member>
+    <member refid="classendstone_1_1ActorType_1aaaa09adaaa9a1fadc550a80923a6e31c" kind="variable"><name>Llama</name></member>
+    <member refid="classendstone_1_1ActorType_1a090f843fe755a80460747cca88581930" kind="variable"><name>Mooshroom</name></member>
+    <member refid="classendstone_1_1ActorType_1afa4acbb840a397118fdc98c3c3f31106" kind="variable"><name>Mule</name></member>
+    <member refid="classendstone_1_1ActorType_1afb32c93550d114b3a837c3d51ded9864" kind="variable"><name>Nautilus</name></member>
+    <member refid="classendstone_1_1ActorType_1a134c59d21d7a3267023b48754a21a3c2" kind="variable"><name>Ocelot</name></member>
+    <member refid="classendstone_1_1ActorType_1a998a8d2d3677fdeaf7c31d9ae54bdb77" kind="variable"><name>Panda</name></member>
+    <member refid="classendstone_1_1ActorType_1aeac68bdb8e60018badfdef7aa5d07614" kind="variable"><name>Parrot</name></member>
+    <member refid="classendstone_1_1ActorType_1a8bed6bfc77ddc2639722eaf22fbfad83" kind="variable"><name>Pig</name></member>
+    <member refid="classendstone_1_1ActorType_1adb94dad6275c97709fc5c8264998881b" kind="variable"><name>PolarBear</name></member>
+    <member refid="classendstone_1_1ActorType_1a6215babdbc4681c2fb3dd24ed444f151" kind="variable"><name>Pufferfish</name></member>
+    <member refid="classendstone_1_1ActorType_1a6e39bc52005035bb6174c977a79a0af2" kind="variable"><name>Rabbit</name></member>
+    <member refid="classendstone_1_1ActorType_1a0c927d918de4a57349d892a6013dedcd" kind="variable"><name>Salmon</name></member>
+    <member refid="classendstone_1_1ActorType_1aea2997d244846af9493aca6135622acb" kind="variable"><name>Sheep</name></member>
+    <member refid="classendstone_1_1ActorType_1a02d427aaeeed040b8b72b7f2931e0fee" kind="variable"><name>SkeletonHorse</name></member>
+    <member refid="classendstone_1_1ActorType_1a7e7e05424993630107cbbbdd637252e0" kind="variable"><name>Sniffer</name></member>
+    <member refid="classendstone_1_1ActorType_1a529d8c8f531894b2bec6e82e6753637d" kind="variable"><name>SnowGolem</name></member>
+    <member refid="classendstone_1_1ActorType_1aeadeb9420d40b3ccbbe0b0ed9af8bcaf" kind="variable"><name>Squid</name></member>
+    <member refid="classendstone_1_1ActorType_1a3c754644201e7ee63d06f7164e2add4b" kind="variable"><name>Strider</name></member>
+    <member refid="classendstone_1_1ActorType_1a6e749180d17411f9d463dca99a1b8dec" kind="variable"><name>Tadpole</name></member>
+    <member refid="classendstone_1_1ActorType_1a77429c95a2d0a9680338205b8c43cfce" kind="variable"><name>TraderLlama</name></member>
+    <member refid="classendstone_1_1ActorType_1aa106aa513d4aa58f040b7ced2400bb4c" kind="variable"><name>Tropicalfish</name></member>
+    <member refid="classendstone_1_1ActorType_1a8bc8707afaa862d710946c24b0fd6fef" kind="variable"><name>Turtle</name></member>
+    <member refid="classendstone_1_1ActorType_1aff9e38d4319834508d2f43c456c273b1" kind="variable"><name>WanderingTrader</name></member>
+    <member refid="classendstone_1_1ActorType_1ac365a1ccb49dd6d10ee4c6f4c2ae2d9a" kind="variable"><name>Wolf</name></member>
+    <member refid="classendstone_1_1ActorType_1a0f22beabb50ba68fdbe6f0ceae29039e" kind="variable"><name>ZombieHorse</name></member>
+    <member refid="classendstone_1_1ActorType_1a8ecddc22ebab23fbcf94b08e5dfe4363" kind="variable"><name>Blaze</name></member>
+    <member refid="classendstone_1_1ActorType_1a06c747d3ee462b78e4bc735c53ffed8a" kind="variable"><name>Bogged</name></member>
+    <member refid="classendstone_1_1ActorType_1ac7cd1252edd28a0a05920960dac71f4f" kind="variable"><name>Breeze</name></member>
+    <member refid="classendstone_1_1ActorType_1a5a07b67d92efc9777c8eacd672178d67" kind="variable"><name>CaveSpider</name></member>
+    <member refid="classendstone_1_1ActorType_1a799f84c87333baa0de5b868a71383f5a" kind="variable"><name>Creaking</name></member>
+    <member refid="classendstone_1_1ActorType_1a9403bb274e078f34ebfa64186342462e" kind="variable"><name>Creeper</name></member>
+    <member refid="classendstone_1_1ActorType_1a99b3792c6348bf7b6545fc434e1efd14" kind="variable"><name>Drowned</name></member>
+    <member refid="classendstone_1_1ActorType_1a71b4ff13b1dff7407f12b9e4a6b3b06f" kind="variable"><name>ElderGuardian</name></member>
+    <member refid="classendstone_1_1ActorType_1a2834be50742f225265ea382c6ce2841f" kind="variable"><name>ElderGuardianGhost</name></member>
+    <member refid="classendstone_1_1ActorType_1a32e8fee4f1971b858dd4d728e1544f2f" kind="variable"><name>Enderman</name></member>
+    <member refid="classendstone_1_1ActorType_1aa6c1baf40b62feddb8b6f79bd147ccdf" kind="variable"><name>Endermite</name></member>
+    <member refid="classendstone_1_1ActorType_1a8dfcaf49a0dc908bb30e826327095c33" kind="variable"><name>EvocationIllager</name></member>
+    <member refid="classendstone_1_1ActorType_1a0b3c3f649b9f190f9526abfb7826766c" kind="variable"><name>Ghast</name></member>
+    <member refid="classendstone_1_1ActorType_1a56f25b5e31f35ecf4046b41f96744d2e" kind="variable"><name>Guardian</name></member>
+    <member refid="classendstone_1_1ActorType_1a3eb355f4c0f9fc9e97af03f26c62ea94" kind="variable"><name>Husk</name></member>
+    <member refid="classendstone_1_1ActorType_1a54ad690e4cdf161140e6ec016fde797d" kind="variable"><name>MagmaCube</name></member>
+    <member refid="classendstone_1_1ActorType_1a92900da427a34bfd7bb3da97f9e2fcc5" kind="variable"><name>Parched</name></member>
+    <member refid="classendstone_1_1ActorType_1a6dab5eb2733a916f58c40528551cba36" kind="variable"><name>Phantom</name></member>
+    <member refid="classendstone_1_1ActorType_1ab3d747bfdfb42c684c5008f1b1f2c2d9" kind="variable"><name>Piglin</name></member>
+    <member refid="classendstone_1_1ActorType_1a0112530c651caec2aa8bdbab1ba86237" kind="variable"><name>PiglinBrute</name></member>
+    <member refid="classendstone_1_1ActorType_1a2d77a342e1bb5d2e5f25c794b4c7a036" kind="variable"><name>Pillager</name></member>
+    <member refid="classendstone_1_1ActorType_1a5e9902f99d00b3312ee7cf558cda5f19" kind="variable"><name>Ravager</name></member>
+    <member refid="classendstone_1_1ActorType_1a242508a9f6eacfa1a22ba654d594698e" kind="variable"><name>Shulker</name></member>
+    <member refid="classendstone_1_1ActorType_1a769e575ad91308f210a81b8e45758977" kind="variable"><name>Silverfish</name></member>
+    <member refid="classendstone_1_1ActorType_1a07901a44e50304fd15ab05df30ee6f96" kind="variable"><name>Skeleton</name></member>
+    <member refid="classendstone_1_1ActorType_1ac6582825a60becbab6704602111d8619" kind="variable"><name>Slime</name></member>
+    <member refid="classendstone_1_1ActorType_1a2e849bb2226b60827af6c5a90597c4f5" kind="variable"><name>Spider</name></member>
+    <member refid="classendstone_1_1ActorType_1acd17f830bc2b041c9dd2584365d2b7c7" kind="variable"><name>Stray</name></member>
+    <member refid="classendstone_1_1ActorType_1a649ee8aa0b1b6c56d77213e1fb45a7e1" kind="variable"><name>SulfurCube</name></member>
+    <member refid="classendstone_1_1ActorType_1a4778ca2c2807ef95345640c201ac9ef1" kind="variable"><name>Vex</name></member>
+    <member refid="classendstone_1_1ActorType_1a422e3cc7e6551255f5a7586fe5080952" kind="variable"><name>Vindicator</name></member>
+    <member refid="classendstone_1_1ActorType_1a2c8983f35be800c5abbeeb4c7e7d8652" kind="variable"><name>Warden</name></member>
+    <member refid="classendstone_1_1ActorType_1a7b51a5f54d69601a07327fc9c0b25685" kind="variable"><name>Witch</name></member>
+    <member refid="classendstone_1_1ActorType_1a23671ad3fa21cc3881e8d88adc6cbe3e" kind="variable"><name>Wither</name></member>
+    <member refid="classendstone_1_1ActorType_1a72a45b787887d2f95e3774ae26be99db" kind="variable"><name>WitherSkeleton</name></member>
+    <member refid="classendstone_1_1ActorType_1a7a5ae29a3fc42d5a673f8ab290b24b3d" kind="variable"><name>Zoglin</name></member>
+    <member refid="classendstone_1_1ActorType_1ad290db3473a356bd2e15f36cd4d8151c" kind="variable"><name>Zombie</name></member>
+    <member refid="classendstone_1_1ActorType_1ad39c1beab9fa87e73a12481e993f68f8" kind="variable"><name>ZombieNautilus</name></member>
+    <member refid="classendstone_1_1ActorType_1afcca25a686810df27f1b292b990f421c" kind="variable"><name>ZombiePigman</name></member>
+    <member refid="classendstone_1_1ActorType_1a88ca47cdd2e7ffbfff3852a45b885481" kind="variable"><name>ZombieVillager</name></member>
+    <member refid="classendstone_1_1ActorType_1a4c674fdb42b55c7fc94341cc4fb229dd" kind="variable"><name>ZombieVillagerV2</name></member>
+    <member refid="classendstone_1_1ActorType_1adbc221c22c97e7b8eefd33be3dc31782" kind="variable"><name>Villager</name></member>
+    <member refid="classendstone_1_1ActorType_1ab2e5676d7c51d6e9dc29ff6e0a051e1e" kind="variable"><name>VillagerV2</name></member>
+    <member refid="classendstone_1_1ActorType_1ace510b7e713f8cbdd61ae88b6b30c6da" kind="variable"><name>Agent</name></member>
+    <member refid="classendstone_1_1ActorType_1a9be772c8396f46282158786639776fb1" kind="variable"><name>ArmorStand</name></member>
+    <member refid="classendstone_1_1ActorType_1af89e07024c47401fc372c88cba590d9e" kind="variable"><name>EnderDragon</name></member>
+    <member refid="classendstone_1_1ActorType_1aecde3bf2c9d4e5906819e60e71e473f5" kind="variable"><name>Npc</name></member>
+    <member refid="classendstone_1_1ActorType_1a23a2824cf9905bd9a9d1a0bf0b735380" kind="variable"><name>Player</name></member>
+    <member refid="classendstone_1_1ActorType_1aa65ed0151958972aa28182bfdc215fc2" kind="variable"><name>TripodCamera</name></member>
+    <member refid="classendstone_1_1ActorType_1a5da7a3f923b4c4385f4a2b716ef1800f" kind="variable"><name>AreaEffectCloud</name></member>
+    <member refid="classendstone_1_1ActorType_1aabe6eed4a1694eb0509dada9c93ebdc1" kind="variable"><name>Arrow</name></member>
+    <member refid="classendstone_1_1ActorType_1ada197d336f5dd6a74627a537dc710613" kind="variable"><name>Balloon</name></member>
+    <member refid="classendstone_1_1ActorType_1aa8c20f7d80f5dc7cbb2af466afe0674b" kind="variable"><name>Boat</name></member>
+    <member refid="classendstone_1_1ActorType_1aa009a8600b7aca325c5a29ecf70d09f9" kind="variable"><name>BreezeWindChargeProjectile</name></member>
+    <member refid="classendstone_1_1ActorType_1a84cc737caf725e7c6d74739c21ddfc89" kind="variable"><name>ChestBoat</name></member>
+    <member refid="classendstone_1_1ActorType_1a38a1ed71fbc2012b442eaf03dc77d8e2" kind="variable"><name>ChestMinecart</name></member>
+    <member refid="classendstone_1_1ActorType_1a24bd1d5bacd250af27b719654c8a8282" kind="variable"><name>CommandBlockMinecart</name></member>
+    <member refid="classendstone_1_1ActorType_1a4ed3380d7c1c0c605a358c304bc6a8c6" kind="variable"><name>Cushion</name></member>
+    <member refid="classendstone_1_1ActorType_1a2a3edfb00e661ec0d1ae9efa2d45858c" kind="variable"><name>DragonFireball</name></member>
+    <member refid="classendstone_1_1ActorType_1a32c6dc83865b85c86096d76e58aca84c" kind="variable"><name>Egg</name></member>
+    <member refid="classendstone_1_1ActorType_1af8a0858b07edb4f14eca5c1a931c2323" kind="variable"><name>EnderCrystal</name></member>
+    <member refid="classendstone_1_1ActorType_1ae7a7cca6827d512fbf045671ef5045d4" kind="variable"><name>EnderPearl</name></member>
+    <member refid="classendstone_1_1ActorType_1a237f01a569f66b66ac7afe3b67d80fcd" kind="variable"><name>EvocationFang</name></member>
+    <member refid="classendstone_1_1ActorType_1a94cb7bbda376aadfdf4e72dc206065a5" kind="variable"><name>EyeOfEnderSignal</name></member>
+    <member refid="classendstone_1_1ActorType_1ac55b0401a24b010f86d844ac53022505" kind="variable"><name>FallingBlock</name></member>
+    <member refid="classendstone_1_1ActorType_1ac7c4882598dcb726dff6de3c57542e28" kind="variable"><name>Fireball</name></member>
+    <member refid="classendstone_1_1ActorType_1a76e887a56c074407d829667713e4541d" kind="variable"><name>FireworksRocket</name></member>
+    <member refid="classendstone_1_1ActorType_1ae16d38c2b3e01bb2b6f45475932919b5" kind="variable"><name>FishingHook</name></member>
+    <member refid="classendstone_1_1ActorType_1aff68c482c3c89e264380147d892bbb2f" kind="variable"><name>HopperMinecart</name></member>
+    <member refid="classendstone_1_1ActorType_1a5a3b9b1dd7ce04118eeb4a3fb8961331" kind="variable"><name>IceBomb</name></member>
+    <member refid="classendstone_1_1ActorType_1aa54f6a231a89692b5790ebb0bd07617a" kind="variable"><name>Item</name></member>
+    <member refid="classendstone_1_1ActorType_1ad5bc8aeed039d4c75630c6c87a5becf8" kind="variable"><name>LeashKnot</name></member>
+    <member refid="classendstone_1_1ActorType_1a7c4ae67bfb5755ee0a4c4f3ad8df18c5" kind="variable"><name>LightningBolt</name></member>
+    <member refid="classendstone_1_1ActorType_1a4de439699c5caec18e06f26a4a27ab8e" kind="variable"><name>LingeringPotion</name></member>
+    <member refid="classendstone_1_1ActorType_1abcf6bc022211f2b37269583170ab87c4" kind="variable"><name>LlamaSpit</name></member>
+    <member refid="classendstone_1_1ActorType_1adcb99a81cf97f860a77bfe2fd805de69" kind="variable"><name>Minecart</name></member>
+    <member refid="classendstone_1_1ActorType_1aa1c8ee01738f3606b28f112a75666a2e" kind="variable"><name>OminousItemSpawner</name></member>
+    <member refid="classendstone_1_1ActorType_1ae469eec80a1989fa4b7c7cfb7a66461c" kind="variable"><name>Painting</name></member>
+    <member refid="classendstone_1_1ActorType_1a89c1211ce2902efa531c12a23289ee17" kind="variable"><name>ShulkerBullet</name></member>
+    <member refid="classendstone_1_1ActorType_1a44efbe3043196daa5577f03ecb6b6a72" kind="variable"><name>SmallFireball</name></member>
+    <member refid="classendstone_1_1ActorType_1a021b3594510765c2340cdb59d20f5f83" kind="variable"><name>Snowball</name></member>
+    <member refid="classendstone_1_1ActorType_1a40290d661957311ec9d6be2426a83828" kind="variable"><name>SplashPotion</name></member>
+    <member refid="classendstone_1_1ActorType_1a57cdc5f2d87852bd7b638b93250c59d2" kind="variable"><name>ThrownTrident</name></member>
+    <member refid="classendstone_1_1ActorType_1a623cc7ecda0597e49b7e6dbc469f2908" kind="variable"><name>Tnt</name></member>
+    <member refid="classendstone_1_1ActorType_1a8dc33846ec9db9315096101a857273c3" kind="variable"><name>TntMinecart</name></member>
+    <member refid="classendstone_1_1ActorType_1a327128495d621899abbf133aa5e5dd98" kind="variable"><name>WindChargeProjectile</name></member>
+    <member refid="classendstone_1_1ActorType_1a63969fc49d34410cdf2c78eac4c57f61" kind="variable"><name>WitherSkull</name></member>
+    <member refid="classendstone_1_1ActorType_1a9bdcd0568f745640782a42031d0466fd" kind="variable"><name>WitherSkullDangerous</name></member>
+    <member refid="classendstone_1_1ActorType_1a4fc1bba100b31458318b1ff4fb25b6d3" kind="variable"><name>XpBottle</name></member>
+    <member refid="classendstone_1_1ActorType_1a5699a9e8a951d8870c0af32f728a4e13" kind="variable"><name>XpOrb</name></member>
   </compound>
   <compound refid="classendstone_1_1nbt_1_1ArrayTag" kind="class"><name>endstone::nbt::ArrayTag</name>
     <member refid="classendstone_1_1nbt_1_1ArrayTag_1adf7d5bc7fc62e0182b232f3087f7d1e6" kind="typedef"><name>value_type</name></member>
@@ -705,7 +844,7 @@
     <member refid="classendstone_1_1Dimension_1acdeb388320140d30f18737b796685029" kind="function"><name>getHighestBlockAt</name></member>
     <member refid="classendstone_1_1Dimension_1aa38c3179eab9158557aeae144833750a" kind="function"><name>getLoadedChunks</name></member>
     <member refid="classendstone_1_1Dimension_1abd639df3fb48522170838960359a3ace" kind="function"><name>dropItem</name></member>
-    <member refid="classendstone_1_1Dimension_1ae18269e3775abe8fe3db3025f6c90267" kind="function"><name>spawnActor</name></member>
+    <member refid="classendstone_1_1Dimension_1a8a5f081779854908e3b9ba934aa0a185" kind="function"><name>spawnActor</name></member>
     <member refid="classendstone_1_1Dimension_1ab8476baf719292c340430109fcfdfadc" kind="function"><name>getActors</name></member>
     <member refid="classendstone_1_1Dimension_1a87c141242d56ca9b87a6a09e596f3dfa" kind="function"><name>getMobs</name></member>
     <member refid="classendstone_1_1Dimension_1a90d34510ca20ac253a7a0cc3a2c2c17a" kind="function"><name>getPlayers</name></member>
@@ -2823,6 +2962,7 @@
     <member refid="namespaceendstone_1ae444241ed516d06f778078ee798db9e9" kind="enum"><name>RenderType</name></member>
     <member refid="namespaceendstone_1ae444241ed516d06f778078ee798db9e9aa0faef0851b4294c06f2b94bb1cb2044" kind="enumvalue"><name>Integer</name></member>
     <member refid="namespaceendstone_1ae444241ed516d06f778078ee798db9e9a6af4bf214d6cf054f9528da5b6054817" kind="enumvalue"><name>Hearts</name></member>
+    <member refid="namespaceendstone_1a3ee7dddcbc7361a2ffc90057c6ea0534" kind="typedef"><name>ActorTypeId</name></member>
     <member refid="namespaceendstone_1ade9e1b93fa3023d040faad650d5b815c" kind="typedef"><name>AttributeId</name></member>
     <member refid="namespaceendstone_1a85b6b4726bea234421acc1abd8944e4c" kind="typedef"><name>BlockStates</name></member>
     <member refid="namespaceendstone_1ab007053a1577da61516c261a7402308a" kind="typedef"><name>BlockTypeId</name></member>
@@ -2904,6 +3044,8 @@
   <compound refid="namespacestd" kind="namespace"><name>std</name>
   </compound>
   <compound refid="actor_8h" kind="file"><name>actor.h</name>
+  </compound>
+  <compound refid="actor__type_8h" kind="file"><name>actor_type.h</name>
   </compound>
   <compound refid="item_8h" kind="file"><name>item.h</name>
   </compound>

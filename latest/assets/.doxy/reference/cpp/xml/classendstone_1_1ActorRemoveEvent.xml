@@ -29,7 +29,7 @@
         <name>ActorEvent</name>
         <qualifiedname>endstone::ActorRemoveEvent::ActorEvent</qualifiedname>
         <param>
-          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; ActorType &gt; &amp;</type>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1ActorType" kindref="compound">ActorType</ref> &gt; &amp;</type>
           <declname>actor</declname>
         </param>
         <briefdescription>

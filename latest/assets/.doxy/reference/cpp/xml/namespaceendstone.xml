@@ -3,6 +3,7 @@
   <compounddef id="namespaceendstone" kind="namespace" language="C++">
     <compoundname>endstone</compoundname>
     <innerclass refid="classendstone_1_1Actor" prot="public">endstone::Actor</innerclass>
+    <innerclass refid="classendstone_1_1ActorType" prot="public">endstone::ActorType</innerclass>
     <innerclass refid="classendstone_1_1Item" prot="public">endstone::Item</innerclass>
     <innerclass refid="classendstone_1_1Mob" prot="public">endstone::Mob</innerclass>
     <innerclass refid="classendstone_1_1Attribute" prot="public">endstone::Attribute</innerclass>
@@ -887,6 +888,20 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespaceendstone_1a3ee7dddcbc7361a2ffc90057c6ea0534" prot="public" static="no">
+        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1ActorType" kindref="compound">ActorType</ref> &gt;</type>
+        <definition>using endstone::ActorTypeId =  Identifier&lt;ActorType&gt;</definition>
+        <argsstring></argsstring>
+        <name>ActorTypeId</name>
+        <qualifiedname>endstone::ActorTypeId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="25" column="1" bodyfile="include/endstone/actor/actor_type.h" bodystart="25" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1ade9e1b93fa3023d040faad650d5b815c" prot="public" static="no">
         <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1Attribute" kindref="compound">Attribute</ref> &gt;</type>
         <definition>using endstone::AttributeId =  Identifier&lt;class Attribute&gt;</definition>
@@ -984,7 +999,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="36" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="36" bodyend="-1"/>
+        <location file="include/endstone/level/dimension.h" line="37" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1afc695d54bf0bd823728c64ccf2584c15" prot="public" static="no">
         <type>std::variant&lt; std::string, <ref refid="classendstone_1_1Translatable" kindref="compound">Translatable</ref> &gt;</type>

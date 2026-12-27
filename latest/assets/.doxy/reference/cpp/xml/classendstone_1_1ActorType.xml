@@ -1,0 +1,2242 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1ActorType" kind="class" language="C++" prot="public">
+    <compoundname>endstone::ActorType</compoundname>
+    <basecompoundref refid="classendstone_1_1Registry_1_1Type" prot="public" virt="non-virtual">endstone::Registry&lt; T &gt;::Type</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8b5384371f58fff5e62ed3f8150c55e5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Allay</definition>
+        <argsstring></argsstring>
+        <name>Allay</name>
+        <qualifiedname>endstone::ActorType::Allay</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;allay&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="28" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8b3d1305f09aa508809f471c842e5748" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Armadillo</definition>
+        <argsstring></argsstring>
+        <name>Armadillo</name>
+        <qualifiedname>endstone::ActorType::Armadillo</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;armadillo&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="29" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a653ae01f7d39d61d8849c8d5db719724" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Axolotl</definition>
+        <argsstring></argsstring>
+        <name>Axolotl</name>
+        <qualifiedname>endstone::ActorType::Axolotl</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;axolotl&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="30" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ae648e5b0badddac1c68e3aa18837b337" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Bat</definition>
+        <argsstring></argsstring>
+        <name>Bat</name>
+        <qualifiedname>endstone::ActorType::Bat</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;bat&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="31" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a801e16f567e4c7770633e54e705bb553" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Bee</definition>
+        <argsstring></argsstring>
+        <name>Bee</name>
+        <qualifiedname>endstone::ActorType::Bee</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;bee&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="32" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a94234bdfb5f7aa0d0c23506eb34e4393" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Camel</definition>
+        <argsstring></argsstring>
+        <name>Camel</name>
+        <qualifiedname>endstone::ActorType::Camel</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;camel&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="33" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a1e0ce702289caa93cc37f43fd46d62f3" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::CamelHusk</definition>
+        <argsstring></argsstring>
+        <name>CamelHusk</name>
+        <qualifiedname>endstone::ActorType::CamelHusk</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;camel_husk&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="34" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a5ad51e5ab29beda8c2445117af2ac441" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Cat</definition>
+        <argsstring></argsstring>
+        <name>Cat</name>
+        <qualifiedname>endstone::ActorType::Cat</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;cat&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="35" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ad97ef4988e1a929fbef826e6a72456e7" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Chicken</definition>
+        <argsstring></argsstring>
+        <name>Chicken</name>
+        <qualifiedname>endstone::ActorType::Chicken</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;chicken&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="36" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1abe4f6e991c24b39cf46ac52d1579ec9f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Cod</definition>
+        <argsstring></argsstring>
+        <name>Cod</name>
+        <qualifiedname>endstone::ActorType::Cod</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;cod&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="37" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a433e5f6439ec9a047ab0211b635fd3f5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::CopperGolem</definition>
+        <argsstring></argsstring>
+        <name>CopperGolem</name>
+        <qualifiedname>endstone::ActorType::CopperGolem</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;copper_golem&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="38" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa1ca68418db47893e039a0d9bed47db9" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Cow</definition>
+        <argsstring></argsstring>
+        <name>Cow</name>
+        <qualifiedname>endstone::ActorType::Cow</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;cow&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="39" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ab6f7b88791c5c94944009591582b8bde" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Dolphin</definition>
+        <argsstring></argsstring>
+        <name>Dolphin</name>
+        <qualifiedname>endstone::ActorType::Dolphin</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;dolphin&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="40" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1acb74df85fa0d5cb27f3b48be640e34c9" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Donkey</definition>
+        <argsstring></argsstring>
+        <name>Donkey</name>
+        <qualifiedname>endstone::ActorType::Donkey</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;donkey&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="41" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a44e1204c810d602c0bbccbbbd105e636" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Fox</definition>
+        <argsstring></argsstring>
+        <name>Fox</name>
+        <qualifiedname>endstone::ActorType::Fox</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;fox&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="42" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1abddd6ac7f934c70cb47c8937218efbe7" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Frog</definition>
+        <argsstring></argsstring>
+        <name>Frog</name>
+        <qualifiedname>endstone::ActorType::Frog</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;frog&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="43" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a2f61ddb757b6068197d77e4da4e54437" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::GlowSquid</definition>
+        <argsstring></argsstring>
+        <name>GlowSquid</name>
+        <qualifiedname>endstone::ActorType::GlowSquid</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;glow_squid&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="44" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a6312b14ba90232e611d7e48b05502a54" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Goat</definition>
+        <argsstring></argsstring>
+        <name>Goat</name>
+        <qualifiedname>endstone::ActorType::Goat</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;goat&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="45" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a942e42808846fc9bd3b9c5446b012655" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::HappyGhast</definition>
+        <argsstring></argsstring>
+        <name>HappyGhast</name>
+        <qualifiedname>endstone::ActorType::HappyGhast</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;happy_ghast&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="46" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a737b2ed9c5377cdbf44ac5fbad30aabc" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Hoglin</definition>
+        <argsstring></argsstring>
+        <name>Hoglin</name>
+        <qualifiedname>endstone::ActorType::Hoglin</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;hoglin&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="47" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a34dfe94cc48d653540bff752fe90a169" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Horse</definition>
+        <argsstring></argsstring>
+        <name>Horse</name>
+        <qualifiedname>endstone::ActorType::Horse</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;horse&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="48" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aedac433c2d488392bbc85fae17a5b119" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::IronGolem</definition>
+        <argsstring></argsstring>
+        <name>IronGolem</name>
+        <qualifiedname>endstone::ActorType::IronGolem</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;iron_golem&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="49" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aaaa09adaaa9a1fadc550a80923a6e31c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Llama</definition>
+        <argsstring></argsstring>
+        <name>Llama</name>
+        <qualifiedname>endstone::ActorType::Llama</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;llama&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="50" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a090f843fe755a80460747cca88581930" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Mooshroom</definition>
+        <argsstring></argsstring>
+        <name>Mooshroom</name>
+        <qualifiedname>endstone::ActorType::Mooshroom</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;mooshroom&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="51" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1afa4acbb840a397118fdc98c3c3f31106" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Mule</definition>
+        <argsstring></argsstring>
+        <name>Mule</name>
+        <qualifiedname>endstone::ActorType::Mule</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;mule&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="52" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1afb32c93550d114b3a837c3d51ded9864" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Nautilus</definition>
+        <argsstring></argsstring>
+        <name>Nautilus</name>
+        <qualifiedname>endstone::ActorType::Nautilus</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;nautilus&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="53" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a134c59d21d7a3267023b48754a21a3c2" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Ocelot</definition>
+        <argsstring></argsstring>
+        <name>Ocelot</name>
+        <qualifiedname>endstone::ActorType::Ocelot</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ocelot&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="54" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a998a8d2d3677fdeaf7c31d9ae54bdb77" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Panda</definition>
+        <argsstring></argsstring>
+        <name>Panda</name>
+        <qualifiedname>endstone::ActorType::Panda</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;panda&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="55" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aeac68bdb8e60018badfdef7aa5d07614" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Parrot</definition>
+        <argsstring></argsstring>
+        <name>Parrot</name>
+        <qualifiedname>endstone::ActorType::Parrot</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;parrot&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="56" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8bed6bfc77ddc2639722eaf22fbfad83" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Pig</definition>
+        <argsstring></argsstring>
+        <name>Pig</name>
+        <qualifiedname>endstone::ActorType::Pig</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;pig&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="57" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1adb94dad6275c97709fc5c8264998881b" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::PolarBear</definition>
+        <argsstring></argsstring>
+        <name>PolarBear</name>
+        <qualifiedname>endstone::ActorType::PolarBear</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;polar_bear&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="58" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a6215babdbc4681c2fb3dd24ed444f151" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Pufferfish</definition>
+        <argsstring></argsstring>
+        <name>Pufferfish</name>
+        <qualifiedname>endstone::ActorType::Pufferfish</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;pufferfish&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="59" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a6e39bc52005035bb6174c977a79a0af2" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Rabbit</definition>
+        <argsstring></argsstring>
+        <name>Rabbit</name>
+        <qualifiedname>endstone::ActorType::Rabbit</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;rabbit&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="60" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a0c927d918de4a57349d892a6013dedcd" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Salmon</definition>
+        <argsstring></argsstring>
+        <name>Salmon</name>
+        <qualifiedname>endstone::ActorType::Salmon</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;salmon&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="61" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aea2997d244846af9493aca6135622acb" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Sheep</definition>
+        <argsstring></argsstring>
+        <name>Sheep</name>
+        <qualifiedname>endstone::ActorType::Sheep</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;sheep&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="62" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a02d427aaeeed040b8b72b7f2931e0fee" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::SkeletonHorse</definition>
+        <argsstring></argsstring>
+        <name>SkeletonHorse</name>
+        <qualifiedname>endstone::ActorType::SkeletonHorse</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;skeleton_horse&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="63" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a7e7e05424993630107cbbbdd637252e0" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Sniffer</definition>
+        <argsstring></argsstring>
+        <name>Sniffer</name>
+        <qualifiedname>endstone::ActorType::Sniffer</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;sniffer&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="64" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a529d8c8f531894b2bec6e82e6753637d" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::SnowGolem</definition>
+        <argsstring></argsstring>
+        <name>SnowGolem</name>
+        <qualifiedname>endstone::ActorType::SnowGolem</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;snow_golem&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="65" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aeadeb9420d40b3ccbbe0b0ed9af8bcaf" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Squid</definition>
+        <argsstring></argsstring>
+        <name>Squid</name>
+        <qualifiedname>endstone::ActorType::Squid</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;squid&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="66" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a3c754644201e7ee63d06f7164e2add4b" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Strider</definition>
+        <argsstring></argsstring>
+        <name>Strider</name>
+        <qualifiedname>endstone::ActorType::Strider</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;strider&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="67" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a6e749180d17411f9d463dca99a1b8dec" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Tadpole</definition>
+        <argsstring></argsstring>
+        <name>Tadpole</name>
+        <qualifiedname>endstone::ActorType::Tadpole</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;tadpole&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="68" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a77429c95a2d0a9680338205b8c43cfce" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::TraderLlama</definition>
+        <argsstring></argsstring>
+        <name>TraderLlama</name>
+        <qualifiedname>endstone::ActorType::TraderLlama</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;trader_llama&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="69" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa106aa513d4aa58f040b7ced2400bb4c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Tropicalfish</definition>
+        <argsstring></argsstring>
+        <name>Tropicalfish</name>
+        <qualifiedname>endstone::ActorType::Tropicalfish</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;tropicalfish&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="70" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8bc8707afaa862d710946c24b0fd6fef" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Turtle</definition>
+        <argsstring></argsstring>
+        <name>Turtle</name>
+        <qualifiedname>endstone::ActorType::Turtle</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;turtle&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="71" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aff9e38d4319834508d2f43c456c273b1" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::WanderingTrader</definition>
+        <argsstring></argsstring>
+        <name>WanderingTrader</name>
+        <qualifiedname>endstone::ActorType::WanderingTrader</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wandering_trader&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="72" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ac365a1ccb49dd6d10ee4c6f4c2ae2d9a" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Wolf</definition>
+        <argsstring></argsstring>
+        <name>Wolf</name>
+        <qualifiedname>endstone::ActorType::Wolf</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wolf&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="73" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a0f22beabb50ba68fdbe6f0ceae29039e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ZombieHorse</definition>
+        <argsstring></argsstring>
+        <name>ZombieHorse</name>
+        <qualifiedname>endstone::ActorType::ZombieHorse</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zombie_horse&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="74" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8ecddc22ebab23fbcf94b08e5dfe4363" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Blaze</definition>
+        <argsstring></argsstring>
+        <name>Blaze</name>
+        <qualifiedname>endstone::ActorType::Blaze</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;blaze&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="75" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a06c747d3ee462b78e4bc735c53ffed8a" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Bogged</definition>
+        <argsstring></argsstring>
+        <name>Bogged</name>
+        <qualifiedname>endstone::ActorType::Bogged</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;bogged&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="76" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ac7cd1252edd28a0a05920960dac71f4f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Breeze</definition>
+        <argsstring></argsstring>
+        <name>Breeze</name>
+        <qualifiedname>endstone::ActorType::Breeze</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;breeze&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="77" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a5a07b67d92efc9777c8eacd672178d67" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::CaveSpider</definition>
+        <argsstring></argsstring>
+        <name>CaveSpider</name>
+        <qualifiedname>endstone::ActorType::CaveSpider</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;cave_spider&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="78" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a799f84c87333baa0de5b868a71383f5a" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Creaking</definition>
+        <argsstring></argsstring>
+        <name>Creaking</name>
+        <qualifiedname>endstone::ActorType::Creaking</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;creaking&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="79" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a9403bb274e078f34ebfa64186342462e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Creeper</definition>
+        <argsstring></argsstring>
+        <name>Creeper</name>
+        <qualifiedname>endstone::ActorType::Creeper</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;creeper&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="80" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a99b3792c6348bf7b6545fc434e1efd14" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Drowned</definition>
+        <argsstring></argsstring>
+        <name>Drowned</name>
+        <qualifiedname>endstone::ActorType::Drowned</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;drowned&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="81" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a71b4ff13b1dff7407f12b9e4a6b3b06f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ElderGuardian</definition>
+        <argsstring></argsstring>
+        <name>ElderGuardian</name>
+        <qualifiedname>endstone::ActorType::ElderGuardian</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;elder_guardian&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="82" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a2834be50742f225265ea382c6ce2841f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ElderGuardianGhost</definition>
+        <argsstring></argsstring>
+        <name>ElderGuardianGhost</name>
+        <qualifiedname>endstone::ActorType::ElderGuardianGhost</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;elder_guardian_ghost&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="83" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a32e8fee4f1971b858dd4d728e1544f2f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Enderman</definition>
+        <argsstring></argsstring>
+        <name>Enderman</name>
+        <qualifiedname>endstone::ActorType::Enderman</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;enderman&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="84" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa6c1baf40b62feddb8b6f79bd147ccdf" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Endermite</definition>
+        <argsstring></argsstring>
+        <name>Endermite</name>
+        <qualifiedname>endstone::ActorType::Endermite</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;endermite&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="85" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8dfcaf49a0dc908bb30e826327095c33" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::EvocationIllager</definition>
+        <argsstring></argsstring>
+        <name>EvocationIllager</name>
+        <qualifiedname>endstone::ActorType::EvocationIllager</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;evocation_illager&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="86" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a0b3c3f649b9f190f9526abfb7826766c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Ghast</definition>
+        <argsstring></argsstring>
+        <name>Ghast</name>
+        <qualifiedname>endstone::ActorType::Ghast</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ghast&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="87" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a56f25b5e31f35ecf4046b41f96744d2e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Guardian</definition>
+        <argsstring></argsstring>
+        <name>Guardian</name>
+        <qualifiedname>endstone::ActorType::Guardian</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;guardian&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="88" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a3eb355f4c0f9fc9e97af03f26c62ea94" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Husk</definition>
+        <argsstring></argsstring>
+        <name>Husk</name>
+        <qualifiedname>endstone::ActorType::Husk</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;husk&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="89" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a54ad690e4cdf161140e6ec016fde797d" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::MagmaCube</definition>
+        <argsstring></argsstring>
+        <name>MagmaCube</name>
+        <qualifiedname>endstone::ActorType::MagmaCube</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;magma_cube&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="90" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a92900da427a34bfd7bb3da97f9e2fcc5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Parched</definition>
+        <argsstring></argsstring>
+        <name>Parched</name>
+        <qualifiedname>endstone::ActorType::Parched</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;parched&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="91" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a6dab5eb2733a916f58c40528551cba36" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Phantom</definition>
+        <argsstring></argsstring>
+        <name>Phantom</name>
+        <qualifiedname>endstone::ActorType::Phantom</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;phantom&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="92" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ab3d747bfdfb42c684c5008f1b1f2c2d9" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Piglin</definition>
+        <argsstring></argsstring>
+        <name>Piglin</name>
+        <qualifiedname>endstone::ActorType::Piglin</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;piglin&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="93" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a0112530c651caec2aa8bdbab1ba86237" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::PiglinBrute</definition>
+        <argsstring></argsstring>
+        <name>PiglinBrute</name>
+        <qualifiedname>endstone::ActorType::PiglinBrute</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;piglin_brute&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="94" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a2d77a342e1bb5d2e5f25c794b4c7a036" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Pillager</definition>
+        <argsstring></argsstring>
+        <name>Pillager</name>
+        <qualifiedname>endstone::ActorType::Pillager</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;pillager&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="95" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a5e9902f99d00b3312ee7cf558cda5f19" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Ravager</definition>
+        <argsstring></argsstring>
+        <name>Ravager</name>
+        <qualifiedname>endstone::ActorType::Ravager</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ravager&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="96" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a242508a9f6eacfa1a22ba654d594698e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Shulker</definition>
+        <argsstring></argsstring>
+        <name>Shulker</name>
+        <qualifiedname>endstone::ActorType::Shulker</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;shulker&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="97" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a769e575ad91308f210a81b8e45758977" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Silverfish</definition>
+        <argsstring></argsstring>
+        <name>Silverfish</name>
+        <qualifiedname>endstone::ActorType::Silverfish</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;silverfish&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="98" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a07901a44e50304fd15ab05df30ee6f96" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Skeleton</definition>
+        <argsstring></argsstring>
+        <name>Skeleton</name>
+        <qualifiedname>endstone::ActorType::Skeleton</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;skeleton&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="99" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ac6582825a60becbab6704602111d8619" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Slime</definition>
+        <argsstring></argsstring>
+        <name>Slime</name>
+        <qualifiedname>endstone::ActorType::Slime</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;slime&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="100" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a2e849bb2226b60827af6c5a90597c4f5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Spider</definition>
+        <argsstring></argsstring>
+        <name>Spider</name>
+        <qualifiedname>endstone::ActorType::Spider</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;spider&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="101" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1acd17f830bc2b041c9dd2584365d2b7c7" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Stray</definition>
+        <argsstring></argsstring>
+        <name>Stray</name>
+        <qualifiedname>endstone::ActorType::Stray</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;stray&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="102" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a649ee8aa0b1b6c56d77213e1fb45a7e1" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::SulfurCube</definition>
+        <argsstring></argsstring>
+        <name>SulfurCube</name>
+        <qualifiedname>endstone::ActorType::SulfurCube</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;sulfur_cube&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="103" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a4778ca2c2807ef95345640c201ac9ef1" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Vex</definition>
+        <argsstring></argsstring>
+        <name>Vex</name>
+        <qualifiedname>endstone::ActorType::Vex</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;vex&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="104" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="104" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a422e3cc7e6551255f5a7586fe5080952" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Vindicator</definition>
+        <argsstring></argsstring>
+        <name>Vindicator</name>
+        <qualifiedname>endstone::ActorType::Vindicator</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;vindicator&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="105" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a2c8983f35be800c5abbeeb4c7e7d8652" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Warden</definition>
+        <argsstring></argsstring>
+        <name>Warden</name>
+        <qualifiedname>endstone::ActorType::Warden</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;warden&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="106" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a7b51a5f54d69601a07327fc9c0b25685" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Witch</definition>
+        <argsstring></argsstring>
+        <name>Witch</name>
+        <qualifiedname>endstone::ActorType::Witch</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;witch&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="107" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a23671ad3fa21cc3881e8d88adc6cbe3e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Wither</definition>
+        <argsstring></argsstring>
+        <name>Wither</name>
+        <qualifiedname>endstone::ActorType::Wither</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wither&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="108" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a72a45b787887d2f95e3774ae26be99db" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::WitherSkeleton</definition>
+        <argsstring></argsstring>
+        <name>WitherSkeleton</name>
+        <qualifiedname>endstone::ActorType::WitherSkeleton</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wither_skeleton&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="109" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a7a5ae29a3fc42d5a673f8ab290b24b3d" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Zoglin</definition>
+        <argsstring></argsstring>
+        <name>Zoglin</name>
+        <qualifiedname>endstone::ActorType::Zoglin</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zoglin&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="110" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ad290db3473a356bd2e15f36cd4d8151c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Zombie</definition>
+        <argsstring></argsstring>
+        <name>Zombie</name>
+        <qualifiedname>endstone::ActorType::Zombie</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zombie&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="111" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ad39c1beab9fa87e73a12481e993f68f8" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ZombieNautilus</definition>
+        <argsstring></argsstring>
+        <name>ZombieNautilus</name>
+        <qualifiedname>endstone::ActorType::ZombieNautilus</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zombie_nautilus&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="112" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1afcca25a686810df27f1b292b990f421c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ZombiePigman</definition>
+        <argsstring></argsstring>
+        <name>ZombiePigman</name>
+        <qualifiedname>endstone::ActorType::ZombiePigman</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zombie_pigman&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="113" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a88ca47cdd2e7ffbfff3852a45b885481" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ZombieVillager</definition>
+        <argsstring></argsstring>
+        <name>ZombieVillager</name>
+        <qualifiedname>endstone::ActorType::ZombieVillager</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zombie_villager&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="114" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a4c674fdb42b55c7fc94341cc4fb229dd" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ZombieVillagerV2</definition>
+        <argsstring></argsstring>
+        <name>ZombieVillagerV2</name>
+        <qualifiedname>endstone::ActorType::ZombieVillagerV2</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;zombie_villager_v2&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="115" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1adbc221c22c97e7b8eefd33be3dc31782" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Villager</definition>
+        <argsstring></argsstring>
+        <name>Villager</name>
+        <qualifiedname>endstone::ActorType::Villager</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;villager&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="116" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ab2e5676d7c51d6e9dc29ff6e0a051e1e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::VillagerV2</definition>
+        <argsstring></argsstring>
+        <name>VillagerV2</name>
+        <qualifiedname>endstone::ActorType::VillagerV2</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;villager_v2&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="117" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ace510b7e713f8cbdd61ae88b6b30c6da" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Agent</definition>
+        <argsstring></argsstring>
+        <name>Agent</name>
+        <qualifiedname>endstone::ActorType::Agent</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;agent&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="118" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a9be772c8396f46282158786639776fb1" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ArmorStand</definition>
+        <argsstring></argsstring>
+        <name>ArmorStand</name>
+        <qualifiedname>endstone::ActorType::ArmorStand</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;armor_stand&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="119" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1af89e07024c47401fc372c88cba590d9e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::EnderDragon</definition>
+        <argsstring></argsstring>
+        <name>EnderDragon</name>
+        <qualifiedname>endstone::ActorType::EnderDragon</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ender_dragon&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="120" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aecde3bf2c9d4e5906819e60e71e473f5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Npc</definition>
+        <argsstring></argsstring>
+        <name>Npc</name>
+        <qualifiedname>endstone::ActorType::Npc</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;npc&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="121" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a23a2824cf9905bd9a9d1a0bf0b735380" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Player</definition>
+        <argsstring></argsstring>
+        <name>Player</name>
+        <qualifiedname>endstone::ActorType::Player</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;player&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="122" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa65ed0151958972aa28182bfdc215fc2" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::TripodCamera</definition>
+        <argsstring></argsstring>
+        <name>TripodCamera</name>
+        <qualifiedname>endstone::ActorType::TripodCamera</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;tripod_camera&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="123" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a5da7a3f923b4c4385f4a2b716ef1800f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::AreaEffectCloud</definition>
+        <argsstring></argsstring>
+        <name>AreaEffectCloud</name>
+        <qualifiedname>endstone::ActorType::AreaEffectCloud</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;area_effect_cloud&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="124" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aabe6eed4a1694eb0509dada9c93ebdc1" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Arrow</definition>
+        <argsstring></argsstring>
+        <name>Arrow</name>
+        <qualifiedname>endstone::ActorType::Arrow</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;arrow&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="125" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ada197d336f5dd6a74627a537dc710613" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Balloon</definition>
+        <argsstring></argsstring>
+        <name>Balloon</name>
+        <qualifiedname>endstone::ActorType::Balloon</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;balloon&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="126" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa8c20f7d80f5dc7cbb2af466afe0674b" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Boat</definition>
+        <argsstring></argsstring>
+        <name>Boat</name>
+        <qualifiedname>endstone::ActorType::Boat</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;boat&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="127" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa009a8600b7aca325c5a29ecf70d09f9" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::BreezeWindChargeProjectile</definition>
+        <argsstring></argsstring>
+        <name>BreezeWindChargeProjectile</name>
+        <qualifiedname>endstone::ActorType::BreezeWindChargeProjectile</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;breeze_wind_charge_projectile&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="128" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a84cc737caf725e7c6d74739c21ddfc89" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ChestBoat</definition>
+        <argsstring></argsstring>
+        <name>ChestBoat</name>
+        <qualifiedname>endstone::ActorType::ChestBoat</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;chest_boat&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="129" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a38a1ed71fbc2012b442eaf03dc77d8e2" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ChestMinecart</definition>
+        <argsstring></argsstring>
+        <name>ChestMinecart</name>
+        <qualifiedname>endstone::ActorType::ChestMinecart</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;chest_minecart&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="130" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a24bd1d5bacd250af27b719654c8a8282" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::CommandBlockMinecart</definition>
+        <argsstring></argsstring>
+        <name>CommandBlockMinecart</name>
+        <qualifiedname>endstone::ActorType::CommandBlockMinecart</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;command_block_minecart&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="131" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a4ed3380d7c1c0c605a358c304bc6a8c6" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Cushion</definition>
+        <argsstring></argsstring>
+        <name>Cushion</name>
+        <qualifiedname>endstone::ActorType::Cushion</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;cushion&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="132" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a2a3edfb00e661ec0d1ae9efa2d45858c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::DragonFireball</definition>
+        <argsstring></argsstring>
+        <name>DragonFireball</name>
+        <qualifiedname>endstone::ActorType::DragonFireball</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;dragon_fireball&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="133" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a32c6dc83865b85c86096d76e58aca84c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Egg</definition>
+        <argsstring></argsstring>
+        <name>Egg</name>
+        <qualifiedname>endstone::ActorType::Egg</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;egg&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="134" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1af8a0858b07edb4f14eca5c1a931c2323" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::EnderCrystal</definition>
+        <argsstring></argsstring>
+        <name>EnderCrystal</name>
+        <qualifiedname>endstone::ActorType::EnderCrystal</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ender_crystal&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="135" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ae7a7cca6827d512fbf045671ef5045d4" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::EnderPearl</definition>
+        <argsstring></argsstring>
+        <name>EnderPearl</name>
+        <qualifiedname>endstone::ActorType::EnderPearl</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ender_pearl&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="136" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a237f01a569f66b66ac7afe3b67d80fcd" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::EvocationFang</definition>
+        <argsstring></argsstring>
+        <name>EvocationFang</name>
+        <qualifiedname>endstone::ActorType::EvocationFang</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;evocation_fang&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="137" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a94cb7bbda376aadfdf4e72dc206065a5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::EyeOfEnderSignal</definition>
+        <argsstring></argsstring>
+        <name>EyeOfEnderSignal</name>
+        <qualifiedname>endstone::ActorType::EyeOfEnderSignal</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;eye_of_ender_signal&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="138" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ac55b0401a24b010f86d844ac53022505" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::FallingBlock</definition>
+        <argsstring></argsstring>
+        <name>FallingBlock</name>
+        <qualifiedname>endstone::ActorType::FallingBlock</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;falling_block&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="139" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ac7c4882598dcb726dff6de3c57542e28" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Fireball</definition>
+        <argsstring></argsstring>
+        <name>Fireball</name>
+        <qualifiedname>endstone::ActorType::Fireball</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;fireball&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="140" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a76e887a56c074407d829667713e4541d" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::FireworksRocket</definition>
+        <argsstring></argsstring>
+        <name>FireworksRocket</name>
+        <qualifiedname>endstone::ActorType::FireworksRocket</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;fireworks_rocket&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="141" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ae16d38c2b3e01bb2b6f45475932919b5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::FishingHook</definition>
+        <argsstring></argsstring>
+        <name>FishingHook</name>
+        <qualifiedname>endstone::ActorType::FishingHook</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;fishing_hook&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="142" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aff68c482c3c89e264380147d892bbb2f" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::HopperMinecart</definition>
+        <argsstring></argsstring>
+        <name>HopperMinecart</name>
+        <qualifiedname>endstone::ActorType::HopperMinecart</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;hopper_minecart&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="143" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a5a3b9b1dd7ce04118eeb4a3fb8961331" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::IceBomb</definition>
+        <argsstring></argsstring>
+        <name>IceBomb</name>
+        <qualifiedname>endstone::ActorType::IceBomb</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ice_bomb&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="144" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa54f6a231a89692b5790ebb0bd07617a" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Item</definition>
+        <argsstring></argsstring>
+        <name>Item</name>
+        <qualifiedname>endstone::ActorType::Item</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;item&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="145" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ad5bc8aeed039d4c75630c6c87a5becf8" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::LeashKnot</definition>
+        <argsstring></argsstring>
+        <name>LeashKnot</name>
+        <qualifiedname>endstone::ActorType::LeashKnot</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;leash_knot&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="146" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a7c4ae67bfb5755ee0a4c4f3ad8df18c5" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::LightningBolt</definition>
+        <argsstring></argsstring>
+        <name>LightningBolt</name>
+        <qualifiedname>endstone::ActorType::LightningBolt</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;lightning_bolt&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="147" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a4de439699c5caec18e06f26a4a27ab8e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::LingeringPotion</definition>
+        <argsstring></argsstring>
+        <name>LingeringPotion</name>
+        <qualifiedname>endstone::ActorType::LingeringPotion</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;lingering_potion&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="148" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1abcf6bc022211f2b37269583170ab87c4" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::LlamaSpit</definition>
+        <argsstring></argsstring>
+        <name>LlamaSpit</name>
+        <qualifiedname>endstone::ActorType::LlamaSpit</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;llama_spit&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="149" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1adcb99a81cf97f860a77bfe2fd805de69" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Minecart</definition>
+        <argsstring></argsstring>
+        <name>Minecart</name>
+        <qualifiedname>endstone::ActorType::Minecart</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;minecart&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="150" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1aa1c8ee01738f3606b28f112a75666a2e" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::OminousItemSpawner</definition>
+        <argsstring></argsstring>
+        <name>OminousItemSpawner</name>
+        <qualifiedname>endstone::ActorType::OminousItemSpawner</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ominous_item_spawner&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="151" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1ae469eec80a1989fa4b7c7cfb7a66461c" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Painting</definition>
+        <argsstring></argsstring>
+        <name>Painting</name>
+        <qualifiedname>endstone::ActorType::Painting</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;painting&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="152" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a89c1211ce2902efa531c12a23289ee17" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ShulkerBullet</definition>
+        <argsstring></argsstring>
+        <name>ShulkerBullet</name>
+        <qualifiedname>endstone::ActorType::ShulkerBullet</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;shulker_bullet&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="153" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a44efbe3043196daa5577f03ecb6b6a72" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::SmallFireball</definition>
+        <argsstring></argsstring>
+        <name>SmallFireball</name>
+        <qualifiedname>endstone::ActorType::SmallFireball</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;small_fireball&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="154" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a021b3594510765c2340cdb59d20f5f83" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Snowball</definition>
+        <argsstring></argsstring>
+        <name>Snowball</name>
+        <qualifiedname>endstone::ActorType::Snowball</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;snowball&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="155" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a40290d661957311ec9d6be2426a83828" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::SplashPotion</definition>
+        <argsstring></argsstring>
+        <name>SplashPotion</name>
+        <qualifiedname>endstone::ActorType::SplashPotion</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;splash_potion&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="156" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a57cdc5f2d87852bd7b638b93250c59d2" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::ThrownTrident</definition>
+        <argsstring></argsstring>
+        <name>ThrownTrident</name>
+        <qualifiedname>endstone::ActorType::ThrownTrident</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;thrown_trident&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="157" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a623cc7ecda0597e49b7e6dbc469f2908" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Tnt</definition>
+        <argsstring></argsstring>
+        <name>Tnt</name>
+        <qualifiedname>endstone::ActorType::Tnt</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;tnt&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="158" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a8dc33846ec9db9315096101a857273c3" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::TntMinecart</definition>
+        <argsstring></argsstring>
+        <name>TntMinecart</name>
+        <qualifiedname>endstone::ActorType::TntMinecart</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;tnt_minecart&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="159" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a327128495d621899abbf133aa5e5dd98" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::WindChargeProjectile</definition>
+        <argsstring></argsstring>
+        <name>WindChargeProjectile</name>
+        <qualifiedname>endstone::ActorType::WindChargeProjectile</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wind_charge_projectile&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="160" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a63969fc49d34410cdf2c78eac4c57f61" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::WitherSkull</definition>
+        <argsstring></argsstring>
+        <name>WitherSkull</name>
+        <qualifiedname>endstone::ActorType::WitherSkull</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wither_skull&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="161" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a9bdcd0568f745640782a42031d0466fd" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::WitherSkullDangerous</definition>
+        <argsstring></argsstring>
+        <name>WitherSkullDangerous</name>
+        <qualifiedname>endstone::ActorType::WitherSkullDangerous</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;wither_skull_dangerous&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="162" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a4fc1bba100b31458318b1ff4fb25b6d3" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::XpBottle</definition>
+        <argsstring></argsstring>
+        <name>XpBottle</name>
+        <qualifiedname>endstone::ActorType::XpBottle</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;xp_bottle&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="163" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a5699a9e8a951d8870c0af32f728a4e13" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::XpOrb</definition>
+        <argsstring></argsstring>
+        <name>XpOrb</name>
+        <qualifiedname>endstone::ActorType::XpOrb</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;xp_orb&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="164" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="164" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>endstone::ActorType</label>
+        <link refid="classendstone_1_1ActorType"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::Registry&lt; T &gt;::Type</label>
+        <link refid="classendstone_1_1Registry_1_1Type"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>endstone::ActorType</label>
+        <link refid="classendstone_1_1ActorType"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::Registry&lt; T &gt;::Type</label>
+        <link refid="classendstone_1_1Registry_1_1Type"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/actor/actor_type.h" line="26" column="1" bodyfile="include/endstone/actor/actor_type.h" bodystart="26" bodyend="165"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1ActorType_1ace510b7e713f8cbdd61ae88b6b30c6da" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Agent</name></member>
+      <member refid="classendstone_1_1ActorType_1a8b5384371f58fff5e62ed3f8150c55e5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Allay</name></member>
+      <member refid="classendstone_1_1ActorType_1a5da7a3f923b4c4385f4a2b716ef1800f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>AreaEffectCloud</name></member>
+      <member refid="classendstone_1_1ActorType_1a8b3d1305f09aa508809f471c842e5748" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Armadillo</name></member>
+      <member refid="classendstone_1_1ActorType_1a9be772c8396f46282158786639776fb1" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ArmorStand</name></member>
+      <member refid="classendstone_1_1ActorType_1aabe6eed4a1694eb0509dada9c93ebdc1" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Arrow</name></member>
+      <member refid="classendstone_1_1ActorType_1a653ae01f7d39d61d8849c8d5db719724" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Axolotl</name></member>
+      <member refid="classendstone_1_1ActorType_1ada197d336f5dd6a74627a537dc710613" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Balloon</name></member>
+      <member refid="classendstone_1_1ActorType_1ae648e5b0badddac1c68e3aa18837b337" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Bat</name></member>
+      <member refid="classendstone_1_1ActorType_1a801e16f567e4c7770633e54e705bb553" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Bee</name></member>
+      <member refid="classendstone_1_1ActorType_1a8ecddc22ebab23fbcf94b08e5dfe4363" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Blaze</name></member>
+      <member refid="classendstone_1_1ActorType_1aa8c20f7d80f5dc7cbb2af466afe0674b" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Boat</name></member>
+      <member refid="classendstone_1_1ActorType_1a06c747d3ee462b78e4bc735c53ffed8a" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Bogged</name></member>
+      <member refid="classendstone_1_1ActorType_1ac7cd1252edd28a0a05920960dac71f4f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Breeze</name></member>
+      <member refid="classendstone_1_1ActorType_1aa009a8600b7aca325c5a29ecf70d09f9" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>BreezeWindChargeProjectile</name></member>
+      <member refid="classendstone_1_1ActorType_1a94234bdfb5f7aa0d0c23506eb34e4393" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Camel</name></member>
+      <member refid="classendstone_1_1ActorType_1a1e0ce702289caa93cc37f43fd46d62f3" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>CamelHusk</name></member>
+      <member refid="classendstone_1_1ActorType_1a5ad51e5ab29beda8c2445117af2ac441" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Cat</name></member>
+      <member refid="classendstone_1_1ActorType_1a5a07b67d92efc9777c8eacd672178d67" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>CaveSpider</name></member>
+      <member refid="classendstone_1_1ActorType_1a84cc737caf725e7c6d74739c21ddfc89" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ChestBoat</name></member>
+      <member refid="classendstone_1_1ActorType_1a38a1ed71fbc2012b442eaf03dc77d8e2" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ChestMinecart</name></member>
+      <member refid="classendstone_1_1ActorType_1ad97ef4988e1a929fbef826e6a72456e7" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Chicken</name></member>
+      <member refid="classendstone_1_1ActorType_1abe4f6e991c24b39cf46ac52d1579ec9f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Cod</name></member>
+      <member refid="classendstone_1_1ActorType_1a24bd1d5bacd250af27b719654c8a8282" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>CommandBlockMinecart</name></member>
+      <member refid="classendstone_1_1ActorType_1a433e5f6439ec9a047ab0211b635fd3f5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>CopperGolem</name></member>
+      <member refid="classendstone_1_1ActorType_1aa1ca68418db47893e039a0d9bed47db9" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Cow</name></member>
+      <member refid="classendstone_1_1ActorType_1a799f84c87333baa0de5b868a71383f5a" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Creaking</name></member>
+      <member refid="classendstone_1_1ActorType_1a9403bb274e078f34ebfa64186342462e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Creeper</name></member>
+      <member refid="classendstone_1_1ActorType_1a4ed3380d7c1c0c605a358c304bc6a8c6" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Cushion</name></member>
+      <member refid="classendstone_1_1ActorType_1ab6f7b88791c5c94944009591582b8bde" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Dolphin</name></member>
+      <member refid="classendstone_1_1ActorType_1acb74df85fa0d5cb27f3b48be640e34c9" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Donkey</name></member>
+      <member refid="classendstone_1_1ActorType_1a2a3edfb00e661ec0d1ae9efa2d45858c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>DragonFireball</name></member>
+      <member refid="classendstone_1_1ActorType_1a99b3792c6348bf7b6545fc434e1efd14" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Drowned</name></member>
+      <member refid="classendstone_1_1ActorType_1a32c6dc83865b85c86096d76e58aca84c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Egg</name></member>
+      <member refid="classendstone_1_1ActorType_1a71b4ff13b1dff7407f12b9e4a6b3b06f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ElderGuardian</name></member>
+      <member refid="classendstone_1_1ActorType_1a2834be50742f225265ea382c6ce2841f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ElderGuardianGhost</name></member>
+      <member refid="classendstone_1_1ActorType_1af8a0858b07edb4f14eca5c1a931c2323" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>EnderCrystal</name></member>
+      <member refid="classendstone_1_1ActorType_1af89e07024c47401fc372c88cba590d9e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>EnderDragon</name></member>
+      <member refid="classendstone_1_1ActorType_1a32e8fee4f1971b858dd4d728e1544f2f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Enderman</name></member>
+      <member refid="classendstone_1_1ActorType_1aa6c1baf40b62feddb8b6f79bd147ccdf" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Endermite</name></member>
+      <member refid="classendstone_1_1ActorType_1ae7a7cca6827d512fbf045671ef5045d4" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>EnderPearl</name></member>
+      <member refid="classendstone_1_1ActorType_1a237f01a569f66b66ac7afe3b67d80fcd" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>EvocationFang</name></member>
+      <member refid="classendstone_1_1ActorType_1a8dfcaf49a0dc908bb30e826327095c33" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>EvocationIllager</name></member>
+      <member refid="classendstone_1_1ActorType_1a94cb7bbda376aadfdf4e72dc206065a5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>EyeOfEnderSignal</name></member>
+      <member refid="classendstone_1_1ActorType_1ac55b0401a24b010f86d844ac53022505" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>FallingBlock</name></member>
+      <member refid="classendstone_1_1ActorType_1ac7c4882598dcb726dff6de3c57542e28" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Fireball</name></member>
+      <member refid="classendstone_1_1ActorType_1a76e887a56c074407d829667713e4541d" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>FireworksRocket</name></member>
+      <member refid="classendstone_1_1ActorType_1ae16d38c2b3e01bb2b6f45475932919b5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>FishingHook</name></member>
+      <member refid="classendstone_1_1ActorType_1a44e1204c810d602c0bbccbbbd105e636" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Fox</name></member>
+      <member refid="classendstone_1_1ActorType_1abddd6ac7f934c70cb47c8937218efbe7" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Frog</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>get</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" virt="pure-virtual"><scope>endstone::ActorType</scope><name>getId</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" prot="public" virt="pure-virtual"><scope>endstone::ActorType</scope><name>getTranslationKey</name></member>
+      <member refid="classendstone_1_1ActorType_1a0b3c3f649b9f190f9526abfb7826766c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Ghast</name></member>
+      <member refid="classendstone_1_1ActorType_1a2f61ddb757b6068197d77e4da4e54437" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>GlowSquid</name></member>
+      <member refid="classendstone_1_1ActorType_1a6312b14ba90232e611d7e48b05502a54" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Goat</name></member>
+      <member refid="classendstone_1_1ActorType_1a56f25b5e31f35ecf4046b41f96744d2e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Guardian</name></member>
+      <member refid="classendstone_1_1ActorType_1a942e42808846fc9bd3b9c5446b012655" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>HappyGhast</name></member>
+      <member refid="classendstone_1_1ActorType_1a737b2ed9c5377cdbf44ac5fbad30aabc" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Hoglin</name></member>
+      <member refid="classendstone_1_1ActorType_1aff68c482c3c89e264380147d892bbb2f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>HopperMinecart</name></member>
+      <member refid="classendstone_1_1ActorType_1a34dfe94cc48d653540bff752fe90a169" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Horse</name></member>
+      <member refid="classendstone_1_1ActorType_1a3eb355f4c0f9fc9e97af03f26c62ea94" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Husk</name></member>
+      <member refid="classendstone_1_1ActorType_1a5a3b9b1dd7ce04118eeb4a3fb8961331" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>IceBomb</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Id</name></member>
+      <member refid="classendstone_1_1ActorType_1aedac433c2d488392bbc85fae17a5b119" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>IronGolem</name></member>
+      <member refid="classendstone_1_1ActorType_1aa54f6a231a89692b5790ebb0bd07617a" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Item</name></member>
+      <member refid="classendstone_1_1ActorType_1ad5bc8aeed039d4c75630c6c87a5becf8" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>LeashKnot</name></member>
+      <member refid="classendstone_1_1ActorType_1a7c4ae67bfb5755ee0a4c4f3ad8df18c5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>LightningBolt</name></member>
+      <member refid="classendstone_1_1ActorType_1a4de439699c5caec18e06f26a4a27ab8e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>LingeringPotion</name></member>
+      <member refid="classendstone_1_1ActorType_1aaaa09adaaa9a1fadc550a80923a6e31c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Llama</name></member>
+      <member refid="classendstone_1_1ActorType_1abcf6bc022211f2b37269583170ab87c4" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>LlamaSpit</name></member>
+      <member refid="classendstone_1_1ActorType_1a54ad690e4cdf161140e6ec016fde797d" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>MagmaCube</name></member>
+      <member refid="classendstone_1_1ActorType_1adcb99a81cf97f860a77bfe2fd805de69" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Minecart</name></member>
+      <member refid="classendstone_1_1ActorType_1a090f843fe755a80460747cca88581930" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Mooshroom</name></member>
+      <member refid="classendstone_1_1ActorType_1afa4acbb840a397118fdc98c3c3f31106" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Mule</name></member>
+      <member refid="classendstone_1_1ActorType_1afb32c93550d114b3a837c3d51ded9864" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Nautilus</name></member>
+      <member refid="classendstone_1_1ActorType_1aecde3bf2c9d4e5906819e60e71e473f5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Npc</name></member>
+      <member refid="classendstone_1_1ActorType_1a134c59d21d7a3267023b48754a21a3c2" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Ocelot</name></member>
+      <member refid="classendstone_1_1ActorType_1aa1c8ee01738f3606b28f112a75666a2e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>OminousItemSpawner</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1ab333d4c3e969abfb5dd01c4ce34d7154" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>operator Id</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a9e32d0cd444cf6e98cece1f89fd16fb4" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>operator!=</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1aece109daae5dede57edc8c23ef174aff" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>operator!=</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1ae1f1c16d4904b521e7f727ae1e9715e7" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>operator==</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a0e07b4427e10e44725cefa814de62a11" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>operator==</name></member>
+      <member refid="classendstone_1_1ActorType_1ae469eec80a1989fa4b7c7cfb7a66461c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Painting</name></member>
+      <member refid="classendstone_1_1ActorType_1a998a8d2d3677fdeaf7c31d9ae54bdb77" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Panda</name></member>
+      <member refid="classendstone_1_1ActorType_1a92900da427a34bfd7bb3da97f9e2fcc5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Parched</name></member>
+      <member refid="classendstone_1_1ActorType_1aeac68bdb8e60018badfdef7aa5d07614" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Parrot</name></member>
+      <member refid="classendstone_1_1ActorType_1a6dab5eb2733a916f58c40528551cba36" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Phantom</name></member>
+      <member refid="classendstone_1_1ActorType_1a8bed6bfc77ddc2639722eaf22fbfad83" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Pig</name></member>
+      <member refid="classendstone_1_1ActorType_1ab3d747bfdfb42c684c5008f1b1f2c2d9" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Piglin</name></member>
+      <member refid="classendstone_1_1ActorType_1a0112530c651caec2aa8bdbab1ba86237" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>PiglinBrute</name></member>
+      <member refid="classendstone_1_1ActorType_1a2d77a342e1bb5d2e5f25c794b4c7a036" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Pillager</name></member>
+      <member refid="classendstone_1_1ActorType_1a23a2824cf9905bd9a9d1a0bf0b735380" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Player</name></member>
+      <member refid="classendstone_1_1ActorType_1adb94dad6275c97709fc5c8264998881b" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>PolarBear</name></member>
+      <member refid="classendstone_1_1ActorType_1a6215babdbc4681c2fb3dd24ed444f151" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Pufferfish</name></member>
+      <member refid="classendstone_1_1ActorType_1a6e39bc52005035bb6174c977a79a0af2" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Rabbit</name></member>
+      <member refid="classendstone_1_1ActorType_1a5e9902f99d00b3312ee7cf558cda5f19" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Ravager</name></member>
+      <member refid="classendstone_1_1ActorType_1a0c927d918de4a57349d892a6013dedcd" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Salmon</name></member>
+      <member refid="classendstone_1_1ActorType_1aea2997d244846af9493aca6135622acb" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Sheep</name></member>
+      <member refid="classendstone_1_1ActorType_1a242508a9f6eacfa1a22ba654d594698e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Shulker</name></member>
+      <member refid="classendstone_1_1ActorType_1a89c1211ce2902efa531c12a23289ee17" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ShulkerBullet</name></member>
+      <member refid="classendstone_1_1ActorType_1a769e575ad91308f210a81b8e45758977" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Silverfish</name></member>
+      <member refid="classendstone_1_1ActorType_1a07901a44e50304fd15ab05df30ee6f96" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Skeleton</name></member>
+      <member refid="classendstone_1_1ActorType_1a02d427aaeeed040b8b72b7f2931e0fee" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>SkeletonHorse</name></member>
+      <member refid="classendstone_1_1ActorType_1ac6582825a60becbab6704602111d8619" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Slime</name></member>
+      <member refid="classendstone_1_1ActorType_1a44efbe3043196daa5577f03ecb6b6a72" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>SmallFireball</name></member>
+      <member refid="classendstone_1_1ActorType_1a7e7e05424993630107cbbbdd637252e0" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Sniffer</name></member>
+      <member refid="classendstone_1_1ActorType_1a021b3594510765c2340cdb59d20f5f83" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Snowball</name></member>
+      <member refid="classendstone_1_1ActorType_1a529d8c8f531894b2bec6e82e6753637d" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>SnowGolem</name></member>
+      <member refid="classendstone_1_1ActorType_1a2e849bb2226b60827af6c5a90597c4f5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Spider</name></member>
+      <member refid="classendstone_1_1ActorType_1a40290d661957311ec9d6be2426a83828" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>SplashPotion</name></member>
+      <member refid="classendstone_1_1ActorType_1aeadeb9420d40b3ccbbe0b0ed9af8bcaf" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Squid</name></member>
+      <member refid="classendstone_1_1ActorType_1acd17f830bc2b041c9dd2584365d2b7c7" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Stray</name></member>
+      <member refid="classendstone_1_1ActorType_1a3c754644201e7ee63d06f7164e2add4b" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Strider</name></member>
+      <member refid="classendstone_1_1ActorType_1a649ee8aa0b1b6c56d77213e1fb45a7e1" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>SulfurCube</name></member>
+      <member refid="classendstone_1_1ActorType_1a6e749180d17411f9d463dca99a1b8dec" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Tadpole</name></member>
+      <member refid="classendstone_1_1ActorType_1a57cdc5f2d87852bd7b638b93250c59d2" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ThrownTrident</name></member>
+      <member refid="classendstone_1_1ActorType_1a623cc7ecda0597e49b7e6dbc469f2908" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Tnt</name></member>
+      <member refid="classendstone_1_1ActorType_1a8dc33846ec9db9315096101a857273c3" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>TntMinecart</name></member>
+      <member refid="classendstone_1_1ActorType_1a77429c95a2d0a9680338205b8c43cfce" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>TraderLlama</name></member>
+      <member refid="classendstone_1_1ActorType_1aa65ed0151958972aa28182bfdc215fc2" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>TripodCamera</name></member>
+      <member refid="classendstone_1_1ActorType_1aa106aa513d4aa58f040b7ced2400bb4c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Tropicalfish</name></member>
+      <member refid="classendstone_1_1ActorType_1a8bc8707afaa862d710946c24b0fd6fef" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Turtle</name></member>
+      <member refid="classendstone_1_1ActorType_1a4778ca2c2807ef95345640c201ac9ef1" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Vex</name></member>
+      <member refid="classendstone_1_1ActorType_1adbc221c22c97e7b8eefd33be3dc31782" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Villager</name></member>
+      <member refid="classendstone_1_1ActorType_1ab2e5676d7c51d6e9dc29ff6e0a051e1e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>VillagerV2</name></member>
+      <member refid="classendstone_1_1ActorType_1a422e3cc7e6551255f5a7586fe5080952" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Vindicator</name></member>
+      <member refid="classendstone_1_1ActorType_1aff9e38d4319834508d2f43c456c273b1" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>WanderingTrader</name></member>
+      <member refid="classendstone_1_1ActorType_1a2c8983f35be800c5abbeeb4c7e7d8652" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Warden</name></member>
+      <member refid="classendstone_1_1ActorType_1a327128495d621899abbf133aa5e5dd98" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>WindChargeProjectile</name></member>
+      <member refid="classendstone_1_1ActorType_1a7b51a5f54d69601a07327fc9c0b25685" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Witch</name></member>
+      <member refid="classendstone_1_1ActorType_1a23671ad3fa21cc3881e8d88adc6cbe3e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Wither</name></member>
+      <member refid="classendstone_1_1ActorType_1a72a45b787887d2f95e3774ae26be99db" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>WitherSkeleton</name></member>
+      <member refid="classendstone_1_1ActorType_1a63969fc49d34410cdf2c78eac4c57f61" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>WitherSkull</name></member>
+      <member refid="classendstone_1_1ActorType_1a9bdcd0568f745640782a42031d0466fd" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>WitherSkullDangerous</name></member>
+      <member refid="classendstone_1_1ActorType_1ac365a1ccb49dd6d10ee4c6f4c2ae2d9a" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Wolf</name></member>
+      <member refid="classendstone_1_1ActorType_1a4fc1bba100b31458318b1ff4fb25b6d3" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>XpBottle</name></member>
+      <member refid="classendstone_1_1ActorType_1a5699a9e8a951d8870c0af32f728a4e13" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>XpOrb</name></member>
+      <member refid="classendstone_1_1ActorType_1a7a5ae29a3fc42d5a673f8ab290b24b3d" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Zoglin</name></member>
+      <member refid="classendstone_1_1ActorType_1ad290db3473a356bd2e15f36cd4d8151c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Zombie</name></member>
+      <member refid="classendstone_1_1ActorType_1a0f22beabb50ba68fdbe6f0ceae29039e" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ZombieHorse</name></member>
+      <member refid="classendstone_1_1ActorType_1ad39c1beab9fa87e73a12481e993f68f8" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ZombieNautilus</name></member>
+      <member refid="classendstone_1_1ActorType_1afcca25a686810df27f1b292b990f421c" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ZombiePigman</name></member>
+      <member refid="classendstone_1_1ActorType_1a88ca47cdd2e7ffbfff3852a45b885481" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ZombieVillager</name></member>
+      <member refid="classendstone_1_1ActorType_1a4c674fdb42b55c7fc94341cc4fb229dd" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>ZombieVillagerV2</name></member>
+      <member refid="classendstone_1_1Registry_1_1Type_1a2262020b59996fe1363c1e1058711944" prot="public" virt="virtual"><scope>endstone::ActorType</scope><name>~Type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
