@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed the server crashing when a plugin looks up a block type that does not exist.
 - Fixed the close callbacks of a player's open forms never running when the player quit.
 - Fixed `PlayerTeleportEvent` and `ActorTeleportEvent` ignoring the dimension of `to_location`, so a listener can now send a player or actor to another dimension.
 - Fixed an event kept by a plugin past its handler reading freed memory.
