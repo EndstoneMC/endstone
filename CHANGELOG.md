@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `ByteArrayTag` storing the wrong bytes when built from a stepped or reversed `memoryview` through `buffer` (#634).
 - Fixed console lines being lost when more than 15 arrived at once (#629).
 - Fixed the server crashing when a plugin looks up an unknown block type, such as with `BlockType.get`.
+- Fixed `CommandSenderWrapper` missing messages and errors from Python plugin commands (#626).
 
 ## [0.11.18] - 2026-12-16
 
