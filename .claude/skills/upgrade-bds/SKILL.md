@@ -78,7 +78,7 @@ Work in the "In IDA" section of each reference below.
 ## 7. Prune, commit, release and merge forward
 
 1. Delete the entries with no consumer left (`rules/symbols.md` "Adding and deleting entries").
-2. Add the `### Added` line (`rules/changelog.md`). When the user asks, commit the bump and land it on `vX.Y` as `rules/git.md` says.
+2. Draft the `### Added` line for the `docs(changelog):` commit after the bump merges (`rules/changelog.md`). When the user asks, commit the bump and land it on `vX.Y` as `rules/git.md` says.
 3. Ask the user to release the port with `/release` once every gate in `release` "Steps" passes, the bedrock-server-data metadata check included.
 4. After the release, merge `vX.Y` forward into `develop` as `rules/git.md` says, and settle the configs and symbol tables as `rules/symbols.md` "Regenerating the symbol tables" and "Adding and deleting entries" say. Re-cut the entries only `develop` has with `signatures`: a pattern cut on the older build can resolve to the wrong function with no warning.
 
@@ -115,5 +115,5 @@ Work in the "With the headers" section of each reference; the headers arrive wit
 
 - One row per symbol config entry: name, address per platform, kept, re-cut or unfound, and the evidence, citing mangled names and addresses only (CLAUDE.md).
 - One row per `src/bedrock` edit with its source: header path, PDB record or binary address.
-- For an ABI-free bump, the expected changed files: `CHANGELOG.md`, `README.md`, `endstone/__init__.pyi`, both configs, `shared_constants.h` and both symbol tables.
+- For an ABI-free bump, the expected changed files: `README.md`, `endstone/__init__.pyi`, both configs, `shared_constants.h` and both symbol tables.
 - What remains unverified, deviations from this order, and each recipe or knowledge file changed.

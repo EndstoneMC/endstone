@@ -59,6 +59,10 @@ struct polymorphic_type_hook<endstone::CommandSender> {
         if (!src) {
             return src;
         }
+        if (detail::same_type(typeid(*src), typeid(endstone::CommandSenderWrapper))) {
+            type = &typeid(endstone::CommandSenderWrapper);
+            return static_cast<const endstone::CommandSenderWrapper *>(src);
+        }
         if (const auto *actor = src->asActor()) {
             return polymorphic_type_hook<endstone::Actor>::get(actor, type);
         }
