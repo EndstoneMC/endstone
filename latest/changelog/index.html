@@ -6009,7 +6009,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Fixed the server crashing when a plugin looks up a block type that does not exist.</li>
+<li>Fixed <code>ByteArrayTag</code> storing the wrong bytes when built from a stepped or reversed <code>memoryview</code> through <code>buffer</code> (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/634" title="GitHub Issue: squidfunk/mkdocs-material #634">#634</a>).</li>
+<li>Fixed console lines being lost when more than 15 arrived at once (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/629" title="GitHub Issue: squidfunk/mkdocs-material #629">#629</a>).</li>
+<li>Fixed the server crashing when a plugin looks up an unknown block type, such as with <code>BlockType.get</code>.</li>
 <li>Fixed the close callbacks of a player's open forms never running when the player quit.</li>
 <li>Fixed <code>PlayerTeleportEvent</code> and <code>ActorTeleportEvent</code> ignoring the dimension of <code>to_location</code>, so a listener can now send a player or actor to another dimension.</li>
 <li>Fixed an event kept by a plugin past its handler reading freed memory.</li>
