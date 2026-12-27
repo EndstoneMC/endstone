@@ -78,7 +78,9 @@ void init_level(py::module_ &m, py::class_<Level, py::smart_holder> &level,
              "Drops an item at the specified Location")
         .def("spawn_actor", &Dimension::spawnActor, py::arg("location"), py::arg("type"),
              "Creates an actor at the given Location")
-        .def_property_readonly("actors", &Dimension::getActors, "Get a list of all actors in this dimension");
+        .def_property_readonly("actors", &Dimension::getActors, "Get a list of all actors in this dimension")
+        .def_property_readonly("mobs", &Dimension::getMobs, "Get a list of all mobs in this dimension")
+        .def_property_readonly("players", &Dimension::getPlayers, "Get a list of all players in this dimension");
 
     level.def_property_readonly("name", &Level::getName, "Gets the unique name of this level")
         .def_property_readonly("actors", &Level::getActors, "Get a list of all actors in this level")

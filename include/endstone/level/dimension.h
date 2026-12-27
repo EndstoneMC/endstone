@@ -30,6 +30,9 @@
 
 namespace endstone {
 
+class Mob;
+class Player;
+
 using DimensionId = Identifier<class Dimension>;
 
 /**
@@ -172,6 +175,20 @@ public:
      * @return A List of all actors currently residing in this dimension
      */
     [[nodiscard]] virtual std::vector<NotNull<Actor>> getActors() const = 0;
+
+    /**
+     * Get a list of all mobs in this dimension.
+     *
+     * @return A list of all mobs currently residing in this dimension
+     */
+    [[nodiscard]] virtual std::vector<NotNull<Mob>> getMobs() const = 0;
+
+    /**
+     * Get a list of all players in this dimension.
+     *
+     * @return A list of all players currently residing in this dimension
+     */
+    [[nodiscard]] virtual std::vector<NotNull<Player>> getPlayers() const = 0;
 };
 
 inline NotNull<Block> Location::getBlock() const
