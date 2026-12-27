@@ -18,6 +18,7 @@
 
 #include "bedrock/entity/components/shareable_component.h"
 #include "bedrock/world/actor/actor.h"
+#include "endstone/actor/mob.h"
 #include "endstone/core/actor/actor.h"
 #include "endstone/core/actor/item.h"
 #include "endstone/core/actor/mob.h"
@@ -40,9 +41,9 @@ using endstone::core::EndstoneEventFactory;
 namespace {
 bool handleEvent(const ActorDiedEvent &event)
 {
-    if (const auto *mob = event.entity.tryUnwrap<::Mob>(); mob && !mob->isPlayer()) {
+    if (const auto *mob = event.entity.tryUnwrap<::Mob>(); mob) {
         EndstoneEventFactory::call<endstone::ActorDeathEvent>(
-            mob->getEndstoneActor<endstone::core::EndstoneMob>(),
+            mob->getEndstoneActor<endstone::Mob>(),
             std::make_shared<endstone::core::EndstoneDamageSource>(*event.source));
     }
     return true;
