@@ -32,7 +32,8 @@
 - `develop` is the integration branch for the next minor. `vX.Y` is the maintenance branch of released minor X.Y and merges forward into `develop`.
 - Name topic branches `feat/<x>`, `fix/<x>` or `refactor/<x>`.
 - Add new commits to a pushed branch; rewriting pushed history breaks every clone and back-port built on it.
-- Land a fix on `develop` first, then back-port it with `git cherry-pick -x`, so its body ends `(cherry picked from commit <hash>)`.
+- Land a fix for a bug the released `vX.Y` also has on `vX.Y`, unless it needs new API or an ABI change; it reaches `develop` when `vX.Y` merges forward. Land a fix for code only `develop` has on `develop`.
+- When a fix has landed on `develop` and `vX.Y` needs it too, back-port it with `git cherry-pick -x`, so its body ends `(cherry picked from commit <hash>)`.
 - Land a BDS bump on the released `vX.Y` it ships on: squash-merge `feat/<NN.NN>-support` into it for a new line, and commit a hotfix directly. The bump's later symbol and header work lands on that `vX.Y` too.
 - Back-port only a fix with a visible effect on the release branch. Check first that the commits it builds on exist there, and leave it on `develop` when the port needs an ABI change or a different mechanism.
 - After each release from `vX.Y`, a bump's release included, merge `vX.Y` forward with git's default subject, `Merge branch 'vX.Y' into develop`, then commit `docs(changelog): drop entries already shipped in X.Y`. `rules/symbols.md` gives that merge's symbol-config step.
@@ -47,4 +48,4 @@
 
 - Keep a pull request to the scope its title names. A behaviour change to an existing event is its own PR with its own justification: `feat(event): add XEvent` touches only the new event, leaving `BlockFace`, `Player`'s virtuals and when existing events fire as they are.
 - Reorder, reformat and rename in PRs of their own. A feature PR inserts into shared registration lists and leaves every existing entry in place: a moved entry conflicts with every parallel branch, and swapped event declarations break `import endstone`.
-- A PR merges alone, in any order, against `develop`, and carries only its own work. Put shared groundwork in a prerequisite PR, or in a declared stack with the correct `base` set on GitHub.
+- A PR merges alone, in any order, against its target, `vX.Y` or `develop`, and carries only its own work. Put shared groundwork in a prerequisite PR, or in a declared stack with the correct `base` set on GitHub.
