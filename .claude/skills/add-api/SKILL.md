@@ -40,5 +40,5 @@ Work from the source of truth to the exposure, adding only the layers the featur
 15. Invoke `test`: it runs clang-format and ruff, then asks the user to run the build, the unit tests, the stub check (`rules/python.md` "Stubs") and the live server on Windows and Linux now or defer them.
 16. Run `git diff v<last release>..HEAD -- include/endstone`, and add tests for any new API the diff shows untested.
 17. Read every diff of the change yourself before it counts as done.
-18. Add the CHANGELOG line under `### Added` (`rules/changelog.md`). Commit only when the user asked.
+18. Draft the CHANGELOG line under `### Added` for the batch's `docs(changelog):` commit, and leave `CHANGELOG.md` out of the pull request (`rules/changelog.md`). Commit only when the user asked.
 19. Report the `test` result on Windows and Linux, the open failures and the commit range, or that the user deferred `test` and what therefore stays unproven.
