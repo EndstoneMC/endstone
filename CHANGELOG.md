@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `Player.close_form()` now runs the close callbacks of the forms it closes.
+
 ### Fixed
 
 - Fixed `ByteArrayTag` storing the wrong bytes when built from a stepped or reversed `memoryview` through `buffer` (#634).
 - Fixed console lines being lost when more than 15 arrived at once (#629).
+- Fixed the server crashing when a plugin looks up an unknown block type, such as with `BlockType.get`.
 - Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
 
 ## [0.11.18] - 2026-12-16
