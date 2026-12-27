@@ -32,6 +32,8 @@ def test_known_key_resolves_to_the_vanilla_entry(server, registry_type, key, exp
         (Enchantment, "minecraft:not_an_enchantment"),
         (ItemType, "not_an_item"),
         (ItemType, "minecraft:not_an_item"),
+        (BlockType, "not_a_block"),
+        (BlockType, "minecraft:not_a_block"),
     ],
 )
 def test_unknown_key_is_missing(server, registry_type, key):
