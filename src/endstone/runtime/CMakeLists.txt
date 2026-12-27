@@ -43,6 +43,7 @@ add_library(endstone_runtime SHARED
         bedrock_hooks/packet.cpp
         bedrock_hooks/piston_block_actor.cpp
         bedrock_hooks/player.cpp
+        bedrock_hooks/player_dimension_transferer.cpp
         bedrock_hooks/projectile_component.cpp
         bedrock_hooks/resource_pack_repository.cpp
         bedrock_hooks/say_command.cpp

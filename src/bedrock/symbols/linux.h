@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 88> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -126,6 +126,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbol
     {"_ZN6Player17completeUsingItemEv", 202566320},
     {"_ZN6Player4dropERK9ItemStackb", 202681440},
     {"_ZN6Player4takeER5Actorii", 202631664},
+    // PlayerDimensionTransferer
+    {"_ZN25PlayerDimensionTransferer16doRespawnIfReadyER6PlayerR22ChangeDimensionRequestP19AddLimboActorHelper", 212903280},
     // PlayerLocationSender
     {"_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE", 212918704},
     // ProjectileComponent

@@ -1066,6 +1066,21 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZN25PlayerDimensionTransferer16doRespawnIfReadyER6PlayerR22ChangeDimensionRequestP19AddLimboActorHelper"
+relative = false
+extra = 0
+# 1. find bytes "33 20 70 6C 61 79 65 72 20 63 68 61 6E 67 65 44 69 6D 65 6E 73 69 6F 6E 00" = "3 player
+#    changeDimension\0" (one .rodata copy, one xref); its lea at 0xcb09094 on 1.26.71 is inside the FDE at 0xcb09070,
+#    PlayerDimensionTransferer::playerPrepareRegion
+# 2. that function's one .rela.dyn reference is at 0xfcc1ab0, slot 12 of PlayerDimensionTransferer's vtable
+# 3. doRespawnIfReady is slot 19, seven slots on (0xfcc1ae8 -> 0xcb0a570 on 1.26.71); it has no direct callers
+# 4. identity: the same steps on 1.26.70 reach slot 19 of `_ZTV25PlayerDimensionTransferer` (0xfc97cc0), whose
+#    .symtab symbol `_ZN25PlayerDimensionTransferer16doRespawnIfReadyER6PlayerR22ChangeDimensionRequestP19AddLimboActorHelper`
+#    is at 0xcae1830 (st_size 0xb12); the 1.26.71 body has the same size and instruction sequence
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 CD 48 89 D3 49 89 F6 49 89 FF"
+
+[[signatures]]
 name = "_ZN19ProjectileComponent18initFromDefinitionER5Actor"
 relative = false
 extra = 0

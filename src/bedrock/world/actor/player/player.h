@@ -181,7 +181,7 @@ public:
 
     [[nodiscard]] GameType getPlayerGameType() const;
     [[nodiscard]] PlayerPermissionLevel getPlayerPermissionLevel() const;
-    [[nodiscard]] bool isRespawningFromTheEnd() const { return respawning_from_the_end_; }
+    [[nodiscard]] bool isRespawnReady() const { return respawn_ready_; }
 
     // Abilities
     [[nodiscard]] LayeredAbilities &getAbilities();

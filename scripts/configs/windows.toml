@@ -1046,6 +1046,21 @@ extra = 0
 pattern = "55 41 57 41 56 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 80 B9 ? ? ? ? ? 0F 85 ? ? ? ? 48 89 CE 48 8B 51"
 
 [[signatures]]
+name = "?doRespawnIfReady@PlayerDimensionTransferer@@UEAA_NAEAVPlayer@@AEAVChangeDimensionRequest@@PEAUAddLimboActorHelper@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "33 20 70 6C 61 79 65 72 20 63 68 61 6E 67 65 44 69 6D 65 6E 73 69 6F 6E 00" = "3 player
+#    changeDimension\0" (one .rdata copy, one xref); its lea at RVA 0x2fca95e on 1.26.71 is inside the .pdata function
+#    at RVA 0x2fca910, PlayerDimensionTransferer::playerPrepareRegion
+# 2. that function's one .rdata qword reference is at RVA 0xb978a98, slot 11 of PlayerDimensionTransferer's vftable
+# 3. doRespawnIfReady is slot 18, seven slots on (RVA 0x2fcbe70 on 1.26.71)
+# 4. identity: the same steps on 1.26.70 reach slot 18 of `??_7PlayerDimensionTransferer@@6B@` (RVA 0xb94fa40); the
+#    1.26.70 PDB has no public for it, and its function symbol `PlayerDimensionTransferer::doRespawnIfReady` is at RVA
+#    0x2fa6e80; the 1.26.71 body has the same size and instruction sequence
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4D 89 CE 4D 89 C5 48 89 D7"
+
+[[signatures]]
 name = "?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z"
 relative = false
 extra = 0

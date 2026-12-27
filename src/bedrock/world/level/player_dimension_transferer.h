@@ -14,6 +14,9 @@
 
 #pragma once
 
+#include <chrono>
+
+#include "bedrock/bedrock.h"
 #include "bedrock/core/utility/pub_sub/connector.h"
 #include "bedrock/forward.h"
 #include "bedrock/network/network_identifier.h"
@@ -51,4 +54,11 @@ public:
     virtual void playerSwitchDimension(Player &, ChangeDimensionRequest &, AddLimboActorHelper *) = 0;
     virtual bool doRespawnIfReady(Player &, ChangeDimensionRequest &, AddLimboActorHelper *) = 0;
     virtual void setPacketSender(PacketSender &) = 0;
+};
+
+class PlayerDimensionTransferer : public IPlayerDimensionTransferer {
+public:
+    ~PlayerDimensionTransferer() override;
+    ENDSTONE_HOOK bool doRespawnIfReady(Player &, ChangeDimensionRequest &, AddLimboActorHelper *) override;
+    // ...
 };
