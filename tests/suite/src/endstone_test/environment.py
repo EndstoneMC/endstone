@@ -189,6 +189,11 @@ class Environment:
         try:
             run_command(f"kill @e[type=!player,{volume}]")
             await self.until(lambda: not run_command(f"testfor @e[type=!player,type=!item,type=!xp_orb,{volume}]"))
+            await self.until(
+                lambda: (
+                    not any(actor.is_dead and actor.type != "minecraft:player" for actor in plugin.server.level.actors)
+                )
+            )
             run_command(f"kill @e[type=item,{volume}]")
             run_command(f"kill @e[type=xp_orb,{volume}]")
         finally:
