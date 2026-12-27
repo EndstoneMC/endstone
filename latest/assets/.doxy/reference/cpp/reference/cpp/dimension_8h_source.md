@@ -40,6 +40,9 @@
 
 namespace endstone {
 
+class Mob;
+class Player;
+
 using DimensionId = Identifier<class Dimension>;
 
 class Dimension {
@@ -84,6 +87,10 @@ public:
     [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, std::string type) = 0;
 
     [[nodiscard]] virtual std::vector<NotNull<Actor>> getActors() const = 0;
+
+    [[nodiscard]] virtual std::vector<NotNull<Mob>> getMobs() const = 0;
+
+    [[nodiscard]] virtual std::vector<NotNull<Player>> getPlayers() const = 0;
 };
 
 inline NotNull<Block> Location::getBlock() const

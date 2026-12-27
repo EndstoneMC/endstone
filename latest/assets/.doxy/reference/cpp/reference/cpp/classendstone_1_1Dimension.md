@@ -74,7 +74,9 @@ _Represents a dimension within a_ [_**Level**_](classendstone_1_1Level.md) _._
 | virtual DimensionId | [**getId**](#function-getid) () const = 0<br>_Gets the identifier of this dimension._  |
 | virtual [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Level**](classendstone_1_1Level.md) &gt; | [**getLevel**](#function-getlevel) () const = 0<br>_Gets the level to which this dimension belongs._  |
 | virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Chunk**](classendstone_1_1Chunk.md) &gt; &gt; | [**getLoadedChunks**](#function-getloadedchunks) () = 0<br>_Gets a list of all loaded Chunks._  |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Mob**](classendstone_1_1Mob.md) &gt; &gt; | [**getMobs**](#function-getmobs) () const = 0<br> |
 | virtual std::string | [**getName**](#function-getname) () const = 0<br>_Gets the name of this dimension._  |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt; &gt; | [**getPlayers**](#function-getplayers) () const = 0<br> |
 | virtual [**Type**](classendstone_1_1Dimension.md#enum-type) | [**getType**](#function-gettype) () const = 0<br>_Gets the type of this dimension._  |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; | [**spawnActor**](#function-spawnactor) ([**Location**](classendstone_1_1Location.md) location, std::string type) = 0<br>_Creates an actor at the given_ [_**Location**_](classendstone_1_1Location.md) _._ |
 | virtual  | [**~Dimension**](#function-dimension) () = default<br> |
@@ -500,6 +502,33 @@ All loaded chunks
 
 
 
+### function getMobs 
+
+```C++
+virtual std::vector< NotNull < Mob > > endstone::Dimension::getMobs () const = 0
+```
+
+
+
+Get a list of all mobs in this dimension.
+
+
+
+
+**Returns:**
+
+A list of all mobs currently residing in this dimension 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function getName 
 
 _Gets the name of this dimension._ 
@@ -514,6 +543,33 @@ virtual std::string endstone::Dimension::getName () const = 0
 **Returns:**
 
 Name of this dimension 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getPlayers 
+
+```C++
+virtual std::vector< NotNull < Player > > endstone::Dimension::getPlayers () const = 0
+```
+
+
+
+Get a list of all players in this dimension.
+
+
+
+
+**Returns:**
+
+A list of all players currently residing in this dimension 
 
 
 

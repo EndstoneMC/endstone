@@ -5960,6 +5960,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>ActorChangeBlockEvent</code>, so a plugin can see and stop an actor changing a block.</li>
 <li>Added <code>PlayerShearActorEvent</code>, triggered when a player shears an actor and cancellable to keep the actor from being sheared.</li>
 <li>Added support for custom Python events: a plugin subclasses <code>Event</code>, adds <code>Cancellable</code> to let listeners cancel it, and calls it through <code>PluginManager.call_event</code>.</li>
+<li>Added <code>Dimension::getMobs()</code> and <code>getPlayers()</code>, <code>Dimension.mobs</code> and <code>Dimension.players</code> in Python, so a plugin can list the mobs and players of a dimension.</li>
 <li>Added <code>Player::sendActionBar</code> and <code>Player.send_action_bar</code>, so a plugin can show a player a message above the hotbar.</li>
 <li>Added <code>Server.is_primary_thread</code>, <code>Logger.log</code>, <code>PluginManager.add_permission</code>, <code>ItemMeta.has_conflicting_enchant</code>, <code>MapCanvas.get_base_pixel_color</code>, <code>MapRenderer.is_contextual</code>, <code>BlockType.AIR</code> and <code>ItemType.AIR</code> to Python.</li>
 <li>Added the handle system: <code>NotNull&lt;T&gt;</code> and <code>Nullable&lt;T&gt;</code> share ownership of any <code>Object</code>, a reference to an <code>Object</code> converts to either implicitly, handles of related types convert to each other and compare, and <code>Nullable::value()</code> returns a <code>NotNull</code>.</li>

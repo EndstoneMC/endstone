@@ -977,7 +977,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/level/dimension.h" line="33" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="33" bodyend="-1"/>
+        <location file="include/endstone/level/dimension.h" line="36" column="1" bodyfile="include/endstone/level/dimension.h" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1afc695d54bf0bd823728c64ccf2584c15" prot="public" static="no">
         <type>std::variant&lt; std::string, <ref refid="classendstone_1_1Translatable" kindref="compound">Translatable</ref> &gt;</type>

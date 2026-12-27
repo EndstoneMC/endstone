@@ -707,6 +707,8 @@
     <member refid="classendstone_1_1Dimension_1abd639df3fb48522170838960359a3ace" kind="function"><name>dropItem</name></member>
     <member refid="classendstone_1_1Dimension_1ae18269e3775abe8fe3db3025f6c90267" kind="function"><name>spawnActor</name></member>
     <member refid="classendstone_1_1Dimension_1ab8476baf719292c340430109fcfdfadc" kind="function"><name>getActors</name></member>
+    <member refid="classendstone_1_1Dimension_1a87c141242d56ca9b87a6a09e596f3dfa" kind="function"><name>getMobs</name></member>
+    <member refid="classendstone_1_1Dimension_1a90d34510ca20ac253a7a0cc3a2c2c17a" kind="function"><name>getPlayers</name></member>
   </compound>
   <compound refid="classendstone_1_1DimensionEvent" kind="class"><name>endstone::DimensionEvent</name>
     <member refid="classendstone_1_1DimensionEvent_1af8cce93484fa6cb254029c15a684cd44" kind="variable"><name>dimension_</name></member>
