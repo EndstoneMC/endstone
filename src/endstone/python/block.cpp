@@ -33,6 +33,7 @@ void init_block(py::module_ &m, py::class_<Block, py::smart_holder> &block)
         .value("SOUTH", BlockFace::South)
         .value("WEST", BlockFace::West)
         .value("EAST", BlockFace::East)
+        .value("SELF", BlockFace::Self)
         .finalize();
 
     // register class handles up front so cross-references render as Python names in the stubs
