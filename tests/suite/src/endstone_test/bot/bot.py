@@ -106,6 +106,16 @@ class Bot:
         return list(self._client.texts)
 
     @property
+    def entities(self):
+        self._raise_error()
+        return set(self._client.entities)
+
+    @property
+    def players(self):
+        self._raise_error()
+        return set(self._client.players)
+
+    @property
     def kicked(self):
         return self._client.disconnect_packet
 

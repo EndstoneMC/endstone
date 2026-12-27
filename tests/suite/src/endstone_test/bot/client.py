@@ -40,6 +40,8 @@ class Client:
         self.sent_deltas = []
         self.block_runtime_ids = {}
         self.texts = []
+        self.entities = set()
+        self.players = set()
         self.disconnect_packet = None
         self.error = None
         self._connection = Connection(host, port)
@@ -272,6 +274,28 @@ class Client:
     async def _on_UpdateSubChunkBlocksPacket(self, packet):
         for block in packet.blocks_changed.standards:
             self.block_runtime_ids[(block.pos.x, block.pos.y, block.pos.z)] = block.runtime_id
+
+    async def _on_AddActorPacket(self, packet):
+        self.entities.add(packet.entity_id)
+
+    async def _on_AddPlayerPacket(self, packet):
+        self.entities.add(packet.abilities_data.target_player)
+
+    async def _on_AddItemActorPacket(self, packet):
+        self.entities.add(packet.id)
+
+    async def _on_AddPaintingPacket(self, packet):
+        self.entities.add(packet.entity_id)
+
+    async def _on_RemoveActorPacket(self, packet):
+        self.entities.discard(packet.entity_id)
+
+    async def _on_PlayerListPacket(self, packet):
+        for entry in packet.entries:
+            if entry.action == bp.PlayerListPacketType.ADD:
+                self.players.add(entry.uuid)
+            else:
+                self.players.discard(entry.uuid)
 
     async def _on_TextPacket(self, packet):
         self.texts.append(packet)

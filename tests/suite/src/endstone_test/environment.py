@@ -88,12 +88,12 @@ class Environment:
                 pytest.fail(f"until timed out after {waited} ticks", pytrace=False)
             waited += 1
 
-    async def join_bot(self):
+    async def join_bot(self, name=BOT_NAME):
         server = plugin.server
         bot = Bot(
             "127.0.0.1",
             server.port,
-            BOT_NAME,
+            name,
             server.protocol_version,
             server.minecraft_version,
             self.world_block_location,
