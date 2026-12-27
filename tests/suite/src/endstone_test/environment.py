@@ -188,11 +188,23 @@ class Environment:
             raise RuntimeError(f"command failed: {command}")
         try:
             run_command(f"kill @e[type=!player,{volume}]")
-            await self.until(lambda: not run_command(f"testfor @e[type=!player,{volume}]"))
+            await self.until(lambda: not run_command(f"testfor @e[type=!player,type=!item,type=!xp_orb,{volume}]"))
             run_command(f"kill @e[type=item,{volume}]")
             run_command(f"kill @e[type=xp_orb,{volume}]")
         finally:
             run_command("gamerule domobloot true")
+
+    async def assert_riding(self, rider_selector, vehicle_selector, is_riding=True):
+        command = f"ride {rider_selector} start_riding {vehicle_selector}"
+        await self.idle(5)
+        for selector in (rider_selector, vehicle_selector):
+            if not run_command(f"testfor {selector}"):
+                raise AssertionError(f"expected {selector} to match an entity")
+        if is_riding:
+            if run_command(command):
+                raise AssertionError(f"expected {rider_selector} riding {vehicle_selector}")
+        else:
+            await self.until(lambda: run_command(command))
 
     def assert_objective_present(self, name, is_present=True):
         probe = "suite_objective_probe"
