@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed console lines being lost when more than 15 arrived at once (#629).
+
 ## [0.11.18] - 2026-12-16
 
 ### Added
