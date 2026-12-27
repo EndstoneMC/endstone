@@ -315,6 +315,7 @@ void init_logger(py::module &m)
 
 void init_registry(py::module_ &m)
 {
+    bind_registry<ActorType>(m, "ActorTypeRegistry");
     bind_registry<BlockType>(m, "BlockTypeRegistry");
     bind_registry<Enchantment>(m, "EnchantmentRegistry");
     bind_registry<ItemType>(m, "ItemTypeRegistry");

@@ -87,26 +87,26 @@ bool isEnabled()
 
 ActivationType activationTypeFor(const ::Actor &entity)
 {
-    if (entity.hasType(ActorType::WaterAnimal)) {
+    if (entity.hasType(::ActorType::WaterAnimal)) {
         return ActivationType::Water;
     }
-    if (entity.isType(ActorType::Villager) || entity.isType(ActorType::VillagerV2)) {
+    if (entity.isType(::ActorType::Villager) || entity.isType(::ActorType::VillagerV2)) {
         return ActivationType::Villager;
     }
-    if (entity.isType(ActorType::Ghast) || entity.isType(ActorType::Phantom)) {
+    if (entity.isType(::ActorType::Ghast) || entity.isType(::ActorType::Phantom)) {
         return ActivationType::FlyingMonster;
     }
-    if (entity.isType(ActorType::Pillager) || entity.isType(ActorType::Vindicator) ||
-        entity.isType(ActorType::EvocationIllager) || entity.isType(ActorType::IllagerBeast) ||
-        entity.isType(ActorType::Witch)) {
+    if (entity.isType(::ActorType::Pillager) || entity.isType(::ActorType::Vindicator) ||
+        entity.isType(::ActorType::EvocationIllager) || entity.isType(::ActorType::IllagerBeast) ||
+        entity.isType(::ActorType::Witch)) {
         return ActivationType::Raider;
     }
-    if (entity.hasType(ActorType::Monster) || entity.isType(ActorType::Hoglin) || entity.isType(ActorType::Piglin) ||
-        entity.isType(ActorType::PiglinBrute)) {
+    if (entity.hasType(::ActorType::Monster) || entity.isType(::ActorType::Hoglin) ||
+        entity.isType(::ActorType::Piglin) || entity.isType(::ActorType::PiglinBrute)) {
         return ActivationType::Monster;
     }
-    if (entity.hasType(ActorType::PathfinderMob) || entity.hasType(ActorType::Ambient) ||
-        entity.isType(ActorType::Bee) || entity.isType(ActorType::Allay)) {
+    if (entity.hasType(::ActorType::PathfinderMob) || entity.hasType(::ActorType::Ambient) ||
+        entity.isType(::ActorType::Bee) || entity.isType(::ActorType::Allay)) {
         return ActivationType::Animal;
     }
     return ActivationType::Misc;
@@ -152,12 +152,12 @@ bool initializeEntityActivationState(const ::Actor &entity, ActivationType type)
            (type == ActivationType::Villager && c.villager_activation_range <= 0) ||
            (type == ActivationType::Water && c.water_activation_range <= 0) ||
            (type == ActivationType::FlyingMonster && c.flying_monster_activation_range <= 0) ||
-           entity.hasType(ActorType::Player) || entity.hasType(ActorType::EyeOfEnder) ||
-           entity.hasType(ActorType::Projectile) || entity.hasType(ActorType::Dragon) ||
-           entity.hasType(ActorType::WitherBoss) || entity.hasType(ActorType::LightningBolt) ||
-           entity.hasType(ActorType::PrimedTnt) || entity.hasType(ActorType::FallingBlock) ||
-           entity.hasType(ActorType::Minecart) || entity.hasType(ActorType::BoatRideable) ||
-           entity.hasType(ActorType::EnderCrystal) || entity.hasType(ActorType::FireworksRocket);
+           entity.hasType(::ActorType::Player) || entity.hasType(::ActorType::EyeOfEnder) ||
+           entity.hasType(::ActorType::Projectile) || entity.hasType(::ActorType::Dragon) ||
+           entity.hasType(::ActorType::WitherBoss) || entity.hasType(::ActorType::LightningBolt) ||
+           entity.hasType(::ActorType::PrimedTnt) || entity.hasType(::ActorType::FallingBlock) ||
+           entity.hasType(::ActorType::Minecart) || entity.hasType(::ActorType::BoatRideable) ||
+           entity.hasType(::ActorType::EnderCrystal) || entity.hasType(::ActorType::FireworksRocket);
 }
 
 ActivationRangeComponent &activationState(::Actor &entity)
@@ -267,21 +267,21 @@ int checkEntityImmunities(const ::Actor &entity, const ActivationRangeComponent 
     if (entity.isJumping() || (hurt_time && hurt_time->value > 0) || hasActiveEffects(entity)) {
         return 1;
     }
-    if (entity.hasType(ActorType::Mob) && entity.getTargetId().isValid()) {
+    if (entity.hasType(::ActorType::Mob) && entity.getTargetId().isValid()) {
         return 20;
     }
-    if (entity.isType(ActorType::Bee) && entity.getStatusFlag(ActorFlags::ANGRY)) {
+    if (entity.isType(::ActorType::Bee) && entity.getStatusFlag(ActorFlags::ANGRY)) {
         return 20;
     }
-    if (entity.hasType(ActorType::Animal)) {
+    if (entity.hasType(::ActorType::Animal)) {
         if (entity.getStatusFlag(ActorFlags::BABY) || entity.getStatusFlag(ActorFlags::INLOVE)) {
             return 5;
         }
-        if (entity.isType(ActorType::Sheep) && entity.getStatusFlag(ActorFlags::SHEARED)) {
+        if (entity.isType(::ActorType::Sheep) && entity.getStatusFlag(ActorFlags::SHEARED)) {
             return 1;
         }
     }
-    if (entity.isType(ActorType::Creeper) && entity.getStatusFlag(ActorFlags::IGNITED)) {
+    if (entity.isType(::ActorType::Creeper) && entity.getStatusFlag(ActorFlags::IGNITED)) {
         return 20;
     }
     return -1;
@@ -289,7 +289,7 @@ int checkEntityImmunities(const ::Actor &entity, const ActivationRangeComponent 
 
 bool isLeashedToPlayer(const ::Actor &entity)
 {
-    if (!entity.hasType(ActorType::Mob)) {
+    if (!entity.hasType(::ActorType::Mob)) {
         return false;
     }
     const ActorUniqueID holder{

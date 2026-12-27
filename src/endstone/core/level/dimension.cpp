@@ -113,10 +113,10 @@ NotNull<Item> EndstoneDimension::dropItem(const Location location, const ItemSta
     return actor->getEndstoneActor<EndstoneItem>();
 }
 
-Nullable<Actor> EndstoneDimension::spawnActor(Location location, std::string type)
+Nullable<Actor> EndstoneDimension::spawnActor(Location location, Identifier<ActorType> type)
 {
     auto &actor_factory = level_.getHandle().getActorFactory();
-    const auto id = ActorDefinitionIdentifier(type);
+    const auto id = ActorDefinitionIdentifier(std::string(type));
     auto entity = actor_factory.createSpawnedActor(id, nullptr, {location.getX(), location.getY(), location.getZ()},
                                                    {location.getPitch(), location.getYaw()});
     const auto *actor =

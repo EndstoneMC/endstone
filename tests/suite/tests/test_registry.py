@@ -1,6 +1,7 @@
 import pytest
 
 from endstone import Identifier
+from endstone.actor import ActorType
 from endstone.block import BlockType
 from endstone.enchantments import Enchantment
 from endstone.inventory import ItemStack, ItemType
@@ -13,6 +14,8 @@ from endstone.inventory import ItemStack, ItemType
         (Enchantment, "sharpness", {"id": "minecraft:sharpness", "start_level": 1, "max_level": 5}),
         (ItemType, "minecraft:diamond", {"id": "minecraft:diamond", "max_stack_size": 64, "max_durability": 0}),
         (ItemType, "diamond_sword", {"id": "minecraft:diamond_sword", "max_stack_size": 1, "max_durability": 1561}),
+        (ActorType, "minecraft:pig", {"id": "minecraft:pig", "translation_key": "entity.pig.name"}),
+        (ActorType, "cushion", {"id": "minecraft:cushion"}),
     ],
 )
 def test_known_key_resolves_to_the_vanilla_entry(server, registry_type, key, expected):
@@ -35,6 +38,8 @@ def test_known_key_resolves_to_the_vanilla_entry(server, registry_type, key, exp
         (ItemType, "minecraft:not_an_item"),
         (BlockType, "not_a_block"),
         (BlockType, "minecraft:not_a_block"),
+        (ActorType, "not_an_actor"),
+        (ActorType, "minecraft:not_an_actor"),
     ],
 )
 def test_unknown_key_is_missing(server, registry_type, key):
@@ -53,6 +58,7 @@ def test_unknown_key_is_missing(server, registry_type, key):
         (ItemType, "diamond", "diamond_sword"),
         (BlockType, "stone", "dirt"),
         (Enchantment, "sharpness", "protection"),
+        (ActorType, "pig", "cow"),
     ],
 )
 def test_registry_type_equals_and_hashes_like_its_id(registry_type, short_name, other):
@@ -108,3 +114,12 @@ def test_registry_type_equals_its_identifier_constant():
     assert ItemType.AIR == air
     assert air != Identifier("minecraft:diamond")
     assert BlockType.get("minecraft:air") == BlockType.AIR
+    assert ActorType.get("minecraft:cushion") == ActorType.CUSHION
+
+
+def test_registry_lists_every_actor_type(server, bot):
+    sent = {entry["id"].value for entry in bot.actor_identifiers["idlist"]}
+    listed = {str(actor_type.id) for actor_type in server.get_registry(ActorType)}
+    constants = {str(getattr(ActorType, name)) for name in dir(ActorType) if name.isupper()}
+    assert constants <= listed
+    assert sent == listed

@@ -116,6 +116,10 @@ class Bot:
         return set(self._client.players)
 
     @property
+    def actor_identifiers(self):
+        return self._client.actor_identifiers
+
+    @property
     def kicked(self):
         return self._client.disconnect_packet
 

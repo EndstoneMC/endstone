@@ -54,6 +54,7 @@
 #include "bedrock/world/level/block/block_descriptor.h"
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 #include "bedrock/world/scores/server_scoreboard.h"
+#include "endstone/actor/actor_type.h"
 #include "endstone/color_format.h"
 #include "endstone/command/block_command_sender.h"
 #include "endstone/command/plugin_command.h"
@@ -416,6 +417,7 @@ void EndstoneServer::setLevel(::Level &level)
 
 void EndstoneServer::initRegistries()
 {
+    registries_.insert_or_assign(typeid(ActorType), EndstoneRegistry<ActorType, std::string>::create());
     registries_.insert_or_assign(typeid(BlockType), EndstoneRegistry<BlockType, ::BlockType>::create());
     registries_.insert_or_assign(typeid(Enchantment), EndstoneRegistry<Enchantment, ::Enchant>::create());
     registries_.insert_or_assign(typeid(ItemType), EndstoneRegistry<ItemType, ::Item>::create());

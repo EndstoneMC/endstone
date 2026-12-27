@@ -4,6 +4,7 @@ Classes relating to actors (entities) that can exist in a world, including all p
 
 import typing
 
+from endstone import Identifier
 from endstone.command import CommandSender
 from endstone.inventory import ItemStack
 from endstone.level import Dimension, Level, Location
@@ -11,6 +12,7 @@ from endstone.util import Vector
 
 __all__ = [
     "Actor",
+    "ActorType",
     "Item",
     "Mob",
 ]
@@ -18,7 +20,7 @@ __all__ = [
 class Actor(CommandSender):
     """Represents a base actor in the level."""
     @property
-    def type(self) -> str:
+    def type(self) -> ActorType:
         """Gets the type of the actor."""
 
     @property
@@ -152,6 +154,173 @@ class Mob(Actor):
 
     @max_health.setter
     def max_health(self, arg1: int) -> None: ...
+
+class ActorType:
+    """Represents an actor type."""
+    def __str__(self) -> str: ...
+    def __repr__(self) -> str: ...
+    def __hash__(self) -> int: ...
+    @typing.overload
+    def __eq__(self, arg0: ActorType) -> bool: ...
+    @typing.overload
+    def __eq__(self, arg0: str) -> bool: ...
+    @typing.overload
+    def __eq__(self, arg0: Identifier) -> bool: ...
+    @typing.overload
+    def __ne__(self, arg0: ActorType) -> bool: ...
+    @typing.overload
+    def __ne__(self, arg0: str) -> bool: ...
+    @typing.overload
+    def __ne__(self, arg0: Identifier) -> bool: ...
+
+    ALLAY = "minecraft:allay"
+    ARMADILLO = "minecraft:armadillo"
+    AXOLOTL = "minecraft:axolotl"
+    BAT = "minecraft:bat"
+    BEE = "minecraft:bee"
+    CAMEL = "minecraft:camel"
+    CAMEL_HUSK = "minecraft:camel_husk"
+    CAT = "minecraft:cat"
+    CHICKEN = "minecraft:chicken"
+    COD = "minecraft:cod"
+    COPPER_GOLEM = "minecraft:copper_golem"
+    COW = "minecraft:cow"
+    DOLPHIN = "minecraft:dolphin"
+    DONKEY = "minecraft:donkey"
+    FOX = "minecraft:fox"
+    FROG = "minecraft:frog"
+    GLOW_SQUID = "minecraft:glow_squid"
+    GOAT = "minecraft:goat"
+    HAPPY_GHAST = "minecraft:happy_ghast"
+    HOGLIN = "minecraft:hoglin"
+    HORSE = "minecraft:horse"
+    IRON_GOLEM = "minecraft:iron_golem"
+    LLAMA = "minecraft:llama"
+    MOOSHROOM = "minecraft:mooshroom"
+    MULE = "minecraft:mule"
+    NAUTILUS = "minecraft:nautilus"
+    OCELOT = "minecraft:ocelot"
+    PANDA = "minecraft:panda"
+    PARROT = "minecraft:parrot"
+    PIG = "minecraft:pig"
+    POLAR_BEAR = "minecraft:polar_bear"
+    PUFFERFISH = "minecraft:pufferfish"
+    RABBIT = "minecraft:rabbit"
+    SALMON = "minecraft:salmon"
+    SHEEP = "minecraft:sheep"
+    SKELETON_HORSE = "minecraft:skeleton_horse"
+    SNIFFER = "minecraft:sniffer"
+    SNOW_GOLEM = "minecraft:snow_golem"
+    SQUID = "minecraft:squid"
+    STRIDER = "minecraft:strider"
+    TADPOLE = "minecraft:tadpole"
+    TRADER_LLAMA = "minecraft:trader_llama"
+    TROPICALFISH = "minecraft:tropicalfish"
+    TURTLE = "minecraft:turtle"
+    WANDERING_TRADER = "minecraft:wandering_trader"
+    WOLF = "minecraft:wolf"
+    ZOMBIE_HORSE = "minecraft:zombie_horse"
+    BLAZE = "minecraft:blaze"
+    BOGGED = "minecraft:bogged"
+    BREEZE = "minecraft:breeze"
+    CAVE_SPIDER = "minecraft:cave_spider"
+    CREAKING = "minecraft:creaking"
+    CREEPER = "minecraft:creeper"
+    DROWNED = "minecraft:drowned"
+    ELDER_GUARDIAN = "minecraft:elder_guardian"
+    ELDER_GUARDIAN_GHOST = "minecraft:elder_guardian_ghost"
+    ENDERMAN = "minecraft:enderman"
+    ENDERMITE = "minecraft:endermite"
+    EVOCATION_ILLAGER = "minecraft:evocation_illager"
+    GHAST = "minecraft:ghast"
+    GUARDIAN = "minecraft:guardian"
+    HUSK = "minecraft:husk"
+    MAGMA_CUBE = "minecraft:magma_cube"
+    PARCHED = "minecraft:parched"
+    PHANTOM = "minecraft:phantom"
+    PIGLIN = "minecraft:piglin"
+    PIGLIN_BRUTE = "minecraft:piglin_brute"
+    PILLAGER = "minecraft:pillager"
+    RAVAGER = "minecraft:ravager"
+    SHULKER = "minecraft:shulker"
+    SILVERFISH = "minecraft:silverfish"
+    SKELETON = "minecraft:skeleton"
+    SLIME = "minecraft:slime"
+    SPIDER = "minecraft:spider"
+    STRAY = "minecraft:stray"
+    SULFUR_CUBE = "minecraft:sulfur_cube"
+    VEX = "minecraft:vex"
+    VINDICATOR = "minecraft:vindicator"
+    WARDEN = "minecraft:warden"
+    WITCH = "minecraft:witch"
+    WITHER = "minecraft:wither"
+    WITHER_SKELETON = "minecraft:wither_skeleton"
+    ZOGLIN = "minecraft:zoglin"
+    ZOMBIE = "minecraft:zombie"
+    ZOMBIE_NAUTILUS = "minecraft:zombie_nautilus"
+    ZOMBIE_PIGMAN = "minecraft:zombie_pigman"
+    ZOMBIE_VILLAGER = "minecraft:zombie_villager"
+    ZOMBIE_VILLAGER_V2 = "minecraft:zombie_villager_v2"
+    VILLAGER = "minecraft:villager"
+    VILLAGER_V2 = "minecraft:villager_v2"
+    AGENT = "minecraft:agent"
+    ARMOR_STAND = "minecraft:armor_stand"
+    ENDER_DRAGON = "minecraft:ender_dragon"
+    NPC = "minecraft:npc"
+    PLAYER = "minecraft:player"
+    TRIPOD_CAMERA = "minecraft:tripod_camera"
+    AREA_EFFECT_CLOUD = "minecraft:area_effect_cloud"
+    ARROW = "minecraft:arrow"
+    BALLOON = "minecraft:balloon"
+    BOAT = "minecraft:boat"
+    BREEZE_WIND_CHARGE_PROJECTILE = "minecraft:breeze_wind_charge_projectile"
+    CHEST_BOAT = "minecraft:chest_boat"
+    CHEST_MINECART = "minecraft:chest_minecart"
+    COMMAND_BLOCK_MINECART = "minecraft:command_block_minecart"
+    CUSHION = "minecraft:cushion"
+    DRAGON_FIREBALL = "minecraft:dragon_fireball"
+    EGG = "minecraft:egg"
+    ENDER_CRYSTAL = "minecraft:ender_crystal"
+    ENDER_PEARL = "minecraft:ender_pearl"
+    EVOCATION_FANG = "minecraft:evocation_fang"
+    EYE_OF_ENDER_SIGNAL = "minecraft:eye_of_ender_signal"
+    FALLING_BLOCK = "minecraft:falling_block"
+    FIREBALL = "minecraft:fireball"
+    FIREWORKS_ROCKET = "minecraft:fireworks_rocket"
+    FISHING_HOOK = "minecraft:fishing_hook"
+    HOPPER_MINECART = "minecraft:hopper_minecart"
+    ICE_BOMB = "minecraft:ice_bomb"
+    ITEM = "minecraft:item"
+    LEASH_KNOT = "minecraft:leash_knot"
+    LIGHTNING_BOLT = "minecraft:lightning_bolt"
+    LINGERING_POTION = "minecraft:lingering_potion"
+    LLAMA_SPIT = "minecraft:llama_spit"
+    MINECART = "minecraft:minecart"
+    OMINOUS_ITEM_SPAWNER = "minecraft:ominous_item_spawner"
+    PAINTING = "minecraft:painting"
+    SHULKER_BULLET = "minecraft:shulker_bullet"
+    SMALL_FIREBALL = "minecraft:small_fireball"
+    SNOWBALL = "minecraft:snowball"
+    SPLASH_POTION = "minecraft:splash_potion"
+    THROWN_TRIDENT = "minecraft:thrown_trident"
+    TNT = "minecraft:tnt"
+    TNT_MINECART = "minecraft:tnt_minecart"
+    WIND_CHARGE_PROJECTILE = "minecraft:wind_charge_projectile"
+    WITHER_SKULL = "minecraft:wither_skull"
+    WITHER_SKULL_DANGEROUS = "minecraft:wither_skull_dangerous"
+    XP_BOTTLE = "minecraft:xp_bottle"
+    XP_ORB = "minecraft:xp_orb"
+    @property
+    def id(self) -> Identifier[ActorType]:
+        """Return the identifier of this actor type."""
+
+    @property
+    def translation_key(self) -> str:
+        """Get the translation key, suitable for use in a translation component."""
+
+    @staticmethod
+    def get(name: Identifier[ActorType] | str) -> ActorType | None:
+        """Attempts to get the ActorType with the given name."""
 
 class Item(Actor):
     """Represents a base actor in the level."""

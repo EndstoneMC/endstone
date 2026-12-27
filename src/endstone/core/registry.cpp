@@ -16,10 +16,12 @@
 
 #include <ranges>
 
+#include "bedrock/world/actor/actor_factory.h"
 #include "bedrock/world/item/enchanting/enchant.h"
 #include "bedrock/world/item/item.h"
 #include "bedrock/world/item/registry/item_registry_manager.h"
 #include "bedrock/world/level/block/registry/block_type_registry.h"
+#include "endstone/core/actor/actor_type.h"
 #include "endstone/core/block/block_type.h"
 #include "endstone/core/enchantments/enchantment.h"
 #include "endstone/core/inventory/item_type.h"
@@ -103,6 +105,37 @@ NotNull<Registry<BlockType>> EndstoneRegistry<BlockType, ::BlockType>::create()
         registry->cache_.emplace(id, std::make_shared<EndstoneBlockType>(block_type));
         return true;
     });
+    return registry;
+}
+
+template <>
+std::vector<Identifier<ActorType>> EndstoneRegistry<ActorType, std::string>::identifiers() const
+{
+    std::vector<Identifier<ActorType>> keys;
+    keys.reserve(cache_.size());
+    for (const auto &[key, _] : cache_) {
+        keys.emplace_back(key);
+    }
+    return keys;
+}
+
+template <>
+const std::string *EndstoneRegistry<ActorType, std::string>::getMinecraft(Identifier<ActorType>) const
+{
+    return nullptr;
+}
+
+template <>
+NotNull<Registry<ActorType>> EndstoneRegistry<ActorType, std::string>::create()
+{
+    auto registry = std::make_shared<EndstoneRegistry>(
+        [](const auto &key, auto _) { return std::make_shared<EndstoneActorType>(key); });
+    const auto &server = EndstoneServer::getInstance();
+    const auto &level = server.getEndstoneLevel()->getHandle();
+    for (const auto &name : level.getActorFactory().factory_functions_ | std::views::keys) {
+        const ActorTypeId id = name;
+        registry->cache_.emplace(id, std::make_shared<EndstoneActorType>(id));
+    }
     return registry;
 }
 

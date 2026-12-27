@@ -30,6 +30,7 @@
 
 namespace endstone {
 
+class ActorType;
 class Mob;
 class Player;
 
@@ -167,7 +168,7 @@ public:
      * @param type The actor to spawn
      * @return Resulting Actor of this method, or an empty handle if it could not be spawned
      */
-    [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, std::string type) = 0;
+    [[nodiscard]] virtual Nullable<Actor> spawnActor(Location location, Identifier<ActorType> type) = 0;
 
     /**
      * @brief Get a list of all actors in this dimension

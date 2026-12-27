@@ -14,14 +14,23 @@
 
 #pragma once
 
+#include <memory>
+#include <string>
+#include <unordered_map>
+
+#include <gsl/gsl>
+
 #include "bedrock/core/utility/non_owner_pointer.h"
 #include "bedrock/entity/gamerefs_entity/entity_context.h"
 #include "bedrock/gamerefs/owner_ptr.h"
 #include "bedrock/world/actor/actor.h"
 #include "bedrock/world/actor/actor_definition_identifier.h"
+#include "bedrock/world/actor/actor_registry.h"
 
 class Experiments;
 class Level;
+
+using ActorDataMap = std::unordered_map<std::string, ActorFactoryData>;
 
 class ActorFactory {
 public:
@@ -29,4 +38,11 @@ public:
     virtual ~ActorFactory();
     OwnerPtr<EntityContext> createSpawnedActor(const ActorDefinitionIdentifier &identifier, Actor *spawner,
                                                const Vec3 &position, const Vec2 &rotation);
+
+public:  // Endstone: private -> public
+    gsl::not_null<std::unique_ptr<ActorFactoryArguments>> args_;
+    std::shared_ptr<IEntityInitializer> entity_initializer_;
+    Bedrock::NonOwnerPointer<ActorDefinitionGroup> definitions_;
+    ActorDataMap factory_functions_;
+    // ...
 };

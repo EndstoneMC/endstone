@@ -2,7 +2,7 @@ import enum
 import typing
 
 from endstone import Identifier, Player
-from endstone.actor import Actor, Item, Mob
+from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block
 from endstone.inventory import ItemStack
 from endstone.util import Vector
@@ -107,7 +107,7 @@ class Dimension:
     def drop_item(self, location: Location, item: ItemStack) -> Item:
         """Drops an item at the specified Location"""
 
-    def spawn_actor(self, location: Location, type: str) -> Actor | None:
+    def spawn_actor(self, location: Location, type: Identifier[ActorType] | str) -> Actor | None:
         """Creates an actor at the given Location"""
 
     @property

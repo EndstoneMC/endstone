@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `PlayerRespawnEvent.respawn_reason`, so a plugin can tell a respawn after death from a player returning through the End exit portal, which now calls the event too (#352).
 - Added `ActorPickupItemEvent`, so a plugin can see and stop a mob or a player picking up an item.
 - Added `BlockFace::Self` and `BlockFace.SELF`, the face with no offset that stands for the block itself.
+- Added the `ActorType` registry, so a plugin can look an actor type up by its id, such as `ActorType.CUSHION`, and list every actor type the server has (#366).
 
 ### Changed
 
@@ -49,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `PlayerChatEvent.recipients` is a live set instead of a list copy, and `BroadcastMessageEvent.recipients` is live too, so adding or removing a player changes who receives the message.
 - **BREAKING**: `BlockType.id`, `ItemType.id`, `Enchantment.id`, `AttributeInstance.type` and the constants of `Attribute`, `EffectType`, `Enchantment` and `PotionType` return an `Identifier` instead of a `str`; it compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed.
 - **BREAKING**: `Block`, `BlockState` and `BlockData` return their `BlockType` from `getType()` and `.type` instead of a string; it compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed.
+- **BREAKING**: `Actor::getType()` and `Actor.type` return an `ActorType` instead of a string, which compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed; C++ `Dimension::spawnActor` takes an `Identifier<ActorType>`.
 - **BREAKING**: `Server::dispatchCommand` and `Player::performCommand` (`dispatch_command` and `perform_command` in Python) return whether the sender has a command by that name it may use, instead of whether the command succeeded, and no longer send the unknown-command message; code that relied on the result as success must read the command output instead.
 - **BREAKING**: `ActorDeathEvent` now also fires when a player dies; code that expects no players must check the actor.
 - A player who types a command they lack permission for gets the unknown-command message, and `UnknownCommandEvent` fires for it.
