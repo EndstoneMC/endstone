@@ -431,7 +431,8 @@ enum endstone::BlockFace {
     North,
     South,
     West,
-    East
+    East,
+    Self
 };
 ```
 
