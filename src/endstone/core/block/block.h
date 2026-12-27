@@ -47,7 +47,6 @@ public:
     [[nodiscard]] ::Block &getMinecraftBlock() const;
 
     static NotNull<EndstoneBlock> at(BlockSource &block_source, BlockPos block_pos);
-    static BlockFace toBlockFace(Direction::Type direction);
 
 private:
     [[nodiscard]] BlockSource &getBlockSource() const;

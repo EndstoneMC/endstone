@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "bedrock/common_types.h"
 #include "endstone/block/block_face.h"
 
 namespace endstone::core {
@@ -24,6 +25,7 @@ public:
     static int getOffsetY(BlockFace face);
     static int getOffsetZ(BlockFace face);
     static BlockFace getOpposite(BlockFace face);
+    static BlockFace fromMinecraft(FacingID facing);
 };
 
 }  // namespace endstone::core
