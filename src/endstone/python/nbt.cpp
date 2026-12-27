@@ -136,7 +136,10 @@ static void bind_array_tag(py::module_ &m, const char *name, Args &&...args)
                         throw py::value_error("buffer itemsize must be 1");
                     }
                     storage_type v(static_cast<size_t>(info.size));
-                    std::memcpy(v.data(), info.ptr, v.size());
+                    const auto *data = static_cast<const value_type *>(info.ptr);
+                    for (py::ssize_t i = 0; i < info.size; ++i) {
+                        v[i] = data[i * info.strides[0]];
+                    }
                     return T(std::move(v));
                 }),
                 py::arg("buffer"));
