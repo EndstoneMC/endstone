@@ -31,6 +31,11 @@ class Client:
         self.rot = None
         self.teleported = False
         self.searching_for_spawn = asyncio.Event()
+        self._ability_layers = {}
+        self.riding = False
+        self.sneaking = False
+        self.sprinting = False
+        self.gliding = False
         self.inventory = {}
         self.sent_deltas = []
         self.block_runtime_ids = {}
@@ -46,6 +51,31 @@ class Client:
     @property
     def server_auth_block_breaking(self):
         return self.start_game.movement_settings.server_auth_block_breaking
+
+    @property
+    def flying(self):
+        return self._ability(bp.AbilitiesIndex.FLYING)
+
+    @property
+    def may_fly(self):
+        return self._ability(bp.AbilitiesIndex.MAY_FLY)
+
+    @property
+    def instabuild(self):
+        return self._ability(bp.AbilitiesIndex.INSTABUILD)
+
+    def set_ability(self, layer, index, value):
+        abilities_set, ability_values = self._ability_layers.get(layer, (0, 0))
+        mask = 1 << index
+        ability_values = ability_values | mask if value else ability_values & ~mask
+        self._ability_layers[layer] = (abilities_set | mask, ability_values)
+
+    def _ability(self, index):
+        for layer in sorted(self._ability_layers, reverse=True):
+            abilities_set, ability_values = self._ability_layers[layer]
+            if _bit(abilities_set, index):
+                return _bit(ability_values, index)
+        return False
 
     async def connect(self):
         await self._connection.connect(self.login.create_signer())
@@ -182,6 +212,43 @@ class Client:
         if packet.player_id == self.runtime_id and packet.credits_state == show_credits.CreditsState.START:
             self.queue(show_credits(player_id=self.runtime_id, credits_state=show_credits.CreditsState.FINISHED))
 
+    async def _on_UpdateAbilitiesPacket(self, packet):
+        if packet.data.target_player != self.start_game.entity_id:
+            return
+        self._ability_layers = {
+            layer.serialized_layer: (layer.abilities_set, layer.ability_values) for layer in packet.data.layers
+        }
+
+    async def _on_UpdatePlayerGameTypePacket(self, packet):
+        if packet.target_player != self.start_game.entity_id:
+            return
+        layer = bp.SerializedAbilitiesData.SerializedAbilitiesLayer
+        self._ability_layers.pop(layer.SPECTATOR, None)
+        if packet.player_game_type == bp.GameType.CREATIVE:
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.MAY_FLY, True)
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.INSTABUILD, True)
+        elif packet.player_game_type in (bp.GameType.SURVIVAL, bp.GameType.ADVENTURE):
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.FLYING, False)
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.MAY_FLY, False)
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.INSTABUILD, False)
+        elif packet.player_game_type == bp.GameType.SPECTATOR:
+            self.set_ability(layer.SPECTATOR, bp.AbilitiesIndex.FLYING, True)
+            self.set_ability(layer.SPECTATOR, bp.AbilitiesIndex.MAY_FLY, False)
+            self.set_ability(layer.SPECTATOR, bp.AbilitiesIndex.INSTABUILD, False)
+
+    async def _on_SetActorDataPacket(self, packet):
+        if packet.id != self.runtime_id:
+            return
+        for item in packet.packed_items.data:
+            if item.id == bp.ActorDataIDs.RESERVED_0:
+                self.sneaking = _bit(item.payload.value, bp.ActorFlags.SNEAKING)
+                self.sprinting = _bit(item.payload.value, bp.ActorFlags.SPRINTING)
+                self.gliding = _bit(item.payload.value, bp.ActorFlags.GLIDING)
+
+    async def _on_SetActorLinkPacket(self, packet):
+        if packet.link.b == self.start_game.entity_id:
+            self.riding = packet.link.type != bp.ActorLinkType.NONE
+
     async def _on_CorrectPlayerMovePredictionPacket(self, packet):
         if packet.prediction_type == bp.RewindType.PLAYER:
             x, y, z = packet.pos.x, packet.pos.y, packet.pos.z
@@ -219,3 +286,7 @@ class Client:
     async def _on_DisconnectPacket(self, packet):
         self.disconnect_packet = packet
         await self.close()
+
+
+def _bit(value, index):
+    return (value >> index) & 1 == 1

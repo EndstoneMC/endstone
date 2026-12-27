@@ -12,6 +12,10 @@ MOVE_STEP_BLOCKS = 0.2
 JUMP_RISE_BLOCKS = 0.2
 SENT_DELTAS_KEPT = 200
 NO_MOVEMENT = bp.Vec3(x=0.0, y=0.0, z=0.0)
+JUMP_RISE = bp.Vec3(x=0.0, y=JUMP_RISE_BLOCKS, z=0.0)
+FLY_TRIGGER_TICKS = 7
+GLIDE_TICKS_BEFORE_STOP = 10
+SPRINT_MOVE_THRESHOLD = 0.70710677
 FACE_CENTERS = (
     (0.5, 0.0, 0.5),
     (0.5, 1.0, 0.5),
@@ -31,6 +35,12 @@ class Bot:
         self._block_actions = []
         self._steps = []
         self._selected_slot = 0
+        self._sneak_down = False
+        self._sneak_was_down = False
+        self._sprint_down = False
+        self._was_jumping = False
+        self._fly_trigger_ticks = 0
+        self._glide_ticks = 0
         self._loop = asyncio.new_event_loop()
         self._thread = threading.Thread(target=self._loop.run_forever, name=f"bot-{name}", daemon=True)
         self._thread.start()
@@ -68,6 +78,24 @@ class Bot:
     def selected_slot_index(self, slot):
         self._raise_error()
         self._loop.call_soon_threadsafe(self._select_slot, slot)
+
+    @property
+    def is_sneaking(self):
+        return self._sneak_down
+
+    @is_sneaking.setter
+    def is_sneaking(self, sneaking):
+        self._raise_error()
+        self._loop.call_soon_threadsafe(self._hold_sneak, sneaking)
+
+    @property
+    def is_sprinting(self):
+        return self._sprint_down
+
+    @is_sprinting.setter
+    def is_sprinting(self, sprinting):
+        self._raise_error()
+        self._loop.call_soon_threadsafe(self._hold_sprint, sprinting)
 
     @property
     def held_item(self):
@@ -137,6 +165,22 @@ class Bot:
         self._raise_error()
         self._loop.call_soon_threadsafe(self._jump)
 
+    def fly(self):
+        self._raise_error()
+        self._loop.call_soon_threadsafe(self._fly)
+
+    def stop_flying(self):
+        self._raise_error()
+        self._loop.call_soon_threadsafe(self._stop_flying)
+
+    def glide(self):
+        self._raise_error()
+        self._loop.call_soon_threadsafe(self._glide)
+
+    def stop_gliding(self):
+        self._raise_error()
+        self._loop.call_soon_threadsafe(self._stop_gliding)
+
     def drop_selected_item(self):
         self._raise_error()
         self._loop.call_soon_threadsafe(self._drop_selected_item)
@@ -154,25 +198,116 @@ class Bot:
             return
         yaw = math.degrees(math.atan2(-dx, dz))
         step = bp.Vec3(x=dx / steps, y=0.0, z=dz / steps)
-        forward = [self._client.packets["PlayerAuthInputPacket"].InputData.UP]
-        self._steps.append((forward, step, bp.Vec2(x=0.0, y=1.0), yaw))
+        forward = [self._input_data().UP]
+        self._steps.append((forward, step, bp.Vec2(x=0.0, y=1.0), yaw, False))
         for _ in range(steps - 1):
-            self._steps.append((forward, step, bp.Vec2(x=0.0, y=1.0), None))
+            self._steps.append((forward, step, bp.Vec2(x=0.0, y=1.0), None, False))
 
     def _jump(self):
-        input_data = self._client.packets["PlayerAuthInputPacket"].InputData
-        rise = bp.Vec3(x=0.0, y=JUMP_RISE_BLOCKS, z=0.0)
         fall = bp.Vec3(x=0.0, y=-JUMP_RISE_BLOCKS, z=0.0)
+        self._tap_jump([self._input_data().START_JUMPING], JUMP_RISE, fall)
+
+    def _fly(self):
+        self._tap_jump([self._input_data().START_JUMPING], JUMP_RISE)
+        self._tap_jump()
+
+    def _stop_flying(self):
+        self._tap_jump()
+        self._tap_jump()
+
+    def _glide(self):
+        self._tap_jump(can_glide=True)
+
+    def _stop_gliding(self):
+        self._tap_jump()
+
+    def _tap_jump(self, actions=(), rise=NO_MOVEMENT, fall=NO_MOVEMENT, can_glide=False):
+        input_data = self._input_data()
         pressed = [
             input_data.JUMP_DOWN,
             input_data.JUMPING,
-            input_data.START_JUMPING,
+            input_data.WANT_UP,
             input_data.JUMP_PRESSED_RAW,
             input_data.JUMP_CURRENT_RAW,
         ]
         no_move = bp.Vec2(x=0.0, y=0.0)
-        self._steps.append((pressed, rise, no_move, None))
-        self._steps.append(([input_data.JUMP_RELEASED_RAW], fall, no_move, None))
+        self._steps.append(([*pressed, *actions], rise, no_move, None, can_glide))
+        self._steps.append(([input_data.JUMP_RELEASED_RAW], fall, no_move, None, False))
+
+    def _fly_input(self, pressed):
+        input_data = self._input_data()
+        client = self._client
+        flags = []
+        if pressed and (client.flying or (client.may_fly and not client.riding)):
+            if self._fly_trigger_ticks > 0:
+                flags.append(input_data.STOP_FLYING if client.flying else input_data.START_FLYING)
+                client.set_ability(
+                    bp.SerializedAbilitiesData.SerializedAbilitiesLayer.BASE,
+                    bp.AbilitiesIndex.FLYING,
+                    not client.flying,
+                )
+                self._fly_trigger_ticks = 0
+            else:
+                self._fly_trigger_ticks = FLY_TRIGGER_TICKS
+        if self._fly_trigger_ticks > 0:
+            self._fly_trigger_ticks -= 1
+        return flags
+
+    def _glide_input(self, pressed, can_glide):
+        input_data = self._input_data()
+        client = self._client
+        self._glide_ticks = self._glide_ticks + 1 if client.gliding else 0
+        jump_stop = pressed and not client.instabuild and self._glide_ticks > GLIDE_TICKS_BEFORE_STOP
+        if client.gliding and (client.flying or client.riding or jump_stop):
+            client.gliding = False
+            return [input_data.STOP_GLIDING]
+        if pressed and can_glide and not client.gliding and not client.flying and not client.riding:
+            client.gliding = True
+            return [input_data.START_GLIDING]
+        return []
+
+    def _hold_sneak(self, down):
+        self._sneak_down = down
+
+    def _hold_sprint(self, down):
+        self._sprint_down = down
+
+    def _sneak_input(self):
+        input_data = self._input_data()
+        client = self._client
+        flags = []
+        if self._sneak_down:
+            flags += [input_data.SNEAK_DOWN, input_data.SNEAKING, input_data.WANT_DOWN, input_data.SNEAK_CURRENT_RAW]
+        if self._sneak_down and not self._sneak_was_down:
+            flags.append(input_data.SNEAK_PRESSED_RAW)
+        if self._sneak_was_down and not self._sneak_down:
+            flags.append(input_data.SNEAK_RELEASED_RAW)
+        self._sneak_was_down = self._sneak_down
+        wanted = self._sneak_down and not client.flying
+        if wanted != client.sneaking:
+            flags.append(input_data.START_SNEAKING if wanted else input_data.STOP_SNEAKING)
+            client.sneaking = wanted
+        return flags
+
+    def _sprint_input(self, move):
+        input_data = self._input_data()
+        client = self._client
+        flags = []
+        walking = (
+            move.y > 0 and math.hypot(move.x, move.y) >= SPRINT_MOVE_THRESHOLD and abs(move.x) <= SPRINT_MOVE_THRESHOLD
+        )
+        if self._sprint_down:
+            flags += [input_data.SPRINT_DOWN, input_data.SPRINTING]
+        if self._sprint_down and move.y >= SPRINT_MOVE_THRESHOLD and not client.sprinting:
+            flags.append(input_data.START_SPRINTING)
+            client.sprinting = True
+        if client.sprinting and not walking:
+            flags.append(input_data.STOP_SPRINTING)
+            client.sprinting = False
+        return flags
+
+    def _input_data(self):
+        return self._client.packets["PlayerAuthInputPacket"].InputData
 
     def _held_item(self):
         slot = self._selected_slot
@@ -348,10 +483,18 @@ class Bot:
         input_data = []
         pos_delta = NO_MOVEMENT
         move = bp.Vec2(x=0.0, y=0.0)
+        can_glide = False
         if self._steps:
-            step_input, pos_delta, move, yaw = self._steps.pop(0)
+            step_input, pos_delta, move, yaw, can_glide = self._steps.pop(0)
             input_data.extend(step_input)
             self._advance(pos_delta, yaw)
+        jumping = input_packet.InputData.JUMPING in input_data
+        jump_pressed = jumping and not self._was_jumping
+        self._was_jumping = jumping
+        input_data.extend(self._fly_input(jump_pressed))
+        input_data.extend(self._glide_input(jump_pressed, can_glide))
+        input_data.extend(self._sneak_input())
+        input_data.extend(self._sprint_input(move))
         actions = self._block_actions.pop(0) if self._block_actions else None
         if self._client.teleported:
             input_data.append(input_packet.InputData.HANDLED_TELEPORT)
