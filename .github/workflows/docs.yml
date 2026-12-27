@@ -50,3 +50,8 @@ jobs:
           minor=$(echo "${{ github.ref_name }}" | sed -E 's/^(v[0-9]+\.[0-9]+).*/\1/')
           mike deploy --push --update-aliases "$minor" stable
           mike set-default --push stable
+      - name: Rebuild endstone.dev
+        if: github.repository == 'EndstoneMC/endstone'
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error -X POST "$CLOUDFLARE_DEPLOY_HOOK"
