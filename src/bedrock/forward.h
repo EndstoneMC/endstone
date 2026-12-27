@@ -28,7 +28,6 @@ template <class T>
 class NotNull;
 
 namespace core {
-class EndstoneActor;
 class EndstoneLevel;
 class EndstonePacketHandler;
 class EndstonePlayer;

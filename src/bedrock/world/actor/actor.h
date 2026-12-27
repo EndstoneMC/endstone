@@ -493,7 +493,7 @@ private:
 
     // Endstone begins
 public:
-    template <typename T = endstone::core::EndstoneActor>
+    template <typename T = endstone::Actor>
     [[nodiscard]] endstone::NotNull<T> getEndstoneActor() const
     {
         return std::static_pointer_cast<T>(getEndstoneActor0());

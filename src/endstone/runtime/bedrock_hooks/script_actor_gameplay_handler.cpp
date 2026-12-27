@@ -18,10 +18,10 @@
 
 #include "bedrock/entity/components/shareable_component.h"
 #include "bedrock/world/actor/actor.h"
+#include "bedrock/world/actor/mob.h"
 #include "endstone/actor/mob.h"
 #include "endstone/core/actor/actor.h"
 #include "endstone/core/actor/item.h"
-#include "endstone/core/actor/mob.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
@@ -72,9 +72,9 @@ bool handleEvent(const ActorRemovedEvent &event)
 bool handleEvent(::ActorBeforeHurtEvent &event)
 {
     const auto &source = event.source;
-    const auto mob = event.entity.getEndstoneActor<endstone::core::EndstoneMob>();
     auto e = EndstoneEventFactory::call<endstone::ActorDamageEvent>(
-        mob, std::make_shared<endstone::core::EndstoneDamageSource>(source), event.damage);
+        event.entity.getEndstoneActor<endstone::Mob>(), std::make_shared<endstone::core::EndstoneDamageSource>(source),
+        event.damage);
     if (e->isCancelled()) {
         return false;
     }
@@ -125,12 +125,16 @@ bool handleEvent(::ActorBeforeAcquireItemEvent &event)
 {
     if ((event.acquire_method != ItemAcquisitionMethod::PickedUp &&
          event.acquire_method != ItemAcquisitionMethod::Fishing) ||
-        !event.item.hasCategory(ActorCategory::Item)) {
+        !::ItemActor::tryGetFromEntity(event.item.getEntity())) {
         return true;
     }
     if (!endstone::core::EndstoneServer::getInstance()
              .getEndstonePluginManager()
              .isEventRegistered<endstone::ActorPickupItemEvent>()) {
+        return true;
+    }
+    const auto *mob = ::Mob::tryGetFromEntity(event.actor.getEntity());
+    if (!mob) {
         return true;
     }
 
@@ -148,8 +152,8 @@ bool handleEvent(::ActorBeforeAcquireItemEvent &event)
         taken = shareable->getCountToPickUp(event.actor, stack);
     }
     taken = std::clamp(taken, 0, count);
-    const auto mob = event.actor.getEndstoneActor<endstone::core::EndstoneMob>();
-    const auto e = EndstoneEventFactory::call<endstone::ActorPickupItemEvent>(mob, item, count - taken);
+    const auto e = EndstoneEventFactory::call<endstone::ActorPickupItemEvent>(mob->getEndstoneActor<endstone::Mob>(),
+                                                                              item, count - taken);
     return !e->isCancelled();
 }
 }  // namespace

@@ -20,7 +20,6 @@
 #include "bedrock/entity/components/no_action_time_component.h"
 #include "endstone/actor/actor.h"
 #include "endstone/actor/mob.h"
-#include "endstone/core/actor/mob.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/event/actor/actor_damage_event.h"
@@ -36,12 +35,12 @@ void Mob::knockback(Actor *source, float damage, float dx, float dz, const Knock
     const auto after = getPosDelta();
     auto diff = after - before;
 
-    endstone::Nullable<endstone::core::EndstoneActor> source_actor;
+    endstone::Nullable<endstone::Actor> source_actor;
     if (source != nullptr) {
         source_actor = source->getEndstoneActor();
     }
-    auto e = EndstoneEventFactory::call<endstone::ActorKnockbackEvent>(
-        getEndstoneActor<endstone::core::EndstoneMob>(), source_actor, endstone::Vector{diff.x, diff.y, diff.z});
+    auto e = EndstoneEventFactory::call<endstone::ActorKnockbackEvent>(getEndstoneActor<endstone::Mob>(), source_actor,
+                                                                       endstone::Vector{diff.x, diff.y, diff.z});
 
     const auto knockback = e->getKnockback();
     diff = e->isCancelled() ? Vec3::ZERO : Vec3{knockback.getX(), knockback.getY(), knockback.getZ()};
