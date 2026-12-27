@@ -18,7 +18,7 @@ paths:
 - Record a BDS bump as exactly one `### Added` line, `Added support for BDS version X.Y.Z.`, whatever shims the bump deleted.
 - Fold extras that ride along with a fix into that fix's single line.
 - Record a fix only when its bug shipped in a released version and the fix shows on the release branch; a fix for a bug from a BDS bump in the same release, or a back-port for an API only `develop` has, meets neither.
-- Add the entry in the commit that lands the change, and a missed entry in a separate `docs(changelog):` commit.
+- Leave `CHANGELOG.md` out of a pull request: once a batch of pull requests merges, add their entries in one `docs(changelog):` commit on the branch they merged into.
 
 ## Wording
 
