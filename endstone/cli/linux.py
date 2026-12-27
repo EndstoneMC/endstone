@@ -38,6 +38,7 @@ class LinuxBootstrap(Bootstrap):
         # a preloaded allocator, or libc.so.6 for glibc, replaces the bundled one
         if not any("malloc" in n or n.startswith("libc.so") for n in names):
             preload.append(str(self._mimalloc_path))
+        preload.append(str(sysconfig.get_config_var("INSTSONAME")))
         preload.append(str(self._endstone_runtime_path))
         env["LD_PRELOAD"] = ":".join(preload)
         env["LD_LIBRARY_PATH"] = str(sysconfig.get_config_var("LIBDIR"))

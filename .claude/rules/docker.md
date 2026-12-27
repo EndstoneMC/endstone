@@ -13,7 +13,7 @@ paths:
 
 ## The two images
 
-- The root `Dockerfile` builds from source; `docker.yml` publishes it nightly as `ghcr.io/endstonemc/endstone:nightly`. `.github/docker/Dockerfile` is the release image, built by `build.yml`'s `docker` job from the cp313 manylinux wheel downloaded into `artifacts/` (pattern `endstone-*-cp313-cp313-manylinux_*x86_64.whl`).
+- The root `Dockerfile` builds from source; `docker.yml` publishes it nightly as `ghcr.io/endstonemc/endstone:nightly`. `.github/docker/Dockerfile` is the release image, built by `build.yml`'s `docker` job from the cp312-abi3 manylinux wheel downloaded into `artifacts/` (pattern `endstone-*-cp312-abi3-manylinux_*x86_64.whl`).
 - Keep the runtime stage of both Dockerfiles identical: base, labels, env, user, scripts, volume, ports, healthcheck, entrypoint and cmd.
 - The root builder stage runs on the manylinux image the Linux wheels build in (`rules/build.md`). It runs `pip wheel` and `scripts/repair_wheel.py`, installs the repaired wheel and runs `pytest tests`; a failing test fails the image build.
 - Use `python:<version>-slim-bookworm` as the runtime base, with the `PYTHON_VERSION` build arg defaulting to `3.13`, and keep the root `Dockerfile`'s `PYTHON_TAG` equal to it in `cpNNN` form. Change the release image's base Python and the wheel glob in `build.yml` together. Build for `linux/amd64` only.
@@ -45,5 +45,5 @@ paths:
 
 ## Checking an image change
 
-- Ask the user whether to build and smoke-test the image now or defer it. Build the source image with `docker build -t endstone:local .` from the repository root; it passes only when the in-build `pytest tests` passes. Build the release image by copying a cp313 manylinux wheel into `artifacts/`, running `docker build -f .github/docker/Dockerfile -t endstone:local-release .`, then deleting `artifacts/`.
+- Ask the user whether to build and smoke-test the image now or defer it. Build the source image with `docker build -t endstone:local .` from the repository root; it passes only when the in-build `pytest tests` passes. Build the release image by copying a cp312-abi3 manylinux wheel into `artifacts/`, running `docker build -f .github/docker/Dockerfile -t endstone:local-release .`, then deleting `artifacts/`.
 - An image works when a container on a named volume (`docker run -d --name endstone-smoke -p 20262:19132/tcp -p 20262:19132/udp -v endstone-smoke:/data endstone:local`) logs `Server started.`, `docker inspect --format '{{.State.Health.Status}}'` reads `healthy`, `docker exec ... id` and `ls -ln /data` show uid and gid 1000, and `docker stop` exits 0 within the grace period. Check a Compose change the same way through `docker compose up -d` and `docker compose down`, then remove the container and volume.

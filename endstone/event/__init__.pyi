@@ -160,7 +160,7 @@ class Cancellable:
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -168,7 +168,7 @@ class Cancellable:
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -195,7 +195,7 @@ class ActorDamageEvent(MobEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -203,7 +203,7 @@ class ActorDamageEvent(MobEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -214,7 +214,7 @@ class ActorDamageEvent(MobEvent, Cancellable):
         """Gets or sets the amount of damage caused by the event"""
 
     @damage.setter
-    def damage(self, arg1: float) -> None: ...
+    def damage(self, arg0: float) -> None: ...
     @property
     def damage_source(self) -> DamageSource:
         """Gets the source of damage."""
@@ -238,7 +238,7 @@ class PlayerDeathEvent(ActorDeathEvent):
         """
 
     @death_message.setter
-    def death_message(self, arg1: str | Translatable | None) -> None: ...
+    def death_message(self, arg0: str | Translatable | None) -> None: ...
 
 class ActorExplodeEvent(ActorEvent, Cancellable):
     """Called when an Actor explodes."""
@@ -249,7 +249,7 @@ class ActorExplodeEvent(ActorEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -257,7 +257,7 @@ class ActorExplodeEvent(ActorEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -286,7 +286,7 @@ class ActorChangeBlockEvent(ActorEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -294,7 +294,7 @@ class ActorChangeBlockEvent(ActorEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -313,7 +313,7 @@ class ActorDismountEvent(ActorEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -321,7 +321,7 @@ class ActorDismountEvent(ActorEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -348,7 +348,7 @@ class ActorKnockbackEvent(MobEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -356,7 +356,7 @@ class ActorKnockbackEvent(MobEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -373,7 +373,7 @@ class ActorKnockbackEvent(MobEvent, Cancellable):
         """Gets or sets the knockback that will be applied to the entity."""
 
     @knockback.setter
-    def knockback(self, arg1: Vector) -> None: ...
+    def knockback(self, arg0: Vector) -> None: ...
 
 class ActorPickupItemEvent(MobEvent, Cancellable):
     """Called when an Actor picks an item up from the ground."""
@@ -384,7 +384,7 @@ class ActorPickupItemEvent(MobEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -392,7 +392,7 @@ class ActorPickupItemEvent(MobEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -418,7 +418,7 @@ class ActorSpawnEvent(ActorEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -426,7 +426,7 @@ class ActorSpawnEvent(ActorEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -443,7 +443,7 @@ class ActorTeleportEvent(ActorEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -451,7 +451,7 @@ class ActorTeleportEvent(ActorEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -462,13 +462,13 @@ class ActorTeleportEvent(ActorEvent, Cancellable):
         """Gets or sets the location that this actor moved from."""
 
     @from_location.setter
-    def from_location(self, arg1: Location) -> None: ...
+    def from_location(self, arg0: Location) -> None: ...
     @property
     def to_location(self) -> Location:
         """Gets or sets the location that this actor moved to."""
 
     @to_location.setter
-    def to_location(self, arg1: Location) -> None: ...
+    def to_location(self, arg0: Location) -> None: ...
 
 class ActorToggleGlideEvent(MobEvent):
     """Called when an Actor's gliding state is toggled with an elytra."""
@@ -497,7 +497,7 @@ class BlockBreakEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -505,7 +505,7 @@ class BlockBreakEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -524,7 +524,7 @@ class BlockExplodeEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -532,7 +532,7 @@ class BlockExplodeEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -553,7 +553,7 @@ class BlockCookEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -561,7 +561,7 @@ class BlockCookEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -576,7 +576,7 @@ class BlockCookEvent(BlockEvent, Cancellable):
         """Gets or sets the resultant ItemStack for this event"""
 
     @result.setter
-    def result(self, arg1: ItemStack) -> None: ...
+    def result(self, arg0: ItemStack) -> None: ...
 
 class BlockGrowEvent(BlockEvent, Cancellable):
     """
@@ -590,7 +590,7 @@ class BlockGrowEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -598,7 +598,7 @@ class BlockGrowEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -620,7 +620,7 @@ class BlockFormEvent(BlockGrowEvent):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -628,7 +628,7 @@ class BlockFormEvent(BlockGrowEvent):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -646,7 +646,7 @@ class BlockFromToEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -654,7 +654,7 @@ class BlockFromToEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -673,7 +673,7 @@ class BlockPistonEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -681,7 +681,7 @@ class BlockPistonEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -700,7 +700,7 @@ class BlockPistonExtendEvent(BlockPistonEvent):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -708,7 +708,7 @@ class BlockPistonExtendEvent(BlockPistonEvent):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -723,7 +723,7 @@ class BlockPistonRetractEvent(BlockPistonEvent):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -731,7 +731,7 @@ class BlockPistonRetractEvent(BlockPistonEvent):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -746,7 +746,7 @@ class BlockPlaceEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -754,7 +754,7 @@ class BlockPlaceEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -788,7 +788,7 @@ class LeavesDecayEvent(BlockEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -796,7 +796,7 @@ class LeavesDecayEvent(BlockEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -843,7 +843,7 @@ class UnknownCommandEvent(Event):
         """
 
     @message.setter
-    def message(self, arg1: str | Translatable | None) -> None: ...
+    def message(self, arg0: str | Translatable | None) -> None: ...
 
 class PlayerEvent(Event):
     """Represents a player related event"""
@@ -860,7 +860,7 @@ class PlayerBedEnterEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -868,7 +868,7 @@ class PlayerBedEnterEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -893,7 +893,7 @@ class PlayerChatEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -901,7 +901,7 @@ class PlayerChatEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -912,19 +912,19 @@ class PlayerChatEvent(PlayerEvent, Cancellable):
         """Gets or sets the message that the player will send."""
 
     @message.setter
-    def message(self, arg1: str) -> None: ...
+    def message(self, arg0: str) -> None: ...
     @property
     def player(self) -> Player:
         """Gets or sets the player that this message will display as"""
 
     @player.setter
-    def player(self, arg1: Player) -> None: ...
+    def player(self, arg0: Player) -> None: ...
     @property
     def format(self) -> str:
         """Sets the format to use to display this chat message"""
 
     @format.setter
-    def format(self, arg1: str) -> None: ...
+    def format(self, arg0: str) -> None: ...
     @property
     def recipients(self) -> set[Player]:
         """Gets a set of recipients that this chat message will be displayed to"""
@@ -938,7 +938,7 @@ class PlayerCommandEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -946,7 +946,7 @@ class PlayerCommandEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -957,7 +957,7 @@ class PlayerCommandEvent(PlayerEvent, Cancellable):
         """Gets or sets the command that the player will send."""
 
     @command.setter
-    def command(self, arg1: str) -> None: ...
+    def command(self, arg0: str) -> None: ...
 
 class PlayerDimensionChangeEvent(PlayerEvent):
     """Called when a player switches to another dimension."""
@@ -978,7 +978,7 @@ class PlayerDropItemEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -986,7 +986,7 @@ class PlayerDropItemEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1007,7 +1007,7 @@ class PlayerEditBookEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1015,7 +1015,7 @@ class PlayerEditBookEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1041,7 +1041,7 @@ class PlayerEditBookEvent(PlayerEvent, Cancellable):
         """
 
     @new_book_meta.setter
-    def new_book_meta(self, arg1: BookMeta) -> None: ...
+    def new_book_meta(self, arg0: BookMeta) -> None: ...
     @property
     def slot(self) -> int:
         """
@@ -1053,7 +1053,7 @@ class PlayerEditBookEvent(PlayerEvent, Cancellable):
         """Gets or sets whether the book is being signed."""
 
     @is_signing.setter
-    def is_signing(self, arg1: bool) -> None: ...
+    def is_signing(self, arg0: bool) -> None: ...
 
 class PlayerEmoteEvent(PlayerEvent, Cancellable):
     """Called when a player uses and emote"""
@@ -1064,7 +1064,7 @@ class PlayerEmoteEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1072,7 +1072,7 @@ class PlayerEmoteEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1087,7 +1087,7 @@ class PlayerEmoteEvent(PlayerEvent, Cancellable):
         """Gets or sets the muted state for the emote."""
 
     @is_muted.setter
-    def is_muted(self, arg1: bool) -> None: ...
+    def is_muted(self, arg0: bool) -> None: ...
 
 class PlayerExpChangeEvent(PlayerEvent):
     """Called when a player's experience changes naturally."""
@@ -1100,7 +1100,7 @@ class PlayerExpChangeEvent(PlayerEvent):
         """Gets or sets the amount of experience the player will receive."""
 
     @amount.setter
-    def amount(self, arg1: int) -> None: ...
+    def amount(self, arg0: int) -> None: ...
 
 class PlayerGameModeChangeEvent(PlayerEvent, Cancellable):
     """Called when the GameMode of the player is changed."""
@@ -1111,7 +1111,7 @@ class PlayerGameModeChangeEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1119,7 +1119,7 @@ class PlayerGameModeChangeEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1140,7 +1140,7 @@ class PlayerInteractEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1148,7 +1148,7 @@ class PlayerInteractEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1203,7 +1203,7 @@ class PlayerInteractActorEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1211,7 +1211,7 @@ class PlayerInteractActorEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1232,7 +1232,7 @@ class PlayerItemConsumeEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1240,7 +1240,7 @@ class PlayerItemConsumeEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1263,7 +1263,7 @@ class PlayerItemHeldEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1271,7 +1271,7 @@ class PlayerItemHeldEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1292,7 +1292,7 @@ class PlayerJoinEvent(PlayerEvent):
         """Gets or sets the join message to send to all online players."""
 
     @join_message.setter
-    def join_message(self, arg1: str | Translatable | None) -> None: ...
+    def join_message(self, arg0: str | Translatable | None) -> None: ...
 
 class PlayerKickEvent(PlayerEvent, Cancellable):
     """Called when a player gets kicked from the server"""
@@ -1303,7 +1303,7 @@ class PlayerKickEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1311,7 +1311,7 @@ class PlayerKickEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1322,7 +1322,7 @@ class PlayerKickEvent(PlayerEvent, Cancellable):
         """Gets or sets the reason why the player is getting kicked"""
 
     @reason.setter
-    def reason(self, arg1: str) -> None: ...
+    def reason(self, arg0: str) -> None: ...
 
 class PlayerLevelChangeEvent(PlayerEvent):
     """Called when a player's level changes."""
@@ -1343,7 +1343,7 @@ class PlayerLoginEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1351,7 +1351,7 @@ class PlayerLoginEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1362,7 +1362,7 @@ class PlayerLoginEvent(PlayerEvent, Cancellable):
         """Gets or sets kick message to display if event is cancelled"""
 
     @kick_message.setter
-    def kick_message(self, arg1: str) -> None: ...
+    def kick_message(self, arg0: str) -> None: ...
 
 class PlayerMoveEvent(PlayerEvent, Cancellable):
     """Called when a player moves."""
@@ -1373,7 +1373,7 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1381,7 +1381,7 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1397,7 +1397,7 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
         """
 
     @from_location.setter
-    def from_location(self, arg1: Location) -> None: ...
+    def from_location(self, arg0: Location) -> None: ...
     @property
     def to_location(self) -> Location:
         """
@@ -1408,7 +1408,7 @@ class PlayerMoveEvent(PlayerEvent, Cancellable):
         """
 
     @to_location.setter
-    def to_location(self, arg1: Location) -> None: ...
+    def to_location(self, arg0: Location) -> None: ...
 
 class PlayerJumpEvent(PlayerEvent, Cancellable):
     """
@@ -1424,7 +1424,7 @@ class PlayerJumpEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1432,7 +1432,7 @@ class PlayerJumpEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1448,7 +1448,7 @@ class PlayerJumpEvent(PlayerEvent, Cancellable):
         """
 
     @from_location.setter
-    def from_location(self, arg1: Location) -> None: ...
+    def from_location(self, arg0: Location) -> None: ...
     @property
     def to_location(self) -> Location:
         """
@@ -1465,7 +1465,7 @@ class PlayerQuitEvent(PlayerEvent):
         """Gets or sets the quit message to send to all online players."""
 
     @quit_message.setter
-    def quit_message(self, arg1: str | Translatable | None) -> None: ...
+    def quit_message(self, arg0: str | Translatable | None) -> None: ...
 
 class PlayerRespawnEvent(PlayerEvent):
     """Called when a player respawns."""
@@ -1497,7 +1497,7 @@ class PlayerShearActorEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1505,7 +1505,7 @@ class PlayerShearActorEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1532,7 +1532,7 @@ class PlayerSkinChangeEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1540,7 +1540,7 @@ class PlayerSkinChangeEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1557,7 +1557,7 @@ class PlayerSkinChangeEvent(PlayerEvent, Cancellable):
         """
 
     @skin_change_message.setter
-    def skin_change_message(self, arg1: str | Translatable | None) -> None: ...
+    def skin_change_message(self, arg0: str | Translatable | None) -> None: ...
 
 class PlayerTeleportEvent(PlayerMoveEvent):
     """Called when a player is teleported from one location to another."""
@@ -1568,7 +1568,7 @@ class PlayerTeleportEvent(PlayerMoveEvent):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1576,7 +1576,7 @@ class PlayerTeleportEvent(PlayerMoveEvent):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1610,7 +1610,7 @@ class PlayerPortalEvent(PlayerTeleportEvent):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1618,7 +1618,7 @@ class PlayerPortalEvent(PlayerTeleportEvent):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1633,7 +1633,7 @@ class PlayerPickupArrowEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1641,7 +1641,7 @@ class PlayerPickupArrowEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1664,7 +1664,7 @@ class PlayerPickupExperienceEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1672,7 +1672,7 @@ class PlayerPickupExperienceEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1691,7 +1691,7 @@ class PlayerPickupItemEvent(PlayerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1699,7 +1699,7 @@ class PlayerPickupItemEvent(PlayerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1735,7 +1735,7 @@ class BroadcastMessageEvent(ServerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1743,7 +1743,7 @@ class BroadcastMessageEvent(ServerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1754,7 +1754,7 @@ class BroadcastMessageEvent(ServerEvent, Cancellable):
         """Gets or sets the message to broadcast."""
 
     @message.setter
-    def message(self, arg1: str | Translatable) -> None: ...
+    def message(self, arg0: str | Translatable) -> None: ...
     @property
     def recipients(self) -> set[CommandSender]:
         """
@@ -1776,7 +1776,7 @@ class PacketReceiveEvent(ServerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1784,7 +1784,7 @@ class PacketReceiveEvent(ServerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1799,7 +1799,7 @@ class PacketReceiveEvent(ServerEvent, Cancellable):
         """Gets or sets the raw packet data **excluding** the header."""
 
     @payload.setter
-    def payload(self, arg1: bytes) -> None: ...
+    def payload(self, arg0: bytes) -> None: ...
     @property
     def player(self) -> Player | None:
         """
@@ -1826,7 +1826,7 @@ class PacketSendEvent(ServerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1834,7 +1834,7 @@ class PacketSendEvent(ServerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1849,7 +1849,7 @@ class PacketSendEvent(ServerEvent, Cancellable):
         """Gets or sets the raw packet data **excluding** the header."""
 
     @payload.setter
-    def payload(self, arg1: bytes) -> None: ...
+    def payload(self, arg0: bytes) -> None: ...
     @property
     def player(self) -> Player | None:
         """
@@ -1886,7 +1886,7 @@ class ScriptMessageEvent(ServerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1894,7 +1894,7 @@ class ScriptMessageEvent(ServerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1921,7 +1921,7 @@ class ServerCommandEvent(ServerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1929,7 +1929,7 @@ class ServerCommandEvent(ServerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1944,7 +1944,7 @@ class ServerCommandEvent(ServerEvent, Cancellable):
         """Gets or sets the command that the server will execute"""
 
     @command.setter
-    def command(self, arg1: str) -> None: ...
+    def command(self, arg0: str) -> None: ...
 
 class ServerListPingEvent(ServerEvent, Cancellable):
     """Called when a server ping is coming in."""
@@ -1955,7 +1955,7 @@ class ServerListPingEvent(ServerEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -1963,7 +1963,7 @@ class ServerListPingEvent(ServerEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -1978,19 +1978,19 @@ class ServerListPingEvent(ServerEvent, Cancellable):
         """Get or set the unique identifier of the server."""
 
     @server_guid.setter
-    def server_guid(self, arg1: str) -> None: ...
+    def server_guid(self, arg0: str) -> None: ...
     @property
     def local_port(self) -> int:
         """Get or set the local port of the server."""
 
     @local_port.setter
-    def local_port(self, arg1: int) -> None: ...
+    def local_port(self, arg0: int) -> None: ...
     @property
     def motd(self) -> str:
         """Gets or sets the message of the day message."""
 
     @motd.setter
-    def motd(self, arg1: str) -> None: ...
+    def motd(self, arg0: str) -> None: ...
     @property
     def network_protocol_version(self) -> int:
         """Get the network protocol version of this server"""
@@ -2002,31 +2002,31 @@ class ServerListPingEvent(ServerEvent, Cancellable):
         """
 
     @minecraft_version_network.setter
-    def minecraft_version_network(self, arg1: str) -> None: ...
+    def minecraft_version_network(self, arg0: str) -> None: ...
     @property
     def num_players(self) -> int:
         """Gets or sets the number of players online."""
 
     @num_players.setter
-    def num_players(self, arg1: int) -> None: ...
+    def num_players(self, arg0: int) -> None: ...
     @property
     def max_players(self) -> int:
         """Gets or sets the maximum number of players allowed."""
 
     @max_players.setter
-    def max_players(self, arg1: int) -> None: ...
+    def max_players(self, arg0: int) -> None: ...
     @property
     def level_name(self) -> str:
         """Gets or sets the level name."""
 
     @level_name.setter
-    def level_name(self, arg1: str) -> None: ...
+    def level_name(self, arg0: str) -> None: ...
     @property
     def game_mode(self) -> GameMode:
         """Gets or sets the current game mode."""
 
     @game_mode.setter
-    def game_mode(self, arg1: GameMode) -> None: ...
+    def game_mode(self, arg0: GameMode) -> None: ...
 
 class ServerLoadEvent(ServerEvent):
     """Called when either the server startup or reload has completed."""
@@ -2054,7 +2054,7 @@ class ThunderChangeEvent(WeatherEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -2062,7 +2062,7 @@ class ThunderChangeEvent(WeatherEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
@@ -2081,7 +2081,7 @@ class WeatherChangeEvent(WeatherEvent, Cancellable):
         """
 
     @cancelled.setter
-    def cancelled(self, arg1: bool) -> None: ...
+    def cancelled(self, arg0: bool) -> None: ...
     @property
     def is_cancelled(self) -> bool:
         """
@@ -2089,7 +2089,7 @@ class WeatherChangeEvent(WeatherEvent, Cancellable):
         """
 
     @is_cancelled.setter
-    def is_cancelled(self, arg1: bool) -> None: ...
+    def is_cancelled(self, arg0: bool) -> None: ...
     def cancel(self) -> None:
         """
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.

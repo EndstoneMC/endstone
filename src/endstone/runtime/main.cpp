@@ -16,15 +16,11 @@
 #include <exception>
 #include <thread>
 
-#include <pybind11/embed.h>
-
 #include "bedrock/core/debug/debug_utils.h"
 #include "endstone/core/logger_factory.h"
 #include "endstone/core/server.h"
 #include "endstone/runtime/hook.h"
 #include "endstone/runtime/runtime.h"
-
-namespace py = pybind11;
 
 int init()
 {

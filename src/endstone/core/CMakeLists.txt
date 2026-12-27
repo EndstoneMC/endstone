@@ -153,7 +153,7 @@ target_link_libraries(endstone_core PUBLIC
         zstr::zstr)
 target_link_libraries(endstone_core PUBLIC asio::asio)
 target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
-target_compile_definitions(endstone_core PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES)
+target_compile_definitions(endstone_core PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES Py_LIMITED_API=0x030C0000)
 if (MSVC)
     target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Zi /Gy)
 endif ()

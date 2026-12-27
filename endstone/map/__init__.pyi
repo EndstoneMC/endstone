@@ -51,37 +51,37 @@ class MapCursor:
         """Get or set the X position of this cursor."""
 
     @x.setter
-    def x(self, arg1: int) -> None: ...
+    def x(self, arg0: int) -> None: ...
     @property
     def y(self) -> int:
         """Get or set the Y position of this cursor."""
 
     @y.setter
-    def y(self, arg1: int) -> None: ...
+    def y(self, arg0: int) -> None: ...
     @property
     def direction(self) -> int:
         """Get or set the direction of this cursor"""
 
     @direction.setter
-    def direction(self, arg1: int) -> None: ...
+    def direction(self, arg0: int) -> None: ...
     @property
     def type(self) -> Type:
         """Get or set the type of this cursor."""
 
     @type.setter
-    def type(self, arg1: Type) -> None: ...
+    def type(self, arg0: Type) -> None: ...
     @property
     def is_visible(self) -> bool:
         """Get or set the visibility statis of this cursor."""
 
     @is_visible.setter
-    def is_visible(self, arg1: bool) -> None: ...
+    def is_visible(self, arg0: bool) -> None: ...
     @property
     def caption(self) -> str:
         """Get or set the caption on this cursor."""
 
     @caption.setter
-    def caption(self, arg1: str) -> None: ...
+    def caption(self, arg0: str) -> None: ...
 
 class MapView:
     """Represents a map item."""
@@ -112,25 +112,25 @@ class MapView:
         """Get or set the scale of this map."""
 
     @scale.setter
-    def scale(self, arg1: Scale) -> None: ...
+    def scale(self, arg0: Scale) -> None: ...
     @property
     def center_x(self) -> int:
         """Get or set the center X position of this map."""
 
     @center_x.setter
-    def center_x(self, arg1: int) -> None: ...
+    def center_x(self, arg0: int) -> None: ...
     @property
     def center_z(self) -> int:
         """Get or set the center Z position of this map."""
 
     @center_z.setter
-    def center_z(self, arg1: int) -> None: ...
+    def center_z(self, arg0: int) -> None: ...
     @property
     def dimension(self) -> Dimension | None:
         """Get or set the dimension that this map is associated with."""
 
     @dimension.setter
-    def dimension(self, arg1: Dimension) -> None: ...
+    def dimension(self, arg0: Dimension) -> None: ...
     @property
     def renderers(self) -> list[MapRenderer]:
         """Get a copied list of MapRenderers currently in effect."""
@@ -148,7 +148,7 @@ class MapView:
         """
 
     @is_unlimited_tracking.setter
-    def is_unlimited_tracking(self, arg1: bool) -> None: ...
+    def is_unlimited_tracking(self, arg0: bool) -> None: ...
     @property
     def locked(self) -> bool:
         """
@@ -156,7 +156,7 @@ class MapView:
         """
 
     @locked.setter
-    def locked(self, arg1: bool) -> None: ...
+    def locked(self, arg0: bool) -> None: ...
 
 class MapCanvas:
     """
@@ -171,7 +171,7 @@ class MapCanvas:
         """Get the cursorS associated with this canvas."""
 
     @cursors.setter
-    def cursors(self, arg1: list[MapCursor]) -> None: ...
+    def cursors(self, arg0: list[MapCursor]) -> None: ...
     def set_pixel_color(self, x: int, y: int, color: tuple[int, ...]) -> None:
         """Draw a pixel to the canvas."""
 

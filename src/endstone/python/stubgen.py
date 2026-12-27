@@ -182,6 +182,10 @@ def create_subdirectory_for_module(module: types.ModuleType) -> bool:
         and module.__file__.endswith('__init__.py')
 
 
+def unwrap_method(fn: Any) -> Any:
+    return fn.__func__ if type(fn).__name__ == "instancemethod" else fn
+
+
 def is_pybind11_function(fn: object) -> bool:
     record = type(getattr(fn, "__self__", None))
     return isinstance(fn, types.BuiltinFunctionType) \
@@ -462,8 +466,7 @@ class StubGen:
         if is_classmethod := isinstance(fn, classmethod):
             self.write_ln("@classmethod")
             fn = fn.__func__
-        if type(fn).__name__ == "instancemethod":
-            fn = fn.__func__
+        fn = unwrap_method(fn)
 
         # Special handling for pybind11 functions with overloads.
         if is_pybind11_function(fn):
@@ -521,7 +524,7 @@ class StubGen:
 
     def put_property(self, prop: property, name: Optional[str]):
         """Append a Python 'property' object"""
-        fget, fset = prop.fget, prop.fset
+        fget, fset = unwrap_method(prop.fget), unwrap_method(prop.fset)
 
         if fget is None:
             # A stub cannot express a property without a getter. Emit a plain
@@ -561,7 +564,7 @@ class StubGen:
                 doc2 = fset.__nb_signature__[0][1]
                 if doc1 and doc2 and doc1 == doc2:
                     self.include_docstrings = False
-            self.put(prop.fset, name=name)
+            self.put(fset, name=name)
             self.include_docstrings = docstrings_backup
 
     def put_nb_static_property(
@@ -581,7 +584,7 @@ class StubGen:
         ):
             return
 
-        getter_sig = pybind11_signature(prop.fget)[0][0]
+        getter_sig = pybind11_signature(unwrap_method(prop.fget))[0][0]
         pos = getter_sig.find(") -> ")
         if pos == -1:
             raise RuntimeError(f"Static property '{name}' ({getter_sig}) has an invalid signature!")
@@ -659,7 +662,7 @@ class StubGen:
             or issubclass(tp, types.WrapperDescriptorType)
             or issubclass(tp, staticmethod)
             or issubclass(tp, classmethod)
-            or (tp.__module__ == "builtins" and tp.__name__ == "instancemethod")
+            or (tp.__module__ in ("builtins", "pybind11_builtins") and tp.__name__ == "instancemethod")
             or (tp.__module__ == "nanobind" and tp.__name__ in ("nb_func", "nb_method"))
         )
 
@@ -934,7 +937,7 @@ class StubGen:
                 return
 
             # Exclude the capsule in which pybind11 keeps a module-local type's info
-            if name and name.startswith("__pybind11_module_local_v"):
+            if name and name.startswith(("__pybind11_module_local_v", "__pybind11_native_enum__")):
                 return
 
             is_type_alias = typing.get_origin(value) or (

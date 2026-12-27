@@ -104,19 +104,19 @@ class Actor(CommandSender):
         """Gets or sets if the actor's name tag is visible or not."""
 
     @is_name_tag_visible.setter
-    def is_name_tag_visible(self, arg1: bool) -> None: ...
+    def is_name_tag_visible(self, arg0: bool) -> None: ...
     @property
     def is_name_tag_always_visible(self) -> bool:
         """Gets or sets if the actor's name tag is always visible or not."""
 
     @is_name_tag_always_visible.setter
-    def is_name_tag_always_visible(self, arg1: bool) -> None: ...
+    def is_name_tag_always_visible(self, arg0: bool) -> None: ...
     @property
     def name_tag(self) -> str:
         """Gets or sets the current name tag of the actor."""
 
     @name_tag.setter
-    def name_tag(self, arg1: str) -> None: ...
+    def name_tag(self, arg0: str) -> None: ...
     @property
     def score_tag(self) -> str:
         """
@@ -124,7 +124,7 @@ class Actor(CommandSender):
         """
 
     @score_tag.setter
-    def score_tag(self, arg1: str) -> None: ...
+    def score_tag(self, arg0: str) -> None: ...
 
 class Mob(Actor):
     """
@@ -145,13 +145,13 @@ class Mob(Actor):
         """
 
     @health.setter
-    def health(self, arg1: int) -> None: ...
+    def health(self, arg0: int) -> None: ...
     @property
     def max_health(self) -> int:
         """Gets or sets the maximum health this entity has."""
 
     @max_health.setter
-    def max_health(self, arg1: int) -> None: ...
+    def max_health(self, arg0: int) -> None: ...
 
 class Item(Actor):
     """Represents a base actor in the level."""
@@ -160,7 +160,7 @@ class Item(Actor):
         """Gets or sets the item stack associated with this item drop."""
 
     @item_stack.setter
-    def item_stack(self, arg1: ItemStack) -> None: ...
+    def item_stack(self, arg0: ItemStack) -> None: ...
     @property
     def pickup_delay(self) -> int:
         """
@@ -168,16 +168,16 @@ class Item(Actor):
         """
 
     @pickup_delay.setter
-    def pickup_delay(self, arg1: int) -> None: ...
+    def pickup_delay(self, arg0: int) -> None: ...
     @property
     def is_unlimited_lifetime(self) -> bool:
         """Gets or sets if this Item lives forever"""
 
     @is_unlimited_lifetime.setter
-    def is_unlimited_lifetime(self, arg1: bool) -> None: ...
+    def is_unlimited_lifetime(self, arg0: bool) -> None: ...
     @property
     def thrower(self) -> int | None:
         """Gets or sets the thrower of this item."""
 
     @thrower.setter
-    def thrower(self, arg1: int | None) -> None: ...
+    def thrower(self, arg0: int | None) -> None: ...

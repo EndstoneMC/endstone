@@ -28,7 +28,7 @@ class Level:
         """Gets and sets the relative in-game time on the server"""
 
     @time.setter
-    def time(self, arg1: int) -> None: ...
+    def time(self, arg0: int) -> None: ...
     @property
     def dimensions(self) -> list[Dimension]:
         """Gets a list of all dimensions within this level."""
@@ -124,7 +124,7 @@ class Location:
         """The Dimension that contains this position, or None if it is not set"""
 
     @dimension.setter
-    def dimension(self, arg1: Dimension | None) -> None: ...
+    def dimension(self, arg0: Dimension | None) -> None: ...
     @property
     def is_dimension_loaded(self) -> bool:
         """Checks if the dimension in this location is present and loaded"""
@@ -138,31 +138,31 @@ class Location:
         """The pitch of this location, measured in degrees."""
 
     @pitch.setter
-    def pitch(self, arg1: float) -> None: ...
+    def pitch(self, arg0: float) -> None: ...
     @property
     def yaw(self) -> float:
         """The yaw of this location, measured in degrees."""
 
     @yaw.setter
-    def yaw(self, arg1: float) -> None: ...
+    def yaw(self, arg0: float) -> None: ...
     @property
     def x(self) -> float:
         """The x-coordinate of this location"""
 
     @x.setter
-    def x(self, arg1: float) -> None: ...
+    def x(self, arg0: float) -> None: ...
     @property
     def y(self) -> float:
         """The y-coordinate of this location"""
 
     @y.setter
-    def y(self, arg1: float) -> None: ...
+    def y(self, arg0: float) -> None: ...
     @property
     def z(self) -> float:
         """The z-coordinate of this location"""
 
     @z.setter
-    def z(self, arg1: float) -> None: ...
+    def z(self, arg0: float) -> None: ...
     @property
     def block_x(self) -> int:
         """
@@ -188,7 +188,7 @@ class Location:
         """
 
     @direction.setter
-    def direction(self, arg1: Vector) -> Location: ...
+    def direction(self, arg0: Vector) -> Location: ...
     @property
     def length(self) -> float:
         """The magnitude of the Location"""

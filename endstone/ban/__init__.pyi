@@ -18,25 +18,25 @@ class BanEntry:
         """Gets or sets the date this ban entry was created."""
 
     @created.setter
-    def created(self, arg1: datetime.datetime) -> None: ...
+    def created(self, arg0: datetime.datetime) -> None: ...
     @property
     def source(self) -> str:
         """Gets or sets the source of this ban."""
 
     @source.setter
-    def source(self, arg1: str) -> None: ...
+    def source(self, arg0: str) -> None: ...
     @property
     def expiration(self) -> datetime.datetime | None:
         """Gets or sets the date this ban expires on."""
 
     @expiration.setter
-    def expiration(self, arg1: datetime.datetime | None) -> None: ...
+    def expiration(self, arg0: datetime.datetime | None) -> None: ...
     @property
     def reason(self) -> str:
         """Gets or sets the reason for this ban."""
 
     @reason.setter
-    def reason(self, arg1: str) -> None: ...
+    def reason(self, arg0: str) -> None: ...
 
 class IpBanEntry(BanEntry):
     """Represents a ban entry for an IP address."""

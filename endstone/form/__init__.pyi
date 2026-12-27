@@ -28,19 +28,19 @@ class Dropdown:
         """Gets or sets the label of the dropdown."""
 
     @label.setter
-    def label(self, arg1: str | Translatable) -> Dropdown: ...
+    def label(self, arg0: str | Translatable) -> Dropdown: ...
     @property
     def options(self) -> list[str]:
         """Gets or sets the options of the dropdown."""
 
     @options.setter
-    def options(self, arg1: list[str]) -> Dropdown: ...
+    def options(self, arg0: list[str]) -> Dropdown: ...
     @property
     def default_index(self) -> int | None:
         """Gets or sets the optional default index of the dropdown."""
 
     @default_index.setter
-    def default_index(self, arg1: int | None) -> Dropdown: ...
+    def default_index(self, arg0: int | None) -> Dropdown: ...
     def add_option(self, option: str) -> Dropdown:
         """Adds a new option to the dropdown."""
 
@@ -52,7 +52,7 @@ class Label:
         """Gets or sets the text of the label."""
 
     @text.setter
-    def text(self, arg1: str | Translatable) -> Label: ...
+    def text(self, arg0: str | Translatable) -> Label: ...
 
 class Slider:
     """Represents a slider with a label."""
@@ -69,31 +69,31 @@ class Slider:
         """Gets or sets the label of the slider."""
 
     @label.setter
-    def label(self, arg1: str | Translatable) -> Slider: ...
+    def label(self, arg0: str | Translatable) -> Slider: ...
     @property
     def min(self) -> float:
         """Gets or sets the minimum value of the slider."""
 
     @min.setter
-    def min(self, arg1: float) -> Slider: ...
+    def min(self, arg0: float) -> Slider: ...
     @property
     def max(self) -> float:
         """Gets or sets the maximum value of the slider."""
 
     @max.setter
-    def max(self, arg1: float) -> Slider: ...
+    def max(self, arg0: float) -> Slider: ...
     @property
     def step(self) -> float:
         """Gets or sets the step size of the slider."""
 
     @step.setter
-    def step(self, arg1: float) -> Slider: ...
+    def step(self, arg0: float) -> Slider: ...
     @property
     def default_value(self) -> float | None:
         """Gets or sets the optional default value of the slider."""
 
     @default_value.setter
-    def default_value(self, arg1: float | None) -> Slider: ...
+    def default_value(self, arg0: float | None) -> Slider: ...
 
 class StepSlider:
     """Represents a step slider with a set of predefined options."""
@@ -105,19 +105,19 @@ class StepSlider:
         """Gets or sets the label of the step slider."""
 
     @label.setter
-    def label(self, arg1: str | Translatable) -> Dropdown: ...
+    def label(self, arg0: str | Translatable) -> Dropdown: ...
     @property
     def options(self) -> list[str]:
         """Gets or sets the options of the step slider."""
 
     @options.setter
-    def options(self, arg1: list[str]) -> Dropdown: ...
+    def options(self, arg0: list[str]) -> Dropdown: ...
     @property
     def default_index(self) -> int | None:
         """Gets or sets the optional default index of the step slider."""
 
     @default_index.setter
-    def default_index(self, arg1: int | None) -> Dropdown: ...
+    def default_index(self, arg0: int | None) -> Dropdown: ...
     def add_option(self, option: str) -> Dropdown:
         """Adds a new option to the step slider."""
 
@@ -131,19 +131,19 @@ class TextInput:
         """Gets or sets the label of the text input field."""
 
     @label.setter
-    def label(self, arg1: str | Translatable) -> TextInput: ...
+    def label(self, arg0: str | Translatable) -> TextInput: ...
     @property
     def placeholder(self) -> str | Translatable:
         """Gets or sets the placeholder of the text input field."""
 
     @placeholder.setter
-    def placeholder(self, arg1: str | Translatable) -> TextInput: ...
+    def placeholder(self, arg0: str | Translatable) -> TextInput: ...
     @property
     def default_value(self) -> str | None:
         """Gets or sets the optional default text of the text input field."""
 
     @default_value.setter
-    def default_value(self, arg1: str | None) -> TextInput: ...
+    def default_value(self, arg0: str | None) -> TextInput: ...
 
 class Toggle:
     """Represents a toggle button with a label."""
@@ -153,13 +153,13 @@ class Toggle:
         """Gets or sets the label of the toggle."""
 
     @label.setter
-    def label(self, arg1: str | Translatable) -> Toggle: ...
+    def label(self, arg0: str | Translatable) -> Toggle: ...
     @property
     def default_value(self) -> bool:
         """Gets or sets the value of the toggle."""
 
     @default_value.setter
-    def default_value(self, arg1: bool) -> Toggle: ...
+    def default_value(self, arg0: bool) -> Toggle: ...
 
 class Divider:
     """Represents a divider."""
@@ -173,7 +173,7 @@ class Header:
         """Gets or sets the label of the header."""
 
     @label.setter
-    def label(self, arg1: str | Translatable) -> Header: ...
+    def label(self, arg0: str | Translatable) -> Header: ...
 
 class Button:
     """Represents a button with text and an optional icon."""
@@ -188,19 +188,19 @@ class Button:
         """Gets or sets the text of the button"""
 
     @text.setter
-    def text(self, arg1: str | Translatable) -> Button: ...
+    def text(self, arg0: str | Translatable) -> Button: ...
     @property
     def icon(self) -> str | None:
         """Gets or sets the icon path or URL of the button"""
 
     @icon.setter
-    def icon(self, arg1: str | None) -> Button: ...
+    def icon(self, arg0: str | None) -> Button: ...
     @property
     def on_click(self) -> collections.abc.Callable[[Player], None]:
         """Gets or sets the on click callback."""
 
     @on_click.setter
-    def on_click(self, arg1: collections.abc.Callable[[Player], None]) -> Button: ...
+    def on_click(self, arg0: collections.abc.Callable[[Player], None]) -> Button: ...
 
 class MessageForm:
     """Represents a form with two buttons."""
@@ -218,37 +218,37 @@ class MessageForm:
         """Gets or sets the title of the form."""
 
     @title.setter
-    def title(self, arg1: str | Translatable) -> MessageForm: ...
+    def title(self, arg0: str | Translatable) -> MessageForm: ...
     @property
     def on_submit(self) -> collections.abc.Callable[[Player, int], None]:
         """Gets or sets the on submit callback."""
 
     @on_submit.setter
-    def on_submit(self, arg1: collections.abc.Callable[[Player, int], None]) -> MessageForm: ...
+    def on_submit(self, arg0: collections.abc.Callable[[Player, int], None]) -> MessageForm: ...
     @property
     def on_close(self) -> collections.abc.Callable[[Player], None]:
         """Gets or sets the on close callback."""
 
     @on_close.setter
-    def on_close(self, arg1: collections.abc.Callable[[Player], None]) -> MessageForm: ...
+    def on_close(self, arg0: collections.abc.Callable[[Player], None]) -> MessageForm: ...
     @property
     def content(self) -> str | Translatable:
         """Gets or sets the content of the form."""
 
     @content.setter
-    def content(self, arg1: str | Translatable) -> MessageForm: ...
+    def content(self, arg0: str | Translatable) -> MessageForm: ...
     @property
     def button1(self) -> str | Translatable:
         """Gets or sets the text of button1."""
 
     @button1.setter
-    def button1(self, arg1: str | Translatable) -> MessageForm: ...
+    def button1(self, arg0: str | Translatable) -> MessageForm: ...
     @property
     def button2(self) -> str | Translatable:
         """Gets or sets the text of button2."""
 
     @button2.setter
-    def button2(self, arg1: str | Translatable) -> MessageForm: ...
+    def button2(self, arg0: str | Translatable) -> MessageForm: ...
 
 class ActionForm:
     """Represents a form with buttons that let the player take action."""
@@ -265,25 +265,25 @@ class ActionForm:
         """Gets or sets the title of the form."""
 
     @title.setter
-    def title(self, arg1: str | Translatable) -> ActionForm: ...
+    def title(self, arg0: str | Translatable) -> ActionForm: ...
     @property
     def on_submit(self) -> collections.abc.Callable[[Player, int], None]:
         """Gets or sets the on submit callback."""
 
     @on_submit.setter
-    def on_submit(self, arg1: collections.abc.Callable[[Player, int], None]) -> ActionForm: ...
+    def on_submit(self, arg0: collections.abc.Callable[[Player, int], None]) -> ActionForm: ...
     @property
     def on_close(self) -> collections.abc.Callable[[Player], None]:
         """Gets or sets the on close callback."""
 
     @on_close.setter
-    def on_close(self, arg1: collections.abc.Callable[[Player], None]) -> ActionForm: ...
+    def on_close(self, arg0: collections.abc.Callable[[Player], None]) -> ActionForm: ...
     @property
     def content(self) -> str | Translatable:
         """Gets or sets the content of the form."""
 
     @content.setter
-    def content(self, arg1: str | Translatable) -> ActionForm: ...
+    def content(self, arg0: str | Translatable) -> ActionForm: ...
     def add_button(
         self,
         text: str | Translatable,
@@ -306,7 +306,7 @@ class ActionForm:
         """Gets or sets the controls of the action form."""
 
     @controls.setter
-    def controls(self, arg1: list[Button | Divider | Header | Label]) -> ActionForm: ...
+    def controls(self, arg0: list[Button | Divider | Header | Label]) -> ActionForm: ...
 
 class ModalForm:
     """Represents a modal form with controls."""
@@ -329,36 +329,36 @@ class ModalForm:
         """Gets or sets the title of the form."""
 
     @title.setter
-    def title(self, arg1: str | Translatable) -> ModalForm: ...
+    def title(self, arg0: str | Translatable) -> ModalForm: ...
     @property
     def on_submit(self) -> collections.abc.Callable[[Player, str], None]:
         """Gets or sets the on submit callback."""
 
     @on_submit.setter
-    def on_submit(self, arg1: collections.abc.Callable[[Player, str], None]) -> ModalForm: ...
+    def on_submit(self, arg0: collections.abc.Callable[[Player, str], None]) -> ModalForm: ...
     @property
     def on_close(self) -> collections.abc.Callable[[Player], None]:
         """Gets or sets the on close callback."""
 
     @on_close.setter
-    def on_close(self, arg1: collections.abc.Callable[[Player], None]) -> ModalForm: ...
+    def on_close(self, arg0: collections.abc.Callable[[Player], None]) -> ModalForm: ...
     @property
     def controls(self) -> list[Dropdown | Label | Slider | StepSlider | TextInput | Toggle | Divider | Header]:
         """Gets or sets the controls of the modal form."""
 
     @controls.setter
     def controls(
-        self, arg1: list[Dropdown | Label | Slider | StepSlider | TextInput | Toggle | Divider | Header]
+        self, arg0: list[Dropdown | Label | Slider | StepSlider | TextInput | Toggle | Divider | Header]
     ) -> ModalForm: ...
     @property
     def icon(self) -> str | None:
         """Gets or sets the icon of the form."""
 
     @icon.setter
-    def icon(self, arg1: str | None) -> ModalForm: ...
+    def icon(self, arg0: str | None) -> ModalForm: ...
     @property
     def submit_button(self) -> str | Translatable | None:
         """Gets or sets the submit button message of the form."""
 
     @submit_button.setter
-    def submit_button(self, arg1: str | Translatable | None) -> ModalForm: ...
+    def submit_button(self, arg0: str | Translatable | None) -> ModalForm: ...

@@ -124,7 +124,7 @@ class AttributeInstance:
         """Base value of this instance before modifiers are applied."""
 
     @base_value.setter
-    def base_value(self, arg1: float) -> None: ...
+    def base_value(self, arg0: float) -> None: ...
     @property
     def value(self) -> float:
         """
