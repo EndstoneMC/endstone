@@ -58,7 +58,7 @@ endstone = "endstone.cli:main"
 
 [tool.conan-py-build]
 extra-arguments = [
-    "-s=&:build_type=RelWithDebInfo",
+    "-s=&:build_type=Release",
     "-c=tools.build:skip_test=True",
 ]
 

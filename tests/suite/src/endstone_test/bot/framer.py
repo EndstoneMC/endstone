@@ -56,8 +56,13 @@ class Framer:
         packets = []
         offset = 0
         while offset < len(batch):
-            length, offset = read_varint(batch, offset)
-            header, body_offset = read_varint(batch[offset : offset + length], 0)
+            try:
+                length, offset = read_varint(batch, offset)
+                header, body_offset = read_varint(batch[offset : offset + length], 0)
+            except IndexError as error:
+                raise ValueError(
+                    f"malformed batch, compression ready {self.compression_ready}: {buffer.hex()}"
+                ) from error
             packets.append((header & PACKET_ID_MASK, bytes(batch[offset + body_offset : offset + length])))
             offset += length
         return packets

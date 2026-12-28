@@ -35,6 +35,7 @@ add_library(endstone_core
         signal_handler.cpp
         skin.cpp
         actor/actor.cpp
+        actor/actor_type.cpp
         actor/item.cpp
         ban/ip_ban_list.cpp
         ban/player_ban_list.cpp
@@ -81,6 +82,7 @@ add_library(endstone_core
         inventory/item_stack.cpp
         inventory/item_type.cpp
         inventory/player_inventory.cpp
+        inventory/recipe.cpp
         lang/language.cpp
         level/chunk.cpp
         level/chunk_build_order_policy.cpp
@@ -155,14 +157,14 @@ target_link_libraries(endstone_core PUBLIC asio::asio)
 target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
 target_compile_definitions(endstone_core PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES)
 if (MSVC)
-    target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Zi /Gy)
+    target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Gy)
 endif ()
 if (WIN32)
     target_compile_definitions(endstone_core PRIVATE _WIN32_WINNT=0x0A00)
     target_link_libraries(endstone_core PRIVATE version)
 endif ()
 if (UNIX)
-    target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG -g)
+    target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG)
 endif ()
 
 include(GNUInstallDirs)

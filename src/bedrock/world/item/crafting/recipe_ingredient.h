@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include "bedrock/bedrock.h"
 #include "bedrock/world/item/item_descriptor_count.h"
 
 class RecipeIngredient : public ItemDescriptorCount {};
+BEDROCK_STATIC_ASSERT_SIZE(RecipeIngredient, 24, 24);

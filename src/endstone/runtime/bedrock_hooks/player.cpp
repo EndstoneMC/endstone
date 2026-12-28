@@ -119,7 +119,7 @@ bool Player::take(Actor &actor, int unknown, int favored_slot)
     }
 
     // TODO(refactor): replace with SAPI's ActorBeforeAcquireItemEvent?
-    if (actor.hasCategory(ActorCategory::Item)) {
+    if (::ItemActor::tryGetFromEntity(actor.getEntity())) {
         const auto player = getEndstoneActor<endstone::core::EndstonePlayer>();
         const auto item = actor.getEndstoneActor<endstone::core::EndstoneItem>();
         auto e = EndstoneEventFactory::call<endstone::PlayerPickupItemEvent>(player, item);

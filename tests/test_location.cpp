@@ -23,6 +23,7 @@
 
 #include "endstone/level/dimension.h"
 #include "endstone/level/location.h"
+#include "endstone/player.h"
 
 using endstone::Location;
 using endstone::NotNull;
@@ -42,8 +43,11 @@ public:
     MOCK_METHOD(endstone::NotNull<endstone::Block>, getHighestBlockAt, (Location), (const, override));
     MOCK_METHOD(std::vector<endstone::NotNull<endstone::Chunk>>, getLoadedChunks, (), (override));
     MOCK_METHOD(endstone::NotNull<endstone::Item>, dropItem, (Location, const endstone::ItemStack &), (override));
-    MOCK_METHOD(endstone::Nullable<endstone::Actor>, spawnActor, (Location, std::string), (override));
+    MOCK_METHOD(endstone::Nullable<endstone::Actor>, spawnActor, (Location, endstone::Identifier<endstone::ActorType>),
+                (override));
     MOCK_METHOD(std::vector<endstone::NotNull<endstone::Actor>>, getActors, (), (const, override));
+    MOCK_METHOD(std::vector<endstone::NotNull<endstone::Mob>>, getMobs, (), (const, override));
+    MOCK_METHOD(std::vector<endstone::NotNull<endstone::Player>>, getPlayers, (), (const, override));
 };
 
 std::shared_ptr<TestDimension> makeDimension(const std::string &name)

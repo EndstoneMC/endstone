@@ -12,7 +12,7 @@ from endstone.block import BlockData, BlockType
 from endstone.boss import BarColor, BarFlag, BarStyle, BossBar
 from endstone.command import CommandSender, ConsoleCommandSender
 from endstone.form import ActionForm, MessageForm, ModalForm
-from endstone.inventory import Inventory, ItemFactory, PlayerInventory
+from endstone.inventory import Inventory, ItemFactory, PlayerInventory, Recipe
 from endstone.lang import Language, Translatable
 from endstone.level import Dimension, Level, Location
 from endstone.map import MapView
@@ -192,6 +192,21 @@ class Server:
     @property
     def item_factory(self) -> ItemFactory:
         """Gets the instance of the item factory (for ItemMeta)."""
+
+    def get_recipe(self, id: Identifier[Recipe] | str) -> Recipe | None:
+        """
+        Get the Recipe for the given identifier.
+
+        Args:
+            id: The identifier of the recipe to return.
+
+        Returns:
+            The recipe for the given identifier or `None`.
+        """
+
+    @property
+    def recipes(self) -> list[Recipe]:
+        """Gets the list of shaped and shapeless crafting recipes."""
 
     @property
     def scoreboard(self) -> Scoreboard | None:

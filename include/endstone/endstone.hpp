@@ -25,6 +25,7 @@ static_assert(_ITERATOR_DEBUG_LEVEL == 0,
 #endif
 
 #include "actor/actor.h"
+#include "actor/actor_type.h"
 #include "actor/item.h"
 #include "actor/mob.h"
 #include "attribute/attribute.h"
@@ -156,6 +157,7 @@ static_assert(_ITERATOR_DEBUG_LEVEL == 0,
 #include "form/modal_form.h"
 #include "game_mode.h"
 #include "identifier.h"
+#include "inventory/crafting_recipe.h"
 #include "inventory/equipment_slot.h"
 #include "inventory/inventory.h"
 #include "inventory/item_factory.h"
@@ -168,6 +170,9 @@ static_assert(_ITERATOR_DEBUG_LEVEL == 0,
 #include "inventory/meta/writable_book_meta.h"
 #include "inventory/player_inventory.h"
 #include "inventory/recipe.h"
+#include "inventory/recipe_choice.h"
+#include "inventory/shaped_recipe.h"
+#include "inventory/shapeless_recipe.h"
 #include "lang/language.h"
 #include "lang/translatable.h"
 #include "level/chunk.h"

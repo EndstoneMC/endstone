@@ -3,35 +3,30 @@ from endstone_test import listen, run_command
 from endstone.event import ActorDismountEvent
 
 HUSK = "minecraft:husk"
-CHICKEN = "minecraft:chicken"
+MINECART = "minecraft:minecart"
 ORIGIN = (4, 1, 4)
-TARGET = (10, 1, 4)
 RIDER_TAG = "suite_dismount_rider"
 VEHICLE_TAG = "suite_dismount_vehicle"
+RIDER = f"@e[tag={RIDER_TAG}]"
+VEHICLE = f"@e[tag={VEHICLE_TAG}]"
 
 
 def spawn_mounted_pair(env):
     rider = env.spawn(HUSK, ORIGIN)
-    vehicle = env.spawn(CHICKEN, ORIGIN)
+    vehicle = env.spawn(MINECART, ORIGIN)
     assert rider is not None and vehicle is not None
     assert rider.add_scoreboard_tag(RIDER_TAG)
     assert vehicle.add_scoreboard_tag(VEHICLE_TAG)
-    command = f"ride @e[tag={RIDER_TAG}] start_riding @e[tag={VEHICLE_TAG}]"
+    command = f"ride {RIDER} start_riding {VEHICLE}"
     assert run_command(command)
     return rider, vehicle
 
 
 def dismount_rider():
-    return run_command(f"ride @e[tag={RIDER_TAG}] stop_riding")
+    return run_command(f"ride {RIDER} stop_riding")
 
 
-def teleport_vehicle(env, pos):
-    x, y, z = env.world_block_location(pos)
-    command = f"teleport @e[tag={VEHICLE_TAG}] {x + 0.5} {y} {z + 0.5}"
-    assert run_command(command)
-
-
-def test_dismount_fires_the_event_with_the_vehicle(env, server):
+async def test_dismount_fires_the_event_with_the_vehicle(env, server):
     rider, vehicle = spawn_mounted_pair(env)
     dismounts = []
 
@@ -42,11 +37,10 @@ def test_dismount_fires_the_event_with_the_vehicle(env, server):
     with listen(ActorDismountEvent, record):
         assert dismount_rider()
     assert dismounts == [(vehicle.runtime_id, True)]
-    teleport_vehicle(env, TARGET)
-    env.assert_entity_present(HUSK, TARGET, search_distance=2, is_present=False)
+    await env.assert_riding(RIDER, VEHICLE, is_riding=False)
 
 
-def test_cancelled_dismount_keeps_the_rider_aboard(env, server):
+async def test_cancelled_dismount_keeps_the_rider_aboard(env, server):
     rider, _ = spawn_mounted_pair(env)
     cancelled = []
 
@@ -58,5 +52,4 @@ def test_cancelled_dismount_keeps_the_rider_aboard(env, server):
     with listen(ActorDismountEvent, cancel):
         dismount_rider()
     assert cancelled
-    teleport_vehicle(env, TARGET)
-    env.assert_entity_present(HUSK, TARGET, search_distance=2)
+    await env.assert_riding(RIDER, VEHICLE)

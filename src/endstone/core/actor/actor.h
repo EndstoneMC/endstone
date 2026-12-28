@@ -23,6 +23,7 @@
 #include "bedrock/world/level/actor_dimension_transfer_request.h"
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "endstone/actor/actor.h"
+#include "endstone/actor/actor_type.h"
 #include "endstone/check.h"
 #include "endstone/core/level/dimension.h"
 #include "endstone/core/permissions/permissible_base.h"
@@ -126,7 +127,10 @@ public:
     [[nodiscard]] std::string getName() const override { return CommandUtils::getActorName(getHandle()); }
 
     // Actor
-    [[nodiscard]] std::string getType() const override { return getHandle().getActorIdentifier().getCanonicalName(); }
+    [[nodiscard]] const ActorType &getType() const override
+    {
+        return *ActorType::get(getHandle().getActorIdentifier().getCanonicalName());
+    }
 
     [[nodiscard]] std::uint64_t getRuntimeId() const override { return getHandle().getRuntimeID().raw_id; }
 

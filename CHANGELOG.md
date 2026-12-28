@@ -9,12 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `Server::getRecipes` and `getRecipe`, `Server.recipes` and `Server.get_recipe` in Python, so a plugin can read the shaped and shapeless crafting recipes and what each slot accepts.
 - Added `BlockDamageAbortEvent`, called when a player stops damaging a block.
 - Added `PlayerPickupArrowEvent`, so a plugin can see and stop a player picking up an arrow or a trident.
 - Added `ActorDismountEvent`, so a plugin can see and stop an actor dismounting.
 - Added `ActorChangeBlockEvent`, so a plugin can see and stop an actor changing a block.
 - Added `PlayerShearActorEvent`, triggered when a player shears an actor and cancellable to keep the actor from being sheared.
 - Added support for custom Python events: a plugin subclasses `Event`, adds `Cancellable` to let listeners cancel it, and calls it through `PluginManager.call_event`.
+- Added `Dimension::getMobs()` and `getPlayers()`, `Dimension.mobs` and `Dimension.players` in Python, so a plugin can list the mobs and players of a dimension.
 - Added `Player::sendActionBar` and `Player.send_action_bar`, so a plugin can show a player a message above the hotbar.
 - Added `Server.is_primary_thread`, `Logger.log`, `PluginManager.add_permission`, `ItemMeta.has_conflicting_enchant`, `MapCanvas.get_base_pixel_color`, `MapRenderer.is_contextual`, `BlockType.AIR` and `ItemType.AIR` to Python.
 - Added the handle system: `NotNull<T>` and `Nullable<T>` share ownership of any `Object`, a reference to an `Object` converts to either implicitly, handles of related types convert to each other and compare, and `Nullable::value()` returns a `NotNull`.
@@ -32,8 +34,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `PlayerEditBookEvent`, called when a player edits or signs a book and quill, so a plugin can change the edit with `new_book_meta` and `is_signing` or cancel it (#486).
 - Added assignment to `ItemStack.item_meta`, which raises `ValueError` when the metadata does not fit the item type, where `set_item_meta()` returns `False`.
 - Added `BlockData::getTranslationKey()` and `BlockData.translation_key`, the key a client uses to show a block's name in its own language, which differs between a block's colours and variants (#336).
-- Added `PlayerRespawnEvent.respawn_reason`, so a plugin can tell a respawn after death from a player returning through the End exit portal (#352).
+- Added `PlayerRespawnEvent.respawn_reason`, so a plugin can tell a respawn after death from a player returning through the End exit portal, which now calls the event too (#352).
 - Added `ActorPickupItemEvent`, so a plugin can see and stop a mob or a player picking up an item.
+- Added `BlockFace::Self` and `BlockFace.SELF`, the face with no offset that stands for the block itself.
+- Added the `ActorType` registry, so a plugin can look an actor type up by its id, such as `ActorType.CUSHION`, and list every actor type the server has.
+- Added `ActorEvent::getActorType()`, with `ActorEvent.actor_type` and `MobEvent.actor_type` in Python, the type of the actor involved in the event.
 
 ### Changed
 
@@ -48,7 +53,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `PlayerChatEvent.recipients` is a live set instead of a list copy, and `BroadcastMessageEvent.recipients` is live too, so adding or removing a player changes who receives the message.
 - **BREAKING**: `BlockType.id`, `ItemType.id`, `Enchantment.id`, `AttributeInstance.type` and the constants of `Attribute`, `EffectType`, `Enchantment` and `PotionType` return an `Identifier` instead of a `str`; it compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed.
 - **BREAKING**: `Block`, `BlockState` and `BlockData` return their `BlockType` from `getType()` and `.type` instead of a string; it compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed.
+- **BREAKING**: `Actor::getType()` and `Actor.type` return an `ActorType` instead of a string, which compares equal to its `namespace:key` string, so wrap it in `str()` where a real string is needed; C++ `Dimension::spawnActor` takes an `Identifier<ActorType>`.
 - **BREAKING**: `Server::dispatchCommand` and `Player::performCommand` (`dispatch_command` and `perform_command` in Python) return whether the sender has a command by that name it may use, instead of whether the command succeeded, and no longer send the unknown-command message; code that relied on the result as success must read the command output instead.
+- **BREAKING**: `ActorDeathEvent` now also fires when a player dies; code that expects no players must check the actor.
 - A player who types a command they lack permission for gets the unknown-command message, and `UnknownCommandEvent` fires for it.
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
 
@@ -62,6 +69,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed `ByteArrayTag` storing the wrong bytes when built from a stepped or reversed `memoryview` through `buffer` (#634).
+- Fixed console lines being lost when more than 15 arrived at once (#629).
+- Fixed the server crashing when a plugin looks up an unknown block type, such as with `BlockType.get`.
 - Fixed the close callbacks of a player's open forms never running when the player quit.
 - Fixed `PlayerTeleportEvent` and `ActorTeleportEvent` ignoring the dimension of `to_location`, so a listener can now send a player or actor to another dimension.
 - Fixed an event kept by a plugin past its handler reading freed memory.
@@ -73,6 +83,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `Player.scoreboard` returning the main scoreboard during `PlayerQuitEvent` for a player given their own.
 - Fixed command blocks receiving broadcasts and appearing in `BroadcastMessageEvent.recipients`.
 - Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
+- Fixed the server crashing when a client sends an unknown block face while placing a block.
+- Fixed `PlayerInteractEvent.block_face` raising `ValueError` when a client sends an unknown block face.
 
 ## [0.11.18] - 2026-12-16
 

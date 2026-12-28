@@ -166,6 +166,12 @@ def test_byte_array_tag_bytes_roundtrip():
     assert list(b) == [x & 0xFF for x in data]
 
 
+@pytest.mark.parametrize("step", [2, -1])
+def test_byte_array_tag_from_strided_buffer(step):
+    view = memoryview(b"abcdef")[::step]
+    assert bytes(ByteArrayTag(buffer=view)) == bytes(view)
+
+
 def test_int_array_tag_empty_and_truthiness():
     ia = IntArrayTag()
     assert len(ia) == 0

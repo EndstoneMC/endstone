@@ -8,8 +8,8 @@
     \from ._version import __version__
     _T = typing.TypeVar("_T")
 
-# The three concrete registries are presented as one generic Registry below.
-^endstone\.(BlockType|Enchantment|ItemType)Registry$:
+# The concrete registries are presented as one generic Registry below.
+^endstone\.(ActorType|BlockType|Enchantment|ItemType)Registry$:
 
 ^endstone\.Identifier$:
 

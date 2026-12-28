@@ -20,6 +20,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/string/string_hash.h"
 #include "bedrock/resources/resource_pack_manager.h"
 #include "bedrock/world/item/crafting/recipe.h"
@@ -42,6 +43,11 @@ public:
     Recipes();
     Recipes(ILevel *);
     [[nodiscard]] ItemInstance getFurnaceRecipeResult(const ItemStackBase &, const HashedString &) const;
+    [[nodiscard]] const std::map<HashedString, std::map<std::string, std::shared_ptr<Recipe>>> &getRecipesAllTags()
+        const
+    {
+        return recipes_;
+    }
 
 private:
     ResourcePackManager *resource_pack_manager_;
@@ -60,3 +66,4 @@ private:
     RecipeListenerList listeners_;
     ILevel *level_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(Recipes, 456, 352);

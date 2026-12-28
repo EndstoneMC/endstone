@@ -16,6 +16,8 @@
 
 #include <stdexcept>
 
+#include "bedrock/shared_types/legacy/facing.h"
+
 namespace endstone::core {
 
 int EndstoneBlockFace::getOffsetX(BlockFace face)
@@ -69,8 +71,30 @@ BlockFace EndstoneBlockFace::getOpposite(BlockFace face)
         return BlockFace::East;
     case BlockFace::East:
         return BlockFace::West;
+    case BlockFace::Self:
+        return BlockFace::Self;
     default:
         throw std::invalid_argument("Invalid face");
+    }
+}
+
+BlockFace EndstoneBlockFace::fromMinecraft(FacingID facing)
+{
+    switch (facing) {
+    case Facing::DOWN:
+        return BlockFace::Down;
+    case Facing::UP:
+        return BlockFace::Up;
+    case Facing::NORTH:
+        return BlockFace::North;
+    case Facing::SOUTH:
+        return BlockFace::South;
+    case Facing::WEST:
+        return BlockFace::West;
+    case Facing::EAST:
+        return BlockFace::East;
+    default:
+        return BlockFace::Self;
     }
 }
 }  // namespace endstone::core

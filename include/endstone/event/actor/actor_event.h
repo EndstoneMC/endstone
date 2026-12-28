@@ -22,10 +22,10 @@ namespace endstone {
 /**
  * @brief Represents an Actor-related event
  */
-template <typename ActorType>
+template <typename T>
 class ActorEvent : public Event {
 public:
-    explicit ActorEvent(const NotNull<ActorType> &actor) : actor_(actor) {};
+    explicit ActorEvent(const NotNull<T> &actor) : actor_(actor) {};
     ~ActorEvent() override = default;
 
     /**
@@ -33,11 +33,16 @@ public:
      *
      * @return Actor which is involved in this event
      */
-    [[nodiscard]] const NotNull<ActorType> &getActor() const { return actor_; }
+    [[nodiscard]] const NotNull<T> &getActor() const { return actor_; }
 
-    // TODO(event): add getActorType method
+    /**
+     * Gets the ActorType of the Actor involved in this event.
+     *
+     * @return ActorType of the Actor involved in this event
+     */
+    [[nodiscard]] const ActorType &getActorType() const { return actor_->getType(); }
 
 private:
-    NotNull<ActorType> actor_;
+    NotNull<T> actor_;
 };
 }  // namespace endstone

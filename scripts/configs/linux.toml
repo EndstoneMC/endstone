@@ -643,6 +643,39 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZNK14ItemDescriptor8sameItemERKS_b"
+relative = false
+extra = 0
+# 1. locate ShareableComponent::getCountToPickUp through its entry in this file; it calls ItemStackBase::getDescriptor
+#    on the ground stack, then the next direct call takes the entry's descriptor as this, that stack descriptor and
+#    false (xor edx, edx): that call is the target
+# 2. confirm as on Windows: no strings; it resolves a deferred impl on each side through shouldResolve (vtable +0x78)
+#    and resolve (+0x80), returns false when either impl is empty, and otherwise returns this impl's sameItems (+0x8)
+#    on the other impl; the pattern is unique on 1.26.70 and 1.26.71 by a whole-.text scan at the function start
+# 3. identity: the 1.26.70 .symtab symbol `_ZNK14ItemDescriptor8sameItemERKS_b` is at 0xc503070; on 1.26.71 the
+#    pattern resolves to 0xc52bca0, a byte-identical body
+# function prologue
+pattern = "41 57 41 56 53 48 83 EC ? 89 D3 49 89 F6 49 89 FF 48 8B 7F 08 48 85 FF"
+
+[[signatures]]
+name = "_ZN14ItemLockHelper12isItemLockedERK13ItemStackBase"
+relative = false
+extra = 0
+# 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 69 74 65 6D 5F 6C 6F 63 6B 00" = "minecraft:item_lock\0"; its xrefs are
+#    the ItemLockHelper bodies that walk the stack's user data (+0x10) for that key; isItemLocked, isItemLockedInSlot
+#    and getItemLockMode, and shouldKeepOnDeath with "minecraft:keep_on_death", share the prologue
+# 2. the target ends `cmp dword [r14+60h],1; jne; cmp byte [r14+40h],0; setnz al`: the value is a ByteTag that is not 0
+#    (isItemLockedInSlot tests `cmp byte [r14+40h],1; setz al`)
+# 3. the pattern is the call in ContainerValidationBase::canItemMoveToContainer, a forwarder
+#    `push rax; mov rdi,rsi; call; xor al,1; pop rcx; ret`, unique on 1.26.70 and 1.26.71
+# 4. identity: the 1.26.70 .symtab symbol `_ZN14ItemLockHelper12isItemLockedERK13ItemStackBase` is at 0xc509080; on
+#    1.26.71 the call resolves to 0xc531cb0, a body with the same ByteTag-not-0 tail
+# call site in ContainerValidationBase::canItemMoveToContainer (unique)
+pattern = "50 48 89 F7 E8 ? ? ? ? 34 01 59 C3"
+rip_relative = true
+rip_offset = 5
+
+[[signatures]]
 name = "_ZN12ItemInstance7fromTagERK11CompoundTag"
 relative = false
 extra = 0
@@ -1066,6 +1099,21 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "_ZN25PlayerDimensionTransferer16doRespawnIfReadyER6PlayerR22ChangeDimensionRequestP19AddLimboActorHelper"
+relative = false
+extra = 0
+# 1. find bytes "33 20 70 6C 61 79 65 72 20 63 68 61 6E 67 65 44 69 6D 65 6E 73 69 6F 6E 00" = "3 player
+#    changeDimension\0" (one .rodata copy, one xref); its lea at 0xcb09094 on 1.26.71 is inside the FDE at 0xcb09070,
+#    PlayerDimensionTransferer::playerPrepareRegion
+# 2. that function's one .rela.dyn reference is at 0xfcc1ab0, slot 12 of PlayerDimensionTransferer's vtable
+# 3. doRespawnIfReady is slot 19, seven slots on (0xfcc1ae8 -> 0xcb0a570 on 1.26.71); it has no direct callers
+# 4. identity: the same steps on 1.26.70 reach slot 19 of `_ZTV25PlayerDimensionTransferer` (0xfc97cc0), whose
+#    .symtab symbol `_ZN25PlayerDimensionTransferer16doRespawnIfReadyER6PlayerR22ChangeDimensionRequestP19AddLimboActorHelper`
+#    is at 0xcae1830 (st_size 0xb12); the 1.26.71 body has the same size and instruction sequence
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 CD 48 89 D3 49 89 F6 49 89 FF"
+
+[[signatures]]
 name = "_ZN19ProjectileComponent18initFromDefinitionER5Actor"
 relative = false
 extra = 0
@@ -1292,6 +1340,25 @@ extra = 0
 #    at 0xd2b4db0 (st_size 0x1459), the same address the C2 key resolves to
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 ? 49 89 D6 48 89 FB 48 8B 06"
+
+[[signatures]]
+name = "_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE"
+relative = false
+extra = 0
+# 1. find bytes "50 6C 61 79 65 72 41 63 74 69 6F 6E 43 6F 6D 70 61 72 69 73 6F 6E 53 79 73 74 65 6D 00" =
+#    "PlayerActionComparisonSystem\0" (unique); ValidateClientPlayerActionSystem::registerServerSystems (0x6f0d950 on
+#    1.26.71) copies it with two `movups xmm0, [rip+...]` reads of its start and of +12 (0x6f0d9ea and 0x6f0d9de on
+#    1.26.71)
+# 2. that function references the vtable of the system's StrictTickingSystemFunctionAdapter; slot 6 of that vtable is
+#    the adapter's tick (0x6f1e900 on 1.26.71), which tail-jumps to the view's each (0x6f0d7d0 on 1.26.71); each loads
+#    the compare's address with `lea rax, [rip+...]`, the only code reference to it (0x6f0d7e0 on 1.26.71)
+# 3. the compare (0x6f0d1b0 on 1.26.71) starts by calling PlayerAuthInputPacketPayload::readIntoComponent on
+#    [rdx+0x30], XORs the result with the bitset at [rsi] and masks it with 0x7FFFFFFFFF
+# 4. identity, against the 1.26.70 named database: the .symtab symbol
+#    `_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE`
+#    is at 0x6ee4fd0 (st_size 0x5a5), the pattern's one match on 1.26.70
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 4D 89 CC 4C 89 C3 49 89 CE 49 89 F5 49 89 FF 48 8D 72 30 48 8D 7C 24 ? E8 ? ? ? ? 49 8B 45 00 48 33 44 24 ? 48 BD FF FF FF FF 7F 00 00 00"
 
 [[signatures]]
 name = "_ZN14WeatherManager13updateWeatherEfifi"

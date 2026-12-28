@@ -14,8 +14,8 @@ FUSE_TICKS = 80
 
 
 def prime_tnt_between_blocks(env):
-    env.set_block_type("minecraft:dirt", DESTROYED_POS)
-    env.set_block_type("minecraft:dirt", SPARED_POS)
+    env.set_block_type("minecraft:coarse_dirt", DESTROYED_POS)
+    env.set_block_type("minecraft:coarse_dirt", SPARED_POS)
     env.spawn(TNT, TNT_POS)
 
 
@@ -36,8 +36,8 @@ async def test_primed_tnt_fires_the_event_with_the_blocks_it_destroys(env):
     assert location == env.world_block_location(TNT_POS)
     assert env.world_block_location(DESTROYED_POS) in blocks
     assert env.world_block_location(SPARED_POS) in blocks
-    await env.until(lambda: env.assert_block_present("minecraft:dirt", DESTROYED_POS, is_present=False))
-    await env.until(lambda: env.assert_block_present("minecraft:dirt", SPARED_POS, is_present=False))
+    await env.until(lambda: env.assert_block_present("minecraft:coarse_dirt", DESTROYED_POS, is_present=False))
+    await env.until(lambda: env.assert_block_present("minecraft:coarse_dirt", SPARED_POS, is_present=False))
 
 
 @pytest.mark.max_ticks(FUSE_TICKS + 40)
@@ -52,8 +52,8 @@ async def test_cancelled_explosion_keeps_the_blocks(env):
     with listen(ActorExplodeEvent, cancel):
         await env.until(lambda: exploded)
     await env.idle(10)
-    env.assert_block_present("minecraft:dirt", DESTROYED_POS)
-    env.assert_block_present("minecraft:dirt", SPARED_POS)
+    env.assert_block_present("minecraft:coarse_dirt", DESTROYED_POS)
+    env.assert_block_present("minecraft:coarse_dirt", SPARED_POS)
     env.assert_block_present("minecraft:grass_block", FLOOR_POS)
 
 
@@ -70,8 +70,8 @@ async def test_blocks_taken_out_of_the_list_survive_the_explosion(env):
 
     with listen(ActorExplodeEvent, keep_only_the_destroyed_block):
         await env.until(lambda: exploded)
-    await env.until(lambda: env.assert_block_present("minecraft:dirt", DESTROYED_POS, is_present=False))
-    env.assert_block_present("minecraft:dirt", SPARED_POS)
+    await env.until(lambda: env.assert_block_present("minecraft:coarse_dirt", DESTROYED_POS, is_present=False))
+    env.assert_block_present("minecraft:coarse_dirt", SPARED_POS)
     env.assert_block_present("minecraft:grass_block", FLOOR_POS)
 
 

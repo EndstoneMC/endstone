@@ -4,7 +4,7 @@ project(endstone_python LANGUAGES CXX)
 set(PYBIND11_FINDPYTHON ON)
 find_package(pybind11 CONFIG REQUIRED)
 
-pybind11_add_module(_python MODULE
+pybind11_add_module(_python MODULE NO_EXTRAS
         actor.cpp
         attribute.cpp
         ban.cpp
@@ -36,28 +36,19 @@ set_target_properties(_python PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED O
 
 if (WIN32)
     find_package(detours CONFIG REQUIRED)
-    pybind11_add_module(_detours MODULE _detours.cpp)
-    target_link_libraries(_detours PRIVATE detours::detours)
+    pybind11_add_module(_detours MODULE NO_EXTRAS _detours.cpp)
+    target_link_libraries(_detours PRIVATE detours::detours pybind11::windows_extras)
     set_target_properties(_detours PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
 endif ()
 
 if (MSVC)
+    target_link_libraries(_python PRIVATE pybind11::windows_extras)
     target_link_options(_python PRIVATE /DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF)
-    target_compile_options(_python PRIVATE /O2 /DNDEBUG /Zi /Gy)
+    target_compile_options(_python PRIVATE /O2 /DNDEBUG /Gy)
 endif ()
 if (UNIX)
     target_link_options(_python PRIVATE -g)
-    target_compile_options(_python PRIVATE -O2 -DNDEBUG -g)
-    if (ENDSTONE_SEPARATE_DEBUG_INFO)
-        add_custom_command(
-                TARGET _python
-                POST_BUILD
-                COMMAND ${CMAKE_OBJCOPY} --only-keep-debug "$<TARGET_FILE:_python>" "$<TARGET_FILE_DIR:_python>/_python.dbg"
-                COMMAND ${CMAKE_OBJCOPY} --strip-debug "$<TARGET_FILE:_python>"
-                COMMAND ${CMAKE_OBJCOPY} --add-gnu-debuglink="$<TARGET_FILE_DIR:_python>/_python.dbg" "$<TARGET_FILE:_python>"
-                COMMENT "Generating debug symbols and stripping binary: $<TARGET_FILE:_python>"
-        )
-    endif ()
+    target_compile_options(_python PRIVATE -O2 -DNDEBUG)
 endif ()
 
 option(ENDSTONE_GENERATE_STUBS "Regenerate endstone/**/__init__.pyi from the built _python extension" ON)
@@ -115,7 +106,4 @@ else ()
 endif ()
 if (MSVC)
     install(FILES $<TARGET_PDB_FILE:_python> DESTINATION "endstone" COMPONENT endstone_wheel OPTIONAL)
-endif ()
-if (UNIX AND ENDSTONE_SEPARATE_DEBUG_INFO)
-    install(FILES "$<TARGET_FILE_DIR:_python>/_python.dbg" DESTINATION "endstone" COMPONENT endstone_wheel OPTIONAL)
 endif ()

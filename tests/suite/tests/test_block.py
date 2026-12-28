@@ -1,5 +1,6 @@
 import pytest
 
+from endstone.block import BlockFace
 from endstone.level import Location
 
 STANDING_SIGN = "minecraft:standing_sign"
@@ -63,6 +64,12 @@ def test_highest_block_is_the_topmost_placed_block(env, server):
     for block in (dimension.get_highest_block_at(x, z), dimension.get_highest_block_at(Location(dimension, x, y, z))):
         assert block.type == "minecraft:diamond_block"
         assert (block.x, block.y, block.z) == (x, y, z)
+
+
+def test_block_relative_to_itself_has_no_offset(server):
+    block = server.level.get_dimension("overworld").get_block_at(1, 2, 3)
+    relative = block.get_relative(BlockFace.SELF)
+    assert (relative.x, relative.y, relative.z) == (1, 2, 3)
 
 
 def test_block_belongs_to_its_dimension(server):

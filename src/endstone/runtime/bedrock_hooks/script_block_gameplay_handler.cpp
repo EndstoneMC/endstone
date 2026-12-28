@@ -57,7 +57,7 @@ bool handleEvent(const BlockTryPlaceByPlayerEvent &event)
     player->getEntity().getComponent<endstone::core::EndstoneServerPlayerComponent>().block_place_override.reset();
     const auto dimension = endstone_player->getDimension();
     auto &block_source = player->getDimension().getBlockSourceFromMainChunkSource();
-    const auto block_face = static_cast<endstone::BlockFace>(event.face);
+    const auto block_face = endstone::core::EndstoneBlockFace::fromMinecraft(event.face);
     const endstone::NotNull<endstone::core::EndstoneBlockState> placed_state =
         std::make_shared<endstone::core::EndstoneBlockState>(dimension, event.pos, event.permutation_to_place);
     const endstone::NotNull<endstone::Block> block_placed =

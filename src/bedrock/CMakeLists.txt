@@ -100,6 +100,7 @@ add_library(bedrock STATIC
         world/item/item.cpp
         world/item/item_descriptor.cpp
         world/item/item_instance.cpp
+        world/item/item_lock_helper.cpp
         world/item/item_stack.cpp
         world/item/item_stack_base.cpp
         world/item/vanilla_item_tags.cpp
@@ -125,6 +126,7 @@ add_library(bedrock STATIC
         world/level/block/block_descriptor.cpp
         world/level/block/block_type.cpp
         world/level/block/campfire_block.cpp
+        world/level/block/crafting_tags.cpp
         world/level/block/fire_block.cpp
         world/level/block/liquid_block.cpp
         world/level/block/resource_drops_context.cpp
@@ -156,9 +158,9 @@ target_compile_definitions(bedrock PUBLIC ENTT_PACKED_PAGE=128)
 target_compile_definitions(bedrock PUBLIC ENTT_NO_MIXIN)
 target_link_libraries(bedrock PUBLIC endstone::endstone aklomp::base64 boost::boost EnTT::EnTT fmt::fmt-header-only glm::glm magic_enum::magic_enum Microsoft.GSL::GSL nonstd::expected-lite)
 if (MSVC)
-    target_compile_options(bedrock PRIVATE /O2 /DNDEBUG /Zi /Gy)
+    target_compile_options(bedrock PRIVATE /O2 /DNDEBUG /Gy)
 endif ()
 if (UNIX)
-    target_compile_options(bedrock PRIVATE -O2 -DNDEBUG -g -fms-extensions)
+    target_compile_options(bedrock PRIVATE -O2 -DNDEBUG -fms-extensions)
 endif ()
 

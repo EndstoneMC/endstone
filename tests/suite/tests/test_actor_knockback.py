@@ -94,3 +94,21 @@ async def test_damage_without_a_damager_fires_no_knockback(env):
         assert run_command(f"damage @e[tag={PIG_TAG}] 1 magic")
         await env.idle(KNOCKBACK_TICKS)
     assert knockbacks == []
+
+
+async def test_damage_by_an_entity_fires_the_event_for_the_bot(env, bot):
+    damager = spawn_tagged(env, DAMAGER_POS, DAMAGER_TAG)
+    knockbacks = []
+
+    def record(event):
+        if event.actor.runtime_id == bot.runtime_id:
+            knockbacks.append(event.source.runtime_id)
+
+    assert run_command(f"gamemode survival {bot.name}")
+    try:
+        with listen(ActorKnockbackEvent, record):
+            assert run_command(f"damage {bot.name} 1 entity_attack entity @e[tag={DAMAGER_TAG}]")
+            await env.until(lambda: knockbacks)
+    finally:
+        run_command(f"gamemode creative {bot.name}")
+    assert knockbacks == [damager.runtime_id]

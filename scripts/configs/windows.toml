@@ -603,6 +603,36 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 4D 89 CE 4C 89 C7 48 89 D6"
 
 [[signatures]]
+name = "?sameItem@ItemDescriptor@@QEBA_NAEBV1@_N@Z"
+relative = false
+extra = 0
+# 1. locate ShareableComponent::getCountToPickUp through its entry in this file; for each shareable entry it calls
+#    ItemStackBase::getDescriptor on the ground stack, then the next direct call takes the entry's descriptor as
+#    this, that stack descriptor and false (xor r8d, r8d): that call is the target
+# 2. confirm the body: no strings; on each side it resolves a deferred impl through the impl's shouldResolve
+#    (vtable +0x78) and resolve (+0x80), returns false when either impl is empty, and otherwise returns this impl's
+#    sameItems (+0x8) on the other impl; the pattern is unique on 1.26.70 and 1.26.71 by a whole-.text scan at the
+#    function start
+# 3. identity: the 1.26.70 PDB public `?sameItem@ItemDescriptor@@QEBA_NAEBV1@_N@Z` is at RVA 0x20086d0; on 1.26.71
+#    the pattern resolves to RVA 0x202d6c0, the same body up to rel32s
+# function prologue
+pattern = "56 57 53 48 83 EC ? 44 89 C3 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 49 08 48 85 C9"
+
+[[signatures]]
+name = "?isItemLocked@ItemLockHelper@@SA_NAEBVItemStackBase@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 69 74 65 6D 5F 6C 6F 63 6B 00" = "minecraft:item_lock\0"; its xrefs are
+#    the ItemLockHelper bodies that look that key up with CompoundTag::get<ByteTag> on the stack's user data (+0x10)
+# 2. the target returns true when the ByteTag exists and is not 0; ItemLockHelper::shouldKeepOnDeath has the same
+#    prologue with "minecraft:keep_on_death" (length 0x17), so the pattern runs to the key length
+#    `mov qword [rsp+28h], 13h`; it is unique on 1.26.70 and 1.26.71 by a whole-.text scan at the function start
+# 3. identity: the 1.26.70 PDB public `?isItemLocked@ItemLockHelper@@SA_NAEBVItemStackBase@@@Z` is at RVA 0x200e740;
+#    on 1.26.71 the pattern resolves to RVA 0x2033730, the same body up to rel32s
+# function prologue (grown to unique)
+pattern = "56 57 48 83 EC ? 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 71 10 48 85 F6 74 ? 48 8D 3D ? ? ? ? 48 89 7C 24 ? 48 C7 44 24 ? 13 00 00 00"
+
+[[signatures]]
 name = "?fromTag@ItemInstance@@SA?AV1@AEBVCompoundTag@@@Z"
 relative = false
 extra = 0
@@ -1046,6 +1076,21 @@ extra = 0
 pattern = "55 41 57 41 56 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 80 B9 ? ? ? ? ? 0F 85 ? ? ? ? 48 89 CE 48 8B 51"
 
 [[signatures]]
+name = "?doRespawnIfReady@PlayerDimensionTransferer@@UEAA_NAEAVPlayer@@AEAVChangeDimensionRequest@@PEAUAddLimboActorHelper@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "33 20 70 6C 61 79 65 72 20 63 68 61 6E 67 65 44 69 6D 65 6E 73 69 6F 6E 00" = "3 player
+#    changeDimension\0" (one .rdata copy, one xref); its lea at RVA 0x2fca95e on 1.26.71 is inside the .pdata function
+#    at RVA 0x2fca910, PlayerDimensionTransferer::playerPrepareRegion
+# 2. that function's one .rdata qword reference is at RVA 0xb978a98, slot 11 of PlayerDimensionTransferer's vftable
+# 3. doRespawnIfReady is slot 18, seven slots on (RVA 0x2fcbe70 on 1.26.71)
+# 4. identity: the same steps on 1.26.70 reach slot 18 of `??_7PlayerDimensionTransferer@@6B@` (RVA 0xb94fa40); the
+#    1.26.70 PDB has no public for it, and its function symbol `PlayerDimensionTransferer::doRespawnIfReady` is at RVA
+#    0x2fa6e80; the 1.26.71 body has the same size and instruction sequence
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4D 89 CE 4D 89 C5 48 89 D7"
+
+[[signatures]]
 name = "?initFromDefinition@ProjectileComponent@@QEAAXAEAVActor@@@Z"
 relative = false
 extra = 0
@@ -1278,6 +1323,24 @@ extra = 0
 #    is at RVA 0x8ce170
 # function prologue (unique; the sole call site is over 32 bytes)
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
+
+[[signatures]]
+name = "?comparePlayerActionComponent@ValidateClientPlayerActionSystem@@YAXAEBVStrictEntityContext@@AEBUPlayerActionComponent@@AEBUServerPlayerCurrentMovementComponent@@AEAUActorDataDirtyFlagsComponent@@AEAUAttributesComponent@@AEBV?$Optional@$$CBUActorUniqueIDComponent@@@@AEBV?$Optional@$$CBUAbilitiesComponent@@@@AEBV?$EntityModifier@USendPacketsComponent@@@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "50 6C 61 79 65 72 41 63 74 69 6F 6E 43 6F 6D 70 61 72 69 73 6F 6E 53 79 73 74 65 6D 00" =
+#    "PlayerActionComparisonSystem\0" (unique, one rip-relative reference at 0x70f8ebe on 1.26.71), in
+#    ValidateClientPlayerActionSystem::registerServerSystems (0x70f8e50 on 1.26.71)
+# 2. that function loads the vtable of the system's StrictTickingSystemFunctionAdapter just before the string; slot 5
+#    of that vtable is the adapter's tick (0x7106d40 on 1.26.71), which loads the compare's address with
+#    `lea rax, [rip+...]`, the only code reference to it (0x7106d5b on 1.26.71), and passes it to the view's each
+# 3. the compare (0x70f88d0 on 1.26.71) starts by calling PlayerAuthInputPacketPayload::readIntoComponent on
+#    [r8+0x30] and XORs the result with the bitset at [rdx]
+# 4. identity, against the 1.26.70 named database: the PDB procedure record
+#    `ValidateClientPlayerActionSystem::comparePlayerActionComponent`, which has no public, is at RVA 0x70d3570, the
+#    pattern's one match on 1.26.70
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 CE 48 89 D3 48 89 CF 49 8D 48 30 48 8D 55 ? E8 ? ? ? ? 4C 8B 3B 4C 33 7D"
 
 [[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"

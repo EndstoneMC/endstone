@@ -41,6 +41,7 @@
 #include "bedrock/world/level/level.h"
 #include "endstone/block/block.h"
 #include "endstone/color_format.h"
+#include "endstone/core/block/block_face.h"
 #include "endstone/core/boss/boss_bar.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_factory.h"
@@ -49,8 +50,6 @@
 #include "endstone/core/plugin/plugin_manager.h"
 #include "endstone/core/server.h"
 #include "endstone/core/skin.h"
-#include "endstone/event/actor/actor_toggle_glide_event.h"
-#include "endstone/event/actor/actor_toggle_swim_event.h"
 #include "endstone/event/block/block_damage_abort_event.h"
 #include "endstone/event/player/player_edit_book_event.h"
 #include "endstone/event/player/player_emote_event.h"
@@ -59,10 +58,6 @@
 #include "endstone/event/player/player_jump_event.h"
 #include "endstone/event/player/player_move_event.h"
 #include "endstone/event/player/player_skin_change_event.h"
-#include "endstone/event/player/player_toggle_crawl_event.h"
-#include "endstone/event/player/player_toggle_flight_event.h"
-#include "endstone/event/player/player_toggle_sneak_event.h"
-#include "endstone/event/player/player_toggle_sprint_event.h"
 #include "endstone/inventory/meta/book_meta.h"
 #include "endstone/inventory/meta/writable_book_meta.h"
 #include "endstone/runtime/hook.h"
@@ -352,54 +347,6 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
 
     const auto &server = endstone::core::EndstoneServer::getInstance();
     const auto &plugin_manager = server.getEndstonePluginManager();
-    if (plugin_manager.isEventRegistered<PlayerToggleSprintEvent>()) {
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StartSprinting) && !player->isSprinting()) {
-            EndstoneEventFactory::call<PlayerToggleSprintEvent>(endstone_player, true);
-        }
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StopSprinting) && player->isSprinting()) {
-            EndstoneEventFactory::call<PlayerToggleSprintEvent>(endstone_player, false);
-        }
-    }
-    if (plugin_manager.isEventRegistered<PlayerToggleSneakEvent>()) {
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StartSneaking) && !player->isSneaking()) {
-            EndstoneEventFactory::call<PlayerToggleSneakEvent>(endstone_player, true);
-        }
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StopSneaking) && player->isSneaking()) {
-            EndstoneEventFactory::call<PlayerToggleSneakEvent>(endstone_player, false);
-        }
-    }
-    if (plugin_manager.isEventRegistered<ActorToggleSwimEvent>()) {
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StartSwimming) && !player->isSwimming()) {
-            EndstoneEventFactory::call<ActorToggleSwimEvent>(endstone_player, true);
-        }
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StopSwimming) && player->isSwimming()) {
-            EndstoneEventFactory::call<ActorToggleSwimEvent>(endstone_player, false);
-        }
-    }
-    if (plugin_manager.isEventRegistered<ActorToggleGlideEvent>()) {
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StartGliding) && !player->isGliding()) {
-            EndstoneEventFactory::call<ActorToggleGlideEvent>(endstone_player, true);
-        }
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StopGliding) && player->isGliding()) {
-            EndstoneEventFactory::call<ActorToggleGlideEvent>(endstone_player, false);
-        }
-    }
-    if (plugin_manager.isEventRegistered<PlayerToggleCrawlEvent>()) {
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StartCrawling) && !player->isCrawling()) {
-            EndstoneEventFactory::call<PlayerToggleCrawlEvent>(endstone_player, true);
-        }
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StopCrawling) && player->isCrawling()) {
-            EndstoneEventFactory::call<PlayerToggleCrawlEvent>(endstone_player, false);
-        }
-    }
-    if (plugin_manager.isEventRegistered<PlayerToggleFlightEvent>() && endstone_player->getAllowFlight()) {
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StartFlying) && !player->isFlying()) {
-            EndstoneEventFactory::call<PlayerToggleFlightEvent>(endstone_player, true);
-        }
-        if (packet.getInput(PlayerAuthInputPacket::InputData::StopFlying) && player->isFlying()) {
-            EndstoneEventFactory::call<PlayerToggleFlightEvent>(endstone_player, false);
-        }
-    }
 
     auto &actions = packet.payload.player_block_actions.actions_;
     for (auto it = actions.begin(); it != actions.end();) {
@@ -409,7 +356,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
             const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             auto e = EndstoneEventFactory::call<PlayerInteractEvent>(
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item, block,
-                static_cast<BlockFace>(action.facing), std::nullopt);
+                EndstoneBlockFace::fromMinecraft(static_cast<FacingID>(action.facing)), std::nullopt);
             if (e->isCancelled()) {
                 it = actions.erase(it);
                 continue;

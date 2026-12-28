@@ -46,6 +46,86 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
              "Constructs a new ItemStack with this item type.")
         .def_static("get", &ItemType::get, py::arg("name"), "Attempts to get the ItemType with the given name.");
 
+    auto recipe_choice = py::class_<RecipeChoice, py::smart_holder>(m, "RecipeChoice", R"doc(
+        Represents a potential item match within a recipe.
+
+        All choices within a recipe must be satisfied for it to be craftable.
+    )doc");
+    recipe_choice.def("test", &RecipeChoice::test, py::arg("item"), R"doc(
+        Checks whether an item satisfies this choice, as when crafting.
+
+        A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.
+    )doc");
+    py::class_<RecipeChoice::ItemTypeChoice, RecipeChoice, py::smart_holder>(
+        recipe_choice, "ItemTypeChoice",
+        "Represents a choice that will be valid if the item type matches any of the item types in the set.")
+        .def(py::init<std::vector<ItemTypeId>>(), py::arg("item_types"))
+        .def_property_readonly("item_types", &RecipeChoice::ItemTypeChoice::getItemTypes,
+                               "Gets the item types which satisfy this choice.");
+    py::class_<RecipeChoice::ExactChoice, RecipeChoice, py::smart_holder>(recipe_choice, "ExactChoice", R"doc(
+        Represents a choice that will be valid only if one of the stacks is matched by item type and data.
+
+        The NBT of these stacks is ignored.
+    )doc")
+        .def(py::init<std::vector<ItemStack>>(), py::arg("choices"))
+        .def_property_readonly("choices", &RecipeChoice::ExactChoice::getChoices,
+                               "Gets the items which satisfy this choice.");
+    py::class_<RecipeChoice::PredicateChoice, RecipeChoice, py::smart_holder>(recipe_choice, "PredicateChoice", R"doc(
+        Represents a choice that will be valid only if an item matches the predicate of a server recipe, such as a
+        Molang expression.
+    )doc");
+
+    py::class_<Recipe, py::smart_holder>(m, "Recipe", "Represents some type of crafting recipe.")
+        .def_property_readonly("result", &Recipe::getResult, "Get the result of this recipe.");
+    py::class_<CraftingRecipe, Recipe, py::smart_holder>(m, "CraftingRecipe",
+                                                         "Represents a shaped or shapeless crafting recipe.")
+        .def_property_readonly("id", &CraftingRecipe::getId, "Get the identifier of this recipe.");
+    py::class_<ShapedRecipe, CraftingRecipe, py::smart_holder>(m, "ShapedRecipe",
+                                                               "Represents a shaped (ie normal) crafting recipe.")
+        .def(py::init<RecipeId, ItemStack>(), py::arg("id"), py::arg("result"))
+        .def_property("shape", &ShapedRecipe::getShape, &ShapedRecipe::shape, R"doc(
+            Gets or sets the rows of the shape.
+
+            Each character represents a different ingredient; excluding space characters, which must be empty, exactly
+            what each character represents is set separately.
+
+            Raises:
+                ValueError: If the rows are not 1 to 3 rows of 1 to 3 characters, all of the same length.
+        )doc")
+        .def("set_ingredient", &ShapedRecipe::setIngredient, py::arg("key"), py::arg("ingredient"),
+             py::return_value_policy::reference, R"doc(
+            Sets the `RecipeChoice` that a character in the recipe shape refers to.
+
+            Args:
+                key: The character that represents the ingredient in the shape.
+                ingredient: The ingredient.
+
+            Returns:
+                The changed recipe, so you can chain calls.
+
+            Raises:
+                ValueError: If the key is a space character or does not appear in the shape.
+        )doc")
+        .def_property_readonly("choice_map", &ShapedRecipe::getChoiceMap, "Get a copy of the choice map.");
+    py::class_<ShapelessRecipe, CraftingRecipe, py::smart_holder>(m, "ShapelessRecipe", R"doc(
+        Represents a shapeless recipe, where the arrangement of the ingredients on the crafting grid does not matter.
+    )doc")
+        .def(py::init<RecipeId, ItemStack>(), py::arg("id"), py::arg("result"))
+        .def("add_ingredient", &ShapelessRecipe::addIngredient, py::arg("ingredient"),
+             py::return_value_policy::reference, R"doc(
+            Adds the specified ingredient.
+
+            Args:
+                ingredient: The ingredient to add.
+
+            Returns:
+                The changed recipe, so you can chain calls.
+
+            Raises:
+                ValueError: If the recipe already has 9 ingredients.
+        )doc")
+        .def_property_readonly("choice_list", &ShapelessRecipe::getChoiceList, "Get the list of ingredient choices.");
+
     py::class_<ItemMeta, py::smart_holder>(m, "ItemMeta", "Represents the metadata of a generic item.")
         .def("clone", &ItemMeta::clone, "Creates a clone of the current metadata.")
         .def_property_readonly("has_display_name", &ItemMeta::hasDisplayName, "Checks for existence of a display name.")

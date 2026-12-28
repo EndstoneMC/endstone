@@ -14,21 +14,30 @@
 
 #pragma once
 
+#include "endstone/identifier.h"
 #include "endstone/inventory/item_stack.h"
+#include "endstone/object.h"
 
 namespace endstone {
+class Recipe;
+using RecipeId = Identifier<Recipe>;
+
 /**
  * @brief Represents some type of crafting recipe.
  */
-class Recipe {
+class Recipe : public Object {
 public:
-    virtual ~Recipe() = default;
-
     /**
      * @brief Get the result of this recipe.
      *
      * @return The result stack
      */
     [[nodiscard]] virtual ItemStack getResult() const = 0;
+
+    [[nodiscard]] ClassInfo getClassInfo() const override { return typeid(Recipe); }
+    [[nodiscard]] bool isInstanceOf(ClassInfo target) const override
+    {
+        return target == typeid(Recipe) || target == typeid(Object);
+    }
 };
 }  // namespace endstone

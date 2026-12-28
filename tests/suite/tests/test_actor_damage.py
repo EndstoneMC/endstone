@@ -79,3 +79,19 @@ async def test_raised_damage_kills_the_mob(env, server):
         assert damage_pig(1, "magic")
     assert raised
     await env.until(lambda: env.assert_entity_present_in_area(PIG, is_present=False))
+
+
+def test_damage_fires_the_event_for_the_bot(env, bot):
+    damaged = []
+
+    def record(event):
+        if event.actor.runtime_id == bot.runtime_id:
+            damaged.append((event.damage, event.damage_source.type))
+
+    assert run_command(f"gamemode survival {bot.name}")
+    try:
+        with listen(ActorDamageEvent, record):
+            assert run_command(f"damage {bot.name} 4 magic")
+    finally:
+        run_command(f"gamemode creative {bot.name}")
+    assert damaged == [(4.0, "magic")]

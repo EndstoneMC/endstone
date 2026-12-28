@@ -22,9 +22,11 @@
 #include "bedrock/entity/components/actor_owner_component.h"
 #include "bedrock/world/level/block/bedrock_block_names.h"
 #include "bedrock/world/level/dimension/vanilla_dimensions.h"
+#include "endstone/actor/mob.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/level/chunk.h"
 #include "endstone/core/level/level.h"
+#include "endstone/core/player.h"
 
 namespace endstone::core {
 EndstoneDimension::EndstoneDimension(WeakRef<::Dimension> dimension, EndstoneLevel &level)
@@ -111,10 +113,10 @@ NotNull<Item> EndstoneDimension::dropItem(const Location location, const ItemSta
     return actor->getEndstoneActor<EndstoneItem>();
 }
 
-Nullable<Actor> EndstoneDimension::spawnActor(Location location, std::string type)
+Nullable<Actor> EndstoneDimension::spawnActor(Location location, Identifier<ActorType> type)
 {
     auto &actor_factory = level_.getHandle().getActorFactory();
-    const auto id = ActorDefinitionIdentifier(type);
+    const auto id = ActorDefinitionIdentifier(std::string(type));
     auto entity = actor_factory.createSpawnedActor(id, nullptr, {location.getX(), location.getY(), location.getZ()},
                                                    {location.getPitch(), location.getYaw()});
     const auto *actor =
@@ -135,6 +137,27 @@ std::vector<NotNull<Actor>> EndstoneDimension::getActors() const
         }
         result.push_back(actor);
     }
+    return result;
+}
+
+std::vector<NotNull<Mob>> EndstoneDimension::getMobs() const
+{
+    std::vector<NotNull<Mob>> result;
+    for (const auto &actor : getActors()) {
+        if (const auto mob = actor.as<Mob>()) {
+            result.push_back(mob.value());
+        }
+    }
+    return result;
+}
+
+std::vector<NotNull<Player>> EndstoneDimension::getPlayers() const
+{
+    std::vector<NotNull<Player>> result;
+    getHandle().forEachPlayer([&](::Player &player) {
+        result.emplace_back(player.getEndstoneActor<EndstonePlayer>());
+        return true;
+    });
     return result;
 }
 

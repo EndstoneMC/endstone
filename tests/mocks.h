@@ -52,6 +52,9 @@ public:
     MOCK_METHOD(void, broadcastMessage, (const endstone::Message &), (const, override));
     MOCK_METHOD(bool, isPrimaryThread, (), (const, override));
     MOCK_METHOD(endstone::ItemFactory &, getItemFactory, (), (const, override));
+    MOCK_METHOD(endstone::Nullable<endstone::Recipe>, getRecipe, (endstone::Identifier<endstone::Recipe>),
+                (const, override));
+    MOCK_METHOD(std::vector<endstone::NotNull<endstone::Recipe>>, getRecipes, (), (const, override));
     MOCK_METHOD(endstone::Nullable<endstone::Scoreboard>, getScoreboard, (), (const, override));
     MOCK_METHOD(endstone::NotNull<endstone::Scoreboard>, createScoreboard, (), (override));
     MOCK_METHOD(float, getCurrentMillisecondsPerTick, (), (override));

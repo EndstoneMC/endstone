@@ -4,7 +4,7 @@ import enum
 import typing
 
 from endstone import GameMode, Player, Skin
-from endstone.actor import Actor, Item, Mob
+from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block, BlockFace, BlockState
 from endstone.command import CommandSender
 from endstone.damage import DamageSource
@@ -181,11 +181,19 @@ class ActorEvent(Event):
     def actor(self) -> Actor:
         """Returns the Actor involved in this event"""
 
+    @property
+    def actor_type(self) -> ActorType:
+        """The `ActorType` of the actor involved in this event."""
+
 class MobEvent(Event):
     """Represents an Mob-related event."""
     @property
     def actor(self) -> Mob:
         """Returns the Mob involved in this event"""
+
+    @property
+    def actor_type(self) -> ActorType:
+        """The `ActorType` of the actor involved in this event."""
 
 class ActorDamageEvent(MobEvent, Cancellable):
     """Called when an Actor is damaged."""

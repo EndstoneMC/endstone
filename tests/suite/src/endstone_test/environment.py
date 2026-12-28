@@ -88,12 +88,12 @@ class Environment:
                 pytest.fail(f"until timed out after {waited} ticks", pytrace=False)
             waited += 1
 
-    async def join_bot(self):
+    async def join_bot(self, name=BOT_NAME):
         server = plugin.server
         bot = Bot(
             "127.0.0.1",
             server.port,
-            BOT_NAME,
+            name,
             server.protocol_version,
             server.minecraft_version,
             self.world_block_location,
@@ -188,11 +188,28 @@ class Environment:
             raise RuntimeError(f"command failed: {command}")
         try:
             run_command(f"kill @e[type=!player,{volume}]")
-            await self.until(lambda: not run_command(f"testfor @e[type=!player,{volume}]"))
+            await self.until(lambda: not run_command(f"testfor @e[type=!player,type=!item,type=!xp_orb,{volume}]"))
+            await self.until(
+                lambda: (
+                    not any(actor.is_dead and actor.type != "minecraft:player" for actor in plugin.server.level.actors)
+                )
+            )
             run_command(f"kill @e[type=item,{volume}]")
             run_command(f"kill @e[type=xp_orb,{volume}]")
         finally:
             run_command("gamerule domobloot true")
+
+    async def assert_riding(self, rider_selector, vehicle_selector, is_riding=True):
+        command = f"ride {rider_selector} start_riding {vehicle_selector}"
+        await self.idle(5)
+        for selector in (rider_selector, vehicle_selector):
+            if not run_command(f"testfor {selector}"):
+                raise AssertionError(f"expected {selector} to match an entity")
+        if is_riding:
+            if run_command(command):
+                raise AssertionError(f"expected {rider_selector} riding {vehicle_selector}")
+        else:
+            await self.until(lambda: run_command(command))
 
     def assert_objective_present(self, name, is_present=True):
         probe = "suite_objective_probe"
@@ -224,6 +241,11 @@ class Environment:
         command = f'execute in {dimension.key} run testfor @a[name="{name}",{volume}]'
         if not run_command(command):
             raise AssertionError(f"expected {name} in dimension {dimension}")
+
+    def assert_player_alive(self, name, is_alive=True):
+        if run_command(f'testfor @p[name="{name}"]') != is_alive:
+            expected = "alive" if is_alive else "dead"
+            raise AssertionError(f"expected {name} {expected}")
 
 
 def _dispatch(name, event):

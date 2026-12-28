@@ -1,8 +1,8 @@
 import enum
 import typing
 
-from endstone import Identifier
-from endstone.actor import Actor, Item
+from endstone import Identifier, Player
+from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block
 from endstone.inventory import ItemStack
 from endstone.util import Vector
@@ -107,12 +107,20 @@ class Dimension:
     def drop_item(self, location: Location, item: ItemStack) -> Item:
         """Drops an item at the specified Location"""
 
-    def spawn_actor(self, location: Location, type: str) -> Actor | None:
+    def spawn_actor(self, location: Location, type: Identifier[ActorType] | str) -> Actor | None:
         """Creates an actor at the given Location"""
 
     @property
     def actors(self) -> list[Actor]:
         """Get a list of all actors in this dimension"""
+
+    @property
+    def mobs(self) -> list[Mob]:
+        """Get a list of all mobs in this dimension"""
+
+    @property
+    def players(self) -> list[Player]:
+        """Get a list of all players in this dimension"""
 
 class Location:
     """Represents a 3-dimensional location in a dimension within a level."""

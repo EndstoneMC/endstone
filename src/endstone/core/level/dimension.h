@@ -35,8 +35,10 @@ public:
     [[nodiscard]] NotNull<Block> getHighestBlockAt(Location location) const override;
     [[nodiscard]] std::vector<NotNull<Chunk>> getLoadedChunks() override;
     [[nodiscard]] NotNull<Item> dropItem(Location location, const ItemStack &item) override;
-    [[nodiscard]] Nullable<Actor> spawnActor(Location location, std::string type) override;
+    [[nodiscard]] Nullable<Actor> spawnActor(Location location, Identifier<ActorType> type) override;
     [[nodiscard]] std::vector<NotNull<Actor>> getActors() const override;
+    [[nodiscard]] std::vector<NotNull<Mob>> getMobs() const override;
+    [[nodiscard]] std::vector<NotNull<Player>> getPlayers() const override;
 
     [[nodiscard]] ::Dimension &getHandle() const;
 

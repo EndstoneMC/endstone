@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 91> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -72,8 +72,12 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbol
     {"?executeWorldInteraction@InventoryTransaction@@SA?AW4InventoryTransactionError@@PEAXAEAVPlayer@@AEBVInventoryAction@@@Z", 45272720},
     // Item
     {"?readUserData@Item@@UEBAXAEAVItemStackBase@@AEAVIDataInput@@AEAVReadOnlyBinaryStream@@@Z", 33646912},
+    // ItemDescriptor
+    {"?sameItem@ItemDescriptor@@QEBA_NAEBV1@_N@Z", 33740480},
     // ItemInstance
     {"?fromTag@ItemInstance@@SA?AV1@AEBVCompoundTag@@@Z", 33762512},
+    // ItemLockHelper
+    {"?isItemLocked@ItemLockHelper@@SA_NAEBVItemStackBase@@@Z", 33765168},
     // ItemRegistry
     {"?lookupByName@ItemRegistry@@AEBA?AV?$WeakPtr@VItem@@@@AEAHV?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", 29199952},
     // ItemStackBase
@@ -126,6 +130,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbol
     {"?stopSleepInBed@Player@@UEAAX_N0@Z", 24378128},
     {"?take@Player@@QEAA_NAEAVActor@@HH@Z", 24442592},
     {"?teleportTo@Player@@UEAAXAEBVVec3@@_NHH1@Z", 24366816},
+    // PlayerDimensionTransferer
+    {"?doRespawnIfReady@PlayerDimensionTransferer@@UEAA_NAEAVPlayer@@AEAVChangeDimensionRequest@@PEAUAddLimboActorHelper@@@Z", 50118256},
     // PlayerLocationSender
     {"?_forEachClientPlayerPair@PlayerLocationSender@@AEAAXAEBV?$vector@VWeakEntityRef@@V?$allocator@VWeakEntityRef@@@std@@@std@@V?$function@$$A6AXAEBVUserEntityIdentifierComponent@@AEBVPlayer@@1@Z@3@@Z", 50134416},
     // ProjectileComponent
@@ -152,6 +158,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 87> symbol
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9384112},
     // ShareableComponent
     {"?getCountToPickUp@ShareableComponent@@QEBAHAEBVActor@@AEBVItemStack@@@Z", 117816384},
+    // ValidateClientPlayerActionSystem
+    {"?comparePlayerActionComponent@ValidateClientPlayerActionSystem@@YAXAEBVStrictEntityContext@@AEBUPlayerActionComponent@@AEBUServerPlayerCurrentMovementComponent@@AEAUActorDataDirtyFlagsComponent@@AEAUAttributesComponent@@AEBV?$Optional@$$CBUActorUniqueIDComponent@@@@AEBV?$Optional@$$CBUAbilitiesComponent@@@@AEBV?$EntityModifier@USendPacketsComponent@@@@@Z", 118458576},
     // VanillaWaypointManager
     {"?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z", 74088864},
     // WeatherManager

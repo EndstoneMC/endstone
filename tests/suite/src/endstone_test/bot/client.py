@@ -30,10 +30,19 @@ class Client:
         self.pos = None
         self.rot = None
         self.teleported = False
+        self.searching_for_spawn = asyncio.Event()
+        self._ability_layers = {}
+        self.riding = False
+        self.sneaking = False
+        self.sprinting = False
+        self.gliding = False
         self.inventory = {}
         self.sent_deltas = []
         self.block_runtime_ids = {}
         self.texts = []
+        self.entities = set()
+        self.players = set()
+        self.actor_identifiers = None
         self.disconnect_packet = None
         self.error = None
         self._connection = Connection(host, port)
@@ -45,6 +54,31 @@ class Client:
     @property
     def server_auth_block_breaking(self):
         return self.start_game.movement_settings.server_auth_block_breaking
+
+    @property
+    def flying(self):
+        return self._ability(bp.AbilitiesIndex.FLYING)
+
+    @property
+    def may_fly(self):
+        return self._ability(bp.AbilitiesIndex.MAY_FLY)
+
+    @property
+    def instabuild(self):
+        return self._ability(bp.AbilitiesIndex.INSTABUILD)
+
+    def set_ability(self, layer, index, value):
+        abilities_set, ability_values = self._ability_layers.get(layer, (0, 0))
+        mask = 1 << index
+        ability_values = ability_values | mask if value else ability_values & ~mask
+        self._ability_layers[layer] = (abilities_set | mask, ability_values)
+
+    def _ability(self, index):
+        for layer in sorted(self._ability_layers, reverse=True):
+            abilities_set, ability_values = self._ability_layers[layer]
+            if _bit(abilities_set, index):
+                return _bit(ability_values, index)
+        return False
 
     async def connect(self):
         await self._connection.connect(self.login.create_signer())
@@ -151,6 +185,73 @@ class Client:
             self.rot = packet.rot
             self.teleported = packet.reset_position == bp.PlayerPositionModeComponent.PositionMode.TELEPORT
 
+    async def _on_ChangeDimensionPacket(self, packet):
+        if not packet.respawn:
+            self.queue(
+                self.packets["PlayerActionPacket"](
+                    runtime_id=self.runtime_id,
+                    action=bp.PlayerActionType.CHANGE_DIMENSION_ACK,
+                )
+            )
+
+    async def _on_RespawnPacket(self, packet):
+        if not self.spawned.is_set():
+            return
+        if packet.state == bp.PlayerRespawnState.SEARCHING_FOR_SPAWN:
+            self.searching_for_spawn.set()
+        elif packet.state == bp.PlayerRespawnState.READY_TO_SPAWN:
+            self.searching_for_spawn.clear()
+            self.pos = packet.pos
+            self.queue(
+                self.packets["PlayerActionPacket"](
+                    runtime_id=self.runtime_id,
+                    action=bp.PlayerActionType.RESPAWN,
+                    face=-1,
+                )
+            )
+
+    async def _on_ShowCreditsPacket(self, packet):
+        show_credits = self.packets["ShowCreditsPacket"]
+        if packet.player_id == self.runtime_id and packet.credits_state == show_credits.CreditsState.START:
+            self.queue(show_credits(player_id=self.runtime_id, credits_state=show_credits.CreditsState.FINISHED))
+
+    async def _on_UpdateAbilitiesPacket(self, packet):
+        if packet.data.target_player != self.start_game.entity_id:
+            return
+        self._ability_layers = {
+            layer.serialized_layer: (layer.abilities_set, layer.ability_values) for layer in packet.data.layers
+        }
+
+    async def _on_UpdatePlayerGameTypePacket(self, packet):
+        if packet.target_player != self.start_game.entity_id:
+            return
+        layer = bp.SerializedAbilitiesData.SerializedAbilitiesLayer
+        self._ability_layers.pop(layer.SPECTATOR, None)
+        if packet.player_game_type == bp.GameType.CREATIVE:
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.MAY_FLY, True)
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.INSTABUILD, True)
+        elif packet.player_game_type in (bp.GameType.SURVIVAL, bp.GameType.ADVENTURE):
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.FLYING, False)
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.MAY_FLY, False)
+            self.set_ability(layer.BASE, bp.AbilitiesIndex.INSTABUILD, False)
+        elif packet.player_game_type == bp.GameType.SPECTATOR:
+            self.set_ability(layer.SPECTATOR, bp.AbilitiesIndex.FLYING, True)
+            self.set_ability(layer.SPECTATOR, bp.AbilitiesIndex.MAY_FLY, False)
+            self.set_ability(layer.SPECTATOR, bp.AbilitiesIndex.INSTABUILD, False)
+
+    async def _on_SetActorDataPacket(self, packet):
+        if packet.id != self.runtime_id:
+            return
+        for item in packet.packed_items.data:
+            if item.id == bp.ActorDataIDs.RESERVED_0:
+                self.sneaking = _bit(item.payload.value, bp.ActorFlags.SNEAKING)
+                self.sprinting = _bit(item.payload.value, bp.ActorFlags.SPRINTING)
+                self.gliding = _bit(item.payload.value, bp.ActorFlags.GLIDING)
+
+    async def _on_SetActorLinkPacket(self, packet):
+        if packet.link.b == self.start_game.entity_id:
+            self.riding = packet.link.type != bp.ActorLinkType.NONE
+
     async def _on_CorrectPlayerMovePredictionPacket(self, packet):
         if packet.prediction_type == bp.RewindType.PLAYER:
             x, y, z = packet.pos.x, packet.pos.y, packet.pos.z
@@ -175,6 +276,31 @@ class Client:
         for block in packet.blocks_changed.standards:
             self.block_runtime_ids[(block.pos.x, block.pos.y, block.pos.z)] = block.runtime_id
 
+    async def _on_AddActorPacket(self, packet):
+        self.entities.add(packet.entity_id)
+
+    async def _on_AddPlayerPacket(self, packet):
+        self.entities.add(packet.abilities_data.target_player)
+
+    async def _on_AddItemActorPacket(self, packet):
+        self.entities.add(packet.id)
+
+    async def _on_AddPaintingPacket(self, packet):
+        self.entities.add(packet.entity_id)
+
+    async def _on_RemoveActorPacket(self, packet):
+        self.entities.discard(packet.entity_id)
+
+    async def _on_PlayerListPacket(self, packet):
+        for entry in packet.entries:
+            if entry.action == bp.PlayerListPacketType.ADD:
+                self.players.add(entry.uuid)
+            else:
+                self.players.discard(entry.uuid)
+
+    async def _on_AvailableActorIdentifiersPacket(self, packet):
+        self.actor_identifiers = packet.identifier_list
+
     async def _on_TextPacket(self, packet):
         self.texts.append(packet)
 
@@ -188,3 +314,7 @@ class Client:
     async def _on_DisconnectPacket(self, packet):
         self.disconnect_packet = packet
         await self.close()
+
+
+def _bit(value, index):
+    return (value >> index) & 1 == 1

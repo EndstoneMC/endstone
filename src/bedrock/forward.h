@@ -28,7 +28,6 @@ template <class T>
 class NotNull;
 
 namespace core {
-class EndstoneActor;
 class EndstoneLevel;
 class EndstonePacketHandler;
 class EndstonePlayer;
@@ -41,18 +40,21 @@ using AttributeMessageType = int64_t;
 
 // Classes
 class _TickPtr;  // NOLINT
+struct AbilitiesComponent;
 class ActionQueue {};
 class Actor;
 class ActorAnimationControllerGroup;
 class ActorAnimationGroup;
 struct ActorBlockSyncMessage;
 struct ActorChunkTransferEntry;
+struct ActorDataDirtyFlagsComponent;
 class ActorDefinition;
 class ActorDefinitionDescriptor {};
 class ActorDefinitionDiffList {};
 class ActorDefinitionGroup;
 class ActorDimensionTransferManager;
 class ActorEventBroadcaster;
+struct ActorFactoryArguments {};
 class ActorFetcher;
 class ActorInfoRegistry;
 struct ActorHeadRotationComponent;
@@ -61,6 +63,7 @@ struct ActorRotationComponent;
 class ActorRuntimeIDManager;
 class ActorSpawnRuleGroup;
 class ActorTickNeededComponent;
+struct ActorUniqueIDComponent;
 struct ActorUnloadedChunkTransferEntry;
 class AllowList;
 class AnimationComponent;
@@ -68,6 +71,7 @@ class AppConfigs;
 class AppPlatform;
 class ArmorTrimUnloader;
 class AsyncJoinTaskManager {};
+struct AttributesComponent;
 struct AutoCompleteInformation;
 class AutomationBehaviorTreeGroup;
 class BackgroundTaskBase;
@@ -100,6 +104,7 @@ class CameraRegistry;
 class CDNConfig;
 class ChalkboardBlockActor;
 class ChangeDimensionPacket;
+class ChangeDimensionRequest;
 class ChestBlockActor;
 struct ChunkGenContext;
 class ChunkGenerationManager;
@@ -133,6 +138,8 @@ class EditorAllowList;
 struct EducationLevelSettings;
 class EducationSettingsManager;
 class EduSystems;
+class EntityContext;
+class EntityRegistry;
 class EntityStorageBlockActorComponent {};
 class EntitySystems;
 class Experiments;
@@ -144,6 +151,7 @@ class FrameUpdateContextBase;
 class GameEventDispatcher {};
 class GameMode;
 class GameModuleServer;
+class GameplayUserManager;
 class GameSpecificNetEventCallback;
 class GameTestLevelListener {};
 class GameTestNetworkAdapter;
@@ -160,6 +168,7 @@ class IContainerRegistryTracker;
 class IContentTierManager;
 class IDynamicContainerSerialization;
 class IEduSystems;
+class IEntityInitializer;
 class IFileAccess;
 class IFoodItemComponent;
 class IGameModuleShared;
@@ -238,6 +247,7 @@ class PhotoManager;
 class PhotoStorage;
 class Player;
 class PlayerAbilitiesManager;
+struct PlayerActionComponent;
 struct PlayerContainerRefresher;
 struct PlayerDestroyProgressCacheComponent;
 class PlayerLimboActorManager;
@@ -280,6 +290,7 @@ class ScriptDeferredFlushTracker;
 class ScriptPackSettingsCache;
 class SearchQuery;
 class Seasons {};
+struct SendPacketsComponent;
 class ServerAudioContentRegistrationHandler;
 class ServerConnectionAuthValidator;
 class ServerInstanceEventHandler {};
@@ -292,6 +303,7 @@ class ServerPackSettingsFactory;
 class ServerParticleManager;
 class ServerPlayer;
 struct ServerPlayerBroadcastMoveSystem;
+struct ServerPlayerCurrentMovementComponent;
 class ServerPlayerSleepManager;
 struct Shareable;
 struct SnapshotFilenameAndLength;
@@ -300,6 +312,7 @@ class SoundPlayerInterface;
 class SpawnConditions;
 class SpawnGroupRegistry;
 struct SpawnSettings;
+class StrictEntityContext;
 class StructureManager;
 class StructureSpawnRegistry;
 class SubChunkBrightnessStorage;
@@ -498,10 +511,14 @@ public:
 };
 
 // Template Classes
+template <typename... Components>
+class EntityModifier;
 template <typename Type, typename... Args>
 class Factory;
 template <typename T>
 class LevelChunkGridAreaElement;
+template <typename Component>
+class Optional;
 template <typename Type, typename... Args>
 class OwnerPtrFactory;
 template <typename T>

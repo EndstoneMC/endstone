@@ -315,6 +315,7 @@ void init_logger(py::module &m)
 
 void init_registry(py::module_ &m)
 {
+    bind_registry<ActorType>(m, "ActorTypeRegistry");
     bind_registry<BlockType>(m, "BlockTypeRegistry");
     bind_registry<Enchantment>(m, "EnchantmentRegistry");
     bind_registry<ItemType>(m, "ItemTypeRegistry");
@@ -373,6 +374,17 @@ void init_server(py::class_<Server> &server)
         .def_property_readonly("item_factory", &Server::getItemFactory,
                                "Gets the instance of the item factory (for ItemMeta).",
                                py::return_value_policy::reference)
+        .def("get_recipe", &Server::getRecipe, py::arg("id"), R"doc(
+            Get the Recipe for the given identifier.
+
+            Args:
+                id: The identifier of the recipe to return.
+
+            Returns:
+                The recipe for the given identifier or `None`.
+        )doc")
+        .def_property_readonly("recipes", &Server::getRecipes,
+                               "Gets the list of shaped and shapeless crafting recipes.")
         .def_property_readonly("scoreboard", &Server::getScoreboard,
                                "Gets the primary Scoreboard controlled by the server.")
         .def("create_scoreboard", &Server::createScoreboard, "Creates a new Scoreboard to be tracked by the server.")
