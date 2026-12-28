@@ -188,32 +188,43 @@ async def test_two_players_close_independent_containers(env, bot):
         await env.leave_bot(other)
 
 
-async def _open(env, bot, pos):
+async def _open(env, bot, pos, *, phase="open"):
     opened = []
 
     def record(event):
         if event.player.name == bot.name:
             opened.append(event)
 
-    await env.until(lambda: bot.block_runtime_id(pos) is not None)
+    def block_received():
+        assert bot.block_runtime_id(pos) is not None, f"{phase}: no block update at {pos}"
+
+    def open_confirmed():
+        assert bot.has_open_container, f"{phase}: no open packet, events={len(opened)}"
+        assert opened, f"{phase}: client opened a container without InventoryOpenEvent"
+
+    await env.until(block_received)
     with listen(InventoryOpenEvent, record):
         bot.use_item_on_block(pos)
-        await env.until(lambda: bot.has_open_container and opened)
+        await env.until(open_confirmed)
     assert len(opened) == 1
     assert opened[0].inventory is not None
     return opened[0]
 
 
-async def _close(env, bot):
+async def _close(env, bot, *, phase="close"):
     closed = []
 
     def record(event):
         if event.player.name == bot.name:
             closed.append(event)
 
+    def close_confirmed():
+        assert not bot.has_open_container, f"{phase}: no close acknowledgement, events={len(closed)}"
+        assert closed, f"{phase}: client closed a container without InventoryCloseEvent"
+
     with listen(InventoryCloseEvent, record):
         bot.close_container()
-        await env.until(lambda: not bot.has_open_container and closed)
+        await env.until(close_confirmed)
     assert len(closed) == 1
     return closed[0]
 
@@ -308,6 +319,8 @@ async def test_ender_chest_is_private_to_each_viewer(env, server, bot):
 async def test_block_container_round_trip(env, bot, block, kind, size, slot, item):
     pos = (2, 1, 2)
     env.set_block_type(f"minecraft:{block}", pos)
+    await env.until(lambda: bot.block_runtime_id(pos) is not None)
+    closed_id = bot.block_runtime_id(pos)
     attempts = []
     with listen(InventoryOpenAttemptEvent, attempts.append):
         opened = await _open(env, bot, pos)
@@ -319,7 +332,16 @@ async def test_block_container_round_trip(env, bot, block, kind, size, slot, ite
     closed = await _close(env, bot)
     assert closed.inventory_type == kind
     assert closed.inventory.get_item(slot) == stack
-    reopened = await _open(env, bot, pos)
+    if block == "barrel":
+        # Closing the UI and receiving the barrel's closed block state are separate updates.
+        # The next interaction must carry the runtime ID of the closed barrel.
+        def barrel_closed():
+            data = opened.block.data
+            assert not data.block_states["open_bit"], f"barrel still open: {data.block_states}"
+            assert bot.block_runtime_id(pos) == closed_id, "bot has not received the closed barrel state"
+
+        await env.until(barrel_closed)
+    reopened = await _open(env, bot, pos, phase="reopen")
     assert reopened.inventory.get_item(slot) == stack
     reopened.inventory.clear(slot)
-    await _close(env, bot)
+    await _close(env, bot, phase="second close")
