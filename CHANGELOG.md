@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added `InventoryOpenEvent` and `InventoryCloseEvent` to report the player, inventory type and container owner after a container opens or closes.
+- Added `InventoryOpenEvent` and `InventoryCloseEvent` to report the player, inventory type and container owner, with live inventory access for supported blocks.
 - Added `Server::getRecipes` and `getRecipe`, `Server.recipes` and `Server.get_recipe` in Python, so a plugin can read the shaped and shapeless crafting recipes and what each slot accepts.
 - Added `PlayerPickupArrowEvent`, so a plugin can see and stop a player picking up an arrow or a trident.
 - Added `ActorDismountEvent`, so a plugin can see and stop an actor dismounting.

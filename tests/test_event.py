@@ -86,7 +86,7 @@ class TestBuiltinEvents:
         for event in (InventoryOpenEvent, InventoryCloseEvent):
             assert issubclass(event, InventoryEvent)
             assert not issubclass(event, Cancellable)
-            for field in ("player", "inventory_type", "block", "actor"):
+            for field in ("player", "inventory_type", "block", "actor", "inventory"):
                 assert getattr(event, field).fset is None
 
     def test_cancellable(self):

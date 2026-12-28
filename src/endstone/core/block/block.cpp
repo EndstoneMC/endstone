@@ -123,6 +123,11 @@ BlockSource &EndstoneBlock::getBlockSource() const
     return dimension_->getHandle().getBlockSourceFromMainChunkSource();
 }
 
+BlockActor *EndstoneBlock::getBlockActor() const
+{
+    return const_cast<BlockActor *>(getBlockSource().getBlockEntity(block_pos_));
+}
+
 BlockPos EndstoneBlock::getPosition() const
 {
     return block_pos_;

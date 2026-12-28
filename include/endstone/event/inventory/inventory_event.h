@@ -16,6 +16,7 @@
 
 #include "endstone/block/block.h"
 #include "endstone/event/player/player_event.h"
+#include "endstone/inventory/inventory.h"
 #include "endstone/inventory/inventory_type.h"
 
 namespace endstone {
@@ -24,8 +25,8 @@ namespace endstone {
 class InventoryEvent : public PlayerEvent {
 public:
     InventoryEvent(const NotNull<Player> &player, InventoryType type, const Nullable<Block> &block,
-                   const Nullable<Actor> &actor)
-        : PlayerEvent(player), type_(type), block_(block), actor_(actor)
+                   const Nullable<Actor> &actor, const Nullable<Inventory> &inventory = nullptr)
+        : PlayerEvent(player), type_(type), block_(block), actor_(actor), inventory_(inventory)
     {
     }
 
@@ -38,10 +39,14 @@ public:
     /** Gets the owning actor if it is still available. */
     [[nodiscard]] const Nullable<Actor> &getActor() const { return actor_; }
 
+    /** Gets the live block inventory, or null if the container is unavailable or unsupported. */
+    [[nodiscard]] const Nullable<Inventory> &getInventory() const { return inventory_; }
+
 private:
     InventoryType type_;
     Nullable<Block> block_;
     Nullable<Actor> actor_;
+    Nullable<Inventory> inventory_;
 };
 
 }  // namespace endstone

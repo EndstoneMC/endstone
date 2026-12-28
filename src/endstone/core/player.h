@@ -175,8 +175,10 @@ private:
 
     struct OpenContainer {
         ContainerType type;
-        int dimension_id;
-        std::variant<BlockPos, ActorUniqueID> owner;
+        Nullable<Block> block;
+        ActorUniqueID actor_id;
+        Nullable<EndstoneBlockInventory> inventory;
+        bool ender_chest = false;
     };
     std::optional<OpenContainer> open_container_;
     template <typename EventType>

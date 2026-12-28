@@ -18,6 +18,8 @@
 #include <unordered_map>
 
 #include "bedrock/world/actor/player/player.h"
+#include "bedrock/world/level/block/actor/vanilla_block_actor.h"
+#include "endstone/core/block/block.h"
 #include "endstone/core/inventory/item_stack.h"
 
 namespace endstone::core {
@@ -344,6 +346,34 @@ int EndstoneInventory::firstPartial(const ItemStack &item) const
         }
     }
     return -1;
+}
+
+::Container *EndstoneBlockInventory::resolve(const EndstoneBlock &block)
+{
+    auto *actor = block.getBlockActor();
+    auto *component = actor ? actor->getMainComponent() : nullptr;
+    return component ? component->getContainer() : nullptr;
+}
+
+::Container *EndstoneBlockInventory::tryGetHandle() const
+{
+    // A plugin may keep the inventory after the block is broken or the chunk unloads.
+    auto *container = resolve(*block_);
+    return reinterpret_cast<std::uintptr_t>(container) == identity_ ? container : nullptr;
+}
+
+bool EndstoneBlockInventory::isValid() const
+{
+    return tryGetHandle() != nullptr;
+}
+
+::Container &EndstoneBlockInventory::getHandle() const
+{
+    auto *container = tryGetHandle();
+    if (!container) {
+        throw std::runtime_error("The block inventory is no longer available.");
+    }
+    return *container;
 }
 
 EndstoneEnderChest::EndstoneEnderChest(::Player &player) : player_(player.getWeakEntity()) {}

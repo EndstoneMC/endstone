@@ -45,6 +45,7 @@ public:
 
     [[nodiscard]] BlockPos getPosition() const;
     [[nodiscard]] ::Block &getMinecraftBlock() const;
+    [[nodiscard]] BlockActor *getBlockActor() const;
 
     static NotNull<EndstoneBlock> at(BlockSource &block_source, BlockPos block_pos);
 

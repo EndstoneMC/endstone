@@ -41,6 +41,7 @@ TEST(InventoryEventTest, AllowsMissingOwnerOnClose)
     const InventoryCloseEvent event(std::shared_ptr<Player>{}, InventoryType::MinecartChest, nullptr, nullptr);
     EXPECT_EQ(event.getEventName(), "InventoryCloseEvent");
     EXPECT_EQ(event.getInventoryType(), InventoryType::MinecartChest);
+    EXPECT_FALSE(event.getInventory());
     EXPECT_FALSE(event.getActor());
     EXPECT_FALSE(event.getBlock());
     EXPECT_FALSE(event.isAsynchronous());

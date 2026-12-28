@@ -56,6 +56,7 @@ public:
     virtual void triggerEvent(int, int) = 0;
     [[nodiscard]] virtual bool isTypeOrDerived(BlockActorType) const = 0;
     [[nodiscard]] BlockActorType getType() const { return type_; }
+    [[nodiscard]] IVanillaMainBlockActorComponent *getMainComponent() { return _getMainComponent(); }
     virtual void getDebugText(std::vector<std::string> &, const BlockPos &, const BlockSource *) const = 0;
 
 protected:

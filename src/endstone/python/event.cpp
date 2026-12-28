@@ -226,7 +226,10 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                                "Gets the type of container interface.")
         .def_property_readonly("block", &InventoryEvent::getBlock,
                                "Gets the block at the original container position, if applicable.")
-        .def_property_readonly("actor", &InventoryEvent::getActor, "Gets the owning actor if it is still available.");
+        .def_property_readonly("actor", &InventoryEvent::getActor, "Gets the owning actor if it is still available.")
+        .def_property_readonly(
+            "inventory", &InventoryEvent::getInventory,
+            "Gets the live block inventory, or None if the container is unavailable or unsupported.");
     bind_event<InventoryOpenEvent, InventoryEvent>(m, "InventoryOpenEvent", "Called after a player opens a container.");
     bind_event<InventoryCloseEvent, InventoryEvent>(m, "InventoryCloseEvent",
                                                     "Called after a player closes a container.");

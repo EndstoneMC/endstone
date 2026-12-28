@@ -43,9 +43,11 @@
 #include "bedrock/server/server_instance.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
+#include "bedrock/world/level/block/actor/block_actor.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/color_format.h"
 #include "endstone/core/base64.h"
+#include "endstone/core/block/block.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/form/form_codec.h"
 #include "endstone/core/game_mode.h"
@@ -831,24 +833,45 @@ void EndstonePlayer::sendInventoryEvent(const OpenContainer &container)
     if (!server_.getEndstonePluginManager().isEventRegistered<EventType>()) {
         return;
     }
-    Nullable<Block> block;
     Nullable<Actor> actor;
-    if (const auto *pos = std::get_if<BlockPos>(&container.owner)) {
-        if (auto dimension = server_.getEndstoneLevel()->getDimension(container.dimension_id)) {
-            block = dimension.value()->getBlockAt(pos->x, pos->y, pos->z);
-        }
+    Nullable<Inventory> inventory;
+    if (container.ender_chest) {
+        inventory = getEnderChest();
     }
-    else if (const auto id = std::get<ActorUniqueID>(container.owner); id.isValid()) {
-        if (const auto *owner = getHandle().getLevel().fetchEntity(id, false)) {
+    else if (container.inventory && container.inventory->isValid()) {
+        inventory = container.inventory;
+    }
+    if (container.actor_id.isValid()) {
+        if (const auto *owner = getHandle().getLevel().fetchEntity(container.actor_id, false)) {
             actor = owner->getEndstoneActor();
         }
     }
-    EndstoneEventFactory::call<EventType>(*this, toInventoryType(container.type), block, actor);
+    EndstoneEventFactory::call<EventType>(*this, toInventoryType(container.type), container.block, actor, inventory);
 }
 
 void EndstonePlayer::onContainerOpened(const PlayerOpenedContainerEvent &event)
 {
-    open_container_ = OpenContainer{event.container_type, getHandle().getDimensionId().value, event.owner};
+    open_container_.reset();
+    const auto &plugins = server_.getEndstonePluginManager();
+    if (!plugins.isEventRegistered<InventoryOpenEvent>() && !plugins.isEventRegistered<InventoryCloseEvent>()) {
+        return;
+    }
+    auto &container = open_container_.emplace();
+    container.type = event.container_type;
+    if (const auto *pos = std::get_if<BlockPos>(&event.owner)) {
+        const auto block = getDimension()->getBlockAt(pos->x, pos->y, pos->z).cast<EndstoneBlock>();
+        container.block = block;
+        const auto *entity = block->getBlockActor();
+        if (entity && entity->getType() == BlockActorType::EnderChest) {
+            container.ender_chest = true;
+        }
+        else if (auto *handle = EndstoneBlockInventory::resolve(*block)) {
+            container.inventory = std::make_shared<EndstoneBlockInventory>(block, *handle);
+        }
+    }
+    else {
+        container.actor_id = std::get<ActorUniqueID>(event.owner);
+    }
     sendInventoryEvent<InventoryOpenEvent>(*open_container_);
 }
 
