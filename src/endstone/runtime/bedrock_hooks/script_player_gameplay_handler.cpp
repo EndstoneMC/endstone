@@ -111,6 +111,22 @@ bool handleEvent(const PlayerDisconnectEvent &event)
     return true;
 }
 
+bool handleEvent(const PlayerOpenedContainerEvent &event)
+{
+    if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>()) {
+        player->getEndstoneActor<endstone::core::EndstonePlayer>()->onContainerOpened(event);
+    }
+    return true;
+}
+
+bool handleEvent(const PlayerClosedContainerEvent &event)
+{
+    if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>()) {
+        player->getEndstoneActor<endstone::core::EndstonePlayer>()->onContainerClosed();
+    }
+    return true;
+}
+
 bool handleEvent(const PlayerFormResponseEvent &event)
 {
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
@@ -242,6 +258,8 @@ HandlerResult ScriptPlayerGameplayHandler::handleEvent1(const PlayerGameplayEven
         using T = std::decay_t<decltype(arg)>;
         if constexpr (std::is_same_v<T, Details::ValueOrRef<const PlayerDamageEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const PlayerDisconnectEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<const PlayerOpenedContainerEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<const PlayerClosedContainerEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const PlayerFormResponseEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const PlayerFormCloseEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const ::PlayerRespawnEvent>> ||

@@ -8,7 +8,7 @@ from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block, BlockFace, BlockState
 from endstone.command import CommandSender
 from endstone.damage import DamageSource
-from endstone.inventory import BookMeta, EquipmentSlot, ItemStack
+from endstone.inventory import BookMeta, EquipmentSlot, InventoryType, ItemStack
 from endstone.lang import Translatable
 from endstone.level import Chunk, Dimension, Level, Location
 from endstone.map import MapView
@@ -49,6 +49,9 @@ __all__ = [
     "Event",
     "EventPriority",
     "EventResult",
+    "InventoryCloseEvent",
+    "InventoryEvent",
+    "InventoryOpenEvent",
     "LeavesDecayEvent",
     "LevelEvent",
     "MapInitializeEvent",
@@ -858,6 +861,26 @@ class PlayerEvent(Event):
     @property
     def player(self) -> Player:
         """Returns the player involved in this event."""
+
+class InventoryEvent(PlayerEvent):
+    """A player's interaction with a container interface."""
+    @property
+    def inventory_type(self) -> InventoryType:
+        """Gets the type of container interface."""
+
+    @property
+    def block(self) -> Block | None:
+        """Gets the block at the original container position, if applicable."""
+
+    @property
+    def actor(self) -> Actor | None:
+        """Gets the owning actor if it is still available."""
+
+class InventoryOpenEvent(InventoryEvent):
+    """Called after a player opens a container."""
+
+class InventoryCloseEvent(InventoryEvent):
+    """Called after a player closes a container."""
 
 class PlayerBedEnterEvent(PlayerEvent, Cancellable):
     """Called when a player is almost about to enter the bed."""

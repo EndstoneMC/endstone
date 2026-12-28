@@ -152,6 +152,8 @@ public:
     void sendPacket(int packet_id, std::string_view payload) const override;
     void sendMap(const NotNull<MapView> &map) override;
 
+    void onContainerOpened(const PlayerOpenedContainerEvent &event);
+    void onContainerClosed();
     void onFormClose(std::uint32_t form_id, PlayerFormCloseReason reason);
     void onFormResponse(std::uint32_t form_id, const nlohmann::json &json);
     void doFirstSpawn();
@@ -170,6 +172,15 @@ private:
 
     bool deferToServerThread(std::function<void(EndstonePlayer &)> deliver) const;
     void sendNetworkPacket(std::shared_ptr<::Packet> packet) const;
+
+    struct OpenContainer {
+        ContainerType type;
+        int dimension_id;
+        std::variant<BlockPos, ActorUniqueID> owner;
+    };
+    std::optional<OpenContainer> open_container_;
+    template <typename EventType>
+    void sendInventoryEvent(const OpenContainer &container);
 
     UUID uuid_;
     std::string xuid_;
