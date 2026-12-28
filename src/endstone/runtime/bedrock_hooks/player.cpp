@@ -53,6 +53,11 @@ void Player::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int
         return;
     }
 
+    if (&e.getTo().getDimension() != &player.getDimension()) {
+        player.teleport(e.getTo());
+        return;
+    }
+
     auto final_pos = Vec3(e.getTo().getX(), e.getTo().getY(), e.getTo().getZ());
     ENDSTONE_HOOK_CALL_ORIGINAL(&Player::teleportTo, this, final_pos, should_stop_riding, cause, entity_type,
                                 keep_velocity);

@@ -1,6 +1,7 @@
 from endstone_test import listen
 
 from endstone.event import PlayerTeleportEvent
+from endstone.level import Dimension, Location
 
 TARGET = (8, 1, 8)
 OTHER_TARGET = (4, 1, 8)
@@ -72,3 +73,21 @@ async def test_changed_teleport_destination_sends_the_bot_there(env, server, bot
         await env.idle(20)
     assert _near(bot.position, other)
     assert not _near(bot.position, target)
+
+
+async def test_changed_teleport_dimension_sends_the_bot_there(env, server, bot):
+    target = env.world_block_location(TARGET)
+    home = env.world_block_location((0, 1, 0))
+    nether = server.level.get_dimension("nether")
+
+    def redirect(event):
+        event.to_location = Location(nether, 0, 64, 0)
+
+    try:
+        with listen(PlayerTeleportEvent, redirect):
+            _teleport(server, bot, target)
+            await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.NETHER))
+    finally:
+        x, y, z = home
+        server.dispatch_command(server.command_sender, f"execute in overworld run teleport {bot.name} {x} {y} {z}")
+        await env.until(lambda: env.assert_in_dimension(bot.name, Dimension.OVERWORLD))
