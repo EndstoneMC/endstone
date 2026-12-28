@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
+- Framed maps showing player markers now use much less server CPU (#635).
 
 ### Fixed
 
@@ -17,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed console lines being lost when more than 15 arrived at once (#629).
 - Fixed the server crashing when a plugin looks up an unknown block type, such as with `BlockType.get`.
 - Fixed `CommandSenderWrapper` missing messages and errors from Python plugin commands (#626).
+- Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
+- Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
+- Fixed `PlayerTeleportEvent` and `ActorTeleportEvent` ignoring the dimension of `to_location`, so a listener can now send a player or actor to another dimension.
 
 ## [0.11.18] - 2026-12-16
 
