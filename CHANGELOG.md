@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `PlayerRespawnEvent.respawn_reason`, so a plugin can tell a respawn after death from a player returning through the End exit portal, which now calls the event too (#352).
 - Added `ActorPickupItemEvent`, so a plugin can see and stop a mob or a player picking up an item.
 - Added `BlockFace::Self` and `BlockFace.SELF`, the face with no offset that stands for the block itself.
-- Added the `ActorType` registry, so a plugin can look an actor type up by its id, such as `ActorType.CUSHION`, and list every actor type the server has (#366).
+- Added the `ActorType` registry, so a plugin can look an actor type up by its id, such as `ActorType.CUSHION`, and list every actor type the server has.
 
 ### Changed
 
