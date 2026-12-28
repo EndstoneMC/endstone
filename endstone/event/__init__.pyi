@@ -8,7 +8,7 @@ from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block, BlockFace, BlockState
 from endstone.command import CommandSender
 from endstone.damage import DamageSource
-from endstone.inventory import BookMeta, EquipmentSlot, ItemStack
+from endstone.inventory import BookMeta, EquipmentSlot, Inventory, InventoryType, ItemStack
 from endstone.lang import Translatable
 from endstone.level import Chunk, Dimension, Level, Location
 from endstone.map import MapView
@@ -49,6 +49,10 @@ __all__ = [
     "Event",
     "EventPriority",
     "EventResult",
+    "InventoryCloseEvent",
+    "InventoryEvent",
+    "InventoryOpenAttemptEvent",
+    "InventoryOpenEvent",
     "LeavesDecayEvent",
     "LevelEvent",
     "MapInitializeEvent",
@@ -858,6 +862,57 @@ class PlayerEvent(Event):
     @property
     def player(self) -> Player:
         """Returns the player involved in this event."""
+
+class InventoryEvent(PlayerEvent):
+    """A player's interaction with a container interface."""
+    @property
+    def inventory_type(self) -> InventoryType:
+        """Gets the type of container interface."""
+
+    @property
+    def block(self) -> Block | None:
+        """Gets the block at the original container position, if applicable."""
+
+    @property
+    def actor(self) -> Actor | None:
+        """Gets the owning actor if it is still available."""
+
+    @property
+    def inventory(self) -> Inventory | None:
+        """
+        Gets the live block inventory, or None if the container is unavailable or unsupported.
+        """
+
+class InventoryOpenAttemptEvent(InventoryEvent, Cancellable):
+    """
+    Called after PlayerInteractEvent for a supported block container. Cancel to block the interaction. An allowed attempt can still fail. Listen to InventoryOpenEvent for successful opens.
+    """
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+class InventoryOpenEvent(InventoryEvent):
+    """Called after a player opens a container."""
+
+class InventoryCloseEvent(InventoryEvent):
+    """Called after a player closes a container."""
 
 class PlayerBedEnterEvent(PlayerEvent, Cancellable):
     """Called when a player is almost about to enter the bed."""

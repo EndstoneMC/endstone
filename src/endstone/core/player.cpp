@@ -19,6 +19,7 @@
 #include <memory>
 #include <ranges>
 #include <string>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -43,9 +44,11 @@
 #include "bedrock/server/server_instance.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
+#include "bedrock/world/level/block/actor/block_actor.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/color_format.h"
 #include "endstone/core/base64.h"
+#include "endstone/core/block/block.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/form/form_codec.h"
 #include "endstone/core/game_mode.h"
@@ -58,6 +61,9 @@
 #include "endstone/core/skin.h"
 #include "endstone/core/util/socket_address.h"
 #include "endstone/core/util/uuid.h"
+#include "endstone/event/inventory/inventory_close_event.h"
+#include "endstone/event/inventory/inventory_open_attempt_event.h"
+#include "endstone/event/inventory/inventory_open_event.h"
 #include "endstone/event/player/player_join_event.h"
 #include "endstone/event/player/player_level_change_event.h"
 #include "endstone/form/action_form.h"
@@ -731,6 +737,211 @@ void EndstonePlayer::sendMap(const NotNull<MapView> &map)
     getHandle().sendNetworkPacket(*packet);
 }
 
+namespace {
+InventoryType toInventoryType(ContainerType type)
+{
+    switch (type) {
+    case ContainerType::INVENTORY:
+        return InventoryType::Inventory;
+    case ContainerType::CONTAINER:
+        return InventoryType::Container;
+    case ContainerType::WORKBENCH:
+        return InventoryType::Workbench;
+    case ContainerType::FURNACE:
+        return InventoryType::Furnace;
+    case ContainerType::ENCHANTMENT:
+        return InventoryType::Enchantment;
+    case ContainerType::BREWING_STAND:
+        return InventoryType::BrewingStand;
+    case ContainerType::ANVIL:
+        return InventoryType::Anvil;
+    case ContainerType::DISPENSER:
+        return InventoryType::Dispenser;
+    case ContainerType::DROPPER:
+        return InventoryType::Dropper;
+    case ContainerType::HOPPER:
+        return InventoryType::Hopper;
+    case ContainerType::CAULDRON:
+        return InventoryType::Cauldron;
+    case ContainerType::MINECART_CHEST:
+        return InventoryType::MinecartChest;
+    case ContainerType::MINECART_HOPPER:
+        return InventoryType::MinecartHopper;
+    case ContainerType::HORSE:
+        return InventoryType::Horse;
+    case ContainerType::BEACON:
+        return InventoryType::Beacon;
+    case ContainerType::STRUCTURE_EDITOR:
+        return InventoryType::StructureEditor;
+    case ContainerType::TRADE:
+        return InventoryType::Trade;
+    case ContainerType::COMMAND_BLOCK:
+        return InventoryType::CommandBlock;
+    case ContainerType::JUKEBOX:
+        return InventoryType::Jukebox;
+    case ContainerType::ARMOR:
+        return InventoryType::Armor;
+    case ContainerType::HAND:
+        return InventoryType::Hand;
+    case ContainerType::COMPOUND_CREATOR:
+        return InventoryType::CompoundCreator;
+    case ContainerType::ELEMENT_CONSTRUCTOR:
+        return InventoryType::ElementConstructor;
+    case ContainerType::MATERIAL_REDUCER:
+        return InventoryType::MaterialReducer;
+    case ContainerType::LAB_TABLE:
+        return InventoryType::LabTable;
+    case ContainerType::LOOM:
+        return InventoryType::Loom;
+    case ContainerType::LECTERN:
+        return InventoryType::Lectern;
+    case ContainerType::GRINDSTONE:
+        return InventoryType::Grindstone;
+    case ContainerType::BLAST_FURNACE:
+        return InventoryType::BlastFurnace;
+    case ContainerType::SMOKER:
+        return InventoryType::Smoker;
+    case ContainerType::STONECUTTER:
+        return InventoryType::Stonecutter;
+    case ContainerType::CARTOGRAPHY:
+        return InventoryType::Cartography;
+    case ContainerType::HUD:
+        return InventoryType::Hud;
+    case ContainerType::JIGSAW_EDITOR:
+        return InventoryType::JigsawEditor;
+    case ContainerType::SMITHING_TABLE:
+        return InventoryType::SmithingTable;
+    case ContainerType::CHEST_BOAT:
+        return InventoryType::ChestBoat;
+    case ContainerType::DECORATED_POT:
+        return InventoryType::DecoratedPot;
+    case ContainerType::CRAFTER:
+        return InventoryType::Crafter;
+    case ContainerType::DATA_DRIVEN_CONTAINER:
+        return InventoryType::DataDrivenContainer;
+    case ContainerType::DISC_PRESS:
+        return InventoryType::DiscPress;
+    case ContainerType::VIRTUAL_CONTAINER:
+        return InventoryType::VirtualContainer;
+    default:
+        return InventoryType::Unknown;
+    }
+}
+}  // namespace
+
+void EndstonePlayer::OpenContainer::setBlock(const NotNull<EndstoneBlock> &owner)
+{
+    block = owner;
+    const auto *entity = owner->getBlockActor();
+    if (entity && entity->getType() == BlockActorType::EnderChest) {
+        ender_chest = true;
+    }
+    else if (auto *handle = EndstoneBlockInventory::resolve(*owner)) {
+        inventory = std::make_shared<EndstoneBlockInventory>(owner, *handle);
+    }
+}
+
+bool EndstonePlayer::canOpenContainer(const NotNull<EndstoneBlock> &block)
+{
+    if (!server_.getEndstonePluginManager().isEventRegistered<InventoryOpenAttemptEvent>()) {
+        return true;
+    }
+    const auto *entity = block->getBlockActor();
+    if (!entity) {
+        return true;
+    }
+
+    // Keep attempts separate from the active session. Vanilla may still reject the interaction.
+    OpenContainer attempt;
+    switch (entity->getType()) {
+    case BlockActorType::Chest:
+    case BlockActorType::BarrelBlock:
+    case BlockActorType::EnderChest:
+    case BlockActorType::ShulkerBox:
+        attempt.type = ContainerType::CONTAINER;
+        break;
+    case BlockActorType::Furnace:
+        attempt.type = ContainerType::FURNACE;
+        break;
+    case BlockActorType::BlastFurnace:
+        attempt.type = ContainerType::BLAST_FURNACE;
+        break;
+    case BlockActorType::Smoker:
+        attempt.type = ContainerType::SMOKER;
+        break;
+    case BlockActorType::Hopper:
+        attempt.type = ContainerType::HOPPER;
+        break;
+    case BlockActorType::Dispenser:
+        attempt.type = ContainerType::DISPENSER;
+        break;
+    case BlockActorType::Dropper:
+        attempt.type = ContainerType::DROPPER;
+        break;
+    case BlockActorType::BrewingStand:
+        attempt.type = ContainerType::BREWING_STAND;
+        break;
+    default:
+        return true;
+    }
+    attempt.setBlock(block);
+    return sendInventoryEvent<InventoryOpenAttemptEvent>(attempt);
+}
+
+template <typename EventType>
+bool EndstonePlayer::sendInventoryEvent(const OpenContainer &container)
+{
+    if (!server_.getEndstonePluginManager().isEventRegistered<EventType>()) {
+        return true;
+    }
+    Nullable<Actor> actor;
+    Nullable<Inventory> inventory;
+    if (container.ender_chest) {
+        inventory = getEnderChest();
+    }
+    else if (container.inventory && container.inventory->isValid()) {
+        inventory = container.inventory;
+    }
+    if (container.actor_id.isValid()) {
+        if (const auto *owner = getHandle().getLevel().fetchEntity(container.actor_id, false)) {
+            actor = owner->getEndstoneActor();
+        }
+    }
+    const auto event = EndstoneEventFactory::call<EventType>(*this, toInventoryType(container.type), container.block,
+                                                             actor, inventory);
+    if constexpr (std::is_same_v<EventType, InventoryOpenAttemptEvent>) {
+        return !event->isCancelled();
+    }
+    return true;
+}
+
+void EndstonePlayer::onContainerOpened(const PlayerOpenedContainerEvent &event)
+{
+    open_container_.reset();
+    const auto &plugins = server_.getEndstonePluginManager();
+    if (!plugins.isEventRegistered<InventoryOpenEvent>() && !plugins.isEventRegistered<InventoryCloseEvent>()) {
+        return;
+    }
+    auto &container = open_container_.emplace();
+    container.type = event.container_type;
+    if (const auto *pos = std::get_if<BlockPos>(&event.owner)) {
+        const auto block = getDimension()->getBlockAt(pos->x, pos->y, pos->z).cast<EndstoneBlock>();
+        container.setBlock(block);
+    }
+    else {
+        container.actor_id = std::get<ActorUniqueID>(event.owner);
+    }
+    sendInventoryEvent<InventoryOpenEvent>(*open_container_);
+}
+
+void EndstonePlayer::onContainerClosed()
+{
+    // Remove the session before dispatch so a listener can safely open another container.
+    if (const auto container = std::exchange(open_container_, std::nullopt)) {
+        sendInventoryEvent<InventoryCloseEvent>(*container);
+    }
+}
+
 void EndstonePlayer::onFormClose(std::uint32_t form_id, PlayerFormCloseReason /*reason*/)
 {
     auto it = forms_.find(form_id);
@@ -925,6 +1136,7 @@ void EndstonePlayer::initFromConnectionRequest(std::variant<std::reference_wrapp
 
 void EndstonePlayer::disconnect()
 {
+    open_container_.reset();
     online_ = false;
     perm_->clearPermissions();
     server_.removePlayerBoard(*this);

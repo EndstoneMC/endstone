@@ -16,6 +16,10 @@
 
 template <typename Tag, typename RawIdT = unsigned int, RawIdT RawInvalid = 0>
 class TypedRuntimeId {
+public:
+    bool operator==(const TypedRuntimeId &) const = default;
+
+private:
     RawIdT raw_id_;
 };
 

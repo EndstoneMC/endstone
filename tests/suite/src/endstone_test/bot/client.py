@@ -37,6 +37,7 @@ class Client:
         self.sprinting = False
         self.gliding = False
         self.inventory = {}
+        self.open_container = None
         self.sent_deltas = []
         self.block_runtime_ids = {}
         self.texts = []
@@ -259,6 +260,13 @@ class Client:
                 if tick > packet.tick:
                     x, y, z = x + delta.x, y + delta.y, z + delta.z
             self.pos = bp.Vec3(x=x, y=y, z=z)
+
+    async def _on_ContainerOpenPacket(self, packet):
+        self.open_container = packet
+
+    async def _on_ContainerClosePacket(self, packet):
+        if self.open_container is not None and packet.container_id == self.open_container.container_id:
+            self.open_container = None
 
     async def _on_InventoryContentPacket(self, packet):
         if packet.inventory_id == bp.ContainerID.INVENTORY:

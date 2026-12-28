@@ -15,6 +15,7 @@ __all__ = [
     "CrossbowMeta",
     "EquipmentSlot",
     "Inventory",
+    "InventoryType",
     "ItemFactory",
     "ItemMeta",
     "ItemStack",
@@ -82,6 +83,50 @@ class ItemStack:
     def __eq__(self, arg0: ItemStack) -> bool: ...
     def __ne__(self, arg0: ItemStack) -> bool: ...
     def __str__(self) -> str: ...
+
+class InventoryType(enum.Enum):
+    UNKNOWN = 0
+    INVENTORY = 1
+    CONTAINER = 2
+    WORKBENCH = 3
+    FURNACE = 4
+    ENCHANTMENT = 5
+    BREWING_STAND = 6
+    ANVIL = 7
+    DISPENSER = 8
+    DROPPER = 9
+    HOPPER = 10
+    CAULDRON = 11
+    MINECART_CHEST = 12
+    MINECART_HOPPER = 13
+    HORSE = 14
+    BEACON = 15
+    STRUCTURE_EDITOR = 16
+    TRADE = 17
+    COMMAND_BLOCK = 18
+    JUKEBOX = 19
+    ARMOR = 20
+    HAND = 21
+    COMPOUND_CREATOR = 22
+    ELEMENT_CONSTRUCTOR = 23
+    MATERIAL_REDUCER = 24
+    LAB_TABLE = 25
+    LOOM = 26
+    LECTERN = 27
+    GRINDSTONE = 28
+    BLAST_FURNACE = 29
+    SMOKER = 30
+    STONECUTTER = 31
+    CARTOGRAPHY = 32
+    HUD = 33
+    JIGSAW_EDITOR = 34
+    SMITHING_TABLE = 35
+    CHEST_BOAT = 36
+    DECORATED_POT = 37
+    CRAFTER = 38
+    DATA_DRIVEN_CONTAINER = 39
+    DISC_PRESS = 40
+    VIRTUAL_CONTAINER = 41
 
 class EquipmentSlot(enum.Enum):
     HAND = 0

@@ -158,6 +158,21 @@ class Bot:
     def interact_with_block(self, pos, direction=1):
         self.use_item_on_block(pos, direction)
 
+    @property
+    def has_open_container(self):
+        self._raise_error()
+        return self._client.open_container is not None
+
+    def close_container(self):
+        self._raise_error()
+        opened = self._client.open_container
+        if opened is None:
+            raise RuntimeError("the bot has no open container")
+        packet = self._client.packets["ContainerClosePacket"](
+            container_id=opened.container_id, container_type=opened.type, server_initiated_close=False
+        )
+        self._loop.call_soon_threadsafe(self._client.queue, packet)
+
     def chat(self, message):
         self._raise_error()
         self._loop.call_soon_threadsafe(self._chat, message)

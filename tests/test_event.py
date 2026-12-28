@@ -1,4 +1,15 @@
-from endstone.event import Cancellable, Event, PlayerChatEvent, PlayerJoinEvent
+from endstone.event import (
+    Cancellable,
+    Event,
+    InventoryCloseEvent,
+    InventoryEvent,
+    InventoryOpenAttemptEvent,
+    InventoryOpenEvent,
+    PlayerChatEvent,
+    PlayerEvent,
+    PlayerJoinEvent,
+)
+from endstone.inventory import InventoryType
 
 
 class CustomEvent(Event):
@@ -70,7 +81,18 @@ class TestCancellableCustomEvent:
 
 
 class TestBuiltinEvents:
+    def test_inventory_notifications(self):
+        assert issubclass(InventoryEvent, PlayerEvent)
+        assert InventoryType.CONTAINER != InventoryType.UNKNOWN
+        for event in (InventoryOpenEvent, InventoryCloseEvent):
+            assert issubclass(event, InventoryEvent)
+            assert not issubclass(event, Cancellable)
+            for field in ("player", "inventory_type", "block", "actor", "inventory"):
+                assert getattr(event, field).fset is None
+
     def test_cancellable(self):
+        assert issubclass(InventoryOpenAttemptEvent, InventoryEvent)
+        assert issubclass(InventoryOpenAttemptEvent, Cancellable)
         assert issubclass(PlayerChatEvent, Cancellable)
 
     def test_not_cancellable(self):

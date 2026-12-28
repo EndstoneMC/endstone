@@ -111,6 +111,22 @@ bool handleEvent(const PlayerDisconnectEvent &event)
     return true;
 }
 
+bool handleEvent(const PlayerOpenedContainerEvent &event)
+{
+    if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>()) {
+        player->getEndstoneActor<endstone::core::EndstonePlayer>()->onContainerOpened(event);
+    }
+    return true;
+}
+
+bool handleEvent(const PlayerClosedContainerEvent &event)
+{
+    if (const auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>()) {
+        player->getEndstoneActor<endstone::core::EndstonePlayer>()->onContainerClosed();
+    }
+    return true;
+}
+
 bool handleEvent(const PlayerFormResponseEvent &event)
 {
     if (auto *player = WeakEntityRef(event.player).tryUnwrap<::Player>(); player) {
@@ -181,9 +197,9 @@ bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
         if (!event.item.isNull()) {
             item_stack = endstone::core::EndstoneItemStack::fromMinecraft(event.item);
         }
+        const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
         auto e = EndstoneEventFactory::call<endstone::PlayerInteractEvent>(
-            player->getEndstoneActor<endstone::core::EndstonePlayer>(),
-            endstone::PlayerInteractEvent::Action::RightClickBlock, std::move(item_stack), block,
+            endstone_player, endstone::PlayerInteractEvent::Action::RightClickBlock, std::move(item_stack), block,
             endstone::core::EndstoneBlockFace::fromMinecraft(event.block_face),
             endstone::Vector{
                 event.face_location.x - event.block_location.x,
@@ -192,6 +208,10 @@ bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
             });
         if (e->isCancelled()) {
             return false;
+        }
+        // Sneaking with an item targets the block face for item use instead.
+        if (event.item.isNull() || !player->isSneaking()) {
+            return endstone_player->canOpenContainer(block);
         }
     }
     return true;
@@ -242,6 +262,8 @@ HandlerResult ScriptPlayerGameplayHandler::handleEvent1(const PlayerGameplayEven
         using T = std::decay_t<decltype(arg)>;
         if constexpr (std::is_same_v<T, Details::ValueOrRef<const PlayerDamageEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const PlayerDisconnectEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<const PlayerOpenedContainerEvent>> ||
+                      std::is_same_v<T, Details::ValueOrRef<const PlayerClosedContainerEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const PlayerFormResponseEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const PlayerFormCloseEvent>> ||
                       std::is_same_v<T, Details::ValueOrRef<const ::PlayerRespawnEvent>> ||

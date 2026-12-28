@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <unordered_map>
 
 #include "bedrock/entity/weak_entity_ref.h"
@@ -24,6 +25,8 @@
 class Player;
 
 namespace endstone::core {
+
+class EndstoneBlock;
 
 class EndstoneInventory : public Inventory {
 public:
@@ -57,6 +60,28 @@ protected:
 private:
     [[nodiscard]] int first(const ItemStack &item, bool with_amount) const;
     [[nodiscard]] int firstPartial(const ItemStack &item) const;
+};
+
+class EndstoneBlockInventory final : public EndstoneInventory {
+public:
+    EndstoneBlockInventory(const NotNull<EndstoneBlock> &block, const ::Container &container)
+        : block_(block), identity_(reinterpret_cast<std::uintptr_t>(&container)),
+          runtime_id_(container.getContainerRuntimeId()), size_(container.getContainerSize())
+    {
+    }
+
+    [[nodiscard]] static ::Container *resolve(const EndstoneBlock &block);
+    [[nodiscard]] bool isValid() const;
+
+protected:
+    [[nodiscard]] ::Container &getHandle() const override;
+
+private:
+    [[nodiscard]] ::Container *tryGetHandle() const;
+    NotNull<EndstoneBlock> block_;
+    std::uintptr_t identity_;
+    ContainerRuntimeId runtime_id_;
+    int size_;
 };
 
 class EndstoneEnderChest : public EndstoneInventory {
