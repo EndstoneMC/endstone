@@ -1,5 +1,8 @@
+import inspect
+
 import pytest
 
+import endstone
 from endstone import Identifier
 from endstone.actor import ActorType
 from endstone.block import BlockType
@@ -117,9 +120,25 @@ def test_registry_type_equals_its_identifier_constant():
     assert ActorType.get("minecraft:cushion") == ActorType.CUSHION
 
 
+def test_registry_type_has_a_constant_for_every_registry_entry(server):
+    modules = [endstone, *(module for _, module in inspect.getmembers(endstone, inspect.ismodule))]
+    classes = [cls for module in modules for _, cls in inspect.getmembers(module, inspect.isclass)]
+    listed, constants = set(), set()
+    for registry_type in classes:
+        if registry_type in (BlockType, ItemType):
+            continue
+        try:
+            registry = server.get_registry(registry_type)
+        except TypeError:
+            continue
+        name = registry_type.__name__
+        listed |= {(name, str(entry.id)) for entry in registry}
+        constants |= {(name, str(getattr(registry_type, attr))) for attr in dir(registry_type) if attr.isupper()}
+    assert ("ActorType", "minecraft:pig") in listed
+    assert listed == constants
+
+
 def test_registry_lists_every_actor_type(server, bot):
     sent = {entry["id"].value for entry in bot.actor_identifiers["idlist"]}
     listed = {str(actor_type.id) for actor_type in server.get_registry(ActorType)}
-    constants = {str(getattr(ActorType, name)) for name in dir(ActorType) if name.isupper()}
-    assert constants <= listed
     assert sent == listed
