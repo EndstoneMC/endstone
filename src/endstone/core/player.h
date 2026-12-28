@@ -130,6 +130,7 @@ public:
     void onFormClose(std::uint32_t form_id, PlayerFormCloseReason reason);
     void onFormResponse(std::uint32_t form_id, const nlohmann::json &json);
     void doFirstSpawn();
+    [[nodiscard]] bool isOnline() const { return online_; }
     void initFromConnectionRequest(std::variant<std::reference_wrapper<const ::ConnectionRequest>,
                                                 std::reference_wrapper<const ::SubClientConnectionRequest>>
                                        request);
@@ -156,7 +157,7 @@ private:
     std::string game_version_;
     std::uint32_t form_ids_ = 0xffff;  // Set to a large value to avoid collision with forms created by script api
     std::unordered_map<std::uint32_t, FormVariant> forms_;
-    bool spawned_ = false;
+    bool online_ = false;
     bool last_op_status_ = false;
 };
 

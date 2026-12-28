@@ -37,7 +37,7 @@ Read the rule file for the bug's class from the table below; `rules/git.md` and 
 7. Fix the root cause, then grep the file and its siblings for the same mistake.
 8. Add the regression test (`rules/testing.md`); it lands in the same commit as the fix.
 9. Invoke `test`: the build and unit tests for every fix, and the live server on Windows and Linux for BDS-backed behaviour when a layout changed. When the user defers it, list the fix as untested.
-10. Add the `CHANGELOG.md` line ending `(#N)` (`rules/changelog.md`). Commit and back-port per `rules/git.md` only when the user asked.
+10. Draft the `CHANGELOG.md` line ending `(#N)` for the batch's `docs(changelog):` commit, and leave `CHANGELOG.md` out of the pull request (`rules/changelog.md`). Commit and back-port per `rules/git.md` only when the user asked.
 11. When the user asks for a reply, draft it, show the user, and after approval run `gh issue comment <N> --body-file <file>`. Write a few short plain-prose paragraphs for a server admin: what was traced and compared, the mechanism in the reporter's terms, and what happens next. Leave out function names, addresses, decompiled code, headings, bold, bullets, em-dash pivots and mirrored clauses, and promise no fix or date.
 12. When the issue is unfixable, because it fails to reproduce, its cause lies outside Endstone or it targets an old Endstone release, ask the user to confirm. Then comment what was tried, ask for a new issue on the latest release with the crash report, the Endstone and BDS versions and a minimal repro, and run `gh issue close <N> --reason "not planned"`.
 13. Report the cause with its evidence, cited as `ida` "Evidence and citing a find" says, the fix, the tests run, and what stays unverified.
