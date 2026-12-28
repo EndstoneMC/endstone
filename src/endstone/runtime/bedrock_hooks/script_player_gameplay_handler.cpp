@@ -197,9 +197,9 @@ bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
         if (!event.item.isNull()) {
             item_stack = endstone::core::EndstoneItemStack::fromMinecraft(event.item);
         }
+        const auto endstone_player = player->getEndstoneActor<endstone::core::EndstonePlayer>();
         auto e = EndstoneEventFactory::call<endstone::PlayerInteractEvent>(
-            player->getEndstoneActor<endstone::core::EndstonePlayer>(),
-            endstone::PlayerInteractEvent::Action::RightClickBlock, std::move(item_stack), block,
+            endstone_player, endstone::PlayerInteractEvent::Action::RightClickBlock, std::move(item_stack), block,
             endstone::core::EndstoneBlockFace::fromMinecraft(event.block_face),
             endstone::Vector{
                 event.face_location.x - event.block_location.x,
@@ -208,6 +208,10 @@ bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
             });
         if (e->isCancelled()) {
             return false;
+        }
+        // Sneaking with an item targets the block face for item use instead.
+        if (event.item.isNull() || !player->isSneaking()) {
+            return endstone_player->canOpenContainer(block);
         }
     }
     return true;

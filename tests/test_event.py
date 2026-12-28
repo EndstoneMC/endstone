@@ -3,6 +3,7 @@ from endstone.event import (
     Event,
     InventoryCloseEvent,
     InventoryEvent,
+    InventoryOpenAttemptEvent,
     InventoryOpenEvent,
     PlayerChatEvent,
     PlayerEvent,
@@ -90,6 +91,8 @@ class TestBuiltinEvents:
                 assert getattr(event, field).fset is None
 
     def test_cancellable(self):
+        assert issubclass(InventoryOpenAttemptEvent, InventoryEvent)
+        assert issubclass(InventoryOpenAttemptEvent, Cancellable)
         assert issubclass(PlayerChatEvent, Cancellable)
 
     def test_not_cancellable(self):

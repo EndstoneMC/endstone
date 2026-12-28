@@ -107,6 +107,7 @@ __getattr__, __dir__, __all__ = lazy.attach(
             "EventResult",
             "InventoryCloseEvent",
             "InventoryEvent",
+            "InventoryOpenAttemptEvent",
             "InventoryOpenEvent",
             "LeavesDecayEvent",
             "LevelEvent",

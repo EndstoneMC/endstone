@@ -19,9 +19,21 @@
 
 #include "endstone/event/cancellable.h"
 #include "endstone/event/inventory/inventory_close_event.h"
+#include "endstone/event/inventory/inventory_open_attempt_event.h"
 #include "endstone/event/inventory/inventory_open_event.h"
 
 namespace endstone {
+
+TEST(InventoryEventTest, CanDenyAndAllowAnOpenAttempt)
+{
+    InventoryOpenAttemptEvent event(std::shared_ptr<Player>{}, InventoryType::Container, nullptr, nullptr);
+    EXPECT_EQ(event.getEventName(), "InventoryOpenAttemptEvent");
+    EXPECT_FALSE(event.isCancelled());
+    event.cancel();
+    EXPECT_TRUE(event.isCancelled());
+    event.setCancelled(false);
+    EXPECT_FALSE(event.isCancelled());
+}
 
 TEST(InventoryEventTest, ReportsContainerDetails)
 {

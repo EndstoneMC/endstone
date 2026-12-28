@@ -95,6 +95,7 @@ static_assert(_ITERATOR_DEBUG_LEVEL == 0,
 #include "event/handler_list.h"
 #include "event/inventory/inventory_close_event.h"
 #include "event/inventory/inventory_event.h"
+#include "event/inventory/inventory_open_attempt_event.h"
 #include "event/inventory/inventory_open_event.h"
 #include "event/level/dimension_event.h"
 #include "event/level/level_event.h"

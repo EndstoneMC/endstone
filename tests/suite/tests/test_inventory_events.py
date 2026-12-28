@@ -1,7 +1,7 @@
 import pytest
 from endstone_test import listen
 
-from endstone.event import InventoryCloseEvent, InventoryOpenEvent
+from endstone.event import InventoryCloseEvent, InventoryOpenAttemptEvent, InventoryOpenEvent, PlayerInteractEvent
 from endstone.inventory import InventoryType, ItemStack
 
 
@@ -17,6 +17,59 @@ def inventory_events(bot):
 
     with listen(InventoryOpenEvent, record), listen(InventoryCloseEvent, record):
         yield events
+
+
+@pytest.mark.parametrize(
+    ("block_type", "kind"),
+    [("minecraft:chest", InventoryType.CONTAINER), ("minecraft:furnace", InventoryType.FURNACE)],
+)
+async def test_denied_attempt_does_not_open_and_retry_succeeds(env, bot, inventory_events, block_type, kind):
+    pos = (2, 1, 2)
+    env.set_block_type(block_type, pos)
+    await env.until(lambda: bot.block_runtime_id(pos) is not None)
+    attempts = []
+    denied = True
+
+    def check(event):
+        attempts.append((event.player.name, event.block.type, event.inventory_type))
+        if denied:
+            event.cancel()
+
+    with listen(InventoryOpenAttemptEvent, check):
+        bot.use_item_on_block(pos)
+        await env.until(lambda: attempts)
+        await env.idle(15)
+        assert attempts == [(bot.name, block_type, kind)]
+        assert not bot.has_open_container
+        assert not inventory_events
+
+        denied = False
+        bot.use_item_on_block(pos)
+        await env.until(lambda: bot.has_open_container and inventory_events)
+        bot.close_container()
+        await env.until(lambda: not bot.has_open_container and len(inventory_events) >= 2)
+        assert attempts == [(bot.name, block_type, kind)] * 2
+        assert [event[0] for event in inventory_events] == ["InventoryOpenEvent", "InventoryCloseEvent"]
+
+
+async def test_cancelled_interaction_does_not_attempt_open(env, bot, inventory_events):
+    pos = (2, 1, 2)
+    env.set_block_type("minecraft:chest", pos)
+    await env.until(lambda: bot.block_runtime_id(pos) is not None)
+    interactions = []
+    attempts = []
+
+    def cancel(event):
+        interactions.append(event.action)
+        event.cancel()
+
+    with listen(PlayerInteractEvent, cancel), listen(InventoryOpenAttemptEvent, attempts.append):
+        bot.use_item_on_block(pos)
+        await env.until(lambda: interactions)
+        await env.idle(15)
+        assert not attempts
+        assert not bot.has_open_container
+        assert not inventory_events
 
 
 @pytest.mark.max_ticks(150)

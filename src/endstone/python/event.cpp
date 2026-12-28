@@ -230,6 +230,10 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
         .def_property_readonly(
             "inventory", &InventoryEvent::getInventory,
             "Gets the live block inventory, or None if the container is unavailable or unsupported.");
+    bind_event<InventoryOpenAttemptEvent, InventoryEvent, ICancellable>(
+        m, "InventoryOpenAttemptEvent",
+        "Called after PlayerInteractEvent for a supported block container. Cancel to block the interaction. "
+        "An allowed attempt can still fail. Listen to InventoryOpenEvent for successful opens.");
     bind_event<InventoryOpenEvent, InventoryEvent>(m, "InventoryOpenEvent", "Called after a player opens a container.");
     bind_event<InventoryCloseEvent, InventoryEvent>(m, "InventoryCloseEvent",
                                                     "Called after a player closes a container.");

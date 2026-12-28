@@ -152,6 +152,7 @@ public:
     void sendPacket(int packet_id, std::string_view payload) const override;
     void sendMap(const NotNull<MapView> &map) override;
 
+    [[nodiscard]] bool canOpenContainer(const NotNull<EndstoneBlock> &block);
     void onContainerOpened(const PlayerOpenedContainerEvent &event);
     void onContainerClosed();
     void onFormClose(std::uint32_t form_id, PlayerFormCloseReason reason);
@@ -174,7 +175,8 @@ private:
     void sendNetworkPacket(std::shared_ptr<::Packet> packet) const;
 
     struct OpenContainer {
-        ContainerType type;
+        void setBlock(const NotNull<EndstoneBlock> &owner);
+        ContainerType type = ContainerType::NONE;
         Nullable<Block> block;
         ActorUniqueID actor_id;
         Nullable<EndstoneBlockInventory> inventory;
@@ -182,7 +184,7 @@ private:
     };
     std::optional<OpenContainer> open_container_;
     template <typename EventType>
-    void sendInventoryEvent(const OpenContainer &container);
+    bool sendInventoryEvent(const OpenContainer &container);
 
     UUID uuid_;
     std::string xuid_;

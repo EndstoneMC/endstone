@@ -19,6 +19,7 @@
 #include <memory>
 #include <ranges>
 #include <string>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -61,6 +62,7 @@
 #include "endstone/core/util/socket_address.h"
 #include "endstone/core/util/uuid.h"
 #include "endstone/event/inventory/inventory_close_event.h"
+#include "endstone/event/inventory/inventory_open_attempt_event.h"
 #include "endstone/event/inventory/inventory_open_event.h"
 #include "endstone/event/player/player_join_event.h"
 #include "endstone/event/player/player_level_change_event.h"
@@ -827,11 +829,70 @@ InventoryType toInventoryType(ContainerType type)
 }
 }  // namespace
 
+void EndstonePlayer::OpenContainer::setBlock(const NotNull<EndstoneBlock> &owner)
+{
+    block = owner;
+    const auto *entity = owner->getBlockActor();
+    if (entity && entity->getType() == BlockActorType::EnderChest) {
+        ender_chest = true;
+    }
+    else if (auto *handle = EndstoneBlockInventory::resolve(*owner)) {
+        inventory = std::make_shared<EndstoneBlockInventory>(owner, *handle);
+    }
+}
+
+bool EndstonePlayer::canOpenContainer(const NotNull<EndstoneBlock> &block)
+{
+    if (!server_.getEndstonePluginManager().isEventRegistered<InventoryOpenAttemptEvent>()) {
+        return true;
+    }
+    const auto *entity = block->getBlockActor();
+    if (!entity) {
+        return true;
+    }
+
+    // Keep attempts separate from the active session. Vanilla may still reject the interaction.
+    OpenContainer attempt;
+    switch (entity->getType()) {
+    case BlockActorType::Chest:
+    case BlockActorType::BarrelBlock:
+    case BlockActorType::EnderChest:
+    case BlockActorType::ShulkerBox:
+        attempt.type = ContainerType::CONTAINER;
+        break;
+    case BlockActorType::Furnace:
+        attempt.type = ContainerType::FURNACE;
+        break;
+    case BlockActorType::BlastFurnace:
+        attempt.type = ContainerType::BLAST_FURNACE;
+        break;
+    case BlockActorType::Smoker:
+        attempt.type = ContainerType::SMOKER;
+        break;
+    case BlockActorType::Hopper:
+        attempt.type = ContainerType::HOPPER;
+        break;
+    case BlockActorType::Dispenser:
+        attempt.type = ContainerType::DISPENSER;
+        break;
+    case BlockActorType::Dropper:
+        attempt.type = ContainerType::DROPPER;
+        break;
+    case BlockActorType::BrewingStand:
+        attempt.type = ContainerType::BREWING_STAND;
+        break;
+    default:
+        return true;
+    }
+    attempt.setBlock(block);
+    return sendInventoryEvent<InventoryOpenAttemptEvent>(attempt);
+}
+
 template <typename EventType>
-void EndstonePlayer::sendInventoryEvent(const OpenContainer &container)
+bool EndstonePlayer::sendInventoryEvent(const OpenContainer &container)
 {
     if (!server_.getEndstonePluginManager().isEventRegistered<EventType>()) {
-        return;
+        return true;
     }
     Nullable<Actor> actor;
     Nullable<Inventory> inventory;
@@ -846,7 +907,12 @@ void EndstonePlayer::sendInventoryEvent(const OpenContainer &container)
             actor = owner->getEndstoneActor();
         }
     }
-    EndstoneEventFactory::call<EventType>(*this, toInventoryType(container.type), container.block, actor, inventory);
+    const auto event = EndstoneEventFactory::call<EventType>(*this, toInventoryType(container.type), container.block,
+                                                             actor, inventory);
+    if constexpr (std::is_same_v<EventType, InventoryOpenAttemptEvent>) {
+        return !event->isCancelled();
+    }
+    return true;
 }
 
 void EndstonePlayer::onContainerOpened(const PlayerOpenedContainerEvent &event)
@@ -860,14 +926,7 @@ void EndstonePlayer::onContainerOpened(const PlayerOpenedContainerEvent &event)
     container.type = event.container_type;
     if (const auto *pos = std::get_if<BlockPos>(&event.owner)) {
         const auto block = getDimension()->getBlockAt(pos->x, pos->y, pos->z).cast<EndstoneBlock>();
-        container.block = block;
-        const auto *entity = block->getBlockActor();
-        if (entity && entity->getType() == BlockActorType::EnderChest) {
-            container.ender_chest = true;
-        }
-        else if (auto *handle = EndstoneBlockInventory::resolve(*block)) {
-            container.inventory = std::make_shared<EndstoneBlockInventory>(block, *handle);
-        }
+        container.setBlock(block);
     }
     else {
         container.actor_id = std::get<ActorUniqueID>(event.owner);

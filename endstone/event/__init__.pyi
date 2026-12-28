@@ -51,6 +51,7 @@ __all__ = [
     "EventResult",
     "InventoryCloseEvent",
     "InventoryEvent",
+    "InventoryOpenAttemptEvent",
     "InventoryOpenEvent",
     "LeavesDecayEvent",
     "LevelEvent",
@@ -880,6 +881,31 @@ class InventoryEvent(PlayerEvent):
     def inventory(self) -> Inventory | None:
         """
         Gets the live block inventory, or None if the container is unavailable or unsupported.
+        """
+
+class InventoryOpenAttemptEvent(InventoryEvent, Cancellable):
+    """
+    Called after PlayerInteractEvent for a supported block container. Cancel to block the interaction. An allowed attempt can still fail. Listen to InventoryOpenEvent for successful opens.
+    """
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
         """
 
 class InventoryOpenEvent(InventoryEvent):
