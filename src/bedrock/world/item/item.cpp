@@ -80,11 +80,6 @@ Item &Item::setMinRequiredBaseGameVersion(const BaseGameVersion &base_game_versi
     return *this;
 }
 
-ItemDescriptor Item::buildDescriptor(std::int16_t aux_value, const CompoundTag *) const
-{
-    return ItemDescriptor(*this, aux_value);
-}
-
 float Item::getFurnaceBurnIntervalMultipler() const
 {
     return furnace_burn_interval_modifier_;

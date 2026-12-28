@@ -52,7 +52,7 @@ std::unique_ptr<ItemDescriptor::BaseDescriptor> InternalItemDescriptor::clone() 
 
 bool InternalItemDescriptor::sameItem(const ItemDescriptor::ItemEntry &other, bool compare_aux) const
 {
-    if (item_entry_.item != other.item) {
+    if (item_entry_.item->getId() != other.item->getId()) {
         return false;
     }
 
@@ -62,10 +62,10 @@ bool InternalItemDescriptor::sameItem(const ItemDescriptor::ItemEntry &other, bo
     }
 
     const auto *block = item_entry_.getBlock();
-    if (const auto *other_block = other.getBlock(); block && other_block) {
-        return block == other_block;
+    if (block == nullptr) {
+        return item_entry_.aux_value == other.aux_value;
     }
-    return item_entry_.aux_value == other.aux_value;
+    return block == other.getBlock();
 }
 
 std::string InternalItemDescriptor::getFullName() const
@@ -161,10 +161,8 @@ ItemDescriptor::ItemDescriptor(const Item &item, int aux_value)
 {
     const auto registry_ref = ItemRegistryManager::getItemRegistry();
     if (auto item_ptr = registry_ref.getItem(item.getId()); !item_ptr.isNull()) {
-        impl_ = std::make_unique<InternalItemDescriptor>(std::move(item_ptr), aux_value > 0 ? aux_value : 0);
-    }
-    else {
-        impl_ = std::make_unique<InternalItemDescriptor>(nullptr, aux_value > 0 ? aux_value : 0);
+        const auto aux = static_cast<std::int16_t>(aux_value);
+        impl_ = std::make_unique<InternalItemDescriptor>(std::move(item_ptr), aux > 0 ? aux : 0);
     }
 }
 
@@ -275,10 +273,10 @@ const Block *ItemDescriptor::ItemEntry::getBlock() const
     return block_type->tryGetStateFromLegacyData(aux_value);
 }
 
-bool ItemDescriptor::BaseDescriptor::sameItems(BaseDescriptor const &, bool flag) const
+bool ItemDescriptor::BaseDescriptor::sameItems(BaseDescriptor const &other, bool flag) const
 {
     if (const auto item = getItem(); item.item) {
-        return sameItem(item, flag);
+        return other.sameItem(item, flag);
     }
     return false;
 }
