@@ -804,6 +804,15 @@
   </compound>
   <compound refid="classendstone_1_1ConsoleCommandSender" kind="class"><name>endstone::ConsoleCommandSender</name>
   </compound>
+  <compound refid="classendstone_1_1CraftingRecipe" kind="class"><name>endstone::CraftingRecipe</name>
+    <member refid="classendstone_1_1CraftingRecipe_1a6abb5db1a6623d314a2712b5b92223a5" kind="variable"><name>id_</name></member>
+    <member refid="classendstone_1_1CraftingRecipe_1ae5833f9d14875ac892014210a86d0438" kind="variable"><name>result_</name></member>
+    <member refid="classendstone_1_1CraftingRecipe_1aec54605d189edad55ceaba5c8e30abe4" kind="function"><name>getId</name></member>
+    <member refid="classendstone_1_1CraftingRecipe_1af3f1ad7ae21f78a9e516386c144e5632" kind="function"><name>getResult</name></member>
+    <member refid="classendstone_1_1CraftingRecipe_1acd0431803f5cd2181d0e7d063137fa01" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1CraftingRecipe_1a94ed3588eef1d94bb0af6d5f0791bd09" kind="function"><name>isInstanceOf</name></member>
+    <member refid="classendstone_1_1CraftingRecipe_1a5e3b0a2d3df20cdd39255a5f0a298a83" kind="function"><name>CraftingRecipe</name></member>
+  </compound>
   <compound refid="classendstone_1_1Criteria" kind="class"><name>endstone::Criteria</name>
     <member refid="classendstone_1_1Criteria_1a31b8a6a25a4c37fa964fc34563a882d1" kind="enum"><name>Type</name></member>
     <member refid="classendstone_1_1Criteria_1a31b8a6a25a4c37fa964fc34563a882d1abcf036b6f33e182d4705f4f5b1af13ac" kind="enumvalue"><name>Dummy</name></member>
@@ -992,6 +1001,14 @@
     <member refid="classendstone_1_1EventHandler_1a09736eece61298b452a850f687b9a8ff" kind="function"><name>isIgnoreCancelled</name></member>
     <member refid="classendstone_1_1EventHandler_1ac5c089b61a194b6a7af28594ca5a74a3" kind="function"><name>callEvent</name></member>
     <member refid="classendstone_1_1EventHandler_1aa8bc3d7f90a485cefdf0cbae3f95ffc0" kind="function"><name>getEventType</name></member>
+  </compound>
+  <compound refid="classendstone_1_1RecipeChoice_1_1ExactChoice" kind="class"><name>endstone::RecipeChoice::ExactChoice</name>
+    <member refid="classendstone_1_1RecipeChoice_1_1ExactChoice_1a11398ad0d1d50b71b6e5727173642546" kind="variable"><name>choices_</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ExactChoice_1ae3273c59f89f3ccc18e17acfc0a176e1" kind="function"><name>ExactChoice</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ExactChoice_1a602cd0d6bfa4a8001c4c37d870dafc2d" kind="function"><name>getChoices</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ExactChoice_1a04feb79019797ed6db0cf5b1024350f8" kind="function"><name>test</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ExactChoice_1a57d9358b46a8ce43650f2f1fa8745d66" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ExactChoice_1ade367e093aa6863ac19d845936ccda5b" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1Form" kind="class"><name>endstone::Form</name>
     <member refid="classendstone_1_1Form_1adf770c32eee25e1c23ae5d067cba0aad" kind="typedef"><name>OnCloseCallback</name></member>
@@ -1204,6 +1221,8 @@
     <member refid="classendstone_1_1ItemStack_1_1Impl_1a852baeaeebbca9bdda0d6bca96493a65" kind="function"><name>setItemMeta</name></member>
     <member refid="classendstone_1_1ItemStack_1_1Impl_1a7ce8920388386eb28a6f353e9fe8f948" kind="function"><name>getNbt</name></member>
     <member refid="classendstone_1_1ItemStack_1_1Impl_1ad19e72564cbe271f2917d753a2b2e7a2" kind="function"><name>setNbt</name></member>
+    <member refid="classendstone_1_1ItemStack_1_1Impl_1a3533213420b445f2a742bea729036947" kind="function"><name>matchesItemType</name></member>
+    <member refid="classendstone_1_1ItemStack_1_1Impl_1a5b1772d4c641d5caab42a58f3e057d14" kind="function"><name>matchesItem</name></member>
   </compound>
   <compound refid="classendstone_1_1Inventory" kind="class"><name>endstone::Inventory</name>
     <member refid="classendstone_1_1Inventory_1ae4195380f173c841a5df5ddea12087ae" kind="function"><name>~Inventory</name></member>
@@ -1294,6 +1313,7 @@
   </compound>
   <compound refid="classendstone_1_1ItemStack" kind="class"><name>endstone::ItemStack</name>
     <member refid="classendstone_1_1ItemStack_1a71f2c93560b6bc5092a50098ceccd3fc" kind="friend"><name>core::EndstoneItemStack</name></member>
+    <member refid="classendstone_1_1ItemStack_1a4bd030607deeb24e3dddbc36cfb0e421" kind="friend"><name>RecipeChoice</name></member>
     <member refid="classendstone_1_1ItemStack_1ab7910033095d474ecedea1d797cd713b" kind="variable"><name>impl_</name></member>
     <member refid="classendstone_1_1ItemStack_1a7b5936ea2de322b1569345d7e4808eb5" kind="function"><name>ItemStack</name></member>
     <member refid="classendstone_1_1ItemStack_1ab84d65fda8189aad291e89b8c32cde15" kind="function"><name>ItemStack</name></member>
@@ -1327,6 +1347,14 @@
     <member refid="classendstone_1_1ItemType_1ad6e45d72ee92f575f9913674f3beacd9" kind="function"><name>getMaxDurability</name></member>
     <member refid="classendstone_1_1ItemType_1afc38f163e45fb047c3f66d93131838eb" kind="function"><name>createItemStack</name></member>
     <member refid="classendstone_1_1ItemType_1ae41d77467211c50202ccfc4b01e2a633" kind="function"><name>createItemStack</name></member>
+  </compound>
+  <compound refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice" kind="class"><name>endstone::RecipeChoice::ItemTypeChoice</name>
+    <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a6728dbf73eb099353e00a4b109881ac8" kind="variable"><name>item_types_</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a2285ee2e0e2de2c3af4691bc2e39dc40" kind="function"><name>ItemTypeChoice</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1aa314125df7daca2723001730c3df2ec2" kind="function"><name>getItemTypes</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a459b858a9b88dc7ce867c23f8fa86f20" kind="function"><name>test</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a98d4c95aa18ddc735c6a7d6d83f631e4" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a1a8d6f96fa5e18d748ca087b70f161fa" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="structendstone_1_1detail_1_1JoinView" kind="struct"><name>endstone::detail::JoinView</name>
     <member refid="structendstone_1_1detail_1_1JoinView_1a8905b05b2d04a6a70ac384c8d2ddd41b" kind="variable"><name>begin</name></member>
@@ -2416,9 +2444,19 @@
     <member refid="classendstone_1_1Preconditions_1a67ef7267ef07164ae88052ed43750426" kind="function"><name>checkArgument</name></member>
     <member refid="classendstone_1_1Preconditions_1a5fb6820ed9c6e4629a00776f25d11ef5" kind="function"><name>checkState</name></member>
   </compound>
+  <compound refid="classendstone_1_1RecipeChoice_1_1PredicateChoice" kind="class"><name>endstone::RecipeChoice::PredicateChoice</name>
+    <member refid="classendstone_1_1RecipeChoice_1_1PredicateChoice_1a6f90252247c5914de4fe0cb32838d842" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1_1PredicateChoice_1a3df6a8acd0cc33fdacdbfdb691c8ef0a" kind="function"><name>isInstanceOf</name></member>
+  </compound>
   <compound refid="classendstone_1_1Recipe" kind="class"><name>endstone::Recipe</name>
-    <member refid="classendstone_1_1Recipe_1a7c54e5660b82baa721fa86ebb1e55638" kind="function"><name>~Recipe</name></member>
     <member refid="classendstone_1_1Recipe_1a4e20782db3c7f6ea868059af8f2b1cc1" kind="function"><name>getResult</name></member>
+    <member refid="classendstone_1_1Recipe_1aad6ae02729e1fe7804e8067a532777ae" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1Recipe_1a50f4d3d53293e307f044dce723d59908" kind="function"><name>isInstanceOf</name></member>
+  </compound>
+  <compound refid="classendstone_1_1RecipeChoice" kind="class"><name>endstone::RecipeChoice</name>
+    <member refid="classendstone_1_1RecipeChoice_1af617fff2f432ca6497242fb18ea44acc" kind="function"><name>test</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1a250999179770c68f6946b4c78c2c2aed" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1RecipeChoice_1a339692c93593c544c34f565f44a8c0ca" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1Registry" kind="class"><name>endstone::Registry</name>
     <member refid="classendstone_1_1Registry_1ad35f4b76335662614e9abf7a12a2b339" kind="function"><name>get</name></member>
@@ -2528,6 +2566,8 @@
     <member refid="classendstone_1_1Server_1a49f3d21d8975be35ca8726b7980c79c5" kind="function"><name>getRegistry</name></member>
     <member refid="classendstone_1_1Server_1a72a03111c8b66f63f7e6dd179f4eee7a" kind="function"><name>getMap</name></member>
     <member refid="classendstone_1_1Server_1a347b74cdbbf934a0136874375d9a869e" kind="function"><name>createMap</name></member>
+    <member refid="classendstone_1_1Server_1ac400308ed7c383cec56acac11625f0d2" kind="function"><name>getRecipe</name></member>
+    <member refid="classendstone_1_1Server_1a22cfb82446edaff2a501f1e1f7139cf3" kind="function"><name>getRecipes</name></member>
   </compound>
   <compound refid="classendstone_1_1ServerCommandEvent" kind="class"><name>endstone::ServerCommandEvent</name>
     <member refid="classendstone_1_1ServerCommandEvent_1a3db2c64d8a63135bbaed83e81079ce34" kind="variable"><name>sender_</name></member>
@@ -2595,6 +2635,25 @@
     <member refid="classendstone_1_1ServiceManager_1a5520f82d237cf4bae8ba97bdaa63f037" kind="function"><name>unregister</name></member>
     <member refid="classendstone_1_1ServiceManager_1a0fdf2bb43656c95b59cda365f188adb8" kind="function"><name>get</name></member>
     <member refid="classendstone_1_1ServiceManager_1a6bbf7c90809c4b037f810cca50c4d17c" kind="function"><name>load</name></member>
+  </compound>
+  <compound refid="classendstone_1_1ShapedRecipe" kind="class"><name>endstone::ShapedRecipe</name>
+    <member refid="classendstone_1_1ShapedRecipe_1a70cd658f68b375641e277bbe76481d2d" kind="variable"><name>shape_</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1a47a0fe576a9ae03fb0f026c4d2d01f2a" kind="variable"><name>choice_map_</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1a65e887662617c93ed2cee663a6f33898" kind="function"><name>ShapedRecipe</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1ac357dd9b08419f812582c2ea520b7bd8" kind="function"><name>shape</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1abe7c0f8d16ad3436df68208037747933" kind="function"><name>setIngredient</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1aea25d5584108532e2049451031054df5" kind="function"><name>getShape</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1aba49ad81d9b6f1c870278d6c55219b29" kind="function"><name>getChoiceMap</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1ac10b4b4b37558baec9cf117d7ca7d4fe" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1ShapedRecipe_1a428fcdebc71b4433305ddb795918122b" kind="function"><name>isInstanceOf</name></member>
+  </compound>
+  <compound refid="classendstone_1_1ShapelessRecipe" kind="class"><name>endstone::ShapelessRecipe</name>
+    <member refid="classendstone_1_1ShapelessRecipe_1a3106f3e1b084b553bab689d1039eb8eb" kind="variable"><name>choice_list_</name></member>
+    <member refid="classendstone_1_1ShapelessRecipe_1a900092cd7cd97f9b05c9c6dcf3a78207" kind="function"><name>ShapelessRecipe</name></member>
+    <member refid="classendstone_1_1ShapelessRecipe_1ac8bc9f3bb2502885d9d66fee00a2d9ed" kind="function"><name>addIngredient</name></member>
+    <member refid="classendstone_1_1ShapelessRecipe_1aa8b1fbf796bb759410348e5b2d0af140" kind="function"><name>getChoiceList</name></member>
+    <member refid="classendstone_1_1ShapelessRecipe_1a9fe57e809a8825d8e13a254494b9e7b7" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1ShapelessRecipe_1ad2e499dadea1857dd6da51118c95b52b" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1Skin" kind="class"><name>endstone::Skin</name>
     <member refid="classendstone_1_1Skin_1a273ae02704f5c5092c71515347ced54a" kind="variable"><name>id_</name></member>
@@ -2970,6 +3029,7 @@
     <member refid="namespaceendstone_1ab2d85e66d1e23d8abd2b1278ca34d25a" kind="typedef"><name>EffectId</name></member>
     <member refid="namespaceendstone_1a09669c8f60583b24cab850dd2bdd7edc" kind="typedef"><name>EnchantmentId</name></member>
     <member refid="namespaceendstone_1a03ed208db348a3e38bf85b783483a1c8" kind="typedef"><name>ItemTypeId</name></member>
+    <member refid="namespaceendstone_1a50d05175ca97a9330af8e048a9449b16" kind="typedef"><name>RecipeId</name></member>
     <member refid="namespaceendstone_1aa66cdbe0cba84af6db338537a149eaf1" kind="typedef"><name>DimensionId</name></member>
     <member refid="namespaceendstone_1afc695d54bf0bd823728c64ccf2584c15" kind="typedef"><name>Message</name></member>
     <member refid="namespaceendstone_1a7cf7abba25e10e470efe63f9173289f2" kind="typedef"><name>ByteTag</name></member>
@@ -3317,6 +3377,8 @@
   </compound>
   <compound refid="identifier_8h" kind="file"><name>identifier.h</name>
   </compound>
+  <compound refid="crafting__recipe_8h" kind="file"><name>crafting_recipe.h</name>
+  </compound>
   <compound refid="equipment__slot_8h" kind="file"><name>equipment_slot.h</name>
   </compound>
   <compound refid="inventory_8h" kind="file"><name>inventory.h</name>
@@ -3340,6 +3402,12 @@
   <compound refid="player__inventory_8h" kind="file"><name>player_inventory.h</name>
   </compound>
   <compound refid="recipe_8h" kind="file"><name>recipe.h</name>
+  </compound>
+  <compound refid="recipe__choice_8h" kind="file"><name>recipe_choice.h</name>
+  </compound>
+  <compound refid="shaped__recipe_8h" kind="file"><name>shaped_recipe.h</name>
+  </compound>
+  <compound refid="shapeless__recipe_8h" kind="file"><name>shapeless_recipe.h</name>
   </compound>
   <compound refid="language_8h" kind="file"><name>language.h</name>
   </compound>

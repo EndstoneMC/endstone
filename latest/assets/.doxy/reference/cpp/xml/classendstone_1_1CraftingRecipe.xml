@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1CraftingRecipe" kind="class" language="C++" prot="public">
+    <compoundname>endstone::CraftingRecipe</compoundname>
+    <basecompoundref refid="classendstone_1_1Recipe" prot="public" virt="non-virtual">endstone::Recipe</basecompoundref>
+    <derivedcompoundref refid="classendstone_1_1ShapedRecipe" prot="public" virt="non-virtual">endstone::ShapedRecipe</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1ShapelessRecipe" prot="public" virt="non-virtual">endstone::ShapelessRecipe</derivedcompoundref>
+    <includes refid="crafting__recipe_8h" local="no">endstone/inventory/crafting_recipe.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1CraftingRecipe_1a6abb5db1a6623d314a2712b5b92223a5" prot="private" static="no" mutable="no">
+        <type>RecipeId</type>
+        <definition>RecipeId endstone::CraftingRecipe::id_</definition>
+        <argsstring></argsstring>
+        <name>id_</name>
+        <qualifiedname>endstone::CraftingRecipe::id_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="55" column="14" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1CraftingRecipe_1ae5833f9d14875ac892014210a86d0438" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
+        <definition>ItemStack endstone::CraftingRecipe::result_</definition>
+        <argsstring></argsstring>
+        <name>result_</name>
+        <qualifiedname>endstone::CraftingRecipe::result_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="56" column="15" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1CraftingRecipe_1aec54605d189edad55ceaba5c8e30abe4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>RecipeId</type>
+        <definition>RecipeId endstone::CraftingRecipe::getId</definition>
+        <argsstring>() const</argsstring>
+        <name>getId</name>
+        <qualifiedname>endstone::CraftingRecipe::getId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the identifier of this recipe.</para>
+<para><simplesect kind="return"><para>the identifier of this recipe </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="33" column="15" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1CraftingRecipe_1af3f1ad7ae21f78a9e516386c144e5632" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
+        <definition>ItemStack endstone::CraftingRecipe::getResult</definition>
+        <argsstring>() const override</argsstring>
+        <name>getResult</name>
+        <qualifiedname>endstone::CraftingRecipe::getResult</qualifiedname>
+        <reimplements refid="classendstone_1_1Recipe_1a4e20782db3c7f6ea868059af8f2b1cc1">getResult</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the result of this recipe.</para>
+<para><simplesect kind="return"><para>The result stack </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="40" column="16" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1CraftingRecipe_1acd0431803f5cd2181d0e7d063137fa01" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::CraftingRecipe::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::CraftingRecipe::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4">getClassInfo</reimplements>
+        <reimplementedby refid="classendstone_1_1ShapedRecipe_1ac10b4b4b37558baec9cf117d7ca7d4fe">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1ShapelessRecipe_1a9fe57e809a8825d8e13a254494b9e7b7">getClassInfo</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="42" column="16" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="42" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1CraftingRecipe_1a94ed3588eef1d94bb0af6d5f0791bd09" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::CraftingRecipe::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::CraftingRecipe::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771">isInstanceOf</reimplements>
+        <reimplementedby refid="classendstone_1_1ShapedRecipe_1a428fcdebc71b4433305ddb795918122b">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1ShapelessRecipe_1ad2e499dadea1857dd6da51118c95b52b">isInstanceOf</reimplementedby>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="43" column="11" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="43" bodyend="46"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classendstone_1_1CraftingRecipe_1a5e3b0a2d3df20cdd39255a5f0a298a83" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::CraftingRecipe::CraftingRecipe</definition>
+        <argsstring>(RecipeId id, ItemStack result)</argsstring>
+        <name>CraftingRecipe</name>
+        <qualifiedname>endstone::CraftingRecipe::CraftingRecipe</qualifiedname>
+        <param>
+          <type>RecipeId</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/crafting_recipe.h" line="49" column="5" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="49" bodyend="52"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents a shaped or shapeless crafting recipe. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>endstone::CraftingRecipe</label>
+        <link refid="classendstone_1_1CraftingRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>endstone::ShapedRecipe</label>
+        <link refid="classendstone_1_1ShapedRecipe"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>endstone::ShapelessRecipe</label>
+        <link refid="classendstone_1_1ShapelessRecipe"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>endstone::CraftingRecipe</label>
+        <link refid="classendstone_1_1CraftingRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/inventory/crafting_recipe.h" line="26" column="1" bodyfile="include/endstone/inventory/crafting_recipe.h" bodystart="26" bodyend="57"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1a5e3b0a2d3df20cdd39255a5f0a298a83" prot="protected" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>CraftingRecipe</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1acd0431803f5cd2181d0e7d063137fa01" prot="public" virt="virtual"><scope>endstone::CraftingRecipe</scope><name>getClassInfo</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1aec54605d189edad55ceaba5c8e30abe4" prot="public" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>getId</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1af3f1ad7ae21f78a9e516386c144e5632" prot="public" virt="virtual"><scope>endstone::CraftingRecipe</scope><name>getResult</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1a6abb5db1a6623d314a2712b5b92223a5" prot="private" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>id_</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>is</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1a94ed3588eef1d94bb0af6d5f0791bd09" prot="public" virt="virtual"><scope>endstone::CraftingRecipe</scope><name>isInstanceOf</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1ae5833f9d14875ac892014210a86d0438" prot="private" virt="non-virtual"><scope>endstone::CraftingRecipe</scope><name>result_</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::CraftingRecipe</scope><name>~Object</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

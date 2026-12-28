@@ -61,6 +61,8 @@
 | virtual const [**ItemType**](classendstone_1_1ItemType.md) & | [**getType**](#function-gettype) () const = 0<br> |
 | virtual bool | [**hasItemMeta**](#function-hasitemmeta) () const = 0<br> |
 | virtual bool | [**isSimilar**](#function-issimilar) (const Impl & other) const = 0<br> |
+| virtual bool | [**matchesItem**](#function-matchesitem) (const std::vector&lt; [**ItemStack**](classendstone_1_1ItemStack.md#function-itemstack-14) &gt; & items) const = 0<br> |
+| virtual bool | [**matchesItemType**](#function-matchesitemtype) (const std::vector&lt; [**ItemTypeId**](namespaceendstone.md#typedef-itemtypeid) &gt; & item\_types) const = 0<br> |
 | virtual void | [**setAmount**](#function-setamount) (int amount) = 0<br> |
 | virtual void | [**setData**](#function-setdata) (int data) = 0<br> |
 | virtual bool | [**setItemMeta**](#function-setitemmeta) (const [**Nullable**](classendstone_1_1Nullable.md)&lt; [**ItemMeta**](classendstone_1_1ItemMeta.md) &gt; & meta) = 0<br> |
@@ -222,6 +224,36 @@ virtual bool Impl::hasItemMeta () const = 0
 ```C++
 virtual bool Impl::isSimilar (
     const Impl & other
+) const = 0
+```
+
+
+
+
+<hr>
+
+
+
+### function matchesItem 
+
+```C++
+virtual bool Impl::matchesItem (
+    const std::vector< ItemStack > & items
+) const = 0
+```
+
+
+
+
+<hr>
+
+
+
+### function matchesItemType 
+
+```C++
+virtual bool Impl::matchesItemType (
+    const std::vector< ItemTypeId > & item_types
 ) const = 0
 ```
 

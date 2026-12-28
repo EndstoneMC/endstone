@@ -62,6 +62,7 @@ class IRegistry;
 class Scheduler;
 class PluginCommand;
 class PluginManager;
+class Recipe;
 
 template <typename T>
 class Registry;
@@ -185,6 +186,10 @@ public:
     [[nodiscard]] virtual Nullable<MapView> getMap(std::int64_t id) const = 0;
 
     [[nodiscard]] virtual NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const = 0;
+
+    [[nodiscard]] virtual Nullable<Recipe> getRecipe(Identifier<Recipe> id) const = 0;
+
+    [[nodiscard]] virtual std::vector<NotNull<Recipe>> getRecipes() const = 0;
 
     inline static const std::string BroadcastChannelAdmin = "endstone.broadcast.admin";
 

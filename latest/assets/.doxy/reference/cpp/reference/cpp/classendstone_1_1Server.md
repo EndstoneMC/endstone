@@ -96,6 +96,8 @@ _Represents a server implementation._
 | virtual [**PluginManager**](classendstone_1_1PluginManager.md) & | [**getPluginManager**](#function-getpluginmanager) () const = 0<br>_Gets the plugin manager for interfacing with plugins._  |
 | virtual int | [**getPort**](#function-getport) () const = 0<br>_Get the game port that the server runs on._  |
 | virtual int | [**getProtocolVersion**](#function-getprotocolversion) () const = 0<br>_Gets the network protocol version that this server supports._  |
+| virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Recipe**](classendstone_1_1Recipe.md) &gt; | [**getRecipe**](#function-getrecipe) ([**Identifier**](classendstone_1_1Identifier.md)&lt; [**Recipe**](classendstone_1_1Recipe.md) &gt; id) const = 0<br> |
+| virtual std::vector&lt; [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Recipe**](classendstone_1_1Recipe.md) &gt; &gt; | [**getRecipes**](#function-getrecipes) () const = 0<br> |
 |  [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Registry**](classendstone_1_1Registry.md)&lt; T &gt; &gt; | [**getRegistry**](#function-getregistry) () const<br>_Returns the registry for the given element type._  |
 | virtual [**Scheduler**](classendstone_1_1Scheduler.md) & | [**getScheduler**](#function-getscheduler) () const = 0<br>_Gets the scheduler for managing scheduled events._  |
 | virtual [**Nullable**](classendstone_1_1Nullable.md)&lt; [**Scoreboard**](classendstone_1_1Scoreboard.md) &gt; | [**getScoreboard**](#function-getscoreboard) () const = 0<br>_Gets the primary_ [_**Scoreboard**_](classendstone_1_1Scoreboard.md) _controlled by the server._ |
@@ -1215,6 +1217,69 @@ virtual int endstone::Server::getProtocolVersion () const = 0
 **Returns:**
 
 version of network protocol 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getRecipe 
+
+```C++
+virtual Nullable < Recipe > endstone::Server::getRecipe (
+    Identifier < Recipe > id
+) const = 0
+```
+
+
+
+Get the [**Recipe**](classendstone_1_1Recipe.md) for the given identifier.
+
+
+
+
+**Parameters:**
+
+
+* `id` the identifier of the recipe to return 
+
+
+
+**Returns:**
+
+the recipe for the given identifier or nullptr 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getRecipes 
+
+```C++
+virtual std::vector< NotNull < Recipe > > endstone::Server::getRecipes () const = 0
+```
+
+
+
+Gets the list of shaped and shapeless crafting recipes.
+
+
+
+
+**Returns:**
+
+the recipes, empty before the level is loaded 
 
 
 

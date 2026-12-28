@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice" kind="class" language="C++" prot="public">
+    <compoundname>endstone::RecipeChoice::ItemTypeChoice</compoundname>
+    <basecompoundref refid="classendstone_1_1RecipeChoice" prot="public" virt="non-virtual">endstone::RecipeChoice</basecompoundref>
+    <includes refid="recipe__choice_8h" local="no">endstone/inventory/recipe_choice.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a6728dbf73eb099353e00a4b109881ac8" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="namespaceendstone_1a03ed208db348a3e38bf85b783483a1c8" kindref="member">ItemTypeId</ref> &gt;</type>
+        <definition>std::vector&lt;ItemTypeId&gt; endstone::RecipeChoice::ItemTypeChoice::item_types_</definition>
+        <argsstring></argsstring>
+        <name>item_types_</name>
+        <qualifiedname>endstone::RecipeChoice::ItemTypeChoice::item_types_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe_choice.h" line="88" column="17" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a2285ee2e0e2de2c3af4691bc2e39dc40" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::RecipeChoice::ItemTypeChoice::ItemTypeChoice</definition>
+        <argsstring>(std::vector&lt; ItemTypeId &gt; item_types)</argsstring>
+        <name>ItemTypeChoice</name>
+        <qualifiedname>endstone::RecipeChoice::ItemTypeChoice::ItemTypeChoice</qualifiedname>
+        <param>
+          <type>std::vector&lt; <ref refid="namespaceendstone_1a03ed208db348a3e38bf85b783483a1c8" kindref="member">ItemTypeId</ref> &gt;</type>
+          <declname>item_types</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Creates a choice of item types.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>item_types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the item types to match </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if there are no item types or one of them is air </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe_choice.h" line="64" column="14" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="64" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1aa314125df7daca2723001730c3df2ec2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="namespaceendstone_1a03ed208db348a3e38bf85b783483a1c8" kindref="member">ItemTypeId</ref> &gt;</type>
+        <definition>std::vector&lt; ItemTypeId &gt; endstone::RecipeChoice::ItemTypeChoice::getItemTypes</definition>
+        <argsstring>() const</argsstring>
+        <name>getItemTypes</name>
+        <qualifiedname>endstone::RecipeChoice::ItemTypeChoice::getItemTypes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets the item types which satisfy this choice.</para>
+<para><simplesect kind="return"><para>the item types </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe_choice.h" line="77" column="18" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="77" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a459b858a9b88dc7ce867c23f8fa86f20" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::RecipeChoice::ItemTypeChoice::test</definition>
+        <argsstring>(const ItemStack &amp;item) const override</argsstring>
+        <name>test</name>
+        <qualifiedname>endstone::RecipeChoice::ItemTypeChoice::test</qualifiedname>
+        <reimplements refid="classendstone_1_1RecipeChoice_1af617fff2f432ca6497242fb18ea44acc">test</reimplements>
+        <param>
+          <type>const <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref> &amp;</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Checks whether an item satisfies this choice, as when crafting.</para>
+<para>A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>item</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the item to check </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the item satisfies this choice </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe_choice.h" line="79" column="11" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="79" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a98d4c95aa18ddc735c6a7d6d83f631e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::RecipeChoice::ItemTypeChoice::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::RecipeChoice::ItemTypeChoice::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4">getClassInfo</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe_choice.h" line="81" column="16" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="81" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a1a8d6f96fa5e18d748ca087b70f161fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::RecipeChoice::ItemTypeChoice::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::RecipeChoice::ItemTypeChoice::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771">isInstanceOf</reimplements>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe_choice.h" line="82" column="11" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="82" bodyend="85"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents a choice that will be valid if the item type matches any of the item types in the set. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::RecipeChoice</label>
+        <link refid="classendstone_1_1RecipeChoice"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::RecipeChoice::ItemTypeChoice</label>
+        <link refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>endstone::RecipeChoice</label>
+        <link refid="classendstone_1_1RecipeChoice"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::RecipeChoice::ItemTypeChoice</label>
+        <link refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/inventory/recipe_choice.h" line="56" column="1" bodyfile="include/endstone/inventory/recipe_choice.h" bodystart="56" bodyend="89"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>as</name></member>
+      <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a98d4c95aa18ddc735c6a7d6d83f631e4" prot="public" virt="virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>getClassInfo</name></member>
+      <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1aa314125df7daca2723001730c3df2ec2" prot="public" virt="non-virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>getItemTypes</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>is</name></member>
+      <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a1a8d6f96fa5e18d748ca087b70f161fa" prot="public" virt="virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>isInstanceOf</name></member>
+      <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a6728dbf73eb099353e00a4b109881ac8" prot="private" virt="non-virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>item_types_</name></member>
+      <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a2285ee2e0e2de2c3af4691bc2e39dc40" prot="public" virt="non-virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>ItemTypeChoice</name></member>
+      <member refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice_1a459b858a9b88dc7ce867c23f8fa86f20" prot="public" virt="virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>test</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::RecipeChoice::ItemTypeChoice</scope><name>~Object</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,335 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1ShapedRecipe" kind="class" language="C++" prot="public">
+    <compoundname>endstone::ShapedRecipe</compoundname>
+    <basecompoundref refid="classendstone_1_1CraftingRecipe" prot="public" virt="non-virtual">endstone::CraftingRecipe</basecompoundref>
+    <includes refid="shaped__recipe_8h" local="no">endstone/inventory/shaped_recipe.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1ShapedRecipe_1a70cd658f68b375641e277bbe76481d2d" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; endstone::ShapedRecipe::shape_</definition>
+        <argsstring></argsstring>
+        <name>shape_</name>
+        <qualifiedname>endstone::ShapedRecipe::shape_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="114" column="17" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ShapedRecipe_1a47a0fe576a9ae03fb0f026c4d2d01f2a" prot="private" static="no" mutable="no">
+        <type>std::map&lt; char, <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt; &gt;</type>
+        <definition>std::map&lt;char, Nullable&lt;RecipeChoice&gt; &gt; endstone::ShapedRecipe::choice_map_</definition>
+        <argsstring></argsstring>
+        <name>choice_map_</name>
+        <qualifiedname>endstone::ShapedRecipe::choice_map_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="115" column="14" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1a65e887662617c93ed2cee663a6f33898" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::ShapedRecipe::ShapedRecipe</definition>
+        <argsstring>(RecipeId id, ItemStack result)</argsstring>
+        <name>ShapedRecipe</name>
+        <qualifiedname>endstone::ShapedRecipe::ShapedRecipe</qualifiedname>
+        <param>
+          <type>RecipeId</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a shaped recipe to craft the specified <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref>. The constructor merely determines the result and type; to set the actual recipe, you&apos;ll need to call the appropriate methods.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the unique recipe identifier </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The item you want the recipe to create. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the result is an empty item (air) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="41" column="5" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1ac357dd9b08419f812582c2ea520b7bd8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1ShapedRecipe_1a65e887662617c93ed2cee663a6f33898" kindref="member">ShapedRecipe</ref> &amp;</type>
+        <definition>ShapedRecipe &amp; endstone::ShapedRecipe::shape</definition>
+        <argsstring>(std::vector&lt; std::string &gt; rows)</argsstring>
+        <name>shape</name>
+        <qualifiedname>endstone::ShapedRecipe::shape</qualifiedname>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the shape of this recipe to the specified rows. Each character represents a different ingredient; excluding space characters, which must be empty, exactly what each character represents is set separately. The first row supplied corresponds with the upper most part of the recipe on the workbench.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rows of the recipe (up to 3 rows). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The changed recipe, so you can chain calls. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the rows are not 1 to 3 rows of 1 to 3 characters, all of the same length </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="52" column="18" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="52" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1abe7c0f8d16ad3436df68208037747933" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1ShapedRecipe_1a65e887662617c93ed2cee663a6f33898" kindref="member">ShapedRecipe</ref> &amp;</type>
+        <definition>ShapedRecipe &amp; endstone::ShapedRecipe::setIngredient</definition>
+        <argsstring>(char key, NotNull&lt; RecipeChoice &gt; ingredient)</argsstring>
+        <name>setIngredient</name>
+        <qualifiedname>endstone::ShapedRecipe::setIngredient</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt;</type>
+          <declname>ingredient</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> that a character in the recipe shape refers to.</para>
+<para>Note that before an ingredient can be set, the recipe&apos;s shape must be defined with <ref refid="classendstone_1_1ShapedRecipe_1ac357dd9b08419f812582c2ea520b7bd8" kindref="member">shape()</ref>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character that represents the ingredient in the shape. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ingredient</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The ingredient. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The changed recipe, so you can chain calls. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the key is a space character or does not appear in the shape </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="85" column="18" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="85" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1aea25d5584108532e2049451031054df5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; endstone::ShapedRecipe::getShape</definition>
+        <argsstring>() const</argsstring>
+        <name>getShape</name>
+        <qualifiedname>endstone::ShapedRecipe::getShape</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the shape.</para>
+<para><simplesect kind="return"><para>The recipe&apos;s shape. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="98" column="18" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="98" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1aba49ad81d9b6f1c870278d6c55219b29" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::map&lt; char, <ref refid="classendstone_1_1Nullable" kindref="compound">Nullable</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt; &gt;</type>
+        <definition>std::map&lt; char, Nullable&lt; RecipeChoice &gt; &gt; endstone::ShapedRecipe::getChoiceMap</definition>
+        <argsstring>() const</argsstring>
+        <name>getChoiceMap</name>
+        <qualifiedname>endstone::ShapedRecipe::getChoiceMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get a copy of the choice map.</para>
+<para><simplesect kind="return"><para>The mapping of character to ingredients, null for a character with no ingredient set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="105" column="15" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="105" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1ac10b4b4b37558baec9cf117d7ca7d4fe" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::ShapedRecipe::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::ShapedRecipe::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1CraftingRecipe_1acd0431803f5cd2181d0e7d063137fa01">getClassInfo</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="107" column="16" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="107" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapedRecipe_1a428fcdebc71b4433305ddb795918122b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::ShapedRecipe::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::ShapedRecipe::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1CraftingRecipe_1a94ed3588eef1d94bb0af6d5f0791bd09">isInstanceOf</reimplements>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shaped_recipe.h" line="108" column="11" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="108" bodyend="111"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents a shaped (ie normal) crafting recipe. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>endstone::CraftingRecipe</label>
+        <link refid="classendstone_1_1CraftingRecipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::ShapedRecipe</label>
+        <link refid="classendstone_1_1ShapedRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>endstone::CraftingRecipe</label>
+        <link refid="classendstone_1_1CraftingRecipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::ShapedRecipe</label>
+        <link refid="classendstone_1_1ShapedRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/inventory/shaped_recipe.h" line="31" column="1" bodyfile="include/endstone/inventory/shaped_recipe.h" bodystart="31" bodyend="116"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1a47a0fe576a9ae03fb0f026c4d2d01f2a" prot="private" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>choice_map_</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1a5e3b0a2d3df20cdd39255a5f0a298a83" prot="protected" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>CraftingRecipe</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1aba49ad81d9b6f1c870278d6c55219b29" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>getChoiceMap</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1ac10b4b4b37558baec9cf117d7ca7d4fe" prot="public" virt="virtual"><scope>endstone::ShapedRecipe</scope><name>getClassInfo</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1aec54605d189edad55ceaba5c8e30abe4" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>getId</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1af3f1ad7ae21f78a9e516386c144e5632" prot="public" virt="virtual"><scope>endstone::ShapedRecipe</scope><name>getResult</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1aea25d5584108532e2049451031054df5" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>getShape</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>is</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1a428fcdebc71b4433305ddb795918122b" prot="public" virt="virtual"><scope>endstone::ShapedRecipe</scope><name>isInstanceOf</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1abe7c0f8d16ad3436df68208037747933" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>setIngredient</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1ac357dd9b08419f812582c2ea520b7bd8" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>shape</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1a70cd658f68b375641e277bbe76481d2d" prot="private" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>shape_</name></member>
+      <member refid="classendstone_1_1ShapedRecipe_1a65e887662617c93ed2cee663a6f33898" prot="public" virt="non-virtual"><scope>endstone::ShapedRecipe</scope><name>ShapedRecipe</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::ShapedRecipe</scope><name>~Object</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

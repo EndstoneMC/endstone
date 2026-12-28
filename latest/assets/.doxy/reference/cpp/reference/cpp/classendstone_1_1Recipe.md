@@ -14,6 +14,28 @@ _Represents some type of crafting recipe._
 
 
 
+Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
+
+
+Inherited by the following classes: [endstone::CraftingRecipe](classendstone_1_1CraftingRecipe.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -52,8 +74,49 @@ _Represents some type of crafting recipe._
 
 | Type | Name |
 | ---: | :--- |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](#function-getclassinfo) () override const<br> |
 | virtual [**ItemStack**](classendstone_1_1ItemStack.md) | [**getResult**](#function-getresult) () const = 0<br>_Get the result of this recipe._  |
-| virtual  | [**~Recipe**](#function-recipe) () = default<br> |
+| virtual bool | [**isInstanceOf**](#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) override const<br> |
+
+
+## Public Functions inherited from endstone::Object
+
+See [endstone::Object](classendstone_1_1Object.md)
+
+| Type | Name |
+| ---: | :--- |
+|  T \* | [**as**](classendstone_1_1Object.md#function-as-12) () <br> |
+|  const T \* | [**as**](classendstone_1_1Object.md#function-as-22) () const<br> |
+| virtual [**ClassInfo**](classendstone_1_1ClassInfo.md) | [**getClassInfo**](classendstone_1_1Object.md#function-getclassinfo) () const = 0<br> |
+|  bool | [**is**](classendstone_1_1Object.md#function-is) () const<br> |
+| virtual bool | [**isInstanceOf**](classendstone_1_1Object.md#function-isinstanceof) ([**ClassInfo**](classendstone_1_1ClassInfo.md) target) const = 0<br> |
+| virtual  | [**~Object**](classendstone_1_1Object.md#function-object) () = default<br> |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -87,6 +150,21 @@ _Represents some type of crafting recipe._
 
 
 
+### function getClassInfo 
+
+```C++
+inline virtual ClassInfo endstone::Recipe::getClassInfo () override const
+```
+
+
+
+Implements [*endstone::Object::getClassInfo*](classendstone_1_1Object.md#function-getclassinfo)
+
+
+<hr>
+
+
+
 ### function getResult 
 
 _Get the result of this recipe._ 
@@ -112,13 +190,17 @@ The result stack
 
 
 
-### function ~Recipe 
+### function isInstanceOf 
 
 ```C++
-virtual endstone::Recipe::~Recipe () = default
+inline virtual bool endstone::Recipe::isInstanceOf (
+    ClassInfo target
+) override const
 ```
 
 
+
+Implements [*endstone::Object::isInstanceOf*](classendstone_1_1Object.md#function-isinstanceof)
 
 
 <hr>

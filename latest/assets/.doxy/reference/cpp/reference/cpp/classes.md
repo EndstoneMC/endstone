@@ -130,6 +130,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md)
 ([**endstone**](namespaceendstone.md))
+* [**CraftingRecipe**](classendstone_1_1CraftingRecipe.md)
+([**endstone**](namespaceendstone.md))
 * [**Criteria**](classendstone_1_1Criteria.md)
 ([**endstone**](namespaceendstone.md))
 * [**CrossbowMeta**](classendstone_1_1CrossbowMeta.md)
@@ -162,6 +164,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**EventHandler**](classendstone_1_1EventHandler.md)
 ([**endstone**](namespaceendstone.md))
+* [**ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md)
+([**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md))
 
 
 ## f
@@ -279,6 +283,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**ItemType**](classendstone_1_1ItemType.md)
 ([**endstone**](namespaceendstone.md))
+* [**ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md)
+([**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md))
 
 
 ## j
@@ -465,11 +471,15 @@
 ([**endstone**](namespaceendstone.md))
 * [**Preconditions**](classendstone_1_1Preconditions.md)
 ([**endstone**](namespaceendstone.md))
+* [**PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md)
+([**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md))
 
 
 ## r
 
 * [**Recipe**](classendstone_1_1Recipe.md)
+([**endstone**](namespaceendstone.md))
+* [**RecipeChoice**](classendstone_1_1RecipeChoice.md)
 ([**endstone**](namespaceendstone.md))
 * [**Registry**](classendstone_1_1Registry.md)
 ([**endstone**](namespaceendstone.md))
@@ -498,6 +508,10 @@
 * [**Service**](classendstone_1_1Service.md)
 ([**endstone**](namespaceendstone.md))
 * [**ServiceManager**](classendstone_1_1ServiceManager.md)
+([**endstone**](namespaceendstone.md))
+* [**ShapedRecipe**](classendstone_1_1ShapedRecipe.md)
+([**endstone**](namespaceendstone.md))
+* [**ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md)
 ([**endstone**](namespaceendstone.md))
 * [**Skin**](classendstone_1_1Skin.md)
 ([**endstone**](namespaceendstone.md))

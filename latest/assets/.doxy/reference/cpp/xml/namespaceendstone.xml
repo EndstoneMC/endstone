@@ -132,6 +132,7 @@
     <innerclass refid="classendstone_1_1MessageForm" prot="public">endstone::MessageForm</innerclass>
     <innerclass refid="classendstone_1_1ModalForm" prot="public">endstone::ModalForm</innerclass>
     <innerclass refid="classendstone_1_1Identifier" prot="public">endstone::Identifier</innerclass>
+    <innerclass refid="classendstone_1_1CraftingRecipe" prot="public">endstone::CraftingRecipe</innerclass>
     <innerclass refid="classendstone_1_1Inventory" prot="public">endstone::Inventory</innerclass>
     <innerclass refid="classendstone_1_1ItemFactory" prot="public">endstone::ItemFactory</innerclass>
     <innerclass refid="classendstone_1_1ItemStack" prot="public">endstone::ItemStack</innerclass>
@@ -143,6 +144,9 @@
     <innerclass refid="classendstone_1_1WritableBookMeta" prot="public">endstone::WritableBookMeta</innerclass>
     <innerclass refid="classendstone_1_1PlayerInventory" prot="public">endstone::PlayerInventory</innerclass>
     <innerclass refid="classendstone_1_1Recipe" prot="public">endstone::Recipe</innerclass>
+    <innerclass refid="classendstone_1_1RecipeChoice" prot="public">endstone::RecipeChoice</innerclass>
+    <innerclass refid="classendstone_1_1ShapedRecipe" prot="public">endstone::ShapedRecipe</innerclass>
+    <innerclass refid="classendstone_1_1ShapelessRecipe" prot="public">endstone::ShapelessRecipe</innerclass>
     <innerclass refid="classendstone_1_1Language" prot="public">endstone::Language</innerclass>
     <innerclass refid="classendstone_1_1Translatable" prot="public">endstone::Translatable</innerclass>
     <innerclass refid="classendstone_1_1Chunk" prot="public">endstone::Chunk</innerclass>
@@ -986,6 +990,20 @@
         <inbodydescription>
         </inbodydescription>
         <location file="include/endstone/inventory/item_type.h" line="24" column="1" bodyfile="include/endstone/inventory/item_type.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespaceendstone_1a50d05175ca97a9330af8e048a9449b16" prot="public" static="no">
+        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; <ref refid="classendstone_1_1Recipe" kindref="compound">Recipe</ref> &gt;</type>
+        <definition>using endstone::RecipeId =  Identifier&lt;Recipe&gt;</definition>
+        <argsstring></argsstring>
+        <name>RecipeId</name>
+        <qualifiedname>endstone::RecipeId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/recipe.h" line="23" column="1" bodyfile="include/endstone/inventory/recipe.h" bodystart="23" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1aa66cdbe0cba84af6db338537a149eaf1" prot="public" static="no">
         <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1Dimension" kindref="compound">Dimension</ref> &gt;</type>

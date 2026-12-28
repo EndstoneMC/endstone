@@ -93,6 +93,7 @@ _Represents a button with text and an optional icon._
 | class | [**CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) <br>_Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._ |
 | class | [**CompoundTag**](classendstone_1_1CompoundTag.md) <br> |
 | class | [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) <br>_Represents a console command sender._  |
+| class | [**CraftingRecipe**](classendstone_1_1CraftingRecipe.md) <br> |
 | class | [**Criteria**](classendstone_1_1Criteria.md) <br>_Represents a scoreboard criteria._  |
 | class | [**CrossbowMeta**](classendstone_1_1CrossbowMeta.md) <br>_Represents the meta for a crossbow that can have a charged projectile._  |
 | class | [**DamageSource**](classendstone_1_1DamageSource.md) <br>_Represents a source of damage._  |
@@ -196,6 +197,7 @@ _Represents a button with text and an optional icon._
 | class | [**PotionType**](classendstone_1_1PotionType.md) <br>_All potion types._  |
 | class | [**Preconditions**](classendstone_1_1Preconditions.md) <br> |
 | class | [**Recipe**](classendstone_1_1Recipe.md) <br>_Represents some type of crafting recipe._  |
+| class | [**RecipeChoice**](classendstone_1_1RecipeChoice.md) <br> |
 | class | [**Registry**](classendstone_1_1Registry.md) &lt;typename T&gt;<br>_Abstract registry interface for objects with identifiers._  |
 | class | [**Scheduler**](classendstone_1_1Scheduler.md) <br>_Represents a scheduler that executes various tasks._  |
 | class | [**Score**](classendstone_1_1Score.md) <br>_Represents a score for an objective on a scoreboard._  |
@@ -208,6 +210,8 @@ _Represents a button with text and an optional icon._
 | class | [**ServerLoadEvent**](classendstone_1_1ServerLoadEvent.md) <br>_Called when either the server startup or reload has completed._  |
 | class | [**Service**](classendstone_1_1Service.md) <br>_Services represent a list of methods._  |
 | class | [**ServiceManager**](classendstone_1_1ServiceManager.md) <br>_Represent a service manager that manages services and service providers._  |
+| class | [**ShapedRecipe**](classendstone_1_1ShapedRecipe.md) <br> |
+| class | [**ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) <br> |
 | class | [**Skin**](classendstone_1_1Skin.md) <br>_Represents a player skin._  |
 | class | [**Slider**](classendstone_1_1Slider.md) <br>_Represents a slider with a label._  |
 | class | [**SocketAddress**](classendstone_1_1SocketAddress.md) <br>_Represents an IP Socket Address (hostname + port number)._  |
@@ -262,6 +266,7 @@ _Represents a button with text and an optional icon._
 | typedef std::function&lt; void(const [**PermissionAttachment**](classendstone_1_1PermissionAttachment.md) &)&gt; | [**PermissionRemovedExecutor**](#typedef-permissionremovedexecutor)  <br> |
 | enum  | [**PluginLoadOrder**](#enum-pluginloadorder)  <br>_Represents the order in which a plugin should be initialized and enabled._  |
 | typedef [**Identifier**](classendstone_1_1Identifier.md)&lt; class [**PotionType**](classendstone_1_1PotionType.md) &gt; | [**PotionId**](#typedef-potionid)  <br> |
+| typedef [**Identifier**](classendstone_1_1Identifier.md)&lt; [**Recipe**](classendstone_1_1Recipe.md) &gt; | [**RecipeId**](#typedef-recipeid)  <br> |
 | enum std::uint8\_t | [**RenderType**](#enum-rendertype)  <br>_Controls the way in which an_ [_**Objective**_](classendstone_1_1Objective.md) _is rendered on the client side._ |
 | typedef nonstd::expected&lt; T, std::string &gt; | [**Result**](#typedef-result)  <br> |
 | typedef std::variant&lt; std::string, [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Player**](classendstone_1_1Player.md) &gt;, [**NotNull**](classendstone_1_1NotNull.md)&lt; [**Actor**](classendstone_1_1Actor.md) &gt; &gt; | [**ScoreEntry**](#typedef-scoreentry)  <br> |
@@ -829,6 +834,19 @@ enum endstone::PluginLoadOrder {
 
 ```C++
 using endstone::PotionId =  Identifier<class PotionType>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef RecipeId 
+
+```C++
+using endstone::RecipeId =  Identifier<Recipe>;
 ```
 
 

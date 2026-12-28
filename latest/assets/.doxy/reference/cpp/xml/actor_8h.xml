@@ -274,9 +274,9 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="79" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
-        <childnode refid="80" relation="include">
+        <childnode refid="84" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
@@ -286,13 +286,13 @@
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="87" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="96" relation="include">
+        <childnode refid="100" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="97" relation="include">
+        <childnode refid="101" relation="include">
         </childnode>
       </node>
       <node id="66">
@@ -335,7 +335,7 @@
         <label>include/endstone/command/plugin_command.h</label>
         <link refid="plugin__command_8h_source"/>
       </node>
-      <node id="79">
+      <node id="83">
         <label>include/endstone/damage/damage_source.h</label>
         <link refid="damage__source_8h_source"/>
         <childnode refid="11" relation="include">
@@ -349,7 +349,7 @@
         <childnode refid="69" relation="include">
         </childnode>
       </node>
-      <node id="81">
+      <node id="85">
         <label>include/endstone/event/actor/actor_change_block_event.h</label>
         <link refid="actor__change__block__event_8h_source"/>
       </node>
@@ -363,39 +363,39 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="82">
+      <node id="86">
         <label>include/endstone/event/actor/actor_dismount_event.h</label>
         <link refid="actor__dismount__event_8h_source"/>
       </node>
-      <node id="80">
+      <node id="84">
         <label>include/endstone/event/actor/actor_event.h</label>
         <link refid="actor__event_8h_source"/>
-        <childnode refid="81" relation="include">
+        <childnode refid="85" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="82" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
-        <childnode refid="83" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="84" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
-        <childnode refid="85" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="86" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
       </node>
-      <node id="83">
+      <node id="87">
         <label>include/endstone/event/actor/actor_explode_event.h</label>
         <link refid="actor__explode__event_8h_source"/>
       </node>
@@ -407,15 +407,15 @@
         <label>include/endstone/event/actor/actor_pickup_item_event.h</label>
         <link refid="actor__pickup__item__event_8h_source"/>
       </node>
-      <node id="84">
+      <node id="88">
         <label>include/endstone/event/actor/actor_remove_event.h</label>
         <link refid="actor__remove__event_8h_source"/>
       </node>
-      <node id="85">
+      <node id="89">
         <label>include/endstone/event/actor/actor_spawn_event.h</label>
         <link refid="actor__spawn__event_8h_source"/>
       </node>
-      <node id="86">
+      <node id="90">
         <label>include/endstone/event/actor/actor_teleport_event.h</label>
         <link refid="actor__teleport__event_8h_source"/>
       </node>
@@ -471,7 +471,7 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="98">
+      <node id="102">
         <label>include/endstone/event/level/level_event.h</label>
         <link refid="level__event_8h_source"/>
         <childnode refid="6" relation="include">
@@ -681,19 +681,19 @@
         <label>include/endstone/event/player/player_toggle_sprint_event.h</label>
         <link refid="player__toggle__sprint__event_8h_source"/>
       </node>
-      <node id="88">
+      <node id="92">
         <label>include/endstone/event/server/broadcast_message_event.h</label>
         <link refid="broadcast__message__event_8h_source"/>
       </node>
-      <node id="89">
+      <node id="93">
         <label>include/endstone/event/server/map_initialize_event.h</label>
         <link refid="map__initialize__event_8h_source"/>
       </node>
-      <node id="90">
+      <node id="94">
         <label>include/endstone/event/server/packet_receive_event.h</label>
         <link refid="packet__receive__event_8h_source"/>
       </node>
-      <node id="91">
+      <node id="95">
         <label>include/endstone/event/server/packet_send_event.h</label>
         <link refid="packet__send__event_8h_source"/>
       </node>
@@ -709,29 +709,17 @@
         <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="92">
+      <node id="96">
         <label>include/endstone/event/server/script_message_event.h</label>
         <link refid="script__message__event_8h_source"/>
       </node>
-      <node id="93">
+      <node id="97">
         <label>include/endstone/event/server/server_command_event.h</label>
         <link refid="server__command__event_8h_source"/>
       </node>
-      <node id="87">
+      <node id="91">
         <label>include/endstone/event/server/server_event.h</label>
         <link refid="server__event_8h_source"/>
-        <childnode refid="88" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="90" relation="include">
-        </childnode>
-        <childnode refid="91" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
         <childnode refid="92" relation="include">
         </childnode>
         <childnode refid="93" relation="include">
@@ -740,29 +728,49 @@
         </childnode>
         <childnode refid="95" relation="include">
         </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
       </node>
-      <node id="94">
+      <node id="98">
         <label>include/endstone/event/server/server_list_ping_event.h</label>
         <link refid="server__list__ping__event_8h_source"/>
       </node>
-      <node id="95">
+      <node id="99">
         <label>include/endstone/event/server/server_load_event.h</label>
         <link refid="server__load__event_8h_source"/>
       </node>
-      <node id="100">
+      <node id="104">
         <label>include/endstone/event/weather/thunder_change_event.h</label>
         <link refid="thunder__change__event_8h_source"/>
       </node>
-      <node id="101">
+      <node id="105">
         <label>include/endstone/event/weather/weather_change_event.h</label>
         <link refid="weather__change__event_8h_source"/>
       </node>
-      <node id="99">
+      <node id="103">
         <label>include/endstone/event/weather/weather_event.h</label>
         <link refid="weather__event_8h_source"/>
-        <childnode refid="100" relation="include">
+        <childnode refid="104" relation="include">
         </childnode>
-        <childnode refid="101" relation="include">
+        <childnode refid="105" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>include/endstone/inventory/crafting_recipe.h</label>
+        <link refid="crafting__recipe_8h_source"/>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
         </childnode>
       </node>
       <node id="70">
@@ -786,10 +794,12 @@
         </childnode>
         <childnode refid="73" relation="include">
         </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="78">
+      <node id="82">
         <label>include/endstone/inventory/item_type.h</label>
         <link refid="item__type_8h_source"/>
         <childnode refid="70" relation="include">
@@ -797,13 +807,13 @@
         <childnode refid="71" relation="include">
         </childnode>
       </node>
-      <node id="77">
+      <node id="81">
         <label>include/endstone/inventory/meta/book_meta.h</label>
         <link refid="book__meta_8h_source"/>
         <childnode refid="26" relation="include">
         </childnode>
       </node>
-      <node id="74">
+      <node id="78">
         <label>include/endstone/inventory/meta/crossbow_meta.h</label>
         <link refid="crossbow__meta_8h_source"/>
       </node>
@@ -814,28 +824,46 @@
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>include/endstone/inventory/meta/map_meta.h</label>
+        <link refid="map__meta_8h_source"/>
+      </node>
+      <node id="80">
+        <label>include/endstone/inventory/meta/writable_book_meta.h</label>
+        <link refid="writable__book__meta_8h_source"/>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>include/endstone/inventory/recipe.h</label>
+        <link refid="recipe_8h_source"/>
         <childnode refid="74" relation="include">
         </childnode>
+      </node>
+      <node id="77">
+        <label>include/endstone/inventory/recipe_choice.h</label>
+        <link refid="recipe__choice_8h_source"/>
         <childnode refid="75" relation="include">
         </childnode>
         <childnode refid="76" relation="include">
         </childnode>
       </node>
       <node id="75">
-        <label>include/endstone/inventory/meta/map_meta.h</label>
-        <link refid="map__meta_8h_source"/>
+        <label>include/endstone/inventory/shaped_recipe.h</label>
+        <link refid="shaped__recipe_8h_source"/>
       </node>
       <node id="76">
-        <label>include/endstone/inventory/meta/writable_book_meta.h</label>
-        <link refid="writable__book__meta_8h_source"/>
-        <childnode refid="77" relation="include">
-        </childnode>
+        <label>include/endstone/inventory/shapeless_recipe.h</label>
+        <link refid="shapeless__recipe_8h_source"/>
       </node>
-      <node id="73">
-        <label>include/endstone/inventory/recipe.h</label>
-        <link refid="recipe_8h_source"/>
-      </node>
-      <node id="96">
+      <node id="100">
         <label>include/endstone/level/chunk.h</label>
         <link refid="chunk_8h_source"/>
         <childnode refid="7" relation="include">
@@ -849,12 +877,12 @@
         <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="97">
+      <node id="101">
         <label>include/endstone/level/level.h</label>
         <link refid="level_8h_source"/>
-        <childnode refid="98" relation="include">
+        <childnode refid="102" relation="include">
         </childnode>
-        <childnode refid="99" relation="include">
+        <childnode refid="103" relation="include">
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
@@ -918,7 +946,7 @@
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="78" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
       </node>
       <node id="63">

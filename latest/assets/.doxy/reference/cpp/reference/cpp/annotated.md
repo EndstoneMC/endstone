@@ -62,6 +62,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._    
     * **class** [**CompoundTag**](classendstone_1_1CompoundTag.md)     
     * **class** [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+    * **class** [**CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
     * **class** [**Criteria**](classendstone_1_1Criteria.md) _Represents a scoreboard criteria._     
     * **class** [**CrossbowMeta**](classendstone_1_1CrossbowMeta.md) _Represents the meta for a crossbow that can have a charged projectile._     
     * **class** [**DamageSource**](classendstone_1_1DamageSource.md) _Represents a source of damage._     
@@ -165,6 +166,10 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**PotionType**](classendstone_1_1PotionType.md) _All potion types._     
     * **class** [**Preconditions**](classendstone_1_1Preconditions.md)     
     * **class** [**Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+    * **class** [**RecipeChoice**](classendstone_1_1RecipeChoice.md)     
+        * **class** [**ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md)     
+        * **class** [**ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md)     
+        * **class** [**PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md)     
     * **class** [**Registry**](classendstone_1_1Registry.md) _Abstract registry interface for objects with identifiers._     
         * **class** [**Type**](classendstone_1_1Registry_1_1Type.md) _CRTP base for registry-backed types identified by an_ [_**Identifier**_](classendstone_1_1Identifier.md) _._    
     * **class** [**Scheduler**](classendstone_1_1Scheduler.md) _Represents a scheduler that executes various tasks._     
@@ -178,6 +183,8 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**ServerLoadEvent**](classendstone_1_1ServerLoadEvent.md) _Called when either the server startup or reload has completed._     
     * **class** [**Service**](classendstone_1_1Service.md) _Services represent a list of methods._     
     * **class** [**ServiceManager**](classendstone_1_1ServiceManager.md) _Represent a service manager that manages services and service providers._     
+    * **class** [**ShapedRecipe**](classendstone_1_1ShapedRecipe.md)     
+    * **class** [**ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md)     
     * **class** [**Skin**](classendstone_1_1Skin.md) _Represents a player skin._     
     * **class** [**Slider**](classendstone_1_1Slider.md) _Represents a slider with a label._     
     * **class** [**SocketAddress**](classendstone_1_1SocketAddress.md) _Represents an IP Socket Address (hostname + port number)._     

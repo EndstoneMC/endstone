@@ -393,6 +393,10 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1CraftingRecipe/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Criteria/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -805,6 +809,22 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1RecipeChoice/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1RecipeChoice_1_1ExactChoice/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1RecipeChoice_1_1ItemTypeChoice/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1RecipeChoice_1_1PredicateChoice/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Registry/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -854,6 +874,14 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ServiceManager/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ShapedRecipe/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1ShapelessRecipe/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -2313,6 +2341,14 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/crafting__recipe_8h/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/crafting__recipe_8h_source/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/equipment__slot_8h/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -2410,6 +2446,30 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/recipe_8h_source/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/recipe__choice_8h/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/recipe__choice_8h_source/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/shaped__recipe_8h/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/shaped__recipe_8h_source/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/shapeless__recipe_8h/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/shapeless__recipe_8h_source/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>

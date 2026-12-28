@@ -106,6 +106,7 @@
 
 ## r
 
+* **RecipeId** ([**endstone**](namespaceendstone.md))
 * **RenderType** ([**endstone**](namespaceendstone.md))
 * **Result** ([**endstone**](namespaceendstone.md))
 

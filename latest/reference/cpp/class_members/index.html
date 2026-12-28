@@ -3370,6 +3370,7 @@ For latest updates join the chat on
 <li><strong>addPermission</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
 <li><strong>Awkward</strong> (<a href="../classendstone_1_1PotionType/"><strong>endstone::PotionType</strong></a>)</li>
 <li><strong>addObjective</strong> (<a href="../classendstone_1_1Scoreboard/"><strong>endstone::Scoreboard</strong></a>)</li>
+<li><strong>addIngredient</strong> (<a href="../classendstone_1_1ShapelessRecipe/"><strong>endstone::ShapelessRecipe</strong></a>)</li>
 <li><strong>angle</strong> (<a href="../classendstone_1_1Vector/"><strong>endstone::Vector</strong></a>)</li>
 <li><strong>addPage</strong> (<a href="../classendstone_1_1WritableBookMeta/"><strong>endstone::WritableBookMeta</strong></a>)</li>
 <li><strong>aliases</strong> (<a href="../classendstone_1_1detail_1_1CommandBuilder/"><strong>endstone::detail::CommandBuilder</strong></a>)</li>
@@ -3471,6 +3472,7 @@ For latest updates join the chat on
 <li><strong>clear</strong> (<a href="../classendstone_1_1CompoundTag/"><strong>endstone::CompoundTag</strong></a>, <a href="../classendstone_1_1Inventory/"><strong>endstone::Inventory</strong></a>, <a href="../classendstone_1_1ListTag/"><strong>endstone::ListTag</strong></a>, <a href="../classendstone_1_1nbt_1_1ArrayTag/"><strong>endstone::nbt::ArrayTag</strong></a>)</li>
 <li><strong>const_iterator</strong> (<a href="../classendstone_1_1CompoundTag/"><strong>endstone::CompoundTag</strong></a>, <a href="../classendstone_1_1ListTag/"><strong>endstone::ListTag</strong></a>, <a href="../classendstone_1_1nbt_1_1ArrayTag/"><strong>endstone::nbt::ArrayTag</strong></a>)</li>
 <li><strong>contains</strong> (<a href="../classendstone_1_1CompoundTag/"><strong>endstone::CompoundTag</strong></a>, <a href="../classendstone_1_1Inventory/"><strong>endstone::Inventory</strong></a>, <a href="../classendstone_1_1nbt_1_1Tag/"><strong>endstone::nbt::Tag</strong></a>)</li>
+<li><strong>CraftingRecipe</strong> (<a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>)</li>
 <li><strong>ConduitPower</strong> (<a href="../classendstone_1_1EffectType/"><strong>endstone::EffectType</strong></a>)</li>
 <li><strong>Channeling</strong> (<a href="../classendstone_1_1Enchantment/"><strong>endstone::Enchantment</strong></a>)</li>
 <li><strong>CurseOfBinding</strong> (<a href="../classendstone_1_1Enchantment/"><strong>endstone::Enchantment</strong></a>)</li>
@@ -3496,12 +3498,15 @@ For latest updates join the chat on
 <li><strong>clearPlugins</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
 <li><strong>checkArgument</strong> (<a href="../classendstone_1_1Preconditions/"><strong>endstone::Preconditions</strong></a>)</li>
 <li><strong>checkState</strong> (<a href="../classendstone_1_1Preconditions/"><strong>endstone::Preconditions</strong></a>)</li>
+<li><strong>choices_</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ExactChoice/"><strong>endstone::RecipeChoice::ExactChoice</strong></a>)</li>
 <li><strong>cancelTask</strong> (<a href="../classendstone_1_1Scheduler/"><strong>endstone::Scheduler</strong></a>)</li>
 <li><strong>cancelTasks</strong> (<a href="../classendstone_1_1Scheduler/"><strong>endstone::Scheduler</strong></a>)</li>
 <li><strong>clearSlot</strong> (<a href="../classendstone_1_1Scoreboard/"><strong>endstone::Scoreboard</strong></a>)</li>
 <li><strong>createBossBar</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
 <li><strong>createMap</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
 <li><strong>createScoreboard</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
+<li><strong>choice_map_</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>choice_list_</strong> (<a href="../classendstone_1_1ShapelessRecipe/"><strong>endstone::ShapelessRecipe</strong></a>)</li>
 <li><strong>cape_id_</strong> (<a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>cape_image_</strong> (<a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>command_line_</strong> (<a href="../classendstone_1_1UnknownCommandEvent/"><strong>endstone::UnknownCommandEvent</strong></a>)</li>
@@ -3604,6 +3609,7 @@ For latest updates join the chat on
 <li><strong>enabled_</strong> (<a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>)</li>
 <li><strong>enablePlugin</strong> (<a href="../classendstone_1_1PluginLoader/"><strong>endstone::PluginLoader</strong></a>, <a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
 <li><strong>enablePlugins</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
+<li><strong>ExactChoice</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ExactChoice/"><strong>endstone::RecipeChoice::ExactChoice</strong></a>)</li>
 <li><strong>expired</strong> (<a href="../classendstone_1_1WeakReference/"><strong>endstone::WeakReference</strong></a>)</li>
 </ul>
 <h2 id="f">f<a class="headerlink" href="#f" title="Permanent link">&para;</a></h2>
@@ -3647,7 +3653,7 @@ For latest updates join the chat on
 <li><strong>getControls</strong> (<a href="../classendstone_1_1ActionForm/"><strong>endstone::ActionForm</strong></a>, <a href="../classendstone_1_1ModalForm/"><strong>endstone::ModalForm</strong></a>)</li>
 <li><strong>getOnSubmit</strong> (<a href="../classendstone_1_1ActionForm/"><strong>endstone::ActionForm</strong></a>, <a href="../classendstone_1_1MessageForm/"><strong>endstone::MessageForm</strong></a>, <a href="../classendstone_1_1ModalForm/"><strong>endstone::ModalForm</strong></a>)</li>
 <li><strong>getDimension</strong> (<a href="../classendstone_1_1Actor/"><strong>endstone::Actor</strong></a>, <a href="../classendstone_1_1Block/"><strong>endstone::Block</strong></a>, <a href="../classendstone_1_1BlockState/"><strong>endstone::BlockState</strong></a>, <a href="../classendstone_1_1Chunk/"><strong>endstone::Chunk</strong></a>, <a href="../classendstone_1_1DimensionEvent/"><strong>endstone::DimensionEvent</strong></a>, <a href="../classendstone_1_1Level/"><strong>endstone::Level</strong></a>, <a href="../classendstone_1_1Location/"><strong>endstone::Location</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>)</li>
-<li><strong>getId</strong> (<a href="../classendstone_1_1Actor/"><strong>endstone::Actor</strong></a>, <a href="../classendstone_1_1Dimension/"><strong>endstone::Dimension</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>, <a href="../classendstone_1_1Registry_1_1Type/"><strong>endstone::Registry::Type</strong></a>, <a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
+<li><strong>getId</strong> (<a href="../classendstone_1_1Actor/"><strong>endstone::Actor</strong></a>, <a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>, <a href="../classendstone_1_1Dimension/"><strong>endstone::Dimension</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>, <a href="../classendstone_1_1Registry_1_1Type/"><strong>endstone::Registry::Type</strong></a>, <a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>getLevel</strong> (<a href="../classendstone_1_1Actor/"><strong>endstone::Actor</strong></a>, <a href="../classendstone_1_1Chunk/"><strong>endstone::Chunk</strong></a>, <a href="../classendstone_1_1Dimension/"><strong>endstone::Dimension</strong></a>, <a href="../classendstone_1_1LevelEvent/"><strong>endstone::LevelEvent</strong></a>, <a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>, <a href="../classendstone_1_1WeatherEvent/"><strong>endstone::WeatherEvent</strong></a>)</li>
 <li><strong>getLocation</strong> (<a href="../classendstone_1_1Actor/"><strong>endstone::Actor</strong></a>, <a href="../classendstone_1_1ActorExplodeEvent/"><strong>endstone::ActorExplodeEvent</strong></a>, <a href="../classendstone_1_1Block/"><strong>endstone::Block</strong></a>, <a href="../classendstone_1_1BlockState/"><strong>endstone::BlockState</strong></a>)</li>
 <li><strong>getNameTag</strong> (<a href="../classendstone_1_1Actor/"><strong>endstone::Actor</strong></a>)</li>
@@ -3692,7 +3698,7 @@ For latest updates join the chat on
 <li><strong>getY</strong> (<a href="../classendstone_1_1Block/"><strong>endstone::Block</strong></a>, <a href="../classendstone_1_1BlockState/"><strong>endstone::BlockState</strong></a>, <a href="../classendstone_1_1Location/"><strong>endstone::Location</strong></a>, <a href="../classendstone_1_1MapCursor/"><strong>endstone::MapCursor</strong></a>, <a href="../classendstone_1_1Vector/"><strong>endstone::Vector</strong></a>)</li>
 <li><strong>getZ</strong> (<a href="../classendstone_1_1Block/"><strong>endstone::Block</strong></a>, <a href="../classendstone_1_1BlockState/"><strong>endstone::BlockState</strong></a>, <a href="../classendstone_1_1Chunk/"><strong>endstone::Chunk</strong></a>, <a href="../classendstone_1_1Location/"><strong>endstone::Location</strong></a>, <a href="../classendstone_1_1Vector/"><strong>endstone::Vector</strong></a>)</li>
 <li><strong>getPlayer</strong> (<a href="../classendstone_1_1BlockBreakEvent/"><strong>endstone::BlockBreakEvent</strong></a>, <a href="../classendstone_1_1BlockPlaceEvent/"><strong>endstone::BlockPlaceEvent</strong></a>, <a href="../classendstone_1_1PacketReceiveEvent/"><strong>endstone::PacketReceiveEvent</strong></a>, <a href="../classendstone_1_1PacketSendEvent/"><strong>endstone::PacketSendEvent</strong></a>, <a href="../classendstone_1_1PlayerDeathEvent/"><strong>endstone::PlayerDeathEvent</strong></a>, <a href="../classendstone_1_1PlayerEvent/"><strong>endstone::PlayerEvent</strong></a>, <a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
-<li><strong>getResult</strong> (<a href="../classendstone_1_1BlockCookEvent/"><strong>endstone::BlockCookEvent</strong></a>, <a href="../classendstone_1_1Recipe/"><strong>endstone::Recipe</strong></a>)</li>
+<li><strong>getResult</strong> (<a href="../classendstone_1_1BlockCookEvent/"><strong>endstone::BlockCookEvent</strong></a>, <a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>, <a href="../classendstone_1_1Recipe/"><strong>endstone::Recipe</strong></a>)</li>
 <li><strong>getBlockStates</strong> (<a href="../classendstone_1_1BlockData/"><strong>endstone::BlockData</strong></a>)</li>
 <li><strong>getTranslationKey</strong> (<a href="../classendstone_1_1BlockData/"><strong>endstone::BlockData</strong></a>, <a href="../classendstone_1_1ItemStack/"><strong>endstone::ItemStack</strong></a>, <a href="../classendstone_1_1ItemType/"><strong>endstone::ItemType</strong></a>, <a href="../classendstone_1_1Registry_1_1Type/"><strong>endstone::Registry::Type</strong></a>, <a href="../classendstone_1_1ItemStack_1_1Impl/"><strong>endstone::ItemStack::Impl</strong></a>)</li>
 <li><strong>getToBlock</strong> (<a href="../classendstone_1_1BlockFromToEvent/"><strong>endstone::BlockFromToEvent</strong></a>)</li>
@@ -3724,7 +3730,7 @@ For latest updates join the chat on
 <li><strong>Gray</strong> (<a href="../structendstone_1_1ColorFormat/"><strong>endstone::ColorFormat</strong></a>)</li>
 <li><strong>Green</strong> (<a href="../structendstone_1_1ColorFormat/"><strong>endstone::ColorFormat</strong></a>)</li>
 <li><strong>getAliases</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>)</li>
-<li><strong>getClassInfo</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>, <a href="../classendstone_1_1CommandSenderWrapper/"><strong>endstone::CommandSenderWrapper</strong></a>, <a href="../classendstone_1_1Level/"><strong>endstone::Level</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>, <a href="../classendstone_1_1Object/"><strong>endstone::Object</strong></a>, <a href="../classendstone_1_1Permission/"><strong>endstone::Permission</strong></a>, <a href="../classendstone_1_1PermissionAttachment/"><strong>endstone::PermissionAttachment</strong></a>, <a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>, <a href="../classendstone_1_1PluginCommand/"><strong>endstone::PluginCommand</strong></a>, <a href="../classendstone_1_1Scoreboard/"><strong>endstone::Scoreboard</strong></a>)</li>
+<li><strong>getClassInfo</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>, <a href="../classendstone_1_1CommandSenderWrapper/"><strong>endstone::CommandSenderWrapper</strong></a>, <a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>, <a href="../classendstone_1_1Level/"><strong>endstone::Level</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>, <a href="../classendstone_1_1Object/"><strong>endstone::Object</strong></a>, <a href="../classendstone_1_1Permission/"><strong>endstone::Permission</strong></a>, <a href="../classendstone_1_1PermissionAttachment/"><strong>endstone::PermissionAttachment</strong></a>, <a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>, <a href="../classendstone_1_1PluginCommand/"><strong>endstone::PluginCommand</strong></a>, <a href="../classendstone_1_1Recipe/"><strong>endstone::Recipe</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1ExactChoice/"><strong>endstone::RecipeChoice::ExactChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1ItemTypeChoice/"><strong>endstone::RecipeChoice::ItemTypeChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1PredicateChoice/"><strong>endstone::RecipeChoice::PredicateChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice/"><strong>endstone::RecipeChoice</strong></a>, <a href="../classendstone_1_1Scoreboard/"><strong>endstone::Scoreboard</strong></a>, <a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>, <a href="../classendstone_1_1ShapelessRecipe/"><strong>endstone::ShapelessRecipe</strong></a>)</li>
 <li><strong>getDescription</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>, <a href="../classendstone_1_1Permission/"><strong>endstone::Permission</strong></a>, <a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>, <a href="../classendstone_1_1PluginDescription/"><strong>endstone::PluginDescription</strong></a>)</li>
 <li><strong>getPermissions</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>, <a href="../classendstone_1_1PermissionAttachment/"><strong>endstone::PermissionAttachment</strong></a>, <a href="../classendstone_1_1PluginDescription/"><strong>endstone::PluginDescription</strong></a>, <a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
 <li><strong>getUsages</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>)</li>
@@ -3889,6 +3895,8 @@ For latest updates join the chat on
 <li><strong>getDefaultPermissions</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
 <li><strong>getPermissionSubscriptions</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
 <li><strong>getPlugins</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
+<li><strong>getChoices</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ExactChoice/"><strong>endstone::RecipeChoice::ExactChoice</strong></a>)</li>
+<li><strong>getItemTypes</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ItemTypeChoice/"><strong>endstone::RecipeChoice::ItemTypeChoice</strong></a>)</li>
 <li><strong>getOrThrow</strong> (<a href="../classendstone_1_1Registry/"><strong>endstone::Registry</strong></a>)</li>
 <li><strong>getPendingTasks</strong> (<a href="../classendstone_1_1Scheduler/"><strong>endstone::Scheduler</strong></a>)</li>
 <li><strong>getEntry</strong> (<a href="../classendstone_1_1Score/"><strong>endstone::Score</strong></a>)</li>
@@ -3917,6 +3925,8 @@ For latest updates join the chat on
 <li><strong>getPluginManager</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
 <li><strong>getPort</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>, <a href="../classendstone_1_1SocketAddress/"><strong>endstone::SocketAddress</strong></a>)</li>
 <li><strong>getProtocolVersion</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
+<li><strong>getRecipe</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
+<li><strong>getRecipes</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
 <li><strong>getRegistry</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
 <li><strong>getScheduler</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
 <li><strong>getServiceManager</strong> (<a href="../classendstone_1_1Server/"><strong>endstone::Server</strong></a>)</li>
@@ -3929,6 +3939,9 @@ For latest updates join the chat on
 <li><strong>getNetworkProtocolVersion</strong> (<a href="../classendstone_1_1ServerListPingEvent/"><strong>endstone::ServerListPingEvent</strong></a>)</li>
 <li><strong>getNumPlayers</strong> (<a href="../classendstone_1_1ServerListPingEvent/"><strong>endstone::ServerListPingEvent</strong></a>)</li>
 <li><strong>getServerGuid</strong> (<a href="../classendstone_1_1ServerListPingEvent/"><strong>endstone::ServerListPingEvent</strong></a>)</li>
+<li><strong>getChoiceMap</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>getShape</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>getChoiceList</strong> (<a href="../classendstone_1_1ShapelessRecipe/"><strong>endstone::ShapelessRecipe</strong></a>)</li>
 <li><strong>getCapeId</strong> (<a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>getCapeImage</strong> (<a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>getImage</strong> (<a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
@@ -4015,12 +4028,13 @@ For latest updates join the chat on
 <li><strong>info</strong> (<a href="../classendstone_1_1ClassInfo/"><strong>endstone::ClassInfo</strong></a>, <a href="../classendstone_1_1Logger/"><strong>endstone::Logger</strong></a>)</li>
 <li><strong>info_</strong> (<a href="../classendstone_1_1ClassInfo/"><strong>endstone::ClassInfo</strong></a>)</li>
 <li><strong>Italic</strong> (<a href="../structendstone_1_1ColorFormat/"><strong>endstone::ColorFormat</strong></a>)</li>
-<li><strong>isInstanceOf</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>, <a href="../classendstone_1_1CommandSenderWrapper/"><strong>endstone::CommandSenderWrapper</strong></a>, <a href="../classendstone_1_1Level/"><strong>endstone::Level</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>, <a href="../classendstone_1_1Object/"><strong>endstone::Object</strong></a>, <a href="../classendstone_1_1Permission/"><strong>endstone::Permission</strong></a>, <a href="../classendstone_1_1PermissionAttachment/"><strong>endstone::PermissionAttachment</strong></a>, <a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>, <a href="../classendstone_1_1PluginCommand/"><strong>endstone::PluginCommand</strong></a>, <a href="../classendstone_1_1Scoreboard/"><strong>endstone::Scoreboard</strong></a>)</li>
+<li><strong>isInstanceOf</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>, <a href="../classendstone_1_1CommandSenderWrapper/"><strong>endstone::CommandSenderWrapper</strong></a>, <a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>, <a href="../classendstone_1_1Level/"><strong>endstone::Level</strong></a>, <a href="../classendstone_1_1MapView/"><strong>endstone::MapView</strong></a>, <a href="../classendstone_1_1Object/"><strong>endstone::Object</strong></a>, <a href="../classendstone_1_1Permission/"><strong>endstone::Permission</strong></a>, <a href="../classendstone_1_1PermissionAttachment/"><strong>endstone::PermissionAttachment</strong></a>, <a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>, <a href="../classendstone_1_1PluginCommand/"><strong>endstone::PluginCommand</strong></a>, <a href="../classendstone_1_1Recipe/"><strong>endstone::Recipe</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1ExactChoice/"><strong>endstone::RecipeChoice::ExactChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1ItemTypeChoice/"><strong>endstone::RecipeChoice::ItemTypeChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1PredicateChoice/"><strong>endstone::RecipeChoice::PredicateChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice/"><strong>endstone::RecipeChoice</strong></a>, <a href="../classendstone_1_1Scoreboard/"><strong>endstone::Scoreboard</strong></a>, <a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>, <a href="../classendstone_1_1ShapelessRecipe/"><strong>endstone::ShapelessRecipe</strong></a>)</li>
 <li><strong>isRegistered</strong> (<a href="../classendstone_1_1Command/"><strong>endstone::Command</strong></a>)</li>
 <li><strong>isPermissionSet</strong> (<a href="../classendstone_1_1CommandSenderWrapper/"><strong>endstone::CommandSenderWrapper</strong></a>, <a href="../classendstone_1_1Permissible/"><strong>endstone::Permissible</strong></a>)</li>
 <li><strong>insert</strong> (<a href="../classendstone_1_1CompoundTag/"><strong>endstone::CompoundTag</strong></a>, <a href="../classendstone_1_1nbt_1_1ArrayTag/"><strong>endstone::nbt::ArrayTag</strong></a>)</li>
 <li><strong>insert_or_assign</strong> (<a href="../classendstone_1_1CompoundTag/"><strong>endstone::CompoundTag</strong></a>)</li>
 <li><strong>iterator</strong> (<a href="../classendstone_1_1CompoundTag/"><strong>endstone::CompoundTag</strong></a>, <a href="../classendstone_1_1ListTag/"><strong>endstone::ListTag</strong></a>, <a href="../classendstone_1_1nbt_1_1ArrayTag/"><strong>endstone::nbt::ArrayTag</strong></a>)</li>
+<li><strong>id_</strong> (<a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>, <a href="../classendstone_1_1Identifier/"><strong>endstone::Identifier</strong></a>, <a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>isReadOnly</strong> (<a href="../classendstone_1_1Criteria/"><strong>endstone::Criteria</strong></a>)</li>
 <li><strong>isIndirect</strong> (<a href="../classendstone_1_1DamageSource/"><strong>endstone::DamageSource</strong></a>)</li>
 <li><strong>Infested</strong> (<a href="../classendstone_1_1EffectType/"><strong>endstone::EffectType</strong></a>, <a href="../classendstone_1_1PotionType/"><strong>endstone::PotionType</strong></a>)</li>
@@ -4033,7 +4047,6 @@ For latest updates join the chat on
 <li><strong>ignore_cancelled_</strong> (<a href="../classendstone_1_1EventHandler/"><strong>endstone::EventHandler</strong></a>)</li>
 <li><strong>isIgnoreCancelled</strong> (<a href="../classendstone_1_1EventHandler/"><strong>endstone::EventHandler</strong></a>)</li>
 <li><strong>Identifier</strong> (<a href="../classendstone_1_1Identifier/"><strong>endstone::Identifier</strong></a>)</li>
-<li><strong>id_</strong> (<a href="../classendstone_1_1Identifier/"><strong>endstone::Identifier</strong></a>, <a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>Image</strong> (<a href="../classendstone_1_1Image/"><strong>endstone::Image</strong></a>)</li>
 <li><strong>isEmpty</strong> (<a href="../classendstone_1_1Inventory/"><strong>endstone::Inventory</strong></a>)</li>
 <li><strong>IpBanEntry</strong> (<a href="../classendstone_1_1IpBanEntry/"><strong>endstone::IpBanEntry</strong></a>)</li>
@@ -4064,6 +4077,8 @@ For latest updates join the chat on
 <li><strong>isMuted</strong> (<a href="../classendstone_1_1PlayerEmoteEvent/"><strong>endstone::PlayerEmoteEvent</strong></a>)</li>
 <li><strong>isEnabled</strong> (<a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>)</li>
 <li><strong>isPluginEnabled</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
+<li><strong>ItemTypeChoice</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ItemTypeChoice/"><strong>endstone::RecipeChoice::ItemTypeChoice</strong></a>)</li>
+<li><strong>item_types_</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ItemTypeChoice/"><strong>endstone::RecipeChoice::ItemTypeChoice</strong></a>)</li>
 <li><strong>Id</strong> (<a href="../classendstone_1_1Registry_1_1Type/"><strong>endstone::Registry::Type</strong></a>)</li>
 <li><strong>isQueued</strong> (<a href="../classendstone_1_1Scheduler/"><strong>endstone::Scheduler</strong></a>)</li>
 <li><strong>isRunning</strong> (<a href="../classendstone_1_1Scheduler/"><strong>endstone::Scheduler</strong></a>)</li>
@@ -4189,6 +4204,8 @@ For latest updates join the chat on
 <li><strong>max_</strong> (<a href="../classendstone_1_1Slider/"><strong>endstone::Slider</strong></a>)</li>
 <li><strong>min_</strong> (<a href="../classendstone_1_1Slider/"><strong>endstone::Slider</strong></a>)</li>
 <li><strong>midpoint</strong> (<a href="../classendstone_1_1Vector/"><strong>endstone::Vector</strong></a>)</li>
+<li><strong>matchesItem</strong> (<a href="../classendstone_1_1ItemStack_1_1Impl/"><strong>endstone::ItemStack::Impl</strong></a>)</li>
+<li><strong>matchesItemType</strong> (<a href="../classendstone_1_1ItemStack_1_1Impl/"><strong>endstone::ItemStack::Impl</strong></a>)</li>
 </ul>
 <h2 id="n">n<a class="headerlink" href="#n" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4375,7 +4392,7 @@ For latest updates join the chat on
 <li><strong>removeModifier</strong> (<a href="../classendstone_1_1AttributeInstance/"><strong>endstone::AttributeInstance</strong></a>)</li>
 <li><strong>reason_</strong> (<a href="../classendstone_1_1BanEntry/"><strong>endstone::BanEntry</strong></a>, <a href="../classendstone_1_1PlayerKickEvent/"><strong>endstone::PlayerKickEvent</strong></a>, <a href="../classendstone_1_1PlayerRespawnEvent/"><strong>endstone::PlayerRespawnEvent</strong></a>)</li>
 <li><strong>removeBan</strong> (<a href="../classendstone_1_1BanList/"><strong>endstone::BanList</strong></a>, <a href="../classendstone_1_1IpBanList/"><strong>endstone::IpBanList</strong></a>, <a href="../classendstone_1_1PlayerBanList/"><strong>endstone::PlayerBanList</strong></a>)</li>
-<li><strong>result_</strong> (<a href="../classendstone_1_1BlockCookEvent/"><strong>endstone::BlockCookEvent</strong></a>)</li>
+<li><strong>result_</strong> (<a href="../classendstone_1_1BlockCookEvent/"><strong>endstone::BlockCookEvent</strong></a>, <a href="../classendstone_1_1CraftingRecipe/"><strong>endstone::CraftingRecipe</strong></a>)</li>
 <li><strong>replaced_state_</strong> (<a href="../classendstone_1_1BlockPlaceEvent/"><strong>endstone::BlockPlaceEvent</strong></a>)</li>
 <li><strong>removeAll</strong> (<a href="../classendstone_1_1BossBar/"><strong>endstone::BossBar</strong></a>)</li>
 <li><strong>removeFlag</strong> (<a href="../classendstone_1_1BossBar/"><strong>endstone::BossBar</strong></a>)</li>
@@ -4633,6 +4650,11 @@ For latest updates join the chat on
 <li><strong>setNumPlayers</strong> (<a href="../classendstone_1_1ServerListPingEvent/"><strong>endstone::ServerListPingEvent</strong></a>)</li>
 <li><strong>setServerGuid</strong> (<a href="../classendstone_1_1ServerListPingEvent/"><strong>endstone::ServerListPingEvent</strong></a>)</li>
 <li><strong>ServerLoadEvent</strong> (<a href="../classendstone_1_1ServerLoadEvent/"><strong>endstone::ServerLoadEvent</strong></a>)</li>
+<li><strong>ShapedRecipe</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>setIngredient</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>shape</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>shape_</strong> (<a href="../classendstone_1_1ShapedRecipe/"><strong>endstone::ShapedRecipe</strong></a>)</li>
+<li><strong>ShapelessRecipe</strong> (<a href="../classendstone_1_1ShapelessRecipe/"><strong>endstone::ShapelessRecipe</strong></a>)</li>
 <li><strong>Skin</strong> (<a href="../classendstone_1_1Skin/"><strong>endstone::Skin</strong></a>)</li>
 <li><strong>Slider</strong> (<a href="../classendstone_1_1Slider/"><strong>endstone::Slider</strong></a>)</li>
 <li><strong>setDefaultValue</strong> (<a href="../classendstone_1_1Slider/"><strong>endstone::Slider</strong></a>, <a href="../classendstone_1_1TextInput/"><strong>endstone::TextInput</strong></a>, <a href="../classendstone_1_1Toggle/"><strong>endstone::Toggle</strong></a>)</li>
@@ -4679,6 +4701,7 @@ For latest updates join the chat on
 <li><strong>transfer</strong> (<a href="../classendstone_1_1Player/"><strong>endstone::Player</strong></a>)</li>
 <li><strong>Thick</strong> (<a href="../classendstone_1_1PotionType/"><strong>endstone::PotionType</strong></a>)</li>
 <li><strong>TurtleMaster</strong> (<a href="../classendstone_1_1PotionType/"><strong>endstone::PotionType</strong></a>)</li>
+<li><strong>test</strong> (<a href="../classendstone_1_1RecipeChoice_1_1ExactChoice/"><strong>endstone::RecipeChoice::ExactChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice_1_1ItemTypeChoice/"><strong>endstone::RecipeChoice::ItemTypeChoice</strong></a>, <a href="../classendstone_1_1RecipeChoice/"><strong>endstone::RecipeChoice</strong></a>)</li>
 <li><strong>TextInput</strong> (<a href="../classendstone_1_1TextInput/"><strong>endstone::TextInput</strong></a>)</li>
 <li><strong>ThunderChangeEvent</strong> (<a href="../classendstone_1_1ThunderChangeEvent/"><strong>endstone::ThunderChangeEvent</strong></a>)</li>
 <li><strong>toThunderState</strong> (<a href="../classendstone_1_1ThunderChangeEvent/"><strong>endstone::ThunderChangeEvent</strong></a>)</li>
@@ -4824,7 +4847,6 @@ For latest updates join the chat on
 <li><strong>~Plugin</strong> (<a href="../classendstone_1_1Plugin/"><strong>endstone::Plugin</strong></a>)</li>
 <li><strong>~PluginLoader</strong> (<a href="../classendstone_1_1PluginLoader/"><strong>endstone::PluginLoader</strong></a>)</li>
 <li><strong>~PluginManager</strong> (<a href="../classendstone_1_1PluginManager/"><strong>endstone::PluginManager</strong></a>)</li>
-<li><strong>~Recipe</strong> (<a href="../classendstone_1_1Recipe/"><strong>endstone::Recipe</strong></a>)</li>
 <li><strong>~Type</strong> (<a href="../classendstone_1_1Registry_1_1Type/"><strong>endstone::Registry::Type</strong></a>)</li>
 <li><strong>~Scheduler</strong> (<a href="../classendstone_1_1Scheduler/"><strong>endstone::Scheduler</strong></a>)</li>
 <li><strong>~Score</strong> (<a href="../classendstone_1_1Score/"><strong>endstone::Score</strong></a>)</li>

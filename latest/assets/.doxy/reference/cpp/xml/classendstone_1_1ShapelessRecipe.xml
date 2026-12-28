@@ -1,0 +1,247 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1ShapelessRecipe" kind="class" language="C++" prot="public">
+    <compoundname>endstone::ShapelessRecipe</compoundname>
+    <basecompoundref refid="classendstone_1_1CraftingRecipe" prot="public" virt="non-virtual">endstone::CraftingRecipe</basecompoundref>
+    <includes refid="shapeless__recipe_8h" local="no">endstone/inventory/shapeless_recipe.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1ShapelessRecipe_1a3106f3e1b084b553bab689d1039eb8eb" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt; &gt;</type>
+        <definition>std::vector&lt;NotNull&lt;RecipeChoice&gt; &gt; endstone::ShapelessRecipe::choice_list_</definition>
+        <argsstring></argsstring>
+        <name>choice_list_</name>
+        <qualifiedname>endstone::ShapelessRecipe::choice_list_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shapeless_recipe.h" line="69" column="17" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1ShapelessRecipe_1a900092cd7cd97f9b05c9c6dcf3a78207" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::ShapelessRecipe::ShapelessRecipe</definition>
+        <argsstring>(RecipeId id, ItemStack result)</argsstring>
+        <name>ShapelessRecipe</name>
+        <qualifiedname>endstone::ShapelessRecipe::ShapelessRecipe</qualifiedname>
+        <param>
+          <type>RecipeId</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a shapeless recipe to craft the specified <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref>. The constructor merely determines the result and type; to set the actual recipe, you&apos;ll need to call the appropriate methods.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the unique recipe identifier </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The item you want the recipe to create. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the result is an empty item (air) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shapeless_recipe.h" line="39" column="5" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapelessRecipe_1ac8bc9f3bb2502885d9d66fee00a2d9ed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classendstone_1_1ShapelessRecipe_1a900092cd7cd97f9b05c9c6dcf3a78207" kindref="member">ShapelessRecipe</ref> &amp;</type>
+        <definition>ShapelessRecipe &amp; endstone::ShapelessRecipe::addIngredient</definition>
+        <argsstring>(NotNull&lt; RecipeChoice &gt; ingredient)</argsstring>
+        <name>addIngredient</name>
+        <qualifiedname>endstone::ShapelessRecipe::addIngredient</qualifiedname>
+        <param>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt;</type>
+          <declname>ingredient</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds the specified ingredient.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ingredient</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The ingredient to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The changed recipe, so you can chain calls. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the recipe already has 9 ingredients </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shapeless_recipe.h" line="48" column="21" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="48" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapelessRecipe_1aa8b1fbf796bb759410348e5b2d0af140" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt; &gt;</type>
+        <definition>std::vector&lt; NotNull&lt; RecipeChoice &gt; &gt; endstone::ShapelessRecipe::getChoiceList</definition>
+        <argsstring>() const</argsstring>
+        <name>getChoiceList</name>
+        <qualifiedname>endstone::ShapelessRecipe::getChoiceList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the list of ingredient choices.</para>
+<para><simplesect kind="return"><para>the ingredient choices </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shapeless_recipe.h" line="60" column="18" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapelessRecipe_1a9fe57e809a8825d8e13a254494b9e7b7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::ShapelessRecipe::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::ShapelessRecipe::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1CraftingRecipe_1acd0431803f5cd2181d0e7d063137fa01">getClassInfo</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shapeless_recipe.h" line="62" column="16" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1ShapelessRecipe_1ad2e499dadea1857dd6da51118c95b52b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::ShapelessRecipe::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::ShapelessRecipe::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1CraftingRecipe_1a94ed3588eef1d94bb0af6d5f0791bd09">isInstanceOf</reimplements>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/shapeless_recipe.h" line="63" column="11" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="63" bodyend="66"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents a shapeless recipe, where the arrangement of the ingredients on the crafting grid does not matter. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>endstone::CraftingRecipe</label>
+        <link refid="classendstone_1_1CraftingRecipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::ShapelessRecipe</label>
+        <link refid="classendstone_1_1ShapelessRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>endstone::CraftingRecipe</label>
+        <link refid="classendstone_1_1CraftingRecipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::ShapelessRecipe</label>
+        <link refid="classendstone_1_1ShapelessRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/inventory/shapeless_recipe.h" line="29" column="1" bodyfile="include/endstone/inventory/shapeless_recipe.h" bodystart="29" bodyend="70"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1ShapelessRecipe_1ac8bc9f3bb2502885d9d66fee00a2d9ed" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>addIngredient</name></member>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1ShapelessRecipe_1a3106f3e1b084b553bab689d1039eb8eb" prot="private" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>choice_list_</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1a5e3b0a2d3df20cdd39255a5f0a298a83" prot="protected" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>CraftingRecipe</name></member>
+      <member refid="classendstone_1_1ShapelessRecipe_1aa8b1fbf796bb759410348e5b2d0af140" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>getChoiceList</name></member>
+      <member refid="classendstone_1_1ShapelessRecipe_1a9fe57e809a8825d8e13a254494b9e7b7" prot="public" virt="virtual"><scope>endstone::ShapelessRecipe</scope><name>getClassInfo</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1aec54605d189edad55ceaba5c8e30abe4" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>getId</name></member>
+      <member refid="classendstone_1_1CraftingRecipe_1af3f1ad7ae21f78a9e516386c144e5632" prot="public" virt="virtual"><scope>endstone::ShapelessRecipe</scope><name>getResult</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>is</name></member>
+      <member refid="classendstone_1_1ShapelessRecipe_1ad2e499dadea1857dd6da51118c95b52b" prot="public" virt="virtual"><scope>endstone::ShapelessRecipe</scope><name>isInstanceOf</name></member>
+      <member refid="classendstone_1_1ShapelessRecipe_1a900092cd7cd97f9b05c9c6dcf3a78207" prot="public" virt="non-virtual"><scope>endstone::ShapelessRecipe</scope><name>ShapelessRecipe</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::ShapelessRecipe</scope><name>~Object</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

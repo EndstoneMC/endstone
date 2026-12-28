@@ -29,6 +29,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "endstone/inventory/item_type.h"
 #include "endstone/inventory/meta/item_meta.h"
@@ -110,6 +111,7 @@ public:
 
 private:
     friend class core::EndstoneItemStack;
+    friend class RecipeChoice;
 
     class Impl {
     public:
@@ -129,6 +131,8 @@ private:
         virtual bool setItemMeta(const Nullable<ItemMeta> &meta) = 0;
         [[nodiscard]] virtual CompoundTag getNbt() const = 0;
         virtual void setNbt(const CompoundTag &nbt) = 0;
+        [[nodiscard]] virtual bool matchesItemType(const std::vector<ItemTypeId> &item_types) const = 0;
+        [[nodiscard]] virtual bool matchesItem(const std::vector<ItemStack> &items) const = 0;
     };
 
     explicit ItemStack(std::unique_ptr<Impl> impl) : impl_(std::move(impl)) {}
