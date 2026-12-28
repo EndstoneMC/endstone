@@ -65,7 +65,8 @@ private:
 class EndstoneBlockInventory final : public EndstoneInventory {
 public:
     EndstoneBlockInventory(const NotNull<EndstoneBlock> &block, const ::Container &container)
-        : block_(block), identity_(reinterpret_cast<std::uintptr_t>(&container))
+        : block_(block), identity_(reinterpret_cast<std::uintptr_t>(&container)),
+          runtime_id_(container.getContainerRuntimeId()), size_(container.getContainerSize())
     {
     }
 
@@ -79,6 +80,8 @@ private:
     [[nodiscard]] ::Container *tryGetHandle() const;
     NotNull<EndstoneBlock> block_;
     std::uintptr_t identity_;
+    ContainerRuntimeId runtime_id_;
+    int size_;
 };
 
 class EndstoneEnderChest : public EndstoneInventory {

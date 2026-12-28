@@ -1,5 +1,5 @@
 import pytest
-from endstone_test import listen
+from endstone_test import listen, run_command
 
 from endstone.event import InventoryCloseEvent, InventoryOpenAttemptEvent, InventoryOpenEvent, PlayerInteractEvent
 from endstone.inventory import InventoryType, ItemStack
@@ -131,6 +131,11 @@ async def test_inventory_writes_survive_close_and_reopen(env, bot):
         await env.until(lambda: bot.has_open_container and opened)
         inventory = opened[0]
         assert inventory is not None and inventory.size == 27
+        for invalid in (-1, inventory.size):
+            with pytest.raises(IndexError):
+                inventory.get_item(invalid)
+            with pytest.raises(IndexError):
+                inventory.set_item(invalid, None)
         item = ItemStack("minecraft:emerald", 4)
         inventory.set_item(0, item)
         bot.close_container()
@@ -143,6 +148,7 @@ async def test_inventory_writes_survive_close_and_reopen(env, bot):
         opened[1].set_item(0, None)
         env.set_block_type("minecraft:air", pos)
         await env.until(lambda: len(closed) == 2)
+        env.set_block_type("minecraft:chest", pos)
         with pytest.raises(RuntimeError, match="no longer available"):
             inventory.get_item(0)
 
@@ -180,3 +186,140 @@ async def test_two_players_close_independent_containers(env, bot):
         ]
     finally:
         await env.leave_bot(other)
+
+
+async def _open(env, bot, pos):
+    opened = []
+
+    def record(event):
+        if event.player.name == bot.name:
+            opened.append(event)
+
+    await env.until(lambda: bot.block_runtime_id(pos) is not None)
+    with listen(InventoryOpenEvent, record):
+        bot.use_item_on_block(pos)
+        await env.until(lambda: bot.has_open_container and opened)
+    assert len(opened) == 1
+    assert opened[0].inventory is not None
+    return opened[0]
+
+
+async def _close(env, bot):
+    closed = []
+
+    def record(event):
+        if event.player.name == bot.name:
+            closed.append(event)
+
+    with listen(InventoryCloseEvent, record):
+        bot.close_container()
+        await env.until(lambda: not bot.has_open_container and closed)
+    assert len(closed) == 1
+    return closed[0]
+
+
+@pytest.mark.max_ticks(300)
+async def test_double_chest_from_both_halves(env, bot):
+    # Place both halves as a player so vanilla creates the pair.
+    left, right = (2, 2, 2), (3, 2, 2)
+    run_command(f"clear {bot.name}")
+    try:
+        bot.selected_slot_index = 0
+        assert run_command(f"give {bot.name} minecraft:chest 2")
+        await env.until(lambda: bot.held_item is not None and bot.held_item.id != 0)
+        for pos in (left, right):
+            base = (pos[0], 1, pos[2])
+            env.set_block_type("minecraft:stone", base)
+            await env.until(lambda: bot.block_runtime_id(base) is not None)
+            bot.use_item_on_block(base)
+            await env.until(lambda: env.assert_block_present("minecraft:chest", pos))
+    finally:
+        run_command(f"clear {bot.name}")
+    await env.until(lambda: bot.held_item is None or bot.held_item.id == 0)
+
+    first = await _open(env, bot, left)
+    assert first.inventory_type == InventoryType.CONTAINER
+    assert first.inventory.size == 54
+    items = {i: ItemStack("minecraft:emerald", n) for n, i in enumerate((0, 26, 27, 53), 1)}
+    for slot, item in items.items():
+        first.inventory.set_item(slot, item)
+    closed = await _close(env, bot)
+    assert closed.inventory.size == 54
+    second = await _open(env, bot, right)
+    assert second.inventory.size == 54
+    for slot, item in items.items():
+        assert second.inventory.get_item(slot) == item
+        second.inventory.clear(slot)
+    await _close(env, bot)
+    env.set_block_type("minecraft:air", right)
+    await env.idle(5)
+    with pytest.raises(RuntimeError, match="no longer available"):
+        first.inventory.get_item(53)
+    assert (await _open(env, bot, left)).inventory.size == 27
+    await _close(env, bot)
+
+
+@pytest.mark.max_ticks(400)
+async def test_ender_chest_is_private_to_each_viewer(env, server, bot):
+    other = await env.join_bot("OtherBot")
+    try:
+        pos = (2, 1, 2)
+        env.set_block_type("minecraft:ender_chest", pos)
+        mine = server.get_player(bot.name).ender_chest
+        theirs = server.get_player(other.name).ender_chest
+        original = mine.get_item(0), theirs.get_item(0)
+        try:
+            mine.clear(0)
+            theirs.clear(0)
+            first = await _open(env, bot, pos)
+            second = await _open(env, other, pos)
+            assert first.inventory.size == second.inventory.size == 27
+            emerald = ItemStack("minecraft:emerald", 2)
+            diamond = ItemStack("minecraft:diamond", 3)
+            first.inventory.set_item(0, emerald)
+            assert mine.get_item(0) == emerald
+            assert second.inventory.get_item(0) is None
+            theirs.set_item(0, diamond)
+            assert second.inventory.get_item(0) == diamond
+            assert (await _close(env, bot)).inventory.get_item(0) == emerald
+            assert (await _close(env, other)).inventory.get_item(0) == diamond
+            assert (await _open(env, bot, pos)).inventory.get_item(0) == emerald
+            await _close(env, bot)
+        finally:
+            mine.set_item(0, original[0])
+            theirs.set_item(0, original[1])
+    finally:
+        await env.leave_bot(other)
+
+
+@pytest.mark.parametrize(
+    ("block", "kind", "size", "slot", "item"),
+    [
+        ("barrel", InventoryType.CONTAINER, 27, 26, "emerald"),
+        ("white_shulker_box", InventoryType.CONTAINER, 27, 26, "diamond"),
+        ("hopper", InventoryType.HOPPER, 5, 4, "emerald"),
+        ("dispenser", InventoryType.DISPENSER, 9, 8, "arrow"),
+        ("dropper", InventoryType.DROPPER, 9, 8, "emerald"),
+        ("blast_furnace", InventoryType.BLAST_FURNACE, 3, 1, "coal"),
+        ("smoker", InventoryType.SMOKER, 3, 1, "coal"),
+        ("brewing_stand", InventoryType.BREWING_STAND, 5, 0, "glass_bottle"),
+    ],
+)
+async def test_block_container_round_trip(env, bot, block, kind, size, slot, item):
+    pos = (2, 1, 2)
+    env.set_block_type(f"minecraft:{block}", pos)
+    attempts = []
+    with listen(InventoryOpenAttemptEvent, attempts.append):
+        opened = await _open(env, bot, pos)
+    assert [event.inventory_type for event in attempts] == [kind]
+    assert opened.inventory_type == kind
+    assert opened.inventory.size == size
+    stack = ItemStack(f"minecraft:{item}", 1)
+    opened.inventory.set_item(slot, stack)
+    closed = await _close(env, bot)
+    assert closed.inventory_type == kind
+    assert closed.inventory.get_item(slot) == stack
+    reopened = await _open(env, bot, pos)
+    assert reopened.inventory.get_item(slot) == stack
+    reopened.inventory.clear(slot)
+    await _close(env, bot)

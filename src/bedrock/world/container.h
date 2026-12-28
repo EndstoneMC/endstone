@@ -171,6 +171,8 @@ public:
     [[nodiscard]] virtual bool isSlotDisabled(int) const;
     virtual void receiveContainerLifetimes(DynamicContainerTracker const &);
 
+    [[nodiscard]] ContainerRuntimeId getContainerRuntimeId() const { return container_runtime_id_; }
+
 protected:
     ContainerType container_type_;
     ContainerType gameplay_container_type_;

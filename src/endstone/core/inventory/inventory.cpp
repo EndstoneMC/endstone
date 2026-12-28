@@ -36,7 +36,11 @@ int EndstoneInventory::getMaxStackSize() const
 
 std::optional<ItemStack> EndstoneInventory::getItem(int index) const
 {
-    const auto &item = getHandle().getItem(index);
+    const auto &container = getHandle();
+    if (index < 0 || index >= container.getContainerSize()) {
+        throw std::out_of_range("inventory index out of range");
+    }
+    const auto &item = container.getItem(index);
     if (item.isNull()) {
         return std::nullopt;
     }
@@ -45,8 +49,12 @@ std::optional<ItemStack> EndstoneInventory::getItem(int index) const
 
 void EndstoneInventory::setItem(int index, std::optional<ItemStack> item)
 {
+    auto &container = getHandle();
+    if (index < 0 || index >= container.getContainerSize()) {
+        throw std::out_of_range("inventory index out of range");
+    }
     const auto item_stack = item.has_value() ? EndstoneItemStack::toMinecraft(item.value()) : ::ItemStack::EMPTY_ITEM;
-    getHandle().setItemWithForceBalance(index, item_stack, true);
+    container.setItemWithForceBalance(index, item_stack, true);
 }
 
 std::unordered_map<int, ItemStack> EndstoneInventory::addItem(std::vector<ItemStack> items)
@@ -359,7 +367,11 @@ int EndstoneInventory::firstPartial(const ItemStack &item) const
 {
     // A plugin may keep the inventory after the block is broken or the chunk unloads.
     auto *container = resolve(*block_);
-    return reinterpret_cast<std::uintptr_t>(container) == identity_ ? container : nullptr;
+    if (!container || reinterpret_cast<std::uintptr_t>(container) != identity_ ||
+        container->getContainerRuntimeId() != runtime_id_ || container->getContainerSize() != size_) {
+        return nullptr;
+    }
+    return container;
 }
 
 bool EndstoneBlockInventory::isValid() const
