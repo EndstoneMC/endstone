@@ -1342,6 +1342,25 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 ? 49 89 D6 48 89 FB 48 8B 06"
 
 [[signatures]]
+name = "_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE"
+relative = false
+extra = 0
+# 1. find bytes "50 6C 61 79 65 72 41 63 74 69 6F 6E 43 6F 6D 70 61 72 69 73 6F 6E 53 79 73 74 65 6D 00" =
+#    "PlayerActionComparisonSystem\0" (unique); ValidateClientPlayerActionSystem::registerServerSystems (0x6f0d950 on
+#    1.26.71) copies it with two `movups xmm0, [rip+...]` reads of its start and of +12 (0x6f0d9ea and 0x6f0d9de on
+#    1.26.71)
+# 2. that function references the vtable of the system's StrictTickingSystemFunctionAdapter; slot 6 of that vtable is
+#    the adapter's tick (0x6f1e900 on 1.26.71), which tail-jumps to the view's each (0x6f0d7d0 on 1.26.71); each loads
+#    the compare's address with `lea rax, [rip+...]`, the only code reference to it (0x6f0d7e0 on 1.26.71)
+# 3. the compare (0x6f0d1b0 on 1.26.71) starts by calling PlayerAuthInputPacketPayload::readIntoComponent on
+#    [rdx+0x30], XORs the result with the bitset at [rsi] and masks it with 0x7FFFFFFFFF
+# 4. identity, against the 1.26.70 named database: the .symtab symbol
+#    `_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE`
+#    is at 0x6ee4fd0 (st_size 0x5a5), the pattern's one match on 1.26.70
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 4D 89 CC 4C 89 C3 49 89 CE 49 89 F5 49 89 FF 48 8D 72 30 48 8D 7C 24 ? E8 ? ? ? ? 49 8B 45 00 48 33 44 24 ? 48 BD FF FF FF FF 7F 00 00 00"
+
+[[signatures]]
 name = "_ZN14WeatherManager13updateWeatherEfifi"
 relative = false
 extra = 0

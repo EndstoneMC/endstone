@@ -40,12 +40,14 @@ using AttributeMessageType = int64_t;
 
 // Classes
 class _TickPtr;  // NOLINT
+struct AbilitiesComponent;
 class ActionQueue {};
 class Actor;
 class ActorAnimationControllerGroup;
 class ActorAnimationGroup;
 struct ActorBlockSyncMessage;
 struct ActorChunkTransferEntry;
+struct ActorDataDirtyFlagsComponent;
 class ActorDefinition;
 class ActorDefinitionDescriptor {};
 class ActorDefinitionDiffList {};
@@ -61,6 +63,7 @@ struct ActorRotationComponent;
 class ActorRuntimeIDManager;
 class ActorSpawnRuleGroup;
 class ActorTickNeededComponent;
+struct ActorUniqueIDComponent;
 struct ActorUnloadedChunkTransferEntry;
 class AllowList;
 class AnimationComponent;
@@ -68,6 +71,7 @@ class AppConfigs;
 class AppPlatform;
 class ArmorTrimUnloader;
 class AsyncJoinTaskManager {};
+struct AttributesComponent;
 struct AutoCompleteInformation;
 class AutomationBehaviorTreeGroup;
 class BackgroundTaskBase;
@@ -243,6 +247,7 @@ class PhotoManager;
 class PhotoStorage;
 class Player;
 class PlayerAbilitiesManager;
+struct PlayerActionComponent;
 struct PlayerContainerRefresher;
 struct PlayerDestroyProgressCacheComponent;
 class PlayerLimboActorManager;
@@ -285,6 +290,7 @@ class ScriptDeferredFlushTracker;
 class ScriptPackSettingsCache;
 class SearchQuery;
 class Seasons {};
+struct SendPacketsComponent;
 class ServerAudioContentRegistrationHandler;
 class ServerConnectionAuthValidator;
 class ServerInstanceEventHandler {};
@@ -297,6 +303,7 @@ class ServerPackSettingsFactory;
 class ServerParticleManager;
 class ServerPlayer;
 struct ServerPlayerBroadcastMoveSystem;
+struct ServerPlayerCurrentMovementComponent;
 class ServerPlayerSleepManager;
 struct Shareable;
 struct SnapshotFilenameAndLength;
@@ -305,6 +312,7 @@ class SoundPlayerInterface;
 class SpawnConditions;
 class SpawnGroupRegistry;
 struct SpawnSettings;
+class StrictEntityContext;
 class StructureManager;
 class StructureSpawnRegistry;
 class SubChunkBrightnessStorage;
@@ -503,10 +511,14 @@ public:
 };
 
 // Template Classes
+template <typename... Components>
+class EntityModifier;
 template <typename Type, typename... Args>
 class Factory;
 template <typename T>
 class LevelChunkGridAreaElement;
+template <typename Component>
+class Optional;
 template <typename Type, typename... Args>
 class OwnerPtrFactory;
 template <typename T>

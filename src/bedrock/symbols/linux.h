@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 90> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 91> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -158,6 +158,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 90> symbol
     {"_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE", 221108944},
     // ShareableComponent
     {"_ZNK18ShareableComponent16getCountToPickUpERK5ActorRK9ItemStack", 110933376},
+    // ValidateClientPlayerActionSystem
+    {"_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE", 116445616},
     // VanillaWaypointManager
     {"_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb", 198734128},
     // WeatherManager

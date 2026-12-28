@@ -31,3 +31,24 @@ async def test_starting_and_stopping_a_glide_fires_the_event_with_each_state(env
         run_command(f"gamemode creative {bot.name}")
         run_command(f"clear {bot.name}")
     assert toggles == [(bot.name, True), (bot.name, False)]
+
+
+async def test_landing_from_a_glide_fires_the_event_with_each_state(env, bot):
+    toggles = []
+
+    def record(event):
+        toggles.append((event.actor.name, event.is_gliding))
+
+    assert run_command(f"gamemode survival {bot.name}")
+    try:
+        assert run_command(f"replaceitem entity {bot.name} slot.armor.chest 0 elytra")
+        x, y, z = env.world_block_location((8, 6, 8))
+        assert run_command(f"teleport {bot.name} {x} {y} {z}")
+        await env.until(lambda: abs(bot.position[1] - y) < 1)
+        with listen(ActorToggleGlideEvent, record):
+            bot.glide()
+            await env.until(lambda: len(toggles) >= 2)
+    finally:
+        run_command(f"gamemode creative {bot.name}")
+        run_command(f"clear {bot.name}")
+    assert toggles == [(bot.name, True), (bot.name, False)]

@@ -1325,6 +1325,24 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
 
 [[signatures]]
+name = "?comparePlayerActionComponent@ValidateClientPlayerActionSystem@@YAXAEBVStrictEntityContext@@AEBUPlayerActionComponent@@AEBUServerPlayerCurrentMovementComponent@@AEAUActorDataDirtyFlagsComponent@@AEAUAttributesComponent@@AEBV?$Optional@$$CBUActorUniqueIDComponent@@@@AEBV?$Optional@$$CBUAbilitiesComponent@@@@AEBV?$EntityModifier@USendPacketsComponent@@@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "50 6C 61 79 65 72 41 63 74 69 6F 6E 43 6F 6D 70 61 72 69 73 6F 6E 53 79 73 74 65 6D 00" =
+#    "PlayerActionComparisonSystem\0" (unique, one rip-relative reference at 0x70f8ebe on 1.26.71), in
+#    ValidateClientPlayerActionSystem::registerServerSystems (0x70f8e50 on 1.26.71)
+# 2. that function loads the vtable of the system's StrictTickingSystemFunctionAdapter just before the string; slot 5
+#    of that vtable is the adapter's tick (0x7106d40 on 1.26.71), which loads the compare's address with
+#    `lea rax, [rip+...]`, the only code reference to it (0x7106d5b on 1.26.71), and passes it to the view's each
+# 3. the compare (0x70f88d0 on 1.26.71) starts by calling PlayerAuthInputPacketPayload::readIntoComponent on
+#    [r8+0x30] and XORs the result with the bitset at [rdx]
+# 4. identity, against the 1.26.70 named database: the PDB procedure record
+#    `ValidateClientPlayerActionSystem::comparePlayerActionComponent`, which has no public, is at RVA 0x70d3570, the
+#    pattern's one match on 1.26.70
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 4C 89 CE 48 89 D3 48 89 CF 49 8D 48 30 48 8D 55 ? E8 ? ? ? ? 4C 8B 3B 4C 33 7D"
+
+[[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"
 relative = false
 extra = 0
