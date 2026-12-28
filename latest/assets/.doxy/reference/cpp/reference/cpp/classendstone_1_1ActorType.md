@@ -101,6 +101,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 |  const auto | [**FishingHook**](#variable-fishinghook)   = `ActorTypeId::minecraft("fishing\_hook")`<br> |
 |  const auto | [**Fox**](#variable-fox)   = `ActorTypeId::minecraft("fox")`<br> |
 |  const auto | [**Frog**](#variable-frog)   = `ActorTypeId::minecraft("frog")`<br> |
+|  const auto | [**Frostbite**](#variable-frostbite)   = `ActorTypeId::minecraft("frostbite")`<br> |
 |  const auto | [**Ghast**](#variable-ghast)   = `ActorTypeId::minecraft("ghast")`<br> |
 |  const auto | [**GlowSquid**](#variable-glowsquid)   = `ActorTypeId::minecraft("glow\_squid")`<br> |
 |  const auto | [**Goat**](#variable-goat)   = `ActorTypeId::minecraft("goat")`<br> |
@@ -110,6 +111,7 @@ See [endstone::Registry::Type](classendstone_1_1Registry_1_1Type.md)
 |  const auto | [**HopperMinecart**](#variable-hopperminecart)   = `ActorTypeId::minecraft("hopper\_minecart")`<br> |
 |  const auto | [**Horse**](#variable-horse)   = `ActorTypeId::minecraft("horse")`<br> |
 |  const auto | [**Husk**](#variable-husk)   = `ActorTypeId::minecraft("husk")`<br> |
+|  const auto | [**IceBall**](#variable-iceball)   = `ActorTypeId::minecraft("ice\_ball")`<br> |
 |  const auto | [**IceBomb**](#variable-icebomb)   = `ActorTypeId::minecraft("ice\_bomb")`<br> |
 |  const auto | [**IronGolem**](#variable-irongolem)   = `ActorTypeId::minecraft("iron\_golem")`<br> |
 |  const auto | [**Item**](#variable-item)   = `ActorTypeId::minecraft("item")`<br> |
@@ -948,6 +950,19 @@ const auto endstone::ActorType::Frog;
 
 
 
+### variable Frostbite 
+
+```C++
+const auto endstone::ActorType::Frostbite;
+```
+
+
+
+
+<hr>
+
+
+
 ### variable Ghast 
 
 ```C++
@@ -1056,6 +1071,19 @@ const auto endstone::ActorType::Horse;
 
 ```C++
 const auto endstone::ActorType::Husk;
+```
+
+
+
+
+<hr>
+
+
+
+### variable IceBall 
+
+```C++
+const auto endstone::ActorType::IceBall;
 ```
 
 

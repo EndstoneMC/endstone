@@ -889,6 +889,21 @@
         </inbodydescription>
         <location file="include/endstone/actor/actor_type.h" line="86" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="86" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1a7b74e3ca2813e75df0c74cde1776600b" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::Frostbite</definition>
+        <argsstring></argsstring>
+        <name>Frostbite</name>
+        <qualifiedname>endstone::ActorType::Frostbite</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;frostbite&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="87" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a0b3c3f649b9f190f9526abfb7826766c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
         <definition>const auto endstone::ActorType::Ghast</definition>
@@ -902,7 +917,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="87" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="87" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="88" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a56f25b5e31f35ecf4046b41f96744d2e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -917,7 +932,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="88" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="88" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="89" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="89" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a3eb355f4c0f9fc9e97af03f26c62ea94" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -932,7 +947,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="89" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="89" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="90" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a54ad690e4cdf161140e6ec016fde797d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -947,7 +962,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="90" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="90" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="91" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a92900da427a34bfd7bb3da97f9e2fcc5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -962,7 +977,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="91" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="91" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="92" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a6dab5eb2733a916f58c40528551cba36" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -977,7 +992,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="92" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="92" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="93" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ab3d747bfdfb42c684c5008f1b1f2c2d9" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -992,7 +1007,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="93" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="93" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="94" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a0112530c651caec2aa8bdbab1ba86237" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1007,7 +1022,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="94" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="94" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="95" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="95" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a2d77a342e1bb5d2e5f25c794b4c7a036" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1022,7 +1037,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="95" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="95" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="96" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a5e9902f99d00b3312ee7cf558cda5f19" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1037,7 +1052,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="96" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="96" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="97" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a242508a9f6eacfa1a22ba654d594698e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1052,7 +1067,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="97" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="97" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="98" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a769e575ad91308f210a81b8e45758977" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1067,7 +1082,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="98" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="98" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="99" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="99" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a07901a44e50304fd15ab05df30ee6f96" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1082,7 +1097,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="99" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="99" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="100" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="100" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ac6582825a60becbab6704602111d8619" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1097,7 +1112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="100" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="100" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="101" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a2e849bb2226b60827af6c5a90597c4f5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1112,7 +1127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="101" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="101" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="102" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1acd17f830bc2b041c9dd2584365d2b7c7" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1127,7 +1142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="102" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="102" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="103" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a649ee8aa0b1b6c56d77213e1fb45a7e1" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1142,7 +1157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="103" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="103" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="104" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="104" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a4778ca2c2807ef95345640c201ac9ef1" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1157,7 +1172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="104" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="104" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="105" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="105" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a422e3cc7e6551255f5a7586fe5080952" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1172,7 +1187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="105" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="105" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="106" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="106" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a2c8983f35be800c5abbeeb4c7e7d8652" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1187,7 +1202,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="106" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="106" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="107" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="107" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a7b51a5f54d69601a07327fc9c0b25685" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1202,7 +1217,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="107" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="107" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="108" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a23671ad3fa21cc3881e8d88adc6cbe3e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1217,7 +1232,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="108" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="108" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="109" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="109" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a72a45b787887d2f95e3774ae26be99db" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1232,7 +1247,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="109" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="109" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="110" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="110" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a7a5ae29a3fc42d5a673f8ab290b24b3d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1247,7 +1262,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="110" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="110" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="111" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="111" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ad290db3473a356bd2e15f36cd4d8151c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1262,7 +1277,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="111" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="111" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="112" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="112" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ad39c1beab9fa87e73a12481e993f68f8" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1277,7 +1292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="112" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="112" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="113" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1afcca25a686810df27f1b292b990f421c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1292,7 +1307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="113" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="113" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="114" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="114" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a88ca47cdd2e7ffbfff3852a45b885481" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1307,7 +1322,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="114" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="114" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="115" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="115" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a4c674fdb42b55c7fc94341cc4fb229dd" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1322,7 +1337,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="115" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="115" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="116" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="116" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1adbc221c22c97e7b8eefd33be3dc31782" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1337,7 +1352,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="116" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="116" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="117" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ab2e5676d7c51d6e9dc29ff6e0a051e1e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1352,7 +1367,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="117" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="117" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="118" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="118" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ace510b7e713f8cbdd61ae88b6b30c6da" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1367,7 +1382,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="118" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="118" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="119" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a9be772c8396f46282158786639776fb1" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1382,7 +1397,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="119" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="119" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="120" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="120" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1af89e07024c47401fc372c88cba590d9e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1397,7 +1412,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="120" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="120" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="121" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="121" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aecde3bf2c9d4e5906819e60e71e473f5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1412,7 +1427,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="121" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="121" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="122" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="122" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a23a2824cf9905bd9a9d1a0bf0b735380" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1427,7 +1442,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="122" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="122" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="123" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="123" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aa65ed0151958972aa28182bfdc215fc2" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1442,7 +1457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="123" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="123" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="124" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="124" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a5da7a3f923b4c4385f4a2b716ef1800f" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1457,7 +1472,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="124" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="124" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="125" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="125" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aabe6eed4a1694eb0509dada9c93ebdc1" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1472,7 +1487,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="125" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="125" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="126" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="126" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ada197d336f5dd6a74627a537dc710613" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1487,7 +1502,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="126" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="126" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="127" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="127" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aa8c20f7d80f5dc7cbb2af466afe0674b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1502,7 +1517,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="127" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="127" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="128" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="128" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aa009a8600b7aca325c5a29ecf70d09f9" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1517,7 +1532,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="128" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="128" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="129" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="129" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a84cc737caf725e7c6d74739c21ddfc89" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1532,7 +1547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="129" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="129" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="130" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="130" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a38a1ed71fbc2012b442eaf03dc77d8e2" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1547,7 +1562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="130" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="130" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="131" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="131" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a24bd1d5bacd250af27b719654c8a8282" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1562,7 +1577,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="131" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="131" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="132" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a4ed3380d7c1c0c605a358c304bc6a8c6" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1577,7 +1592,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="132" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="132" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="133" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a2a3edfb00e661ec0d1ae9efa2d45858c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1592,7 +1607,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="133" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="133" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="134" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a32c6dc83865b85c86096d76e58aca84c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1607,7 +1622,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="134" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="134" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="135" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1af8a0858b07edb4f14eca5c1a931c2323" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1622,7 +1637,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="135" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="135" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="136" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ae7a7cca6827d512fbf045671ef5045d4" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1637,7 +1652,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="136" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="136" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="137" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="137" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a237f01a569f66b66ac7afe3b67d80fcd" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1652,7 +1667,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="137" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="137" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="138" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="138" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a94cb7bbda376aadfdf4e72dc206065a5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1667,7 +1682,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="138" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="138" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="139" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="139" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ac55b0401a24b010f86d844ac53022505" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1682,7 +1697,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="139" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="139" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="140" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="140" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ac7c4882598dcb726dff6de3c57542e28" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1697,7 +1712,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="140" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="140" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="141" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="141" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a76e887a56c074407d829667713e4541d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1712,7 +1727,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="141" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="141" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="142" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="142" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ae16d38c2b3e01bb2b6f45475932919b5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1727,7 +1742,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="142" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="142" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="143" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="143" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aff68c482c3c89e264380147d892bbb2f" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1742,7 +1757,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="143" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="143" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="144" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1ActorType_1abd25284536e0c211f56f0937dace33af" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto endstone::ActorType::IceBall</definition>
+        <argsstring></argsstring>
+        <name>IceBall</name>
+        <qualifiedname>endstone::ActorType::IceBall</qualifiedname>
+        <initializer>= ActorTypeId::minecraft(&quot;ice_ball&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/actor_type.h" line="145" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="145" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a5a3b9b1dd7ce04118eeb4a3fb8961331" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1757,7 +1787,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="144" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="144" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="146" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="146" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aa54f6a231a89692b5790ebb0bd07617a" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1772,7 +1802,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="145" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="145" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="147" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="147" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ad5bc8aeed039d4c75630c6c87a5becf8" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1787,7 +1817,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="146" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="146" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="148" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a7c4ae67bfb5755ee0a4c4f3ad8df18c5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1802,7 +1832,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="147" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="147" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="149" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="149" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a4de439699c5caec18e06f26a4a27ab8e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1817,7 +1847,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="148" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="148" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="150" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="150" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1abcf6bc022211f2b37269583170ab87c4" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1832,7 +1862,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="149" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="149" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="151" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="151" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1adcb99a81cf97f860a77bfe2fd805de69" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1847,7 +1877,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="150" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="150" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="152" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="152" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1aa1c8ee01738f3606b28f112a75666a2e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1862,7 +1892,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="151" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="151" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="153" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="153" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1ae469eec80a1989fa4b7c7cfb7a66461c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1877,7 +1907,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="152" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="152" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="154" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="154" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a89c1211ce2902efa531c12a23289ee17" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1892,7 +1922,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="153" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="153" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="155" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="155" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a44efbe3043196daa5577f03ecb6b6a72" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1907,7 +1937,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="154" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="154" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="156" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="156" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a021b3594510765c2340cdb59d20f5f83" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1922,7 +1952,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="155" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="155" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="157" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="157" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a40290d661957311ec9d6be2426a83828" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1937,7 +1967,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="156" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="156" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="158" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="158" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a57cdc5f2d87852bd7b638b93250c59d2" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1952,7 +1982,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="157" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="157" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="159" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="159" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a623cc7ecda0597e49b7e6dbc469f2908" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1967,7 +1997,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="158" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="158" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="160" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="160" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a8dc33846ec9db9315096101a857273c3" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1982,7 +2012,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="159" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="159" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="161" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="161" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a327128495d621899abbf133aa5e5dd98" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -1997,7 +2027,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="160" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="160" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="162" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="162" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a63969fc49d34410cdf2c78eac4c57f61" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -2012,7 +2042,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="161" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="161" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="163" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="163" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a9bdcd0568f745640782a42031d0466fd" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -2027,7 +2057,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="162" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="162" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="164" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="164" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a4fc1bba100b31458318b1ff4fb25b6d3" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -2042,7 +2072,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="163" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="163" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="165" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="165" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1ActorType_1a5699a9e8a951d8870c0af32f728a4e13" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -2057,7 +2087,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/actor_type.h" line="164" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="164" bodyend="-1"/>
+        <location file="include/endstone/actor/actor_type.h" line="166" column="30" bodyfile="include/endstone/actor/actor_type.h" bodystart="166" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2088,7 +2118,7 @@
         <link refid="classendstone_1_1Registry_1_1Type"/>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/actor/actor_type.h" line="26" column="1" bodyfile="include/endstone/actor/actor_type.h" bodystart="26" bodyend="165"/>
+    <location file="include/endstone/actor/actor_type.h" line="26" column="1" bodyfile="include/endstone/actor/actor_type.h" bodystart="26" bodyend="167"/>
     <listofallmembers>
       <member refid="classendstone_1_1ActorType_1ace510b7e713f8cbdd61ae88b6b30c6da" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Agent</name></member>
       <member refid="classendstone_1_1ActorType_1a8b5384371f58fff5e62ed3f8150c55e5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Allay</name></member>
@@ -2140,6 +2170,7 @@
       <member refid="classendstone_1_1ActorType_1ae16d38c2b3e01bb2b6f45475932919b5" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>FishingHook</name></member>
       <member refid="classendstone_1_1ActorType_1a44e1204c810d602c0bbccbbbd105e636" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Fox</name></member>
       <member refid="classendstone_1_1ActorType_1abddd6ac7f934c70cb47c8937218efbe7" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Frog</name></member>
+      <member refid="classendstone_1_1ActorType_1a7b74e3ca2813e75df0c74cde1776600b" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Frostbite</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1a0920317079bd3b1df8feb098cbefdac6" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>get</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1ac7979c573cb4a71caf8f0d766048e95a" prot="public" virt="pure-virtual"><scope>endstone::ActorType</scope><name>getId</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1a3d82ceca29e75e71a8ad56c5d0f12aa7" prot="public" virt="pure-virtual"><scope>endstone::ActorType</scope><name>getTranslationKey</name></member>
@@ -2152,6 +2183,7 @@
       <member refid="classendstone_1_1ActorType_1aff68c482c3c89e264380147d892bbb2f" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>HopperMinecart</name></member>
       <member refid="classendstone_1_1ActorType_1a34dfe94cc48d653540bff752fe90a169" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Horse</name></member>
       <member refid="classendstone_1_1ActorType_1a3eb355f4c0f9fc9e97af03f26c62ea94" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Husk</name></member>
+      <member refid="classendstone_1_1ActorType_1abd25284536e0c211f56f0937dace33af" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>IceBall</name></member>
       <member refid="classendstone_1_1ActorType_1a5a3b9b1dd7ce04118eeb4a3fb8961331" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>IceBomb</name></member>
       <member refid="classendstone_1_1Registry_1_1Type_1a7d2793f0ec3a8f4e7ab9b8afbd777e82" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>Id</name></member>
       <member refid="classendstone_1_1ActorType_1aedac433c2d488392bbc85fae17a5b119" prot="public" virt="non-virtual"><scope>endstone::ActorType</scope><name>IronGolem</name></member>

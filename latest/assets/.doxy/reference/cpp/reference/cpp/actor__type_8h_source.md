@@ -91,6 +91,7 @@ public:
     static inline const auto Enderman = ActorTypeId::minecraft("enderman");
     static inline const auto Endermite = ActorTypeId::minecraft("endermite");
     static inline const auto EvocationIllager = ActorTypeId::minecraft("evocation_illager");
+    static inline const auto Frostbite = ActorTypeId::minecraft("frostbite");
     static inline const auto Ghast = ActorTypeId::minecraft("ghast");
     static inline const auto Guardian = ActorTypeId::minecraft("guardian");
     static inline const auto Husk = ActorTypeId::minecraft("husk");
@@ -148,6 +149,7 @@ public:
     static inline const auto FireworksRocket = ActorTypeId::minecraft("fireworks_rocket");
     static inline const auto FishingHook = ActorTypeId::minecraft("fishing_hook");
     static inline const auto HopperMinecart = ActorTypeId::minecraft("hopper_minecart");
+    static inline const auto IceBall = ActorTypeId::minecraft("ice_ball");
     static inline const auto IceBomb = ActorTypeId::minecraft("ice_bomb");
     static inline const auto Item = ActorTypeId::minecraft("item");
     static inline const auto LeashKnot = ActorTypeId::minecraft("leash_knot");

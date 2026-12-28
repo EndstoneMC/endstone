@@ -205,6 +205,7 @@
     <member refid="classendstone_1_1ActorType_1a32e8fee4f1971b858dd4d728e1544f2f" kind="variable"><name>Enderman</name></member>
     <member refid="classendstone_1_1ActorType_1aa6c1baf40b62feddb8b6f79bd147ccdf" kind="variable"><name>Endermite</name></member>
     <member refid="classendstone_1_1ActorType_1a8dfcaf49a0dc908bb30e826327095c33" kind="variable"><name>EvocationIllager</name></member>
+    <member refid="classendstone_1_1ActorType_1a7b74e3ca2813e75df0c74cde1776600b" kind="variable"><name>Frostbite</name></member>
     <member refid="classendstone_1_1ActorType_1a0b3c3f649b9f190f9526abfb7826766c" kind="variable"><name>Ghast</name></member>
     <member refid="classendstone_1_1ActorType_1a56f25b5e31f35ecf4046b41f96744d2e" kind="variable"><name>Guardian</name></member>
     <member refid="classendstone_1_1ActorType_1a3eb355f4c0f9fc9e97af03f26c62ea94" kind="variable"><name>Husk</name></member>
@@ -262,6 +263,7 @@
     <member refid="classendstone_1_1ActorType_1a76e887a56c074407d829667713e4541d" kind="variable"><name>FireworksRocket</name></member>
     <member refid="classendstone_1_1ActorType_1ae16d38c2b3e01bb2b6f45475932919b5" kind="variable"><name>FishingHook</name></member>
     <member refid="classendstone_1_1ActorType_1aff68c482c3c89e264380147d892bbb2f" kind="variable"><name>HopperMinecart</name></member>
+    <member refid="classendstone_1_1ActorType_1abd25284536e0c211f56f0937dace33af" kind="variable"><name>IceBall</name></member>
     <member refid="classendstone_1_1ActorType_1a5a3b9b1dd7ce04118eeb4a3fb8961331" kind="variable"><name>IceBomb</name></member>
     <member refid="classendstone_1_1ActorType_1aa54f6a231a89692b5790ebb0bd07617a" kind="variable"><name>Item</name></member>
     <member refid="classendstone_1_1ActorType_1ad5bc8aeed039d4c75630c6c87a5becf8" kind="variable"><name>LeashKnot</name></member>

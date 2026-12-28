@@ -185,6 +185,7 @@
 * **FishingHook** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
 * **Fox** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
 * **Frog** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
+* **Frostbite** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
 * **FollowRange** ([**endstone::Attribute**](classendstone_1_1Attribute.md))
 * **FatalPoison** ([**endstone::EffectType**](classendstone_1_1EffectType.md))
 * **FireResistance** ([**endstone::EffectType**](classendstone_1_1EffectType.md), [**endstone::PotionType**](classendstone_1_1PotionType.md))
@@ -238,6 +239,7 @@
 ## i
 
 * **item\_** ([**endstone::ActorPickupItemEvent**](classendstone_1_1ActorPickupItemEvent.md), [**endstone::PlayerInteractEvent**](classendstone_1_1PlayerInteractEvent.md), [**endstone::PlayerItemConsumeEvent**](classendstone_1_1PlayerItemConsumeEvent.md), [**endstone::PlayerPickupItemEvent**](classendstone_1_1PlayerPickupItemEvent.md), [**endstone::PlayerShearActorEvent**](classendstone_1_1PlayerShearActorEvent.md))
+* **IceBall** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
 * **IceBomb** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
 * **IronGolem** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
 * **Item** ([**endstone::ActorType**](classendstone_1_1ActorType.md))
