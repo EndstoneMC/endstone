@@ -15,9 +15,11 @@
 #include "endstone/core/inventory/item_stack.h"
 
 #include "bedrock/world/item/item.h"
+#include "bedrock/world/item/registry/item_registry_manager.h"
 #include "endstone/core/inventory/item_factory.h"
 #include "endstone/core/inventory/item_metas.h"
 #include "endstone/core/inventory/meta/item_meta.h"
+#include "endstone/core/inventory/recipe.h"
 #include "endstone/core/nbt.h"
 
 namespace endstone::core {
@@ -177,6 +179,28 @@ void EndstoneItemStack::setNbt(const CompoundTag &nbt)
     }
     auto tag = nbt::toMinecraft(endstone::nbt::Tag{nbt});
     item_.setUserData(std::unique_ptr<::CompoundTag>(static_cast<::CompoundTag *>(tag.release())));
+}
+
+bool EndstoneItemStack::matchesItemType(const std::vector<ItemTypeId> &item_types) const
+{
+    const auto registry = ::ItemRegistryManager::getItemRegistry();
+    std::vector<::ItemDescriptor> alternatives;
+    for (const auto &item_type : item_types) {
+        if (const auto entry = registry.getItem(std::string(item_type)); !entry.isNull()) {
+            alternatives.emplace_back(*entry.get(), ::ItemDescriptor::ANY_AUX_VALUE);
+        }
+    }
+    return EndstoneRecipeChoice::test(item_, alternatives);
+}
+
+bool EndstoneItemStack::matchesItem(const std::vector<ItemStack> &items) const
+{
+    std::vector<::ItemDescriptor> alternatives;
+    for (const auto &item : items) {
+        const auto stack = toMinecraft(item);
+        alternatives.emplace_back(*stack.getItem(), stack.getAuxValue());
+    }
+    return EndstoneRecipeChoice::test(item_, alternatives);
 }
 
 ::ItemStack EndstoneItemStack::toMinecraft(const ItemStack &item)

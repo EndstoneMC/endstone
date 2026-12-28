@@ -603,6 +603,36 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? ? ? ? ? 4D 89 CE 4C 89 C7 48 89 D6"
 
 [[signatures]]
+name = "?sameItem@ItemDescriptor@@QEBA_NAEBV1@_N@Z"
+relative = false
+extra = 0
+# 1. locate ShareableComponent::getCountToPickUp through its entry in this file; for each shareable entry it calls
+#    ItemStackBase::getDescriptor on the ground stack, then the next direct call takes the entry's descriptor as
+#    this, that stack descriptor and false (xor r8d, r8d): that call is the target
+# 2. confirm the body: no strings; on each side it resolves a deferred impl through the impl's shouldResolve
+#    (vtable +0x78) and resolve (+0x80), returns false when either impl is empty, and otherwise returns this impl's
+#    sameItems (+0x8) on the other impl; the pattern is unique on 1.26.70 and 1.26.71 by a whole-.text scan at the
+#    function start
+# 3. identity: the 1.26.70 PDB public `?sameItem@ItemDescriptor@@QEBA_NAEBV1@_N@Z` is at RVA 0x20086d0; on 1.26.71
+#    the pattern resolves to RVA 0x202d6c0, the same body up to rel32s
+# function prologue
+pattern = "56 57 53 48 83 EC ? 44 89 C3 48 89 D6 48 89 CF 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 49 08 48 85 C9"
+
+[[signatures]]
+name = "?isItemLocked@ItemLockHelper@@SA_NAEBVItemStackBase@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "6D 69 6E 65 63 72 61 66 74 3A 69 74 65 6D 5F 6C 6F 63 6B 00" = "minecraft:item_lock\0"; its xrefs are
+#    the ItemLockHelper bodies that look that key up with CompoundTag::get<ByteTag> on the stack's user data (+0x10)
+# 2. the target returns true when the ByteTag exists and is not 0; ItemLockHelper::shouldKeepOnDeath has the same
+#    prologue with "minecraft:keep_on_death" (length 0x17), so the pattern runs to the key length
+#    `mov qword [rsp+28h], 13h`; it is unique on 1.26.70 and 1.26.71 by a whole-.text scan at the function start
+# 3. identity: the 1.26.70 PDB public `?isItemLocked@ItemLockHelper@@SA_NAEBVItemStackBase@@@Z` is at RVA 0x200e740;
+#    on 1.26.71 the pattern resolves to RVA 0x2033730, the same body up to rel32s
+# function prologue (grown to unique)
+pattern = "56 57 48 83 EC ? 48 8B 05 ? ? ? ? 48 31 E0 48 89 44 24 ? 48 8B 71 10 48 85 F6 74 ? 48 8D 3D ? ? ? ? 48 89 7C 24 ? 48 C7 44 24 ? 13 00 00 00"
+
+[[signatures]]
 name = "?fromTag@ItemInstance@@SA?AV1@AEBVCompoundTag@@@Z"
 relative = false
 extra = 0

@@ -41,6 +41,8 @@ public:
     bool setItemMeta(const Nullable<ItemMeta> &meta) override;
     [[nodiscard]] CompoundTag getNbt() const override;
     void setNbt(const CompoundTag &nbt) override;
+    [[nodiscard]] bool matchesItemType(const std::vector<ItemTypeId> &item_types) const override;
+    [[nodiscard]] bool matchesItem(const std::vector<ItemStack> &items) const override;
 
     static ::ItemStack toMinecraft(const ItemStack &item);
     static ItemStack fromMinecraft(const ::ItemStackBase &item);

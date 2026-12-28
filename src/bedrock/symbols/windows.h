@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 88> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 90> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -72,8 +72,12 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 88> symbol
     {"?executeWorldInteraction@InventoryTransaction@@SA?AW4InventoryTransactionError@@PEAXAEAVPlayer@@AEBVInventoryAction@@@Z", 45272720},
     // Item
     {"?readUserData@Item@@UEBAXAEAVItemStackBase@@AEAVIDataInput@@AEAVReadOnlyBinaryStream@@@Z", 33646912},
+    // ItemDescriptor
+    {"?sameItem@ItemDescriptor@@QEBA_NAEBV1@_N@Z", 33740480},
     // ItemInstance
     {"?fromTag@ItemInstance@@SA?AV1@AEBVCompoundTag@@@Z", 33762512},
+    // ItemLockHelper
+    {"?isItemLocked@ItemLockHelper@@SA_NAEBVItemStackBase@@@Z", 33765168},
     // ItemRegistry
     {"?lookupByName@ItemRegistry@@AEBA?AV?$WeakPtr@VItem@@@@AEAHV?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", 29199952},
     // ItemStackBase

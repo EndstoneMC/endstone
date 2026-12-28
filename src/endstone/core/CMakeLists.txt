@@ -82,6 +82,7 @@ add_library(endstone_core
         inventory/item_stack.cpp
         inventory/item_type.cpp
         inventory/player_inventory.cpp
+        inventory/recipe.cpp
         lang/language.cpp
         level/chunk.cpp
         level/chunk_build_order_policy.cpp

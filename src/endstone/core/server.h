@@ -123,6 +123,8 @@ public:
     [[nodiscard]] moodycamel::ConcurrentQueue<std::function<void()>> &getProcessQueue() const;
 
     [[nodiscard]] ItemFactory &getItemFactory() const override;
+    [[nodiscard]] Nullable<Recipe> getRecipe(Identifier<Recipe> id) const override;
+    [[nodiscard]] std::vector<NotNull<Recipe>> getRecipes() const override;
     [[nodiscard]] Nullable<Scoreboard> getScoreboard() const override;
     [[nodiscard]] NotNull<Scoreboard> createScoreboard() override;
     float getCurrentMillisecondsPerTick() override;

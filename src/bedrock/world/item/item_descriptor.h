@@ -17,6 +17,7 @@
 #include <map>
 #include <optional>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/core/utility/binary_stream.h"
 #include "bedrock/deps/json/value.h"
 #include "bedrock/nbt/compound_tag.h"
@@ -49,6 +50,8 @@ public:
     [[nodiscard]] std::int16_t getId() const;
     [[nodiscard]] std::int16_t getAuxValue() const;
     [[nodiscard]] std::string getFullName() const;
+    [[nodiscard]] bool sameItem(const ItemDescriptor &other, bool compare_aux) const;
+    bool forEachItemUntil(brstd::function_ref<bool(Item const &, std::int16_t)> func) const;
 
     struct ItemEntry {
         const Item *item;
@@ -90,3 +93,4 @@ public:
 private:
     mutable std::unique_ptr<BaseDescriptor> impl_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(ItemDescriptor, 16, 16);

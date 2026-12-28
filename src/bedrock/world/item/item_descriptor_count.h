@@ -16,6 +16,7 @@
 
 #include <cstdint>
 
+#include "bedrock/bedrock.h"
 #include "bedrock/world/item/item_descriptor.h"
 
 class ItemDescriptorCount : public ItemDescriptor {
@@ -41,3 +42,4 @@ public:
 private:
     std::uint16_t stack_size_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(ItemDescriptorCount, 24, 24);

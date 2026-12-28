@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "bedrock/bedrock.h"
 #include "bedrock/platform/uuid.h"
 #include "bedrock/resources/base_game_version.h"
 #include "bedrock/world/inventory/network/item_stack_net_id_variant.h"
@@ -93,3 +94,4 @@ protected:
 private:
     HashedString tag_;
 };
+BEDROCK_STATIC_ASSERT_SIZE(Recipe, 264, 248);

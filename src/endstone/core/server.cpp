@@ -50,8 +50,10 @@
 #include "bedrock/server/server_instance.h"
 #include "bedrock/server/server_map_data_manager.h"
 #include "bedrock/shared_constants.h"
+#include "bedrock/world/item/crafting/recipes.h"
 #include "bedrock/world/item/enchanting/enchant.h"
 #include "bedrock/world/level/block/block_descriptor.h"
+#include "bedrock/world/level/block/crafting_tags.h"
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 #include "bedrock/world/scores/server_scoreboard.h"
 #include "endstone/actor/actor_type.h"
@@ -71,6 +73,7 @@
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_factory.h"
 #include "endstone/core/inventory/item_type.h"
+#include "endstone/core/inventory/recipe.h"
 #include "endstone/core/level/chunk.h"
 #include "endstone/core/level/dimension.h"
 #include "endstone/core/level/level.h"
@@ -957,6 +960,43 @@ IpBanList &EndstoneServer::getIpBanList() const
 ServiceManager &EndstoneServer::getServiceManager() const
 {
     return *service_manager_;
+}
+
+Nullable<Recipe> EndstoneServer::getRecipe(Identifier<Recipe> id) const
+{
+    if (!level_) {
+        return nullptr;
+    }
+    const auto &recipes = level_->getHandle().getRecipes().getRecipesAllTags();
+    const auto it =
+        std::ranges::find_if(recipes, [](const auto &entry) { return entry.first == CraftingTag::CRAFTING_TABLE; });
+    if (it != recipes.end()) {
+        for (const auto &[recipe_id, recipe] : it->second) {
+            if (RecipeId(recipe_id) == id) {
+                return EndstoneRecipe::fromMinecraft(*recipe);
+            }
+        }
+    }
+    return nullptr;
+}
+
+std::vector<NotNull<Recipe>> EndstoneServer::getRecipes() const
+{
+    std::vector<NotNull<Recipe>> result;
+    if (!level_) {
+        return result;
+    }
+    const auto &recipes = level_->getHandle().getRecipes().getRecipesAllTags();
+    const auto it =
+        std::ranges::find_if(recipes, [](const auto &entry) { return entry.first == CraftingTag::CRAFTING_TABLE; });
+    if (it != recipes.end()) {
+        for (const auto &[recipe_id, recipe] : it->second) {
+            if (const auto entry = EndstoneRecipe::fromMinecraft(*recipe)) {
+                result.push_back(entry.value());
+            }
+        }
+    }
+    return result;
 }
 
 Nullable<IRegistry> EndstoneServer::_getRegistry(ClassInfo type) const

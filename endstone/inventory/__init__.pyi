@@ -11,6 +11,7 @@ from endstone.nbt import CompoundTag
 
 __all__ = [
     "BookMeta",
+    "CraftingRecipe",
     "CrossbowMeta",
     "EquipmentSlot",
     "Inventory",
@@ -20,6 +21,10 @@ __all__ = [
     "ItemType",
     "MapMeta",
     "PlayerInventory",
+    "Recipe",
+    "RecipeChoice",
+    "ShapedRecipe",
+    "ShapelessRecipe",
     "WritableBookMeta",
 ]
 
@@ -134,6 +139,116 @@ class ItemType:
     @staticmethod
     def get(name: Identifier[ItemType] | str) -> ItemType | None:
         """Attempts to get the ItemType with the given name."""
+
+class RecipeChoice:
+    """
+    Represents a potential item match within a recipe.
+
+    All choices within a recipe must be satisfied for it to be craftable.
+    """
+    def test(self, item: ItemStack) -> bool:
+        """
+        Checks whether an item satisfies this choice, as when crafting.
+
+        A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.
+        """
+
+    class ItemTypeChoice(RecipeChoice):
+        """
+        Represents a choice that will be valid if the item type matches any of the item types in the set.
+        """
+        def __init__(self, item_types: list[Identifier[ItemType] | str]) -> None: ...
+        @property
+        def item_types(self) -> list[Identifier[ItemType]]:
+            """Gets the item types which satisfy this choice."""
+
+    class ExactChoice(RecipeChoice):
+        """
+        Represents a choice that will be valid only if one of the stacks is matched by item type and data.
+
+        The NBT of these stacks is ignored.
+        """
+        def __init__(self, choices: list[ItemStack]) -> None: ...
+        @property
+        def choices(self) -> list[ItemStack]:
+            """Gets the items which satisfy this choice."""
+
+    class PredicateChoice(RecipeChoice):
+        """
+        Represents a choice that will be valid only if an item matches the predicate of a server recipe, such as a
+        Molang expression.
+        """
+
+class Recipe:
+    """Represents some type of crafting recipe."""
+    @property
+    def result(self) -> ItemStack:
+        """Get the result of this recipe."""
+
+class CraftingRecipe(Recipe):
+    """Represents a shaped or shapeless crafting recipe."""
+    @property
+    def id(self) -> Identifier[Recipe]:
+        """Get the identifier of this recipe."""
+
+class ShapedRecipe(CraftingRecipe):
+    """Represents a shaped (ie normal) crafting recipe."""
+    def __init__(self, id: Identifier[Recipe] | str, result: ItemStack) -> None: ...
+    @property
+    def shape(self) -> list[str]:
+        """
+        Gets or sets the rows of the shape.
+
+        Each character represents a different ingredient; excluding space characters, which must be empty, exactly
+        what each character represents is set separately.
+
+        Raises:
+            ValueError: If the rows are not 1 to 3 rows of 1 to 3 characters, all of the same length.
+        """
+
+    @shape.setter
+    def shape(self, arg1: list[str]) -> ShapedRecipe: ...
+    def set_ingredient(self, key: str, ingredient: RecipeChoice) -> ShapedRecipe:
+        """
+        Sets the `RecipeChoice` that a character in the recipe shape refers to.
+
+        Args:
+            key: The character that represents the ingredient in the shape.
+            ingredient: The ingredient.
+
+        Returns:
+            The changed recipe, so you can chain calls.
+
+        Raises:
+            ValueError: If the key is a space character or does not appear in the shape.
+        """
+
+    @property
+    def choice_map(self) -> dict[str, RecipeChoice | None]:
+        """Get a copy of the choice map."""
+
+class ShapelessRecipe(CraftingRecipe):
+    """
+    Represents a shapeless recipe, where the arrangement of the ingredients on the crafting grid does not matter.
+    """
+    def __init__(self, id: Identifier[Recipe] | str, result: ItemStack) -> None: ...
+    def add_ingredient(self, ingredient: RecipeChoice) -> ShapelessRecipe:
+        """
+        Adds the specified ingredient.
+
+        Args:
+            ingredient: The ingredient to add.
+
+        Returns:
+            The changed recipe, so you can chain calls.
+
+        Raises:
+            ValueError: If the recipe already has 9 ingredients.
+        """
+
+    @property
+    def choice_list(self) -> list[RecipeChoice]:
+        """Get the list of ingredient choices."""
 
 class ItemMeta:
     """Represents the metadata of a generic item."""

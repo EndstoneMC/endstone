@@ -52,6 +52,7 @@ class IRegistry;
 class Scheduler;
 class PluginCommand;
 class PluginManager;
+class Recipe;
 
 template <typename T>
 class Registry;
@@ -438,6 +439,21 @@ public:
      * @return a newly created map view
      */
     [[nodiscard]] virtual NotNull<MapView> createMap(const NotNull<Dimension> &dimension) const = 0;
+
+    /**
+     * Get the Recipe for the given identifier.
+     *
+     * @param id the identifier of the recipe to return
+     * @return the recipe for the given identifier or nullptr
+     */
+    [[nodiscard]] virtual Nullable<Recipe> getRecipe(Identifier<Recipe> id) const = 0;
+
+    /**
+     * Gets the list of shaped and shapeless crafting recipes.
+     *
+     * @return the recipes, empty before the level is loaded
+     */
+    [[nodiscard]] virtual std::vector<NotNull<Recipe>> getRecipes() const = 0;
 
     /**
      * @brief Used for all administrative messages, such as an operator using a command.

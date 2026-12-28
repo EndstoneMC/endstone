@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 88> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 90> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -72,8 +72,12 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 88> symbol
     {"_ZN20InventoryTransaction23executeWorldInteractionEPvR6PlayerRK15InventoryAction", 207544944},
     // Item
     {"_ZNK4Item12readUserDataER13ItemStackBaseR10IDataInputR20ReadOnlyBinaryStream", 206648576},
+    // ItemDescriptor
+    {"_ZNK14ItemDescriptor8sameItemERKS_b", 206748832},
     // ItemInstance
     {"_ZN12ItemInstance7fromTagERK11CompoundTag", 206771168},
+    // ItemLockHelper
+    {"_ZN14ItemLockHelper12isItemLockedERK13ItemStackBase", 206773424},
     // ItemRegistry
     {"_ZNK12ItemRegistry12lookupByNameERiNSt3__117basic_string_viewIcNS1_11char_traitsIcEEEE", 213949504},
     // ItemStackBase

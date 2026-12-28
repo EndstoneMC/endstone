@@ -19,6 +19,7 @@
 #include <utility>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/symbol.h"
 #include "bedrock/world/item/item.h"
 #include "bedrock/world/item/registry/item_registry_manager.h"
 
@@ -254,6 +255,19 @@ std::string ItemDescriptor::getFullName() const
         return empty;
     }
     return impl_->getFullName();
+}
+
+bool ItemDescriptor::sameItem(const ItemDescriptor &other, bool compare_aux) const
+{
+    return BEDROCK_CALL(&ItemDescriptor::sameItem, this, other, compare_aux);
+}
+
+bool ItemDescriptor::forEachItemUntil(brstd::function_ref<bool(Item const &, std::int16_t)> func) const
+{
+    if (impl_ && impl_->shouldResolve()) {
+        impl_ = std::move(impl_->resolve());
+    }
+    return impl_ && impl_->forEachItemUntil(func);
 }
 
 ItemDescriptor::ItemEntry::ItemEntry(const Item *item, std::int16_t aux_value) : item(item), aux_value(aux_value) {}

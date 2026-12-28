@@ -100,6 +100,7 @@ add_library(bedrock STATIC
         world/item/item.cpp
         world/item/item_descriptor.cpp
         world/item/item_instance.cpp
+        world/item/item_lock_helper.cpp
         world/item/item_stack.cpp
         world/item/item_stack_base.cpp
         world/item/vanilla_item_tags.cpp
@@ -125,6 +126,7 @@ add_library(bedrock STATIC
         world/level/block/block_descriptor.cpp
         world/level/block/block_type.cpp
         world/level/block/campfire_block.cpp
+        world/level/block/crafting_tags.cpp
         world/level/block/fire_block.cpp
         world/level/block/liquid_block.cpp
         world/level/block/resource_drops_context.cpp
