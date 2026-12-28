@@ -83,6 +83,7 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holde
         .def_property_readonly_static("ENDERMITE", [](const py::object &) { return ActorType::Endermite; })
         .def_property_readonly_static("EVOCATION_ILLAGER",
                                       [](const py::object &) { return ActorType::EvocationIllager; })
+        .def_property_readonly_static("FROSTBITE", [](const py::object &) { return ActorType::Frostbite; })
         .def_property_readonly_static("GHAST", [](const py::object &) { return ActorType::Ghast; })
         .def_property_readonly_static("GUARDIAN", [](const py::object &) { return ActorType::Guardian; })
         .def_property_readonly_static("HUSK", [](const py::object &) { return ActorType::Husk; })
@@ -145,6 +146,7 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holde
         .def_property_readonly_static("FIREWORKS_ROCKET", [](const py::object &) { return ActorType::FireworksRocket; })
         .def_property_readonly_static("FISHING_HOOK", [](const py::object &) { return ActorType::FishingHook; })
         .def_property_readonly_static("HOPPER_MINECART", [](const py::object &) { return ActorType::HopperMinecart; })
+        .def_property_readonly_static("ICE_BALL", [](const py::object &) { return ActorType::IceBall; })
         .def_property_readonly_static("ICE_BOMB", [](const py::object &) { return ActorType::IceBomb; })
         .def_property_readonly_static("ITEM", [](const py::object &) { return ActorType::Item; })
         .def_property_readonly_static("LEASH_KNOT", [](const py::object &) { return ActorType::LeashKnot; })
