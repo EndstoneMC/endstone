@@ -200,6 +200,7 @@ nav:
       - Use color codes: tutorials/use-color-codes.md
       - Register commands: tutorials/register-commands.md
       - Register event listeners: tutorials/register-event-listeners.md
+      - Handle container events: tutorials/container-events.md
       - Schedule tasks: tutorials/schedule-tasks.md
       - Publish your plugin: tutorials/publish-your-plugin.md
 

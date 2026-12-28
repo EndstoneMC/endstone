@@ -30,16 +30,21 @@ public:
     {
     }
 
-    /** Gets the type of interface opened by the player. */
+    /** Gets the requested interface type for an attempt, or the type reported by the server for an open or close. */
     [[nodiscard]] InventoryType getInventoryType() const { return type_; }
 
-    /** Gets the block at the original container position, if applicable. */
+    /** Gets the block at the original position. It may have changed or become air before close. */
     [[nodiscard]] const Nullable<Block> &getBlock() const { return block_; }
 
     /** Gets the owning actor if it is still available. */
     [[nodiscard]] const Nullable<Actor> &getActor() const { return actor_; }
 
-    /** Gets the live block inventory, or null if the container is unavailable or unsupported. */
+    /**
+     * Gets a live inventory for a supported block, or null if unavailable.
+     * Ender chests use the viewing player's storage. Changes take effect immediately,
+     * even if an attempt is later cancelled. A retained block inventory may throw
+     * std::runtime_error if the container disappears, is replaced or changes size.
+     */
     [[nodiscard]] const Nullable<Inventory> &getInventory() const { return inventory_; }
 
 private:

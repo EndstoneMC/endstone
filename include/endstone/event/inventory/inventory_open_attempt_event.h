@@ -23,6 +23,8 @@ namespace endstone {
  * Called after PlayerInteractEvent when a player tries to use a supported block container.
  * Cancellation blocks the interaction before vanilla handles it. Even an allowed attempt
  * may fail, for example when a chest is obstructed. Listen to InventoryOpenEvent for success.
+ * Sneaking while holding an item, entity containers and opens outside the block interaction
+ * path do not trigger this event.
  */
 class InventoryOpenAttemptEvent : public Cancellable<InventoryEvent> {
 public:
