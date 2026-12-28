@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `ActorPickupItemEvent`, so a plugin can see and stop a mob or a player picking up an item.
 - Added `BlockFace::Self` and `BlockFace.SELF`, the face with no offset that stands for the block itself.
 - Added the `ActorType` registry, so a plugin can look an actor type up by its id, such as `ActorType.CUSHION`, and list every actor type the server has.
+- Added `ActorEvent::getActorType()`, with `ActorEvent.actor_type` and `MobEvent.actor_type` in Python, the type of the actor involved in the event.
 
 ### Changed
 

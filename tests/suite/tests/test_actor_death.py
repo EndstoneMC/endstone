@@ -15,12 +15,12 @@ async def test_kill_fires_the_event_and_removes_the_mob(env):
 
     def record(event):
         if event.actor.runtime_id == pig.runtime_id:
-            deaths.append(event.actor.type)
+            deaths.append((event.actor.type, event.actor_type))
 
     with listen(ActorDeathEvent, record):
         assert run_command(f"kill @e[tag={PIG_TAG}]")
         await env.until(lambda: deaths)
-    assert deaths == [PIG]
+    assert deaths == [(PIG, PIG)]
     await env.until(lambda: env.assert_entity_present(PIG, POS, search_distance=3, is_present=False))
 
 
