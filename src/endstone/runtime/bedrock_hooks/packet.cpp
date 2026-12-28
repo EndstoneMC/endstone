@@ -41,6 +41,7 @@
 #include "bedrock/world/level/level.h"
 #include "endstone/block/block.h"
 #include "endstone/color_format.h"
+#include "endstone/core/block/block_face.h"
 #include "endstone/core/boss/boss_bar.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_factory.h"
@@ -408,7 +409,7 @@ void EndstonePacketHandler::handle(PlayerAuthInputPacket &packet)
             const auto block = endstone_player->getDimension()->getBlockAt(action.pos.x, action.pos.y, action.pos.z);
             auto e = EndstoneEventFactory::call<PlayerInteractEvent>(
                 endstone_player, PlayerInteractEvent::Action::LeftClickBlock, item, block,
-                static_cast<BlockFace>(action.facing), std::nullopt);
+                EndstoneBlockFace::fromMinecraft(static_cast<FacingID>(action.facing)), std::nullopt);
             if (e->isCancelled()) {
                 it = actions.erase(it);
                 continue;

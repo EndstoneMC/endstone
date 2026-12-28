@@ -81,6 +81,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed command blocks receiving broadcasts and appearing in `BroadcastMessageEvent.recipients`.
 - Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
 - Fixed the server crashing when a client sends an unknown block face while placing a block.
+- Fixed `PlayerInteractEvent.block_face` raising `ValueError` when a client sends an unknown block face.
 
 ## [0.11.18] - 2026-12-16
 

@@ -27,6 +27,7 @@
 #include "endstone/color_format.h"
 #include "endstone/core/actor/actor.h"
 #include "endstone/core/block/block.h"
+#include "endstone/core/block/block_face.h"
 #include "endstone/core/damage/damage_source.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/game_mode.h"
@@ -183,7 +184,7 @@ bool handleEvent(const PlayerInteractWithBlockBeforeEvent &event)
         auto e = EndstoneEventFactory::call<endstone::PlayerInteractEvent>(
             player->getEndstoneActor<endstone::core::EndstonePlayer>(),
             endstone::PlayerInteractEvent::Action::RightClickBlock, std::move(item_stack), block,
-            static_cast<endstone::BlockFace>(event.block_face),
+            endstone::core::EndstoneBlockFace::fromMinecraft(event.block_face),
             endstone::Vector{
                 event.face_location.x - event.block_location.x,
                 event.face_location.y - event.block_location.y,
