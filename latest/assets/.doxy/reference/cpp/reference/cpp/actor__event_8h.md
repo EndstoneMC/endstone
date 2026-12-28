@@ -37,7 +37,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**ActorEvent**](classendstone_1_1ActorEvent.md) &lt;typename [**ActorType**](classendstone_1_1ActorType.md)&gt;<br>_Represents an Actor-related event._  |
+| class | [**ActorEvent**](classendstone_1_1ActorEvent.md) &lt;typename T&gt;<br>_Represents an Actor-related event._  |
 
 
 

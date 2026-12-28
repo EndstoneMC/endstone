@@ -2,7 +2,7 @@
 
 # Class endstone::ActorEvent
 
-**template &lt;typename [**ActorType**](classendstone_1_1ActorType.md)&gt;**
+**template &lt;typename T&gt;**
 
 
 
@@ -75,8 +75,9 @@ Inherits the following classes: [endstone::Event](classendstone_1_1Event.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**ActorEvent**](#function-actorevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ActorType**](classendstone_1_1ActorType.md) &gt; & actor) <br> |
-|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; [**ActorType**](classendstone_1_1ActorType.md) &gt; & | [**getActor**](#function-getactor) () const<br>_Returns the_ [_**Actor**_](classendstone_1_1Actor.md) _involved in this event._ |
+|   | [**ActorEvent**](#function-actorevent) (const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & actor) <br> |
+|  const [**NotNull**](classendstone_1_1NotNull.md)&lt; T &gt; & | [**getActor**](#function-getactor) () const<br>_Returns the_ [_**Actor**_](classendstone_1_1Actor.md) _involved in this event._ |
+|  const [**ActorType**](classendstone_1_1ActorType.md) & | [**getActorType**](#function-getactortype) () const<br> |
 |   | [**~ActorEvent**](#function-actorevent) () override<br> |
 
 
@@ -157,7 +158,7 @@ See [endstone::Event](classendstone_1_1Event.md)
 
 ```C++
 inline explicit endstone::ActorEvent::ActorEvent (
-    const NotNull < ActorType > & actor
+    const NotNull < T > & actor
 ) 
 ```
 
@@ -172,7 +173,7 @@ inline explicit endstone::ActorEvent::ActorEvent (
 
 _Returns the_ [_**Actor**_](classendstone_1_1Actor.md) _involved in this event._
 ```C++
-inline const NotNull < ActorType > & endstone::ActorEvent::getActor () const
+inline const NotNull < T > & endstone::ActorEvent::getActor () const
 ```
 
 
@@ -182,6 +183,33 @@ inline const NotNull < ActorType > & endstone::ActorEvent::getActor () const
 **Returns:**
 
 [**Actor**](classendstone_1_1Actor.md) which is involved in this event 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getActorType 
+
+```C++
+inline const ActorType & endstone::ActorEvent::getActorType () const
+```
+
+
+
+Gets the [**ActorType**](classendstone_1_1ActorType.md) of the [**Actor**](classendstone_1_1Actor.md) involved in this event.
+
+
+
+
+**Returns:**
+
+[**ActorType**](classendstone_1_1ActorType.md) of the [**Actor**](classendstone_1_1Actor.md) involved in this event 
 
 
 

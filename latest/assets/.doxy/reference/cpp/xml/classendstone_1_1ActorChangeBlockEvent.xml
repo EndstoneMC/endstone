@@ -148,14 +148,15 @@
     <location file="include/endstone/event/actor/actor_change_block_event.h" line="28" column="1" bodyfile="include/endstone/event/actor/actor_change_block_event.h" bodystart="28" bodyend="46"/>
     <listofallmembers>
       <member refid="classendstone_1_1ActorChangeBlockEvent_1a23c7fd17adb558b0e176b89a6cad8fe8" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>ActorChangeBlockEvent</name></member>
-      <member refid="classendstone_1_1ActorEvent_1a6a5b746c518c92c1b7898f9f5839fc04" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>ActorEvent</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a510326208e76f2fbb57691b7110422fa" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>ActorEvent</name></member>
       <member refid="classendstone_1_1ActorChangeBlockEvent_1aa1d9843800f8b7f8ba0a4c95e272c372" prot="private" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>block_</name></member>
       <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>cancel</name></member>
       <member refid="classendstone_1_1ActorChangeBlockEvent_1af4f2135519524cee1426932ba4721995" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>Event</name></member>
-      <member refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>getActor</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a0362b9631771f5230fe8483139ac1bea" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>getActor</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a5fec872fa77276687bce22eb28286d84" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>getActorType</name></member>
       <member refid="classendstone_1_1ActorChangeBlockEvent_1ae28dbfd8f976ac0b753f97c451a55dfb" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>getBlock</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>isAsynchronous</name></member>
@@ -163,7 +164,7 @@
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e" prot="public" virt="virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>setCancelled</name></member>
-      <member refid="classendstone_1_1ActorEvent_1a9fff5524effc04e99bb28d49a9b37b6f" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>~ActorEvent</name></member>
+      <member refid="classendstone_1_1ActorEvent_1af1ae8d1d75ad8eb60e1876e99c23e760" prot="public" virt="non-virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>~ActorEvent</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>~Event</name></member>
       <member refid="classendstone_1_1ICancellable_1ab6d311fcaa18971f69a1b23f5a856301" prot="public" virt="virtual"><scope>endstone::ActorChangeBlockEvent</scope><name>~ICancellable</name></member>
     </listofallmembers>

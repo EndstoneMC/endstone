@@ -78,10 +78,11 @@
     <member refid="classendstone_1_1ActorDismountEvent_1a8ee9f677a5467b1fc8c415633d920a73" kind="function"><name>getDismounted</name></member>
   </compound>
   <compound refid="classendstone_1_1ActorEvent" kind="class"><name>endstone::ActorEvent</name>
-    <member refid="classendstone_1_1ActorEvent_1ad44ede38a423c374d4f7256ea7cc3d3b" kind="variable"><name>actor_</name></member>
-    <member refid="classendstone_1_1ActorEvent_1a6a5b746c518c92c1b7898f9f5839fc04" kind="function"><name>ActorEvent</name></member>
-    <member refid="classendstone_1_1ActorEvent_1a9fff5524effc04e99bb28d49a9b37b6f" kind="function"><name>~ActorEvent</name></member>
-    <member refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" kind="function"><name>getActor</name></member>
+    <member refid="classendstone_1_1ActorEvent_1aac5cc4943882ba36961529999e5da22b" kind="variable"><name>actor_</name></member>
+    <member refid="classendstone_1_1ActorEvent_1a510326208e76f2fbb57691b7110422fa" kind="function"><name>ActorEvent</name></member>
+    <member refid="classendstone_1_1ActorEvent_1af1ae8d1d75ad8eb60e1876e99c23e760" kind="function"><name>~ActorEvent</name></member>
+    <member refid="classendstone_1_1ActorEvent_1a0362b9631771f5230fe8483139ac1bea" kind="function"><name>getActor</name></member>
+    <member refid="classendstone_1_1ActorEvent_1a5fec872fa77276687bce22eb28286d84" kind="function"><name>getActorType</name></member>
   </compound>
   <compound refid="classendstone_1_1ActorExplodeEvent" kind="class"><name>endstone::ActorExplodeEvent</name>
     <member refid="classendstone_1_1ActorExplodeEvent_1a99967432516c0918420eedb6cd5be2e3" kind="typedef"><name>BlockList</name></member>
@@ -114,7 +115,7 @@
   </compound>
   <compound refid="classendstone_1_1ActorRemoveEvent" kind="class"><name>endstone::ActorRemoveEvent</name>
     <member refid="classendstone_1_1ActorRemoveEvent_1a853848cbbafca10075888538955a29cb" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1ActorRemoveEvent_1a6a5b746c518c92c1b7898f9f5839fc04" kind="function"><name>ActorEvent</name></member>
+    <member refid="classendstone_1_1ActorRemoveEvent_1a510326208e76f2fbb57691b7110422fa" kind="function"><name>ActorEvent</name></member>
   </compound>
   <compound refid="classendstone_1_1ActorSpawnEvent" kind="class"><name>endstone::ActorSpawnEvent</name>
     <member refid="classendstone_1_1ActorSpawnEvent_1aeacce8561aba53f12cd22d3e7661607d" kind="function"><name>ENDSTONE_EVENT</name></member>

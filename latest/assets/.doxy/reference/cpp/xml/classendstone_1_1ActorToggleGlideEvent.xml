@@ -122,20 +122,21 @@
     </collaborationgraph>
     <location file="include/endstone/event/actor/actor_toggle_glide_event.h" line="25" column="1" bodyfile="include/endstone/event/actor/actor_toggle_glide_event.h" bodystart="25" bodyend="40"/>
     <listofallmembers>
-      <member refid="classendstone_1_1ActorEvent_1a6a5b746c518c92c1b7898f9f5839fc04" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>ActorEvent</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a510326208e76f2fbb57691b7110422fa" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>ActorEvent</name></member>
       <member refid="classendstone_1_1ActorToggleGlideEvent_1afb3c4bc832e80bcecf2d4d70809889ba" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>ActorToggleGlideEvent</name></member>
       <member refid="classendstone_1_1ActorToggleGlideEvent_1a9991d6264d992b777cf69dd6ee9cf4e3" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>ENDSTONE_EVENT</name></member>
       <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>Event</name></member>
       <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>Event</name></member>
-      <member refid="classendstone_1_1ActorEvent_1adcf86b581365bde3aa12c3c76029f035" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>getActor</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a0362b9631771f5230fe8483139ac1bea" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>getActor</name></member>
+      <member refid="classendstone_1_1ActorEvent_1a5fec872fa77276687bce22eb28286d84" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>getActorType</name></member>
       <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>getEventName</name></member>
       <member refid="classendstone_1_1ActorToggleGlideEvent_1ad4e7519e1cf3645719545a70941d4d1a" prot="private" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>gliding_</name></member>
       <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>isAsynchronous</name></member>
       <member refid="classendstone_1_1ActorToggleGlideEvent_1a1e6a2af51a28ba5bf96b6975d7906481" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>isGliding</name></member>
       <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>operator=</name></member>
       <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>operator=</name></member>
-      <member refid="classendstone_1_1ActorEvent_1a9fff5524effc04e99bb28d49a9b37b6f" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>~ActorEvent</name></member>
+      <member refid="classendstone_1_1ActorEvent_1af1ae8d1d75ad8eb60e1876e99c23e760" prot="public" virt="non-virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>~ActorEvent</name></member>
       <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::ActorToggleGlideEvent</scope><name>~Event</name></member>
     </listofallmembers>
   </compounddef>

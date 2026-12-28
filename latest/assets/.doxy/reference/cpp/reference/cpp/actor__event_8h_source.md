@@ -29,18 +29,18 @@
 #include "endstone/util/pointers.h"
 
 namespace endstone {
-template <typename ActorType>
+template <typename T>
 class ActorEvent : public Event {
 public:
-    explicit ActorEvent(const NotNull<ActorType> &actor) : actor_(actor) {};
+    explicit ActorEvent(const NotNull<T> &actor) : actor_(actor) {};
     ~ActorEvent() override = default;
 
-    [[nodiscard]] const NotNull<ActorType> &getActor() const { return actor_; }
+    [[nodiscard]] const NotNull<T> &getActor() const { return actor_; }
 
-    // TODO(event): add getActorType method
+    [[nodiscard]] const ActorType &getActorType() const { return actor_->getType(); }
 
 private:
-    NotNull<ActorType> actor_;
+    NotNull<T> actor_;
 };
 }  // namespace endstone
 ```

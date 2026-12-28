@@ -4,7 +4,7 @@
     <compoundname>endstone::Event</compoundname>
     <derivedcompoundref refid="classendstone_1_1ActorEvent" prot="public" virt="non-virtual">endstone::ActorEvent&lt; Actor &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1ActorEvent" prot="public" virt="non-virtual">endstone::ActorEvent&lt; Mob &gt;</derivedcompoundref>
-    <derivedcompoundref refid="classendstone_1_1ActorEvent" prot="public" virt="non-virtual">endstone::ActorEvent&lt; ActorType &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1ActorEvent" prot="public" virt="non-virtual">endstone::ActorEvent&lt; T &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1BlockEvent" prot="public" virt="non-virtual">endstone::BlockEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1LevelEvent" prot="public" virt="non-virtual">endstone::LevelEvent</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1PlayerEvent" prot="public" virt="non-virtual">endstone::PlayerEvent</derivedcompoundref>
@@ -276,7 +276,7 @@
         </childnode>
       </node>
       <node id="19">
-        <label>endstone::ActorEvent&lt; ActorType &gt;</label>
+        <label>endstone::ActorEvent&lt; T &gt;</label>
         <link refid="classendstone_1_1ActorEvent"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
