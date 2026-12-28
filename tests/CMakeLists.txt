@@ -22,6 +22,7 @@ add_executable(endstone_test
         test_object.cpp
         test_base64.cpp
         test_block_face.cpp
+        test_block_damage_abort_event.cpp
         test_command_lexer.cpp
         test_command_usage_parser.cpp
         test_cpp_plugin_loader.cpp
