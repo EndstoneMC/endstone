@@ -36,6 +36,13 @@ struct alignas(64) RecentChunk {
 using RecentChunks = std::array<RecentChunk, ChunksPerSide * ChunksPerSide>;
 [[gnu::tls_model("initial-exec")]]
 constinit thread_local RecentChunks *recent_chunks = nullptr;
+
+[[gnu::noinline]] void createRecentChunks()
+{
+    // Owns the table until the thread ends. Reading it through a plain pointer skips the initialization check.
+    thread_local const auto owner = std::make_unique<RecentChunks>();
+    recent_chunks = owner.get();
+}
 }  // namespace
 
 LevelChunk *BlockSource::getChunk(const ChunkPos &pos) const
@@ -50,7 +57,7 @@ LevelChunk *BlockSource::getChunk(const ChunkPos &pos) const
     }
     const auto source = reinterpret_cast<std::uintptr_t>(&chunk_source_) | (allow_unpopulated_chunks_ ? 1U : 0U);
     if (recent_chunks == nullptr) [[unlikely]] {
-        recent_chunks = new RecentChunks();
+        createRecentChunks();
     }
     auto &recent = (*recent_chunks)[(pos.x & (ChunksPerSide - 1)) * ChunksPerSide + (pos.z & (ChunksPerSide - 1))];
     if (recent.pos == pos.packed && recent.source == source && !recent.alive.expired()) {
