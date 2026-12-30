@@ -1346,3 +1346,14 @@ extra = 0
 # 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
 # function prologue
 pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"
+
+[[signatures]]
+name = "_ZN7leveldb2DB4OpenERKNS_7OptionsERKNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEPPS0_"
+relative = false
+extra = 0
+# 1. find bytes "65 78 69 73 74 73 20 28 65 72 72 6F 72 5F 69 66 5F 65 78 69 73 74 73 20 69 73 20 74 72 75 65 29" =
+#    "exists (error_if_exists is true)"; its only xref on 1.26.71 is in DBImpl::Recover, which has one direct caller
+# 2. that caller is this function: it zeroes *dbptr, allocates 0x2a8 bytes for the DBImpl and runs its constructor
+# 3. confirm: exactly two direct callers, both in the DBStorage constructor
+# function prologue (grown to unique)
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 CE 49 89 D5 49 89 F4 48 89 FB 48 C7 01 00 00 00 00 BF ? ? ? ? E8"
