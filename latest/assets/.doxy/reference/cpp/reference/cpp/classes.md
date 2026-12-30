@@ -52,6 +52,8 @@
 ([**endstone**](namespaceendstone.md))
 * [**BanList**](classendstone_1_1BanList.md)
 ([**endstone**](namespaceendstone.md))
+* [**BlastingRecipe**](classendstone_1_1BlastingRecipe.md)
+([**endstone**](namespaceendstone.md))
 * [**Block**](classendstone_1_1Block.md)
 ([**endstone**](namespaceendstone.md))
 * [**BlockBreakEvent**](classendstone_1_1BlockBreakEvent.md)
@@ -96,6 +98,8 @@
 
 ## c
 
+* [**CampfireRecipe**](classendstone_1_1CampfireRecipe.md)
+([**endstone**](namespaceendstone.md))
 * [**Cancellable**](classendstone_1_1Cancellable.md)
 ([**endstone**](namespaceendstone.md))
 * [**Chunk**](classendstone_1_1Chunk.md)
@@ -129,6 +133,8 @@
 * [**CompoundTag**](classendstone_1_1CompoundTag.md)
 ([**endstone**](namespaceendstone.md))
 * [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md)
+([**endstone**](namespaceendstone.md))
+* [**CookingRecipe**](classendstone_1_1CookingRecipe.md)
 ([**endstone**](namespaceendstone.md))
 * [**CraftingRecipe**](classendstone_1_1CraftingRecipe.md)
 ([**endstone**](namespaceendstone.md))
@@ -234,6 +240,8 @@
 ([**std**](namespacestd.md))
 * [**formatter&lt; T &gt;**](structstd_1_1formatter_3_01T_01_4.md)
 ([**std**](namespacestd.md))
+* [**FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md)
+([**endstone**](namespaceendstone.md))
 
 
 ## h
@@ -520,6 +528,8 @@
 * [**Skin**](classendstone_1_1Skin.md)
 ([**endstone**](namespaceendstone.md))
 * [**Slider**](classendstone_1_1Slider.md)
+([**endstone**](namespaceendstone.md))
+* [**SmokingRecipe**](classendstone_1_1SmokingRecipe.md)
 ([**endstone**](namespaceendstone.md))
 * [**SocketAddress**](classendstone_1_1SocketAddress.md)
 ([**endstone**](namespaceendstone.md))

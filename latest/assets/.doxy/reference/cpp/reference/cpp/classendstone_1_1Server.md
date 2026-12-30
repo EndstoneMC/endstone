@@ -1243,6 +1243,13 @@ Get the [**Recipe**](classendstone_1_1Recipe.md) for the given identifier.
 
 
 
+**Note:**
+
+An identifier shared by several cooking stations gives the recipe of the first of furnace, blast furnace, smoker and campfire that has it.
+
+
+
+
 **Parameters:**
 
 
@@ -1272,7 +1279,7 @@ virtual std::vector< NotNull < Recipe > > endstone::Server::getRecipes () const 
 
 
 
-Gets the list of shaped and shapeless crafting recipes.
+Gets the list of shaped, shapeless and cooking recipes.
 
 
 

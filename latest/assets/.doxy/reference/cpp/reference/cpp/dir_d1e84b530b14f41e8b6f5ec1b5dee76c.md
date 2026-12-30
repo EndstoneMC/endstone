@@ -21,8 +21,12 @@
 
 | Type | Name |
 | ---: | :--- |
+| file | [**blasting\_recipe.h**](blasting__recipe_8h.md) <br> |
+| file | [**campfire\_recipe.h**](campfire__recipe_8h.md) <br> |
+| file | [**cooking\_recipe.h**](cooking__recipe_8h.md) <br> |
 | file | [**crafting\_recipe.h**](crafting__recipe_8h.md) <br> |
 | file | [**equipment\_slot.h**](equipment__slot_8h.md) <br> |
+| file | [**furnace\_recipe.h**](furnace__recipe_8h.md) <br> |
 | file | [**inventory.h**](inventory_8h.md) <br> |
 | file | [**item\_factory.h**](item__factory_8h.md) <br> |
 | file | [**item\_stack.h**](item__stack_8h.md) <br> |
@@ -32,6 +36,7 @@
 | file | [**recipe\_choice.h**](recipe__choice_8h.md) <br> |
 | file | [**shaped\_recipe.h**](shaped__recipe_8h.md) <br> |
 | file | [**shapeless\_recipe.h**](shapeless__recipe_8h.md) <br> |
+| file | [**smoking\_recipe.h**](smoking__recipe_8h.md) <br> |
 
 
 ## Directories

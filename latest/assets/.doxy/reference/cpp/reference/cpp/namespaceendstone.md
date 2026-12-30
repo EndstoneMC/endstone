@@ -57,6 +57,7 @@ _Represents a button with text and an optional icon._
 | class | [**AttributeModifier**](classendstone_1_1AttributeModifier.md) <br>_Represents an attribute modifier._  |
 | class | [**BanEntry**](classendstone_1_1BanEntry.md) <br>_A single entry from a ban list._  |
 | class | [**BanList**](classendstone_1_1BanList.md) &lt;typename T&gt;<br>_Represents a ban list, containing bans._  |
+| class | [**BlastingRecipe**](classendstone_1_1BlastingRecipe.md) <br> |
 | class | [**Block**](classendstone_1_1Block.md) <br>_Represents a block._  |
 | class | [**BlockBreakEvent**](classendstone_1_1BlockBreakEvent.md) <br>_Called when a block is broken by a player._  |
 | class | [**BlockCommandSender**](classendstone_1_1BlockCommandSender.md) <br>_Represents a block command sender._  |
@@ -77,6 +78,7 @@ _Represents a button with text and an optional icon._
 | class | [**BossBar**](classendstone_1_1BossBar.md) <br>_Represents a boss bar that is displayed to players._  |
 | class | [**BroadcastMessageEvent**](classendstone_1_1BroadcastMessageEvent.md) <br>[_**Event**_](classendstone_1_1Event.md) _triggered for server broadcast messages such as from_[_**Server::broadcast**_](classendstone_1_1Server.md#function-broadcast) _._ |
 | class | [**Button**](classendstone_1_1Button.md) <br>_Represents a button with text and an optional icon._  |
+| class | [**CampfireRecipe**](classendstone_1_1CampfireRecipe.md) <br> |
 | class | [**Cancellable**](classendstone_1_1Cancellable.md) &lt;typename EventType&gt;<br>_A type characterizing events that may be cancelled by a plugin or the server._  |
 | class | [**Chunk**](classendstone_1_1Chunk.md) <br>_Represents a chunk of blocks._  |
 | class | [**ChunkEvent**](classendstone_1_1ChunkEvent.md) <br>_Represents a_ [_**Chunk**_](classendstone_1_1Chunk.md) _related event._ |
@@ -93,6 +95,7 @@ _Represents a button with text and an optional icon._
 | class | [**CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) <br>_Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._ |
 | class | [**CompoundTag**](classendstone_1_1CompoundTag.md) <br> |
 | class | [**ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) <br>_Represents a console command sender._  |
+| class | [**CookingRecipe**](classendstone_1_1CookingRecipe.md) <br> |
 | class | [**CraftingRecipe**](classendstone_1_1CraftingRecipe.md) <br> |
 | class | [**Criteria**](classendstone_1_1Criteria.md) <br>_Represents a scoreboard criteria._  |
 | class | [**CrossbowMeta**](classendstone_1_1CrossbowMeta.md) <br>_Represents the meta for a crossbow that can have a charged projectile._  |
@@ -106,6 +109,7 @@ _Represents a button with text and an optional icon._
 | class | [**Event**](classendstone_1_1Event.md) <br>_Represents an event._  |
 | class | [**EventHandler**](classendstone_1_1EventHandler.md) <br>_Represents a registered_ [_**EventHandler**_](classendstone_1_1EventHandler.md) _which associates with a_[_**Plugin**_](classendstone_1_1Plugin.md) _._ |
 | class | [**Form**](classendstone_1_1Form.md) &lt;typename T&gt;<br>_Represents a generic form._  |
+| class | [**FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) <br> |
 | class | [**HandlerList**](classendstone_1_1HandlerList.md) <br>_A list of event handlers. Should be instantiated on a per-event basis._  |
 | class | [**Header**](classendstone_1_1Header.md) <br>_Represents a header with a label._  |
 | class | [**ICancellable**](classendstone_1_1ICancellable.md) <br> |
@@ -216,6 +220,7 @@ _Represents a button with text and an optional icon._
 | class | [**ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) <br> |
 | class | [**Skin**](classendstone_1_1Skin.md) <br>_Represents a player skin._  |
 | class | [**Slider**](classendstone_1_1Slider.md) <br>_Represents a slider with a label._  |
+| class | [**SmokingRecipe**](classendstone_1_1SmokingRecipe.md) <br> |
 | class | [**SocketAddress**](classendstone_1_1SocketAddress.md) <br>_Represents an IP Socket Address (hostname + port number)._  |
 | class | [**StepSlider**](classendstone_1_1StepSlider.md) <br>_Represents a step slider with a set of predefined options._  |
 | class | [**Task**](classendstone_1_1Task.md) <br>_Represents a task being executed by the scheduler._  |

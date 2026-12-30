@@ -249,6 +249,10 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1BlastingRecipe/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Block/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -329,6 +333,10 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1CampfireRecipe/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Cancellable/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -393,6 +401,10 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1CookingRecipe/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1CraftingRecipe/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -442,6 +454,10 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Form/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1FurnaceRecipe/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
@@ -898,6 +914,10 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1Slider/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/classendstone_1_1SmokingRecipe/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
@@ -2369,6 +2389,30 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://endstone.dev/latest/reference/cpp/blasting__recipe_8h/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/blasting__recipe_8h_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/campfire__recipe_8h/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/campfire__recipe_8h_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/cooking__recipe_8h/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/cooking__recipe_8h_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://endstone.dev/latest/reference/cpp/crafting__recipe_8h/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -2382,6 +2426,14 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/equipment__slot_8h_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/furnace__recipe_8h/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/furnace__recipe_8h_source/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
@@ -2498,6 +2550,14 @@
     </url>
     <url>
          <loc>https://endstone.dev/latest/reference/cpp/shapeless__recipe_8h_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/smoking__recipe_8h/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://endstone.dev/latest/reference/cpp/smoking__recipe_8h_source/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>

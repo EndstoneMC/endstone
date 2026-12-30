@@ -164,7 +164,7 @@
         <label>include/endstone/event/player/player_drop_item_event.h</label>
         <link refid="player__drop__item__event_8h_source"/>
       </node>
-      <node id="45">
+      <node id="50">
         <label>include/endstone/event/player/player_edit_book_event.h</label>
         <link refid="player__edit__book__event_8h_source"/>
       </node>
@@ -196,13 +196,39 @@
         <childnode refid="11" relation="include">
         </childnode>
       </node>
+      <node id="38">
+        <label>include/endstone/inventory/blasting_recipe.h</label>
+        <link refid="blasting__recipe_8h_source"/>
+      </node>
+      <node id="39">
+        <label>include/endstone/inventory/campfire_recipe.h</label>
+        <link refid="campfire__recipe_8h_source"/>
+      </node>
       <node id="37">
-        <label>include/endstone/inventory/crafting_recipe.h</label>
-        <link refid="crafting__recipe_8h_source"/>
+        <label>include/endstone/inventory/cooking_recipe.h</label>
+        <link refid="cooking__recipe_8h_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
         <childnode refid="38" relation="include">
         </childnode>
         <childnode refid="39" relation="include">
         </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>include/endstone/inventory/crafting_recipe.h</label>
+        <link refid="crafting__recipe_8h_source"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>include/endstone/inventory/furnace_recipe.h</label>
+        <link refid="furnace__recipe_8h_source"/>
       </node>
       <node id="21">
         <label>include/endstone/inventory/item_factory.h</label>
@@ -225,12 +251,12 @@
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
       </node>
-      <node id="46">
+      <node id="51">
         <label>include/endstone/inventory/item_type.h</label>
         <link refid="item__type_8h_source"/>
         <childnode refid="21" relation="include">
@@ -238,13 +264,13 @@
         <childnode refid="22" relation="include">
         </childnode>
       </node>
-      <node id="44">
+      <node id="49">
         <label>include/endstone/inventory/meta/book_meta.h</label>
         <link refid="book__meta_8h_source"/>
-        <childnode refid="45" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
-      <node id="41">
+      <node id="46">
         <label>include/endstone/inventory/meta/crossbow_meta.h</label>
         <link refid="crossbow__meta_8h_source"/>
       </node>
@@ -255,21 +281,21 @@
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
       </node>
-      <node id="42">
+      <node id="47">
         <label>include/endstone/inventory/meta/map_meta.h</label>
         <link refid="map__meta_8h_source"/>
       </node>
-      <node id="43">
+      <node id="48">
         <label>include/endstone/inventory/meta/writable_book_meta.h</label>
         <link refid="writable__book__meta_8h_source"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
       </node>
       <node id="36">
@@ -277,22 +303,30 @@
         <link refid="recipe_8h_source"/>
         <childnode refid="37" relation="include">
         </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
       </node>
-      <node id="40">
+      <node id="45">
         <label>include/endstone/inventory/recipe_choice.h</label>
         <link refid="recipe__choice_8h_source"/>
-        <childnode refid="38" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="38">
+      <node id="43">
         <label>include/endstone/inventory/shaped_recipe.h</label>
         <link refid="shaped__recipe_8h_source"/>
       </node>
-      <node id="39">
+      <node id="44">
         <label>include/endstone/inventory/shapeless_recipe.h</label>
         <link refid="shapeless__recipe_8h_source"/>
+      </node>
+      <node id="41">
+        <label>include/endstone/inventory/smoking_recipe.h</label>
+        <link refid="smoking__recipe_8h_source"/>
       </node>
       <node id="26">
         <label>include/endstone/level/dimension.h</label>
@@ -349,7 +383,7 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
       </node>
       <node id="14">

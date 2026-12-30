@@ -177,6 +177,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -208,6 +213,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -239,6 +249,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -270,6 +285,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -301,6 +321,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -332,6 +357,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -363,6 +393,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -394,6 +429,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -425,6 +465,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -456,6 +501,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -487,6 +537,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -518,6 +573,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -549,6 +609,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -580,6 +645,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -611,6 +681,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -642,6 +717,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -673,6 +753,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -704,6 +789,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -735,6 +825,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -766,6 +861,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -797,6 +897,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -828,6 +933,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -859,6 +969,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -890,6 +1005,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -921,6 +1041,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -952,6 +1077,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -983,6 +1113,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -1014,6 +1149,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -1045,6 +1185,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -1076,6 +1221,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
@@ -1107,6 +1257,191 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
         * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
         * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
+            * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
+                * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
+                * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
+        * **class** [**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md)     
+            * **class** [**endstone::RecipeChoice::ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md) 
+            * **class** [**endstone::RecipeChoice::ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md) 
+            * **class** [**endstone::RecipeChoice::PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md) 
+        * **class** [**endstone::Scoreboard**](classendstone_1_1Scoreboard.md) _Represents a scoreboard._ 
+    * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::Command**](classendstone_1_1Command.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _, which executes various tasks upon user input._    
+            * **class** [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _belonging to a_[_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::ItemMeta**](classendstone_1_1ItemMeta.md) _Represents the metadata of a generic item._     
+            * **class** [**endstone::CrossbowMeta**](classendstone_1_1CrossbowMeta.md) _Represents the meta for a crossbow that can have a charged projectile._ 
+            * **class** [**endstone::MapMeta**](classendstone_1_1MapMeta.md) _Represents the metadata for a map item._ 
+            * **class** [**endstone::WritableBookMeta**](classendstone_1_1WritableBookMeta.md) _Represents the meta for a writable book that can have pages._     
+                * **class** [**endstone::BookMeta**](classendstone_1_1BookMeta.md) _Represents the meta for a written book that can have a title, an author, and pages._ 
+        * **class** [**endstone::Level**](classendstone_1_1Level.md) _Represents a level, which may contain actors, chunks and blocks._ 
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
+        * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
+            * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
+                * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
+                    * **class** [**endstone::Item**](classendstone_1_1Item.md) _Represents a base actor in the level._ 
+                    * **class** [**endstone::Mob**](classendstone_1_1Mob.md) _Represents a mobile entity (i.e. living entity), such as a monster or player._     
+                        * **class** [**endstone::Player**](classendstone_1_1Player.md) _Represents a player._ 
+                * **class** [**endstone::BlockCommandSender**](classendstone_1_1BlockCommandSender.md) _Represents a block command sender._ 
+                * **class** [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._
+                * **class** [**endstone::ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+        * **class** [**endstone::Permission**](classendstone_1_1Permission.md) _Represents a unique permission that may be attached to a_ [_**Permissible**_](classendstone_1_1Permissible.md) _._
+        * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
+        * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
+            * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
+                * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
+                * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
+        * **class** [**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md)     
+            * **class** [**endstone::RecipeChoice::ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md) 
+            * **class** [**endstone::RecipeChoice::ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md) 
+            * **class** [**endstone::RecipeChoice::PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md) 
+        * **class** [**endstone::Scoreboard**](classendstone_1_1Scoreboard.md) _Represents a scoreboard._ 
+    * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::Command**](classendstone_1_1Command.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _, which executes various tasks upon user input._    
+            * **class** [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _belonging to a_[_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::ItemMeta**](classendstone_1_1ItemMeta.md) _Represents the metadata of a generic item._     
+            * **class** [**endstone::CrossbowMeta**](classendstone_1_1CrossbowMeta.md) _Represents the meta for a crossbow that can have a charged projectile._ 
+            * **class** [**endstone::MapMeta**](classendstone_1_1MapMeta.md) _Represents the metadata for a map item._ 
+            * **class** [**endstone::WritableBookMeta**](classendstone_1_1WritableBookMeta.md) _Represents the meta for a writable book that can have pages._     
+                * **class** [**endstone::BookMeta**](classendstone_1_1BookMeta.md) _Represents the meta for a written book that can have a title, an author, and pages._ 
+        * **class** [**endstone::Level**](classendstone_1_1Level.md) _Represents a level, which may contain actors, chunks and blocks._ 
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
+        * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
+            * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
+                * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
+                    * **class** [**endstone::Item**](classendstone_1_1Item.md) _Represents a base actor in the level._ 
+                    * **class** [**endstone::Mob**](classendstone_1_1Mob.md) _Represents a mobile entity (i.e. living entity), such as a monster or player._     
+                        * **class** [**endstone::Player**](classendstone_1_1Player.md) _Represents a player._ 
+                * **class** [**endstone::BlockCommandSender**](classendstone_1_1BlockCommandSender.md) _Represents a block command sender._ 
+                * **class** [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._
+                * **class** [**endstone::ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+        * **class** [**endstone::Permission**](classendstone_1_1Permission.md) _Represents a unique permission that may be attached to a_ [_**Permissible**_](classendstone_1_1Permissible.md) _._
+        * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
+        * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
+            * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
+                * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
+                * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
+        * **class** [**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md)     
+            * **class** [**endstone::RecipeChoice::ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md) 
+            * **class** [**endstone::RecipeChoice::ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md) 
+            * **class** [**endstone::RecipeChoice::PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md) 
+        * **class** [**endstone::Scoreboard**](classendstone_1_1Scoreboard.md) _Represents a scoreboard._ 
+    * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::Command**](classendstone_1_1Command.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _, which executes various tasks upon user input._    
+            * **class** [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _belonging to a_[_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::ItemMeta**](classendstone_1_1ItemMeta.md) _Represents the metadata of a generic item._     
+            * **class** [**endstone::CrossbowMeta**](classendstone_1_1CrossbowMeta.md) _Represents the meta for a crossbow that can have a charged projectile._ 
+            * **class** [**endstone::MapMeta**](classendstone_1_1MapMeta.md) _Represents the metadata for a map item._ 
+            * **class** [**endstone::WritableBookMeta**](classendstone_1_1WritableBookMeta.md) _Represents the meta for a writable book that can have pages._     
+                * **class** [**endstone::BookMeta**](classendstone_1_1BookMeta.md) _Represents the meta for a written book that can have a title, an author, and pages._ 
+        * **class** [**endstone::Level**](classendstone_1_1Level.md) _Represents a level, which may contain actors, chunks and blocks._ 
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
+        * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
+            * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
+                * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
+                    * **class** [**endstone::Item**](classendstone_1_1Item.md) _Represents a base actor in the level._ 
+                    * **class** [**endstone::Mob**](classendstone_1_1Mob.md) _Represents a mobile entity (i.e. living entity), such as a monster or player._     
+                        * **class** [**endstone::Player**](classendstone_1_1Player.md) _Represents a player._ 
+                * **class** [**endstone::BlockCommandSender**](classendstone_1_1BlockCommandSender.md) _Represents a block command sender._ 
+                * **class** [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._
+                * **class** [**endstone::ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+        * **class** [**endstone::Permission**](classendstone_1_1Permission.md) _Represents a unique permission that may be attached to a_ [_**Permissible**_](classendstone_1_1Permissible.md) _._
+        * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
+        * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
+            * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
+                * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
+                * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
+        * **class** [**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md)     
+            * **class** [**endstone::RecipeChoice::ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md) 
+            * **class** [**endstone::RecipeChoice::ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md) 
+            * **class** [**endstone::RecipeChoice::PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md) 
+        * **class** [**endstone::Scoreboard**](classendstone_1_1Scoreboard.md) _Represents a scoreboard._ 
+    * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::Command**](classendstone_1_1Command.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _, which executes various tasks upon user input._    
+            * **class** [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _belonging to a_[_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::ItemMeta**](classendstone_1_1ItemMeta.md) _Represents the metadata of a generic item._     
+            * **class** [**endstone::CrossbowMeta**](classendstone_1_1CrossbowMeta.md) _Represents the meta for a crossbow that can have a charged projectile._ 
+            * **class** [**endstone::MapMeta**](classendstone_1_1MapMeta.md) _Represents the metadata for a map item._ 
+            * **class** [**endstone::WritableBookMeta**](classendstone_1_1WritableBookMeta.md) _Represents the meta for a writable book that can have pages._     
+                * **class** [**endstone::BookMeta**](classendstone_1_1BookMeta.md) _Represents the meta for a written book that can have a title, an author, and pages._ 
+        * **class** [**endstone::Level**](classendstone_1_1Level.md) _Represents a level, which may contain actors, chunks and blocks._ 
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
+        * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
+            * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
+                * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
+                    * **class** [**endstone::Item**](classendstone_1_1Item.md) _Represents a base actor in the level._ 
+                    * **class** [**endstone::Mob**](classendstone_1_1Mob.md) _Represents a mobile entity (i.e. living entity), such as a monster or player._     
+                        * **class** [**endstone::Player**](classendstone_1_1Player.md) _Represents a player._ 
+                * **class** [**endstone::BlockCommandSender**](classendstone_1_1BlockCommandSender.md) _Represents a block command sender._ 
+                * **class** [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._
+                * **class** [**endstone::ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+        * **class** [**endstone::Permission**](classendstone_1_1Permission.md) _Represents a unique permission that may be attached to a_ [_**Permissible**_](classendstone_1_1Permissible.md) _._
+        * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
+        * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
+            * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
+                * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
+                * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 
+        * **class** [**endstone::RecipeChoice**](classendstone_1_1RecipeChoice.md)     
+            * **class** [**endstone::RecipeChoice::ExactChoice**](classendstone_1_1RecipeChoice_1_1ExactChoice.md) 
+            * **class** [**endstone::RecipeChoice::ItemTypeChoice**](classendstone_1_1RecipeChoice_1_1ItemTypeChoice.md) 
+            * **class** [**endstone::RecipeChoice::PredicateChoice**](classendstone_1_1RecipeChoice_1_1PredicateChoice.md) 
+        * **class** [**endstone::Scoreboard**](classendstone_1_1Scoreboard.md) _Represents a scoreboard._ 
+    * **class** [**endstone::Object**](classendstone_1_1Object.md)     
+        * **class** [**endstone::Command**](classendstone_1_1Command.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _, which executes various tasks upon user input._    
+            * **class** [**endstone::PluginCommand**](classendstone_1_1PluginCommand.md) _Represents a_ [_**Command**_](classendstone_1_1Command.md) _belonging to a_[_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::ItemMeta**](classendstone_1_1ItemMeta.md) _Represents the metadata of a generic item._     
+            * **class** [**endstone::CrossbowMeta**](classendstone_1_1CrossbowMeta.md) _Represents the meta for a crossbow that can have a charged projectile._ 
+            * **class** [**endstone::MapMeta**](classendstone_1_1MapMeta.md) _Represents the metadata for a map item._ 
+            * **class** [**endstone::WritableBookMeta**](classendstone_1_1WritableBookMeta.md) _Represents the meta for a writable book that can have pages._     
+                * **class** [**endstone::BookMeta**](classendstone_1_1BookMeta.md) _Represents the meta for a written book that can have a title, an author, and pages._ 
+        * **class** [**endstone::Level**](classendstone_1_1Level.md) _Represents a level, which may contain actors, chunks and blocks._ 
+        * **class** [**endstone::MapView**](classendstone_1_1MapView.md) _Represents a map item._ 
+        * **class** [**endstone::Permissible**](classendstone_1_1Permissible.md) _Represents an object that may become a server operator and can be assigned permissions._     
+            * **class** [**endstone::CommandSender**](classendstone_1_1CommandSender.md) _Represents a command sender._     
+                * **class** [**endstone::Actor**](classendstone_1_1Actor.md) _Represents a base actor in the level._     
+                    * **class** [**endstone::Item**](classendstone_1_1Item.md) _Represents a base actor in the level._ 
+                    * **class** [**endstone::Mob**](classendstone_1_1Mob.md) _Represents a mobile entity (i.e. living entity), such as a monster or player._     
+                        * **class** [**endstone::Player**](classendstone_1_1Player.md) _Represents a player._ 
+                * **class** [**endstone::BlockCommandSender**](classendstone_1_1BlockCommandSender.md) _Represents a block command sender._ 
+                * **class** [**endstone::CommandSenderWrapper**](classendstone_1_1CommandSenderWrapper.md) _Represents a wrapper that forwards commands to the wrapped_ [_**CommandSender**_](classendstone_1_1CommandSender.md) _and captures its output._
+                * **class** [**endstone::ConsoleCommandSender**](classendstone_1_1ConsoleCommandSender.md) _Represents a console command sender._ 
+        * **class** [**endstone::Permission**](classendstone_1_1Permission.md) _Represents a unique permission that may be attached to a_ [_**Permissible**_](classendstone_1_1Permissible.md) _._
+        * **class** [**endstone::PermissionAttachment**](classendstone_1_1PermissionAttachment.md) _Holds information about a permission attachment on a_ [_**Permissible**_](classendstone_1_1Permissible.md) _object._
+        * **class** [**endstone::Plugin**](classendstone_1_1Plugin.md) _Represents a_ [_**Plugin**_](classendstone_1_1Plugin.md) _._
+        * **class** [**endstone::Recipe**](classendstone_1_1Recipe.md) _Represents some type of crafting recipe._     
+            * **class** [**endstone::CookingRecipe**](classendstone_1_1CookingRecipe.md)     
+                * **class** [**endstone::BlastingRecipe**](classendstone_1_1BlastingRecipe.md) 
+                * **class** [**endstone::CampfireRecipe**](classendstone_1_1CampfireRecipe.md) 
+                * **class** [**endstone::FurnaceRecipe**](classendstone_1_1FurnaceRecipe.md) 
+                * **class** [**endstone::SmokingRecipe**](classendstone_1_1SmokingRecipe.md) 
             * **class** [**endstone::CraftingRecipe**](classendstone_1_1CraftingRecipe.md)     
                 * **class** [**endstone::ShapedRecipe**](classendstone_1_1ShapedRecipe.md) 
                 * **class** [**endstone::ShapelessRecipe**](classendstone_1_1ShapelessRecipe.md) 

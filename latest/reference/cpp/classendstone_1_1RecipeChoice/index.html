@@ -2830,8 +2830,8 @@ For latest updates join the chat on
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ItemStack</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">item</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </span></code></pre></div>
-<p>Checks whether an item satisfies this choice, as when crafting.</p>
-<p>A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.</p>
+<p>Checks whether an item satisfies this choice, ignoring its name and lore.</p>
+<p>A choice read from one of the server's cooking recipes accepts a stack with enchantments or an item lock; every other choice rejects it.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>item</code> the item to check </li>

@@ -17,7 +17,7 @@ _Represents some type of crafting recipe._
 Inherits the following classes: [endstone::Object](classendstone_1_1Object.md)
 
 
-Inherited by the following classes: [endstone::CraftingRecipe](classendstone_1_1CraftingRecipe.md)
+Inherited by the following classes: [endstone::CookingRecipe](classendstone_1_1CookingRecipe.md),  [endstone::CraftingRecipe](classendstone_1_1CraftingRecipe.md)
 
 
 

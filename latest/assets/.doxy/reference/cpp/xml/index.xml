@@ -394,6 +394,11 @@
     <member refid="classendstone_1_1BanList_1a7fd3e0a897b072736e9df35d91b12c19" kind="function"><name>isBanned</name></member>
     <member refid="classendstone_1_1BanList_1abefb6ec9f4a696e98609579e3b87718a" kind="function"><name>removeBan</name></member>
   </compound>
+  <compound refid="classendstone_1_1BlastingRecipe" kind="class"><name>endstone::BlastingRecipe</name>
+    <member refid="classendstone_1_1BlastingRecipe_1a930ea2a84ee7dc085cdf008286182625" kind="function"><name>BlastingRecipe</name></member>
+    <member refid="classendstone_1_1BlastingRecipe_1ac3dcadfd1ccc0372aeb65967b321f4ac" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1BlastingRecipe_1a1b996ecc98fcd2beb6978c3455ca6470" kind="function"><name>isInstanceOf</name></member>
+  </compound>
   <compound refid="classendstone_1_1Block" kind="class"><name>endstone::Block</name>
     <member refid="classendstone_1_1Block_1a8a7ea0b990c4c610f75cf53bd5c6647b" kind="function"><name>~Block</name></member>
     <member refid="classendstone_1_1Block_1aeaba4f4bba5f4d96265c8b127c2e10b3" kind="function"><name>getType</name></member>
@@ -426,11 +431,13 @@
   <compound refid="classendstone_1_1BlockCookEvent" kind="class"><name>endstone::BlockCookEvent</name>
     <member refid="classendstone_1_1BlockCookEvent_1a7f7f2d10f5a29913743ed93805488733" kind="variable"><name>source_</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a6cdcc8eb703aa6127446963a1e3662a4" kind="variable"><name>result_</name></member>
+    <member refid="classendstone_1_1BlockCookEvent_1aab37e5e45f810cb96e714e9772d9852c" kind="variable"><name>recipe_</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a0c022b567cdab73d5f74da17326cd88e" kind="function"><name>ENDSTONE_EVENT</name></member>
-    <member refid="classendstone_1_1BlockCookEvent_1aba8e47398af2cc9229089f6be192d719" kind="function"><name>BlockCookEvent</name></member>
+    <member refid="classendstone_1_1BlockCookEvent_1a0b301b0a702f5dcee43588b0816b2825" kind="function"><name>BlockCookEvent</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a48bbbed0ceebb9f258cb7386ad47b15e" kind="function"><name>getSource</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1a0b7b3c972fa4056c0598cba0a6259b1a" kind="function"><name>getResult</name></member>
     <member refid="classendstone_1_1BlockCookEvent_1abb5195f0935e9caa43421e261728ec06" kind="function"><name>setResult</name></member>
+    <member refid="classendstone_1_1BlockCookEvent_1ac12f2cd0536c72f56f637e1129553f84" kind="function"><name>getRecipe</name></member>
   </compound>
   <compound refid="classendstone_1_1BlockData" kind="class"><name>endstone::BlockData</name>
     <member refid="classendstone_1_1BlockData_1afe42c3c7cc62c74f14f95c02e58c576e" kind="function"><name>~BlockData</name></member>
@@ -573,6 +580,11 @@
     <member refid="classendstone_1_1Button_1a8cb1b9d7be1f23e4320f2ce999d4cb87" kind="function"><name>setIcon</name></member>
     <member refid="classendstone_1_1Button_1a60036ee46a14e1782aa4a9ae1623a823" kind="function"><name>getOnClick</name></member>
     <member refid="classendstone_1_1Button_1a06e11b2cc8acd773c5fd6e1d482255c0" kind="function"><name>setOnClick</name></member>
+  </compound>
+  <compound refid="classendstone_1_1CampfireRecipe" kind="class"><name>endstone::CampfireRecipe</name>
+    <member refid="classendstone_1_1CampfireRecipe_1ace8c410710579a955e214ca8bf9c3b58" kind="function"><name>CampfireRecipe</name></member>
+    <member refid="classendstone_1_1CampfireRecipe_1ac1d7ff58f3178e7b6bdd2b0f89c2c4d1" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1CampfireRecipe_1ae1b767dfc46080df12276c07bc1e74fe" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1Cancellable" kind="class"><name>endstone::Cancellable</name>
     <member refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa" kind="function"><name>isCancelled</name></member>
@@ -805,6 +817,17 @@
     <member refid="classendstone_1_1CompoundTag_1ab16fb86fbf74fc825ddeab7b98170a34" kind="friend"><name>operator!=</name></member>
   </compound>
   <compound refid="classendstone_1_1ConsoleCommandSender" kind="class"><name>endstone::ConsoleCommandSender</name>
+  </compound>
+  <compound refid="classendstone_1_1CookingRecipe" kind="class"><name>endstone::CookingRecipe</name>
+    <member refid="classendstone_1_1CookingRecipe_1a9a48b5171730a24009e84cd7d81ea361" kind="variable"><name>id_</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1a33642ab507c032e2eb020dfec56587d6" kind="variable"><name>result_</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1a2c02031fec012f5622ccb6deb5d2a682" kind="variable"><name>input_</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1a0be9cec5cfabb4fe5b0763fbaec52ca5" kind="function"><name>getId</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1ac437eb109ad3d75467b6b011e19934ee" kind="function"><name>getResult</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1ae62d415f645c0d5446fa59cb4d3d34dd" kind="function"><name>getInputChoice</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1a6641e04390bee9d747fc4f6c884a4b75" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1a11ce2e29e7bead42fdc8079b83aa0e2d" kind="function"><name>isInstanceOf</name></member>
+    <member refid="classendstone_1_1CookingRecipe_1a7302e8cc7d87b1c96680ee752bc5f510" kind="function"><name>CookingRecipe</name></member>
   </compound>
   <compound refid="classendstone_1_1CraftingRecipe" kind="class"><name>endstone::CraftingRecipe</name>
     <member refid="classendstone_1_1CraftingRecipe_1a6abb5db1a6623d314a2712b5b92223a5" kind="variable"><name>id_</name></member>
@@ -1123,6 +1146,11 @@
   </compound>
   <compound refid="structstd_1_1formatter_3_01T_01_4" kind="struct"><name>std::formatter&lt; T &gt;</name>
     <member refid="structstd_1_1formatter_3_01T_01_4_1afe00bc1288dc59e2b4bac098d5e697e1" kind="function"><name>format</name></member>
+  </compound>
+  <compound refid="classendstone_1_1FurnaceRecipe" kind="class"><name>endstone::FurnaceRecipe</name>
+    <member refid="classendstone_1_1FurnaceRecipe_1a3eca4f734db9d9a004651d309de951d0" kind="function"><name>FurnaceRecipe</name></member>
+    <member refid="classendstone_1_1FurnaceRecipe_1a87282b35ee524c6d743c672de5492c72" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1FurnaceRecipe_1a272e3910c049a2d2502745bdb9b9cdc9" kind="function"><name>isInstanceOf</name></member>
   </compound>
   <compound refid="classendstone_1_1HandlerList" kind="class"><name>endstone::HandlerList</name>
     <member refid="classendstone_1_1HandlerList_1ab763f006b235b0de384c00307a837f67" kind="variable"><name>mtx_</name></member>
@@ -2702,6 +2730,11 @@
     <member refid="classendstone_1_1Slider_1a40402a633fa41306b80e4da2cd84b99a" kind="function"><name>getDefaultValue</name></member>
     <member refid="classendstone_1_1Slider_1a72c66f99531b81c256375d5d530d058c" kind="function"><name>setDefaultValue</name></member>
   </compound>
+  <compound refid="classendstone_1_1SmokingRecipe" kind="class"><name>endstone::SmokingRecipe</name>
+    <member refid="classendstone_1_1SmokingRecipe_1aed0b4170937a716e65843c33d5b6b578" kind="function"><name>SmokingRecipe</name></member>
+    <member refid="classendstone_1_1SmokingRecipe_1acdc73a4a837b9cc174e6e9fb28a783d7" kind="function"><name>getClassInfo</name></member>
+    <member refid="classendstone_1_1SmokingRecipe_1aabaee723e596b6898dd11db0bf225682" kind="function"><name>isInstanceOf</name></member>
+  </compound>
   <compound refid="classendstone_1_1SocketAddress" kind="class"><name>endstone::SocketAddress</name>
     <member refid="classendstone_1_1SocketAddress_1a4fe90c360d5406ed2edd091f1f707b57" kind="variable"><name>hostname_</name></member>
     <member refid="classendstone_1_1SocketAddress_1af8cb55476a46c083d6656eb0b8f9b22c" kind="variable"><name>port_</name></member>
@@ -3398,9 +3431,17 @@
   </compound>
   <compound refid="identifier_8h" kind="file"><name>identifier.h</name>
   </compound>
+  <compound refid="blasting__recipe_8h" kind="file"><name>blasting_recipe.h</name>
+  </compound>
+  <compound refid="campfire__recipe_8h" kind="file"><name>campfire_recipe.h</name>
+  </compound>
+  <compound refid="cooking__recipe_8h" kind="file"><name>cooking_recipe.h</name>
+  </compound>
   <compound refid="crafting__recipe_8h" kind="file"><name>crafting_recipe.h</name>
   </compound>
   <compound refid="equipment__slot_8h" kind="file"><name>equipment_slot.h</name>
+  </compound>
+  <compound refid="furnace__recipe_8h" kind="file"><name>furnace_recipe.h</name>
   </compound>
   <compound refid="inventory_8h" kind="file"><name>inventory.h</name>
   </compound>
@@ -3429,6 +3470,8 @@
   <compound refid="shaped__recipe_8h" kind="file"><name>shaped_recipe.h</name>
   </compound>
   <compound refid="shapeless__recipe_8h" kind="file"><name>shapeless_recipe.h</name>
+  </compound>
+  <compound refid="smoking__recipe_8h" kind="file"><name>smoking_recipe.h</name>
   </compound>
   <compound refid="language_8h" kind="file"><name>language.h</name>
   </compound>

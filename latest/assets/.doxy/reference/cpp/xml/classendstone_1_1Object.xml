@@ -104,9 +104,13 @@
         <argsstring>() const =0</argsstring>
         <name>getClassInfo</name>
         <qualifiedname>endstone::Object::getClassInfo</qualifiedname>
+        <reimplementedby refid="classendstone_1_1BlastingRecipe_1ac3dcadfd1ccc0372aeb65967b321f4ac">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CampfireRecipe_1ac1d7ff58f3178e7b6bdd2b0f89c2c4d1">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1Command_1a7622c3235cba6d3cb45a7ead244cf540">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a23c17b8d7e94822a20b3be28409558e7">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CookingRecipe_1a6641e04390bee9d747fc4f6c884a4b75">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1CraftingRecipe_1acd0431803f5cd2181d0e7d063137fa01">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1FurnaceRecipe_1a87282b35ee524c6d743c672de5492c72">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1Level_1a3902dd50e178d0b34537a132f4a3c687">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1MapView_1af8de60f12ef1821e4354a5e8a8678a23">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1Permission_1a348d2b57302f02f80b82aaeb24f9ac12">getClassInfo</reimplementedby>
@@ -121,6 +125,7 @@
         <reimplementedby refid="classendstone_1_1Scoreboard_1ad39be038a52c72c6404d2b0ae24d709a">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1ShapedRecipe_1ac10b4b4b37558baec9cf117d7ca7d4fe">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1ShapelessRecipe_1a9fe57e809a8825d8e13a254494b9e7b7">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1SmokingRecipe_1acdc73a4a837b9cc174e6e9fb28a783d7">getClassInfo</reimplementedby>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -135,9 +140,13 @@
         <argsstring>(ClassInfo target) const =0</argsstring>
         <name>isInstanceOf</name>
         <qualifiedname>endstone::Object::isInstanceOf</qualifiedname>
+        <reimplementedby refid="classendstone_1_1BlastingRecipe_1a1b996ecc98fcd2beb6978c3455ca6470">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CampfireRecipe_1ae1b767dfc46080df12276c07bc1e74fe">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1Command_1ad30245ca66e3b8569ba3acc5994060e1">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1CommandSenderWrapper_1a7c322d82ca6b5adb59548c236557aac2">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1CookingRecipe_1a11ce2e29e7bead42fdc8079b83aa0e2d">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1CraftingRecipe_1a94ed3588eef1d94bb0af6d5f0791bd09">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1FurnaceRecipe_1a272e3910c049a2d2502745bdb9b9cdc9">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1Level_1a248f217d6c55d3ad427f28df3322f89e">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1MapView_1ae346703a043ec37429b3bdda5e474f83">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1Permission_1aa70e4adb667c50ccf854b38646f7a242">isInstanceOf</reimplementedby>
@@ -152,6 +161,7 @@
         <reimplementedby refid="classendstone_1_1Scoreboard_1a2a32d2d9b5f62950906d0994d6459685">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1ShapedRecipe_1a428fcdebc71b4433305ddb795918122b">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1ShapelessRecipe_1ad2e499dadea1857dd6da51118c95b52b">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1SmokingRecipe_1aabaee723e596b6898dd11db0bf225682">isInstanceOf</reimplementedby>
         <param>
           <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
           <declname>target</declname>
@@ -279,6 +289,12 @@
         <childnode refid="13" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="26">
+        <label>endstone::BlastingRecipe</label>
+        <link refid="classendstone_1_1BlastingRecipe"/>
+        <childnode refid="25" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="18">
         <label>endstone::BlockCommandSender</label>
         <link refid="classendstone_1_1BlockCommandSender"/>
@@ -289,6 +305,12 @@
         <label>endstone::BookMeta</label>
         <link refid="classendstone_1_1BookMeta"/>
         <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>endstone::CampfireRecipe</label>
+        <link refid="classendstone_1_1CampfireRecipe"/>
+        <childnode refid="25" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
@@ -316,6 +338,12 @@
         </childnode>
       </node>
       <node id="25">
+        <label>endstone::CookingRecipe</label>
+        <link refid="classendstone_1_1CookingRecipe"/>
+        <childnode refid="24" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="30">
         <label>endstone::CraftingRecipe</label>
         <link refid="classendstone_1_1CraftingRecipe"/>
         <childnode refid="24" relation="public-inheritance">
@@ -325,6 +353,12 @@
         <label>endstone::CrossbowMeta</label>
         <link refid="classendstone_1_1CrossbowMeta"/>
         <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>endstone::FurnaceRecipe</label>
+        <link refid="classendstone_1_1FurnaceRecipe"/>
+        <childnode refid="25" relation="public-inheritance">
         </childnode>
       </node>
       <node id="15">
@@ -411,45 +445,51 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="28">
+      <node id="33">
         <label>endstone::RecipeChoice</label>
         <link refid="classendstone_1_1RecipeChoice"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="29">
+      <node id="34">
         <label>endstone::RecipeChoice::ExactChoice</label>
         <link refid="classendstone_1_1RecipeChoice_1_1ExactChoice"/>
-        <childnode refid="28" relation="public-inheritance">
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="30">
+      <node id="35">
         <label>endstone::RecipeChoice::ItemTypeChoice</label>
         <link refid="classendstone_1_1RecipeChoice_1_1ItemTypeChoice"/>
-        <childnode refid="28" relation="public-inheritance">
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="31">
+      <node id="36">
         <label>endstone::RecipeChoice::PredicateChoice</label>
         <link refid="classendstone_1_1RecipeChoice_1_1PredicateChoice"/>
-        <childnode refid="28" relation="public-inheritance">
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="32">
+      <node id="37">
         <label>endstone::Scoreboard</label>
         <link refid="classendstone_1_1Scoreboard"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="26">
+      <node id="31">
         <label>endstone::ShapedRecipe</label>
         <link refid="classendstone_1_1ShapedRecipe"/>
-        <childnode refid="25" relation="public-inheritance">
+        <childnode refid="30" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="27">
+      <node id="32">
         <label>endstone::ShapelessRecipe</label>
         <link refid="classendstone_1_1ShapelessRecipe"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>endstone::SmokingRecipe</label>
+        <link refid="classendstone_1_1SmokingRecipe"/>
         <childnode refid="25" relation="public-inheritance">
         </childnode>
       </node>

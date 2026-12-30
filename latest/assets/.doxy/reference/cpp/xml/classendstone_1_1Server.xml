@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="461" column="37" bodyfile="include/endstone/server.h" bodystart="461" bodyend="-1"/>
+        <location file="include/endstone/server.h" line="464" column="37" bodyfile="include/endstone/server.h" bodystart="464" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1Server_1ac3e6fddabfcbb3075d2539b673d04ed2" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="466" column="37" bodyfile="include/endstone/server.h" bodystart="466" bodyend="-1"/>
+        <location file="include/endstone/server.h" line="469" column="37" bodyfile="include/endstone/server.h" bodystart="469" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1263,7 +1263,9 @@
         </briefdescription>
         <detaileddescription>
 <para>Get the <ref refid="classendstone_1_1Recipe" kindref="compound">Recipe</ref> for the given identifier.</para>
-<para><parameterlist kind="param"><parameteritem>
+<para><simplesect kind="note"><para>An identifier shared by several cooking stations gives the recipe of the first of furnace, blast furnace, smoker and campfire that has it.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>id</parametername>
 </parameternamelist>
@@ -1278,7 +1280,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="449" column="23"/>
+        <location file="include/endstone/server.h" line="452" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Server_1a22cfb82446edaff2a501f1e1f7139cf3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>std::vector&lt; <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Recipe" kindref="compound">Recipe</ref> &gt; &gt;</type>
@@ -1289,14 +1291,14 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Gets the list of shaped and shapeless crafting recipes.</para>
+<para>Gets the list of shaped, shapeless and cooking recipes.</para>
 <para><simplesect kind="return"><para>the recipes, empty before the level is loaded </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/server.h" line="456" column="26"/>
+        <location file="include/endstone/server.h" line="459" column="26"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1304,7 +1306,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/server.h" line="63" column="1" bodyfile="include/endstone/server.h" bodystart="63" bodyend="467"/>
+    <location file="include/endstone/server.h" line="63" column="1" bodyfile="include/endstone/server.h" bodystart="63" bodyend="470"/>
     <listofallmembers>
       <member refid="classendstone_1_1Server_1a1d8fde13aa0e148ca9adda669b3bfbc5" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>_getRegistry</name></member>
       <member refid="classendstone_1_1Server_1aad0acb0f58d11256a696ecdc04287331" prot="public" virt="pure-virtual"><scope>endstone::Server</scope><name>broadcast</name></member>

@@ -3,6 +3,7 @@
   <compounddef id="classendstone_1_1Recipe" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>endstone::Recipe</compoundname>
     <basecompoundref refid="classendstone_1_1Object" prot="public" virt="non-virtual">endstone::Object</basecompoundref>
+    <derivedcompoundref refid="classendstone_1_1CookingRecipe" prot="public" virt="non-virtual">endstone::CookingRecipe</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1CraftingRecipe" prot="public" virt="non-virtual">endstone::CraftingRecipe</derivedcompoundref>
     <includes refid="recipe_8h" local="no">endstone/inventory/recipe.h</includes>
     <sectiondef kind="public-func">
@@ -12,6 +13,7 @@
         <argsstring>() const =0</argsstring>
         <name>getResult</name>
         <qualifiedname>endstone::Recipe::getResult</qualifiedname>
+        <reimplementedby refid="classendstone_1_1CookingRecipe_1ac437eb109ad3d75467b6b011e19934ee">getResult</reimplementedby>
         <reimplementedby refid="classendstone_1_1CraftingRecipe_1af3f1ad7ae21f78a9e516386c144e5632">getResult</reimplementedby>
         <briefdescription>
 <para>Get the result of this recipe. </para>
@@ -34,6 +36,7 @@
         <reimplements refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4">getClassInfo</reimplements>
         <reimplementedby refid="classendstone_1_1ShapedRecipe_1ac10b4b4b37558baec9cf117d7ca7d4fe">getClassInfo</reimplementedby>
         <reimplementedby refid="classendstone_1_1ShapelessRecipe_1a9fe57e809a8825d8e13a254494b9e7b7">getClassInfo</reimplementedby>
+        <reimplementedby refid="classendstone_1_1SmokingRecipe_1acdc73a4a837b9cc174e6e9fb28a783d7">getClassInfo</reimplementedby>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -51,6 +54,7 @@
         <reimplements refid="classendstone_1_1Object_1a1f8951c4894c2b8288fd4ef500218771">isInstanceOf</reimplements>
         <reimplementedby refid="classendstone_1_1ShapedRecipe_1a428fcdebc71b4433305ddb795918122b">isInstanceOf</reimplementedby>
         <reimplementedby refid="classendstone_1_1ShapelessRecipe_1ad2e499dadea1857dd6da51118c95b52b">isInstanceOf</reimplementedby>
+        <reimplementedby refid="classendstone_1_1SmokingRecipe_1aabaee723e596b6898dd11db0bf225682">isInstanceOf</reimplementedby>
         <param>
           <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
           <declname>target</declname>
@@ -70,10 +74,34 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
+      <node id="5">
+        <label>endstone::BlastingRecipe</label>
+        <link refid="classendstone_1_1BlastingRecipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>endstone::CampfireRecipe</label>
+        <link refid="classendstone_1_1CampfireRecipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="4">
+        <label>endstone::CookingRecipe</label>
+        <link refid="classendstone_1_1CookingRecipe"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
         <label>endstone::CraftingRecipe</label>
         <link refid="classendstone_1_1CraftingRecipe"/>
         <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>endstone::FurnaceRecipe</label>
+        <link refid="classendstone_1_1FurnaceRecipe"/>
+        <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="2">
@@ -88,15 +116,21 @@
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="5">
+      <node id="10">
         <label>endstone::ShapedRecipe</label>
         <link refid="classendstone_1_1ShapedRecipe"/>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="9" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
+      <node id="11">
         <label>endstone::ShapelessRecipe</label>
         <link refid="classendstone_1_1ShapelessRecipe"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>endstone::SmokingRecipe</label>
+        <link refid="classendstone_1_1SmokingRecipe"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>

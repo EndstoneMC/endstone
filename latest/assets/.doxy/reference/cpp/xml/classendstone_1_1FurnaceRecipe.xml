@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1FurnaceRecipe" kind="class" language="C++" prot="public">
+    <compoundname>endstone::FurnaceRecipe</compoundname>
+    <basecompoundref refid="classendstone_1_1CookingRecipe" prot="public" virt="non-virtual">endstone::CookingRecipe</basecompoundref>
+    <includes refid="furnace__recipe_8h" local="no">endstone/inventory/furnace_recipe.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1FurnaceRecipe_1a3eca4f734db9d9a004651d309de951d0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::FurnaceRecipe::FurnaceRecipe</definition>
+        <argsstring>(RecipeId id, ItemStack result, NotNull&lt; RecipeChoice &gt; input)</argsstring>
+        <name>FurnaceRecipe</name>
+        <qualifiedname>endstone::FurnaceRecipe::FurnaceRecipe</qualifiedname>
+        <param>
+          <type>RecipeId</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref></type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1RecipeChoice" kindref="compound">RecipeChoice</ref> &gt;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a furnace recipe to cook the specified <ref refid="classendstone_1_1ItemStack" kindref="compound">ItemStack</ref>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the unique recipe identifier </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The item you want the recipe to create. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input choice. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the result is an empty item (air) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/furnace_recipe.h" line="35" column="5" bodyfile="include/endstone/inventory/furnace_recipe.h" bodystart="35" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1FurnaceRecipe_1a87282b35ee524c6d743c672de5492c72" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+        <definition>ClassInfo endstone::FurnaceRecipe::getClassInfo</definition>
+        <argsstring>() const override</argsstring>
+        <name>getClassInfo</name>
+        <qualifiedname>endstone::FurnaceRecipe::getClassInfo</qualifiedname>
+        <reimplements refid="classendstone_1_1CookingRecipe_1a6641e04390bee9d747fc4f6c884a4b75">getClassInfo</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/furnace_recipe.h" line="40" column="16" bodyfile="include/endstone/inventory/furnace_recipe.h" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1FurnaceRecipe_1a272e3910c049a2d2502745bdb9b9cdc9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::FurnaceRecipe::isInstanceOf</definition>
+        <argsstring>(ClassInfo target) const override</argsstring>
+        <name>isInstanceOf</name>
+        <qualifiedname>endstone::FurnaceRecipe::isInstanceOf</qualifiedname>
+        <reimplements refid="classendstone_1_1CookingRecipe_1a11ce2e29e7bead42fdc8079b83aa0e2d">isInstanceOf</reimplements>
+        <param>
+          <type><ref refid="classendstone_1_1ClassInfo" kindref="compound">ClassInfo</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/inventory/furnace_recipe.h" line="41" column="11" bodyfile="include/endstone/inventory/furnace_recipe.h" bodystart="41" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents a furnace recipe. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>endstone::CookingRecipe</label>
+        <link refid="classendstone_1_1CookingRecipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::FurnaceRecipe</label>
+        <link refid="classendstone_1_1FurnaceRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>endstone::CookingRecipe</label>
+        <link refid="classendstone_1_1CookingRecipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::FurnaceRecipe</label>
+        <link refid="classendstone_1_1FurnaceRecipe"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Object</label>
+        <link refid="classendstone_1_1Object"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>endstone::Recipe</label>
+        <link refid="classendstone_1_1Recipe"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::enable_shared_from_this&lt; Object &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/inventory/furnace_recipe.h" line="25" column="1" bodyfile="include/endstone/inventory/furnace_recipe.h" bodystart="25" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>as</name></member>
+      <member refid="classendstone_1_1CookingRecipe_1a7302e8cc7d87b1c96680ee752bc5f510" prot="protected" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>CookingRecipe</name></member>
+      <member refid="classendstone_1_1FurnaceRecipe_1a3eca4f734db9d9a004651d309de951d0" prot="public" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>FurnaceRecipe</name></member>
+      <member refid="classendstone_1_1FurnaceRecipe_1a87282b35ee524c6d743c672de5492c72" prot="public" virt="virtual"><scope>endstone::FurnaceRecipe</scope><name>getClassInfo</name></member>
+      <member refid="classendstone_1_1CookingRecipe_1a0be9cec5cfabb4fe5b0763fbaec52ca5" prot="public" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>getId</name></member>
+      <member refid="classendstone_1_1CookingRecipe_1ae62d415f645c0d5446fa59cb4d3d34dd" prot="public" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>getInputChoice</name></member>
+      <member refid="classendstone_1_1CookingRecipe_1ac437eb109ad3d75467b6b011e19934ee" prot="public" virt="virtual"><scope>endstone::FurnaceRecipe</scope><name>getResult</name></member>
+      <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::FurnaceRecipe</scope><name>is</name></member>
+      <member refid="classendstone_1_1FurnaceRecipe_1a272e3910c049a2d2502745bdb9b9cdc9" prot="public" virt="virtual"><scope>endstone::FurnaceRecipe</scope><name>isInstanceOf</name></member>
+      <member refid="classendstone_1_1Object_1adfddc886af4b1d0e09ddac7d0391b4d2" prot="public" virt="virtual"><scope>endstone::FurnaceRecipe</scope><name>~Object</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

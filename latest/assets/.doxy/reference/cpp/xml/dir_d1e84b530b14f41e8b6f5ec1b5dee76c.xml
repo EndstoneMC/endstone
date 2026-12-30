@@ -3,8 +3,12 @@
   <compounddef id="dir_d1e84b530b14f41e8b6f5ec1b5dee76c" kind="dir">
     <compoundname>include/endstone/inventory</compoundname>
     <innerdir refid="dir_2d728641c8c30e7cdff7ab60efc98406">include/endstone/inventory/meta</innerdir>
+    <innerfile refid="blasting__recipe_8h">blasting_recipe.h</innerfile>
+    <innerfile refid="campfire__recipe_8h">campfire_recipe.h</innerfile>
+    <innerfile refid="cooking__recipe_8h">cooking_recipe.h</innerfile>
     <innerfile refid="crafting__recipe_8h">crafting_recipe.h</innerfile>
     <innerfile refid="equipment__slot_8h">equipment_slot.h</innerfile>
+    <innerfile refid="furnace__recipe_8h">furnace_recipe.h</innerfile>
     <innerfile refid="inventory_8h">inventory.h</innerfile>
     <innerfile refid="item__factory_8h">item_factory.h</innerfile>
     <innerfile refid="item__stack_8h">item_stack.h</innerfile>
@@ -14,6 +18,7 @@
     <innerfile refid="recipe__choice_8h">recipe_choice.h</innerfile>
     <innerfile refid="shaped__recipe_8h">shaped_recipe.h</innerfile>
     <innerfile refid="shapeless__recipe_8h">shapeless_recipe.h</innerfile>
+    <innerfile refid="smoking__recipe_8h">smoking_recipe.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
