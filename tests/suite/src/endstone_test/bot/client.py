@@ -43,6 +43,7 @@ class Client:
         self.entities = set()
         self.players = set()
         self.actor_identifiers = None
+        self.available_commands = None
         self.disconnect_packet = None
         self.error = None
         self._connection = Connection(host, port)
@@ -300,6 +301,9 @@ class Client:
 
     async def _on_AvailableActorIdentifiersPacket(self, packet):
         self.actor_identifiers = packet.identifier_list
+
+    async def _on_AvailableCommandsPacket(self, packet):
+        self.available_commands = packet
 
     async def _on_TextPacket(self, packet):
         self.texts.append(packet)

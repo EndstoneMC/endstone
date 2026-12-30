@@ -108,6 +108,19 @@ rip_relative = true
 rip_offset = 13
 
 [[signatures]]
+name = "MobEffect::mMobEffects"
+relative = false
+extra = 0
+# 1. find bytes "48 83 F8 26 77" = `cmp rax, 26h; ja` (26h = NUM_EFFECTS-1) followed by
+#    "48 8D 0D ? ? ? ? 48 8B 04 C1 48 85 C0 74 ? 0F B6 80 D8 00 00 00", an inlined MobEffect::getById reading
+#    effect_visible_; all 10 matches in 1.26.71 load the same address, the array base
+# 2. identity: the 1.26.70 .symtab symbol `_ZN9MobEffect11mMobEffectsE` is at 0xffa7f00
+# rip-relative load in MeleeAttackBaseGoal::_attemptAttackTarget
+pattern = "48 83 F8 26 77 ? 48 8D 0D ? ? ? ? 48 8B 04 C1 48 85 C0 74 ? 0F B6 80 D8 00 00 00"
+rip_relative = true
+rip_offset = 9
+
+[[signatures]]
 name = "LevelChunkConstants::RANDVALUE"
 relative = false
 extra = 0
@@ -258,6 +271,16 @@ extra = 0
 pattern = "E8 ? ? ? ? 48 8B BB ? ? ? ? ? ? ? FF 90 ? ? ? ? 84 C0 0F 85 ? ? ? ? 48 8B 93"
 rip_relative = true
 rip_offset = 1
+
+[[signatures]]
+name = "_ZN5Actor9addEffectERK17MobEffectInstance"
+relative = false
+extra = 0
+# 1. find the function holding both "FF 90 40 03 00 00" = `call [rax+340h]` (canBeAffected) and
+#    "81 E6 50 B5 A1 E6" = `and esi, 0E6A1B550h` (the MobEffectsComponent hash); one function has both in 1.26.71
+# 2. identity: the 1.26.70 .symtab symbol `_ZN5Actor9addEffectERK17MobEffectInstance` is at 0xb72f740
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 F6 48 89 FB 8B 36"
 
 [[signatures]]
 name = "_ZN12ActorFactory18createSpawnedActorERK25ActorDefinitionIdentifierP5ActorRK4Vec3RK4Vec2"

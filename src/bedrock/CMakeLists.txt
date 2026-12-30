@@ -95,6 +95,7 @@ add_library(bedrock STATIC
         world/attribute/attribute_instance.cpp
         world/attribute/attribute_map.cpp
         world/attribute/mutable_attribute_with_context.cpp
+        world/effect/mob_effect.cpp
         world/inventory/network/item_stack_net_id_variant.cpp
         world/inventory/transaction/inventory_source.cpp
         world/item/item.cpp

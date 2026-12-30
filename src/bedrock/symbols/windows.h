@@ -11,13 +11,15 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 91> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
     {"EnchantmentRegistry::instanceMutable::me", 234870376},
     {"LevelChunkConstants::RANDVALUE", 234187360},
+    {"MobEffect::mMobEffects", 234874504},
     // Actor
+    {"?addEffect@Actor@@QEAAXAEBVMobEffectInstance@@@Z", 24846480},
     {"?remove@Actor@@UEAAXXZ", 24669600},
     {"?teleportTo@Actor@@UEAAXAEBVVec3@@_NHH1@Z", 24715888},
     // ActorFactory

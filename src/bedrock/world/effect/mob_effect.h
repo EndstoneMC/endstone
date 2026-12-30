@@ -15,9 +15,16 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
+#include <string>
 
+#include "bedrock/core/math/color.h"
+#include "bedrock/core/string/string_hash.h"
 #include "bedrock/world/effect/effect_duration.h"
+
+class Actor;
+class BaseAttributeMap;
 
 class MobEffect {
 public:
@@ -35,4 +42,30 @@ public:
         bool had_effect_last_tick;
         bool had_applied;
     };
+
+    virtual ~MobEffect() = default;
+    virtual void applyEffects(Actor &, EffectDuration, int) const = 0;
+    virtual void removeEffects(BaseAttributeMap &) const = 0;
+
+    static MobEffect *getById(std::uint32_t id);
+    static const MobEffect *getByName(const std::string &name);
+
+    [[nodiscard]] std::uint32_t getId() const { return id_; }
+    [[nodiscard]] const std::string &getResourceName() const { return resource_name_; }
+    [[nodiscard]] bool isVisible() const { return effect_visible_; }
+
+private:
+    std::uint32_t id_;
+    bool is_harmful_;
+    Color color_;
+    HashedString particle_effect_id_;
+    HashedString particle_effect_ambient_id_;
+    std::string description_id_;
+    int icon_;
+    float duration_modifier_;
+    bool is_disabled_;
+    std::string resource_name_;
+    std::string icon_name_;
+    bool effect_visible_;
+    // ...
 };

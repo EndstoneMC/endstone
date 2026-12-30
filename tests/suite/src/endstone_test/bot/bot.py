@@ -120,6 +120,10 @@ class Bot:
         return self._client.actor_identifiers
 
     @property
+    def available_commands(self):
+        return self._client.available_commands
+
+    @property
     def kicked(self):
         return self._client.disconnect_packet
 

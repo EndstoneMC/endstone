@@ -28,10 +28,12 @@
 #include "bedrock/entity/components/dimension_type_component.h"
 #include "bedrock/entity/components/fall_distance_component.h"
 #include "bedrock/entity/components/is_dead_flag_component.h"
+#include "bedrock/entity/components/mob_effects_component.h"
 #include "bedrock/entity/components/passenger_component.h"
 #include "bedrock/entity/components/player_component.h"
 #include "bedrock/entity/components/portal_cooldown_duration_component.h"
 #include "bedrock/entity/components/runtime_id_component.h"
+#include "bedrock/entity/components/should_be_simulated_component.h"
 #include "bedrock/entity/components/should_update_bounding_box_request_component.h"
 #include "bedrock/entity/components/tags_component.h"
 #include "bedrock/entity/systems/tag_system.h"
@@ -467,6 +469,48 @@ MutableAttributeWithContext Actor::getMutableAttribute(const HashedString &name)
 {
     auto component = getPersistentComponent<AttributesComponent>();
     return component->attributes.getMutableInstanceWithContext(name);
+}
+
+void Actor::addEffect(const MobEffectInstance &effect)
+{
+    BEDROCK_CALL(&Actor::addEffect, this, effect);
+}
+
+void Actor::removeEffect(int effect_id)
+{
+    auto &effects = getPersistentComponent<MobEffectsComponent>()->mob_effects;
+    if (effect_id >= static_cast<int>(effects.size()) || effects[effect_id].getId() == MobEffectInstance::NO_EFFECT) {
+        return;
+    }
+    onEffectRemoved(effects[effect_id]);
+    if (hasComponent<ShouldBeSimulatedComponent>()) {
+        effects[effect_id].removeEffects(getPersistentComponent<AttributesComponent>()->attributes);
+    }
+    effects[effect_id] = MobEffectInstance();
+}
+
+void Actor::removeAllEffects()
+{
+    const auto data_id = static_cast<SynchedActorData::ID>(ActorDataIDs::VISIBLE_MOB_EFFECTS);
+    entity_data.set(data_id, SynchedActorData::TypeInt64{0});
+    for (std::uint32_t id = 0; id < MobEffect::NUM_EFFECTS; ++id) {
+        removeEffect(static_cast<int>(id));
+    }
+    entity_data.set(data_id, SynchedActorData::TypeInt64{0});
+}
+
+const std::vector<MobEffectInstance> &Actor::getAllEffects() const
+{
+    return getPersistentComponent<MobEffectsComponent>()->mob_effects;
+}
+
+const MobEffectInstance *Actor::getEffect(std::uint32_t effect_id) const
+{
+    const auto &effects = getAllEffects();
+    if (effect_id < effects.size() && effects[effect_id].getId() != MobEffectInstance::NO_EFFECT) {
+        return &effects[effect_id];
+    }
+    return nullptr;
 }
 
 float Actor::getFallDistance() const

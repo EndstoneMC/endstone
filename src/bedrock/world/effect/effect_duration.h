@@ -18,6 +18,8 @@ struct EffectDuration {
     EffectDuration() = default;
     explicit EffectDuration(const int value) : value_(value) {};
 
+    [[nodiscard]] int getValue() const { return value_; }
+
 private:
     int value_{INFINITE_DURATION_VALUE};
     static constexpr int INFINITE_DURATION_VALUE = -1;

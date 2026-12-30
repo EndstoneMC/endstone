@@ -335,6 +335,11 @@ public:
     void setScoreTag(const std::string &);
     [[nodiscard]] const AttributeInstance *getAttribute(const HashedString &name) const;      // Endstone
     [[nodiscard]] MutableAttributeWithContext getMutableAttribute(const HashedString &name);  // Endstone
+    void addEffect(const MobEffectInstance &effect);
+    void removeEffect(int effect_id);
+    void removeAllEffects();
+    [[nodiscard]] const std::vector<MobEffectInstance> &getAllEffects() const;
+    [[nodiscard]] const MobEffectInstance *getEffect(std::uint32_t effect_id) const;
     [[nodiscard]] float getFallDistance() const;
     void setFallDistance(float);
     [[nodiscard]] bool isDead() const;

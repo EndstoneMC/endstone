@@ -11,15 +11,17 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 91> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
+    {"MobEffect::mMobEffects", 268246208},
     {"_Z16createWorkerPoolNSt3__117basic_string_viewIcNS_11char_traitsIcEEEEN4Core7Profile15ThreadFrameTypeERK19WorkerConfigurationRNS_10shared_ptrIN7Bedrock25WorkerPoolHandleInterfaceEEE", 229801328},
     {"_Z7getI18nv", 141978752},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 192107280},
     {"_ZN5Actor6removeEv", 192061856},
+    {"_ZN5Actor9addEffectERK17MobEffectInstance", 192250608},
     // ActorFactory
     {"_ZN12ActorFactory18createSpawnedActorERK25ActorDefinitionIdentifierP5ActorRK4Vec3RK4Vec2", 183011024},
     // BedrockLog::LogDetails

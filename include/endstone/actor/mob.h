@@ -14,7 +14,11 @@
 
 #pragma once
 
+#include <optional>
+#include <vector>
+
 #include "endstone/actor/actor.h"
+#include "endstone/potion/effect.h"
 
 namespace endstone {
 /**
@@ -66,5 +70,61 @@ public:
      * @param health amount of health to set the maximum to
      */
     virtual void setMaxHealth(int health) const = 0;
+
+    /**
+     * Adds the given Effect to this mob.
+     *
+     * @param effect Effect to be added
+     * @return Whether the effect could be added
+     * @throws std::runtime_error if called from a thread other than the server thread
+     */
+    virtual bool addEffect(const Effect &effect) = 0;
+
+    /**
+     * Attempts to add all of the given Effects to this mob.
+     *
+     * @param effects The effects to add
+     * @return Whether all of the effects could be added
+     * @throws std::runtime_error if called from a thread other than the server thread
+     * @see addEffect()
+     */
+    virtual bool addEffects(const std::vector<Effect> &effects) = 0;
+
+    /**
+     * Removes any effects of the given type that are present on this mob.
+     *
+     * @param type The effect type to remove
+     */
+    virtual void removeEffect(EffectId type) = 0;
+
+    /**
+     * Removes all effects that are currently active on this mob.
+     *
+     * @return Whether any effect was removed
+     */
+    virtual bool clearActiveEffects() = 0;
+
+    /**
+     * Checks whether this mob has an effect of the given type.
+     *
+     * @param type The effect type to check
+     * @return Whether the mob has the given effect active
+     */
+    [[nodiscard]] virtual bool hasEffect(EffectId type) const = 0;
+
+    /**
+     * Returns the active Effect of the specified type.
+     *
+     * @param type The effect type to check
+     * @return The active effect, or `std::nullopt` if not present
+     */
+    [[nodiscard]] virtual std::optional<Effect> getEffect(EffectId type) const = 0;
+
+    /**
+     * Returns all currently active Effects on this mob.
+     *
+     * @return A vector of Effects
+     */
+    [[nodiscard]] virtual std::vector<Effect> getActiveEffects() const = 0;
 };
 }  // namespace endstone

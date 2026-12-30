@@ -8,6 +8,7 @@ from endstone.actor import ActorType
 from endstone.block import BlockType
 from endstone.enchantments import Enchantment
 from endstone.inventory import ItemStack, ItemType
+from endstone.potion import EffectType
 
 
 @pytest.mark.parametrize(
@@ -142,3 +143,21 @@ def test_registry_lists_every_actor_type(server, bot):
     sent = {entry["id"].value for entry in bot.actor_identifiers["idlist"]}
     listed = {str(actor_type.id) for actor_type in server.get_registry(ActorType)}
     assert sent == listed
+
+
+async def test_effect_type_has_a_constant_for_every_effect(env, server, bot):
+    player = server.get_player(bot.name)
+    player.is_op = True
+    try:
+        await env.until(
+            lambda: (
+                bot.available_commands is not None
+                and any(enum.name == "Effect" for enum in bot.available_commands.enums)
+            )
+        )
+        commands = bot.available_commands
+    finally:
+        player.is_op = False
+    effects = next(enum for enum in commands.enums if enum.name == "Effect")
+    sent = {f"minecraft:{commands.enum_values[index]}" for index in effects.values}
+    assert sent == {str(getattr(EffectType, attr)) for attr in dir(EffectType) if attr.isupper()}

@@ -38,9 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `BlockFace::Self` and `BlockFace.SELF`, the face with no offset that stands for the block itself.
 - Added the `ActorType` registry, so a plugin can look an actor type up by its id, such as `ActorType.CUSHION`, and list every actor type the server has.
 - Added `ActorEvent::getActorType()`, with `ActorEvent.actor_type` and `MobEvent.actor_type` in Python, the type of the actor involved in the event.
+- Added `Mob::addEffect` and the `Effect` type, with `Mob.add_effect` and the other effect methods in Python, so a plugin can add, remove and query the status effects of a mob.
 
 ### Changed
 
+- **BREAKING**: `EffectType` moved from `endstone.effect` to `endstone.potion`, and its C++ header from `endstone/effect/` to `endstone/potion/`.
 - **BREAKING**: Replaced `asPlayer()`, `asMob()`, `asConsole()`, `asPluginCommand()`, `ItemMeta::getType()` and the other `asXxx()` casts with `as<T>()` and `is<T>()`; in Python, use `isinstance()` as before.
 - **BREAKING**: The C++ API passes and returns objects as `NotNull` and `Nullable` handles instead of raw pointers and references.
 - **BREAKING**: `Permission.children` is a live mapping instead of a `dict` copy, so editing it and calling `recalculate_permissibles()` takes effect; wrap it in `dict()` where a real `dict` is needed.

@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "bedrock/bedrock.h"
@@ -22,10 +24,39 @@
 
 class MobEffectInstance {
 public:
-    static constexpr unsigned int NO_EFFECT = 0xFFFFFFFF;  // Endstone: constexpr, BDS has a data symbol
+    static constexpr unsigned int NO_EFFECT = 0;  // Endstone: constexpr, BDS has a data symbol
 
-    MobEffectInstance();
+    MobEffectInstance()
+        : id_(NO_EFFECT), duration_(EffectDuration{0}), amplifier_(0), display_on_screen_texture_animation_(false),
+          is_counter_paused_this_tick_(false), ambient_(false), effect_visible_(false), is_leveled_(false),
+          factor_calculation_data_{0, 0.0F, 1.0F}
+    {
+    }
+
+    MobEffectInstance(std::uint32_t id, EffectDuration duration, int amplifier, bool ambient, bool effect_visible,
+                      bool display_on_screen_texture_animation)
+        : id_(id), duration_(duration), amplifier_(amplifier),
+          display_on_screen_texture_animation_(display_on_screen_texture_animation),
+          is_counter_paused_this_tick_(false), ambient_(ambient), effect_visible_(effect_visible), is_leveled_(false),
+          factor_calculation_data_{0, 0.0F, 1.0F}
+    {
+        if (const auto *effect = MobEffect::getById(id); effect) {
+            effect_visible_ = effect->isVisible() && effect_visible;
+        }
+    }
+
     [[nodiscard]] unsigned int getId() const { return id_; }
+    [[nodiscard]] EffectDuration getDuration() const { return duration_; }
+    [[nodiscard]] int getAmplifier() const { return amplifier_; }
+    [[nodiscard]] bool isAmbient() const { return ambient_; }
+    [[nodiscard]] bool isEffectVisible() const { return effect_visible_; }
+
+    void removeEffects(BaseAttributeMap &attribute_map) const
+    {
+        if (const auto *effect = MobEffect::getById(id_); effect) {
+            effect->removeEffects(attribute_map);
+        }
+    }
 
 private:
     unsigned int id_;

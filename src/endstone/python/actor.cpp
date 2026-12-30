@@ -228,7 +228,39 @@ void init_actor(py::module_ &m, py::class_<Actor, CommandSender, py::smart_holde
         .def_property("health", &Mob::getHealth, &Mob::setHealth,
                       "Gets or sets the entity's health from 0 to its max possible value, where 0 is dead.")
         .def_property("max_health", &Mob::getMaxHealth, &Mob::setMaxHealth,
-                      "Gets or sets the maximum health this entity has.");
+                      "Gets or sets the maximum health this entity has.")
+        .def("add_effect", &Mob::addEffect, py::arg("effect"), R"doc(
+    Adds the given effect to this mob.
+
+    Args:
+        effect: Effect to be added.
+
+    Returns:
+        Whether the effect could be added.
+
+    Raises:
+        RuntimeError: If called from a thread other than the server thread.
+)doc")
+        .def("add_effects", &Mob::addEffects, py::arg("effects"), R"doc(
+    Attempts to add all of the given effects to this mob.
+
+    Args:
+        effects: The effects to add.
+
+    Returns:
+        Whether all of the effects could be added.
+
+    Raises:
+        RuntimeError: If called from a thread other than the server thread.
+)doc")
+        .def("remove_effect", &Mob::removeEffect, py::arg("type"),
+             "Removes any effects of the given type that are present on this mob.")
+        .def("clear_active_effects", &Mob::clearActiveEffects,
+             "Removes all effects that are currently active on this mob, and returns whether any was removed.")
+        .def("has_effect", &Mob::hasEffect, py::arg("type"), "Checks whether this mob has an effect of the given type.")
+        .def("get_effect", &Mob::getEffect, py::arg("type"),
+             "Returns the active effect of the specified type, or `None` if not present.")
+        .def_property_readonly("active_effects", &Mob::getActiveEffects, "All currently active effects on this mob.");
 
     py::class_<Item, Actor, py::smart_holder>(m, "Item", "Represents a base actor in the level.")
         .def_property("item_stack", &Item::getItemStack, &Item::setItemStack,

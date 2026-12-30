@@ -8,6 +8,7 @@ from endstone import Identifier
 from endstone.command import CommandSender
 from endstone.inventory import ItemStack
 from endstone.level import Dimension, Level, Location
+from endstone.potion import Effect, EffectType
 from endstone.util import Vector
 
 __all__ = [
@@ -154,6 +155,53 @@ class Mob(Actor):
 
     @max_health.setter
     def max_health(self, arg1: int) -> None: ...
+    def add_effect(self, effect: Effect) -> bool:
+        """
+        Adds the given effect to this mob.
+
+        Args:
+            effect: Effect to be added.
+
+        Returns:
+            Whether the effect could be added.
+
+        Raises:
+            RuntimeError: If called from a thread other than the server thread.
+        """
+
+    def add_effects(self, effects: list[Effect]) -> bool:
+        """
+        Attempts to add all of the given effects to this mob.
+
+        Args:
+            effects: The effects to add.
+
+        Returns:
+            Whether all of the effects could be added.
+
+        Raises:
+            RuntimeError: If called from a thread other than the server thread.
+        """
+
+    def remove_effect(self, type: Identifier[EffectType] | str) -> None:
+        """Removes any effects of the given type that are present on this mob."""
+
+    def clear_active_effects(self) -> bool:
+        """
+        Removes all effects that are currently active on this mob, and returns whether any was removed.
+        """
+
+    def has_effect(self, type: Identifier[EffectType] | str) -> bool:
+        """Checks whether this mob has an effect of the given type."""
+
+    def get_effect(self, type: Identifier[EffectType] | str) -> Effect | None:
+        """
+        Returns the active effect of the specified type, or `None` if not present.
+        """
+
+    @property
+    def active_effects(self) -> list[Effect]:
+        """All currently active effects on this mob."""
 
 class ActorType:
     """Represents an actor type."""

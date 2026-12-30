@@ -153,6 +153,16 @@ extra = 0
 pattern = "41 57 41 56 41 54 56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 94 24 ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 84 24 ? ? ? ? 0F 29 BC 24 ? ? ? ? 0F 29 74 24 ? 48 89 D7 48 89 CE 45 84 C0"
 
 [[signatures]]
+name = "?addEffect@Actor@@QEAAXAEBVMobEffectInstance@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "83 F8 27 0F 93 C2" = `cmp eax, 27h; setae dl` (one match in the whole exe in 1.26.71);
+#    the function holding it is Actor::addEffect
+# 2. identity: the 1.26.70 PDB public `?addEffect@Actor@@QEAAXAEBVMobEffectInstance@@@Z` is at RVA 0x178d0a0
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC C8 02 00 00 48 8D AC 24 ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 48 89 D7 48 89 CE"
+
+[[signatures]]
 name = "?createSpawnedActor@ActorFactory@@QEAA?AV?$OwnerPtr@VEntityContext@@@@AEBUActorDefinitionIdentifier@@PEAVActor@@AEBVVec3@@AEBVVec2@@@Z"
 relative = false
 extra = 0
@@ -183,6 +193,24 @@ extra = 0
 #    `?tickImpl@LevelChunk@@AEAAXAEAVBlockSource@@AEBUTick@@V?$function@$$A6AXXZ@std@@@Z` is at RVA 0x1258840
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 95 ? ? ? ? 44 0F 29 8D ? ? ? ? 44 0F 29 85 ? ? ? ? 66 0F 7F BD 10 02 00 00"
+
+[[signatures]]
+name = "MobEffect::mMobEffects"
+relative = false
+extra = 0
+# 1. find bytes "83 F8 27 0F 93 C2" = `cmp eax, 27h; setae dl` (one match in the whole exe in 1.26.71;
+#    27h = NUM_EFFECTS = 39), the id bounds check Actor::addEffect makes before reading the registry
+# 2. the `lea r8, [rip+mMobEffects]; mov rbx, [r8+rdx*8]; test rbx, rbx` right below it reads the array of
+#    std::unique_ptr<MobEffect>; that rip-relative lea is mMobEffects
+# 3. a bump that grows the table changes the bound bytes 83 F8 27 and fails this pattern
+# 4. never anchor on the initializer stores: the neighbouring MobEffect statics are written the same way
+# 5. identity: the 1.26.70 PDB data public
+#    `?mMobEffects@MobEffect@@0V?$DenseEnumMap@W4MobEffectIds@@V?$unique_ptr@VMobEffect@@U?$default_delete@VMobEffect@@@std@@@std@@$0CH@@Bedrock@@A`
+#    is at RVA 0xdfd4688; the key is a plain `Class::member` data key, not a mangled name
+# rip-relative load in Actor::addEffect
+pattern = "83 F8 27 0F 93 C2 42 0A 94 31 A1 00 00 00 0F 85 ? ? ? ? 89 C2 4C 8D 05 ? ? ? ? 49 8B 1C D0 48 85 DB"
+rip_relative = true
+rip_offset = 25
 
 [[signatures]]
 name = "LevelChunkConstants::RANDVALUE"
