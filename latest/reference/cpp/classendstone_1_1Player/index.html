@@ -3784,6 +3784,26 @@ For latest updates join the chat on
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-addeffect"><strong>addEffect</strong></a> (const <a href="../classendstone_1_1Effect/"><strong>Effect</strong></a> &amp; effect) = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-addeffects"><strong>addEffects</strong></a> (const std::vector&lt; <a href="../classendstone_1_1Effect/"><strong>Effect</strong></a> &gt; &amp; effects) = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-clearactiveeffects"><strong>clearActiveEffects</strong></a> () = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::vector&lt; <a href="../classendstone_1_1Effect/"><strong>Effect</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-getactiveeffects"><strong>getActiveEffects</strong></a> () const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::optional&lt; <a href="../classendstone_1_1Effect/"><strong>Effect</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-geteffect"><strong>getEffect</strong></a> (EffectId type) const = 0<br></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual int</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-gethealth"><strong>getHealth</strong></a> () const = 0<br><em>Gets the entity's health from 0 to its max possible value, where 0 is dead.</em></td>
 </tr>
@@ -3793,11 +3813,19 @@ For latest updates join the chat on
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-haseffect"><strong>hasEffect</strong></a> (EffectId type) const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-isgliding"><strong>isGliding</strong></a> () const = 0<br><em>Checks to see if an actor is gliding, such as using an Elytra.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-isswimming"><strong>isSwimming</strong></a> () const = 0<br><em>Checks to see if an actor is swimming.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="../classendstone_1_1Mob/#function-removeeffect"><strong>removeEffect</strong></a> (EffectId type) = 0<br></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>

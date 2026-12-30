@@ -24,7 +24,11 @@
 
 #pragma once
 
+#include <optional>
+#include <vector>
+
 #include "endstone/actor/actor.h"
+#include "endstone/potion/effect.h"
 
 namespace endstone {
 class Mob : public Actor {
@@ -40,6 +44,20 @@ public:
     [[nodiscard]] virtual int getMaxHealth() const = 0;
 
     virtual void setMaxHealth(int health) const = 0;
+
+    virtual bool addEffect(const Effect &effect) = 0;
+
+    virtual bool addEffects(const std::vector<Effect> &effects) = 0;
+
+    virtual void removeEffect(EffectId type) = 0;
+
+    virtual bool clearActiveEffects() = 0;
+
+    [[nodiscard]] virtual bool hasEffect(EffectId type) const = 0;
+
+    [[nodiscard]] virtual std::optional<Effect> getEffect(EffectId type) const = 0;
+
+    [[nodiscard]] virtual std::vector<Effect> getActiveEffects() const = 0;
 };
 }  // namespace endstone
 ```

@@ -22,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/mob.h" line="29" column="19"/>
+        <location file="include/endstone/actor/mob.h" line="33" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Mob_1aee57346e9cf1c008fb704e8a701112b6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -40,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/mob.h" line="36" column="19"/>
+        <location file="include/endstone/actor/mob.h" line="40" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Mob_1a082c0e3f266fc07386b6892b8af08b5f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/mob.h" line="43" column="18"/>
+        <location file="include/endstone/actor/mob.h" line="47" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Mob_1addd7c205b763c7a9a6b1bf8ec1c811fd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/mob.h" line="50" column="18"/>
+        <location file="include/endstone/actor/mob.h" line="54" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Mob_1a4efbe682a6adc265c113e1ef77b752fb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -105,7 +105,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/mob.h" line="57" column="18"/>
+        <location file="include/endstone/actor/mob.h" line="61" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classendstone_1_1Mob_1ae54b4e6eb8b5509bec9c330dfc5b46be" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -137,7 +137,216 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/actor/mob.h" line="68" column="18"/>
+        <location file="include/endstone/actor/mob.h" line="72" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1a5f85adbceeb1a9083b2d8963c24e6a18" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::Mob::addEffect</definition>
+        <argsstring>(const Effect &amp;effect)=0</argsstring>
+        <name>addEffect</name>
+        <qualifiedname>endstone::Mob::addEffect</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> &amp;</type>
+          <declname>effect</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds the given <ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> to this mob.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>effect</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> to be added </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether the effect could be added </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if called from a thread other than the server thread </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="81" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1a3383c2d668d8fe5763bffd653d00586a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::Mob::addEffects</definition>
+        <argsstring>(const std::vector&lt; Effect &gt; &amp;effects)=0</argsstring>
+        <name>addEffects</name>
+        <qualifiedname>endstone::Mob::addEffects</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> &gt; &amp;</type>
+          <declname>effects</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Attempts to add all of the given Effects to this mob.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>effects</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The effects to add </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether all of the effects could be added </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if called from a thread other than the server thread </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="see"><para><ref refid="classendstone_1_1Mob_1a5f85adbceeb1a9083b2d8963c24e6a18" kindref="member">addEffect()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="91" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1aeac9fd85c147eaa5d63981f67604e348" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void endstone::Mob::removeEffect</definition>
+        <argsstring>(EffectId type)=0</argsstring>
+        <name>removeEffect</name>
+        <qualifiedname>endstone::Mob::removeEffect</qualifiedname>
+        <param>
+          <type>EffectId</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Removes any effects of the given type that are present on this mob.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The effect type to remove </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="98" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1a226d9634bfecdfaee4ffb356df808c9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::Mob::clearActiveEffects</definition>
+        <argsstring>()=0</argsstring>
+        <name>clearActiveEffects</name>
+        <qualifiedname>endstone::Mob::clearActiveEffects</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Removes all effects that are currently active on this mob.</para>
+<para><simplesect kind="return"><para>Whether any effect was removed </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="105" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1a412db4e15e78c57b8c712f5b3ca39f7c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool endstone::Mob::hasEffect</definition>
+        <argsstring>(EffectId type) const =0</argsstring>
+        <name>hasEffect</name>
+        <qualifiedname>endstone::Mob::hasEffect</qualifiedname>
+        <param>
+          <type>EffectId</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Checks whether this mob has an effect of the given type.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The effect type to check </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether the mob has the given effect active </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="113" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1a3f4d776ae80d887fc4ddb1900b08983c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::optional&lt; <ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> &gt;</type>
+        <definition>virtual std::optional&lt; Effect &gt; endstone::Mob::getEffect</definition>
+        <argsstring>(EffectId type) const =0</argsstring>
+        <name>getEffect</name>
+        <qualifiedname>endstone::Mob::getEffect</qualifiedname>
+        <param>
+          <type>EffectId</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the active <ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> of the specified type.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The effect type to check </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The active effect, or <computeroutput>std::nullopt</computeroutput> if not present </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="121" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Mob_1ac89ab5a920e0700ff422802f59bbd4ed" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; <ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> &gt;</type>
+        <definition>virtual std::vector&lt; Effect &gt; endstone::Mob::getActiveEffects</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getActiveEffects</name>
+        <qualifiedname>endstone::Mob::getActiveEffects</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns all currently active Effects on this mob.</para>
+<para><simplesect kind="return"><para>A vector of Effects </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/actor/mob.h" line="128" column="26"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -221,15 +430,20 @@
         <label>std::enable_shared_from_this&lt; Object &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/endstone/actor/mob.h" line="23" column="1" bodyfile="include/endstone/actor/mob.h" bodystart="23" bodyend="69"/>
+    <location file="include/endstone/actor/mob.h" line="27" column="1" bodyfile="include/endstone/actor/mob.h" bodystart="27" bodyend="129"/>
     <listofallmembers>
       <member refid="classendstone_1_1Permissible_1aa11722d67725b024ff499e1beb14d5b3" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>addAttachment</name></member>
       <member refid="classendstone_1_1Permissible_1a6ce9d01057a83805d6f3ce2de9b2e62e" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>addAttachment</name></member>
+      <member refid="classendstone_1_1Mob_1a5f85adbceeb1a9083b2d8963c24e6a18" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>addEffect</name></member>
+      <member refid="classendstone_1_1Mob_1a3383c2d668d8fe5763bffd653d00586a" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>addEffects</name></member>
       <member refid="classendstone_1_1Actor_1a7df17ed4f47907e5022b1eff1f306271" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>addScoreboardTag</name></member>
       <member refid="classendstone_1_1Object_1a798b5128ce018bbbe8ca949ba78c3db1" prot="public" virt="non-virtual"><scope>endstone::Mob</scope><name>as</name></member>
       <member refid="classendstone_1_1Object_1ae0f38a62da4c186fce272145e2590cc1" prot="public" virt="non-virtual"><scope>endstone::Mob</scope><name>as</name></member>
+      <member refid="classendstone_1_1Mob_1a226d9634bfecdfaee4ffb356df808c9d" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>clearActiveEffects</name></member>
+      <member refid="classendstone_1_1Mob_1ac89ab5a920e0700ff422802f59bbd4ed" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getActiveEffects</name></member>
       <member refid="classendstone_1_1Object_1a3e2df17c95cf63580e95c84f783636c4" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getClassInfo</name></member>
       <member refid="classendstone_1_1Actor_1a408807220ded9a0004de3e6d7aac214e" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getDimension</name></member>
+      <member refid="classendstone_1_1Mob_1a3f4d776ae80d887fc4ddb1900b08983c" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getEffect</name></member>
       <member refid="classendstone_1_1Permissible_1a152d098beb17384e97f3b7aa127338bd" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getEffectivePermissions</name></member>
       <member refid="classendstone_1_1Mob_1a082c0e3f266fc07386b6892b8af08b5f" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getHealth</name></member>
       <member refid="classendstone_1_1Actor_1a78059bed5b1a6b23bfb2be9ac6ae81a3" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getId</name></member>
@@ -245,6 +459,7 @@
       <member refid="classendstone_1_1CommandSender_1aecd5cad85026861938379fa283d626cf" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getServer</name></member>
       <member refid="classendstone_1_1Actor_1aa0f55b8bda747d969190c12da00e4fe8" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getType</name></member>
       <member refid="classendstone_1_1Actor_1a991a21714a41b82ee7785c0dbf176c3a" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>getVelocity</name></member>
+      <member refid="classendstone_1_1Mob_1a412db4e15e78c57b8c712f5b3ca39f7c" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>hasEffect</name></member>
       <member refid="classendstone_1_1Permissible_1ade03215666f81be410f2b058fa2c158b" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>hasPermission</name></member>
       <member refid="classendstone_1_1Permissible_1af0f63d64c914da1e0d3b29a5083c423d" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>hasPermission</name></member>
       <member refid="classendstone_1_1Object_1ae8213ae15ad1b14e4631399c6b18960a" prot="public" virt="non-virtual"><scope>endstone::Mob</scope><name>is</name></member>
@@ -263,6 +478,7 @@
       <member refid="classendstone_1_1Permissible_1acbd0e4c4815db28b66ef14976f110af5" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>recalculatePermissions</name></member>
       <member refid="classendstone_1_1Actor_1a896dcb16d037d3591b0d39480521a193" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>remove</name></member>
       <member refid="classendstone_1_1Permissible_1ae37664b7432df0193daa60c88e9a16eb" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>removeAttachment</name></member>
+      <member refid="classendstone_1_1Mob_1aeac9fd85c147eaa5d63981f67604e348" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>removeEffect</name></member>
       <member refid="classendstone_1_1Actor_1a6f068c4612aa487ba76d3a4c3e3b1033" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>removeScoreboardTag</name></member>
       <member refid="classendstone_1_1CommandSender_1a25f6e7b7397652fd14cb57bc994b00eb" prot="public" virt="pure-virtual"><scope>endstone::Mob</scope><name>sendErrorMessage</name></member>
       <member refid="classendstone_1_1CommandSender_1ab61032bb4ef9bb659a21c69616e2567c" prot="public" virt="non-virtual"><scope>endstone::Mob</scope><name>sendErrorMessage</name></member>

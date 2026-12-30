@@ -10,7 +10,10 @@
 
 
 
+* `#include <optional>`
+* `#include <vector>`
 * `#include "endstone/actor/actor.h"`
+* `#include "endstone/potion/effect.h"`
 
 
 

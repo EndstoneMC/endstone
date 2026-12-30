@@ -134,10 +134,17 @@ Inherited by the following classes: [endstone::Player](classendstone_1_1Player.m
 
 | Type | Name |
 | ---: | :--- |
+| virtual bool | [**addEffect**](#function-addeffect) (const [**Effect**](classendstone_1_1Effect.md) & effect) = 0<br> |
+| virtual bool | [**addEffects**](#function-addeffects) (const std::vector&lt; [**Effect**](classendstone_1_1Effect.md) &gt; & effects) = 0<br> |
+| virtual bool | [**clearActiveEffects**](#function-clearactiveeffects) () = 0<br> |
+| virtual std::vector&lt; [**Effect**](classendstone_1_1Effect.md) &gt; | [**getActiveEffects**](#function-getactiveeffects) () const = 0<br> |
+| virtual std::optional&lt; [**Effect**](classendstone_1_1Effect.md) &gt; | [**getEffect**](#function-geteffect) (EffectId type) const = 0<br> |
 | virtual int | [**getHealth**](#function-gethealth) () const = 0<br>_Gets the entity's health from 0 to its max possible value, where 0 is dead._  |
 | virtual int | [**getMaxHealth**](#function-getmaxhealth) () const = 0<br>_Gets the maximum health this entity has._  |
+| virtual bool | [**hasEffect**](#function-haseffect) (EffectId type) const = 0<br> |
 | virtual bool | [**isGliding**](#function-isgliding) () const = 0<br>_Checks to see if an actor is gliding, such as using an Elytra._  |
 | virtual bool | [**isSwimming**](#function-isswimming) () const = 0<br>_Checks to see if an actor is swimming._  |
+| virtual void | [**removeEffect**](#function-removeeffect) (EffectId type) = 0<br> |
 | virtual void | [**setHealth**](#function-sethealth) (int health) const = 0<br> |
 | virtual void | [**setMaxHealth**](#function-setmaxhealth) (int health) const = 0<br>_Sets the maximum health this entity can have._  |
 
@@ -358,6 +365,185 @@ See [endstone::Object](classendstone_1_1Object.md)
 
 
 
+### function addEffect 
+
+```C++
+virtual bool endstone::Mob::addEffect (
+    const Effect & effect
+) = 0
+```
+
+
+
+Adds the given [**Effect**](classendstone_1_1Effect.md) to this mob.
+
+
+
+
+**Parameters:**
+
+
+* `effect` [**Effect**](classendstone_1_1Effect.md) to be added 
+
+
+
+**Returns:**
+
+Whether the effect could be added 
+
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if called from a thread other than the server thread 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function addEffects 
+
+```C++
+virtual bool endstone::Mob::addEffects (
+    const std::vector< Effect > & effects
+) = 0
+```
+
+
+
+Attempts to add all of the given Effects to this mob.
+
+
+
+
+**Parameters:**
+
+
+* `effects` The effects to add 
+
+
+
+**Returns:**
+
+Whether all of the effects could be added 
+
+
+
+
+**Exception:**
+
+
+* `std::runtime_error` if called from a thread other than the server thread 
+
+
+
+**See also:** [**addEffect()**](classendstone_1_1Mob.md#function-addeffect) 
+
+
+
+        
+
+<hr>
+
+
+
+### function clearActiveEffects 
+
+```C++
+virtual bool endstone::Mob::clearActiveEffects () = 0
+```
+
+
+
+Removes all effects that are currently active on this mob.
+
+
+
+
+**Returns:**
+
+Whether any effect was removed 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getActiveEffects 
+
+```C++
+virtual std::vector< Effect > endstone::Mob::getActiveEffects () const = 0
+```
+
+
+
+Returns all currently active Effects on this mob.
+
+
+
+
+**Returns:**
+
+A vector of Effects 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function getEffect 
+
+```C++
+virtual std::optional< Effect > endstone::Mob::getEffect (
+    EffectId type
+) const = 0
+```
+
+
+
+Returns the active [**Effect**](classendstone_1_1Effect.md) of the specified type.
+
+
+
+
+**Parameters:**
+
+
+* `type` The effect type to check 
+
+
+
+**Returns:**
+
+The active effect, or `std::nullopt` if not present 
+
+
+
+
+
+        
+
+<hr>
+
+
+
 ### function getHealth 
 
 _Gets the entity's health from 0 to its max possible value, where 0 is dead._ 
@@ -397,6 +583,42 @@ virtual int endstone::Mob::getMaxHealth () const = 0
 **Returns:**
 
 Maximum health 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function hasEffect 
+
+```C++
+virtual bool endstone::Mob::hasEffect (
+    EffectId type
+) const = 0
+```
+
+
+
+Checks whether this mob has an effect of the given type.
+
+
+
+
+**Parameters:**
+
+
+* `type` The effect type to check 
+
+
+
+**Returns:**
+
+Whether the mob has the given effect active 
 
 
 
@@ -448,6 +670,35 @@ virtual bool endstone::Mob::isSwimming () const = 0
 
 True if this actor is swimming. 
 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function removeEffect 
+
+```C++
+virtual void endstone::Mob::removeEffect (
+    EffectId type
+) = 0
+```
+
+
+
+Removes any effects of the given type that are present on this mob.
+
+
+
+
+**Parameters:**
+
+
+* `type` The effect type to remove 
 
 
 

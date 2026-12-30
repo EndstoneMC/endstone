@@ -31,7 +31,6 @@
     <innerclass refid="classendstone_1_1ConsoleCommandSender" prot="public">endstone::ConsoleCommandSender</innerclass>
     <innerclass refid="classendstone_1_1PluginCommand" prot="public">endstone::PluginCommand</innerclass>
     <innerclass refid="classendstone_1_1DamageSource" prot="public">endstone::DamageSource</innerclass>
-    <innerclass refid="classendstone_1_1EffectType" prot="public">endstone::EffectType</innerclass>
     <innerclass refid="classendstone_1_1Enchantment" prot="public">endstone::Enchantment</innerclass>
     <innerclass refid="classendstone_1_1ActorChangeBlockEvent" prot="public">endstone::ActorChangeBlockEvent</innerclass>
     <innerclass refid="classendstone_1_1ActorDamageEvent" prot="public">endstone::ActorDamageEvent</innerclass>
@@ -184,6 +183,8 @@
     <innerclass refid="classendstone_1_1PluginManager" prot="public">endstone::PluginManager</innerclass>
     <innerclass refid="classendstone_1_1Service" prot="public">endstone::Service</innerclass>
     <innerclass refid="classendstone_1_1ServiceManager" prot="public">endstone::ServiceManager</innerclass>
+    <innerclass refid="classendstone_1_1Effect" prot="public">endstone::Effect</innerclass>
+    <innerclass refid="classendstone_1_1EffectType" prot="public">endstone::EffectType</innerclass>
     <innerclass refid="classendstone_1_1PotionType" prot="public">endstone::PotionType</innerclass>
     <innerclass refid="classendstone_1_1IRegistry" prot="public">endstone::IRegistry</innerclass>
     <innerclass refid="classendstone_1_1Registry" prot="public">endstone::Registry</innerclass>
@@ -955,20 +956,6 @@
         </inbodydescription>
         <location file="include/endstone/block/block_type.h" line="30" column="1" bodyfile="include/endstone/block/block_type.h" bodystart="30" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="namespaceendstone_1ab2d85e66d1e23d8abd2b1278ca34d25a" prot="public" static="no">
-        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1EffectType" kindref="compound">EffectType</ref> &gt;</type>
-        <definition>using endstone::EffectId =  Identifier&lt;class EffectType&gt;</definition>
-        <argsstring></argsstring>
-        <name>EffectId</name>
-        <qualifiedname>endstone::EffectId</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="22" column="1" bodyfile="include/endstone/effect/effect_type.h" bodystart="22" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1a09669c8f60583b24cab850dd2bdd7edc" prot="public" static="no">
         <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1Enchantment" kindref="compound">Enchantment</ref> &gt;</type>
         <definition>using endstone::EnchantmentId =  Identifier&lt;class Enchantment&gt;</definition>
@@ -1179,6 +1166,20 @@
         <inbodydescription>
         </inbodydescription>
         <location file="include/endstone/permissions/permission_attachment.h" line="32" column="1" bodyfile="include/endstone/permissions/permission_attachment.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespaceendstone_1ab2d85e66d1e23d8abd2b1278ca34d25a" prot="public" static="no">
+        <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1EffectType" kindref="compound">EffectType</ref> &gt;</type>
+        <definition>using endstone::EffectId =  Identifier&lt;class EffectType&gt;</definition>
+        <argsstring></argsstring>
+        <name>EffectId</name>
+        <qualifiedname>endstone::EffectId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect_type.h" line="22" column="1" bodyfile="include/endstone/potion/effect_type.h" bodystart="22" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceendstone_1a5e73095ff3e3db1c81c623cfe8e7f987" prot="public" static="no">
         <type><ref refid="classendstone_1_1Identifier" kindref="compound">Identifier</ref>&lt; class <ref refid="classendstone_1_1PotionType" kindref="compound">PotionType</ref> &gt;</type>

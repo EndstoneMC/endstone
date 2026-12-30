@@ -2,7 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classendstone_1_1EffectType" kind="class" language="C++" prot="public">
     <compoundname>endstone::EffectType</compoundname>
-    <includes refid="effect__type_8h" local="no">endstone/effect/effect_type.h</includes>
+    <includes refid="effect__type_8h" local="no">endstone/potion/effect_type.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a0edb6c0ffc0d258c0bf73cc406fcf36d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="31" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="31" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="31" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="31" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ae7ff89cef56b3c088a0cb04c59824318" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="36" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="36" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="36" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ace34fdac89593096af519b55e5e07aaa" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="41" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="41" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="41" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="41" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ad12456c87b72295bcdfcdaecf3cb549f" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -66,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="46" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="46" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="46" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="46" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a131a015cb4caf77914e847d73f80d3e7" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -82,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="51" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="51" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="51" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a8e7df6c5cf7edd1de10fc058867c27c0" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -98,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="56" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="56" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="56" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a0f85ee53ebfc961a73d4f3522ec06f47" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -114,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="61" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="61" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="61" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ab6b81a5bab0c2f0a44ac936bf98d7b14" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -130,7 +130,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="66" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="66" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="66" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a5775abe1f24ce0353f83b58146d6da28" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -146,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="71" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="71" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="71" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="71" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a4243b93a3b30d4885415fde43de62e2c" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -162,7 +162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="76" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="76" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="76" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a429343b8bd0373f56dc1842998dbd647" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -178,7 +178,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="81" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="81" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="81" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ab4dd3d6e9c0a328a28508ad741a36cab" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -194,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="86" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="86" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="86" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ab5e4a5a9729395c68b25f1aa00774018" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -210,7 +210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="91" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="91" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="91" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1af8dfb14543ec5a0156b2130fb5428de5" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -226,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="96" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="96" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="96" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a4a0a915b1f54b2db5c14d1acd7f9f126" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -242,7 +242,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="101" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="101" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="101" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a95fbf0ce737ee098368f415262cd206f" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -258,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="106" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="106" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="106" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="106" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1abab9c99570d6b2d300538238c1236023" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -274,7 +274,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="111" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="111" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="111" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="111" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a89e71ed8b05139b171cd72be6482dbc1" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -290,7 +290,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="116" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="116" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="116" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="116" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a2900bf9ac5414674aa7ca8603f4e3acc" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -306,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="121" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="121" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="121" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="121" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a09787e5505d49122a7ee5b47eba61c68" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -322,7 +322,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="127" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="127" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="127" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="127" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a6b2aaec69245679e7d85fcd766cb5232" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -338,7 +338,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="132" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="132" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="132" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a31bf6ab9da53b70b3c6fbd239efb3d63" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -354,7 +354,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="138" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="138" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="138" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="138" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1aecbd26087ffcba4dc1ba1873a9326c49" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -370,7 +370,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="143" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="143" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="143" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="143" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a240f34b649162d2322caea45d7b41fd8" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -386,7 +386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="148" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="148" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="148" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ab7425b3fa3f62b9ff602418301d79f3b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -402,7 +402,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="153" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="153" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="153" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="153" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a22eff781cf7c5ec4c27103b7133bef35" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -418,7 +418,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="158" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="158" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="158" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="158" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a6eaaf3aef81e3c829496ed973400ca65" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -434,7 +434,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="163" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="163" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="163" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="163" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1afd571d2c1744540c4fa1ee11dc371980" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -451,7 +451,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="169" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="169" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="169" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="169" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1af6b5ad04eaa26791853638928f8bb538" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -468,7 +468,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="175" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="175" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="175" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="175" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ae3e16443e431969b1e6787dd81549bfb" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -484,7 +484,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="180" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="180" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="180" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="180" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a3733620d33b976f3522e65a0f1fbedd9" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -500,7 +500,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="185" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="185" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="185" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="185" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ae6367d8fb10511c417aa26716121856b" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -516,7 +516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="190" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="190" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="190" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="190" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a95c3ef30260b849d4f8eb6a01fde7134" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -532,7 +532,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="195" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="195" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="195" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="195" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a327f7dec9ed9b578e5250ba6e2e15d7d" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -548,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="200" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="200" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="200" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="200" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1ab29f0cd3886f1c19ae0399bde24ab2bf" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -564,7 +564,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="205" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="205" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="205" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="205" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1abda9edc6db36eb6a4431ef37e0a34736" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -580,7 +580,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="210" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="210" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="210" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="210" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a6ad9f5bf538c49f8550cb428e1b6706e" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -596,7 +596,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="215" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="215" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="215" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="215" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classendstone_1_1EffectType_1a1a9d03e41286bfb6ff62b37ca4fe53d3" prot="public" static="yes" mutable="no">
         <type>const auto</type>
@@ -612,7 +612,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/endstone/effect/effect_type.h" line="220" column="30" bodyfile="include/endstone/effect/effect_type.h" bodystart="220" bodyend="-1"/>
+        <location file="include/endstone/potion/effect_type.h" line="220" column="30" bodyfile="include/endstone/potion/effect_type.h" bodystart="220" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -620,7 +620,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/endstone/effect/effect_type.h" line="26" column="1" bodyfile="include/endstone/effect/effect_type.h" bodystart="26" bodyend="221"/>
+    <location file="include/endstone/potion/effect_type.h" line="26" column="1" bodyfile="include/endstone/potion/effect_type.h" bodystart="26" bodyend="221"/>
     <listofallmembers>
       <member refid="classendstone_1_1EffectType_1a31bf6ab9da53b70b3c6fbd239efb3d63" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>Absorption</name></member>
       <member refid="classendstone_1_1EffectType_1afd571d2c1744540c4fa1ee11dc371980" prot="public" virt="non-virtual"><scope>endstone::EffectType</scope><name>BadOmen</name></member>

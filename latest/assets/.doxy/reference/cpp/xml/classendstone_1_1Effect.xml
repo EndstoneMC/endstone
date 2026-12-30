@@ -1,0 +1,328 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1Effect" kind="class" language="C++" prot="public">
+    <compoundname>endstone::Effect</compoundname>
+    <includes refid="effect_8h" local="no">endstone/potion/effect.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classendstone_1_1Effect_1a63e08b60b6da1f0061bdc3e371a221ba" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int endstone::Effect::InfiniteDuration</definition>
+        <argsstring></argsstring>
+        <name>InfiniteDuration</name>
+        <qualifiedname>endstone::Effect::InfiniteDuration</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>A constant denoting infinite effect duration. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="30" column="26" bodyfile="include/endstone/potion/effect.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1Effect_1afc6cc0784a5191143e1e7d6d8cbc7405" prot="private" static="no" mutable="no">
+        <type>EffectId</type>
+        <definition>EffectId endstone::Effect::type_</definition>
+        <argsstring></argsstring>
+        <name>type_</name>
+        <qualifiedname>endstone::Effect::type_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="96" column="14" bodyfile="include/endstone/potion/effect.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1Effect_1a160f0b5b42e80361f2803abe53e5033d" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int endstone::Effect::duration_</definition>
+        <argsstring></argsstring>
+        <name>duration_</name>
+        <qualifiedname>endstone::Effect::duration_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="97" column="9" bodyfile="include/endstone/potion/effect.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1Effect_1a165d8cc836879054846845673b8c85ca" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int endstone::Effect::amplifier_</definition>
+        <argsstring></argsstring>
+        <name>amplifier_</name>
+        <qualifiedname>endstone::Effect::amplifier_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="98" column="9" bodyfile="include/endstone/potion/effect.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1Effect_1ae13ff245456a118db0400735cf71e93f" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool endstone::Effect::ambient_</definition>
+        <argsstring></argsstring>
+        <name>ambient_</name>
+        <qualifiedname>endstone::Effect::ambient_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="99" column="10" bodyfile="include/endstone/potion/effect.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1Effect_1a4471d33b9eac9cb09b25c4cddd756f21" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool endstone::Effect::particles_</definition>
+        <argsstring></argsstring>
+        <name>particles_</name>
+        <qualifiedname>endstone::Effect::particles_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="100" column="10" bodyfile="include/endstone/potion/effect.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1Effect_1a44059cd15d2a093be82b7ee661910bf6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::Effect::Effect</definition>
+        <argsstring>(EffectId type, int duration, int amplifier, bool ambient=true, bool particles=true)</argsstring>
+        <name>Effect</name>
+        <qualifiedname>endstone::Effect::Effect</qualifiedname>
+        <param>
+          <type>EffectId</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>duration</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>amplifier</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ambient</declname>
+          <defval>true</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>particles</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Creates an effect.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classendstone_1_1Effect" kindref="compound">Effect</ref> type </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Measured in ticks, see <ref refid="classendstone_1_1Effect_1a1cef05b72b498cc27b6898d250af31f8" kindref="member">Effect::getDuration()</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>amplifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The amplifier for the effect, see <ref refid="classendstone_1_1Effect_1a0979aa327b378bffc0ff4495ddf0fb34" kindref="member">Effect::getAmplifier()</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ambient</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The ambient status, see <ref refid="classendstone_1_1Effect_1a19b7cd99462151f0b61f8afe4971f1b5" kindref="member">Effect::isAmbient()</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>particles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The particle status, see <ref refid="classendstone_1_1Effect_1acdf2f9ce32f98d6f7ed0c7b23ff25f36" kindref="member">Effect::hasParticles()</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="41" column="5" bodyfile="include/endstone/potion/effect.h" bodystart="41" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1ad3746df592dc3b2907ce4bf1770150e4" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::Effect::operator==</definition>
+        <argsstring>(const Effect &amp;other) const noexcept=default</argsstring>
+        <name>operator==</name>
+        <qualifiedname>endstone::Effect::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1Effect_1a44059cd15d2a093be82b7ee661910bf6" kindref="member">Effect</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="46" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1a094751e5e0363f6f1df7d6580a06d1ad" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>EffectId</type>
+        <definition>EffectId endstone::Effect::getType</definition>
+        <argsstring>() const</argsstring>
+        <name>getType</name>
+        <qualifiedname>endstone::Effect::getType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets the type of this effect.</para>
+<para><simplesect kind="return"><para>The type </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="53" column="15" bodyfile="include/endstone/potion/effect.h" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1a1cef05b72b498cc27b6898d250af31f8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int endstone::Effect::getDuration</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>getDuration</name>
+        <qualifiedname>endstone::Effect::getDuration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the duration (in ticks) that this effect will run for when applied to a <ref refid="classendstone_1_1Mob" kindref="compound">Mob</ref>.</para>
+<para><simplesect kind="return"><para>The duration of the effect, or <ref refid="classendstone_1_1Effect_1a63e08b60b6da1f0061bdc3e371a221ba" kindref="member">Effect::InfiniteDuration</ref> if this effect is infinite </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="60" column="10" bodyfile="include/endstone/potion/effect.h" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1a36fd52d4620dc8067d92aeeea827a147" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::Effect::isInfinite</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isInfinite</name>
+        <qualifiedname>endstone::Effect::isInfinite</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Checks whether this effect has an infinite duration.</para>
+<para>Effects with an infinite duration never expire unless manually removed.</para>
+<para><simplesect kind="return"><para>Whether this effect is infinite </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="69" column="11" bodyfile="include/endstone/potion/effect.h" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1a0979aa327b378bffc0ff4495ddf0fb34" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int endstone::Effect::getAmplifier</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>getAmplifier</name>
+        <qualifiedname>endstone::Effect::getAmplifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets the amplifier of this effect.</para>
+<para>A higher amplifier means the effect happens more often over its duration and in some cases has more effect on its target.</para>
+<para><simplesect kind="return"><para>The amplifier </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="79" column="10" bodyfile="include/endstone/potion/effect.h" bodystart="79" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1a19b7cd99462151f0b61f8afe4971f1b5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::Effect::isAmbient</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isAmbient</name>
+        <qualifiedname>endstone::Effect::isAmbient</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Checks whether this effect produces more, translucent, particles.</para>
+<para><simplesect kind="return"><para>Whether this effect is ambient </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="86" column="11" bodyfile="include/endstone/potion/effect.h" bodystart="86" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1Effect_1acdf2f9ce32f98d6f7ed0c7b23ff25f36" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool endstone::Effect::hasParticles</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>hasParticles</name>
+        <qualifiedname>endstone::Effect::hasParticles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Checks whether this effect has particles.</para>
+<para><simplesect kind="return"><para>Whether this effect has particles </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/potion/effect.h" line="93" column="11" bodyfile="include/endstone/potion/effect.h" bodystart="93" bodyend="93"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents an effect that can be added to a <ref refid="classendstone_1_1Mob" kindref="compound">Mob</ref>. </para>
+    </detaileddescription>
+    <location file="include/endstone/potion/effect.h" line="25" column="1" bodyfile="include/endstone/potion/effect.h" bodystart="25" bodyend="101"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Effect_1ae13ff245456a118db0400735cf71e93f" prot="private" virt="non-virtual"><scope>endstone::Effect</scope><name>ambient_</name></member>
+      <member refid="classendstone_1_1Effect_1a165d8cc836879054846845673b8c85ca" prot="private" virt="non-virtual"><scope>endstone::Effect</scope><name>amplifier_</name></member>
+      <member refid="classendstone_1_1Effect_1a160f0b5b42e80361f2803abe53e5033d" prot="private" virt="non-virtual"><scope>endstone::Effect</scope><name>duration_</name></member>
+      <member refid="classendstone_1_1Effect_1a44059cd15d2a093be82b7ee661910bf6" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>Effect</name></member>
+      <member refid="classendstone_1_1Effect_1a0979aa327b378bffc0ff4495ddf0fb34" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>getAmplifier</name></member>
+      <member refid="classendstone_1_1Effect_1a1cef05b72b498cc27b6898d250af31f8" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>getDuration</name></member>
+      <member refid="classendstone_1_1Effect_1a094751e5e0363f6f1df7d6580a06d1ad" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>getType</name></member>
+      <member refid="classendstone_1_1Effect_1acdf2f9ce32f98d6f7ed0c7b23ff25f36" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>hasParticles</name></member>
+      <member refid="classendstone_1_1Effect_1a63e08b60b6da1f0061bdc3e371a221ba" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>InfiniteDuration</name></member>
+      <member refid="classendstone_1_1Effect_1a19b7cd99462151f0b61f8afe4971f1b5" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>isAmbient</name></member>
+      <member refid="classendstone_1_1Effect_1a36fd52d4620dc8067d92aeeea827a147" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>isInfinite</name></member>
+      <member refid="classendstone_1_1Effect_1ad3746df592dc3b2907ce4bf1770150e4" prot="public" virt="non-virtual"><scope>endstone::Effect</scope><name>operator==</name></member>
+      <member refid="classendstone_1_1Effect_1a4471d33b9eac9cb09b25c4cddd756f21" prot="private" virt="non-virtual"><scope>endstone::Effect</scope><name>particles_</name></member>
+      <member refid="classendstone_1_1Effect_1afc6cc0784a5191143e1e7d6d8cbc7405" prot="private" virt="non-virtual"><scope>endstone::Effect</scope><name>type_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

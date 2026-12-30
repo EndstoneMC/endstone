@@ -5984,9 +5984,11 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Added <code>BlockFace::Self</code> and <code>BlockFace.SELF</code>, the face with no offset that stands for the block itself.</li>
 <li>Added the <code>ActorType</code> registry, so a plugin can look an actor type up by its id, such as <code>ActorType.CUSHION</code>, and list every actor type the server has.</li>
 <li>Added <code>ActorEvent::getActorType()</code>, with <code>ActorEvent.actor_type</code> and <code>MobEvent.actor_type</code> in Python, the type of the actor involved in the event.</li>
+<li>Added <code>Mob::addEffect</code> and the <code>Effect</code> type, with <code>Mob.add_effect</code> and the other effect methods in Python, so a plugin can add, remove and query the status effects of a mob.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>BREAKING</strong>: <code>EffectType</code> moved from <code>endstone.effect</code> to <code>endstone.potion</code>, and its C++ header from <code>endstone/effect/</code> to <code>endstone/potion/</code>.</li>
 <li><strong>BREAKING</strong>: Replaced <code>asPlayer()</code>, <code>asMob()</code>, <code>asConsole()</code>, <code>asPluginCommand()</code>, <code>ItemMeta::getType()</code> and the other <code>asXxx()</code> casts with <code>as&lt;T&gt;()</code> and <code>is&lt;T&gt;()</code>; in Python, use <code>isinstance()</code> as before.</li>
 <li><strong>BREAKING</strong>: The C++ API passes and returns objects as <code>NotNull</code> and <code>Nullable</code> handles instead of raw pointers and references.</li>
 <li><strong>BREAKING</strong>: <code>Permission.children</code> is a live mapping instead of a <code>dict</code> copy, so editing it and calling <code>recalculate_permissibles()</code> takes effect; wrap it in <code>dict()</code> where a real <code>dict</code> is needed.</li>

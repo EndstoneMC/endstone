@@ -240,10 +240,17 @@ See [endstone::Mob](classendstone_1_1Mob.md)
 
 | Type | Name |
 | ---: | :--- |
+| virtual bool | [**addEffect**](classendstone_1_1Mob.md#function-addeffect) (const [**Effect**](classendstone_1_1Effect.md) & effect) = 0<br> |
+| virtual bool | [**addEffects**](classendstone_1_1Mob.md#function-addeffects) (const std::vector&lt; [**Effect**](classendstone_1_1Effect.md) &gt; & effects) = 0<br> |
+| virtual bool | [**clearActiveEffects**](classendstone_1_1Mob.md#function-clearactiveeffects) () = 0<br> |
+| virtual std::vector&lt; [**Effect**](classendstone_1_1Effect.md) &gt; | [**getActiveEffects**](classendstone_1_1Mob.md#function-getactiveeffects) () const = 0<br> |
+| virtual std::optional&lt; [**Effect**](classendstone_1_1Effect.md) &gt; | [**getEffect**](classendstone_1_1Mob.md#function-geteffect) (EffectId type) const = 0<br> |
 | virtual int | [**getHealth**](classendstone_1_1Mob.md#function-gethealth) () const = 0<br>_Gets the entity's health from 0 to its max possible value, where 0 is dead._  |
 | virtual int | [**getMaxHealth**](classendstone_1_1Mob.md#function-getmaxhealth) () const = 0<br>_Gets the maximum health this entity has._  |
+| virtual bool | [**hasEffect**](classendstone_1_1Mob.md#function-haseffect) (EffectId type) const = 0<br> |
 | virtual bool | [**isGliding**](classendstone_1_1Mob.md#function-isgliding) () const = 0<br>_Checks to see if an actor is gliding, such as using an Elytra._  |
 | virtual bool | [**isSwimming**](classendstone_1_1Mob.md#function-isswimming) () const = 0<br>_Checks to see if an actor is swimming._  |
+| virtual void | [**removeEffect**](classendstone_1_1Mob.md#function-removeeffect) (EffectId type) = 0<br> |
 | virtual void | [**setHealth**](classendstone_1_1Mob.md#function-sethealth) (int health) const = 0<br> |
 | virtual void | [**setMaxHealth**](classendstone_1_1Mob.md#function-setmaxhealth) (int health) const = 0<br>_Sets the maximum health this entity can have._  |
 

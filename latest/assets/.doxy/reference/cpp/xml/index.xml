@@ -906,6 +906,22 @@
     <member refid="classendstone_1_1Dropdown_1a2783fb46d09ac9838ffbc1064c8b79e8" kind="function"><name>getDefaultIndex</name></member>
     <member refid="classendstone_1_1Dropdown_1a370ff769dafb86ac4ed83ddef6e3b4b4" kind="function"><name>setDefaultIndex</name></member>
   </compound>
+  <compound refid="classendstone_1_1Effect" kind="class"><name>endstone::Effect</name>
+    <member refid="classendstone_1_1Effect_1a63e08b60b6da1f0061bdc3e371a221ba" kind="variable"><name>InfiniteDuration</name></member>
+    <member refid="classendstone_1_1Effect_1afc6cc0784a5191143e1e7d6d8cbc7405" kind="variable"><name>type_</name></member>
+    <member refid="classendstone_1_1Effect_1a160f0b5b42e80361f2803abe53e5033d" kind="variable"><name>duration_</name></member>
+    <member refid="classendstone_1_1Effect_1a165d8cc836879054846845673b8c85ca" kind="variable"><name>amplifier_</name></member>
+    <member refid="classendstone_1_1Effect_1ae13ff245456a118db0400735cf71e93f" kind="variable"><name>ambient_</name></member>
+    <member refid="classendstone_1_1Effect_1a4471d33b9eac9cb09b25c4cddd756f21" kind="variable"><name>particles_</name></member>
+    <member refid="classendstone_1_1Effect_1a44059cd15d2a093be82b7ee661910bf6" kind="function"><name>Effect</name></member>
+    <member refid="classendstone_1_1Effect_1ad3746df592dc3b2907ce4bf1770150e4" kind="function"><name>operator==</name></member>
+    <member refid="classendstone_1_1Effect_1a094751e5e0363f6f1df7d6580a06d1ad" kind="function"><name>getType</name></member>
+    <member refid="classendstone_1_1Effect_1a1cef05b72b498cc27b6898d250af31f8" kind="function"><name>getDuration</name></member>
+    <member refid="classendstone_1_1Effect_1a36fd52d4620dc8067d92aeeea827a147" kind="function"><name>isInfinite</name></member>
+    <member refid="classendstone_1_1Effect_1a0979aa327b378bffc0ff4495ddf0fb34" kind="function"><name>getAmplifier</name></member>
+    <member refid="classendstone_1_1Effect_1a19b7cd99462151f0b61f8afe4971f1b5" kind="function"><name>isAmbient</name></member>
+    <member refid="classendstone_1_1Effect_1acdf2f9ce32f98d6f7ed0c7b23ff25f36" kind="function"><name>hasParticles</name></member>
+  </compound>
   <compound refid="classendstone_1_1EffectType" kind="class"><name>endstone::EffectType</name>
     <member refid="classendstone_1_1EffectType_1a0edb6c0ffc0d258c0bf73cc406fcf36d" kind="variable"><name>Speed</name></member>
     <member refid="classendstone_1_1EffectType_1ae7ff89cef56b3c088a0cb04c59824318" kind="variable"><name>Slowness</name></member>
@@ -1685,6 +1701,13 @@
     <member refid="classendstone_1_1Mob_1addd7c205b763c7a9a6b1bf8ec1c811fd" kind="function"><name>setHealth</name></member>
     <member refid="classendstone_1_1Mob_1a4efbe682a6adc265c113e1ef77b752fb" kind="function"><name>getMaxHealth</name></member>
     <member refid="classendstone_1_1Mob_1ae54b4e6eb8b5509bec9c330dfc5b46be" kind="function"><name>setMaxHealth</name></member>
+    <member refid="classendstone_1_1Mob_1a5f85adbceeb1a9083b2d8963c24e6a18" kind="function"><name>addEffect</name></member>
+    <member refid="classendstone_1_1Mob_1a3383c2d668d8fe5763bffd653d00586a" kind="function"><name>addEffects</name></member>
+    <member refid="classendstone_1_1Mob_1aeac9fd85c147eaa5d63981f67604e348" kind="function"><name>removeEffect</name></member>
+    <member refid="classendstone_1_1Mob_1a226d9634bfecdfaee4ffb356df808c9d" kind="function"><name>clearActiveEffects</name></member>
+    <member refid="classendstone_1_1Mob_1a412db4e15e78c57b8c712f5b3ca39f7c" kind="function"><name>hasEffect</name></member>
+    <member refid="classendstone_1_1Mob_1a3f4d776ae80d887fc4ddb1900b08983c" kind="function"><name>getEffect</name></member>
+    <member refid="classendstone_1_1Mob_1ac89ab5a920e0700ff422802f59bbd4ed" kind="function"><name>getActiveEffects</name></member>
   </compound>
   <compound refid="classendstone_1_1ModalForm" kind="class"><name>endstone::ModalForm</name>
     <member refid="classendstone_1_1ModalForm_1a8e10f5a1239c36f705b0a61711efa6ef" kind="typedef"><name>Control</name></member>
@@ -3076,7 +3099,6 @@
     <member refid="namespaceendstone_1ade9e1b93fa3023d040faad650d5b815c" kind="typedef"><name>AttributeId</name></member>
     <member refid="namespaceendstone_1a85b6b4726bea234421acc1abd8944e4c" kind="typedef"><name>BlockStates</name></member>
     <member refid="namespaceendstone_1ab007053a1577da61516c261a7402308a" kind="typedef"><name>BlockTypeId</name></member>
-    <member refid="namespaceendstone_1ab2d85e66d1e23d8abd2b1278ca34d25a" kind="typedef"><name>EffectId</name></member>
     <member refid="namespaceendstone_1a09669c8f60583b24cab850dd2bdd7edc" kind="typedef"><name>EnchantmentId</name></member>
     <member refid="namespaceendstone_1a03ed208db348a3e38bf85b783483a1c8" kind="typedef"><name>ItemTypeId</name></member>
     <member refid="namespaceendstone_1a50d05175ca97a9330af8e048a9449b16" kind="typedef"><name>RecipeId</name></member>
@@ -3092,6 +3114,7 @@
     <member refid="namespaceendstone_1a6d04b794cdb7ac92ef15260d54a85d40" kind="typedef"><name>StringTag</name></member>
     <member refid="namespaceendstone_1a92d5c9b2869b4a2c1bacfd5674d56ecb" kind="typedef"><name>IntArrayTag</name></member>
     <member refid="namespaceendstone_1ab0bb34d2725e8ff9255706df85c4d397" kind="typedef"><name>PermissionRemovedExecutor</name></member>
+    <member refid="namespaceendstone_1ab2d85e66d1e23d8abd2b1278ca34d25a" kind="typedef"><name>EffectId</name></member>
     <member refid="namespaceendstone_1a5e73095ff3e3db1c81c623cfe8e7f987" kind="typedef"><name>PotionId</name></member>
     <member refid="namespaceendstone_1a6c085f87d0747ff1d8452b9b7b8db1b6" kind="typedef"><name>TaskId</name></member>
     <member refid="namespaceendstone_1ae7fcc7acd5110745a60d4775aae56cb5" kind="typedef"><name>ScoreEntry</name></member>
@@ -3221,8 +3244,6 @@
   <compound refid="damage__source_8h" kind="file"><name>damage_source.h</name>
   </compound>
   <compound refid="detail_8h" kind="file"><name>detail.h</name>
-  </compound>
-  <compound refid="effect__type_8h" kind="file"><name>effect_type.h</name>
   </compound>
   <compound refid="enchantment_8h" kind="file"><name>enchantment.h</name>
   </compound>
@@ -3545,6 +3566,10 @@
   </compound>
   <compound refid="service__priority_8h" kind="file"><name>service_priority.h</name>
   </compound>
+  <compound refid="effect_8h" kind="file"><name>effect.h</name>
+  </compound>
+  <compound refid="effect__type_8h" kind="file"><name>effect_type.h</name>
+  </compound>
   <compound refid="potion__type_8h" kind="file"><name>potion_type.h</name>
   </compound>
   <compound refid="registry_8h" kind="file"><name>registry.h</name>
@@ -3619,8 +3644,6 @@
   <compound refid="dir_035306890ec6a3fa870e30b726ac5ffc" kind="dir"><name>include/endstone/form/controls</name>
   </compound>
   <compound refid="dir_d35032eb9ca22acb8eface5f2c8b6a35" kind="dir"><name>include/endstone/damage</name>
-  </compound>
-  <compound refid="dir_aaf7aa7272c9e0e62216386f1c427eea" kind="dir"><name>include/endstone/effect</name>
   </compound>
   <compound refid="dir_5154bf3e53eefb0e1f350f5612107967" kind="dir"><name>include/endstone/enchantments</name>
   </compound>
