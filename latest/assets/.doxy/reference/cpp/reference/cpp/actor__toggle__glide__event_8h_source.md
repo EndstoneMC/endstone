@@ -26,14 +26,15 @@
 
 #include "endstone/actor/mob.h"
 #include "endstone/event/actor/actor_event.h"
+#include "endstone/event/cancellable.h"
 
 namespace endstone {
 
-class ActorToggleGlideEvent : public ActorEvent<Mob> {
+class ActorToggleGlideEvent : public Cancellable<ActorEvent<Mob>> {
 public:
     ENDSTONE_EVENT(ActorToggleGlideEvent);
 
-    explicit ActorToggleGlideEvent(const NotNull<Mob> &actor, bool gliding) : ActorEvent(actor), gliding_(gliding) {}
+    explicit ActorToggleGlideEvent(const NotNull<Mob> &actor, bool gliding) : Cancellable(actor), gliding_(gliding) {}
 
     [[nodiscard]] bool isGliding() const { return gliding_; }
 
