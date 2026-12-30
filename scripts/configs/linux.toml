@@ -1346,3 +1346,13 @@ extra = 0
 # 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
 # function prologue
 pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"
+
+[[signatures]]
+name = "_ZNK5Block16shouldRandomTickEv"
+relative = false
+extra = 0
+# 1. in the random tick loop of LevelChunk::tickImpl, the third use of the LCG step 5F F3 6E 3C, take the call made on
+#    the sampled block right after its storage lookup; its result guards the call to Block::randomTick
+# 2. confirm the body: [rdi+0x68] is the block type, +0x368 its event manager, walked for event types 7 and 8
+# function prologue
+pattern = "41 57 41 56 41 55 41 54 53 49 89 FE 41 BF ? ? ? ? 4C 03 7F ? 4C 89 FF BE 07 00 00 00 E8 ? ? ? ? B3 01"
