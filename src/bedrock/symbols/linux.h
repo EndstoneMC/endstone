@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -58,6 +58,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbol
     {"_ZN16DespawnComponent4tickER5Actor", 113487216},
     // Dimension
     {"_ZN9Dimension28_createChunkBuildOrderPolicyEv", 214375424},
+    {"_ZNK9Dimension11fetchEntityE13ActorUniqueIDb", 214394784},
     {"_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE", 214391312},
     // Explosion
     {"_ZN9Explosion7explodeER7IRandom", 213280160},

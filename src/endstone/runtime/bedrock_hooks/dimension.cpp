@@ -19,6 +19,8 @@
 #include <optional>
 #include <vector>
 
+#include "bedrock/entity/components/actor_unique_id_component.h"
+#include "bedrock/entity/components/dimension_type_component.h"
 #include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/level.h"
@@ -30,6 +32,8 @@ struct ActivePlayer {
     WeakEntityRef user;
     std::optional<EntityContext> entity;
     Player *player = nullptr;
+    const EntityContext::Storage<DimensionTypeComponent> *dimensions = nullptr;
+    const EntityContext::Storage<ActorUniqueIDComponent> *ids = nullptr;
 };
 std::vector<ActivePlayer> active_players;
 
@@ -46,20 +50,26 @@ std::vector<ActivePlayer> &getActivePlayers(const Level &level)
         if (auto entity = user.weak_entity.unwrap()) {
             active.entity.emplace(*entity);
             active.player = Player::tryGetFromEntity(*active.entity, true);
+            active.dimensions = active.entity->getStorage<DimensionTypeComponent>();
+            active.ids = active.entity->getStorage<ActorUniqueIDComponent>();
         }
     }
     return active_players;
 }
 
-Player *resolve(ActivePlayer &active)
+bool isInDimension(const ActivePlayer &active, DimensionType id)
 {
-    if (!active.entity || !active.entity->isValid()) {
-        return nullptr;
-    }
+    const auto *dimension =
+        active.entity ? active.entity->tryGetComponent<DimensionTypeComponent>(active.dimensions) : nullptr;
+    return dimension != nullptr && dimension->type == id;
+}
+
+Player *resolve(ActivePlayer &active, bool include_removed)
+{
     if (!active.player) {
-        return Player::tryGetFromEntity(*active.entity, false);
+        return Player::tryGetFromEntity(*active.entity, include_removed);
     }
-    return active.player->isRemoved() ? nullptr : active.player;
+    return active.player->isRemoved() && !include_removed ? nullptr : active.player;
 }
 }  // namespace
 
@@ -69,11 +79,35 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
     // times per tick. Fix: walk a snapshot of the level's active users, rebuilt when the list changes.
     const auto id = getDimensionId();
     for (auto &active : getActivePlayers(getLevel())) {
-        if (auto *player = resolve(active); player != nullptr && player->getDimensionId() == id && !callback(*player)) {
+        if (!isInDimension(active, id)) {
+            continue;
+        }
+        if (auto *player = resolve(active, false); player != nullptr && !callback(*player)) {
             break;
         }
     }
 }
+
+#ifdef __linux__
+Actor *Dimension::fetchEntity(ActorUniqueID actor_id, bool get_removed) const
+{
+    // #blameMojang - an id missing from the dimension's entity table, such as a pet's owner, locks every active
+    // user's weak ref and looks up three components. Fix: look for the id in the same snapshot.
+    if (actor_id_entity_id_map_.contains(actor_id)) {
+        return ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::fetchEntity, this, actor_id, get_removed);
+    }
+    for (auto &active : getActivePlayers(getLevel())) {
+        const auto *id = active.entity ? active.entity->tryGetComponent<ActorUniqueIDComponent>(active.ids) : nullptr;
+        if (id == nullptr || id->actor_unique_id != actor_id || actor_id == ActorUniqueID::INVALID_ID) {
+            continue;
+        }
+        if (auto *player = resolve(active, get_removed); player != nullptr && isInDimension(active, getDimensionId())) {
+            return player;
+        }
+    }
+    return nullptr;
+}
+#endif
 
 std::unique_ptr<ChunkBuildOrderPolicyBase> Dimension::_createChunkBuildOrderPolicy()
 {

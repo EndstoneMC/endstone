@@ -55,6 +55,21 @@ public:
         return entt_registry_.try_get<Component>(entity_);
     }
 
+    template <typename Component>
+    using Storage = entt::storage_for_t<const Component, EntityId>;
+
+    template <typename Component>
+    [[nodiscard]] const Storage<Component> *getStorage() const
+    {
+        return std::as_const(entt_registry_).template storage<Component>();
+    }
+
+    template <typename Component>
+    [[nodiscard]] const Component *tryGetComponent(const Storage<Component> *storage) const
+    {
+        return storage != nullptr && storage->contains(entity_) ? &storage->get(entity_) : nullptr;
+    }
+
     template <typename Component, typename... Args>
     decltype(auto) getOrAddComponent(Args &&...args)
     {

@@ -57,6 +57,16 @@ extra = -331
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
 
 [[signatures]]
+name = "_ZNK9Dimension11fetchEntityE13ActorUniqueIDb"
+relative = false
+extra = 0
+# 1. take the Dimension vtable slot that overrides IDimension::fetchEntity: the same body in all Dimension vtables
+# 2. confirm the body: it looks the id up in the unordered_map at this+0x1e0, and when that misses it walks the level's
+#    active users (vtable +0xa28), locks each weak ref and compares ActorUniqueIDComponent
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 18 41 89 D6 49 89 F7 49 89 FD 41 BC FF FF FF FF 48 8B BF ? ? ? ? 48 85 FF"
+
+[[signatures]]
 name = "_ZN11ChunkSource34checkAndLaunchChunkGenerationTasksEb"
 relative = false
 extra = 0

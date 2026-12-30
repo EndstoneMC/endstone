@@ -20,6 +20,7 @@
 
 #include "bedrock/bedrock.h"
 #include "bedrock/core/threading/task_group.h"
+#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/forward.h"
 #include "bedrock/gamerefs/owner_ptr.h"
 #include "bedrock/network/packet.h"
@@ -89,6 +90,9 @@ public:
     ~Dimension() override;
     void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
     ENDSTONE_HOOK void forEachPlayer(brstd::function_ref<bool(Player &)> callback) const override;
+#ifdef __linux__
+    [[nodiscard]] ENDSTONE_HOOK Actor *fetchEntity(ActorUniqueID actor_id, bool get_removed) const override;
+#endif
 
     virtual void init(const br::worldgen::StructureSetRegistry &) = 0;
     virtual void tick() = 0;
@@ -165,5 +169,6 @@ private:
     std::unique_ptr<CircuitSystem> circuit_system_;
     const int CIRCUIT_TICK_RATE;
     int circuit_system_tick_rate_;
+    std::unordered_map<ActorUniqueID, WeakEntityRef> actor_id_entity_id_map_;
     // ...
 };
