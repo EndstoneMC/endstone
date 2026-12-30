@@ -141,16 +141,26 @@ class BlockSource : public IBlockSource,
                     public std::enable_shared_from_this<BlockSource> {
 public:
     explicit BlockSource(ChunkSource &, bool, bool);
+    ~BlockSource() override;
     BlockSource(Level &, Dimension &, ChunkSource &, bool, bool, bool, bool);
     BlockSource(ILevel &, ChunkSource &, bool, bool);
 
     [[nodiscard]] bool isEmptyBlock(const BlockPos &pos) const;
     [[nodiscard]] const Biome &getBiome(const BlockPos &) const;
     [[nodiscard]] bool getPublicSource() const { return public_source_; }
+#ifdef __linux__
+    using IBlockSource::getChunk;
+    [[nodiscard]] ENDSTONE_HOOK LevelChunk *getChunk(const ChunkPos &pos) const override;
+#endif
 
 private:
     const std::thread::id owner_thread_id_;
     const bool allow_unpopulated_chunks_;
     const bool public_source_;
+    ILevel &level_;
+    ChunkSource &chunk_source_;
+    Dimension &dimension_;
+    const Height max_height_;
+    const Height min_height_;
     // ...
 };
