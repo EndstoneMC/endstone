@@ -190,7 +190,7 @@ def make_stubgen(engine: types.ModuleType, modules: dict):
 
         def put_nb_static_property(self, name, prop, parent=None):
             value = getattr(parent, name)
-            text = self.expr_str(value if isinstance(value, str) else str(value), abbrev=False)
+            text = self.expr_str(value if type(value) in (str, int, float, bool) else str(value), abbrev=False)
             self.write_ln(f"{name} = {text}")
             if prop.__doc__ and self.include_docstrings:
                 self.put_docstr(prop.__doc__)
