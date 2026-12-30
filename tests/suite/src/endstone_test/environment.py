@@ -231,6 +231,10 @@ class Environment:
         if not run_command(f'testfor @a[name="{name}",m={game_mode.name.lower()}]'):
             raise AssertionError(f"expected {name} in game mode {game_mode.name}")
 
+    def assert_level(self, name, level):
+        if not run_command(f'testfor @a[name="{name}",l={level},lm={level}]'):
+            raise AssertionError(f"expected {name} at level {level}")
+
     def assert_tag_present(self, name, tag, is_present=True):
         if run_command(f'testfor @a[name="{name}",tag={tag}]') != is_present:
             expected = "present" if is_present else "absent"

@@ -37,6 +37,11 @@ class Client:
         self.sprinting = False
         self.gliding = False
         self.inventory = {}
+        self.item_names = {}
+        self.window = None
+        self.server_closed_container_type = None
+        self.window_items = {}
+        self.enchant_options = []
         self.sent_deltas = []
         self.block_runtime_ids = {}
         self.texts = []
@@ -268,6 +273,42 @@ class Client:
     async def _on_InventorySlotPacket(self, packet):
         if packet.inventory_id == bp.ContainerID.INVENTORY:
             self.inventory[packet.slot] = packet.item
+
+    async def _on_ItemRegistryPacket(self, packet):
+        self.item_names = {item.id: item.name for item in packet.items}
+
+    async def _on_ContainerOpenPacket(self, packet):
+        self.window = packet
+
+    async def _on_ContainerClosePacket(self, packet):
+        if (
+            packet.server_initiated_close
+            and self.window is not None
+            and packet.container_type == bp.ContainerType.ENCHANTMENT
+        ):
+            self.server_closed_container_type = packet.container_type
+
+    async def _on_PlayerEnchantOptionsPacket(self, packet):
+        self.enchant_options = packet.options
+
+    async def _on_ItemStackResponsePacket(self, packet):
+        for response in packet.responses:
+            request_id = response.client_request_id.raw_id
+            if response.result != bp.ItemStackNetResult.SUCCESS:
+                raise RuntimeError(f"the server rejected item stack request {request_id}: {response.result!r}")
+            for container in response.containers:
+                name = container.full_container_name.name
+                for slot in container.slots:
+                    if name in (
+                        bp.ContainerEnumName.HOTBAR_CONTAINER,
+                        bp.ContainerEnumName.COMBINED_HOTBAR_AND_INVENTORY_CONTAINER,
+                    ):
+                        item = self.inventory.get(slot.slot)
+                    else:
+                        item = self.window_items.get((name, slot.slot))
+                    if item is not None and item.net_id_variant == request_id:
+                        net_id = slot.item_stack_net_id
+                        item.net_id_variant = None if net_id is None else net_id.raw_id
 
     async def _on_UpdateBlockPacket(self, packet):
         if packet.layer == 0:
