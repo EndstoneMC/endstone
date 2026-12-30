@@ -1254,6 +1254,21 @@
     <member refid="classendstone_1_1Inventory_1a367187fb26cad50974f6a01f0df9e86c" kind="function"><name>clear</name></member>
     <member refid="classendstone_1_1Inventory_1afc114b9f2e5c05fb1e1388963b8c86e8" kind="function"><name>clear</name></member>
   </compound>
+  <compound refid="classendstone_1_1InventoryEvent" kind="class"><name>endstone::InventoryEvent</name>
+    <member refid="classendstone_1_1InventoryEvent_1ae84a46bd389160f35682200dd6059d67" kind="variable"><name>inventory_</name></member>
+    <member refid="classendstone_1_1InventoryEvent_1a12953387dd746a8cd89aca41bc38904f" kind="function"><name>InventoryEvent</name></member>
+    <member refid="classendstone_1_1InventoryEvent_1aeddefba5188eac8bcd33caefc1ce9ea6" kind="function"><name>getInventory</name></member>
+  </compound>
+  <compound refid="classendstone_1_1InventoryInteractEvent" kind="class"><name>endstone::InventoryInteractEvent</name>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a8eddeba8857db9efdb7b180f6c5bdf20" kind="variable"><name>who_clicked_</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a21d37a3f7bfd48ed44789d2d199c83bb" kind="variable"><name>result_</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a89c63aa0778bc8ea91ccc043221eae92" kind="function"><name>InventoryInteractEvent</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a525b19538457b9e2b9a36191243cf8d8" kind="function"><name>getWhoClicked</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a0aa04dbdef0ecb78d1482e5d81e41582" kind="function"><name>setResult</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a6412b57bfce046c03d5d634879837cdc" kind="function"><name>getResult</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1a6623666b63d44124877a765dd0f3a29d" kind="function"><name>isCancelled</name></member>
+    <member refid="classendstone_1_1InventoryInteractEvent_1ac2a144fe62472a28e136fb18b6a6fd5e" kind="function"><name>setCancelled</name></member>
+  </compound>
   <compound refid="classendstone_1_1IpBanEntry" kind="class"><name>endstone::IpBanEntry</name>
     <member refid="classendstone_1_1IpBanEntry_1a5d1d45ba5dfa2993909e03d945e33125" kind="variable"><name>address_</name></member>
     <member refid="classendstone_1_1IpBanEntry_1a0268afb79ea778f4a19d51f268bcb656" kind="function"><name>IpBanEntry</name></member>
@@ -3249,6 +3264,10 @@
   </compound>
   <compound refid="handler__list_8h" kind="file"><name>handler_list.h</name>
   </compound>
+  <compound refid="inventory__event_8h" kind="file"><name>inventory_event.h</name>
+  </compound>
+  <compound refid="inventory__interact__event_8h" kind="file"><name>inventory_interact_event.h</name>
+  </compound>
   <compound refid="dimension__event_8h" kind="file"><name>dimension_event.h</name>
   </compound>
   <compound refid="level__event_8h" kind="file"><name>level_event.h</name>
@@ -3569,6 +3588,8 @@
   <compound refid="dir_0fd3b458603af3963ebb9c312a9238ec" kind="dir"><name>include/endstone/form</name>
   </compound>
   <compound refid="dir_d44c64559bbebec7f509842c48db8b23" kind="dir"><name>include</name>
+  </compound>
+  <compound refid="dir_d762bdddaaf949e56af1361197bdc822" kind="dir"><name>include/endstone/event/inventory</name>
   </compound>
   <compound refid="dir_d1e84b530b14f41e8b6f5ec1b5dee76c" kind="dir"><name>include/endstone/inventory</name>
   </compound>

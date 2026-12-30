@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classendstone_1_1InventoryInteractEvent" kind="class" language="C++" prot="public">
+    <compoundname>endstone::InventoryInteractEvent</compoundname>
+    <basecompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; InventoryEvent &gt;</basecompoundref>
+    <includes refid="inventory__interact__event_8h" local="no">endstone/event/inventory/inventory_interact_event.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classendstone_1_1InventoryInteractEvent_1a8eddeba8857db9efdb7b180f6c5bdf20" prot="private" static="no" mutable="no">
+        <type><ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt;</type>
+        <definition>NotNull&lt;Player&gt; endstone::InventoryInteractEvent::who_clicked_</definition>
+        <argsstring></argsstring>
+        <name>who_clicked_</name>
+        <qualifiedname>endstone::InventoryInteractEvent::who_clicked_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="73" column="13" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classendstone_1_1InventoryInteractEvent_1a21d37a3f7bfd48ed44789d2d199c83bb" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931a" kindref="member">EventResult</ref></type>
+        <definition>EventResult endstone::InventoryInteractEvent::result_</definition>
+        <argsstring></argsstring>
+        <name>result_</name>
+        <qualifiedname>endstone::InventoryInteractEvent::result_</qualifiedname>
+        <initializer>{<ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa7a1920d61156abc05a60135aefe8bc67" kindref="member">EventResult::Default</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="74" column="17" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="74" bodyend="74"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classendstone_1_1InventoryInteractEvent_1a89c63aa0778bc8ea91ccc043221eae92" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>endstone::InventoryInteractEvent::InventoryInteractEvent</definition>
+        <argsstring>(const NotNull&lt; Inventory &gt; &amp;inventory, const NotNull&lt; Player &gt; &amp;who_clicked)</argsstring>
+        <name>InventoryInteractEvent</name>
+        <qualifiedname>endstone::InventoryInteractEvent::InventoryInteractEvent</qualifiedname>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Inventory" kindref="compound">Inventory</ref> &gt; &amp;</type>
+          <declname>inventory</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
+          <declname>who_clicked</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="29" column="5" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="29" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1InventoryInteractEvent_1a525b19538457b9e2b9a36191243cf8d8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classendstone_1_1NotNull" kindref="compound">NotNull</ref>&lt; <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> &gt; &amp;</type>
+        <definition>const NotNull&lt; Player &gt; &amp; endstone::InventoryInteractEvent::getWhoClicked</definition>
+        <argsstring>() const</argsstring>
+        <name>getWhoClicked</name>
+        <qualifiedname>endstone::InventoryInteractEvent::getWhoClicked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets the player who performed the click.</para>
+<para><simplesect kind="return"><para>The clicking player. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="37" column="20" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1InventoryInteractEvent_1a0aa04dbdef0ecb78d1482e5d81e41582" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void endstone::InventoryInteractEvent::setResult</definition>
+        <argsstring>(EventResult result)</argsstring>
+        <name>setResult</name>
+        <qualifiedname>endstone::InventoryInteractEvent::setResult</qualifiedname>
+        <param>
+          <type><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931a" kindref="member">EventResult</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the result of this event. This will change whether this event is considered cancelled.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the new result for this event </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="see"><para><ref refid="classendstone_1_1InventoryInteractEvent_1a6623666b63d44124877a765dd0f3a29d" kindref="member">isCancelled()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="45" column="10" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1InventoryInteractEvent_1a6412b57bfce046c03d5d634879837cdc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931a" kindref="member">EventResult</ref></type>
+        <definition>EventResult endstone::InventoryInteractEvent::getResult</definition>
+        <argsstring>() const</argsstring>
+        <name>getResult</name>
+        <qualifiedname>endstone::InventoryInteractEvent::getResult</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets the result of this event. The result describes the behavior that will be applied to the inventory in relation to this event.</para>
+<para><simplesect kind="return"><para>the result of this event. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="53" column="18" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1InventoryInteractEvent_1a6623666b63d44124877a765dd0f3a29d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool endstone::InventoryInteractEvent::isCancelled</definition>
+        <argsstring>() const override</argsstring>
+        <name>isCancelled</name>
+        <qualifiedname>endstone::InventoryInteractEvent::isCancelled</qualifiedname>
+        <reimplements refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa">isCancelled</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gets whether this event is cancelled. This is based off of the value returned by <ref refid="classendstone_1_1InventoryInteractEvent_1a6412b57bfce046c03d5d634879837cdc" kindref="member">getResult()</ref>. <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa45f0fb72a0defdfdb01de4b5a5a6876b" kindref="member">EventResult::Allow</ref></computeroutput> and <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa7a1920d61156abc05a60135aefe8bc67" kindref="member">EventResult::Default</ref></computeroutput> will result in a returned value of <computeroutput>false</computeroutput>, but <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa3682d1665cf331373000c20680732d3a" kindref="member">EventResult::Deny</ref></computeroutput> will result in a returned value of <computeroutput>true</computeroutput>.</para>
+<para><simplesect kind="return"><para>whether the event is cancelled </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="62" column="11" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classendstone_1_1InventoryInteractEvent_1ac2a144fe62472a28e136fb18b6a6fd5e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void endstone::InventoryInteractEvent::setCancelled</definition>
+        <argsstring>(bool cancel) override</argsstring>
+        <name>setCancelled</name>
+        <qualifiedname>endstone::InventoryInteractEvent::setCancelled</qualifiedname>
+        <reimplements refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e">setCancelled</reimplements>
+        <param>
+          <type>bool</type>
+          <declname>cancel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Proxy method to <ref refid="classendstone_1_1InventoryInteractEvent_1a0aa04dbdef0ecb78d1482e5d81e41582" kindref="member">setResult()</ref> for the <ref refid="classendstone_1_1Cancellable" kindref="compound">Cancellable</ref> interface. <ref refid="classendstone_1_1InventoryInteractEvent_1a0aa04dbdef0ecb78d1482e5d81e41582" kindref="member">setResult()</ref> is preferred, as it allows you to specify the result beyond <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa3682d1665cf331373000c20680732d3a" kindref="member">EventResult::Deny</ref></computeroutput> and <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa45f0fb72a0defdfdb01de4b5a5a6876b" kindref="member">EventResult::Allow</ref></computeroutput>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cancel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>result becomes <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa3682d1665cf331373000c20680732d3a" kindref="member">EventResult::Deny</ref></computeroutput> if <computeroutput>true</computeroutput>, <computeroutput><ref refid="namespaceendstone_1a5415420c66b97075d7306679e05c931aa45f0fb72a0defdfdb01de4b5a5a6876b" kindref="member">EventResult::Allow</ref></computeroutput> if <computeroutput>false</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/endstone/event/inventory/inventory_interact_event.h" line="70" column="10" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>An abstract base class for events that describe an interaction between a <ref refid="classendstone_1_1Player" kindref="compound">Player</ref> and the contents of an <ref refid="classendstone_1_1Inventory" kindref="compound">Inventory</ref>. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>endstone::Cancellable&lt; InventoryEvent &gt;</label>
+        <link refid="classendstone_1_1Cancellable"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Event</label>
+        <link refid="classendstone_1_1Event"/>
+      </node>
+      <node id="5">
+        <label>endstone::ICancellable</label>
+        <link refid="classendstone_1_1ICancellable"/>
+      </node>
+      <node id="3">
+        <label>endstone::InventoryEvent</label>
+        <link refid="classendstone_1_1InventoryEvent"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::InventoryInteractEvent</label>
+        <link refid="classendstone_1_1InventoryInteractEvent"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>endstone::Cancellable&lt; InventoryEvent &gt;</label>
+        <link refid="classendstone_1_1Cancellable"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>endstone::Event</label>
+        <link refid="classendstone_1_1Event"/>
+      </node>
+      <node id="5">
+        <label>endstone::ICancellable</label>
+        <link refid="classendstone_1_1ICancellable"/>
+      </node>
+      <node id="3">
+        <label>endstone::InventoryEvent</label>
+        <link refid="classendstone_1_1InventoryEvent"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>endstone::InventoryInteractEvent</label>
+        <link refid="classendstone_1_1InventoryInteractEvent"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/endstone/event/inventory/inventory_interact_event.h" line="27" column="1" bodyfile="include/endstone/event/inventory/inventory_interact_event.h" bodystart="27" bodyend="75"/>
+    <listofallmembers>
+      <member refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327" prot="public" virt="virtual"><scope>endstone::InventoryInteractEvent</scope><name>cancel</name></member>
+      <member refid="classendstone_1_1Event_1a28cca8d74920493b449d035540acf023" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>Event</name></member>
+      <member refid="classendstone_1_1Event_1a7199136ebb40e1441bc61e29f83c3cad" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>Event</name></member>
+      <member refid="classendstone_1_1Event_1ad20bafd16e0671578e37390b95e5104c" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>Event</name></member>
+      <member refid="classendstone_1_1Event_1a826fe74f9c4195a36a364b9aeeb321bb" prot="public" virt="pure-virtual"><scope>endstone::InventoryInteractEvent</scope><name>getEventName</name></member>
+      <member refid="classendstone_1_1InventoryEvent_1aeddefba5188eac8bcd33caefc1ce9ea6" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>getInventory</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a6412b57bfce046c03d5d634879837cdc" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>getResult</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a525b19538457b9e2b9a36191243cf8d8" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>getWhoClicked</name></member>
+      <member refid="classendstone_1_1InventoryEvent_1a12953387dd746a8cd89aca41bc38904f" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>InventoryEvent</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a89c63aa0778bc8ea91ccc043221eae92" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>InventoryInteractEvent</name></member>
+      <member refid="classendstone_1_1Event_1ae89b54f63dc32b0c8797a59db69b6931" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>isAsynchronous</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a6623666b63d44124877a765dd0f3a29d" prot="public" virt="virtual"><scope>endstone::InventoryInteractEvent</scope><name>isCancelled</name></member>
+      <member refid="classendstone_1_1Event_1a44a4ff424a8b690c01a2afe10ae68d8f" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>operator=</name></member>
+      <member refid="classendstone_1_1Event_1a1d7fc5400782d20be99a3636aa7f53b9" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>operator=</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a21d37a3f7bfd48ed44789d2d199c83bb" prot="private" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>result_</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1ac2a144fe62472a28e136fb18b6a6fd5e" prot="public" virt="virtual"><scope>endstone::InventoryInteractEvent</scope><name>setCancelled</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a0aa04dbdef0ecb78d1482e5d81e41582" prot="public" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>setResult</name></member>
+      <member refid="classendstone_1_1InventoryInteractEvent_1a8eddeba8857db9efdb7b180f6c5bdf20" prot="private" virt="non-virtual"><scope>endstone::InventoryInteractEvent</scope><name>who_clicked_</name></member>
+      <member refid="classendstone_1_1Event_1a6aeaa8096baba90f8ace94106e0e05f3" prot="public" virt="virtual"><scope>endstone::InventoryInteractEvent</scope><name>~Event</name></member>
+      <member refid="classendstone_1_1ICancellable_1ab6d311fcaa18971f69a1b23f5a856301" prot="public" virt="virtual"><scope>endstone::InventoryInteractEvent</scope><name>~ICancellable</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

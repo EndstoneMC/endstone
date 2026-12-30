@@ -18,6 +18,7 @@
         <name>isCancelled</name>
         <qualifiedname>endstone::Cancellable::isCancelled</qualifiedname>
         <reimplements refid="classendstone_1_1ICancellable_1ad7d9998d26e5339233a01cf718a779ef">isCancelled</reimplements>
+        <reimplementedby refid="classendstone_1_1InventoryInteractEvent_1a6623666b63d44124877a765dd0f3a29d">isCancelled</reimplementedby>
         <briefdescription>
 <para>Gets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. </para>
         </briefdescription>
@@ -37,6 +38,7 @@
         <name>setCancelled</name>
         <qualifiedname>endstone::Cancellable::setCancelled</qualifiedname>
         <reimplements refid="classendstone_1_1ICancellable_1a348a8d847632c98e42510134d82086ef">setCancelled</reimplements>
+        <reimplementedby refid="classendstone_1_1InventoryInteractEvent_1ac2a144fe62472a28e136fb18b6a6fd5e">setCancelled</reimplementedby>
         <param>
           <type>bool</type>
           <declname>cancel</declname>

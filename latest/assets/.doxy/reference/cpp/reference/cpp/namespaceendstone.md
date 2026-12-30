@@ -113,6 +113,8 @@ _Represents a button with text and an optional icon._
 | class | [**Identifier**](classendstone_1_1Identifier.md) &lt;typename T&gt;<br>_Represents a identifier consisting of two components: a namespace and a key._  |
 | class | [**Image**](classendstone_1_1Image.md) <br>_Represents an RGBA image._  |
 | class | [**Inventory**](classendstone_1_1Inventory.md) <br>_Interface to the various inventories._  |
+| class | [**InventoryEvent**](classendstone_1_1InventoryEvent.md) <br> |
+| class | [**InventoryInteractEvent**](classendstone_1_1InventoryInteractEvent.md) <br> |
 | class | [**IpBanEntry**](classendstone_1_1IpBanEntry.md) <br>_Represents an entry for a banned IP address._  |
 | class | [**IpBanList**](classendstone_1_1IpBanList.md) <br>_Represents a ban list, containing banned IP addresses._  |
 | class | [**Item**](classendstone_1_1Item.md) <br>_Represents a base actor in the level._  |

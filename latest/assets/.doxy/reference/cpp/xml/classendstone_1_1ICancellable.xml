@@ -6,6 +6,7 @@
     <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; ActorEvent&lt; Mob &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; BlockEvent &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; ServerEvent &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; InventoryEvent &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; PlayerEvent &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; WeatherEvent &gt;</derivedcompoundref>
     <derivedcompoundref refid="classendstone_1_1Cancellable" prot="public" virt="non-virtual">endstone::Cancellable&lt; EventType &gt;</derivedcompoundref>
@@ -37,6 +38,8 @@
         <reimplementedby refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa">isCancelled</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa">isCancelled</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa">isCancelled</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Cancellable_1a268b73cc5bda0fa5923336d031814faa">isCancelled</reimplementedby>
+        <reimplementedby refid="classendstone_1_1InventoryInteractEvent_1a6623666b63d44124877a765dd0f3a29d">isCancelled</reimplementedby>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -59,6 +62,8 @@
         <reimplementedby refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e">setCancelled</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e">setCancelled</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e">setCancelled</reimplementedby>
+        <reimplementedby refid="classendstone_1_1Cancellable_1aa12df44bcb66924d06a689d0dd07865e">setCancelled</reimplementedby>
+        <reimplementedby refid="classendstone_1_1InventoryInteractEvent_1ac2a144fe62472a28e136fb18b6a6fd5e">setCancelled</reimplementedby>
         <param>
           <type>bool</type>
           <declname>cancel</declname>
@@ -77,6 +82,7 @@
         <argsstring>()=0</argsstring>
         <name>cancel</name>
         <qualifiedname>endstone::ICancellable::cancel</qualifiedname>
+        <reimplementedby refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327">cancel</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327">cancel</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327">cancel</reimplementedby>
         <reimplementedby refid="classendstone_1_1Cancellable_1a3512b47db69c6001f5c0450051308327">cancel</reimplementedby>
@@ -212,7 +218,7 @@
         <childnode refid="24" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="57">
+      <node id="59">
         <label>endstone::Cancellable&lt; EventType &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="1" relation="public-inheritance">
@@ -237,6 +243,12 @@
         </childnode>
       </node>
       <node id="31">
+        <label>endstone::Cancellable&lt; InventoryEvent &gt;</label>
+        <link refid="classendstone_1_1Cancellable"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="33">
         <label>endstone::Cancellable&lt; PlayerEvent &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="1" relation="public-inheritance">
@@ -248,7 +260,7 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="54">
+      <node id="56">
         <label>endstone::Cancellable&lt; WeatherEvent &gt;</label>
         <link refid="classendstone_1_1Cancellable"/>
         <childnode refid="1" relation="public-inheritance">
@@ -257,6 +269,12 @@
       <node id="1">
         <label>endstone::ICancellable</label>
         <link refid="classendstone_1_1ICancellable"/>
+      </node>
+      <node id="32">
+        <label>endstone::InventoryInteractEvent</label>
+        <link refid="classendstone_1_1InventoryInteractEvent"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="23">
         <label>endstone::LeavesDecayEvent</label>
@@ -276,136 +294,136 @@
         <childnode refid="24" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="32">
+      <node id="34">
         <label>endstone::PlayerBedEnterEvent</label>
         <link refid="classendstone_1_1PlayerBedEnterEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="33">
-        <label>endstone::PlayerChatEvent</label>
-        <link refid="classendstone_1_1PlayerChatEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="34">
-        <label>endstone::PlayerCommandEvent</label>
-        <link refid="classendstone_1_1PlayerCommandEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="35">
-        <label>endstone::PlayerDropItemEvent</label>
-        <link refid="classendstone_1_1PlayerDropItemEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerChatEvent</label>
+        <link refid="classendstone_1_1PlayerChatEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="36">
-        <label>endstone::PlayerEditBookEvent</label>
-        <link refid="classendstone_1_1PlayerEditBookEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerCommandEvent</label>
+        <link refid="classendstone_1_1PlayerCommandEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="37">
-        <label>endstone::PlayerEmoteEvent</label>
-        <link refid="classendstone_1_1PlayerEmoteEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerDropItemEvent</label>
+        <link refid="classendstone_1_1PlayerDropItemEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="38">
-        <label>endstone::PlayerGameModeChangeEvent</label>
-        <link refid="classendstone_1_1PlayerGameModeChangeEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerEditBookEvent</label>
+        <link refid="classendstone_1_1PlayerEditBookEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="39">
-        <label>endstone::PlayerInteractActorEvent</label>
-        <link refid="classendstone_1_1PlayerInteractActorEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerEmoteEvent</label>
+        <link refid="classendstone_1_1PlayerEmoteEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="40">
-        <label>endstone::PlayerInteractEvent</label>
-        <link refid="classendstone_1_1PlayerInteractEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerGameModeChangeEvent</label>
+        <link refid="classendstone_1_1PlayerGameModeChangeEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="41">
-        <label>endstone::PlayerItemConsumeEvent</label>
-        <link refid="classendstone_1_1PlayerItemConsumeEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerInteractActorEvent</label>
+        <link refid="classendstone_1_1PlayerInteractActorEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="42">
-        <label>endstone::PlayerItemHeldEvent</label>
-        <link refid="classendstone_1_1PlayerItemHeldEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerInteractEvent</label>
+        <link refid="classendstone_1_1PlayerInteractEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="43">
-        <label>endstone::PlayerJumpEvent</label>
-        <link refid="classendstone_1_1PlayerJumpEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerItemConsumeEvent</label>
+        <link refid="classendstone_1_1PlayerItemConsumeEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="44">
-        <label>endstone::PlayerKickEvent</label>
-        <link refid="classendstone_1_1PlayerKickEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerItemHeldEvent</label>
+        <link refid="classendstone_1_1PlayerItemHeldEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="45">
-        <label>endstone::PlayerLoginEvent</label>
-        <link refid="classendstone_1_1PlayerLoginEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerJumpEvent</label>
+        <link refid="classendstone_1_1PlayerJumpEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="46">
-        <label>endstone::PlayerMoveEvent</label>
-        <link refid="classendstone_1_1PlayerMoveEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="49">
-        <label>endstone::PlayerPickupArrowEvent</label>
-        <link refid="classendstone_1_1PlayerPickupArrowEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="50">
-        <label>endstone::PlayerPickupExperienceEvent</label>
-        <link refid="classendstone_1_1PlayerPickupExperienceEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="51">
-        <label>endstone::PlayerPickupItemEvent</label>
-        <link refid="classendstone_1_1PlayerPickupItemEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="48">
-        <label>endstone::PlayerPortalEvent</label>
-        <link refid="classendstone_1_1PlayerPortalEvent"/>
-        <childnode refid="47" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="52">
-        <label>endstone::PlayerShearActorEvent</label>
-        <link refid="classendstone_1_1PlayerShearActorEvent"/>
-        <childnode refid="31" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="53">
-        <label>endstone::PlayerSkinChangeEvent</label>
-        <link refid="classendstone_1_1PlayerSkinChangeEvent"/>
-        <childnode refid="31" relation="public-inheritance">
+        <label>endstone::PlayerKickEvent</label>
+        <link refid="classendstone_1_1PlayerKickEvent"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
       </node>
       <node id="47">
+        <label>endstone::PlayerLoginEvent</label>
+        <link refid="classendstone_1_1PlayerLoginEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>endstone::PlayerMoveEvent</label>
+        <link refid="classendstone_1_1PlayerMoveEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>endstone::PlayerPickupArrowEvent</label>
+        <link refid="classendstone_1_1PlayerPickupArrowEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>endstone::PlayerPickupExperienceEvent</label>
+        <link refid="classendstone_1_1PlayerPickupExperienceEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>endstone::PlayerPickupItemEvent</label>
+        <link refid="classendstone_1_1PlayerPickupItemEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>endstone::PlayerPortalEvent</label>
+        <link refid="classendstone_1_1PlayerPortalEvent"/>
+        <childnode refid="49" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>endstone::PlayerShearActorEvent</label>
+        <link refid="classendstone_1_1PlayerShearActorEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>endstone::PlayerSkinChangeEvent</label>
+        <link refid="classendstone_1_1PlayerSkinChangeEvent"/>
+        <childnode refid="33" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="49">
         <label>endstone::PlayerTeleportEvent</label>
         <link refid="classendstone_1_1PlayerTeleportEvent"/>
-        <childnode refid="46" relation="public-inheritance">
+        <childnode refid="48" relation="public-inheritance">
         </childnode>
       </node>
       <node id="28">
@@ -426,16 +444,16 @@
         <childnode refid="24" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="55">
+      <node id="57">
         <label>endstone::ThunderChangeEvent</label>
         <link refid="classendstone_1_1ThunderChangeEvent"/>
-        <childnode refid="54" relation="public-inheritance">
+        <childnode refid="56" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="56">
+      <node id="58">
         <label>endstone::WeatherChangeEvent</label>
         <link refid="classendstone_1_1WeatherChangeEvent"/>
-        <childnode refid="54" relation="public-inheritance">
+        <childnode refid="56" relation="public-inheritance">
         </childnode>
       </node>
     </inheritancegraph>
