@@ -480,8 +480,29 @@ class ActorTeleportEvent(ActorEvent, Cancellable):
     @to_location.setter
     def to_location(self, arg1: Location) -> None: ...
 
-class ActorToggleGlideEvent(MobEvent):
+class ActorToggleGlideEvent(MobEvent, Cancellable):
     """Called when an Actor's gliding state is toggled with an elytra."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
     @property
     def is_gliding(self) -> bool:
         """Whether the actor is now gliding or has stopped gliding."""
@@ -1597,14 +1618,56 @@ class PlayerTeleportEvent(PlayerMoveEvent):
         Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
         """
 
-class PlayerToggleSneakEvent(PlayerEvent):
+class PlayerToggleSneakEvent(PlayerEvent, Cancellable):
     """Called when a player toggles their sneaking state."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
     @property
     def is_sneaking(self) -> bool:
         """Returns whether the player is now sneaking or not."""
 
-class PlayerToggleSprintEvent(PlayerEvent):
+class PlayerToggleSprintEvent(PlayerEvent, Cancellable):
     """Called when a player toggles their sprinting state."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
     @property
     def is_sprinting(self) -> bool:
         """Gets whether the player is now sprinting or not."""
@@ -1730,8 +1793,29 @@ class PlayerToggleCrawlEvent(PlayerEvent):
     def is_crawling(self) -> bool:
         """Whether the player is trying to start or stop crawling."""
 
-class PlayerToggleFlightEvent(PlayerEvent):
+class PlayerToggleFlightEvent(PlayerEvent, Cancellable):
     """Called when a player toggles their flying state."""
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
     @property
     def is_flying(self) -> bool:
         """Whether the player is trying to start or stop flying."""

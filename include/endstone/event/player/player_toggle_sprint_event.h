@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "endstone/event/cancellable.h"
 #include "endstone/event/player/player_event.h"
 
 namespace endstone {
@@ -21,11 +22,11 @@ namespace endstone {
 /**
  * @brief Called when a player toggles their sprinting state.
  */
-class PlayerToggleSprintEvent : public PlayerEvent {
+class PlayerToggleSprintEvent : public Cancellable<PlayerEvent> {
 public:
     ENDSTONE_EVENT(PlayerToggleSprintEvent);
     explicit PlayerToggleSprintEvent(const NotNull<Player> &player, bool sprinting)
-        : PlayerEvent(player), sprinting_(sprinting)
+        : Cancellable(player), sprinting_(sprinting)
     {
     }
 

@@ -136,7 +136,7 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                       "Gets or sets the location that this actor moved from.")
         .def_property("to_location", &ActorTeleportEvent::getTo, &ActorTeleportEvent::setTo,
                       "Gets or sets the location that this actor moved to.");
-    bind_event<ActorToggleGlideEvent, ActorEvent<Mob>>(
+    bind_event<ActorToggleGlideEvent, ActorEvent<Mob>, ICancellable>(
         m, "ActorToggleGlideEvent", "Called when an Actor's gliding state is toggled with an elytra.")
         .def_property_readonly("is_gliding", &ActorToggleGlideEvent::isGliding,
                                "Whether the actor is now gliding or has stopped gliding.");
@@ -405,12 +405,12 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                       "Gets or sets the message to send to all online players for this skin change.");
     bind_event<PlayerTeleportEvent, PlayerMoveEvent>(
         m, "PlayerTeleportEvent", "Called when a player is teleported from one location to another.");
-    bind_event<PlayerToggleSneakEvent, PlayerEvent>(m, "PlayerToggleSneakEvent",
-                                                    "Called when a player toggles their sneaking state.")
+    bind_event<PlayerToggleSneakEvent, PlayerEvent, ICancellable>(m, "PlayerToggleSneakEvent",
+                                                                  "Called when a player toggles their sneaking state.")
         .def_property_readonly("is_sneaking", &PlayerToggleSneakEvent::isSneaking,
                                "Returns whether the player is now sneaking or not.");
-    bind_event<PlayerToggleSprintEvent, PlayerEvent>(m, "PlayerToggleSprintEvent",
-                                                     "Called when a player toggles their sprinting state.")
+    bind_event<PlayerToggleSprintEvent, PlayerEvent, ICancellable>(
+        m, "PlayerToggleSprintEvent", "Called when a player toggles their sprinting state.")
         .def_property_readonly("is_sprinting", &PlayerToggleSprintEvent::isSprinting,
                                "Gets whether the player is now sprinting or not.");
     bind_event<PlayerPortalEvent, PlayerTeleportEvent>(m, "PlayerPortalEvent", R"doc(
@@ -439,8 +439,8 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
                                                     "Called when a player toggles their crawling state.")
         .def_property_readonly("is_crawling", &PlayerToggleCrawlEvent::isCrawling,
                                "Whether the player is trying to start or stop crawling.");
-    bind_event<PlayerToggleFlightEvent, PlayerEvent>(m, "PlayerToggleFlightEvent",
-                                                     "Called when a player toggles their flying state.")
+    bind_event<PlayerToggleFlightEvent, PlayerEvent, ICancellable>(m, "PlayerToggleFlightEvent",
+                                                                   "Called when a player toggles their flying state.")
         .def_property_readonly("is_flying", &PlayerToggleFlightEvent::isFlying,
                                "Whether the player is trying to start or stop flying.");
 

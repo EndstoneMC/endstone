@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include <bitset>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -26,6 +28,7 @@
 #include <nlohmann/json.hpp>
 
 #include "bedrock/network/connection_request.h"
+#include "bedrock/network/packet/player_action_packet.h"
 #include "bedrock/network/sub_client_connection_request.h"
 #include "bedrock/world/events/player_events.h"
 #include "bedrock/world/item/item_stack.h"
@@ -58,6 +61,9 @@ struct EndstoneServerPlayerComponent {
     int inventory_transaction_depth = 0;
     std::vector<std::pair<int, ::ItemStack>> inventory_transaction_pending_restores;
     std::optional<BlockPlaceOverride> block_place_override;
+    std::bitset<std::to_underlying(PlayerActionType::Count)> cancelled_held_toggles;
+    std::uint64_t cancelled_held_toggles_tick = 0;
+    bool forced_sneak = false;
 };
 
 class EndstonePlayer : public EndstoneMobBase<Player, ::Player> {

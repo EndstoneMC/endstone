@@ -25,9 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `PlayerPickupExperienceEvent`, called when a player is about to pick up an experience orb, with the orb in `experience_orb`, which a plugin can cancel to leave the orb in the world.
 - Added `PlayerLevelChangeEvent`, called when a player's experience level changes, with the `old_level` and `new_level`.
 - Added a unified `Object::as<T>()` and `is<T>()` casting API, also on `NotNull<T>` and `Nullable<T>`, where `as<T>()` on a handle returns a `Nullable<T>` that shares ownership.
-- Added `PlayerToggleSneakEvent` and `PlayerToggleSprintEvent`, fired when a player starts or stops sneaking or sprinting, with the new state in `is_sneaking` and `is_sprinting` (#452).
+- Added `PlayerToggleSneakEvent` and `PlayerToggleSprintEvent`, fired when a player starts or stops sneaking or sprinting, with the new state in `is_sneaking` and `is_sprinting`; a plugin can cancel either toggle (#452).
 - Added `UnknownCommandEvent`, called when a player or the console runs a command that does not exist, to change or clear the message the sender gets (#507).
-- Added `PlayerToggleFlightEvent`, `PlayerToggleCrawlEvent`, `ActorToggleSwimEvent` and `ActorToggleGlideEvent`, called when a player starts or stops flying or crawling and when an actor starts or stops swimming or gliding, plus `Player.is_crawling` and `Mob.is_swimming` (#481).
+- Added `PlayerToggleFlightEvent`, `PlayerToggleCrawlEvent`, `ActorToggleSwimEvent` and `ActorToggleGlideEvent`, called when a player starts or stops flying or crawling and when an actor starts or stops swimming or gliding, plus `Player.is_crawling` and `Mob.is_swimming`; a plugin can cancel the flight and glide toggles (#481).
 - Added `BookMeta` and `WritableBookMeta`, so a plugin can read and write a book's pages, title, author and generation.
 - Added `CrossbowMeta`, so a plugin can read, set and clear a crossbow's charged projectile.
 - Added `PlayerEditBookEvent`, called when a player edits or signs a book and quill, so a plugin can change the edit with `new_book_meta` and `is_signing` or cancel it (#486).

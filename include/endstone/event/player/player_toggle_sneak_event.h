@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "endstone/event/cancellable.h"
 #include "endstone/event/player/player_event.h"
 
 namespace endstone {
@@ -21,11 +22,11 @@ namespace endstone {
 /**
  * @brief Called when a player toggles their sneaking state.
  */
-class PlayerToggleSneakEvent : public PlayerEvent {
+class PlayerToggleSneakEvent : public Cancellable<PlayerEvent> {
 public:
     ENDSTONE_EVENT(PlayerToggleSneakEvent);
     explicit PlayerToggleSneakEvent(const NotNull<Player> &player, bool sneaking)
-        : PlayerEvent(player), sneaking_(sneaking)
+        : Cancellable(player), sneaking_(sneaking)
     {
     }
 

@@ -36,6 +36,8 @@ class Client:
         self.sneaking = False
         self.sprinting = False
         self.gliding = False
+        self.metadata = {}
+        self.flying_updates = []
         self.inventory = {}
         self.item_names = {}
         self.window = None
@@ -82,8 +84,8 @@ class Client:
     def _ability(self, index):
         for layer in sorted(self._ability_layers, reverse=True):
             abilities_set, ability_values = self._ability_layers[layer]
-            if _bit(abilities_set, index):
-                return _bit(ability_values, index)
+            if bit(abilities_set, index):
+                return bit(ability_values, index)
         return False
 
     async def connect(self):
@@ -227,6 +229,7 @@ class Client:
         self._ability_layers = {
             layer.serialized_layer: (layer.abilities_set, layer.ability_values) for layer in packet.data.layers
         }
+        self.flying_updates.append(self.flying)
 
     async def _on_UpdatePlayerGameTypePacket(self, packet):
         if packet.target_player != self.start_game.entity_id:
@@ -249,10 +252,11 @@ class Client:
         if packet.id != self.runtime_id:
             return
         for item in packet.packed_items.data:
+            self.metadata[item.id] = item.payload.value
             if item.id == bp.ActorDataIDs.RESERVED_0:
-                self.sneaking = _bit(item.payload.value, bp.ActorFlags.SNEAKING)
-                self.sprinting = _bit(item.payload.value, bp.ActorFlags.SPRINTING)
-                self.gliding = _bit(item.payload.value, bp.ActorFlags.GLIDING)
+                self.sneaking = bit(item.payload.value, bp.ActorFlags.SNEAKING)
+                self.sprinting = bit(item.payload.value, bp.ActorFlags.SPRINTING)
+                self.gliding = bit(item.payload.value, bp.ActorFlags.GLIDING)
 
     async def _on_SetActorLinkPacket(self, packet):
         if packet.link.b == self.start_game.entity_id:
@@ -361,5 +365,5 @@ class Client:
         await self.close()
 
 
-def _bit(value, index):
+def bit(value, index):
     return (value >> index) & 1 == 1

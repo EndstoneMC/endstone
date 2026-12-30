@@ -104,6 +104,14 @@ class Bot:
         self._loop.call_soon_threadsafe(self._hold_sprint, sprinting)
 
     @property
+    def metadata(self):
+        return self._client.metadata
+
+    @property
+    def flying_updates(self):
+        return self._client.flying_updates
+
+    @property
     def held_item(self):
         return self._client.inventory.get(self._selected_slot)
 
