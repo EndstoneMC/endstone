@@ -162,7 +162,10 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
         .def_property_readonly("source", &BlockCookEvent::getSource, py::return_value_policy::reference_internal,
                                "Gets the smelted ItemStack for this event")
         .def_property("result", &BlockCookEvent::getResult, &BlockCookEvent::setResult,
-                      "Gets or sets the resultant ItemStack for this event");
+                      "Gets or sets the resultant ItemStack for this event")
+        .def_property_readonly("recipe", &BlockCookEvent::getRecipe,
+                               "Gets the cooking recipe associated with this event, or None if no loaded recipe "
+                               "matches the source");
     bind_event<BlockGrowEvent, BlockEvent, ICancellable>(m, "BlockGrowEvent",
                                                          "Called when a block grows naturally in the world.\n"
                                                          "If a Block Grow event is cancelled, the block will not grow.")

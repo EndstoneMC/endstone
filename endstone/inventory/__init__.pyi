@@ -10,10 +10,14 @@ from endstone.map import MapView
 from endstone.nbt import CompoundTag
 
 __all__ = [
+    "BlastingRecipe",
     "BookMeta",
+    "CampfireRecipe",
+    "CookingRecipe",
     "CraftingRecipe",
     "CrossbowMeta",
     "EquipmentSlot",
+    "FurnaceRecipe",
     "Inventory",
     "ItemFactory",
     "ItemMeta",
@@ -25,6 +29,7 @@ __all__ = [
     "RecipeChoice",
     "ShapedRecipe",
     "ShapelessRecipe",
+    "SmokingRecipe",
     "WritableBookMeta",
 ]
 
@@ -148,9 +153,10 @@ class RecipeChoice:
     """
     def test(self, item: ItemStack) -> bool:
         """
-        Checks whether an item satisfies this choice, as when crafting.
+        Checks whether an item satisfies this choice, ignoring its name and lore.
 
-        A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.
+        A choice read from one of the server's cooking recipes accepts a stack with enchantments or an item lock; every
+        other choice rejects it.
         """
 
     class ItemTypeChoice(RecipeChoice):
@@ -249,6 +255,32 @@ class ShapelessRecipe(CraftingRecipe):
     @property
     def choice_list(self) -> list[RecipeChoice]:
         """Get the list of ingredient choices."""
+
+class CookingRecipe(Recipe):
+    """Represents a cooking recipe."""
+    @property
+    def id(self) -> Identifier[Recipe]:
+        """Get the identifier of this recipe."""
+
+    @property
+    def input_choice(self) -> RecipeChoice:
+        """Get the input choice."""
+
+class FurnaceRecipe(CookingRecipe):
+    """Represents a furnace recipe."""
+    def __init__(self, id: Identifier[Recipe] | str, result: ItemStack, input: RecipeChoice) -> None: ...
+
+class BlastingRecipe(CookingRecipe):
+    """Represents a blasting recipe."""
+    def __init__(self, id: Identifier[Recipe] | str, result: ItemStack, input: RecipeChoice) -> None: ...
+
+class SmokingRecipe(CookingRecipe):
+    """Represents a smoking recipe."""
+    def __init__(self, id: Identifier[Recipe] | str, result: ItemStack, input: RecipeChoice) -> None: ...
+
+class CampfireRecipe(CookingRecipe):
+    """Represents a campfire recipe."""
+    def __init__(self, id: Identifier[Recipe] | str, result: ItemStack, input: RecipeChoice) -> None: ...
 
 class ItemMeta:
     """Represents the metadata of a generic item."""

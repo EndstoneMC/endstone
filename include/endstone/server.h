@@ -443,13 +443,16 @@ public:
     /**
      * Get the Recipe for the given identifier.
      *
+     * @note An identifier shared by several cooking stations gives the recipe of the first of furnace, blast furnace,
+     * smoker and campfire that has it.
+     *
      * @param id the identifier of the recipe to return
      * @return the recipe for the given identifier or nullptr
      */
     [[nodiscard]] virtual Nullable<Recipe> getRecipe(Identifier<Recipe> id) const = 0;
 
     /**
-     * Gets the list of shaped and shapeless crafting recipes.
+     * Gets the list of shaped, shapeless and cooking recipes.
      *
      * @return the recipes, empty before the level is loaded
      */

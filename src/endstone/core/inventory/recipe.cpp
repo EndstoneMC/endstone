@@ -24,11 +24,37 @@
 #include "bedrock/world/item/item.h"
 #include "bedrock/world/item/item_lock_helper.h"
 #include "bedrock/world/item/item_stack.h"
+#include "bedrock/world/level/block/crafting_tags.h"
+#include "bedrock/world/level/block/furnace_types.h"
 #include "endstone/core/inventory/item_stack.h"
+#include "endstone/inventory/blasting_recipe.h"
+#include "endstone/inventory/campfire_recipe.h"
+#include "endstone/inventory/furnace_recipe.h"
+#include "endstone/inventory/smoking_recipe.h"
 
 namespace endstone::core {
 
-NotNull<RecipeChoice> EndstoneRecipeChoice::fromMinecraft(const ::RecipeIngredient &ingredient)
+namespace {
+template <typename Choice>
+class EndstoneCookingChoice : public Choice {
+public:
+    template <typename... Args>
+    explicit EndstoneCookingChoice(const ::ItemDescriptor &descriptor, Args &&...args)
+        : Choice(std::forward<Args>(args)...), descriptor_(descriptor)
+    {
+    }
+
+    [[nodiscard]] bool test(const ItemStack &item) const override
+    {
+        return descriptor_.sameItem(EndstoneItemStack::toMinecraft(item).getDescriptor(), true);
+    }
+
+private:
+    ::ItemDescriptor descriptor_;
+};
+}  // namespace
+
+NotNull<RecipeChoice> EndstoneRecipeChoice::fromMinecraft(const ::RecipeIngredient &ingredient, bool is_cooking)
 {
     std::vector<ItemTypeId> item_types;
     std::optional<ItemStack> exact_item;
@@ -43,10 +69,21 @@ NotNull<RecipeChoice> EndstoneRecipeChoice::fromMinecraft(const ::RecipeIngredie
     });
 
     if (exact_item) {
-        return std::make_shared<RecipeChoice::ExactChoice>(std::vector{std::move(*exact_item)});
+        std::vector choices{std::move(*exact_item)};
+        if (is_cooking) {
+            return std::make_shared<EndstoneCookingChoice<RecipeChoice::ExactChoice>>(ingredient, std::move(choices));
+        }
+        return std::make_shared<RecipeChoice::ExactChoice>(std::move(choices));
     }
     if (!item_types.empty()) {
+        if (is_cooking) {
+            return std::make_shared<EndstoneCookingChoice<RecipeChoice::ItemTypeChoice>>(ingredient,
+                                                                                         std::move(item_types));
+        }
         return std::make_shared<RecipeChoice::ItemTypeChoice>(std::move(item_types));
+    }
+    if (is_cooking) {
+        return std::make_shared<EndstoneCookingChoice<RecipeChoice::PredicateChoice>>(ingredient);
     }
     return std::make_shared<EndstonePredicateChoice>(ingredient);
 }
@@ -81,6 +118,27 @@ Nullable<Recipe> EndstoneRecipe::fromMinecraft(const ::Recipe &recipe)
 
     const RecipeId id(recipe.getRecipeId());
     auto result = EndstoneItemStack::fromMinecraft(recipe.getResultItems().front());
+
+    const auto &tag = recipe.getTag();
+    if (tag != CraftingTag::CRAFTING_TABLE) {
+        if (recipe.getIngredients().size() != 1) {
+            return nullptr;
+        }
+        auto input = EndstoneRecipeChoice::fromMinecraft(recipe.getIngredients().front(), true);
+        if (tag == FURNACE_TAG) {
+            return std::make_shared<FurnaceRecipe>(id, std::move(result), std::move(input));
+        }
+        if (tag == BLAST_FURNACE_TAG) {
+            return std::make_shared<BlastingRecipe>(id, std::move(result), std::move(input));
+        }
+        if (tag == SMOKER_TAG) {
+            return std::make_shared<SmokingRecipe>(id, std::move(result), std::move(input));
+        }
+        if (tag == CAMPFIRE_TAG || tag == SOUL_CAMPFIRE_TAG) {
+            return std::make_shared<CampfireRecipe>(id, std::move(result), std::move(input));
+        }
+        return nullptr;
+    }
 
     if (recipe.isShapeless()) {
         if (recipe.getIngredients().size() > 9) {

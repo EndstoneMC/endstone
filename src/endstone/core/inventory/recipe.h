@@ -25,7 +25,7 @@ namespace endstone::core {
 
 class EndstoneRecipeChoice {
 public:
-    static NotNull<RecipeChoice> fromMinecraft(const ::RecipeIngredient &ingredient);
+    static NotNull<RecipeChoice> fromMinecraft(const ::RecipeIngredient &ingredient, bool is_cooking = false);
     static bool test(const ::ItemStackBase &item, std::span<const ::ItemDescriptor> alternatives);
 };
 

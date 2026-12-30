@@ -8,7 +8,7 @@ from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block, BlockFace, BlockState
 from endstone.command import CommandSender
 from endstone.damage import DamageSource
-from endstone.inventory import BookMeta, EquipmentSlot, Inventory, ItemStack
+from endstone.inventory import BookMeta, CookingRecipe, EquipmentSlot, Inventory, ItemStack
 from endstone.lang import Translatable
 from endstone.level import Chunk, Dimension, Level, Location
 from endstone.map import MapView
@@ -587,6 +587,11 @@ class BlockCookEvent(BlockEvent, Cancellable):
 
     @result.setter
     def result(self, arg1: ItemStack) -> None: ...
+    @property
+    def recipe(self) -> CookingRecipe | None:
+        """
+        Gets the cooking recipe associated with this event, or None if no loaded recipe matches the source
+        """
 
 class BlockGrowEvent(BlockEvent, Cancellable):
     """

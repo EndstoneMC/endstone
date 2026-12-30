@@ -15,6 +15,7 @@
 #include "endstone/core/server.h"
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <cctype>
 #include <charconv>
@@ -54,6 +55,7 @@
 #include "bedrock/world/item/enchanting/enchant.h"
 #include "bedrock/world/level/block/block_descriptor.h"
 #include "bedrock/world/level/block/crafting_tags.h"
+#include "bedrock/world/level/block/furnace_types.h"
 #include "bedrock/world/level/chunk/main_chunk_source.h"
 #include "bedrock/world/scores/server_scoreboard.h"
 #include "endstone/actor/actor_type.h"
@@ -105,6 +107,9 @@ namespace py = pybind11;
 namespace endstone::core {
 
 namespace {
+const std::array RECIPE_TAGS = {
+    &CraftingTag::CRAFTING_TABLE, &FURNACE_TAG, &BLAST_FURNACE_TAG, &SMOKER_TAG, &CAMPFIRE_TAG, &SOUL_CAMPFIRE_TAG};
+
 std::thread::id &mainThread()
 {
     static std::thread::id thread_id;
@@ -968,9 +973,11 @@ Nullable<Recipe> EndstoneServer::getRecipe(Identifier<Recipe> id) const
         return nullptr;
     }
     const auto &recipes = level_->getHandle().getRecipes().getRecipesAllTags();
-    const auto it =
-        std::ranges::find_if(recipes, [](const auto &entry) { return entry.first == CraftingTag::CRAFTING_TABLE; });
-    if (it != recipes.end()) {
+    for (const auto *tag : RECIPE_TAGS) {
+        const auto it = std::ranges::find_if(recipes, [tag](const auto &entry) { return entry.first == *tag; });
+        if (it == recipes.end()) {
+            continue;
+        }
         for (const auto &[recipe_id, recipe] : it->second) {
             if (RecipeId(recipe_id) == id) {
                 return EndstoneRecipe::fromMinecraft(*recipe);
@@ -987,10 +994,16 @@ std::vector<NotNull<Recipe>> EndstoneServer::getRecipes() const
         return result;
     }
     const auto &recipes = level_->getHandle().getRecipes().getRecipesAllTags();
-    const auto it =
-        std::ranges::find_if(recipes, [](const auto &entry) { return entry.first == CraftingTag::CRAFTING_TABLE; });
-    if (it != recipes.end()) {
+    const auto campfire = std::ranges::find_if(recipes, [](const auto &entry) { return entry.first == CAMPFIRE_TAG; });
+    for (const auto *tag : RECIPE_TAGS) {
+        const auto it = std::ranges::find_if(recipes, [tag](const auto &entry) { return entry.first == *tag; });
+        if (it == recipes.end()) {
+            continue;
+        }
         for (const auto &[recipe_id, recipe] : it->second) {
+            if (*tag == SOUL_CAMPFIRE_TAG && campfire != recipes.end() && campfire->second.contains(recipe_id)) {
+                continue;
+            }
             if (const auto entry = EndstoneRecipe::fromMinecraft(*recipe)) {
                 result.push_back(entry.value());
             }

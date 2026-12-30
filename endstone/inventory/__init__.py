@@ -4,10 +4,14 @@ __getattr__, __dir__, __all__ = lazy.attach(
     "endstone._python",
     submod_attrs={
         "inventory": [
+            "BlastingRecipe",
             "BookMeta",
+            "CampfireRecipe",
+            "CookingRecipe",
             "CraftingRecipe",
             "CrossbowMeta",
             "EquipmentSlot",
+            "FurnaceRecipe",
             "Inventory",
             "ItemFactory",
             "ItemMeta",
@@ -19,6 +23,7 @@ __getattr__, __dir__, __all__ = lazy.attach(
             "RecipeChoice",
             "ShapedRecipe",
             "ShapelessRecipe",
+            "SmokingRecipe",
             "WritableBookMeta",
         ],
     },

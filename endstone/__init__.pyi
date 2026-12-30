@@ -197,6 +197,10 @@ class Server:
         """
         Get the Recipe for the given identifier.
 
+        Note:
+            An identifier shared by several cooking stations gives the recipe of the first of furnace, blast
+            furnace, smoker and campfire that has it.
+
         Args:
             id: The identifier of the recipe to return.
 
@@ -206,7 +210,7 @@ class Server:
 
     @property
     def recipes(self) -> list[Recipe]:
-        """Gets the list of shaped and shapeless crafting recipes."""
+        """Gets the list of shaped, shapeless and cooking recipes."""
 
     @property
     def scoreboard(self) -> Scoreboard | None:

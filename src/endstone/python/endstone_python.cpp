@@ -377,6 +377,10 @@ void init_server(py::class_<Server> &server)
         .def("get_recipe", &Server::getRecipe, py::arg("id"), R"doc(
             Get the Recipe for the given identifier.
 
+            Note:
+                An identifier shared by several cooking stations gives the recipe of the first of furnace, blast
+                furnace, smoker and campfire that has it.
+
             Args:
                 id: The identifier of the recipe to return.
 
@@ -384,7 +388,7 @@ void init_server(py::class_<Server> &server)
                 The recipe for the given identifier or `None`.
         )doc")
         .def_property_readonly("recipes", &Server::getRecipes,
-                               "Gets the list of shaped and shapeless crafting recipes.")
+                               "Gets the list of shaped, shapeless and cooking recipes.")
         .def_property_readonly("scoreboard", &Server::getScoreboard,
                                "Gets the primary Scoreboard controlled by the server.")
         .def("create_scoreboard", &Server::createScoreboard, "Creates a new Scoreboard to be tracked by the server.")

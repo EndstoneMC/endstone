@@ -4,6 +4,7 @@ import pytest
 from endstone_test import listen, run_command
 
 from endstone.event import BlockCookEvent
+from endstone.inventory import CampfireRecipe, ItemStack
 
 CAMPFIRE = (8, 1, 8)
 COOKING_TICKS = 600
@@ -29,9 +30,11 @@ async def _ready_to_click(env, bot):
 @pytest.mark.max_ticks(COOKING_TICKS + 200)
 async def test_cooking_fires_the_event_and_drops_an_item(env, server, bot):
     cooked = []
+    recipes = []
 
     def record(event):
         cooked.append((event.block.type, event.source.type, event.result.type))
+        recipes.append(event.recipe)
 
     with _bot_holding_raw_cod(env, bot):
         await _ready_to_click(env, bot)
@@ -40,6 +43,10 @@ async def test_cooking_fires_the_event_and_drops_an_item(env, server, bot):
             await env.until(lambda: cooked)
         env.assert_entity_present("item", CAMPFIRE, search_distance=2)
     assert cooked == [("minecraft:campfire", "minecraft:cod", "minecraft:cooked_cod")]
+    [recipe] = recipes
+    assert isinstance(recipe, CampfireRecipe)
+    assert recipe.result.type.id == "minecraft:cooked_cod"
+    assert recipe.input_choice.test(ItemStack("minecraft:cod"))
 
 
 @pytest.mark.max_ticks(COOKING_TICKS + 200)

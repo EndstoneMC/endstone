@@ -34,9 +34,10 @@ public:
     class PredicateChoice;
 
     /**
-     * Checks whether an item satisfies this choice, as when crafting.
+     * Checks whether an item satisfies this choice, ignoring its name and lore.
      *
-     * A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.
+     * A choice read from one of the server's cooking recipes accepts a stack with enchantments or an item lock; every
+     * other choice rejects it.
      *
      * @param item the item to check
      * @return true if the item satisfies this choice

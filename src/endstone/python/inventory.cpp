@@ -52,9 +52,10 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
         All choices within a recipe must be satisfied for it to be craftable.
     )doc");
     recipe_choice.def("test", &RecipeChoice::test, py::arg("item"), R"doc(
-        Checks whether an item satisfies this choice, as when crafting.
+        Checks whether an item satisfies this choice, ignoring its name and lore.
 
-        A stack with enchantments or an item lock never satisfies a choice, and its name and lore are ignored.
+        A choice read from one of the server's cooking recipes accepts a stack with enchantments or an item lock; every
+        other choice rejects it.
     )doc");
     py::class_<RecipeChoice::ItemTypeChoice, RecipeChoice, py::smart_holder>(
         recipe_choice, "ItemTypeChoice",
@@ -125,6 +126,22 @@ void init_inventory(py::module_ &m, py::class_<ItemStack> &item_stack)
                 ValueError: If the recipe already has 9 ingredients.
         )doc")
         .def_property_readonly("choice_list", &ShapelessRecipe::getChoiceList, "Get the list of ingredient choices.");
+
+    py::class_<CookingRecipe, Recipe, py::smart_holder>(m, "CookingRecipe", "Represents a cooking recipe.")
+        .def_property_readonly("id", &CookingRecipe::getId, "Get the identifier of this recipe.")
+        .def_property_readonly("input_choice", &CookingRecipe::getInputChoice, "Get the input choice.");
+    py::class_<FurnaceRecipe, CookingRecipe, py::smart_holder>(m, "FurnaceRecipe", "Represents a furnace recipe.")
+        .def(py::init<RecipeId, ItemStack, NotNull<RecipeChoice>>(), py::arg("id"), py::arg("result"),
+             py::arg("input"));
+    py::class_<BlastingRecipe, CookingRecipe, py::smart_holder>(m, "BlastingRecipe", "Represents a blasting recipe.")
+        .def(py::init<RecipeId, ItemStack, NotNull<RecipeChoice>>(), py::arg("id"), py::arg("result"),
+             py::arg("input"));
+    py::class_<SmokingRecipe, CookingRecipe, py::smart_holder>(m, "SmokingRecipe", "Represents a smoking recipe.")
+        .def(py::init<RecipeId, ItemStack, NotNull<RecipeChoice>>(), py::arg("id"), py::arg("result"),
+             py::arg("input"));
+    py::class_<CampfireRecipe, CookingRecipe, py::smart_holder>(m, "CampfireRecipe", "Represents a campfire recipe.")
+        .def(py::init<RecipeId, ItemStack, NotNull<RecipeChoice>>(), py::arg("id"), py::arg("result"),
+             py::arg("input"));
 
     py::class_<ItemMeta, py::smart_holder>(m, "ItemMeta", "Represents the metadata of a generic item.")
         .def("clone", &ItemMeta::clone, "Creates a clone of the current metadata.")

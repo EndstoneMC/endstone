@@ -1,6 +1,6 @@
 import pytest
 
-from endstone.inventory import ItemStack, RecipeChoice, ShapedRecipe, ShapelessRecipe
+from endstone.inventory import FurnaceRecipe, ItemStack, RecipeChoice, ShapedRecipe, ShapelessRecipe
 from endstone.nbt import ByteTag, CompoundTag
 
 
@@ -53,6 +53,34 @@ def test_recipe_is_found_by_its_id_and_lists_every_tagged_item(server):
         assert isinstance(choice, RecipeChoice.ItemTypeChoice)
         assert {"minecraft:oak_planks", "minecraft:spruce_planks"} <= set(map(str, choice.item_types))
     assert server.get_recipe("endstone_test:missing") is None
+
+
+def test_furnace_recipe_has_its_input_and_result(server):
+    recipe = server.get_recipe("minecraft:furnace_iron_ore")
+    assert isinstance(recipe, FurnaceRecipe)
+    assert recipe.result.type.id == "minecraft:iron_ingot"
+    assert recipe.result.amount == 1
+    assert recipe.input_choice.test(ItemStack("minecraft:iron_ore"))
+
+    enchanted = ItemStack("minecraft:iron_ore")
+    meta = enchanted.item_meta
+    meta.add_enchant("minecraft:unbreaking", 1, True)
+    enchanted.item_meta = meta
+    assert recipe.input_choice.test(enchanted)
+
+
+@pytest.mark.parametrize(
+    "result, types",
+    [
+        ("minecraft:iron_ingot", {"BlastingRecipe", "FurnaceRecipe"}),
+        ("minecraft:cooked_cod", {"CampfireRecipe", "FurnaceRecipe", "SmokingRecipe"}),
+    ],
+)
+def test_each_cooking_station_lists_its_recipes_once(server, result, types):
+    recipes = [recipe for recipe in server.recipes if not isinstance(recipe, (ShapedRecipe, ShapelessRecipe))]
+    keys = [(type(recipe).__name__, str(recipe.id)) for recipe in recipes if recipe.result.type.id == result]
+    assert len(set(keys)) == len(keys)
+    assert {name for name, _ in keys} == types
 
 
 def test_choice_answers_as_crafting_does(server):
