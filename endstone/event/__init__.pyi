@@ -8,7 +8,7 @@ from endstone.actor import Actor, ActorType, Item, Mob
 from endstone.block import Block, BlockFace, BlockState
 from endstone.command import CommandSender
 from endstone.damage import DamageSource
-from endstone.inventory import BookMeta, EquipmentSlot, ItemStack
+from endstone.inventory import BookMeta, EquipmentSlot, Inventory, ItemStack
 from endstone.lang import Translatable
 from endstone.level import Chunk, Dimension, Level, Location
 from endstone.map import MapView
@@ -49,6 +49,8 @@ __all__ = [
     "Event",
     "EventPriority",
     "EventResult",
+    "InventoryEvent",
+    "InventoryInteractEvent",
     "LeavesDecayEvent",
     "LevelEvent",
     "MapInitializeEvent",
@@ -1728,6 +1730,52 @@ class PlayerToggleFlightEvent(PlayerEvent):
     @property
     def is_flying(self) -> bool:
         """Whether the player is trying to start or stop flying."""
+
+class InventoryEvent(Event):
+    """Represents a player related inventory event."""
+    @property
+    def inventory(self) -> Inventory:
+        """The primary `Inventory` involved in this transaction."""
+
+class InventoryInteractEvent(InventoryEvent, Cancellable):
+    """
+    An abstract base class for events that describe an interaction between a `Player` and the contents of an
+    `Inventory`.
+    """
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @property
+    def who_clicked(self) -> Player:
+        """The player who performed the click."""
+
+    @property
+    def result(self) -> EventResult:
+        """
+        Gets or sets the result of this event. The result describes the behavior that will be applied to the inventory
+        in relation to this event, and changes whether this event is considered cancelled.
+        """
+
+    @result.setter
+    def result(self, arg1: EventResult) -> None: ...
 
 class ServerEvent(Event):
     """Represents a server-related event"""

@@ -441,6 +441,22 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
         .def_property_readonly("is_flying", &PlayerToggleFlightEvent::isFlying,
                                "Whether the player is trying to start or stop flying.");
 
+    // Inventory events
+    bind_event<InventoryEvent, Event>(m, "InventoryEvent", "Represents a player related inventory event.")
+        .def_property_readonly("inventory", &InventoryEvent::getInventory,
+                               "The primary `Inventory` involved in this transaction.");
+    bind_event<InventoryInteractEvent, InventoryEvent, ICancellable>(m, "InventoryInteractEvent", R"doc(
+    An abstract base class for events that describe an interaction between a `Player` and the contents of an
+    `Inventory`.
+)doc")
+        .def_property_readonly("who_clicked", &InventoryInteractEvent::getWhoClicked,
+                               "The player who performed the click.")
+        .def_property("result", &InventoryInteractEvent::getResult, &InventoryInteractEvent::setResult,
+                      R"doc(
+    Gets or sets the result of this event. The result describes the behavior that will be applied to the inventory
+    in relation to this event, and changes whether this event is considered cancelled.
+)doc");
+
     // Server events
     bind_event<ServerEvent, Event>(m, "ServerEvent", "Represents a server-related event");
     bind_event<BroadcastMessageEvent, ServerEvent, ICancellable>(

@@ -1,4 +1,11 @@
-from endstone.event import Cancellable, Event, PlayerChatEvent, PlayerJoinEvent
+from endstone.event import (
+    Cancellable,
+    Event,
+    InventoryEvent,
+    InventoryInteractEvent,
+    PlayerChatEvent,
+    PlayerJoinEvent,
+)
 
 
 class CustomEvent(Event):
@@ -75,6 +82,10 @@ class TestBuiltinEvents:
 
     def test_not_cancellable(self):
         assert not issubclass(PlayerJoinEvent, Cancellable)
+
+    def test_inventory_interact(self):
+        assert issubclass(InventoryInteractEvent, InventoryEvent)
+        assert issubclass(InventoryInteractEvent, Cancellable)
 
     def test_custom_cancellable_is_not_a_builtin(self):
         assert not issubclass(CancellableCustomEvent, PlayerChatEvent)
