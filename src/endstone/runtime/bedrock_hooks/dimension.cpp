@@ -35,17 +35,19 @@ struct ActivePlayer {
     const EntityContext::Storage<DimensionTypeComponent> *dimensions = nullptr;
     const EntityContext::Storage<ActorUniqueIDComponent> *ids = nullptr;
 };
-std::vector<ActivePlayer> active_players;
+using ActivePlayers = std::vector<ActivePlayer>;
+auto active_players = std::make_shared<ActivePlayers>();
 
-std::vector<ActivePlayer> &getActivePlayers(const Level &level)
+std::shared_ptr<ActivePlayers> getActivePlayers(const Level &level)
 {
     const auto &users = level.getActiveUsers();
-    if (std::ranges::equal(users, active_players, {}, {}, &ActivePlayer::user)) {
+    if (std::ranges::equal(users, *active_players, {}, {}, &ActivePlayer::user)) {
         return active_players;
     }
-    active_players.clear();
+    // A walk whose callback changed the users may still be on the old list, so it keeps that one.
+    active_players = std::make_shared<ActivePlayers>();
     for (const auto &user : users) {
-        auto &active = active_players.emplace_back();
+        auto &active = active_players->emplace_back();
         active.user = user;
         if (auto entity = user.weak_entity.unwrap()) {
             active.entity.emplace(*entity);
@@ -78,7 +80,8 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
     // #blameMojang - each call locks every active user's weak ref and looks up three components, thousands of
     // times per tick. Fix: walk a snapshot of the level's active users, rebuilt when the list changes.
     const auto id = getDimensionId();
-    for (auto &active : getActivePlayers(getLevel())) {
+    const auto players = getActivePlayers(getLevel());
+    for (auto &active : *players) {
         if (!isInDimension(active, id)) {
             continue;
         }
@@ -96,7 +99,8 @@ Actor *Dimension::fetchEntity(ActorUniqueID actor_id, bool get_removed) const
     if (actor_id_entity_id_map_.contains(actor_id)) {
         return ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::fetchEntity, this, actor_id, get_removed);
     }
-    for (auto &active : getActivePlayers(getLevel())) {
+    const auto players = getActivePlayers(getLevel());
+    for (auto &active : *players) {
         const auto *id = active.entity ? active.entity->tryGetComponent<ActorUniqueIDComponent>(active.ids) : nullptr;
         if (id == nullptr || id->actor_unique_id != actor_id || actor_id == ActorUniqueID::INVALID_ID) {
             continue;
