@@ -73,7 +73,7 @@ paths:
 
 ## Adding and deleting entries
 
-- Every entry resolves on the target build: resolve a missing symbol and keep its use. A bump re-cuts or deletes entries; a new entry comes with a feature, through the ladder in `rules/hooks.md`.
+- Every entry resolves on the target build: resolve a missing symbol and keep its use. A bump re-cuts or deletes entries; a new entry comes with a feature, through the ladder in `rules/reaching-bds.md`.
 - Delete an entry when its last consumer is gone (a live hook, a `BEDROCK_CALL` in a `src/bedrock` definition, a `BEDROCK_VAR`), together with that `BEDROCK_CALL` definition, keeping the declaration. A hook is live when its detour is in the runtime library's export table (`rules/hooks.md`). Search for uses through `BEDROCK_CTOR` and member pointers too.
 - After merging `vX.Y` into `develop`, diff the configs against the first parent and drop the entries `develop` had deleted.
 
