@@ -14,39 +14,84 @@
 
 #include "endstone/core/level/poi_update_queue.h"
 
+#ifdef __linux__
 #include "bedrock/world/level/dimension/dimension.h"
 #include "bedrock/world/level/level.h"
+#include "bedrock/world/level/poi/poi_manager.h"
+#include "endstone/core/logger_factory.h"
 
 namespace endstone::core {
 
-std::mutex PoiUpdateQueue::mutex_;
-std::vector<PoiUpdateQueue::Update> PoiUpdateQueue::updates_;
-
-void PoiUpdateQueue::add(const ::Dimension &dimension, const ::BlockPos &pos, const ::Block &old_block,
-                         const ::Block &new_block)
+PoiUpdateQueue &PoiUpdateQueue::getInstance()
 {
-    const std::lock_guard lock(mutex_);
-    updates_.push_back({&dimension, pos, &old_block, &new_block});
+    static PoiUpdateQueue queue;
+    return queue;
 }
 
-void PoiUpdateQueue::applyAll(::Level &level)
+void PoiUpdateQueue::submit(Update update)
 {
-    std::vector<Update> updates;
-    {
-        const std::lock_guard lock(mutex_);
-        updates.swap(updates_);
+    try {
+        add(std::move(update));
     }
-    if (updates.empty()) {
-        return;
+    catch (...) {
+        LoggerFactory::getLogger("Endstone").error("Could not queue a POI update.");
     }
-    level.forEachDimension([&updates](::Dimension &dimension) {
-        for (const auto &update : updates) {
-            if (update.dimension == &dimension) {
-                dimension.updatePoiBlockStateChange(update.pos, *update.old_block, *update.new_block);
+}
+
+bool PoiUpdateQueue::applyAll(::Level &level)
+{
+    if (!isServerThread()) {
+        return false;
+    }
+    try {
+        return drain([&level](Update &update) {
+            const auto owner = update.dimension.lock();
+            if (!owner) {
+                return;
             }
-        }
-        return true;
-    });
+            const auto current = level.getDimension(owner->getDimensionId()).unwrap();
+            if (!current || &*current != owner.get()) {
+                return;
+            }
+            auto *manager = current->getPoiManager();
+            if (!manager) {
+                return;
+            }
+            if (const auto *change = std::get_if<Change>(&update.edit)) {
+                if (change->old_type) {
+                    manager->remove(change->pos);
+                }
+                if (change->new_type) {
+                    manager->add(change->pos, *change->new_type);
+                }
+                return;
+            }
+            auto &column = std::get<Replacement>(update.edit);
+            auto &storage = manager->getStorage();
+            if (auto *section = storage.find(column.origin)) {
+                try {
+                    section->clear();
+                }
+                catch (...) {
+                    // The dirty callback can throw after the section is empty.
+                    column.mark_empty = true;
+                    throw;
+                }
+            }
+            // An empty scan still creates the section and marks its region dirty.
+            if (column.mark_empty && column.points.empty()) {
+                manager->remove(column.origin);
+            }
+            for (const auto &point : column.points) {
+                manager->add(point.pos, point.type);
+            }
+        });
+    }
+    catch (...) {
+        LoggerFactory::getLogger("Endstone").error("Could not apply POI updates. Pending updates will be retried.");
+        return false;
+    }
 }
 
 }  // namespace endstone::core
+#endif

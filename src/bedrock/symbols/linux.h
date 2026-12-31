@@ -11,12 +11,13 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 90> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
     {"_Z16createWorkerPoolNSt3__117basic_string_viewIcNS_11char_traitsIcEEEEN4Core7Profile15ThreadFrameTypeERK19WorkerConfigurationRNS_10shared_ptrIN7Bedrock25WorkerPoolHandleInterfaceEEE", 229801328},
     {"_Z7getI18nv", 141978752},
+    {"endstone_poi_scan", 223589264},
     // Actor
     {"_ZN5Actor10teleportToERK4Vec3biib", 192107280},
     // ActorFactory
@@ -80,6 +81,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbol
     // Level
     {"_ZN5Level4tickEv", 213453840},
     // LevelChunk
+    {"_ZN10LevelChunk16rebuildAfterLoadEv", 214960288},
     {"_ZN10LevelChunk8tickImplER11BlockSourceRK4TickNSt3__18functionIFvvEEE", 214898192},
     // LevelChunkBuilderData
     {"_ZN21LevelChunkBuilderData25enqueueChunkForProcessingERK8ChunkPos10ChunkState", 215185472},
@@ -123,6 +125,14 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbol
     {"_ZN6Player4takeER5Actorii", 202631664},
     // PlayerLocationSender
     {"_ZN20PlayerLocationSender24_forEachClientPlayerPairERKNSt3__16vectorI13WeakEntityRefNS0_9allocatorIS2_EEEENS0_8functionIFvRK29UserEntityIdentifierComponentRK6PlayerSE_EEE", 212918704},
+    // PoiManager
+    {"_ZN10PoiManager3addE8BlockPost", 223592528},
+    {"_ZN10PoiManager6removeE8BlockPos", 223592640},
+    // PoiSection
+    {"_ZN10PoiSection5clearEv", 223590880},
+    // PoiStorage
+    {"_ZN10PoiStorage11getOrCreateE8BlockPos", 223229072},
+    {"_ZN10PoiStorage4findE8BlockPos", 223228464},
     // ProjectileComponent
     {"_ZN19ProjectileComponent18initFromDefinitionER5Actor", 112338112},
     // RepositoryFactory

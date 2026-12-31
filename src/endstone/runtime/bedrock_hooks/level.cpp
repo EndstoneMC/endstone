@@ -29,12 +29,15 @@
 
 using endstone::core::EndstoneScheduler;
 using endstone::core::EndstoneServer;
+using endstone::core::PoiUpdateQueue;
 
 void Level::tick()
 {
     auto &server = EndstoneServer::getInstance();
+#ifdef __linux__
+    PoiUpdateQueue::getInstance().applyAll(*this);
+#endif
     server.tick(getCurrentServerTick().tick_id, [&]() {
-        endstone::core::PoiUpdateQueue::applyAll(*this);
         endstone::core::ActivationRange::activateEntities(*this);
         ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, "Level::tick", this);
     });

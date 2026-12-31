@@ -100,6 +100,10 @@ public:
     [[nodiscard]] brstd::span<const SubChunk> getAllSubChunks() const;
 
 private:
+#ifdef __linux__
+    // TODO(fixme): check the name
+    ENDSTONE_HOOK void rebuildAfterLoad();
+#endif
     ENDSTONE_HOOK void tickImpl(BlockSource &tick_region, const Tick &tick, std::function<void()> spawner_callback);
 
     Bedrock::Threading::Mutex block_entity_access_lock_;

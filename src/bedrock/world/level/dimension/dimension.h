@@ -92,6 +92,7 @@ public:
     void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
     ENDSTONE_HOOK void forEachPlayer(brstd::function_ref<bool(Player &)> callback) const override;
 #ifdef __linux__
+    [[nodiscard]] PoiManager *getPoiManager() const { return poi_manager_.get(); }  // Endstone
     ENDSTONE_HOOK void updatePoiBlockStateChange(BlockPos pos, const Block &old_block,
                                                  const Block &new_block) const override;
 #endif

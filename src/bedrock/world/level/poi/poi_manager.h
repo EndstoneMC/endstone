@@ -16,17 +16,27 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 
 #include <entt/entt.hpp>
 
 #include "bedrock/bedrock.h"
+#include "bedrock/forward.h"
+#include "bedrock/world/level/block_pos.h"
 
 class Block;
 
 // TODO(fixme): check the name
 class PoiBlockRegistry {
 public:
-    [[nodiscard]] bool contains(const Block &block) const { return types_by_block_.contains(&block); }
+    [[nodiscard]] std::optional<std::uint16_t> getType(const Block &block) const
+    {
+        const auto it = types_by_block_.find(&block);
+        if (it == types_by_block_.end() || it->second == 0xffff) {
+            return std::nullopt;
+        }
+        return it->second;
+    }
 
 private:
     // TODO(fixme): find out the members before the map
@@ -34,12 +44,41 @@ private:
     entt::dense_map<const Block *, std::uint16_t> types_by_block_;
 };
 
+#ifdef __linux__
+// TODO(fixme): check the name
+class PoiSection {
+public:
+    void clear();
+    // ...
+};
+
+// TODO(fixme): check the name
+class PoiStorage {
+public:
+    ENDSTONE_HOOK PoiSection *find(BlockPos pos);
+    ENDSTONE_HOOK PoiSection *getOrCreate(BlockPos pos);
+    // ...
+};
+
+extern "C" ENDSTONE_HOOK void endstone_poi_scan(PoiSection *section, BlockPos pos, const SubChunk &sub_chunk);
+#endif
+
 // TODO(fixme): check the name
 class PoiManager {
 public:
     [[nodiscard]] const PoiBlockRegistry &getBlockRegistry() const { return *block_registry_; }
 
+#ifdef __linux__
+    PoiStorage &getStorage() { return storage_; }  // Endstone
+    void add(BlockPos pos, std::uint16_t type);
+    void remove(BlockPos pos);
+#endif
+
 private:
     const PoiBlockRegistry *block_registry_;
+#ifdef __linux__
+    LevelStorage *level_storage_;
+    PoiStorage storage_;
+#endif
     // ...
 };

@@ -28,6 +28,7 @@
 #include "bedrock/scripting/event_handlers/script_player_gameplay_handler.h"
 #include "bedrock/scripting/event_handlers/script_scripting_event_handler.h"
 #include "bedrock/scripting/event_handlers/script_server_network_event_handler.h"
+#include "endstone/core/level/poi_update_queue.h"
 #include "endstone/core/network/http_signaling_server.h"
 #include "endstone/core/server.h"
 #include "endstone/detail.h"
@@ -127,6 +128,10 @@ class ServerInstanceLifecycleListener : ServerInstanceEventListener {
 public:
     ::EventResult onServerThreadStarted(ServerInstance &instance) override
     {
+#ifdef __linux__
+        // POI workers must not depend on the server singleton during shutdown.
+        endstone::core::PoiUpdateQueue::bindServerThread();
+#endif
         // Keep a PyThreadState for the server thread so Python callbacks reuse it instead of creating one per call
         gil_.emplace();
         no_gil_.emplace();
