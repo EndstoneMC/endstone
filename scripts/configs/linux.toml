@@ -57,6 +57,18 @@ extra = -331
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
 
 [[signatures]]
+name = "_ZNK9Dimension25updatePoiBlockStateChangeE8BlockPosRK5BlockS3_"
+relative = false
+extra = 0
+# 1. take the Dimension vtable slot that overrides IDimension::updatePoiBlockStateChange: the same body in all three
+#    Dimension vtables (slot 16)
+# 2. confirm the body: it returns at once when the level (this+0xa0) answers its vtable +0x9f0 with true or this+0x3e0
+#    is null, then looks both blocks up in the dense_map at +0x38 of what this+0x3e0 points to first
+# 3. LevelChunk's block setters call it directly, for every block they place
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 28 4D 89 C5 48 89 CD 89 D3 49 89 F6 49 89 FF 48 8B BF ? ? ? ? 48 8B 07 FF 90"
+
+[[signatures]]
 name = "_ZN11ChunkSource34checkAndLaunchChunkGenerationTasksEb"
 relative = false
 extra = 0

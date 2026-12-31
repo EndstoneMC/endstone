@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <memory>
 #include <unordered_map>
 #include <vector>
@@ -34,6 +35,7 @@
 #include "bedrock/world/level/dimension/dimension_type.h"
 #include "bedrock/world/level/level_listener.h"
 #include "bedrock/world/level/levelgen/v2/providers/int_provider.h"
+#include "bedrock/world/level/poi/poi_manager.h"
 #include "bedrock/world/level/saveddata/saved_data.h"
 #include "bedrock/world/level/weather.h"
 #include "bedrock/world/redstone/circuit/circuit_system.h"
@@ -89,6 +91,10 @@ public:
     ~Dimension() override;
     void sendPacketForEntity(const Actor &actor, const Packet &packet, const Player *except) override;
     ENDSTONE_HOOK void forEachPlayer(brstd::function_ref<bool(Player &)> callback) const override;
+#ifdef __linux__
+    ENDSTONE_HOOK void updatePoiBlockStateChange(BlockPos pos, const Block &old_block,
+                                                 const Block &new_block) const override;
+#endif
 
     virtual void init(const br::worldgen::StructureSetRegistry &) = 0;
     virtual void tick() = 0;
@@ -165,5 +171,10 @@ private:
     std::unique_ptr<CircuitSystem> circuit_system_;
     const int CIRCUIT_TICK_RATE;
     int circuit_system_tick_rate_;
+#ifdef __linux__
+    // TODO(fixme): find out the members before the POI manager
+    alignas(8) std::byte unknown_[512];
+    std::unique_ptr<PoiManager> poi_manager_;
+#endif
     // ...
 };

@@ -20,6 +20,7 @@
 #include "endstone/core/level/chunk.h"
 #include "endstone/core/level/chunk_build_order_policy.h"
 #include "endstone/core/level/chunk_task_queue.h"
+#include "endstone/core/level/poi_update_queue.h"
 #include "endstone/core/scheduler/scheduler.h"
 #include "endstone/core/server.h"
 #include "endstone/event/chunk/chunk_load_event.h"
@@ -33,6 +34,7 @@ void Level::tick()
 {
     auto &server = EndstoneServer::getInstance();
     server.tick(getCurrentServerTick().tick_id, [&]() {
+        endstone::core::PoiUpdateQueue::applyAll(*this);
         endstone::core::ActivationRange::activateEntities(*this);
         ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, "Level::tick", this);
     });

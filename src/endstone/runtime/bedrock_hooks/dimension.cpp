@@ -23,6 +23,8 @@
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/core/level/chunk_build_order_policy.h"
+#include "endstone/core/level/poi_update_queue.h"
+#include "endstone/core/server.h"
 #include "endstone/runtime/hook.h"
 
 namespace {
@@ -74,6 +76,25 @@ void Dimension::forEachPlayer(brstd::function_ref<bool(Player &)> callback) cons
         }
     }
 }
+
+#ifdef __linux__
+void Dimension::updatePoiBlockStateChange(BlockPos pos, const Block &old_block, const Block &new_block) const
+{
+    // #blameMojang - chunk generation threads change the points of interest while the server thread reads, saves and
+    // clears them, without a lock. Fix: leave their changes to the server thread.
+    if (endstone::core::EndstoneServer::getInstance().isPrimaryThread()) {
+        ENDSTONE_HOOK_CALL_ORIGINAL(&Dimension::updatePoiBlockStateChange, this, pos, old_block, new_block);
+        return;
+    }
+    if (!poi_manager_) {
+        return;
+    }
+    const auto &registry = poi_manager_->getBlockRegistry();
+    if (registry.contains(old_block) || registry.contains(new_block)) {
+        endstone::core::PoiUpdateQueue::add(*this, pos, old_block, new_block);
+    }
+}
+#endif
 
 std::unique_ptr<ChunkBuildOrderPolicyBase> Dimension::_createChunkBuildOrderPolicy()
 {
