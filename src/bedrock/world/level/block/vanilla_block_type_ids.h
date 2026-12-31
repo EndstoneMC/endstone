@@ -33,6 +33,7 @@ extern const HashedString BirchLeaves;
 extern const HashedString BirchLog;
 extern const HashedString BirchWood;
 extern const HashedString BlueIce;
+extern const HashedString BrittleIce;
 extern const HashedString CampFire;
 extern const HashedString CarvedPumpkin;
 extern const HashedString CherryLeaves;
