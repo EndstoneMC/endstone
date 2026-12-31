@@ -28,6 +28,7 @@ const HashedString BirchLeaves = "minecraft:birch_leaves";
 const HashedString BirchLog = "minecraft:birch_log";
 const HashedString BirchWood = "minecraft:birch_wood";
 const HashedString BlueIce = "minecraft:blue_ice";
+const HashedString BrittleIce = "minecraft:brittle_ice";
 const HashedString CampFire = "minecraft:campfire";
 const HashedString CarvedPumpkin = "minecraft:carved_pumpkin";
 const HashedString CherryLeaves = "minecraft:cherry_leaves";

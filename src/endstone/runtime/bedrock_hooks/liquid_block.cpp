@@ -22,20 +22,24 @@
 
 void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockPos const &changed_neighbor) const
 {
-    if (&region.getBlock(pos).getBlockType() != this || changed_neighbor.y < pos.y ||
-        !getMaterial().isType(MaterialType::Lava)) {
+    if (&region.getBlock(pos).getBlockType() != this) {
         return;
     }
 
+    const bool lava = changed_neighbor.y >= pos.y && getMaterial().isType(MaterialType::Lava);
     const HashedString *formed;
-    if (region.getLiquidBlock(changed_neighbor).getMaterial().isType(MaterialType::Water)) {
+    if (lava && region.getLiquidBlock(changed_neighbor).getMaterial().isType(MaterialType::Water)) {
         formed = region.getBlock(pos).getState<int>(VanillaStateIds::LiquidDepth) != 0
                    ? &VanillaBlockTypeIds::Cobblestone
                    : &VanillaBlockTypeIds::Obsidian;
     }
-    else if (region.getBlock(changed_neighbor).getBlockType().getName() == VanillaBlockTypeIds::BlueIce &&
+    else if (lava && region.getBlock(changed_neighbor).getBlockType().getName() == VanillaBlockTypeIds::BlueIce &&
              region.getBlock({pos.x, pos.y - 1, pos.z}).getBlockType().getName() == VanillaBlockTypeIds::SoulSoil) {
         formed = &VanillaBlockTypeIds::Basalt;
+    }
+    else if (changed_neighbor.y == pos.y && getMaterial().isType(MaterialType::Water) &&
+             region.getBlock(changed_neighbor).getBlockType().getName() == VanillaBlockTypeIds::BlueIce) {
+        formed = &VanillaBlockTypeIds::BrittleIce;
     }
     else {
         return;
@@ -65,7 +69,7 @@ void LiquidBlockBase::_solidify(BlockSource &region, BlockPos const &pos, BlockP
     // Endstone ends
 
     region.setBlock(pos, *placed, UPDATE_ALL, nullptr, {});
-    if (!region.isInstaticking(pos)) {
+    if (getMaterial().isType(MaterialType::Lava) && !region.isInstaticking(pos)) {
         emitFizzParticle(region, pos);
     }
 }
