@@ -32,10 +32,7 @@ void install();
 template <std::size_t RVA>
 void *get_original()
 {
-    static void **original = nullptr;
-    if (!original) {
-        original = &details::get_original(static_cast<char *>(get_executable_base()) + RVA);
-    }
+    static void **const original = &details::get_original(static_cast<char *>(get_executable_base()) + RVA);
     return *original;
 }
 }  // namespace endstone::runtime::hook
