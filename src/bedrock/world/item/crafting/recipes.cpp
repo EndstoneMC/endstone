@@ -32,8 +32,7 @@ ItemInstance Recipes::getFurnaceRecipeResult(const ItemStackBase &item, const Ha
         return exact->second;
     }
 
-    const auto any_id_aux =
-        item.getItem()->buildIdAux(static_cast<std::int16_t>(ItemDescriptor::ANY_AUX_VALUE), item.getUserData());
+    const auto any_id_aux = (item.getItem()->getId() << 16) | ItemDescriptor::ANY_AUX_VALUE;
     if (const auto any = results.find(any_id_aux); any != results.end()) {
         return any->second;
     }

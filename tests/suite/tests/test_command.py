@@ -66,6 +66,22 @@ def test_wrapper_captures_vanilla_command_output(server):
     assert errors == []
 
 
+def test_wrapper_captures_python_command_output(server):
+    class Reply(CommandExecutor):
+        def on_command(self, sender, command, args):
+            sender.send_message(args[0])
+            sender.send_error_message("test error")
+            return True
+
+    messages = []
+    errors = []
+    sender = CommandSenderWrapper(server.command_sender, on_message=messages.append, on_error=errors.append)
+    with executor_set(server, "blockcommand", Reply()):
+        assert server.dispatch_command(sender, "blockcommand stone"), errors
+    assert messages == ["stone"]
+    assert errors == ["test error"]
+
+
 def test_sender_stays_usable_during_a_command_run_through_execute(server):
     with executor_set(server, "blockcommand", DispatchesThroughSender(server)) as executor:
         assert server.dispatch_command(server.command_sender, "execute positioned 0 0 0 run blockcommand stone")

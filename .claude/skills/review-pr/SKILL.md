@@ -24,7 +24,7 @@ Read the rules whose `paths` globs match the changed files (step 4); `rules/git.
 8. Fetch Paper's and Bukkit's source for each new or changed API and compare it; check every parity claim against the fetched source. For a new event Bukkit lacks, say so. An event shipped read-only as `rules/api.md` "Adding an event" allows is an approved deviation and stays out of Blocking and Suggestions.
 9. Review `src/bedrock` first: a large `src/bedrock` diff outranks the public header, the bindings and hygiene. Treat every declaration the PR adds or changes under `src/bedrock` as unverified until you checked it yourself, and check them all, one row per declaration.
 10. For a PR that rewrites or extends existing reconstructions, re-verify every line it touched, changed lines included, and confirm every member it moved, retyped or reordered. Invoke `abi` to check a declaration and `signatures` to check a symbol entry.
-11. Check new symbols (the anchor chosen and why), the trigger and cancel contract, bindings, stubs, `CHANGELOG.md` (`rules/changelog.md`) and the commit format (`rules/git.md`).
+11. Check new symbols (the anchor chosen and why), the trigger and cancel contract, bindings, stubs, that the pull request leaves `CHANGELOG.md` out (`rules/changelog.md`) and the commit format (`rules/git.md`).
 12. Flag a change to `src/bedrock/symbols/*.h` that lacks a matching `scripts/configs/*.toml` change: the tables are generated. Accept a hand-written packet that `rules/network.md` "Building and sending packets" allows.
 13. Write the report in the format below. With `--comment`, post it once with `gh pr review <N> --comment --body-file <file>`; otherwise print it.
 
