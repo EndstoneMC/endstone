@@ -22,7 +22,7 @@
 
 class MobEffectInstance {
 public:
-    static constexpr unsigned int NO_EFFECT = 0xFFFFFFFF;  // Endstone: constexpr, BDS has a data symbol
+    static constexpr unsigned int NO_EFFECT = 0;  // Endstone: constexpr, BDS has a data symbol
 
     MobEffectInstance();
     [[nodiscard]] unsigned int getId() const { return id_; }
