@@ -58,7 +58,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: `Server::dispatchCommand` and `Player::performCommand` (`dispatch_command` and `perform_command` in Python) return whether the sender has a command by that name it may use, instead of whether the command succeeded, and no longer send the unknown-command message; code that relied on the result as success must read the command output instead.
 - **BREAKING**: `ActorDeathEvent` now also fires when a player dies; code that expects no players must check the actor.
 - A player who types a command they lack permission for gets the unknown-command message, and `UnknownCommandEvent` fires for it.
-- `Player.close_form()` now runs the close callbacks of the forms it closes.
 
 ### Deprecated
 
@@ -70,20 +69,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed `ByteArrayTag` storing the wrong bytes when built from a stepped or reversed `memoryview` through `buffer` (#634).
-- Fixed console lines being lost when more than 15 arrived at once (#629).
-- Fixed the server crashing when a plugin looks up an unknown block type, such as with `BlockType.get`.
 - Fixed the close callbacks of a player's open forms never running when the player quit.
-- Fixed `PlayerTeleportEvent` and `ActorTeleportEvent` ignoring the dimension of `to_location`, so a listener can now send a player or actor to another dimension.
 - Fixed an event kept by a plugin past its handler reading freed memory.
 - Fixed an `Identifier` built from a temporary string reading freed memory.
 - Fixed a `Task` from `Scheduler.get_pending_tasks()` reading freed memory once the task had run.
 - Fixed a block or block state kept by a plugin reading freed memory once its dimension unloaded.
 - Fixed the server crashing on a broadcast after a plugin kept a `Player` past their quit.
-- Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
 - Fixed `Player.scoreboard` returning the main scoreboard during `PlayerQuitEvent` for a player given their own.
 - Fixed command blocks receiving broadcasts and appearing in `BroadcastMessageEvent.recipients`.
-- Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
 - Fixed the server crashing when a client sends an unknown block face while placing a block.
 - Fixed `PlayerInteractEvent.block_face` raising `ValueError` when a client sends an unknown block face.
 
