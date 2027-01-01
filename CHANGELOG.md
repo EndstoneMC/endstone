@@ -7,13 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.19] - 2027-01-01
+
+### Added
+
+- Added `[entity-activation-range]` to `endstone.toml`: mobs of each kind farther than the set distance from every player stop ticking, as in Paper. It is off by default.
+
 ### Changed
 
 - `Player.close_form()` now runs the close callbacks of the forms it closes.
 - Framed maps showing player markers now use much less server CPU (#635).
+- Each player now receives the chunks nearest to them first.
+- A player's movement is now sent to others only when it changed, as Java does.
+- Release wheels are smaller.
 
 ### Fixed
 
+- Fixed joins stalling on "Locating server" on servers with client-side generation off.
 - Fixed `ByteArrayTag` storing the wrong bytes when built from a stepped or reversed `memoryview` through `buffer` (#634).
 - Fixed console lines being lost when more than 15 arrived at once (#629).
 - Fixed the server crashing when a plugin looks up an unknown block type, such as with `BlockType.get`.
@@ -24,7 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed brittle ice not forming where water meets blue ice.
 - Fixed add-on campfire recipes for armour and other items that ignore their aux value never cooking.
 - Fixed the server crashing on Windows when shutting down after `stop` is typed in the console.
-- Fixed mobs that ever had an effect never being slowed down by the activation range again.
 
 ## [0.11.18] - 2026-12-16
 
@@ -1451,7 +1460,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic plugin loader for C++ and Python plugins.
 - Basic command system that allows plugins to register custom commands.
 
-[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.18...HEAD
+[Unreleased]: https://github.com/EndstoneMC/endstone/compare/v0.11.19...HEAD
+[0.11.19]: https://github.com/EndstoneMC/endstone/compare/v0.11.18...v0.11.19
 [0.11.18]: https://github.com/EndstoneMC/endstone/compare/v0.11.17...v0.11.18
 [0.11.17]: https://github.com/EndstoneMC/endstone/compare/v0.11.16...v0.11.17
 [0.11.16]: https://github.com/EndstoneMC/endstone/compare/v0.11.15...v0.11.16
