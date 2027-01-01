@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `PlayerQuitEvent` firing for a player who left before `PlayerJoinEvent`.
 - Fixed survival players being treated as creative or spectator players on a world whose default game mode is creative or spectator.
 - Fixed `PlayerTeleportEvent` and `ActorTeleportEvent` ignoring the dimension of `to_location`, so a listener can now send a player or actor to another dimension.
+- Fixed brittle ice not forming where water meets blue ice.
+- Fixed add-on campfire recipes for armour and other items that ignore their aux value never cooking.
+- Fixed the server crashing on Windows when shutting down after `stop` is typed in the console.
+- Fixed mobs that ever had an effect never being slowed down by the activation range again.
 
 ## [0.11.18] - 2026-12-16
 
