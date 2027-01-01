@@ -29,6 +29,7 @@ add_executable(endstone_test
         test_os.cpp
         test_player_ban_list.cpp
         test_plugin_manager.cpp
+        test_poi_update_queue.cpp
         test_scheduler.cpp
         test_service_manager.cpp
         test_text_formatter.cpp

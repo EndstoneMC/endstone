@@ -57,6 +57,18 @@ extra = -331
 pattern = "4C 89 E7 31 F6 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 50 10 8B 48 18 48 8B 72 38 48 8B 7A 40"
 
 [[signatures]]
+name = "_ZNK9Dimension25updatePoiBlockStateChangeE8BlockPosRK5BlockS3_"
+relative = false
+extra = 0
+# 1. take the Dimension vtable slot that overrides IDimension::updatePoiBlockStateChange: the same body in all three
+#    Dimension vtables (slot 16)
+# 2. confirm the body: it returns at once when the level (this+0xa0) answers its vtable +0x9f0 with true or this+0x3e0
+#    is null, then looks both blocks up in the dense_map at +0x38 of what this+0x3e0 points to first
+# 3. LevelChunk's block setters call it directly, for every block they place
+# function prologue
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 28 4D 89 C5 48 89 CD 89 D3 49 89 F6 49 89 FF 48 8B BF ? ? ? ? 48 8B 07 FF 90"
+
+[[signatures]]
 name = "_ZN11ChunkSource34checkAndLaunchChunkGenerationTasksEb"
 relative = false
 extra = 0
@@ -1346,3 +1358,74 @@ extra = 0
 # 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
 # function prologue
 pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"
+
+[[signatures]]
+name = "_ZN10LevelChunk16rebuildAfterLoadEv"
+relative = false
+extra = 0
+# 1. On 1.26.71 follow the successful storage read at 0xd4a7f6d, before the terrain state changes.
+# 2. The other caller is the legacy loader at 0x42af24d. Both reach the column clear and palette scan.
+# call site in the storage loader
+pattern = "E8 ? ? ? ? 66 C7 83 ? ? ? ? 05 01 49 8B 7D 28 48 8B 07 48 89 DE"
+rip_relative = true
+rip_offset = 1
+
+[[signatures]]
+name = "_ZN10PoiStorage4findE8BlockPos"
+relative = false
+extra = 0
+# 1. Follow the column lookup at 0xcd00c02 in the 1.26.71 rebuild.
+# 2. A nonempty result goes through the inline clear and dirty callback.
+# call site in LevelChunk::rebuildAfterLoad
+pattern = "E8 ? ? ? ? 48 85 C0 74 ? 48 8B 48 48 48 3B 48 50 74 ? 48 89 48 50"
+rip_relative = true
+rip_offset = 1
+
+[[signatures]]
+name = "_ZN10PoiStorage11getOrCreateE8BlockPos"
+relative = false
+extra = 0
+# 1. Follow 0xcd00d2d in the 1.26.71 rebuild to the palette check, then its lookup at 0xd53c244.
+# 2. Dimension::updatePoiBlockStateChange calls the same lookup before removal and addition.
+# call site in the palette check
+pattern = "E8 ? ? ? ? 48 89 C7 4C 89 F6 89 EA 48 89 D9 E8 ? ? ? ? 48 83 C4 38 5B"
+rip_relative = true
+rip_offset = 1
+
+[[signatures]]
+name = "endstone_poi_scan"
+relative = false
+extra = 0
+# 1. The 1.26.71 palette check passes the lookup result directly into its next call at 0xd53c254.
+# 2. This scans the standard layer and calls the dirty callback at 0xd53b92a.
+# call site in the palette check
+pattern = "E8 ? ? ? ? 48 89 C7 4C 89 F6 89 EA 48 89 D9 E8 ? ? ? ? 48 83 C4 38 5B"
+rip_relative = true
+rip_offset = 17
+
+[[signatures]]
+name = "_ZN10PoiSection5clearEv"
+relative = false
+extra = 0
+# 1. Match the inline nonempty check and vector reset at 0xcd00c0c on 1.26.71.
+# 2. The standalone clear follows the subchunk scan and invokes the same dirty callback at 0xd53ba1b.
+# function prologue
+pattern = "50 48 8B 47 48 48 3B 47 50 74 ? 48 89 47 50 8B 47 30 8B 4F 38 C1 E8 09 0F B7 C0"
+
+[[signatures]]
+name = "_ZN10PoiManager3addE8BlockPost"
+relative = false
+extra = 0
+# 1. Find the 1.26.71 callers of the lookup used at 0xcc7a9b0.
+# 2. This wrapper fetches the type metadata and tail-calls the same point writer at 0xd53b1b0.
+# function prologue
+pattern = "55 41 56 53 89 CD 89 D3 49 89 F6 48 83 C7 10 E8 ? ? ? ? 48 8B 78 60 48 8B 4F 70"
+
+[[signatures]]
+name = "_ZN10PoiManager6removeE8BlockPos"
+relative = false
+extra = 0
+# 1. Find the 1.26.71 callers of the point removal at 0xd53b2c0.
+# 2. This wrapper uses the same lookup and removal as the two calls at 0xcc7a986 and 0xcc7a993.
+# function prologue
+pattern = "41 56 53 50 89 D3 49 89 F6 48 83 C7 10 E8 ? ? ? ? 48 89 C7 4C 89 F6 89 DA 48 83 C4 08 5B"
