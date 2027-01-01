@@ -157,6 +157,7 @@ public:
     void closeForm() override;
     void sendPacket(int packet_id, std::string_view payload) const override;
     void sendMap(const NotNull<MapView> &map) override;
+    [[nodiscard]] std::string getPlayFabId() const override;
 
     void onFormClose(std::uint32_t form_id, PlayerFormCloseReason reason);
     void onFormResponse(std::uint32_t form_id, const nlohmann::json &json);
@@ -179,6 +180,7 @@ private:
 
     UUID uuid_;
     std::string xuid_;
+    std::string play_fab_id_;
     SocketAddress address_;  // Cached, the connection is gone by the time we disconnect
     std::shared_ptr<PermissibleBase> perm_;
     NotNull<EndstonePlayerInventory> inventory_;

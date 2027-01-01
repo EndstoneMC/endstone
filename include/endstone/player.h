@@ -494,6 +494,13 @@ public:
      * @param map The map to send
      */
     virtual void sendMap(const NotNull<MapView> &map) = 0;
+
+    /**
+     * @brief Returns the PlayFab ID of this player.
+     *
+     * @return The PlayFab ID, empty if the player was not authenticated by Microsoft.
+     */
+    [[nodiscard]] virtual std::string getPlayFabId() const = 0;
 };
 
 }  // namespace endstone

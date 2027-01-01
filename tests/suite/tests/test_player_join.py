@@ -26,6 +26,7 @@ def _login_snapshot(event):
         "name": player.name,
         "unique_id": str(player.unique_id),
         "xuid": player.xuid,
+        "play_fab_id": player.play_fab_id,
         "locale": player.locale,
         "device_os": player.device_os,
         "device_id": player.device_id,
@@ -43,6 +44,7 @@ async def test_login_event_exposes_what_the_bot_sent(env):
         assert logins[0]["name"] == bot.name
         assert logins[0]["unique_id"] == bot.login.player_uuid
         assert logins[0]["xuid"] == ""
+        assert logins[0]["play_fab_id"] == ""
         assert logins[0]["locale"] == LANGUAGE_CODE
         assert logins[0]["device_os"] == UNKNOWN_DEVICE_OS
         assert logins[0]["device_id"] == bot.login.device_id
@@ -71,6 +73,7 @@ async def test_player_getters_match_what_the_bot_sent_at_login(env, server):
         await env.idle(5)
         assert str(player.unique_id) == bot.login.player_uuid
         assert player.xuid == ""
+        assert player.play_fab_id == ""
         assert player.runtime_id == bot.runtime_id
         assert joins == [bot.runtime_id]
         assert player.locale == LANGUAGE_CODE

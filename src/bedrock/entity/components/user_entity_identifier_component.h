@@ -32,7 +32,7 @@ public:
     [[nodiscard]] bool isLoggedIntoXboxLive() const;
     [[nodiscard]] const NetworkIdentifier &getNetworkId() const { return network_id_; }
     [[nodiscard]] SubClientId getSubClientId() const { return client_sub_id_; }
-    [[nodiscard]] std::string getPlayFabId() const;
+    [[nodiscard]] std::string getPlayFabId() const { return trusted_player_info_.play_fab_id; }
     [[nodiscard]] mce::UUID getClientUUID() const { return client_uuid_; }
     [[nodiscard]] std::string getIdentityName() const;
     [[nodiscard]] std::string getXuid() const { return trusted_player_info_.xuid; }
