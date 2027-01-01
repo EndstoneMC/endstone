@@ -43,5 +43,6 @@ void *ConsoleInputReader::run(void *arg)
             }
         }
     }
+    self->read_console_ = false;
     return ENDSTONE_HOOK_CALL_ORIGINAL(&ConsoleInputReader::run, arg);
 }
