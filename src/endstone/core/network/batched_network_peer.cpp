@@ -85,9 +85,6 @@ void patchPacket(const ClientboundMapItemDataPacket &packet, endstone::core::End
 {
     const auto &server = endstone::core::EndstoneServer::getInstance();
     auto *map = static_cast<endstone::core::EndstoneMapView *>(server.getMap(packet.payload.getMapId().raw_id));
-    if (!map || map->isVanilla()) {
-        return;  // Nothing renders on top, so BDS already filled in the pixels and the decorations
-    }
 
     auto &pk = const_cast<ClientboundMapItemDataPacket &>(packet);
     if (pk.payload.map_pixels.empty() && pk.payload.decorations.empty()) {
@@ -149,10 +146,25 @@ void patchPacket(Packet &packet, endstone::Player *player)
     }
 }
 
-bool isPatched(MinecraftPacketIds id)
+bool isPatched(MinecraftPacketIds id, ReadOnlyBinaryStream &payload)
 {
-    return id == MinecraftPacketIds::StartGame || id == MinecraftPacketIds::ResourcePacksInfo ||
-           id == MinecraftPacketIds::ResourcePackStack || id == MinecraftPacketIds::MapData;
+    switch (id) {
+    case MinecraftPacketIds::StartGame:
+    case MinecraftPacketIds::ResourcePacksInfo:
+    case MinecraftPacketIds::ResourcePackStack:
+        return true;
+    case MinecraftPacketIds::MapData: {
+        const auto map_id = payload.getVarInt64().discardError();
+        if (!map_id) {
+            return false;
+        }
+        const auto *map = static_cast<endstone::core::EndstoneMapView *>(
+            endstone::core::EndstoneServer::getInstance().getMap(map_id.value()));
+        return map && !map->isVanilla();
+    }
+    default:
+        return false;
+    }
 }
 
 Compressibility getCompressibleState(std::size_t compressible_bytes, std::size_t data_to_send)
@@ -208,7 +220,8 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
         id == MinecraftPacketIds::StartGame) {
         last_progress_ = std::chrono::steady_clock::now();
     }
-    if (id && !isPatched(*id) && !server.getEndstonePluginManager().isEventRegistered<PacketSendEvent>()) {
+    const auto patched = id && isPatched(*id, peek);
+    if (id && !patched && !server.getEndstonePluginManager().isEventRegistered<PacketSendEvent>()) {
         writePacket(data, compressible);
         return;
     }
@@ -246,11 +259,7 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
                       static_cast<int>(header.getRecipientSubId())};
 
     // Patch specific outbound packets (deserialize -> modify -> re-serialize)
-    switch (header.getPacketId()) {
-    case MinecraftPacketIds::StartGame:
-    case MinecraftPacketIds::ResourcePacksInfo:
-    case MinecraftPacketIds::ResourcePackStack:
-    case MinecraftPacketIds::MapData: {
+    if (patched) {
         auto packet = MinecraftPackets::createPacket(header.getPacketId());
         if (!packet) {
             server.getLogger().critical("BatchedNetworkPeer::sendPacket: Unknown packet id: {}",
@@ -270,10 +279,6 @@ void EndstoneBatchedNetworkPeer::sendPacket(const std::string &data, Reliability
         packet->writeWithSerializationMode(out, network.getPacketReflectionCtx(),
                                            network.getPacketOverrides().getOverrideModeForPacket(packet->getId()));
         e.setPayload(out.getBuffer());
-        break;
-    }
-    default:
-        break;
     }
 
     server.getPluginManager().callEvent(e);
@@ -601,22 +606,9 @@ void EndstoneBatchedNetworkPeer::disconnect(const std::string &message)
 
 EndstonePlayer *EndstoneBatchedNetworkPeer::getPlayer(SubClientId sub_id)
 {
-    const auto index = static_cast<std::size_t>(sub_id);
-    if (index < players_.size()) {
-        if (auto *player = players_[index].tryUnwrap<::Player>()) {
-            return &player->getEndstoneActor<EndstonePlayer>();
-        }
-    }
-
     const auto &server = EndstoneServer::getInstance();
     auto *player = server.getServer().getMinecraft()->getServerNetworkHandler()->getServerPlayer(id_, sub_id);
-    if (!player) {
-        return nullptr;
-    }
-    if (index < players_.size()) {
-        players_[index] = player->getWeakEntity();
-    }
-    return &player->getEndstoneActor<EndstonePlayer>();
+    return player ? &player->getEndstoneActor<EndstonePlayer>() : nullptr;
 }
 
 }  // namespace endstone::core

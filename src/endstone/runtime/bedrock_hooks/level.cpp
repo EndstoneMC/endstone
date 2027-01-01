@@ -16,6 +16,7 @@
 
 #include "bedrock/world/level/chunk/chunk_source.h"
 #include "bedrock/world/level/chunk/level_chunk.h"
+#include "endstone/core/entity/activation_range.h"
 #include "endstone/core/level/chunk.h"
 #include "endstone/core/level/chunk_build_order_policy.h"
 #include "endstone/core/level/chunk_task_queue.h"
@@ -31,8 +32,10 @@ using endstone::core::EndstoneServer;
 void Level::tick()
 {
     auto &server = EndstoneServer::getInstance();
-    server.tick(getCurrentServerTick().tick_id,
-                [&]() { ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, "Level::tick", this); });
+    server.tick(getCurrentServerTick().tick_id, [&]() {
+        endstone::core::ActivationRange::activateEntities(*this);
+        ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Level::tick, "Level::tick", this);
+    });
     endstone::core::EndstoneChunkBuildOrderPolicy::publishInfluences();
     endstone::core::ChunkTaskQueue::launchQueuedTasks();
 }

@@ -190,24 +190,6 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 68 48 89 54 24 ? 4C 8B 26"
 
 [[signatures]]
-name = "_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f"
-relative = false
-extra = 0
-# 1. find bytes "50 6C 61 79 65 72 20 53 70 61 77 6E 65 64 3A 20 7B 7D 20 78 75 69 64 3A 20 7B 7D 2C 20 70 66 69 64
-#    3A 20 7B 7D 00" = "Player Spawned: {} xuid: {}, pfid: {}\0" (unique); its lone xref is ServerPlayer::_logInitialSpawn
-# 2. 1.26.70 has no RTTI type names; _logInitialSpawn's only .data.rel.ro reference is the last slot (249) of
-#    ServerPlayer's 250-slot vtable, and _updateChunkPublisherView is the slot just before it (248, +0x7c0)
-# 3. the derived SimulatedPlayer vtable differs from it at slots 3, 8, 9, 22 and in the tail, and stubs slot 248
-#    with a bare `ret`
-# 4. confirm the body: spills the float arg, floors the Vec3 in rsi into a BlockPos, calls vtable +0x688 on this,
-#    then hands off to the chunk publisher at this+0x7c8 with the float
-# 5. preReplicationTick calls it through the vtable
-# 6. identity: the 1.26.70 .symtab symbol `_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f` is at 0x9bb6980
-#    (st_size 0x141)
-# function prologue
-pattern = "55 41 56 53 48 83 EC ? F3 0F 11 44 24 ? 48 89 FB 48 8B 87"
-
-[[signatures]]
 name = "_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb"
 relative = false
 extra = 0
@@ -786,6 +768,22 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 49 89 CF 48 89 D3 49 89 F6 49 89 FC 48 8B 06 48 89 F7"
 
 [[signatures]]
+name = "_ZN15MainChunkSource16getExistingChunkERK8ChunkPos"
+relative = false
+extra = 0
+# 1. locate MainChunkSource::getRandomChunk by its entry below; its address is the addend of exactly one relocation,
+#    slot 5 (+0x28) of MainChunkSource's vtable; getExistingChunk is slot 4 (+0x20), the relocation 8 bytes before
+# 2. confirm by its body (0x52 bytes): sret in rdi, this in rsi; it calls the chunk map's find on this+0x70 with the
+#    ChunkPos in rdx, then locks the weak_ptr at node+0x18/+0x20; no direct callers, only the vtable
+# 3. another ChunkSource's getExistingChunk (slot 4 of the vtable whose slot 5 is a stub) is byte-identical but for
+#    rel32s, so the pattern runs on through the int3 padding into the next function, MainChunkSource::isChunkKnown
+#    (vtable slot 6), which calls getExistingChunk through vtable +0x20; unique in the 1.26.71 binary
+# 4. replay: the pattern is unique in the 1.26.70 binary too and lands on its vtable slot 4 (0xcc82380), next to the
+#    1.26.70 .symtab symbol `_ZN15MainChunkSource14getRandomChunkER6Random` at 0xcc82470 in slot 5
+# function prologue (grown past the twin into isChunkKnown)
+pattern = "41 56 53 50 48 89 FB 48 8D 7E 70 48 89 D6 E8 ? ? ? ? 48 85 C0 74 29 49 89 C6 0F 57 C0 0F 11 03 48 8B 78 20 48 85 FF 74 1D E8 ? ? ? ? 48 89 43 08 48 85 C0 74 0F 49 8B 46 18 48 89 03 EB 06 0F 57 C0 0F 11 03 48 89 D8 48 83 C4 08 5B 41 5E C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC 41 57 41 56 41 54 53 48 83 EC 18 48 89 F3 49 89 FE 48 8B 07 48 8D 7C 24 08 4C 89 F6 48 89 DA FF 50 20"
+
+[[signatures]]
 name = "_ZN15MainChunkSource14getRandomChunkER6Random"
 relative = false
 extra = 0
@@ -1137,6 +1135,20 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 CB 49 89 D7 49 89 F6 49 89 FC 48 8B 06 48 89 F7 48"
 
 [[signatures]]
+name = "_ZN20ServerNetworkHandler16_getServerPlayerERK17NetworkIdentifier11SubClientId"
+relative = false
+extra = 0
+# 1. locate ServerNetworkHandler::_validateLoginPacket as its entry above does ("realms\0")
+# 2. its lone .data.rel.ro reference is slot 112 of ServerNetworkHandler's 115-slot primary vtable
+# 3. _getServerPlayer is the last slot (114, +0x390); that slot is its only reference
+# 4. confirm the body: walks the level's users, skips users without an actor or removed, matches the
+#    UserEntityIdentifierComponent's network id and sub-client id
+# 5. identity: the 1.26.60 named database has `_ZN20ServerNetworkHandler16_getServerPlayerERK17NetworkIdentifier11SubClientId`
+#    at 0x8ce2920 (function size 0x361), where this pattern also matches once
+# function prologue (grown to unique)
+pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC ? 89 D3 49 89 F6 48 8B 87 ? ? ? ? 48 85 C0"
+
+[[signatures]]
 name = "_ZN20ServerNetworkHandler24updateServerAnnouncementEv"
 relative = false
 extra = 0
@@ -1191,6 +1203,26 @@ extra = 0
 #    (st_size 0x1a0)
 # function prologue
 pattern = "53 48 83 EC ? 89 F2 48 89 FB 48 8B 4F"
+
+[[signatures]]
+name = "_ZN31ServerPlayerBroadcastMoveSystem14_broadcastMoveER5Actor"
+relative = false
+extra = 0
+# 1. the name is Endstone's own key: this entry hooks operator() of the `$_0` lambda of
+#    ServerPlayerBroadcastMoveSystem's `_tickServerPlayerBroadcastMoveSystem`, which clang reduced to take the
+#    owned Actor* in rdi
+# 2. find bytes "4D 6F 76 65 50 6C 61 79 65 72 50 61 63 6B 65 74 00" = "MovePlayerPacket\0"; its getName is slot 2
+#    of the MovePlayerPacket vtable, which the out-of-line constructor MovePlayerPacket(Player const&,
+#    PositionMode, int, int) stores (0x7de0630 on 1.26.71)
+# 3. the lambda is the caller of that constructor that first returns when the actor's removed flag
+#    (`cmp byte ptr [rdi+0x279], 0`) is set, then fires an actor event through the Level's vtable, then calls
+#    the constructor with edx, ecx and r8d zero, and sends the packet through the dimension; four call sites in
+#    `_tickServerPlayerBroadcastMoveSystem` reach it (0x7040c30 on 1.26.71, 0x7018a50 on 1.26.70)
+# 4. identity: key-documented as step 1 says; the pattern matches once in 1.26.60, at the .symtab symbol
+#    `_ZZN12_GLOBAL__N_135ServerPlayerBroadcastMoveSystemAnon36_tickServerPlayerBroadcastMoveSystemERK5ViewTI19StrictEntityContextJ19ActorOwnerComponentK15PlayerComponent7IncludeIJK32ActorMovementTickNeededComponentK36ServerPlayerCurrentMovementComponentEEEEENK3$_0clERS2_RS3_RS5_`
+#    at 0x7727e70 (st_size 0x19d)
+# function prologue (grown to unique)
+pattern = "41 57 41 56 53 48 81 EC ? ? ? ? 80 BF ? ? ? ? 00 0F 85 ? ? ? ? 48 89 FB 48 8B BF ? ? ? ? 48 8B 07 FF 90"
 
 [[signatures]]
 name = "_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE"
@@ -1299,3 +1331,18 @@ extra = 0
 #    `_ZN9NetherNet12_GLOBAL__N_120TransportFactoryImpl24createTransportInterfaceERKNS_9NetworkIDERKNS_22TransportConfigurationEPNS_37INetherNetTransportInterfaceCallbacksE`,
 #    whose anonymous-namespace scope the key lacks
 pattern = "55 41 57 41 56 41 55 41 54 53 48 83 EC 58 48 89 4C 24 50 48 89"
+
+[[signatures]]
+name = "_ZN16DespawnComponent4tickER5Actor"
+relative = false
+extra = 0
+# 1. find the DespawnComponent EnTT type id 44 70 45 B1 (FNV-1a of "DespawnComponent") as an immediate; of the five
+#    functions holding it, DespawnSystem::tick is the one (size ~0x269) whose view lambda, the only E9 jump into the
+#    target, skips an actor with Actor::mRemoved set (cmp byte [rax+0x279], 0) and tail-jumps here
+# 2. confirm: it reads the definition descriptor at actor+0x98, looks up DespawnDefinition by its Bedrock::type_id
+#    in the descriptor's map (+0x178/+0x180/+0x190), calls DespawnComponent::_canDespawn with a WorldAccessor on the
+#    stack and calls Actor::despawn (vtable +0x238) when it returns true; the pattern is unique on 1.26.70 by a
+#    whole-.text scan at the FDE start
+# 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
+# function prologue
+pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"

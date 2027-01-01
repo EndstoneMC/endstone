@@ -14,13 +14,19 @@
 
 #include "bedrock/network/server_network_handler.h"
 
+#include <algorithm>
+#include <array>
 #include <format>
+#include <unordered_map>
+#include <utility>
 
 #include <magic_enum/magic_enum.hpp>
 
+#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/locale/i18n.h"
 #include "bedrock/network/packet/disconnect_packet.h"
 #include "bedrock/server/server_instance.h"
+#include "bedrock/shared_constants.h"
 #include "endstone/core/entity/components/flag_components.h"
 #include "endstone/core/player.h"
 #include "endstone/core/proxy/endgate.h"
@@ -82,7 +88,6 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
     endstone::PlayerLoginEvent e{endstone_player};
     server.getPluginManager().callEvent(e);
     if (e.isCancelled()) {
-        server_player.addOrRemoveComponent<endstone::core::InternalLoginCancelledFlagComponent>(true);
         const auto identifier = server_player.getPersistentComponent<UserEntityIdentifierComponent>();
         disconnect(identifier->getNetworkId(), identifier->getSubClientId(), e.getKickMessage());
     }
@@ -110,23 +115,35 @@ bool ServerNetworkHandler::tryToLoadPlayer(ServerPlayer &server_player, const Co
 //     return server_player;
 // }
 
-ServerPlayer *ServerNetworkHandler::getServerPlayer(const NetworkIdentifier &source, SubClientId sub_id)
-{
-    for (const auto &entity_context : level_->getUsers()) {
-        if (!entity_context.hasValue()) {
-            continue;
-        }
-        auto &player = entity_context.value();
-        const auto *component = player.tryGetComponent<UserEntityIdentifierComponent>();
-        if (!component) {
-            continue;
-        }
+namespace {
+std::unordered_map<NetworkIdentifier, std::array<WeakEntityRef, SharedConstants::NetworkMaxSubClients>> server_players;
+}  // namespace
 
-        if (component->getNetworkId() == source && component->getSubClientId() == sub_id) {
-            return static_cast<ServerPlayer *>(Actor::tryGetFromEntity(player));
+ServerPlayer *ServerNetworkHandler::_getServerPlayer(const NetworkIdentifier &id, const SubClientId sub_id)
+{
+    const auto index = std::to_underlying(sub_id);
+    if (index >= SharedConstants::NetworkMaxSubClients) {
+        return ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::_getServerPlayer, this, id, sub_id);
+    }
+    if (const auto it = server_players.find(id); it != server_players.end()) {
+        if (auto *player = it->second[index].tryUnwrap<::Player>()) {
+            return static_cast<ServerPlayer *>(player);
         }
     }
-    return nullptr;
+    auto *player = ENDSTONE_HOOK_CALL_ORIGINAL(&ServerNetworkHandler::_getServerPlayer, this, id, sub_id);
+    if (player) {
+        server_players[id][index] = player->getWeakEntity();
+        std::erase_if(server_players, [](const auto &entry) {
+            return std::ranges::none_of(entry.second,
+                                        [](const auto &ref) { return ref.template tryUnwrap<::Player>(); });
+        });
+    }
+    return player;
+}
+
+ServerPlayer *ServerNetworkHandler::getServerPlayer(const NetworkIdentifier &id, const SubClientId sub_id)
+{
+    return ServerNetworkHandler::_getServerPlayer(id, sub_id);
 }
 
 void ServerNetworkHandler::disconnect(NetworkIdentifier const &network_id, SubClientId sub_client_id,

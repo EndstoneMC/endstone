@@ -314,6 +314,7 @@ public:
     [[nodiscard]] ActorRuntimeID getRuntimeID() const;
     [[nodiscard]] const ActorUniqueID &getOrCreateUniqueID() const;
     [[nodiscard]] Actor *getVehicle() const;
+    [[nodiscard]] ActorUniqueID getTargetId() const;
     [[nodiscard]] bool isRiding() const;
     void stopRiding(bool exit_from_passenger, bool actor_is_being_destroyed, bool switching_vehicles,
                     bool is_being_teleported);

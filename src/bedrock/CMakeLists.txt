@@ -26,6 +26,7 @@ add_library(bedrock STATIC
         diagnostics/log_fmt.cpp
         deps/json/value.cpp
         deps/nethernet/network_id.cpp
+        entity/components_json_legacy/despawn_component.cpp
         entity/gamerefs_entity/entity_context.cpp
         entity/gamerefs_entity/entity_registry.cpp
         entity/gamerefs_entity/stack_result_storage_entity.cpp
@@ -151,9 +152,9 @@ target_compile_definitions(bedrock PUBLIC ENTT_PACKED_PAGE=128)
 target_compile_definitions(bedrock PUBLIC ENTT_NO_MIXIN)
 target_link_libraries(bedrock PUBLIC endstone::endstone aklomp::base64 boost::boost EnTT::EnTT fmt::fmt-header-only glm::glm magic_enum::magic_enum Microsoft.GSL::GSL nonstd::expected-lite)
 if (MSVC)
-    target_compile_options(bedrock PRIVATE /O2 /DNDEBUG /Zi /Gy)
+    target_compile_options(bedrock PRIVATE /O2 /DNDEBUG /Gy)
 endif ()
 if (UNIX)
-    target_compile_options(bedrock PRIVATE -O2 -DNDEBUG -g -fms-extensions)
+    target_compile_options(bedrock PRIVATE -O2 -DNDEBUG -fms-extensions)
 endif ()
 

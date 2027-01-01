@@ -47,7 +47,7 @@ dynamic = ["version"]
 dev = ["pytest"]
 
 [project.urls]
-Changelog = "https://endstone.dev/latest/changelog"
+Changelog = "https://endstone.dev/docs/changelog/"
 Discussions = "https://github.com/orgs/EndstoneMC/discussions"
 Documentation = "https://endstone.dev"
 Homepage = "https://github.com/EndstoneMC/endstone"
@@ -58,7 +58,7 @@ endstone = "endstone.cli:main"
 
 [tool.conan-py-build]
 extra-arguments = [
-    "-s=&:build_type=RelWithDebInfo",
+    "-s=&:build_type=Release",
     "-c=tools.build:skip_test=True",
 ]
 

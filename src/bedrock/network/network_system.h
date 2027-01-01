@@ -23,6 +23,7 @@
 #include "bedrock/network/net_event_callback.h"
 #include "bedrock/network/network_connection.h"
 #include "bedrock/network/network_enable_disable_listener.h"
+#include "bedrock/network/network_statistics.h"
 #include "bedrock/network/packet_observer_interface.h"
 #include "bedrock/network/packet_serialization_controller.h"
 #include "bedrock/network/remote_connector.h"
@@ -92,5 +93,7 @@ private:
     bool raw_recording_enabled_;
     gsl::not_null<std::unique_ptr<cereal::ReflectionCtx>> reflection_ctx_;             // +560
     gsl::not_null<std::unique_ptr<IPacketSerializationController>> packet_overrides_;  // +568
+
+    friend class ServerInstance;  // Endstone
 };
 BEDROCK_STATIC_ASSERT_SIZE(NetworkSystem, 576, 528);

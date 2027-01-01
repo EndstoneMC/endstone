@@ -37,11 +37,12 @@ void *ConsoleInputReader::run(void *arg)
             break;
         }
         if (!line->empty()) {
-            self->console_input_.try_enqueue(line.value());
+            self->console_input_.enqueue(line.value());
             if (line.value() == "stop") {
                 break;
             }
         }
     }
+    self->read_console_ = false;
     return ENDSTONE_HOOK_CALL_ORIGINAL(&ConsoleInputReader::run, arg);
 }

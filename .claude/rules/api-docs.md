@@ -16,7 +16,7 @@ paths:
 
 ## Doxygen in `include/endstone`
 
-- Every new public method and class gets a doc. Write `/** ... */` blocks, starting with `@brief` and a first sentence ending in a period, which the reference shows as the summary; `mkdocs.yml` publishes through `mkdoxy` with no `JAVADOC_AUTOBRIEF`.
+- Every new public method and class gets a doc. Write `/** ... */` blocks, starting with `@brief` and a first sentence ending in a period, which the reference shows as the summary; endstone.dev reads the headers through Doxygen.
 - Use only `@brief`, `@param`, `@tparam`, `@return`, `@note`, `@see`, `@throws` and `@deprecated`.
 - Separate paragraphs with a blank ` *` line; leave the Bukkit-style `<p>` tags already in old code.
 - Match `@param` names to the signature by editing the tag: parameter names are API surface, so a rename goes to the user.

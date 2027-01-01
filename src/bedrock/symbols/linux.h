@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -54,6 +54,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     // DedicatedServer
     {"_ZN15DedicatedServer4stopEv", 67688080},
     {"_ZN15DedicatedServer5startERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN7Bedrock19ActivationArgumentsE", 67689360},
+    // DespawnComponent
+    {"_ZN16DespawnComponent4tickER5Actor", 113487216},
     // Dimension
     {"_ZN9Dimension28_createChunkBuildOrderPolicyEv", 214375424},
     {"_ZNK9Dimension13forEachPlayerEN5brstd12function_refIFbR6PlayerES4_EE", 214391312},
@@ -86,6 +88,7 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZNK15LiquidBlockBase9_solidifyER11BlockSourceRK8BlockPosS4_", 209944304},
     // MainChunkSource
     {"_ZN15MainChunkSource14getRandomChunkER6Random", 214610352},
+    {"_ZN15MainChunkSource16getExistingChunkERK8ChunkPos", 214610112},
     // MapDataManager
     {"_ZN14MapDataManager15_publishMapDataERK13ActorUniqueIDNSt3__110unique_ptrI16MapItemSavedDataNS3_14default_deleteIS5_EEEE", 213155056},
     // MinecraftCommands
@@ -131,12 +134,14 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 79> symbol
     {"_ZN14ServerInstance16initializeServerEO27ServerInstanceInitArguments", 163736048},
     // ServerNetworkHandler
     {"_ZN20ServerNetworkHandler15tryToLoadPlayerER12ServerPlayerRK17ConnectionRequestRK24PlayerAuthenticationInfo", 142496800},
+    {"_ZN20ServerNetworkHandler16_getServerPlayerERK17NetworkIdentifier11SubClientId", 142544432},
     {"_ZN20ServerNetworkHandler20_validateLoginPacketERK17NetworkIdentifierRK11LoginPacket", 142420464},
     {"_ZN20ServerNetworkHandler24updateServerAnnouncementEv", 142406192},
     {"_ZN20ServerNetworkHandler27disconnectClientWithMessageERK17NetworkIdentifier11SubClientIdN10Connection20DisconnectFailReasonERKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS6_8optionalISC_EE", 142342624},
     // ServerPlayer
     {"_ZN12ServerPlayer15changeDimensionE13DimensionType", 163476992},
-    {"_ZN12ServerPlayer25_updateChunkPublisherViewERK4Vec3f", 163444016},
+    // ServerPlayerBroadcastMoveSystem
+    {"_ZN31ServerPlayerBroadcastMoveSystem14_broadcastMoveER5Actor", 117705776},
     // ServerScoreboard
     {"_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE", 221108944},
     // VanillaWaypointManager

@@ -733,6 +733,21 @@ rip_relative = true
 rip_offset = 1
 
 [[signatures]]
+name = "?getExistingChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEBVChunkPos@@@Z"
+relative = false
+extra = 0
+# 1. locate MainChunkSource::getRandomChunk by its entry below; its VA appears once in .rdata, slot 4 (+0x20) of
+#    MainChunkSource's vtable; getExistingChunk is slot 3 (+0x18), the qword 8 bytes before
+# 2. confirm by its body (0x121 bytes, a .pdata start): it hashes the ChunkPos at r8 with FNV-1a over each int and
+#    a 0x9e3779b9 combine, masks with [this+0xa0], walks the chunk map's list (end at this+0x78, buckets at
+#    this+0x88), compares the packed key at node+0x10 and locks the weak_ptr at node+0x18/+0x20; no direct callers
+# 3. the prologue and inlined hash are unique in the 1.26.71 exe
+# 4. replay: unique in the 1.26.70 exe too, landing on its vtable slot 3 (RVA 0x37ba6a0), next to the 1.26.70 PDB
+#    public `?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z` at RVA 0x37ba890
+# function prologue
+pattern = "56 45 0F B6 08 49 BB 25 23 22 84 E4 9C F2 CB 4D 31 D9 48 B8 B3 01 00 00 00 01 00 00 4C 0F AF C8 45 0F B6 50 01"
+
+[[signatures]]
 name = "?getRandomChunk@MainChunkSource@@UEAA?AV?$shared_ptr@VLevelChunk@@@std@@AEAVRandom@@@Z"
 relative = false
 extra = 0
@@ -1050,6 +1065,20 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 75 ? 48 C7 45 ? ? ? ? ? 48 89 55 ? 48 89 4D ? 4C 89 45"
 
 [[signatures]]
+name = "?_getServerPlayer@ServerNetworkHandler@@EEAAPEAVServerPlayer@@AEBVNetworkIdentifier@@W4SubClientId@@@Z"
+relative = false
+extra = 0
+# 1. locate ServerNetworkHandler::_validateLoginPacket as its entry below does ("realms\0")
+# 2. its lone .rdata qword reference is slot 3 of ServerNetworkHandler's primary vftable
+# 3. _getServerPlayer is slot 5 (+0x28) of that vftable; that slot is its only reference, no direct call
+# 4. confirm the body: walks the level's users, skips users without an actor or removed, matches the
+#    UserEntityIdentifierComponent's network id and sub-client id
+# 5. identity: the 1.26.70 named database names ServerNetworkHandler::_getServerPlayer at RVA 0x120f890, where
+#    this pattern also matches once
+# function prologue (grown to unique)
+pattern = "41 57 41 56 41 55 41 54 56 57 55 53 48 83 EC ? 44 89 C3 48 89 D6 48 8B 81 ? ? ? ? 48 85 C0"
+
+[[signatures]]
 name = "?_validateLoginPacket@ServerNetworkHandler@@EEAA?AV?$optional@UPlayerAuthenticationInfo@@@std@@AEBVNetworkIdentifier@@AEBVLoginPacket@@@Z"
 relative = false
 extra = 0
@@ -1161,6 +1190,24 @@ extra = 0
 pattern = "55 56 57 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 89 D7 48 89 CE 48 8D 55 ? E8 ? ? ? ? 48 8B 86 ? ? ? ? 8B 48 ? 89 4D ? 48 8B 00 48 89 45 ? 8B 55 ? C7 45"
 
 [[signatures]]
+name = "?_broadcastMove@ServerPlayerBroadcastMoveSystem@@SAXAEAVActorOwnerComponent@@@Z"
+relative = false
+extra = 0
+# 1. the name is Endstone's own key: this entry hooks operator() of the `$_0` lambda of
+#    ServerPlayerBroadcastMoveSystem's `_tickServerPlayerBroadcastMoveSystem`, which takes the
+#    ActorOwnerComponent* in rcx
+# 2. find bytes "4D 6F 76 65 50 6C 61 79 65 72 50 61 63 6B 65 74 00" = "MovePlayerPacket\0"; the leaf function
+#    that loads it is getName, slot 2 of the MovePlayerPacket vtable (0x4271e20 and 0xb9c7450 on 1.26.71)
+# 3. of the functions that load that vtable, the lambda is the one that loads the Actor from [rcx], returns when
+#    its removed flag (`cmp byte ptr [rsi+0x299], 0`) is set, fires an actor event through the Level's vtable,
+#    builds the packet with r8d and r9d zero and sends it through the dimension; two call sites in
+#    `_tickServerPlayerBroadcastMoveSystem` reach it (0x695ea80 on 1.26.71, 0x6939720 on 1.26.70)
+# 4. identity: key-documented as step 1 says; no PDB for 1.26.71 here, so the body is matched against the Linux
+#    target: the same removed-flag return, actor event, MovePlayerPacket build and dimension send
+# function prologue (grown to unique)
+pattern = "55 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 48 C7 45 ? FE FF FF FF 48 8B 31 80 BE ? ? ? ? 00 0F 85 ? ? ? ? 48 8B 8E ? ? ? ? 48 8B 01 48 8B 80 ? ? ? ? FF 15"
+
+[[signatures]]
 name = "??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z"
 relative = false
 extra = 0
@@ -1177,22 +1224,6 @@ extra = 0
 #    is at RVA 0x8ce170
 # function prologue (unique; the sole call site is over 32 bytes)
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
-
-[[signatures]]
-name = "?_updateChunkPublisherView@ServerPlayer@@MEAAXAEBVVec3@@M@Z"
-relative = false
-extra = 0
-# 1. find "NetworkChunkPublisherUpdatePacket" and follow getName to the packet's vtable; of the functions that lea it
-#    (dtor, make_packet, cereal/entt glue), this is the one that also calls ChunkViewSource::move
-# 2. confirm the body: look direction from the SIN table, then vtable +0x20 and +0x30 on the chunk build order policy at
-#    [[ChunkViewSource+0x28]+0x3b0], then the 16-block move check before ChunkViewSource::move
-# 3. in 1.26.60 the vtable slot (ServerPlayer, last) is a 444 B front half calling an outlined body that refs the
-#    packet vtable; take the slot, not the outlined body; it is slot 247 (+0x7b8) of the ServerPlayer vtable, right
-#    after _getSpawnChunkLimit at +0x7b0, and preReplicationTick calls it through ServerPlayer vtable +0x7b8
-# 4. identity: the 1.26.70 PDB has no public for it; its function symbol `ServerPlayer::_updateChunkPublisherView` is
-#    at RVA 0x1839970 with the parameter list of the name
-# function prologue
-pattern = "56 57 55 53 48 81 EC ? ? ? ? 44 0F 29 8C 24 ? ? ? ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 0F 28 F2"
 
 [[signatures]]
 name = "?update@VanillaWaypointManager@@QEAAXAEAVPlayer@@AEAVServerLocatorBar@@_N@Z"
@@ -1296,3 +1327,20 @@ extra = 0
 #    (size 0x2e4) is `NetherNet::`anonymous namespace'::TransportFactoryImpl::createTransportInterface`, whose mangled
 #    form carries a `?A0x<hash>` scope that the key lacks
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC ? 48 8D 6C 24 ? 48 C7 45 ? ? ? ? ? 4C 89 CB 4D 89 C7 48 89 D6"
+
+[[signatures]]
+name = "?tick@DespawnComponent@@QEAAXAEAVActor@@@Z"
+relative = false
+extra = 0
+# 1. find the DespawnComponent EnTT type id 44 70 45 B1 (FNV-1a of "DespawnComponent") as an immediate; of the five
+#    functions holding it, DespawnSystem::tick is the one (size ~0x201) that stores its view lambda's address
+#    (lea rax, [rip]; mov [rsp+0x30], rax) before dispatching the view
+# 2. the lambda skips an actor with Actor::mRemoved set (cmp byte [rax+0x299], 0) and tail-jumps here, the only
+#    E9 jump into the target
+# 3. confirm: it reads the definition descriptor at actor+0xa0, looks up DespawnDefinition by its Bedrock::type_id
+#    in the descriptor's map (+0x1d0/+0x1d8/+0x1f0), calls DespawnComponent::_canDespawn with a WorldAccessor on
+#    the stack and calls Actor::despawn when it returns true; the pattern is unique on 1.26.70 by a whole-.text
+#    scan at the .pdata start
+# 4. identity: the same body and caller chain as the Linux entry
+# function prologue
+pattern = "56 57 48 83 EC 38 48 89 D6 48 8D 05 ? ? ? ? 48 89 44 24 28 48 89 54 24 30 48 8B BA A0 00 00 00"

@@ -52,7 +52,7 @@ public:
 
 protected:
     [[nodiscard]] virtual int _getSpawnChunkLimit() const = 0;
-    ENDSTONE_HOOK virtual void _updateChunkPublisherView(const Vec3 &position, float min_distance);
+    virtual void _updateChunkPublisherView(const Vec3 &position, float min_distance) = 0;
     virtual void _logInitialSpawn() const = 0;
     PlatformType platform_type_;
     std::string language_code_;

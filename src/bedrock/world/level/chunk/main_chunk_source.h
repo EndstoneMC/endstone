@@ -19,5 +19,8 @@
 class MainChunkSource : public ChunkSource {
 public:
     ~MainChunkSource() override;
+    ENDSTONE_HOOK std::shared_ptr<LevelChunk> getExistingChunk(const ChunkPos &cp) override;
     ENDSTONE_HOOK std::shared_ptr<LevelChunk> getRandomChunk(Random &random) override;
+
+    static void onChunkDiscarded(LevelChunk &lc);  // Endstone
 };

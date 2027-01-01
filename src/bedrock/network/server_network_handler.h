@@ -126,7 +126,7 @@ private:
                                                                                        const LoginPacket &packet);
     virtual void _onClientAsyncAuthorized(const NetworkIdentifier &, const ConnectionRequest &,
                                           const PlayerAuthenticationInfo &, const std::optional<MessToken> &) = 0;
-    virtual ServerPlayer *_getServerPlayer(const NetworkIdentifier &, SubClientId) = 0;
+    ENDSTONE_HOOK virtual ServerPlayer *_getServerPlayer(const NetworkIdentifier &id, SubClientId sub_id);
     // TODO: do not hook this method, listen for packet and then try get from sub player lists
     ServerPlayer &_createNewPlayer(NetworkIdentifier const &source,
                                    SubClientConnectionRequest const &connection_request,

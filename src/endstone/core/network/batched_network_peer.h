@@ -14,7 +14,6 @@
 
 #pragma once
 
-#include <array>
 #include <chrono>
 #include <cstdint>
 #include <functional>
@@ -27,10 +26,8 @@
 #include <utility>
 
 #include "bedrock/common_types.h"
-#include "bedrock/entity/weak_entity_ref.h"
 #include "bedrock/network/batched_network_peer.h"
 #include "bedrock/network/network_identifier.h"
-#include "bedrock/shared_constants.h"
 #include "endstone/core/network/intervalled_counter.h"
 
 namespace endstone::core {
@@ -66,7 +63,6 @@ private:
     NetworkIdentifier id_;
     std::shared_ptr<::BatchedNetworkPeer> async_peer_;
     std::weak_ptr<EndstoneCompressedNetworkPeer> compressed_peer_;
-    std::array<WeakEntityRef, SharedConstants::NetworkMaxSubClients> players_;
     std::chrono::steady_clock::time_point created_ = std::chrono::steady_clock::now();
     bool login_finished_ = false;
     bool login_received_ = false;

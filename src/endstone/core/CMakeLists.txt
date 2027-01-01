@@ -66,6 +66,7 @@ add_library(endstone_core
         command/defaults/version_command.cpp
         damage/damage_source.cpp
         enchantments/enchantment.cpp
+        entity/activation_range.cpp
         form/form_codec.cpp
         inventory/meta/item_meta.cpp
         inventory/meta/map_meta.cpp
@@ -81,6 +82,7 @@ add_library(endstone_core
         level/chunk_task_queue.cpp
         level/dimension.cpp
         level/level.cpp
+        level/player_chunk_loader_data.cpp
         level/prioritised_task_queue.cpp
         map/map_canvas.cpp
         map/map_renderer.cpp
@@ -148,14 +150,14 @@ target_link_libraries(endstone_core PUBLIC asio::asio)
 target_link_libraries(endstone_core PUBLIC ${CMAKE_DL_LIBS})
 target_compile_definitions(endstone_core PUBLIC PYBIND11_DETAILED_ERROR_MESSAGES)
 if (MSVC)
-    target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Zi /Gy)
+    target_compile_options(endstone_core PRIVATE /O2 /DNDEBUG /Gy)
 endif ()
 if (WIN32)
     target_compile_definitions(endstone_core PRIVATE _WIN32_WINNT=0x0A00)
     target_link_libraries(endstone_core PRIVATE version)
 endif ()
 if (UNIX)
-    target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG -g)
+    target_compile_options(endstone_core PRIVATE -O2 -DNDEBUG)
 endif ()
 
 include(GNUInstallDirs)
