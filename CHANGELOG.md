@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed chunks never generating again after a player was very far from them, which left joins there stuck on the loading screen until a restart.
+
 ## [0.11.19] - 2027-01-01
 
 ### Added
