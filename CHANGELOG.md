@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed chunks never generating again after a player was very far from them, which left joins there stuck on the loading screen until a restart.
+- Fixed joins hanging on the loading screen when a plugin teleported the player before they spawned: `Player.teleport` now returns false until the player spawns, as in Paper.
 
 ## [0.11.19] - 2027-01-01
 
