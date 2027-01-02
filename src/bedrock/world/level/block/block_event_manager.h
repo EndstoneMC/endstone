@@ -14,19 +14,34 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <vector>
 
 #include "bedrock/bedrock.h"
 
 namespace BlockEvents {
-class IBlockEventExecutor;
+enum class BlockEventType : std::uint8_t {
+    Tick = 7,
+    RandomTick = 8,
+};
+
+class IBlockEventExecutor {
+public:
+    virtual ~IBlockEventExecutor() = default;
+    [[nodiscard]] virtual BlockEventType getType() const = 0;
+};
 
 class BlockEventManager {
     bool finalized_;
     std::vector<std::unique_ptr<IBlockEventExecutor>> event_executors_;
 
 public:
+    [[nodiscard]] bool isFinalized() const { return finalized_; }
+    [[nodiscard]] const std::vector<std::unique_ptr<IBlockEventExecutor>> &getExecutors() const
+    {
+        return event_executors_;
+    }
     void finalize();
 };
 }  // namespace BlockEvents

@@ -87,6 +87,9 @@ public:
     [[nodiscard]] const BlockSerializationId &getSerializationId() const;
     [[nodiscard]] const BlockRuntimeId &getRuntimeId() const;
     [[nodiscard]] std::string toDebugString() const;
+#ifdef __linux__
+    [[nodiscard]] ENDSTONE_HOOK bool shouldRandomTick() const;
+#endif
     [[nodiscard]] const BlockType &getBlockType() const;
     [[nodiscard]] const std::vector<HashedString> &getBlockTagsOnly() const;
     [[nodiscard]] const BlockComponentDirectData &getDirectData() const;
