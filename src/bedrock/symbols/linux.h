@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -25,6 +25,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbol
     {"_ZN10BedrockLog10LogDetails7log_fmtE9LogAreaIDjNSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEiiN3fmt3v1117basic_string_viewIcEENS8_17basic_format_argsINS8_7contextEEE", 260236192},
     // BlockDescriptor::ResolveHelper
     {"_ZN15BlockDescriptor13ResolveHelper7resolveEb", 211992336},
+    // BlockSource
+    {"_ZNK11BlockSource8getChunkERK8ChunkPos", 213703744},
     // BlockType
     {"_ZNK9BlockType14spawnResourcesER11BlockSourceRK8BlockPosRK5BlockR7IRandomRK20ResourceDropsContextPK5Actor", 210708032},
     {"_ZNK9BlockType25tryGetStateFromLegacyDataEt", 210699936},

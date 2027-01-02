@@ -1346,3 +1346,13 @@ extra = 0
 # 3. identity: the same body and lone caller as `_ZN16DespawnComponent4tickER5Actor` in the 1.26.60 named database
 # function prologue
 pattern = "41 56 53 48 83 EC 18 48 89 F3 48 8D 05 ? ? ? ? 48 89 44 24 08 48 89 74 24 10 4C 8B B6 98 00 00 00"
+
+[[signatures]]
+name = "_ZNK11BlockSource8getChunkERK8ChunkPos"
+relative = false
+extra = 0
+# 1. BlockSource::getChunkAt shifts x and z right by 4 and calls this one through vtable +0x150
+# 2. confirm the body: it compares the last chunk's packed position, checks that chunk's use count against -1, then
+#    calls ChunkSource::getExistingChunk (vtable +0x20) and tests the state byte for 2 or 11
+# function prologue
+pattern = "41 57 41 56 41 54 53 48 83 EC 18 48 89 F2 48 89 FB 48 8B 87 ? ? ? ? 48 3B 06 75 ? 48 8B 83 ? ? ? ? 48 85 C0 74 ? 48 8B 40 08 48 83 F8 FF"
