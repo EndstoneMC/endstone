@@ -16,7 +16,6 @@
 
 #include <atomic>
 #include <cstdint>
-#include <limits>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -33,7 +32,6 @@ namespace endstone::core {
 class PrioritisedTaskQueue {
 public:
     using ChunkTask = std::pair<::ChunkPos, ::ChunkState>;
-    static constexpr std::int32_t Completing = std::numeric_limits<std::int32_t>::min();
 
     class PrioritisedQueuedTask : public std::enable_shared_from_this<PrioritisedQueuedTask> {
     public:
@@ -62,6 +60,7 @@ public:
         const ChunkTask execute_;
         std::int32_t priority_;
         std::uint64_t sub_order_;
+        bool completing_ = false;
         std::optional<std::set<Holder>::iterator> holder_;
     };
 

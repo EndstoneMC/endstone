@@ -82,7 +82,7 @@ const PrioritisedTaskQueue::ChunkTask &PrioritisedTaskQueue::PrioritisedQueuedTa
 bool PrioritisedTaskQueue::PrioritisedQueuedTask::queue()
 {
     std::scoped_lock lock(executor_.mutex_);
-    if (holder_ || priority_ == Completing) {
+    if (holder_ || completing_) {
         return false;
     }
     holder_ = executor_.tasks_.insert({shared_from_this(), priority_, sub_order_}).first;
@@ -92,10 +92,10 @@ bool PrioritisedTaskQueue::PrioritisedQueuedTask::queue()
 bool PrioritisedTaskQueue::PrioritisedQueuedTask::cancel()
 {
     std::scoped_lock lock(executor_.mutex_);
-    if (priority_ == Completing) {
+    if (completing_) {
         return false;
     }
-    priority_ = Completing;
+    completing_ = true;
     if (holder_) {
         executor_.tasks_.erase(*std::exchange(holder_, std::nullopt));
     }
@@ -115,7 +115,7 @@ void PrioritisedTaskQueue::PrioritisedQueuedTask::updateHolder(std::int32_t prio
 bool PrioritisedTaskQueue::PrioritisedQueuedTask::raisePriority(std::int32_t priority)
 {
     std::scoped_lock lock(executor_.mutex_);
-    if (priority_ == Completing || priority_ <= priority) {
+    if (completing_ || priority_ <= priority) {
         return false;
     }
     priority_ = priority;
@@ -126,7 +126,7 @@ bool PrioritisedTaskQueue::PrioritisedQueuedTask::raisePriority(std::int32_t pri
 bool PrioritisedTaskQueue::PrioritisedQueuedTask::lowerPriority(std::int32_t priority)
 {
     std::scoped_lock lock(executor_.mutex_);
-    if (priority_ == Completing || priority_ >= priority) {
+    if (completing_ || priority_ >= priority) {
         return false;
     }
     priority_ = priority;
