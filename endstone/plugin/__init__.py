@@ -8,7 +8,7 @@ from importlib_resources import as_file, files
 
 from endstone._python.plugin import Plugin as _Plugin
 from endstone._python.plugin import PluginDescription
-from endstone.event import Event
+from endstone.event import Event, PacketReceiveEvent, PacketSendEvent
 
 
 class Plugin(_Plugin):
@@ -84,6 +84,16 @@ class Plugin(_Plugin):
             event_cls = params[0].annotation
             priority = getattr(func, "_priority")
             ignore_cancelled = getattr(func, "_ignore_cancelled")
+            packet_ids = getattr(func, "_packet_ids", None)
+            if packet_ids is not None:
+                if event_cls not in (PacketReceiveEvent, PacketSendEvent):
+                    self.logger.error(f"Plugin {self.name} specified packet_ids for a non-packet event: {attr_name}")
+                    continue
+                self.server.plugin_manager.register_event(
+                    event_cls.__name__, func, priority, self, ignore_cancelled, packet_ids=list(packet_ids)
+                )
+                continue
+
             executor = func
             if event_cls.__module__.startswith("endstone."):
                 event_name = event_cls.__name__

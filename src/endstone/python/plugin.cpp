@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "endstone_python.h"
+#include "packet_event_filter.h"
 
 namespace py = pybind11;
 
@@ -221,12 +222,24 @@ void init_plugin(py::module &m)
              "Calls an event which will be passed to plugins.")
         .def(
             "register_event",
-            [](PluginManager &self, std::string event, const std::function<void(const NotNull<Event> &)> &executor,
-               EventPriority priority, const NotNull<Plugin> &plugin, bool ignore_cancelled) {
-                self.registerEvent(std::move(event), executor, priority, plugin, ignore_cancelled);
+            [](PluginManager &self, std::string event, std::function<void(const NotNull<Event> &)> executor,
+               EventPriority priority, const NotNull<Plugin> &plugin, bool ignore_cancelled,
+               std::optional<std::vector<int>> packet_ids) {
+                if (packet_ids) {
+                    if (event == PacketReceiveEvent::NAME) {
+                        executor = filterPacketIds<PacketReceiveEvent>(std::move(*packet_ids), std::move(executor));
+                    }
+                    else if (event == PacketSendEvent::NAME) {
+                        executor = filterPacketIds<PacketSendEvent>(std::move(*packet_ids), std::move(executor));
+                    }
+                    else {
+                        throw py::value_error("packet_ids is only supported for packet events");
+                    }
+                }
+                self.registerEvent(std::move(event), std::move(executor), priority, plugin, ignore_cancelled);
             },
             py::arg("name"), py::arg("executor"), py::arg("priority"), py::arg("plugin"), py::arg("ignore_cancelled"),
-            "Registers the given event")
+            py::arg("packet_ids") = py::none(), "Registers the given event")
         .def("get_permission", &PluginManager::getPermission, py::arg("name"),
              "Gets a Permission from its fully qualified name.")
         .def("add_permission", &PluginManager::addPermission, py::arg("perm"),
