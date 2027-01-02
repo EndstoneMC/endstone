@@ -22,7 +22,8 @@ paths:
 
 ## Inside a detour
 
-- Carry hook context in a field of `EndstoneActorComponent`, or of `EndstoneServerPlayerComponent` for player-only state, or in the hook file's anonymous namespace beside its only user. Both are attached with the actor's Endstone wrapper: take the wrapper before reading one with `getComponent`. Name every entt component Endstone defines with the `Endstone` prefix.
+- Carry hook context, such as an event whose outcome a later hook reads or a `bool` marking Endstone's own teleport or kick, in a field of `EndstoneActorComponent`, or of `EndstoneServerPlayerComponent` for player-only state, or in the hook file's anonymous namespace beside its only user. Both are attached with the actor's Endstone wrapper: take the wrapper with `getEndstoneActor<T>()` before reading one with `getComponent`.
+- Name every entt component Endstone defines with the `Endstone` prefix.
 - Build an event after `server.getEndstonePluginManager().isEventRegistered<EventType>()` returns true, `server` being `endstone::core::EndstoneServer::getInstance()`, and otherwise call the original at once. Place the check before building the event (handle lookups, `Block` allocations, address formatting) and after any work the hook needs regardless (patching an outbound packet, refreshing a cached value).
 - Construct and dispatch the event with `EndstoneEventFactory::call<EventType>(args...)`, named through `using endstone::core::EndstoneEventFactory;`, which builds it on the heap, fires it and returns its handle.
 - Fire where Paper fires, after BDS validates and before it mutates, so a cancel prevents the effect. For an interaction, wrap its callback and fire when it runs.

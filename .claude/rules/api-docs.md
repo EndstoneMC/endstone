@@ -11,7 +11,7 @@ paths:
 - Take wording for an ambiguous or missing doc from the matching Paper Javadoc (https://jd.papermc.io/paper/; the version is part of the URL, and an old one serves stale wording) and from `src/endstone/core/`, adapted to Bedrock. Class names map one to one (`org.bukkit.block.Block` to `endstone::Block`, `org.bukkit.entity.Player` to `endstone::Player`), and so do method names (`getRelative`, `addScoreboardTag`).
 - Document only limits and behaviour the code has. Add `@throws` only after reading the throw in `src/endstone/core/`, and document `@throws std::runtime_error` on server-thread-only mutators such as `Player::kick`.
 - Translate Bukkit terms as `rules/api.md` maps them. In docs also `MapCursorCollection` becomes `std::vector<MapCursor>`, and `org.bukkit.*`, "Bukkit", "Java", `Region` and the Java `(Type)` suffix on method references go. `Player`, `Block`, `BlockState`, `Inventory`, `ItemMeta`, `ItemFactory`, `Scoreboard`, `Objective`, `Permission` and `Chunk` are real Endstone types; flag them only when the wording around them is Bukkit-specific.
-- Write `nullptr` for a null pointer, and `std::nullopt`, "empty" or "no value" for a value type such as `std::string`, which cannot be null.
+- Write `nullptr` for a null pointer, "an empty handle" for an empty `Nullable`, and `std::nullopt`, "empty" or "no value" for a value type such as `std::string`, which cannot be null.
 - Keep a terse, correct doc as it is.
 
 ## Doxygen in `include/endstone`
@@ -22,7 +22,7 @@ paths:
 - Match `@param` names to the signature by editing the tag: parameter names are API surface, so a rename goes to the user.
 - When a signature changes, add or drop `@param` and `@return`, including a return type changing to or from `void`. When behaviour changes, update the description so its first sentence ("Returns X", "Sets Y", "Checks whether ...") still states the postcondition.
 - Give `@return` only to a function that returns a value; turn stray `@return` text on a `void` setter into a `@param` line or delete it. A setter returning a success flag gets an `@return` that says what the value means.
-- In `@return`, describe what the value can be: a pointer may be null, a reference never is, and a `std::unique_ptr<Objective>` is an owner, not "a reference". "`@return The dimension.`" beats "`@return Dimension the dimension this block is in.`"
+- In `@return`, describe what the value can be: a `Nullable` may be an empty handle, a `NotNull` or a reference always holds an object, and a `std::unique_ptr` is an owner, not "a reference". "`@return The dimension.`" beats "`@return Dimension the dimension this block is in.`"
 - Cross-references: a documented name with an uppercase letter auto-links when written bare, and a code span stops the link; an all-lowercase name needs `@ref`. A method needs `()` or a scope (`getType()`, `Block::setType()`, `Block#setType`), dropped only inside its own class; members are `Class::member_`; related pointers go in `@see Block::getType(), ItemFactory`.
 - When the visible text must differ from the symbol, use `@link X text @endlink` or `@ref page "text"`. Convert leftover JavaDoc: `{@link Foo}` becomes `Foo`, `{@code x}` becomes `` `x` ``.
 - Put literals, ids, keywords and values in backticks or `@c` (`` `minecraft:stone` ``, `@c true`, `` `endstone.broadcast.user` ``), and prefix `%` to stop an unwanted link, as in `%Material`.

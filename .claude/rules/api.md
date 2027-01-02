@@ -38,25 +38,23 @@ paths:
 ## Ids and registries
 
 - Use `Identifier<T>` (`include/endstone/identifier.h`, a namespaced string defaulting to `minecraft:`) for ids, through the typed aliases `ItemTypeId`, `BlockTypeId`, `EnchantmentId`, `EffectId`, `PotionId` and `AttributeId`. Keep `NamespacedKey`, raw `std::string` ids and fixed enums out of open sets.
-- Declare a registry type as `class X : public Registry<X>::Type` with `ENDSTONE_REGISTRY_TYPE(X)`. `Registry<T>::Type` gives equality by id, implicit conversion to the id, and a static `get(id)` that returns `const T *`, nullptr when unknown.
+- Declare a registry type as `class X : public Registry<X>::Type`. `Registry<T>::Type` gives equality by id, implicit conversion to the id, and a static `get(id)` that returns `Nullable<T>`, empty when unknown.
 - `getTranslationKey()` returns the lang key clients resolve, and throws when Bedrock has none. Pick the BDS overload that builds the client key: `Potion::getDescriptionId()` returns a raw token where the `PotionType` overload builds the key, and `BlockType`'s key comes from `buildDescriptionId()`.
 
 ## Ownership and types across modules
 
-- Give a new public value type owning `std::string` members: a `std::string_view` into a caller's buffer dangles once the pybind11 caster's temporary is gone. `Identifier<T>` holds views into string literals and static storage only.
+- Give a new public value type owning `std::string` members: a `std::string_view` into a caller's buffer dangles once the pybind11 caster's temporary is destroyed. `Identifier<T>` holds views into string literals and static storage only.
 - Compare types across module boundaries by mangled name, never by `std::type_index` or `type_info` address. `endstone_runtime`, `_python` and every plugin hide their symbols, so on Linux each has its own typeinfo and libc++ compares typeinfo by address; MSVC compares names and hides the bug on Windows.
-- Key cross-plugin lookups by a string and cast with `static_pointer_cast`; `dynamic_cast` and `std::any` fail across plugin modules. C++-to-Python service lookups are unsupported.
+- Key cross-plugin lookups by a string and narrow the result with `cast<T>()`, since the key fixes its type; `dynamic_cast` and `std::any` fail across plugin modules. C++-to-Python service lookups are unsupported.
 
-## Validation and results
+## Validating arguments
 
 - Validate arguments with `Preconditions::checkArgument` (`include/endstone/check.h`; `std::invalid_argument`, `ValueError` in Python) wherever Paper throws `IllegalArgumentException`, and state with `Preconditions::checkState` (`std::runtime_error`).
 - Validate against BDS's own limits, with Paper's exception type: a book's title and pages are measured in bytes, and a limit with no BDS source is invented. Validate a custom-content name with the checks BDS runs on it, not a character class.
-- Return new API values directly, as `T`, `T *` or `std::optional<T>`.
-- Report "not found" as a null pointer or invalid handle where the return type allows, and let the caller decide what absence means. Check a lookup's result before wrapping or dereferencing it.
 
 ## Adding an event
 
-- Declare an event with `ENDSTONE_EVENT(Name);`; a cancellable one derives `Cancellable<Base>`. `PluginManager::callEvent` takes `Event &`.
+- Declare an event with `ENDSTONE_EVENT(Name);`; a cancellable one derives `Cancellable<Base>`. `PluginManager::callEvent` takes `const NotNull<Event> &`.
 - Make an event `Cancellable` only when cancelling prevents the action on every path that fires it. Otherwise ship it read-only, even where Paper's is cancellable, and note the gap (Paper cancels, whether BDS has a cancel point) in the `add-api` proposal; adding `Cancellable<...>` later is additive.
 - Wire every fired `Cancellable` event's result to the action. An ignored cancel is a bug, and so is forcing a failure by corrupting data, which makes BDS fail the action instead of declining it and leaves the client inconsistent.
 
@@ -67,4 +65,4 @@ paths:
 - Rewrite only the fields you model and pass the rest through. A list rebuilt from scratch drops what Endstone does not model, such as a map's marker flag.
 - Honour vanilla settings and gamerules such as `SHOW_DEATH_MESSAGES`, `SEND_COMMAND_FEEDBACK` and the `damage_sensor` component.
 - Where Paper clones, a getter returns a copy of the mutable value object, such as `Location` and metadata.
-- `isValid()` means alive and valid, as in Bukkit, and `getHandle()` still reaches a removed actor. On quit the order is the event, then the disconnect, then the message.
+- `isValid()` means alive and valid, as in Bukkit, and `getHandle()` still reaches the BDS object of a removed actor. On quit the order is the event, then the disconnect, then the message.

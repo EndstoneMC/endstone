@@ -62,6 +62,7 @@ uvx ruff check <files> && uvx ruff format --check <files>
 - Symbol config: `scripts/configs/<platform>.toml`, one symbol entry, a `[[signatures]]` table, per BDS symbol Endstone uses, with the signature or recipe that locates it. Symbol table: `src/bedrock/symbols/<platform>.h`, the names and decimal offsets `scripts/dump_symbols.py` resolves from the config.
 - Signature: the byte pattern in a symbol entry that finds a function or data global in a build without names.
 - Declaration: a class, function or member in `src/bedrock` written to match BDS's ABI.
+- Handle: a `NotNull<T>` or `Nullable<T>` that shares ownership of an API object a plugin can keep.
 - Paper parity: Endstone's API matches Paper's names, behaviour and events for the same feature unless Bedrock evidence says otherwise.
 - Test suite: `tests/suite`, a plugin that runs pytest inside a live server.
 - The user: the person driving the session.

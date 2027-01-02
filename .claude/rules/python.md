@@ -19,10 +19,14 @@ paths:
 ## Binding classes
 
 - Give every new public class and property a binding in `src/endstone/python/*.cpp` that mirrors the C++ getter. Check the bound function is the right one: a method bound to its neighbour compiles.
-- Bind a class with `py::class_<T, Bases...>(m, "Name", "doc")`; a type C++ shares by handle (`Task`, `Service`) uses a `std::shared_ptr<T>` holder.
-- Objects BDS owns reach Python by reference. A handle passed to a Python callback as `std::ref` is a borrow, valid only for the callback; back-port a `develop` fix or test that keeps the handle after the callback only together with its `NotNull` signature.
+- Bind a class with `py::class_<T, Bases...>(m, "Name", "doc")`; a type handed out as a handle takes the `py::smart_holder` holder.
+- Bind a getter that returns one of the plain references in `rules/handles.md` with `py::return_value_policy::reference`.
+- Bind a getter that returns a reference into its owner with `py::return_value_policy::reference_internal`.
+- Pass a handle to a Python override by value, without `std::ref`: a `std::ref` argument is a borrow, valid only for the callback.
+- Bind a method that takes or returns a handle directly: `type_caster.h` maps an empty `Nullable` to `None` and refuses `None` for a `NotNull`.
+- Make a container a plugin edits in place, such as an event's block list, opaque with `ENDSTONE_PYTHON_MAKE_OPAQUE`, and bind it with the `bind_vector`, `bind_set` or `bind_map` of `endstone::python`, which stay safe when a loop changes the container.
 - Pass a core object to Python as its bound public type: deduction from the core type picks the unbound type.
-- Register a C++ base class before its subclasses, and every bound type before any signature that names it. A missing base makes `isinstance` disagree with the C++ hierarchy, a base registered after its derived class breaks `import endstone`, and a type named before registration makes stubgen fail on the raw C++ name. For mutually referencing classes, declare both `py::class_` handles before any `.def`.
+- Register a C++ base class before its subclasses, and every bound type before any signature that names it. A missing base makes `isinstance` disagree with the C++ hierarchy, a base registered after its derived class breaks `import endstone`, and a type named before registration makes stubgen fail on the raw C++ name. For mutually referencing classes, declare both `py::class_` objects before any `.def`.
 - Give a new `Object` subclass its type identity: for an interface core implements, add `registerType<X>().base<Y>()` in `core/type.cpp`; for a header-only type, override `getClassInfo` and `isInstanceOf` inline. `poly.h` needs no entry, and `isinstance` fails for a type with neither.
 - Bind every event with `bind_event<T, Base>(m, "Name", "doc")` in `event.cpp`, which adds `is_cancelled` and `cancel` when the event derives `ICancellable`.
 - Add a new submodule in `endstone_python.cpp` with `def_submodule` and a one-line description.
@@ -54,5 +58,5 @@ paths:
 - Commit the regenerated stubs with the change: `ci.yml` fails on a stale `.pyi` through `git diff --exit-code -- endstone/`. A stub showing an old docstring was generated against a stale `_python`.
 - Pass `-DENDSTONE_GENERATE_STUBS=OFF` in every build tree but one per checkout: generation writes into the source tree, so two configured trees race.
 - Put stub content with no pybind11 counterpart in `src/endstone/python/stubgen.pat`, in nanobind's pattern syntax (`\import`, `\from`, `\doc`). Patterns are `re.search`, so anchor each one; when a rename stops a pattern matching, the build fails and names it.
-- Type a setter that accepts `None`, and a nullable return, as `X | None`; a registry's `get()` returns `X | None`.
+- Type a setter that accepts `None`, and a nullable return, as `X | None`.
 - `src/endstone/python/stubgen.py` is nanobind's `stubgen.py` adapted to pybind11. Change the stub style in the driver, which subclasses `StubGen`, and change the engine only where pybind11 differs from nanobind. Verify a stubgen change by regenerating against the installed `_python` with `PYTHONSAFEPATH=1` and diffing against the tracked `.pyi`.

@@ -12,6 +12,7 @@ paths:
 - Test a class through its real entry points.
 - Give every new registry type a live test in `tests/suite` that enumerates its constants.
 - Give every lifetime fix a regression test in `tests/suite` that replays the exact crash sequence, plus a GTest where the code is core-only. Give each failure a `test` run finds a Paper-parity test, and land every fix's regression test in the same commit as the fix.
+- In a test of a handle kept past the destruction of the object behind it, assert `RuntimeError` in `tests/suite`, or `std::runtime_error` in a GTest.
 - Fix a wrong test so it asserts what the API promises.
 - A test that promises output byte-equal to release X captures its expected values from a build of X.
 
@@ -19,6 +20,7 @@ paths:
 
 - Add each new GTest `.cpp` to the `add_executable(endstone_test ...)` list in `tests/CMakeLists.txt`. Name suites `<Thing>Test` and cases as a behaviour, as in `SchedulerTest.RunTaskLater`.
 - `CppPluginLoaderTest.*` cases share the `plugins/.local` shadow-copy directory, so they stay serialized through `RESOURCE_LOCK cpp_plugin_loader_local`; every other GTest runs in parallel.
+- Own each `Object` under test with `std::make_shared`; a handle to one nothing shares throws `std::bad_weak_ptr`.
 - `endstone_test` links `endstone::core`, asio and GTest but not the runtime, so a test can use only the inline or header-only parts of `src/bedrock`.
 - Check interpreter behaviour on a live server; `endstone_test` links no Python interpreter.
 - Give every new `Server` pure virtual an override in `MockServer` in `tests/mocks.h`, or the GTest binary does not build.
