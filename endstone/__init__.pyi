@@ -308,6 +308,12 @@ class Player(Mob, OfflinePlayer):
         """Returns the Xbox User ID (XUID) of this player"""
 
     @property
+    def play_fab_id(self) -> str:
+        """
+        PlayFab ID of this player, empty if the player was not authenticated by Microsoft.
+        """
+
+    @property
     def address(self) -> SocketAddress:
         """Gets the socket address of this player"""
 

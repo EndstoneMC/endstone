@@ -450,6 +450,8 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &of
         .def_property_readonly("unique_id", &Player::getUniqueId, "Returns the UUID of this player")
         .def_property("is_op", &Player::isOp, &Player::setOp, "The operator status of this playerall")
         .def_property_readonly("xuid", &Player::getXuid, "Returns the Xbox User ID (XUID) of this player")
+        .def_property_readonly("play_fab_id", &Player::getPlayFabId,
+                               "PlayFab ID of this player, empty if the player was not authenticated by Microsoft.")
         .def_property_readonly("address", &Player::getAddress, "Gets the socket address of this player")
         .def("transfer", &Player::transfer, "Transfers the player to another server.", py::arg("host"),
              py::arg("port") = 19132)

@@ -73,6 +73,7 @@ EndstonePlayer::EndstonePlayer(EndstoneServer &server, ::Player &player)
     const auto component = player.getPersistentComponent<UserEntityIdentifierComponent>();
     uuid_ = EndstoneUUID::fromMinecraft(component->getClientUUID());
     xuid_ = component->getXuid();
+    play_fab_id_ = component->getPlayFabId();
     address_ = EndstoneSocketAddress::fromNetworkIdentifier(component->getNetworkId());
     last_op_status_ = EndstonePlayer::isOp();
 }
@@ -729,6 +730,11 @@ void EndstonePlayer::sendMap(const NotNull<MapView> &map)
     const auto pixels = handle.getPixels();
     pk.payload.map_pixels.assign(pixels.begin(), pixels.end());
     getHandle().sendNetworkPacket(*packet);
+}
+
+std::string EndstonePlayer::getPlayFabId() const
+{
+    return play_fab_id_;
 }
 
 void EndstonePlayer::onFormClose(std::uint32_t form_id, PlayerFormCloseReason /*reason*/)
