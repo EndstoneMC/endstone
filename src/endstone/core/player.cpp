@@ -184,7 +184,7 @@ void EndstonePlayer::remove()
 
 bool EndstonePlayer::teleport(const Location &location)
 {
-    if (getHealth() == 0 || getHandle().isRemoved()) {
+    if (getHealth() == 0 || getHandle().isRemoved() || !getHandle().is_initial_spawn_done_) {
         return false;
     }
 
