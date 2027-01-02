@@ -26,7 +26,7 @@
 - Assign an issue to the user only while it waits on an action of theirs, such as rebasing a contributor's pull request.
 - Open an issue for a GitHub issue or pull request only when it asks for a change Endstone will make, and link it with a link attachment titled `GitHub #N`. Keep Linear's GitHub issue sync off: it publishes the issue body, evidence included.
 - Keep an issue from a GitHub issue or pull request in Backlog until its analysis is in its evidence: the cause or the design, checked against Paper or BDS, and the commit it implies.
-- Move an issue to In Progress when its commit is being written, and while it is there end its body with `Next:` the first step on resuming the work; move it to Ready for testing once the commit is made and builds, to Done when it lands on the branch its project ships from, and to Canceled with a one-sentence comment saying why.
+- Move an issue to In Progress when its commit is being written, and while it is there end its body with `Next:` the first step on resuming the work; leave it In Progress until its commit lands on the branch its project ships from, then move it to Done, or to Canceled with a one-sentence comment saying why.
 
 ## Labels
 
