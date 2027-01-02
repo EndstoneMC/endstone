@@ -979,6 +979,33 @@ extra = 0
 pattern = "55 41 57 41 56 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? FE FF FF FF 89 D7 48 89 CE"
 
 [[signatures]]
+name = "?setSpawnBlockRespawnPosition@Player@@QEAA_NAEBVBlockPos@@UDimensionType@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "31 20 73 65 74 53 70 61 77 6E 50 6F 69 6E 74 00" = "1 setSpawnPoint\0" (one copy in .rdata of the
+#    1.26.71 PE, one rip-relative xref); the function holding the xref is this one
+# 2. its three direct callers are Player::startSleepInBed, SimulatedPlayer::create and RespawnAnchorBlock::use
+# 3. identity: the 1.26.70 named database has
+#    `?setSpawnBlockRespawnPosition@Player@@QEAA_NAEBVBlockPos@@UDimensionType@@@Z` at RVA 0x1733480, equal under a
+#    masked-operand compare to the 1.26.71 match at RVA 0x1758470
+# function prologue (grown to unique: the bare prologue also starts five other functions)
+pattern = "41 56 56 57 55 53 48 81 EC A0 00 00 00 0F 29 BC 24 ? ? ? ?"
+
+[[signatures]]
+name = "?setRespawnPosition@Player@@QEAAXAEBVBlockPos@@UDimensionType@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 73 70 61 77 6E 70 6F 69 6E 74 2E 73 75 63 63 65 73 73 2E 73 69 6E 67
+#    6C 65 00" = "commands.spawnpoint.success.single\0" (one copy in .rdata of the 1.26.71 PE, one
+#    rip-relative xref); its function is SpawnPointCommand::execute
+# 2. SpawnPointCommand::execute calls this function once; its only other direct caller is
+#    Scripting::Reflection::MemberFunction<&ScriptModuleMinecraft::ScriptPlayer::setSpawnPoint>::call
+# 3. identity: the 1.26.70 named database has `?setRespawnPosition@Player@@QEAAXAEBVBlockPos@@UDimensionType@@@Z`
+#    at RVA 0x17337a0, equal under a masked-operand compare to the 1.26.71 match at RVA 0x1758790
+# function prologue (grown to unique: the bare prologue matches 650 times)
+pattern = "41 56 56 57 53 48 83 EC 78 48 89 CE 8B 02 3B 81 ? ? 00 00 75 ?"
+
+[[signatures]]
 name = "?completeUsingItem@Player@@QEAAXXZ"
 relative = false
 extra = 0
@@ -1351,6 +1378,20 @@ extra = 0
 #    is at RVA 0x8ce170
 # function prologue (unique; the sole call site is over 32 bytes)
 pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4C 89 8D ? ? ? ? 4C 89 C6 48 89 CF E8"
+
+[[signatures]]
+name = "?execute@SpawnPointCommand@@UEBAXAEBVCommandOrigin@@AEAVCommandOutput@@@Z"
+relative = false
+extra = 0
+# 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 73 70 61 77 6E 70 6F 69 6E 74 2E 73 75 63 63 65 73 73 2E 73 69 6E 67
+#    6C 65 00" = "commands.spawnpoint.success.single\0" (one copy in .rdata of the 1.26.71 PE, one
+#    rip-relative xref); the function holding the xref is this one
+# 2. virtual: one vftable slot in .rdata holds it, and it has no direct caller; it calls Player::setRespawnPosition
+#    once
+# 3. identity: the 1.26.70 PDB has no public for it; its procedure record `SpawnPointCommand::execute` is at RVA
+#    0x39df8b0, equal under a masked-operand compare to the 1.26.71 match at RVA 0x3a04840
+# function prologue (grown to unique: the bare prologue matches 33629 times)
+pattern = "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC ? ? ? ? 48 8D AC 24 ? ? ? ? 44 0F 29 85 ? ? ? ? 0F 29 BD ? ? ? ? 0F 29 B5 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 4D 89 C5 48 89 D3 48 89 4D"
 
 [[signatures]]
 name = "?comparePlayerActionComponent@ValidateClientPlayerActionSystem@@YAXAEBVStrictEntityContext@@AEBUPlayerActionComponent@@AEBUServerPlayerCurrentMovementComponent@@AEAUActorDataDirtyFlagsComponent@@AEAUAttributesComponent@@AEBV?$Optional@$$CBUActorUniqueIDComponent@@@@AEBV?$Optional@$$CBUAbilitiesComponent@@@@AEBV?$EntityModifier@USendPacketsComponent@@@@@Z"

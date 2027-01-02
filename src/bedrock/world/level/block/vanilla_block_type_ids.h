@@ -66,6 +66,7 @@ extern const HashedString PlayerHead;
 extern const HashedString PoplarLog;
 extern const HashedString PoplarWood;
 extern const HashedString RedPoplarLeaves;
+extern const HashedString RespawnAnchor;
 extern const HashedString SkeletonSkull;
 extern const HashedString SoulCampfire;
 extern const HashedString SoulSoil;

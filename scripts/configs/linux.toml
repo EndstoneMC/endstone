@@ -1074,6 +1074,36 @@ extra = 0
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 0F 29 84 24 ? ? ? ? 89 D5"
 
 [[signatures]]
+name = "_ZN6Player28setSpawnBlockRespawnPositionERK8BlockPos13DimensionType"
+relative = false
+extra = 0
+# 1. find bytes "31 20 73 65 74 53 70 61 77 6E 50 6F 69 6E 74 00" = "1 setSpawnPoint\0" (one copy in .rodata of the
+#    1.26.71 ELF); three functions lea it: Player::readAdditionalSaveData, Player::setRespawnPosition and this one
+# 2. its three direct callers are SimulatedPlayer::create, Player::startSleepInBed and RespawnAnchorBlock::use;
+#    Player::setRespawnPosition has two
+# 3. identity: the 1.26.70 named database has
+#    `_ZN6Player28setSpawnBlockRespawnPositionERK8BlockPos13DimensionType` at 0xc1234e0, equal under a masked-operand
+#    compare to the 1.26.71 match at 0xc14c110
+# function prologue (grown to unique: the bare prologue matches 3204 times)
+pattern = "55 41 57 41 56 41 54 53 48 83 EC ? 89 D5 49 89 F7 49 89 FE 48 8B 87 ? ? ? ? 48 8B 8F ? ? ? ? F3 0F 10 00"
+
+[[signatures]]
+name = "_ZN6Player18setRespawnPositionERK8BlockPos13DimensionType"
+relative = false
+extra = 0
+# 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 73 70 61 77 6E 70 6F 69 6E 74 2E 73 75 63 63 65 73 73 2E 73 69 6E 67
+#    6C 65 00" = "commands.spawnpoint.success.single\0" (one copy in .rodata of the 1.26.71 ELF, one
+#    rip-relative xref); its function is SpawnPointCommand::execute
+# 2. SpawnPointCommand::execute calls this function once; its only other direct caller is
+#    Scripting::Reflection::MemberFunction<&ScriptModuleMinecraft::ScriptPlayer::setSpawnPoint>::call
+# 3. confirm the body: it is one of the three functions that lea "1 setSpawnPoint\0" (see
+#    Player::setSpawnBlockRespawnPosition above)
+# 4. identity: the 1.26.70 named database has `_ZN6Player18setRespawnPositionERK8BlockPos13DimensionType` at
+#    0xc1237b0, equal under a masked-operand compare to the 1.26.71 match at 0xc14c3e0
+# function prologue (grown to unique: the bare prologue matches 86 times)
+pattern = "55 41 57 41 56 41 54 53 48 83 EC 50 48 89 FB 8B 06"
+
+[[signatures]]
 name = "_ZN6Player17completeUsingItemEv"
 relative = false
 extra = 0
@@ -1363,6 +1393,20 @@ extra = 0
 #    at 0xd2b4db0 (st_size 0x1459), the same address the C2 key resolves to
 # function prologue
 pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 48 89 4C 24 ? 49 89 D6 48 89 FB 48 8B 06"
+
+[[signatures]]
+name = "_ZNK17SpawnPointCommand7executeERK13CommandOriginR13CommandOutput"
+relative = false
+extra = 0
+# 1. find bytes "63 6F 6D 6D 61 6E 64 73 2E 73 70 61 77 6E 70 6F 69 6E 74 2E 73 75 63 63 65 73 73 2E 73 69 6E 67
+#    6C 65 00" = "commands.spawnpoint.success.single\0" (one copy in .rodata of the 1.26.71 ELF, one
+#    rip-relative xref); the function holding the xref is this one
+# 2. virtual: one .rela.dyn relocation holds it (slot 3 of _ZTV17SpawnPointCommand on 1.26.70), and it has no direct
+#    caller; it calls Player::setRespawnPosition once
+# 3. identity: the 1.26.70 .symtab symbol `_ZNK17SpawnPointCommand7executeERK13CommandOriginR13CommandOutput` is at
+#    0xb6a11a0 (st_size 0xfb6), equal under a masked-operand compare to the 1.26.71 match at 0xb6c9d50
+# function prologue (grown to unique: the bare prologue matches 27974 times)
+pattern = "55 41 57 41 56 41 55 41 54 53 48 81 EC ? ? ? ? 49 89 D5 49 89 F7 49 89 FE 48 8B 06 48 89 F7"
 
 [[signatures]]
 name = "_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE"

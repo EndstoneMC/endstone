@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <ranges>
 #include <string>
 #include <unordered_map>
@@ -43,6 +44,9 @@
 #include "bedrock/server/server_instance.h"
 #include "bedrock/world/actor/player/player.h"
 #include "bedrock/world/actor/player/player_list_entry.h"
+#include "bedrock/world/level/block/block.h"
+#include "bedrock/world/level/block_source.h"
+#include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "bedrock/world/level/level.h"
 #include "endstone/color_format.h"
 #include "endstone/core/base64.h"
@@ -51,6 +55,7 @@
 #include "endstone/core/game_mode.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/inventory/player_inventory.h"
+#include "endstone/core/level/dimension.h"
 #include "endstone/core/map/map_view.h"
 #include "endstone/core/message.h"
 #include "endstone/core/network/data_packet.h"
@@ -268,6 +273,52 @@ void EndstonePlayer::kick(std::string message) const
 bool EndstonePlayer::performCommand(std::string command) const
 {
     return server_.dispatchCommand(*const_cast<EndstonePlayer *>(this), command);
+}
+
+std::optional<Location> EndstonePlayer::getRespawnLocation() const
+{
+    const auto &player = getHandle();
+    if (!player.hasRespawnPosition()) {
+        return std::nullopt;
+    }
+
+    const auto dimension = server_.getEndstoneLevel()->getDimension(player.getSpawnDimension().value);
+    if (!dimension) {
+        return std::nullopt;
+    }
+
+    const auto &spawn_block = player.getBedPosition();
+    if (spawn_block != BlockPos::MIN) {
+        const auto &region = dimension.cast<EndstoneDimension>()->getHandle().getBlockSourceFromMainChunkSource();
+        if (region.hasChunksAt(spawn_block, 0, false) &&
+            !region.getBlock(spawn_block).getBlockType().canSpawnAt(region, spawn_block)) {
+            return std::nullopt;
+        }
+    }
+
+    const auto &position = player.getSpawnPosition();
+    return Location{dimension, position.x, position.y, position.z};
+}
+
+void EndstonePlayer::setRespawnLocation(std::optional<Location> location)
+{
+    setRespawnLocation(std::move(location), false);
+}
+
+void EndstonePlayer::setRespawnLocation(std::optional<Location> location, bool force)
+{
+    auto position = BlockPos::MIN;
+    auto dimension_id = VanillaDimensions::Undefined;
+    if (location) {
+        const auto dimension = location->getDimension();
+        Preconditions::checkArgument(dimension != nullptr, "Cannot use a location with no dimension.");
+        position = BlockPos(location->getX(), location->getY(), location->getZ());
+        dimension_id = dimension.cast<EndstoneDimension>()->getHandle().getDimensionId();
+    }
+
+    auto &state = getHandle().getEntity().getComponent<EndstoneServerPlayerComponent>();
+    state.plugin_spawn_forced = force;
+    getHandle().setRespawnPosition(position, dimension_id);
 }
 
 bool EndstonePlayer::isSneaking() const

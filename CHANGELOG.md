@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `PlayerSetSpawnEvent`, `Player::getRespawnLocation` and `Player::setRespawnLocation`, with `Player.respawn_location` and `Player.set_respawn_location` in Python, so a plugin can see, stop and set a player's spawn point (#492).
 - Added `Server::getRecipes` and `getRecipe`, `Server.recipes` and `Server.get_recipe` in Python, so a plugin can read the crafting and cooking recipes, what each slot accepts, and in `BlockCookEvent.recipe` which recipe a cook uses.
 - Added `PlayerPickupArrowEvent`, so a plugin can see and stop a player picking up an arrow or a trident.
 - Added `ActorDismountEvent`, so a plugin can see and stop an actor dismounting.

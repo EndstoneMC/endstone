@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 96> symbols = {{
     {"?createWorkerPool@@YA?AV?$NonOwnerPointer@VWorkerPool@@@Bedrock@@V?$basic_string_view@DU?$char_traits@D@std@@@std@@W4ThreadFrameType@Profile@Core@@AEBUWorkerConfiguration@@AEAV?$shared_ptr@VWorkerPoolHandleInterface@Bedrock@@@4@@Z", 13881488},
     {"?getI18n@@YAAEAVI18n@@XZ", 9039440},
     {"BlockState::StateListNode::mHead", 234840832},
@@ -128,6 +128,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbol
     {"?addExperience@Player@@UEAAXH@Z", 24509344},
     {"?completeUsingItem@Player@@QEAAXXZ", 24397600},
     {"?drop@Player@@UEAA_NAEBVItemStack@@_N@Z", 24474464},
+    {"?setRespawnPosition@Player@@QEAAXAEBVBlockPos@@UDimensionType@@@Z", 24479632},
+    {"?setSpawnBlockRespawnPosition@Player@@QEAA_NAEBVBlockPos@@UDimensionType@@@Z", 24478832},
     {"?startSleepInBed@Player@@UEAA?AW4BedSleepingResult@@AEBVBlockPos@@_NM@Z", 24372800},
     {"?stopSleepInBed@Player@@UEAAX_N0@Z", 24378128},
     {"?take@Player@@QEAA_NAEAVActor@@HH@Z", 24442592},
@@ -160,6 +162,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbol
     {"??0ServerScoreboard@@QEAA@VCommandSoftEnumRegistry@@PEAVLevelStorage@@V?$not_null@V?$NonOwnerPointer@VGameplayUserManager@@@Bedrock@@@gsl@@@Z", 9384112},
     // ShareableComponent
     {"?getCountToPickUp@ShareableComponent@@QEBAHAEBVActor@@AEBVItemStack@@@Z", 117816384},
+    // SpawnPointCommand
+    {"?execute@SpawnPointCommand@@UEBAXAEBVCommandOrigin@@AEAVCommandOutput@@@Z", 60835904},
     // ValidateClientPlayerActionSystem
     {"?comparePlayerActionComponent@ValidateClientPlayerActionSystem@@YAXAEBVStrictEntityContext@@AEBUPlayerActionComponent@@AEBUServerPlayerCurrentMovementComponent@@AEAUActorDataDirtyFlagsComponent@@AEAUAttributesComponent@@AEBV?$Optional@$$CBUActorUniqueIDComponent@@@@AEBV?$Optional@$$CBUAbilitiesComponent@@@@AEBV?$EntityModifier@USendPacketsComponent@@@@@Z", 118458576},
     // VanillaWaypointManager

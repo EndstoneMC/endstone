@@ -85,6 +85,7 @@ __all__ = [
     "PlayerPortalEvent",
     "PlayerQuitEvent",
     "PlayerRespawnEvent",
+    "PlayerSetSpawnEvent",
     "PlayerShearActorEvent",
     "PlayerSkinChangeEvent",
     "PlayerTeleportEvent",
@@ -1523,6 +1524,95 @@ class PlayerRespawnEvent(PlayerEvent):
     @property
     def respawn_reason(self) -> RespawnReason:
         """Gets the reason this respawn event was called."""
+
+class PlayerSetSpawnEvent(PlayerEvent, Cancellable):
+    """
+    Called when a player's spawn is set, either by themselves or otherwise.
+
+    Cancelling this event will prevent the spawn from being set.
+
+    Note:
+        Only the block coordinates and the dimension of the location are written back, since Bedrock does not keep a
+        yaw or pitch for a respawn point. Bedrock still reports success for a cancelled `/spawnpoint`, and still plays
+        the sound and shows the message of a cancelled respawn anchor, while the spawn stays unchanged. Bedrock sends
+        its own message when a spawn is set, so the event carries no notification. It is not called when Bedrock
+        clears a respawn point as a player respawns, through `/clearspawnpoint`, through `/spawnpoint` below y 0 in
+        command version 12 or earlier, when a player breaks their own bed, or while a player first spawns after
+        joining.
+    """
+    @property
+    def cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins. [Warning] Deprecated: Use is_cancelled instead.
+        """
+
+    @cancelled.setter
+    def cancelled(self, arg1: bool) -> None: ...
+    @property
+    def is_cancelled(self) -> bool:
+        """
+        Gets or sets the cancellation state of this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    @is_cancelled.setter
+    def is_cancelled(self, arg1: bool) -> None: ...
+    def cancel(self) -> None:
+        """
+        Cancel this event. A cancelled event will not be executed in the server, but will still pass to other plugins.
+        """
+
+    class Cause(enum.Enum):
+        """Represents the cause of the spawn change."""
+
+        BED = 0
+        """When a player interacts successfully with a bed."""
+
+        RESPAWN_ANCHOR = 1
+        """When a player interacts successfully with a respawn anchor."""
+
+        COMMAND = 2
+        """When the `/spawnpoint` command is used on a player."""
+
+        PLUGIN = 3
+        """When a plugin uses `Player.set_respawn_location`."""
+
+        UNKNOWN = 4
+        """Fallback cause."""
+
+    BED = Cause.BED
+    """When a player interacts successfully with a bed."""
+
+    RESPAWN_ANCHOR = Cause.RESPAWN_ANCHOR
+    """When a player interacts successfully with a respawn anchor."""
+
+    COMMAND = Cause.COMMAND
+    """When the `/spawnpoint` command is used on a player."""
+
+    PLUGIN = Cause.PLUGIN
+    """When a plugin uses `Player.set_respawn_location`."""
+
+    UNKNOWN = Cause.UNKNOWN
+    """Fallback cause."""
+
+    @property
+    def cause(self) -> Cause:
+        """Gets the cause of this event."""
+
+    @property
+    def location(self) -> Location | None:
+        """
+        Gets or sets the location that the spawn is set to, or `None` to remove the spawn location. A location whose
+        dimension is unloaded is ignored, and the spawn is set to the location the event was called with.
+        """
+
+    @location.setter
+    def location(self, arg1: Location | None) -> None: ...
+    @property
+    def is_forced(self) -> bool:
+        """Gets or sets if this is a forced spawn location."""
+
+    @is_forced.setter
+    def is_forced(self, arg1: bool) -> None: ...
 
 class PlayerShearActorEvent(PlayerEvent, Cancellable):
     """Called when a player shears an actor."""

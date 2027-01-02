@@ -64,6 +64,7 @@ struct EndstoneServerPlayerComponent {
     std::bitset<std::to_underlying(PlayerActionType::Count)> cancelled_held_toggles;
     std::uint64_t cancelled_held_toggles_tick = 0;
     bool forced_sneak = false;
+    std::optional<bool> plugin_spawn_forced;
 };
 
 class EndstonePlayer : public EndstoneMobBase<Player, ::Player> {
@@ -103,6 +104,9 @@ public:
     void transfer(std::string host, int port) const override;
     void kick(std::string message) const override;
     bool performCommand(std::string command) const override;  // NOLINT(*-use-nodiscard)
+    [[nodiscard]] std::optional<Location> getRespawnLocation() const override;
+    void setRespawnLocation(std::optional<Location> location) override;
+    void setRespawnLocation(std::optional<Location> location, bool force) override;
     [[nodiscard]] bool isSneaking() const override;
     void setSneaking(bool sneak) override;
     [[nodiscard]] bool isSprinting() const override;

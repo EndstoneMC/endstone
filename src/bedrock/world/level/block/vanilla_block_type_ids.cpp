@@ -61,6 +61,7 @@ const HashedString PlayerHead = "minecraft:player_head";
 const HashedString PoplarLog = "minecraft:poplar_log";
 const HashedString PoplarWood = "minecraft:poplar_wood";
 const HashedString RedPoplarLeaves = "minecraft:red_poplar_leaves";
+const HashedString RespawnAnchor = "minecraft:respawn_anchor";
 const HashedString SkeletonSkull = "minecraft:skeleton_skull";
 const HashedString SoulCampfire = "minecraft:soul_campfire";
 const HashedString SoulSoil = "minecraft:soul_soil";

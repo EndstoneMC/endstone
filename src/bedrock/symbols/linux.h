@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 96> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -130,6 +130,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbol
     {"_ZN6Player14stopSleepInBedEbb", 202546976},
     {"_ZN6Player15startSleepInBedERK8BlockPosbf", 202542592},
     {"_ZN6Player17completeUsingItemEv", 202566320},
+    {"_ZN6Player18setRespawnPositionERK8BlockPos13DimensionType", 202687456},
+    {"_ZN6Player28setSpawnBlockRespawnPositionERK8BlockPos13DimensionType", 202686736},
     {"_ZN6Player4dropERK9ItemStackb", 202681440},
     {"_ZN6Player4takeER5Actorii", 202631664},
     // PlayerDimensionTransferer
@@ -160,6 +162,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 93> symbol
     {"_ZN16ServerScoreboardC2E23CommandSoftEnumRegistryP12LevelStorageN3gsl8not_nullIN7Bedrock15NonOwnerPointerI19GameplayUserManagerEEEE", 221108944},
     // ShareableComponent
     {"_ZNK18ShareableComponent16getCountToPickUpERK5ActorRK9ItemStack", 110933376},
+    // SpawnPointCommand
+    {"_ZNK17SpawnPointCommand7executeERK13CommandOriginR13CommandOutput", 191667536},
     // ValidateClientPlayerActionSystem
     {"_ZN32ValidateClientPlayerActionSystem28comparePlayerActionComponentERK19StrictEntityContextRK21PlayerActionComponentRK36ServerPlayerCurrentMovementComponentR28ActorDataDirtyFlagsComponentR19AttributesComponentRK8OptionalIK22ActorUniqueIDComponentERKSD_IK18AbilitiesComponentERK14EntityModifierIJ20SendPacketsComponentEE", 116445616},
     // VanillaWaypointManager

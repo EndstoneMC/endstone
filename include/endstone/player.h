@@ -104,6 +104,39 @@ public:
     virtual bool performCommand(std::string command) const = 0;  // NOLINT(*-use-nodiscard)
 
     /**
+     * Gets the location where the player will spawn at, std::nullopt if they don't have a valid respawn point.
+     *
+     * A bed or respawn anchor is validated only while its chunk is loaded.
+     *
+     * @note Bedrock does not keep a yaw or pitch for a respawn point, so both are 0 on the returned location.
+     * @return respawn location if exists, otherwise std::nullopt.
+     */
+    [[nodiscard]] virtual std::optional<Location> getRespawnLocation() const = 0;
+
+    /**
+     * Sets the location where the player will respawn.
+     *
+     * Same as setRespawnLocation(location, false).
+     *
+     * Calls PlayerSetSpawnEvent with PlayerSetSpawnEvent::Cause::Plugin.
+     *
+     * @param location where to set the respawn location, or std::nullopt to clear it
+     * @throws std::invalid_argument if the location has no dimension or its dimension is unloaded
+     */
+    virtual void setRespawnLocation(std::optional<Location> location) = 0;
+
+    /**
+     * Sets the location where the player will respawn.
+     *
+     * Calls PlayerSetSpawnEvent with PlayerSetSpawnEvent::Cause::Plugin.
+     *
+     * @param location where to set the respawn location, or std::nullopt to clear it
+     * @param force whether to forcefully set the respawn location even if a valid respawn point is not present
+     * @throws std::invalid_argument if the location has no dimension or its dimension is unloaded
+     */
+    virtual void setRespawnLocation(std::optional<Location> location, bool force) = 0;
+
+    /**
      * @brief Returns if the player is in sneak mode
      *
      * @return true if player is in sneak mode

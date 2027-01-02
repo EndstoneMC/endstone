@@ -321,6 +321,30 @@ class Player(Mob, OfflinePlayer):
         """Makes the player perform the given command."""
 
     @property
+    def respawn_location(self) -> Location | None:
+        """
+        The location where the player will spawn at, `None` if they don't have a valid respawn point. A bed or respawn
+        anchor is validated only while its chunk is loaded.
+
+        Note:
+            Bedrock does not keep a yaw or pitch for a respawn point, so both are 0 on the returned location.
+        """
+
+    def set_respawn_location(self, location: Location | None, force: bool = False) -> None:
+        """
+        Sets the location where the player will respawn.
+
+        Calls `PlayerSetSpawnEvent` with `PlayerSetSpawnEvent.Cause.PLUGIN`.
+
+        Args:
+            location: Where to set the respawn location, or `None` to clear it.
+            force: Whether to forcefully set the respawn location even if a valid respawn point is not present.
+
+        Raises:
+            ValueError: If the location has no dimension or its dimension is unloaded.
+        """
+
+    @property
     def is_sneaking(self) -> bool:
         """Gets or sets the sneak mode of the player"""
 

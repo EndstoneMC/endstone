@@ -56,6 +56,22 @@ const BlockPos &Player::getBedPosition() const
     return player_respawn_point_.spawn_block_pos;
 }
 
+bool Player::hasRespawnPosition() const
+{
+    return player_respawn_point_.player_position != BlockPos::MIN &&
+           player_respawn_point_.dimension != VanillaDimensions::Undefined;
+}
+
+const BlockPos &Player::getSpawnPosition() const
+{
+    return player_respawn_point_.player_position;
+}
+
+DimensionType Player::getSpawnDimension() const
+{
+    return player_respawn_point_.dimension;
+}
+
 const PlayerInventory &Player::getSupplies() const
 {
     return *inventory_;

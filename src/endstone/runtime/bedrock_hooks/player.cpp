@@ -15,17 +15,24 @@
 #include "bedrock/world/actor/player/player.h"
 
 #include <iostream>
+#include <optional>
+#include <utility>
 
 #include "bedrock/world/actor/actor_data_ids.h"
 #include "bedrock/world/actor/item/experience_orb.h"
 #include "bedrock/world/actor/item/item_actor.h"
 #include "bedrock/world/actor/projectile/thrown_trident.h"
 #include "bedrock/world/level/block/bed_block.h"
+#include "bedrock/world/level/block/block.h"
+#include "bedrock/world/level/block/vanilla_block_type_ids.h"
+#include "bedrock/world/level/block_source.h"
+#include "bedrock/world/level/dimension/vanilla_dimensions.h"
 #include "endstone/core/actor/item.h"
 #include "endstone/core/block/block.h"
 #include "endstone/core/event/event_factory.h"
 #include "endstone/core/inventory/item_stack.h"
 #include "endstone/core/inventory/player_inventory.h"
+#include "endstone/core/level/dimension.h"
 #include "endstone/core/player.h"
 #include "endstone/core/server.h"
 #include "endstone/event/player/player_bed_enter_event.h"
@@ -35,10 +42,77 @@
 #include "endstone/event/player/player_item_consume_event.h"
 #include "endstone/event/player/player_pickup_arrow_event.h"
 #include "endstone/event/player/player_pickup_item_event.h"
+#include "endstone/event/player/player_set_spawn_event.h"
 #include "endstone/event/player/player_teleport_event.h"
 #include "endstone/runtime/hook.h"
 
 using endstone::core::EndstoneEventFactory;
+using endstone::core::EndstonePlayer;
+using endstone::core::EndstoneServerPlayerComponent;
+
+namespace endstone::runtime {
+bool isExecutingSpawnPointCommand();
+}  // namespace endstone::runtime
+
+namespace {
+struct SpawnPoint {
+    BlockPos position;
+    DimensionType dimension;
+
+    bool operator==(const SpawnPoint &) const = default;
+};
+
+bool callSetSpawnEvent(const endstone::NotNull<EndstonePlayer> &player, std::optional<SpawnPoint> &spawn, bool &forced,
+                       endstone::PlayerSetSpawnEvent::Cause cause)
+{
+    std::optional<endstone::Location> location;
+    if (spawn) {
+        const auto dimension =
+            endstone::core::EndstoneServer::getInstance().getEndstoneLevel()->getDimension(spawn->dimension.value);
+        location = endstone::Location{dimension, spawn->position.x, spawn->position.y, spawn->position.z};
+    }
+
+    const auto e = EndstoneEventFactory::call<endstone::PlayerSetSpawnEvent>(player, cause, location, forced);
+    if (e->isCancelled()) {
+        return false;
+    }
+
+    forced = e->isForced();
+    const auto &new_location = e->getLocation();
+    if (new_location == location) {
+        return true;
+    }
+    if (!new_location) {
+        spawn.reset();
+    }
+    else if (new_location->isDimensionLoaded()) {
+        const auto dimension = new_location->getDimension();
+        spawn = SpawnPoint{BlockPos(new_location->getX(), new_location->getY(), new_location->getZ()),
+                           dimension.cast<endstone::core::EndstoneDimension>()->getHandle().getDimensionId()};
+    }
+    return true;
+}
+
+bool setSpawnPoint(Player &player, BlockPos &stand_up_position, const std::optional<SpawnPoint> &spawn, bool forced)
+{
+    if (!spawn) {
+        ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Player::setRespawnPosition, "Player::setRespawnPosition", &player,
+                                         BlockPos::MIN, VanillaDimensions::Undefined);
+        return false;
+    }
+    if (forced) {
+        ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Player::setRespawnPosition, "Player::setRespawnPosition", &player,
+                                         spawn->position, spawn->dimension);
+        return true;
+    }
+
+    const auto changed =
+        ENDSTONE_HOOK_CALL_ORIGINAL_NAME(&Player::setSpawnBlockRespawnPosition, "Player::setSpawnBlockRespawnPosition",
+                                         &player, spawn->position, spawn->dimension);
+    stand_up_position = spawn->position;
+    return changed;
+}
+}  // namespace
 
 void Player::teleportTo(const Vec3 &pos, bool should_stop_riding, int cause, int entity_type, bool keep_velocity)
 {
@@ -230,4 +304,64 @@ void Player::stopSleepInBed(bool forceful_wake_up, bool update_level_list)
     }
 
     ENDSTONE_HOOK_CALL_ORIGINAL(&Player::stopSleepInBed, this, forceful_wake_up, update_level_list);
+}
+
+bool Player::setSpawnBlockRespawnPosition(const BlockPos &spawn_block_position, DimensionType dimension)
+{
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    if (!isPlayerInitialized() ||
+        !server.getEndstonePluginManager().isEventRegistered<endstone::PlayerSetSpawnEvent>()) {
+        return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::setSpawnBlockRespawnPosition, this, spawn_block_position,
+                                           dimension);
+    }
+
+    auto cause = endstone::PlayerSetSpawnEvent::Cause::Unknown;
+    const auto &block = getDimensionBlockSource().getBlock(spawn_block_position);
+    if (block.getName() == VanillaBlockTypeIds::Bed) {
+        cause = endstone::PlayerSetSpawnEvent::Cause::Bed;
+    }
+    else if (block.getName() == VanillaBlockTypeIds::RespawnAnchor) {
+        cause = endstone::PlayerSetSpawnEvent::Cause::RespawnAnchor;
+    }
+
+    const SpawnPoint requested{spawn_block_position, dimension};
+    std::optional<SpawnPoint> spawn = requested;
+    auto forced = false;
+    if (!callSetSpawnEvent(getEndstoneActor<EndstonePlayer>(), spawn, forced, cause)) {
+        return false;
+    }
+    if (spawn == requested && !forced) {
+        return ENDSTONE_HOOK_CALL_ORIGINAL(&Player::setSpawnBlockRespawnPosition, this, spawn_block_position,
+                                           dimension);
+    }
+    return setSpawnPoint(*this, player_respawn_point_.player_position, spawn, forced);
+}
+
+void Player::setRespawnPosition(const BlockPos &respawn_position, DimensionType dimension)
+{
+    const auto player = getEndstoneActor<EndstonePlayer>();
+    auto &state = getEntity().getComponent<EndstoneServerPlayerComponent>();
+    const auto plugin_forced = std::exchange(state.plugin_spawn_forced, std::nullopt);
+
+    std::optional<SpawnPoint> spawn;
+    if (respawn_position != BlockPos::MIN && dimension != VanillaDimensions::Undefined) {
+        spawn = SpawnPoint{respawn_position, dimension};
+    }
+    auto forced = spawn.has_value() && plugin_forced.value_or(true);
+
+    const auto &server = endstone::core::EndstoneServer::getInstance();
+    if (isPlayerInitialized() && server.getEndstonePluginManager().isEventRegistered<endstone::PlayerSetSpawnEvent>()) {
+        auto cause = endstone::PlayerSetSpawnEvent::Cause::Unknown;
+        if (plugin_forced) {
+            cause = endstone::PlayerSetSpawnEvent::Cause::Plugin;
+        }
+        else if (endstone::runtime::isExecutingSpawnPointCommand()) {
+            cause = endstone::PlayerSetSpawnEvent::Cause::Command;
+        }
+        if (!callSetSpawnEvent(player, spawn, forced, cause)) {
+            return;
+        }
+    }
+
+    setSpawnPoint(*this, player_respawn_point_.player_position, spawn, forced);
 }

@@ -160,6 +160,9 @@ public:
 
     [[nodiscard]] bool hasBedPosition() const;
     [[nodiscard]] const BlockPos &getBedPosition() const;
+    [[nodiscard]] bool hasRespawnPosition() const;
+    [[nodiscard]] const BlockPos &getSpawnPosition() const;
+    [[nodiscard]] DimensionType getSpawnDimension() const;
     [[nodiscard]] const PlayerInventory &getSupplies() const;
     PlayerInventory &getSupplies();
     [[nodiscard]] const Container &getInventory() const;
@@ -172,7 +175,8 @@ public:
     [[nodiscard]] const std::string &getName() const;
     void setCommandPermissions(CommandPermissionLevel permission);
     void setBedRespawnPosition(const BlockPos &);
-    bool setSpawnBlockRespawnPosition(const BlockPos &, DimensionType);
+    ENDSTONE_HOOK bool setSpawnBlockRespawnPosition(const BlockPos &, DimensionType);
+    ENDSTONE_HOOK void setRespawnPosition(const BlockPos &, DimensionType);
     bool canSleep() const;
     [[nodiscard]] bool canStackInOffhand(const ItemStack &item) const;
     void stopGliding();

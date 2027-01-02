@@ -392,6 +392,39 @@ void init_event(py::module_ &m, py::class_<Event, PyEvent, py::smart_holder> &ev
         .finalize();
     player_respawn_event.def_property_readonly("respawn_reason", &PlayerRespawnEvent::getRespawnReason,
                                                "Gets the reason this respawn event was called.");
+    auto player_set_spawn_event =
+        bind_event<PlayerSetSpawnEvent, PlayerEvent, ICancellable>(m, "PlayerSetSpawnEvent", R"doc(
+    Called when a player's spawn is set, either by themselves or otherwise.
+
+    Cancelling this event will prevent the spawn from being set.
+
+    Note:
+        Only the block coordinates and the dimension of the location are written back, since Bedrock does not keep a
+        yaw or pitch for a respawn point. Bedrock still reports success for a cancelled `/spawnpoint`, and still plays
+        the sound and shows the message of a cancelled respawn anchor, while the spawn stays unchanged. Bedrock sends
+        its own message when a spawn is set, so the event carries no notification. It is not called when Bedrock
+        clears a respawn point as a player respawns, through `/clearspawnpoint`, through `/spawnpoint` below y 0 in
+        command version 12 or earlier, when a player breaks their own bed, or while a player first spawns after
+        joining.
+)doc");
+    py::native_enum<PlayerSetSpawnEvent::Cause>(player_set_spawn_event, "Cause", "enum.Enum",
+                                                "Represents the cause of the spawn change.")
+        .value("BED", PlayerSetSpawnEvent::Cause::Bed, "When a player interacts successfully with a bed.")
+        .value("RESPAWN_ANCHOR", PlayerSetSpawnEvent::Cause::RespawnAnchor,
+               "When a player interacts successfully with a respawn anchor.")
+        .value("COMMAND", PlayerSetSpawnEvent::Cause::Command, "When the `/spawnpoint` command is used on a player.")
+        .value("PLUGIN", PlayerSetSpawnEvent::Cause::Plugin, "When a plugin uses `Player.set_respawn_location`.")
+        .value("UNKNOWN", PlayerSetSpawnEvent::Cause::Unknown, "Fallback cause.")
+        .export_values()
+        .finalize();
+    player_set_spawn_event
+        .def_property_readonly("cause", &PlayerSetSpawnEvent::getCause, "Gets the cause of this event.")
+        .def_property("location", &PlayerSetSpawnEvent::getLocation, &PlayerSetSpawnEvent::setLocation, R"doc(
+    Gets or sets the location that the spawn is set to, or `None` to remove the spawn location. A location whose
+    dimension is unloaded is ignored, and the spawn is set to the location the event was called with.
+)doc")
+        .def_property("is_forced", &PlayerSetSpawnEvent::isForced, &PlayerSetSpawnEvent::setForced,
+                      "Gets or sets if this is a forced spawn location.");
     bind_event<PlayerShearActorEvent, PlayerEvent, ICancellable>(m, "PlayerShearActorEvent",
                                                                  "Called when a player shears an actor.")
         .def_property_readonly("actor", &PlayerShearActorEvent::getActor, "Gets the actor the player is shearing.")

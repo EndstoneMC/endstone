@@ -456,6 +456,26 @@ void init_player(py::module_ &m, py::class_<OfflinePlayer, py::smart_holder> &of
         .def("kick", &Player::kick, py::arg("message"), "Kicks player with custom kick message.")
         .def("perform_command", &Player::performCommand, py::arg("command"),
              "Makes the player perform the given command.")
+        .def_property_readonly("respawn_location", &Player::getRespawnLocation, R"doc(
+    The location where the player will spawn at, `None` if they don't have a valid respawn point. A bed or respawn
+    anchor is validated only while its chunk is loaded.
+
+    Note:
+        Bedrock does not keep a yaw or pitch for a respawn point, so both are 0 on the returned location.
+)doc")
+        .def("set_respawn_location", py::overload_cast<std::optional<Location>, bool>(&Player::setRespawnLocation),
+             py::arg("location"), py::arg("force") = false, R"doc(
+    Sets the location where the player will respawn.
+
+    Calls `PlayerSetSpawnEvent` with `PlayerSetSpawnEvent.Cause.PLUGIN`.
+
+    Args:
+        location: Where to set the respawn location, or `None` to clear it.
+        force: Whether to forcefully set the respawn location even if a valid respawn point is not present.
+
+    Raises:
+        ValueError: If the location has no dimension or its dimension is unloaded.
+)doc")
         .def_property("is_sneaking", &Player::isSneaking, &Player::setSneaking,
                       "Gets or sets the sneak mode of the player")
         .def_property("is_sprinting", &Player::isSprinting, &Player::setSprinting,
