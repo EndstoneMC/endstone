@@ -11,7 +11,7 @@
 
 namespace endstone::runtime {
 
-static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbols = {{
+static constexpr std::array<std::pair<std::string_view, std::size_t>, 83> symbols = {{
     {"BlockState::StateListNode::mHead", 268338256},
     {"EnchantmentRegistry::instanceMutable::me", 268159280},
     {"LevelChunkConstants::RANDVALUE", 266424752},
@@ -148,6 +148,8 @@ static constexpr std::array<std::pair<std::string_view, std::size_t>, 82> symbol
     {"_ZN22VanillaWaypointManager6updateER6PlayerR16ServerLocatorBarb", 198734128},
     // WeatherManager
     {"_ZN14WeatherManager13updateWeatherEfifi", 212621424},
+    // leveldb::DB
+    {"_ZN7leveldb2DB4OpenERKNS_7OptionsERKNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEPPS0_", 58757824},
     // webrtc::P2PTransportChannel
     {"_ZN6webrtc19P2PTransportChannel32SwitchSelectedConnectionInternalEPNS_10ConnectionENS_15IceSwitchReasonE", 59738224},
 }};
