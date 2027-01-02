@@ -363,4 +363,6 @@ private:
     bool prev_shield_transition_blocking_;
     bool used_potion_;
     PlayerDestroyProgressCacheComponent &destroy_progress_cache_;
+
+    friend class endstone::core::EndstonePlayer;  // Endstone
 };

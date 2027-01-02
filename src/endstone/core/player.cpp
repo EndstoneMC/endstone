@@ -186,7 +186,7 @@ bool EndstonePlayer::teleport(const Location &location)
 {
     const auto to_dimension = location.getDimension();
     Preconditions::checkArgument(to_dimension != nullptr, "Target dimension cannot be null.");
-    if (getHealth() == 0 || getHandle().isRemoved()) {
+    if (getHealth() == 0 || getHandle().isRemoved() || !getHandle().is_initial_spawn_done_) {
         return false;
     }
 

@@ -8,6 +8,7 @@ from endstone.event import PlayerJoinEvent, PlayerLoginEvent, PlayerQuitEvent
 
 UNKNOWN_DEVICE_OS = "Unknown"
 KICK_MESSAGE = "suite login denied"
+FAR_DISTANCE = 100000
 
 
 @contextlib.asynccontextmanager
@@ -57,6 +58,20 @@ async def test_join_event_fires_once_for_the_bot(env):
     async with _joined_while_listening(env, PlayerJoinEvent, record) as bot:
         await env.until(lambda: joins)
         assert joins == [bot.name]
+
+
+async def test_teleport_before_spawn_is_refused_and_the_bot_still_spawns(env):
+    results = []
+
+    def teleport_far(event):
+        destination = event.player.location
+        destination.x += FAR_DISTANCE
+        destination.z += FAR_DISTANCE
+        results.append(event.player.teleport(destination))
+
+    async with _joined_while_listening(env, PlayerLoginEvent, teleport_far) as bot:
+        assert results == [False]
+        assert bot.spawned
 
 
 async def test_player_getters_match_what_the_bot_sent_at_login(env, server):
